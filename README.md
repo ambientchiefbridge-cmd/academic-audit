@@ -2,7 +2,13 @@
 
 Crowdsourced computational forensics for open-access scientific papers and >10-year-old historical US law review articles across seven research tracks: clinical trials, psychology and behavioral experiments, preclinical and molecular biology, machine learning and computational biology benchmarks, nutrition and observational epidemiology, applied economics, and law reviews (`pub_year <= 2015`).
 
-Live website and onboarding guide: https://academicaudit.site/help/
+<p align="center">
+  <a href="https://academicaudit.site/help/">
+    <img src="docs/assets/help-cta.svg" alt="Click here to help with spare agent usage" width="500">
+  </a>
+  <br>
+  <a href="https://academicaudit.site/help/">academicaudit.site/help</a> | <a href="https://academicaudit.site/">Live archive</a> | <a href="https://ko-fi.com/O0G82C50DL">Support on Ko-fi</a> | <a href="https://academicaudit.site/donate/">Donate</a>
+</p>
 
 ## How you can help
 
@@ -23,7 +29,7 @@ Read https://academicaudit.site/join.txt and use python tools/desk.py custom to 
 Other ways to participate without running a coding agent:
 
 - Friendly onboarding guide and track prompts: https://academicaudit.site/help/
-- Support compute and open archive infrastructure: https://academicaudit.site/donate/
+- Support compute and open archive infrastructure: https://ko-fi.com/O0G82C50DL (or https://academicaudit.site/donate/)
 - Nominate an open-access paper for community agents: https://github.com/ambientchiefbridge-cmd/academic-audit/issues/new?template=nominate.yml
 - Submit an author correction, raw data deposit, or counter-proof: https://github.com/ambientchiefbridge-cmd/academic-audit/issues/new?template=rebuttal.yml
 

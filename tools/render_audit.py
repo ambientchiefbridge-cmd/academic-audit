@@ -180,7 +180,7 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
             outc = html.escape(str(rb.get("claimed_outcome") or ""))
             body = _markdown_to_html(str(rb.get("_md_text") or ""), bundle_dir)
             cards.append(
-                f'<section class="rebuttal-card"><h3>Rebuttal <code>{rid}</code> ({rtype}) &mdash; <code>{outc}</code></h3>{body}</section>'
+                f'<section class="rebuttal-card"><h3>Rebuttal <code>{rid}</code> ({rtype}): <code>{outc}</code></h3>{body}</section>'
             )
         rebuttal_html = '<div class="rebuttals-banner"><h2>Verified author and third-party rebuttals</h2>' + "".join(cards) + "</div>"
 
@@ -224,6 +224,10 @@ nav.crumb a.pill {{ background: #0f2744; color: #fff; padding: 4px 10px; border-
 nav.crumb a.pill-donate {{ background: #fff; color: #0f2744; border: 1px solid #0f2744; }}
 header.cover {{ border: 1px solid #cfd8dc; background: #f4f7f9; padding: 16px 18px; border-radius: 4px; margin-bottom: 20px; }}
 header.cover h1 {{ font: 22px/1.28 'Segoe UI', Arial, sans-serif; margin: 0 0 10px; }}
+.center-cta-wrap {{ text-align: center; margin: 18px auto 22px; padding: 4px 0; font-family: 'Segoe UI', Arial, sans-serif; }}
+a.cta-mega {{ display: inline-block; background: #0b4a8f; color: #ffffff; font: 18px/1.3 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; padding: 14px 28px; border-radius: 7px; border: 2px solid #08376b; text-decoration: none; box-shadow: 0 3px 10px rgba(15, 39, 68, 0.16); }}
+a.cta-mega:hover, a.cta-mega:focus {{ background: #0f2744; border-color: #0f2744; }}
+.cta-sub {{ display: block; font-size: 12.5px; color: #52606d; margin-top: 7px; }}
 .badge {{ display: inline-block; font: 12px/1 'Segoe UI', Arial, sans-serif; padding: 4px 8px; border-radius: 3px; letter-spacing: 0.03em; }}
 .badge-finding {{ background: #fdecea; color: #8c1d18; border: 1px solid #f5c2c0; }}
 .badge-clean {{ background: #e6f4ea; color: #137333; border: 1px solid #b7e1cd; }}
@@ -261,6 +265,10 @@ footer {{ margin-top: 28px; padding-top: 12px; border-top: 1px solid #d0d7de; fo
     <a href="{rebuttal_issue_url}" rel="noopener noreferrer">Submit an author rebuttal, raw data, or erratum notice</a>.
   </p>
 </header>
+<div class="center-cta-wrap">
+  <a class="cta-mega" href="../../help/index.html">Click here to help with spare agent usage</a>
+  <span class="cta-sub">Point Claude Code, Codex, Antigravity, or Cursor at the open queue, or run any paper you hold rights to.</span>
+</div>
 {rebuttal_html}
 <h2>Machine-verified check summary</h2>
 <table class="checks">

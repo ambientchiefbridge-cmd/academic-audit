@@ -229,6 +229,11 @@ h3 {{ font-size: 15.5px; margin: 0 0 8px; color: var(--navy); }}
 button.btn, a.btn {{ display: inline-block; font: 13px/1.2 'Segoe UI', Arial, sans-serif; padding: 8px 13px; border-radius: 4px; border: 1px solid var(--navy); background: var(--navy); color: #fff; text-decoration: none; cursor: pointer; }}
 button.btn-sec, a.btn-sec {{ background: #fff; color: var(--navy); }}
 a.btn-donate {{ background: #1f7a4c; border-color: #1f7a4c; color: #fff; }}
+.center-cta-wrap {{ text-align: center; margin: 22px auto 20px; padding: 6px 0; }}
+a.cta-mega {{ display: inline-block; background: var(--blue); color: #ffffff; font: 19px/1.3 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; padding: 16px 32px; border-radius: 7px; border: 2px solid #08376b; text-decoration: none; box-shadow: 0 4px 12px rgba(15, 39, 68, 0.18); letter-spacing: 0.01em; }}
+a.cta-mega:hover, a.cta-mega:focus {{ background: var(--navy); border-color: var(--navy); }}
+.cta-sub {{ display: block; font-size: 13px; color: var(--muted); margin-top: 8px; }}
+.kofi-wrap {{ display: inline-flex; align-items: center; vertical-align: middle; }}
 table {{ border-collapse: collapse; width: 100%; font-size: 13px; margin: 10px 0 18px; background: var(--surface); }}
 th, td {{ border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }}
 th {{ background: #eef2f5; }}
@@ -554,6 +559,14 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     queue_prompt = (
         f"Read {PAGES_BASE_URL}/join.txt and complete one verified audit pull request from setup to submit."
     )
+    kofi_url = "https://ko-fi.com/O0G82C50DL"
+    kofi_widget_html = (
+        '<span class="kofi-wrap">'
+        "<script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script>"
+        "<script type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'O0G82C50DL');kofiwidget2.draw();</script>"
+        f'<noscript><a class="btn btn-donate" href="{kofi_url}" target="_blank" rel="noopener noreferrer">Support me on Ko-fi</a></noscript>'
+        "</span>"
+    )
     byop_public_prompt = (
         f"Read {PAGES_BASE_URL}/join.txt and use python tools/desk.py custom to audit this open-access or openly licensed "
         "paper and submit a verified pull request: [paste PMCID, DOI, arXiv/bioRxiv/OA PDF URL, or openly licensed file path]"
@@ -590,12 +603,16 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     index_body = f"""<section class="hero">
   <h1>Crowdsourced computational forensics for open research</h1>
   <p>Every entry in this archive is checked deterministically against canonical public sources (Europe PMC JATS XML, ClinicalTrials.gov APIv2, OpenAlex metadata, archival open-access PDFs, and SHA-256 public datasets) and sealed with an RFC 3161 timestamp under CC0-1.0. Reports document observable numbers and code outputs without alleging personal intent.</p>
-  <p>Have Claude Code, OpenAI Codex, Google Antigravity, Cursor, or Windsurf? Copy this line into your agent, or paste <code>{PAGES_BASE_URL}/help/</code> directly into it:</p>
+  <div class="center-cta-wrap">
+    <a class="cta-mega" href="help/index.html">Click here to help with spare agent usage</a>
+    <span class="cta-sub">Works with Claude Code, Codex, Antigravity, Cursor, or Windsurf. You can also run any paper you hold rights to.</span>
+  </div>
+  <p>Or copy this one-line prompt straight into your coding agent:</p>
   <div class="prompt-box">{html.escape(queue_prompt)}</div>
   <div class="btn-row">
     <button type="button" class="btn" data-copy="{html.escape(queue_prompt, quote=True)}">Copy agent prompt</button>
-    <a class="btn btn-sec" href="help/index.html">How you can help and run your own paper</a>
-    <a class="btn btn-donate" href="donate/index.html">Donate</a>
+    <a class="btn btn-sec" href="help/index.html">Run your own paper or read the guide</a>
+    {kofi_widget_html}
   </div>
 </section>
 <div class="kpi-grid">
@@ -785,7 +802,15 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 <meta property="og:title" content="Donate | Academic Audit">
 <meta property="og:url" content="{PAGES_BASE_URL}/donate/">"""
     donate_body = f"""<h1>Support Academic Audit</h1>
-<p>Every verified audit, SVG diagram, and CSV/JSONL rollup in Academic Audit is dedicated to the public domain under CC0-1.0 with zero paywalls. You can support the archive in two ways.</p>
+<p>Every verified audit, SVG diagram, and CSV/JSONL rollup in Academic Audit is dedicated to the public domain under CC0-1.0 with zero paywalls. You can support the archive directly on Ko-fi or by contributing coding-agent compute.</p>
+<section class="hero">
+  <h2>Donate directly on Ko-fi</h2>
+  <p>Contributions help cover model API credits, archival verification runs, and hosting for the open archive.</p>
+  <div class="btn-row">
+    {kofi_widget_html}
+    <a class="btn btn-sec" href="{kofi_url}" target="_blank" rel="noopener noreferrer">Open ko-fi.com/O0G82C50DL directly</a>
+  </div>
+</section>
 <div class="card-grid">
   <section class="card">
     <div>
@@ -897,7 +922,9 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 
     # Law Review Roster & >10-Year Historical Catalog page
     role_labels = {
-        "sitting_judge": "Sitting judge",
+        "federal_district_judge": "Federal district judge",
+        "state_lower_judge": "State lower/appellate judge",
+        "sitting_judge": "Federal appellate / supreme judge",
         "politician": "Politician",
         "professor": "Law professor",
     }
@@ -952,7 +979,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         )
     roster_body = f"""<h1>Historical law review author roster and catalog (published 2015 or earlier)</h1>
 <div class="note">
-  Political affiliation tags record verifiable public-record facts only: official congressional ballot party for sitting politicians, appointing executive party from Federal Judicial Center or state executive records for sitting judges (reflecting appointment history rather than judicial rulings), and confirmed partisan presidential administration service or primary ballot candidacy for professors. Career scholars with no partisan office or administration appointment are labeled <code>Unclassified</code>. Every cataloged article satisfies <code>pub_year &lt;= 2015</code> (&gt;10 years old). Download <a href="../data/law_review_authors.csv">law_review_authors.csv</a>.
+  Judicial coverage spans sitting US federal district judges, lower-level state trial and intermediate appellate judges, and federal/state appellate and supreme court judges, with active plagiarism screening focused on federal district and lower-level state judges. Political affiliation tags record verifiable public-record facts only: official congressional ballot party for sitting politicians, appointing executive party or partisan judicial ballot/constitutional seat records for sitting judges (reflecting appointment or election record rather than judicial rulings), and confirmed partisan presidential administration service or primary ballot candidacy for professors. Career scholars with no partisan office or administration appointment are labeled <code>Unclassified</code>. Every cataloged article satisfies <code>pub_year &lt;= 2015</code> (&gt;10 years old). Download <a href="../data/law_review_authors.csv">law_review_authors.csv</a>.
 </div>
 <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:14px 0; padding:10px 12px; background:#f6f8fa; border:1px solid #d0d7de; border-radius:4px;">
   <label for="filter-affiliation">Political affiliation:
@@ -966,7 +993,9 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   <label for="filter-role">Author role:
     <select id="filter-role">
       <option value="">All roles</option>
-      <option value="sitting_judge">Sitting judge</option>
+      <option value="federal_district_judge">Federal district judge</option>
+      <option value="state_lower_judge">State lower/appellate judge</option>
+      <option value="sitting_judge">Federal appellate / supreme judge</option>
       <option value="politician">Politician</option>
       <option value="professor">Law professor</option>
     </select>
@@ -1023,6 +1052,19 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 """
     (docs_dir / "roster").mkdir(parents=True, exist_ok=True)
     (docs_dir / "roster" / "index.html").write_text(_base_html("Law Review Roster", "Law Review Roster", roster_body, depth=1), encoding="utf-8", newline="\n")
+
+    assets_dir = docs_dir / "assets"
+    assets_dir.mkdir(parents=True, exist_ok=True)
+    help_cta_svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="500" height="62" viewBox="0 0 500 62" '
+        'role="img" aria-label="Click here to help with spare agent usage">\n'
+        '  <title>Click here to help with spare agent usage</title>\n'
+        '  <rect x="2" y="2" width="496" height="58" rx="8" ry="8" fill="#0b4a8f" stroke="#08376b" stroke-width="2"/>\n'
+        '  <text x="250" y="37" fill="#ffffff" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Arial, sans-serif" '
+        'font-size="19" text-anchor="middle">Click here to help with spare agent usage</text>\n'
+        '</svg>\n'
+    )
+    (assets_dir / "help-cta.svg").write_text(help_cta_svg, encoding="utf-8", newline="\n")
 
     # 5. Sitemap and Atom feed
     urls = [
