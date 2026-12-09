@@ -1,11 +1,12 @@
 # Academic audit catalog
 
-Verified audits: 15 (11 confirmed findings, 4 clean controls) | Open cohort works in queue: 294
+Verified audits: 16 (11 confirmed findings, 5 clean controls) | Open cohort works in queue: 293
 
 ## Published machine-verified audits
 
 | Work ID | Track | Verdict | Codes | Journal | Title | Page |
 | --- | --- | --- | --- | --- | --- | --- |
+| `lawr-laster-2013-579db1` | `law-reviews` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | Fordham Journal of Corporate & Financial Law | Revlon Is a Standard of Review: Why It's True and What It Means | [Audit](https://academicaudit.site/audits/lawr-laster-2013-579db1/) |
 | `lawr-rodriguez-2014-4317f5` | `law-reviews` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | St. Mary's Law Journal | The Decline of Civil Jury Trials: A Positive Development, Myth, or the End of Justice as We Now Know | [Audit](https://academicaudit.site/audits/lawr-rodriguez-2014-4317f5/) |
 | `lawr-whitehouse-2014-106121` | `law-reviews` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | William & Mary Law Review | Restoring the Civil Jury's Role in the Structure of Our Government | [Audit](https://academicaudit.site/audits/lawr-whitehouse-2014-106121/) |
 | `lawr-kavanaugh-2009-d87174` | `law-reviews` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | Minnesota Law Review | Separation of Powers During the Forty-Fourth Presidency and Beyond | [Audit](https://academicaudit.site/audits/lawr-kavanaugh-2009-d87174/) |
