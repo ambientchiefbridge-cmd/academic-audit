@@ -1,11 +1,12 @@
 # Academic audit catalog
 
-Verified audits: 11 (10 confirmed findings, 1 clean controls) | Open cohort works in queue: 45
+Verified audits: 12 (11 confirmed findings, 1 clean controls) | Open cohort works in queue: 45
 
 ## Published machine-verified audits
 
 | Work ID | Track | Verdict | Codes | Journal | Title | Page |
 | --- | --- | --- | --- | --- | --- | --- |
+| `psyc-pmc12960516` | `psych-behavior` | `FINDING_CONFIRMED` | `CONTINGENCY_MARGIN_IMPOSSIBILITY` | Frontiers in Public Health | Centering transgender and gender nonconforming people of color in the study of minority stress, tran | [Audit](https://ambientchiefbridge-cmd.github.io/academic-audit/audits/psyc-pmc12960516/) |
 | `nutr-pmc10991684` | `nutrition-epi` | `FINDING_CONFIRMED` | `CONTINGENCY_MARGIN_IMPOSSIBILITY` | Frontiers in Public Health | Receptivity of providing firearm safety storage devices to parents along with firearms safety educat | [Audit](https://ambientchiefbridge-cmd.github.io/academic-audit/audits/nutr-pmc10991684/) |
 | `psyc-pmc8196355` | `psych-behavior` | `FINDING_CONFIRMED` | `UNDISCLOSED_FUNDING_OR_COI` | JMIR Mental Health | Problematic Social Media Use in Sexual and Gender Minority Young Adults: Observational Study | [Audit](https://ambientchiefbridge-cmd.github.io/academic-audit/audits/psyc-pmc8196355/) |
 | `nutr-pmc10278648` | `nutrition-epi` | `FINDING_CONFIRMED` | `CONTINGENCY_MARGIN_IMPOSSIBILITY, UNDISCLOSED_FUNDING_OR_COI` | International Journal of Women's Health | A Cohort Study of Mental Health Services Utilization Following a First Pregnancy Abortion or Birth | [Audit](https://ambientchiefbridge-cmd.github.io/academic-audit/audits/nutr-pmc10278648/) |
