@@ -4,7 +4,12 @@
     {
       "id": "clinical-trials",
       "name": "Clinical Trials & Interventional Medicine",
-      "epmc_query": "OPEN_ACCESS:Y AND IN_EPMC:Y AND (\"randomized controlled trial\" OR \"clinical trial\") AND \"NCT0\"",
+      "epmc_query": "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"randomized controlled trial\" OR \"randomised controlled trial\" OR \"clinical trial\") AND \"ClinicalTrials.gov\" NOT PUB_TYPE:\"Review\"",
+      "epmc_subqueries": [
+        "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"randomized controlled trial\" OR \"randomised controlled trial\") AND \"ClinicalTrials.gov\" AND PUB_YEAR:[2016 TO 2026] NOT PUB_TYPE:\"Review\"",
+        "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"phase 2\" OR \"phase 3\" OR \"double-blind\" OR \"placebo-controlled\") AND \"ClinicalTrials.gov\" AND PUB_YEAR:[2019 TO 2026] NOT PUB_TYPE:\"Review\"",
+        "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"primary endpoint\" OR \"primary outcome\" OR \"intention-to-treat\") AND \"ClinicalTrials.gov\" AND PUB_YEAR:[2017 TO 2026] NOT PUB_TYPE:\"Review\""
+      ],
       "openalex_topic_hints": ["Medicine", "Clinical Trials"],
       "primary_checks": ["registry_diff", "baseline_carlisle", "stat_consistency", "contingency"],
       "required_proof": "Canonical Europe PMC JATS XML quote anchor plus deterministic ClinicalTrials.gov APIv2 diff, Carlisle-Stouffer baseline table check, or NHST/contingency verification.",
@@ -13,7 +18,12 @@
     {
       "id": "psych-behavior",
       "name": "Psychology & Behavioral Experiments",
-      "epmc_query": "OPEN_ACCESS:Y AND IN_EPMC:Y AND (\"Front Psychol\" OR \"PLoS One\") AND (\"Likert\" AND \"experiment\" AND \"questionnaire\") AND PUB_YEAR:[2020 TO 2026]",
+      "epmc_query": "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"Front Psychol\" OR \"PLoS One\") AND (\"Likert\" AND \"experiment\" AND \"questionnaire\") AND PUB_YEAR:[2020 TO 2026] NOT PUB_TYPE:\"Review\"",
+      "epmc_subqueries": [
+        "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"Front Psychol\" OR \"PLoS One\" OR \"Behav Sci\" OR \"BMC Psychol\" OR \"Sci Rep\") AND (\"Likert\" AND (\"experiment\" OR \"questionnaire\")) AND PUB_YEAR:[2018 TO 2026] NOT PUB_TYPE:\"Review\"",
+        "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"ANOVA\" OR \"t-test\" OR \"moderated mediation\" OR \"Cronbach\") AND (\"psychology\" OR \"behavioral\" OR \"cognitive\") AND \"Likert\" AND PUB_YEAR:[2019 TO 2026] NOT PUB_TYPE:\"Review\"",
+        "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"osf.io\" OR \"zenodo\") AND (\"experiment\" OR \"Likert\" OR \"reaction time\") AND (\"psychology\" OR \"cognitive\" OR \"behavioral\") AND PUB_YEAR:[2017 TO 2026] NOT PUB_TYPE:\"Review\""
+      ],
       "openalex_topic_hints": ["Psychology", "Cognitive Science", "Social Sciences"],
       "primary_checks": ["grim", "grimmer", "sprite_milp", "nhst", "contingency", "reexecution_sandbox"],
       "required_proof": "Exact JATS XML anchor with instrument item count L verification, GRIM/GRIMMER/SPRITE MILP feasibility check, NHST/df consistency check, or sandboxed public dataset re-analysis.",
@@ -22,7 +32,12 @@
     {
       "id": "preclinical-bio",
       "name": "Preclinical & Molecular Biology",
-      "epmc_query": "OPEN_ACCESS:Y AND IN_EPMC:Y AND (\"Western blot\" OR \"microscopy\" OR \"immunofluorescence\" OR \"flow cytometry\")",
+      "epmc_query": "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"Western blot\" OR \"microscopy\" OR \"immunofluorescence\" OR \"flow cytometry\") NOT PUB_TYPE:\"Review\"",
+      "epmc_subqueries": [
+        "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"Western blot\" AND (\"immunofluorescence\" OR \"flow cytometry\")) AND (\"ANOVA\" OR \"t-test\") AND PUB_YEAR:[2018 TO 2026] NOT PUB_TYPE:\"Review\"",
+        "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"xenograft\" OR \"transwell\" OR \"MTT assay\" OR \"qRT-PCR\") AND \"Western blot\" AND PUB_YEAR:[2019 TO 2026] NOT PUB_TYPE:\"Review\"",
+        "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"immunoblot\" OR \"Western blot\") AND (\"microscopy\" OR \"flow cytometry\") AND (\"zenodo\" OR \"figshare\" OR \"github.com\" OR \"ncbi.nlm.nih.gov/geo\") AND PUB_YEAR:[2018 TO 2026] NOT PUB_TYPE:\"Review\""
+      ],
       "openalex_topic_hints": ["Molecular Biology", "Cell Biology", "Biochemistry"],
       "primary_checks": ["subpanel_duplication", "grim", "nhst", "contingency"],
       "required_proof": "Canonical PMC Open Access image sub-panel D4/RANSAC alignment proof with SVG overlay or deterministic summary-statistic/table consistency proof.",
@@ -31,7 +46,12 @@
     {
       "id": "ml-compbio",
       "name": "Machine Learning & Computational Biology Benchmarks",
-      "epmc_query": "OPEN_ACCESS:Y AND IN_EPMC:Y AND (\"cross-validation\" OR \"AUROC\" OR \"machine learning\") AND (\"github.com\" OR \"zenodo\" OR \"osf.io\")",
+      "epmc_query": "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"cross-validation\" OR \"AUROC\" OR \"machine learning\") AND (\"github.com\" OR \"zenodo\" OR \"osf.io\") NOT PUB_TYPE:\"Review\"",
+      "epmc_subqueries": [
+        "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"cross-validation\" OR \"AUROC\" OR \"F1-score\") AND (\"github.com\" OR \"zenodo\" OR \"osf.io\") AND PUB_YEAR:[2018 TO 2026] NOT PUB_TYPE:\"Review\"",
+        "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"machine learning\" OR \"deep learning\" OR \"XGBoost\" OR \"random forest\") AND (\"github.com\" OR \"zenodo.org\") AND (\"AUC\" OR \"ROC\") AND PUB_YEAR:[2020 TO 2026] NOT PUB_TYPE:\"Review\"",
+        "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"bioinformatics\" OR \"transcriptomics\" OR \"proteomics\" OR \"radiomics\" OR \"clinical prediction\") AND (\"cross-validation\" OR \"AUROC\") AND \"github.com\" AND PUB_YEAR:[2019 TO 2026] NOT PUB_TYPE:\"Review\""
+      ],
       "openalex_topic_hints": ["Computer Science", "Bioinformatics", "Machine Learning"],
       "primary_checks": ["reexecution_sandbox", "contingency", "nhst"],
       "required_proof": "SHA-256-pinned public dataset or repository re-execution inside network-isolated sandbox demonstrating train-test leakage, split overlap, or clean headline reproduction.",
@@ -40,7 +60,12 @@
     {
       "id": "nutrition-epi",
       "name": "Nutrition & Observational Epidemiology",
-      "epmc_query": "OPEN_ACCESS:Y AND IN_EPMC:Y AND (\"cohort study\" OR \"odds ratio\" OR \"hazard ratio\" OR \"dietary intake\") AND \"95% CI\"",
+      "epmc_query": "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"cohort study\" OR \"odds ratio\" OR \"hazard ratio\" OR \"dietary intake\") AND \"95% CI\" NOT PUB_TYPE:\"Review\"",
+      "epmc_subqueries": [
+        "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"cohort study\" OR \"prospective cohort\") AND (\"dietary intake\" OR \"food frequency questionnaire\" OR \"NHANES\" OR \"UK Biobank\") AND \"95% CI\" AND PUB_YEAR:[2018 TO 2026] NOT PUB_TYPE:\"Review\"",
+        "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"odds ratio\" OR \"hazard ratio\") AND \"95% CI\" AND (\"quartile\" OR \"quintile\" OR \"tertile\") AND (\"nutrition\" OR \"diet\" OR \"epidemiology\" OR \"cardiovascular\" OR \"metabolic\") AND PUB_YEAR:[2019 TO 2026] NOT PUB_TYPE:\"Review\"",
+        "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"case-control study\" OR \"cross-sectional study\") AND \"odds ratio\" AND \"95% CI\" AND (\"public health\" OR \"dietary\" OR \"environmental\") AND PUB_YEAR:[2020 TO 2026] NOT PUB_TYPE:\"Review\""
+      ],
       "openalex_topic_hints": ["Epidemiology", "Nutrition", "Public Health"],
       "primary_checks": ["contingency", "nhst", "reexecution_sandbox", "grim"],
       "required_proof": "Canonical table margin, integer-percentage, and OR/RR/CI algebraic verification or sandboxed public cohort sensitivity re-analysis.",
@@ -49,7 +74,12 @@
     {
       "id": "applied-econ",
       "name": "Applied Economics, Finance & Social Data",
-      "epmc_query": "OPEN_ACCESS:Y AND IN_EPMC:Y AND (\"difference-in-differences\" OR \"regression discontinuity\" OR \"instrumental variable\" OR \"economic policy\")",
+      "epmc_query": "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"difference-in-differences\" OR \"regression discontinuity\" OR \"instrumental variable\" OR \"economic policy\") NOT PUB_TYPE:\"Review\"",
+      "epmc_subqueries": [
+        "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"difference-in-differences\" OR \"regression discontinuity\" OR \"synthetic control\") AND (\"standard error\" OR \"95% CI\" OR \"fixed effects\") AND PUB_YEAR:[2016 TO 2026] NOT PUB_TYPE:\"Review\"",
+        "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"instrumental variable\" OR \"instrumental variables\") AND (\"panel data\" OR \"fixed effects\" OR \"labor\" OR \"policy\" OR \"fiscal\" OR \"wage\") NOT \"Mendelian\" AND PUB_YEAR:[2015 TO 2026] NOT PUB_TYPE:\"Review\"",
+        "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND (\"health economics\" OR \"economic policy\" OR \"cost-effectiveness\" OR \"quasi-experimental\") AND (\"difference-in-differences\" OR \"propensity score\" OR \"panel data\") AND PUB_YEAR:[2018 TO 2026] NOT PUB_TYPE:\"Review\""
+      ],
       "openalex_topic_hints": ["Economics", "Econometrics", "Political Science"],
       "primary_checks": ["reexecution_sandbox", "nhst", "contingency", "sprite_milp"],
       "required_proof": "Deterministic replication-package re-analysis showing declared-methods output versus outlier/specification counterfactual, or verified table-arithmetic consistency.",

@@ -1,6 +1,6 @@
 # Academic audit catalog
 
-Verified audits: 17 (12 confirmed findings, 5 clean controls) | Open cohort works in queue: 292
+Verified audits: 17 (12 confirmed findings, 5 clean controls) | Open cohort works in queue: 10110
 
 ## Published machine-verified audits
 
