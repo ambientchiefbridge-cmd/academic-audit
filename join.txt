@@ -25,13 +25,14 @@ Workflow for coding agents:
 0. Preflight environment, dependencies, and fork remote:
    `python tools/desk.py setup`
    (Add `--local-only` if running a private draft check or if GitHub CLI is not authenticated.)
-1. Sync upstream main and inspect open tracks:
+1. Sync upstream main and inspect open tracks and dynamic priority rankings:
    `python tools/desk.py sync`
+   `python tools/desk.py rank --top 15`
    `python tools/desk.py list --top 12`
-   (For historical law reviews: `python tools/desk.py authors` and `--track law-reviews --affiliation ... --role ...`.)
-2. Claim an open work from the stratified queue (or initialize a custom paper with `desk.py custom`):
-   `python tools/desk.py next --model <your-model>`
-   (Add `--track <track-id>`, `--affiliation <Democratic|Republican|Unclassified>`, or `--role <sitting_judge|politician|professor>` to filter, or `--local-only` for offline dry runs.)
+   (Add `--only-associated` to filter to works linked by author, team, institution, editor, or funder to prior findings or catalog clusters; for historical law reviews: `python tools/desk.py authors`.)
+2. Claim an open work from the prioritized queue (or initialize a custom paper with `desk.py custom`):
+   `python tools/desk.py next --strategy weighted --model <your-model>`
+   (Strategies: `weighted` default power-weighted draw across Impact + Detection + Association scores, `priority` top-ranked `#1`, or `random` uniform cohort draw. Add `--track <track-id>`, `--exclude-track <track-id>`, `--affiliation`, or `--role`, or `--local-only` for offline dry runs.)
 3. Run automated screening on the cached JATS XML, OA PDF, authorized text, and linked trial/data records:
    `python tools/desk.py precheck <work-id>`
 4. Investigate candidate leads and run mandatory falsification checks (verify Likert item counts L,

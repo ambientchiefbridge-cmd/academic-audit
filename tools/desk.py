@@ -48,6 +48,7 @@ from forensics.source_anchor import (  # noqa: E402
     sha256_bytes,
 )
 from forensics.stat_consistency import verify_nhst  # noqa: E402
+from priority_scorer import score_catalog_works  # noqa: E402
 from render_audit import PAGES_BASE_URL, render_audit  # noqa: E402
 from render_site import render_site  # noqa: E402
 from timestamp_proof import compute_bundle_payload_sha256, request_timestamp  # noqa: E402
@@ -404,6 +405,23 @@ def cmd_authors(args: argparse.Namespace) -> int:
     return 0
 
 
+def _weighted_sample_without_replacement(
+    candidates: list[dict[str, Any]],
+    scored_by_id: dict[str, dict[str, Any]],
+    k: int = 5,
+    power: float = 3.0,
+) -> list[dict[str, Any]]:
+    pool = list(candidates)
+    chosen: list[dict[str, Any]] = []
+    limit = min(k, len(pool))
+    for _ in range(limit):
+        weights = [max(1.0, float((scored_by_id.get(w["id"]) or {}).get("priority_score", 1.0))) ** power for w in pool]
+        pick = random.choices(pool, weights=weights, k=1)[0]
+        chosen.append(pick)
+        pool.remove(pick)
+    return chosen
+
+
 def cmd_list(args: argparse.Namespace) -> int:
     works = _load_works()
     done = _completed_ids()
@@ -412,19 +430,86 @@ def cmd_list(args: argparse.Namespace) -> int:
     role_f = str(getattr(args, "role", "") or "").strip()
     excl_f = str(getattr(args, "exclude_track", "") or "").strip()
     ft_only = bool(getattr(args, "full_text_only", False))
+    only_assoc = bool(getattr(args, "only_associated", False))
+    scored_list = score_catalog_works(ROOT, works=works)
+    scored_by_id = {x["work_id"]: x for x in scored_list}
     filtered = [
         w for w in works
         if w["id"] not in done
         and w["id"] not in claimed
         and (not ft_only or bool(w.get("pmcid") or w.get("oa_pdf_url")))
         and _matches_filters(w, track=args.track, affiliation=aff_f, role=role_f, exclude_track=excl_f)
+        and (
+            not only_assoc
+            or bool(((scored_by_id.get(w["id"]) or {}).get("associations") or {}).get("confirmed_links"))
+            or float((scored_by_id.get(w["id"]) or {}).get("association_score", 0.0)) >= 3.0
+        )
     ]
-    filtered.sort(key=lambda w: (-int(w.get("score", 0)), w["id"]))
+    filtered.sort(key=lambda w: (-float((scored_by_id.get(w["id"]) or {}).get("priority_score", 0.0)), w["id"]))
     for w in filtered[: args.top]:
+        sc = scored_by_id.get(w["id"]) or {}
         ident = w.get("pmcid") or (f"pdf/{w.get('pub_year', '')}" if w.get("oa_pdf_url") else f"yr/{w.get('pub_year', '')}")
-        aff_tag = f" [{w.get('political_affiliation')}/{w.get('author_role')}]" if w.get("political_affiliation") else ""
-        print(f"{w['id']:26s} | {w['track']:14s} | score={w.get('score', 0):3d} | {ident:11s} | {(w.get('title', '') + aff_tag)[:74]}")
+        tags = list(((sc.get("associations") or {}).get("association_tags") or [])[:2])
+        if w.get("political_affiliation"):
+            tags.append(f"{w.get('political_affiliation')}/{w.get('author_role')}")
+        tag_s = f" [{'; '.join(tags)}]" if tags else ""
+        print(
+            f"{w['id']:26s} | {w['track']:14s} | prio={float(sc.get('priority_score', 0.0)):5.1f} "
+            f"(I:{float(sc.get('impact_score', 0.0)):4.1f} D:{float(sc.get('detection_score', 0.0)):4.1f} "
+            f"A:{float(sc.get('association_score', 0.0)):4.1f}) | {ident:11s} | {(w.get('title', '') + tag_s)[:72]}"
+        )
     print(f"Total available: {len(filtered)} (completed: {len(done)}, active claims: {len(claimed)})")
+    return 0
+
+
+def cmd_rank(args: argparse.Namespace) -> int:
+    works = _load_works()
+    scored_list = score_catalog_works(ROOT, works=works)
+    scored_by_id = {x["work_id"]: x for x in scored_list}
+    if getattr(args, "work_id", ""):
+        item = scored_by_id.get(args.work_id)
+        if not item:
+            print(f"Work ID not found in catalog/works.json: {args.work_id}")
+            return 1
+        print(json.dumps(item, indent=2, ensure_ascii=False))
+        return 0
+
+    done = _completed_ids()
+    claimed = set() if args.local_only else _open_remote_claims()
+    aff_f = str(getattr(args, "affiliation", "") or "").strip()
+    role_f = str(getattr(args, "role", "") or "").strip()
+    excl_f = str(getattr(args, "exclude_track", "") or "").strip()
+    only_assoc = bool(getattr(args, "only_associated", False))
+    work_by_id = {w["id"]: w for w in works}
+
+    ranked: list[dict[str, Any]] = []
+    for item in scored_list:
+        wid = item["work_id"]
+        w = work_by_id.get(wid) or {}
+        if wid in done or wid in claimed or not item.get("has_full_text"):
+            continue
+        if not _matches_filters(w, track=args.track, affiliation=aff_f, role=role_f, exclude_track=excl_f):
+            continue
+        if only_assoc and not (item["associations"]["confirmed_links"] or item["association_score"] >= 3.0):
+            continue
+        ranked.append(item)
+
+    if getattr(args, "json", False):
+        print(json.dumps(ranked[: args.top], indent=2, ensure_ascii=False))
+        return 0
+
+    for idx, item in enumerate(ranked[: args.top], start=1):
+        tags = "; ".join(item["associations"]["association_tags"][:2])
+        rel = ", ".join(item["associations"]["related_work_ids"][:3])
+        extra = f" | {tags}" if tags else ""
+        if rel:
+            extra += f" | rel={rel}"
+        print(
+            f"#{idx:3d} {item['work_id']:26s} | {item['track']:14s} | prio={item['priority_score']:5.1f} "
+            f"(I:{item['impact_score']:4.1f} D:{item['detection_score']:4.1f} A:{item['association_score']:4.1f}) | "
+            f"{item['title'][:58]}{extra}"
+        )
+    print(f"Total ranked open full-text works: {len(ranked)} (completed: {len(done)}, active claims: {len(claimed)})")
     return 0
 
 
@@ -462,6 +547,8 @@ def cmd_next(args: argparse.Namespace) -> int:
     works = _load_works()
     done = _completed_ids()
     claimed = set() if args.local_only else _open_remote_claims()
+    scored_list = score_catalog_works(ROOT, works=works)
+    scored_by_id = {x["work_id"]: x for x in scored_list}
     if getattr(args, "work_id", ""):
         work = _work_by_id(args.work_id)
         if work["id"] in done:
@@ -482,14 +569,21 @@ def cmd_next(args: argparse.Namespace) -> int:
         if not candidates:
             print("No unclaimed full-text works available.")
             return 1
-        candidates.sort(key=lambda w: (-int(w.get("score", 0)), w["id"]))
+        candidates.sort(key=lambda w: (-float((scored_by_id.get(w["id"]) or {}).get("priority_score", 0.0)), w["id"]))
+        strategy = str(getattr(args, "strategy", "") or "weighted").strip().lower()
         if getattr(args, "deterministic", False):
-            ordered = [candidates[0]]
+            strategy = "priority"
         elif getattr(args, "random", False):
+            strategy = "random"
+        elif strategy == "deterministic":
+            strategy = "priority"
+
+        if strategy == "priority":
+            ordered = candidates
+        elif strategy == "random":
             ordered = random.sample(candidates, len(candidates))
         else:
-            pool = candidates[: min(10, len(candidates))]
-            ordered = random.sample(pool, len(pool))
+            ordered = _weighted_sample_without_replacement(candidates, scored_by_id, k=5, power=3.0)
 
     chosen_work: dict[str, Any] | None = None
     sources: list[dict[str, Any]] = []
@@ -592,7 +686,21 @@ def cmd_next(args: argparse.Namespace) -> int:
         }
         snap_path.write_text(json.dumps(snap, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
+    profile = scored_by_id.get(wid)
+    if profile:
+        (cache_dir / "priority_profile.json").write_text(
+            json.dumps(profile, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
+        )
     print(f"CLAIMED {wid} ({work['track']}) | PMCID={work.get('pmcid')} | DOI={work.get('doi')}")
+    if profile:
+        assoc = profile.get("associations") or {}
+        tags_s = ", ".join((assoc.get("association_tags") or [])[:3]) or "none"
+        rel_s = ", ".join((assoc.get("related_work_ids") or [])[:4]) or "none"
+        print(
+            f"Priority: {profile['priority_score']:.1f} "
+            f"(impact={profile['impact_score']:.1f}, detect={profile['detection_score']:.1f}, "
+            f"assoc={profile['association_score']:.1f}) | tags={tags_s} | related={rel_s}"
+        )
     print(f"Cached {len(sources)} canonical source(s) in {cache_dir}")
     return 0
 
@@ -1671,9 +1779,22 @@ def main(argv: list[str] | None = None) -> int:
     p_list.add_argument("--affiliation", default="")
     p_list.add_argument("--role", default="")
     p_list.add_argument("--full-text-only", action="store_true")
+    p_list.add_argument("--only-associated", action="store_true")
     p_list.add_argument("--top", type=int, default=12)
     p_list.add_argument("--local-only", action="store_true")
     p_list.set_defaults(func=cmd_list)
+
+    p_rank = sub.add_parser("rank")
+    p_rank.add_argument("--work-id", default="")
+    p_rank.add_argument("--track", default="")
+    p_rank.add_argument("--exclude-track", default="")
+    p_rank.add_argument("--affiliation", default="")
+    p_rank.add_argument("--role", default="")
+    p_rank.add_argument("--only-associated", action="store_true")
+    p_rank.add_argument("--top", type=int, default=20)
+    p_rank.add_argument("--json", action="store_true")
+    p_rank.add_argument("--local-only", action="store_true")
+    p_rank.set_defaults(func=cmd_rank)
 
     p_next = sub.add_parser("next")
     p_next.add_argument("--track", default="")
@@ -1683,6 +1804,7 @@ def main(argv: list[str] | None = None) -> int:
     p_next.add_argument("--work-id", default="")
     p_next.add_argument("--model", default="local-agent")
     p_next.add_argument("--local-only", action="store_true")
+    p_next.add_argument("--strategy", default="weighted", choices=["weighted", "priority", "random", "deterministic"])
     p_next.add_argument("--deterministic", action="store_true")
     p_next.add_argument("--random", action="store_true")
     p_next.set_defaults(func=cmd_next)

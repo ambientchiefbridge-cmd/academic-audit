@@ -23,6 +23,7 @@ TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
+from priority_scorer import score_catalog_works  # noqa: E402
 from render_social_cards import render_audit_social_card, render_site_social_cards  # noqa: E402
 
 
@@ -226,6 +227,7 @@ def _base_html(
         extra_head = f"{extra_head}\n{default_social}".strip() if extra_head else default_social
     nav_links = [
         ("index.html", "Overview"),
+        ("queue/index.html", "Priority Queue"),
         ("journals/index.html", "Journals"),
         ("subfields/index.html", "Subfields"),
         ("institutions/index.html", "Institutions"),
@@ -320,7 +322,8 @@ footer a {{ color: var(--blue); text-decoration: none; }}
   <a href="{prefix}data/by_model.csv">by_model.csv</a>,
   <a href="{prefix}data/by_author_orcid.csv">by_author_orcid.csv</a>,
   <a href="{prefix}data/by_editor.csv">by_editor.csv</a>,
-  <a href="{prefix}data/law_review_authors.csv">law_review_authors.csv</a>.
+  <a href="{prefix}data/law_review_authors.csv">law_review_authors.csv</a>,
+  <a href="{prefix}data/priority_queue.csv">priority_queue.csv</a>.
   Agent files: <a href="{prefix}join.txt">join.txt</a>, <a href="{prefix}llms.txt">llms.txt</a>.
 </footer>
 <script>
@@ -557,11 +560,58 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     ]
     _write_csv(data_dir / "law_review_authors.csv", roster_fields, roster_csv_rows)
 
+    # 2b. Dynamic priority queue & association graph (top 1,000 open full-text works)
+    scored_catalog = score_catalog_works(root, works=works, audits=records, check_local_precheck=False)
+    ranked_open_ft = [x for x in scored_catalog if x["work_id"] not in done_ids and x["has_full_text"]]
+    prio_csv_rows: list[dict[str, Any]] = []
+    for rnk, item in enumerate(ranked_open_ft[:1000], start=1):
+        assoc = item["associations"]
+        cl_str = "; ".join(
+            f"{c['relation']}:{c['entity']}->{c['audited_work_id']}"
+            for c in assoc["confirmed_links"][:4]
+        )
+        prio_csv_rows.append(
+            {
+                "rank": rnk,
+                "work_id": item["work_id"],
+                "track": item["track"],
+                "priority_score": item["priority_score"],
+                "impact_score": item["impact_score"],
+                "detection_score": item["detection_score"],
+                "association_score": item["association_score"],
+                "association_tags": "; ".join(assoc["association_tags"]),
+                "related_work_ids": "; ".join(assoc["related_work_ids"]),
+                "confirmed_finding_links": cl_str,
+                "cited_by_count": item["cited_by_count"],
+                "pub_year": item["pub_year"],
+                "journal_name": item["journal_name"],
+                "title": item["title"],
+            }
+        )
+    prio_fields = [
+        "rank",
+        "work_id",
+        "track",
+        "priority_score",
+        "impact_score",
+        "detection_score",
+        "association_score",
+        "association_tags",
+        "related_work_ids",
+        "confirmed_finding_links",
+        "cited_by_count",
+        "pub_year",
+        "journal_name",
+        "title",
+    ]
+    _write_csv(data_dir / "priority_queue.csv", prio_fields, prio_csv_rows)
+
     # 3. CATALOG.md
     total_n = len(records)
     finding_n = sum(1 for r in records if r["effective_verdict"] == "FINDING_CONFIRMED")
     clean_n = sum(1 for r in records if r["effective_verdict"] == "REPRODUCED_CLEAN")
     open_backlog = [w for w in works if w["id"] not in done_ids]
+    work_by_id_map = {w["id"]: w for w in works}
 
     cat_lines = [
         "# Academic audit catalog",
@@ -587,16 +637,20 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     cat_lines.extend(
         [
             "",
-            "## Open stratified cohort backlog",
+            "## Top priority open full-text audit queue",
             "",
-            "| Work ID | Track | Score | PMCID | Journal | Title |",
-            "| --- | --- | --- | --- | --- | --- |",
+            "| Rank | Work ID | Track | Priority (I / D / A) | PMCID / Source | Associations | Title |",
+            "| --- | --- | --- | --- | --- | --- | --- |",
         ]
     )
-    for w in open_backlog[:60]:
+    for rnk, item in enumerate(ranked_open_ft[:60], start=1):
+        w_obj = work_by_id_map.get(item["work_id"]) or {}
+        src_tok = w_obj.get("pmcid") or (f"pdf/{w_obj.get('pub_year', '')}" if w_obj.get("oa_pdf_url") else "")
+        tags_s = ", ".join(item["associations"]["association_tags"][:2]).replace("|", " ")
         cat_lines.append(
-            f"| `{w['id']}` | `{w['track']}` | {w.get('score', 0)} | `{w.get('pmcid', '')}` | "
-            f"{str(w.get('journal_name', '')).replace('|', ' ')} | {str(w.get('title', '')).replace('|', ' ')[:95]} |"
+            f"| {rnk} | `{item['work_id']}` | `{item['track']}` | "
+            f"{item['priority_score']:.1f} ({item['impact_score']:.1f}/{item['detection_score']:.1f}/{item['association_score']:.1f}) | "
+            f"`{src_tok}` | {tags_s} | {item['title'].replace('|', ' ')[:90]} |"
         )
     (root / "CATALOG.md").write_text("\n".join(cat_lines) + "\n", encoding="utf-8", newline="\n")
 
@@ -1125,6 +1179,96 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     (docs_dir / "roster").mkdir(parents=True, exist_ok=True)
     (docs_dir / "roster" / "index.html").write_text(_base_html("Law Review Roster", "Law Review Roster", roster_body, depth=1), encoding="utf-8", newline="\n")
 
+    # Priority Queue & Association Graph page
+    queue_tracks = sorted({x["track"] for x in ranked_open_ft if x["track"]})
+    q_track_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in queue_tracks)
+    q_trs: list[str] = []
+    for rnk, item in enumerate(ranked_open_ft[:250], start=1):
+        assoc = item["associations"]
+        has_finding_link = "1" if assoc["confirmed_links"] else "0"
+        has_cluster = "1" if (assoc["related_catalog_counts"]["same_team"] or assoc["related_catalog_counts"]["same_author"]) else "0"
+        link_bits: list[str] = []
+        for cl in assoc["confirmed_links"][:3]:
+            aw = html.escape(cl["audited_work_id"])
+            link_bits.append(
+                f'<code>{html.escape(cl["relation"])}</code>: {html.escape(cl["entity"])} '
+                f'(<a href="../audits/{aw}/index.html"><code>{aw}</code></a>)'
+            )
+        if assoc["related_work_ids"]:
+            sibs = ", ".join(f"<code>{html.escape(s)}</code>" for s in assoc["related_work_ids"][:4])
+            link_bits.append(f"Related queued: {sibs}")
+        assoc_html = "<br>".join(link_bits) if link_bits else "<span style='color:#666;'>Unlinked</span>"
+        q_trs.append(
+            f'<tr data-track="{html.escape(item["track"])}" data-finding="{has_finding_link}" data-cluster="{has_cluster}">'
+            f"<td>{rnk}</td>"
+            f'<td><code>{html.escape(item["work_id"])}</code></td>'
+            f'<td><code>{html.escape(item["track"])}</code></td>'
+            f'<td><code>{item["priority_score"]:.1f}</code><br><span style="font-size:11.5px;color:#52606d;">I:{item["impact_score"]:.1f} D:{item["detection_score"]:.1f} A:{item["association_score"]:.1f}</span></td>'
+            f"<td>{assoc_html}</td>"
+            f'<td>{html.escape(item["journal_name"])} ({item["pub_year"]}, {item["cited_by_count"]} cites)</td>'
+            f'<td>{html.escape(item["title"])}</td>'
+            f"</tr>"
+        )
+    queue_body = f"""<h1>Audit priority queue and entity association graph</h1>
+<div class="note">
+  Every open full-text work in the {len(ranked_open_ft):,}-paper queue is dynamically scored from 0 to 100 across three factual pillars without altering <code>catalog/works.json</code>:
+  Impact and importance (0&ndash;30: age-normalized citation velocity, total citations, venue tier, public-office authority),
+  Detection surface (0&ndash;35: empirical trial, statistical table, regression, ML, and COI checkability plus Empirical Bayes venue base-rate), and
+  Relatedness and association risk (0&ndash;35: shared co-author team, author, handling editor, funder, institution, or venue links with prior confirmed findings, dampened by clean controls, plus multi-paper catalog clusters).
+  A high priority score reflects audit value, checkability, and shared metadata links; it is not a finding or presumption of error.
+  Download top 1,000 ranked works: <a href="../data/priority_queue.csv">priority_queue.csv</a>.
+</div>
+<div class="filter-bar">
+  <label for="q-track">Track:
+    <select id="q-track"><option value="">All tracks</option>{q_track_opts}</select>
+  </label>
+  <label for="q-assoc">Association filter:
+    <select id="q-assoc">
+      <option value="">All top 250 works</option>
+      <option value="finding">Linked to prior confirmed finding</option>
+      <option value="cluster">Multi-paper author or team cluster</option>
+    </select>
+  </label>
+  <label for="q-search">Search:
+    <input id="q-search" type="search" placeholder="Work ID, author, journal, or title...">
+  </label>
+  <span id="q-summary" style="color:#52606d;"></span>
+</div>
+<table id="queue-table">
+  <thead><tr><th>#</th><th>Work ID</th><th>Track</th><th>Priority (I/D/A)</th><th>Associations and related works</th><th>Venue (Year, Cites)</th><th>Title</th></tr></thead>
+  <tbody>{''.join(q_trs) if q_trs else '<tr><td colspan="7">No open full-text works queued.</td></tr>'}</tbody>
+</table>
+<script>
+(function() {{
+  var tSel = document.getElementById('q-track');
+  var aSel = document.getElementById('q-assoc');
+  var qInp = document.getElementById('q-search');
+  var sum = document.getElementById('q-summary');
+  function apply() {{
+    var t = tSel.value, a = aSel.value, q = (qInp.value || '').toLowerCase().trim();
+    var rows = document.querySelectorAll('#queue-table tbody tr[data-track]');
+    var shown = 0;
+    for (var i = 0; i < rows.length; i++) {{
+      var r = rows[i];
+      var okT = !t || r.getAttribute('data-track') === t;
+      var okA = !a || (a === 'finding' ? r.getAttribute('data-finding') === '1' : r.getAttribute('data-cluster') === '1');
+      var okQ = !q || r.textContent.toLowerCase().indexOf(q) !== -1;
+      var vis = okT && okA && okQ;
+      r.style.display = vis ? '' : 'none';
+      if (vis) shown++;
+    }}
+    sum.textContent = 'Showing ' + shown + ' queued work(s).';
+  }}
+  tSel.addEventListener('change', apply);
+  aSel.addEventListener('change', apply);
+  qInp.addEventListener('input', apply);
+  apply();
+}})();
+</script>
+"""
+    (docs_dir / "queue").mkdir(parents=True, exist_ok=True)
+    (docs_dir / "queue" / "index.html").write_text(_base_html("Priority Queue", "Priority Queue", queue_body, depth=1), encoding="utf-8", newline="\n")
+
     assets_dir = docs_dir / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
     help_cta_svg = (
@@ -1159,6 +1303,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     # 5. Sitemap and Atom feed
     urls = [
         f"{PAGES_BASE_URL}/",
+        f"{PAGES_BASE_URL}/queue/",
         f"{PAGES_BASE_URL}/help/",
         f"{PAGES_BASE_URL}/donate/",
         f"{PAGES_BASE_URL}/contributors/",
