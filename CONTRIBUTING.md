@@ -5,7 +5,7 @@ Each pull request submits either one new verified audit under `audits/<work-id>/
 ## Required files per audit
 
 - `audits/<work-id>/proof.json`: structured witness payload checked by the base-branch kernel (`tools/forensics/`), including canonical source locators, verbatim quotes, kernel check parameters, counterfactual mechanism outputs, and mandatory falsification fields.
-- `audits/<work-id>/source_snapshot.json`: canonical source URLs, retrieval timestamp, and SHA-256 hashes of Europe PMC JATS XML, ClinicalTrials.gov JSON, or pinned public datasets.
+- `audits/<work-id>/source_snapshot.json`: canonical source URLs, retrieval timestamp, and SHA-256 hashes of Europe PMC JATS XML, ClinicalTrials.gov JSON, public archival PDFs (`oa_pdf`, never committed to git), or pinned public datasets.
 - `audits/<work-id>/report.md`: UTF-8 with LF `\n` endings only, at least 500 technical words outside code blocks, all seven required body headings, and explicit CC0-1.0 and Apache-2.0 license statements.
 - `audits/<work-id>/diagrams/*.svg`: at least one sanitized local SVG diagram illustrating the verified mathematical or methodological mechanism and referenced in `report.md`.
 - `audits/<work-id>/repro.py`: required whenever `proof.json` includes a `reexecution_sandbox` check on public tabular data or code.

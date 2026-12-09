@@ -109,6 +109,80 @@ class TestSiteAndActorRollups(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_law_review_roster_csv_and_filterable_html(self) -> None:
+        tmp = Path(tempfile.mkdtemp(prefix="aca-roster-test-"))
+        try:
+            (tmp / "catalog").mkdir(parents=True, exist_ok=True)
+            (tmp / "catalog" / "law_review_authors.json").write_text(
+                json.dumps(
+                    {
+                        "schema": "academic-audit-law-review-authors.v1",
+                        "cutoff_max_pub_year": 2015,
+                        "authors": [
+                            {
+                                "author_id": "judge-alpha",
+                                "name": "Alice Judge",
+                                "role": "sitting_judge",
+                                "current_position": "Circuit Judge, US Court of Appeals",
+                                "institution": "US Court of Appeals",
+                                "political_affiliation": "Republican",
+                                "affiliation_basis": "Appointed by Republican President (FJC record)",
+                            },
+                            {
+                                "author_id": "sen-beta",
+                                "name": "Bob Senator",
+                                "role": "politician",
+                                "current_position": "US Senator",
+                                "institution": "United States Senate",
+                                "political_affiliation": "Democratic",
+                                "affiliation_basis": "Elected US Senator, Democratic Party",
+                            },
+                        ],
+                    }
+                ) + "\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            (tmp / "catalog" / "works.json").write_text(
+                json.dumps(
+                    {
+                        "works": [
+                            {
+                                "id": "lawr-judge-2009-abc123",
+                                "track": "law-reviews",
+                                "roster_author_id": "judge-alpha",
+                                "roster_author_name": "Alice Judge",
+                                "author_role": "sitting_judge",
+                                "political_affiliation": "Republican",
+                                "pub_year": 2009,
+                                "journal_name": "Minnesota Law Review",
+                                "title": "Historical Separation Analysis",
+                                "oa_pdf_url": "https://web.archive.org/web/20240101000000id_/https://example.edu/paper.pdf",
+                            }
+                        ]
+                    }
+                ) + "\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            render_site(tmp, min_actor_papers=5)
+            csv_path = tmp / "docs" / "data" / "law_review_authors.csv"
+            self.assertTrue(csv_path.is_file())
+            with csv_path.open("r", encoding="utf-8") as fh:
+                rows = list(csv.DictReader(fh))
+            self.assertEqual(len(rows), 2)
+            by_id = {r["author_id"]: r for r in rows}
+            self.assertEqual(by_id["judge-alpha"]["cataloged_pre2016_articles"], "1")
+            self.assertEqual(by_id["judge-alpha"]["pdf_verified_articles"], "1")
+
+            roster_html = (tmp / "docs" / "roster" / "index.html").read_text(encoding="utf-8")
+            self.assertIn('id="filter-affiliation"', roster_html)
+            self.assertIn('id="filter-role"', roster_html)
+            self.assertIn("Appointed by Republican President (FJC record)", roster_html)
+            self.assertIn("Historical Separation Analysis", roster_html)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
 
 if __name__ == "__main__":
     unittest.main()

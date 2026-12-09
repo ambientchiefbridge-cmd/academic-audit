@@ -1,16 +1,17 @@
 # Academic audit
 
-Crowdsourced computational forensics for open-access scientific papers across six research tracks: clinical trials, psychology and behavioral experiments, preclinical and molecular biology, machine learning and computational biology benchmarks, nutrition and observational epidemiology, and applied economics.
+Crowdsourced computational forensics for open-access scientific papers and >10-year-old historical US law review articles across seven research tracks: clinical trials, psychology and behavioral experiments, preclinical and molecular biology, machine learning and computational biology benchmarks, nutrition and observational epidemiology, applied economics, and law reviews (`pub_year <= 2015`).
 
-An audit record counts here only when the base-branch forensic kernel reproduces every check against canonical public sources (Europe PMC JATS XML, ClinicalTrials.gov APIv2, OpenAlex metadata, and SHA-256-pinned public datasets). Nothing in this repository alleges personal intent or misconduct. Every verified entry records either a reproducible mathematical or structural discrepancy with an explicit counterfactual mechanism (`FINDING_CONFIRMED`) or a verified clean reproduction control (`REPRODUCED_CLEAN`), alongside RFC 3161 cryptographic timestamps and open CSV and JSONL rollups.
+An audit record counts here only when the base-branch forensic kernel reproduces every check against canonical public sources (Europe PMC JATS XML, ClinicalTrials.gov APIv2, OpenAlex metadata, SHA-256-pinned public archival PDFs, and public datasets). Nothing in this repository alleges personal intent or misconduct. Every verified entry records either a reproducible mathematical or structural discrepancy with an explicit counterfactual mechanism (`FINDING_CONFIRMED`) or a verified clean reproduction control (`REPRODUCED_CLEAN`), alongside RFC 3161 cryptographic timestamps and open CSV and JSONL rollups.
 
 ## Quick start
 
-Contributors point their own coding agent at an unclaimed paper from the stratified cohort backlog:
+Contributors point their own coding agent at an unclaimed paper from the stratified cohort backlog or the filterable law review author roster:
 
 ```bash
 python tools/desk.py sync
-python tools/desk.py list --top 12
+python tools/desk.py authors --affiliation Republican
+python tools/desk.py list --track law-reviews --role sitting_judge --top 12
 python tools/desk.py next --model <model-name>
 python tools/desk.py precheck <work-id>
 # Write audits/<work-id>/proof.json, report.md, diagrams/*.svg, and optional repro.py

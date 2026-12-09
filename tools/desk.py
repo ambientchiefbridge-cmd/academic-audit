@@ -32,8 +32,10 @@ if str(TOOLS_DIR) not in sys.path:
 
 from forensics.source_anchor import (  # noqa: E402
     extract_jats_editorial_metadata,
+    extract_pdf_pages_text,
     fetch_clinicaltrials_study,
     fetch_jats_xml,
+    fetch_oa_pdf,
     fetch_openalex_work,
 )
 from forensics.stat_consistency import verify_nhst  # noqa: E402
@@ -153,17 +155,80 @@ def cmd_sync(args: argparse.Namespace) -> int:
     return 0
 
 
+def _load_law_review_authors() -> list[dict[str, Any]]:
+    path = ROOT / "catalog" / "law_review_authors.json"
+    if not path.is_file():
+        return []
+    return list(json.loads(path.read_text(encoding="utf-8")).get("authors") or [])
+
+
+def _matches_filters(work: dict[str, Any], track: str = "", affiliation: str = "", role: str = "") -> bool:
+    if track and str(work.get("track") or "").lower() != track.lower():
+        return False
+    if affiliation and str(work.get("political_affiliation") or "").lower() != affiliation.lower():
+        return False
+    if role and str(work.get("author_role") or "").lower() != role.lower():
+        return False
+    return True
+
+
+def cmd_authors(args: argparse.Namespace) -> int:
+    authors = _load_law_review_authors()
+    works = [w for w in _load_works() if w.get("track") == "law-reviews"]
+    by_author_total: dict[str, int] = {}
+    by_author_pdf: dict[str, int] = {}
+    for w in works:
+        aid = str(w.get("roster_author_id") or "")
+        if not aid:
+            continue
+        by_author_total[aid] = by_author_total.get(aid, 0) + 1
+        if w.get("oa_pdf_url"):
+            by_author_pdf[aid] = by_author_pdf.get(aid, 0) + 1
+
+    aff_f = str(getattr(args, "affiliation", "") or "").strip().lower()
+    role_f = str(getattr(args, "role", "") or "").strip().lower()
+    filtered = [
+        a for a in authors
+        if (not aff_f or str(a.get("political_affiliation") or "").lower() == aff_f)
+        and (not role_f or str(a.get("role") or "").lower() == role_f)
+    ]
+    print(f"{'AUTHOR_ID':20s} | {'NAME':22s} | {'ROLE':13s} | {'AFFILIATION':12s} | {'<=2015':6s} | {'PDF':3s} | BASIS")
+    print("-" * 124)
+    for a in filtered:
+        aid = str(a.get("author_id") or "")
+        print(
+            f"{aid:20s} | {str(a.get('name') or '')[:22]:22s} | {str(a.get('role') or ''):13s} | "
+            f"{str(a.get('political_affiliation') or ''):12s} | {by_author_total.get(aid, 0):6d} | "
+            f"{by_author_pdf.get(aid, 0):3d} | {str(a.get('affiliation_basis') or '')[:58]}"
+        )
+    aff_counts: dict[str, int] = {}
+    role_counts: dict[str, int] = {}
+    for a in filtered:
+        af = str(a.get("political_affiliation") or "Unknown")
+        rl = str(a.get("role") or "unknown")
+        aff_counts[af] = aff_counts.get(af, 0) + 1
+        role_counts[rl] = role_counts.get(rl, 0) + 1
+    print(f"Total authors shown: {len(filtered)} | By affiliation: {aff_counts} | By role: {role_counts}")
+    return 0
+
+
 def cmd_list(args: argparse.Namespace) -> int:
     works = _load_works()
     done = _completed_ids()
     claimed = set() if args.local_only else _open_remote_claims()
+    aff_f = str(getattr(args, "affiliation", "") or "").strip()
+    role_f = str(getattr(args, "role", "") or "").strip()
     filtered = [
         w for w in works
-        if w["id"] not in done and w["id"] not in claimed and (not args.track or w["track"] == args.track)
+        if w["id"] not in done
+        and w["id"] not in claimed
+        and _matches_filters(w, track=args.track, affiliation=aff_f, role=role_f)
     ]
     filtered.sort(key=lambda w: (-int(w.get("score", 0)), w["id"]))
     for w in filtered[: args.top]:
-        print(f"{w['id']:22s} | {w['track']:16s} | score={w.get('score', 0):3d} | {w.get('pmcid', ''):11s} | {w.get('title', '')[:70]}")
+        ident = w.get("pmcid") or (f"pdf/{w.get('pub_year', '')}" if w.get("oa_pdf_url") else f"yr/{w.get('pub_year', '')}")
+        aff_tag = f" [{w.get('political_affiliation')}/{w.get('author_role')}]" if w.get("political_affiliation") else ""
+        print(f"{w['id']:26s} | {w['track']:14s} | score={w.get('score', 0):3d} | {ident:11s} | {(w.get('title', '') + aff_tag)[:74]}")
     print(f"Total available: {len(filtered)} (completed: {len(done)}, active claims: {len(claimed)})")
     return 0
 
@@ -186,9 +251,13 @@ def cmd_next(args: argparse.Namespace) -> int:
             print(f"Work {work['id']} is already audited.")
             return 1
     else:
+        aff_f = str(getattr(args, "affiliation", "") or "").strip()
+        role_f = str(getattr(args, "role", "") or "").strip()
         candidates = [
             w for w in works
-            if w["id"] not in done and w["id"] not in claimed and (not args.track or w["track"] == args.track)
+            if w["id"] not in done
+            and w["id"] not in claimed
+            and _matches_filters(w, track=args.track, affiliation=aff_f, role=role_f)
         ]
         if not candidates:
             print("No unclaimed works available.")
@@ -231,6 +300,23 @@ def cmd_next(args: argparse.Namespace) -> int:
         (cache_dir / "jats_editorial_meta.json").write_text(
             json.dumps(jats_meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
         )
+    elif work.get("oa_pdf_url"):
+        mirrors = [work["original_pdf_url"]] if work.get("original_pdf_url") and work["original_pdf_url"] != work["oa_pdf_url"] else []
+        _, _, pdf_sha, used_url = fetch_oa_pdf(
+            work["oa_pdf_url"],
+            cache_dir=cache_dir,
+            source_id=f"pdf_{wid}",
+            mirror_urls=mirrors,
+        )
+        src_entry: dict[str, Any] = {
+            "id": f"pdf_{wid}",
+            "kind": "oa_pdf",
+            "url": used_url,
+            "sha256": pdf_sha,
+        }
+        if mirrors:
+            src_entry["mirror_urls"] = mirrors
+        sources.append(src_entry)
 
     if not args.local_only:
         _gh(
@@ -263,14 +349,54 @@ def cmd_precheck(args: argparse.Namespace) -> int:
     wid = args.work_id
     cache_dir = STATE_DIR / "cache" / wid
     xml_files = sorted(cache_dir.glob("*_fullText.xml"))
-    if not xml_files:
+    pdf_files = sorted(cache_dir.glob("*.pdf"))
+    if not xml_files and not pdf_files:
         work = _work_by_id(wid)
         if work.get("pmcid"):
             _, xml_path, _, _ = fetch_jats_xml(work["pmcid"], cache_dir)
             xml_files = [xml_path]
+        elif work.get("oa_pdf_url"):
+            mirrors = [work["original_pdf_url"]] if work.get("original_pdf_url") and work["original_pdf_url"] != work["oa_pdf_url"] else []
+            _, pdf_path, _, _ = fetch_oa_pdf(work["oa_pdf_url"], cache_dir, source_id=f"pdf_{wid}", mirror_urls=mirrors)
+            pdf_files = [pdf_path]
         else:
-            print(f"No JATS XML found for {wid}")
+            print(f"No JATS XML or OA PDF found for {wid}")
             return 1
+
+    if not xml_files and pdf_files:
+        pdf_bytes = pdf_files[0].read_bytes()
+        pages = extract_pdf_pages_text(pdf_bytes)
+        full_text = " ".join(pages)
+        words = re.findall(r"[A-Za-z0-9']+", full_text)
+        quoted_spans = re.findall(r'"[^"]{25,400}"', full_text)
+        candidates: list[dict[str, Any]] = []
+        for idx, ptxt in enumerate(pages, start=1):
+            sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", ptxt) if len(s.split()) >= 22]
+            for s in sents:
+                if '"' in s or "U.S.C." in s or "F.2d" in s or "F.3d" in s:
+                    continue
+                candidates.append({"page": idx, "word_count": len(s.split()), "excerpt": s[:240]})
+                if len(candidates) >= 25:
+                    break
+            if len(candidates) >= 25:
+                break
+        leads = {
+            "work_id": wid,
+            "source_kind": "oa_pdf",
+            "pdf_file": pdf_files[0].name,
+            "page_count": len(pages),
+            "word_count": len(words),
+            "quoted_spans_detected": len(quoted_spans),
+            "unquoted_analytical_candidates": candidates,
+        }
+        out_path = cache_dir / "precheck_leads.json"
+        out_path.write_text(json.dumps(leads, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        print(
+            f"Precheck {wid} (oa_pdf): pages={len(pages)}, words={len(words)}, "
+            f"quoted_spans={len(quoted_spans)}, unquoted_candidates={len(candidates)}"
+        )
+        print(f"Saved leads to {out_path}")
+        return 0
 
     raw = xml_files[0].read_bytes()
     jats_meta = extract_jats_editorial_metadata(raw)
@@ -536,14 +662,23 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("sync").set_defaults(func=cmd_sync)
 
+    p_auth = sub.add_parser("authors")
+    p_auth.add_argument("--affiliation", default="")
+    p_auth.add_argument("--role", default="")
+    p_auth.set_defaults(func=cmd_authors)
+
     p_list = sub.add_parser("list")
     p_list.add_argument("--track", default="")
+    p_list.add_argument("--affiliation", default="")
+    p_list.add_argument("--role", default="")
     p_list.add_argument("--top", type=int, default=12)
     p_list.add_argument("--local-only", action="store_true")
     p_list.set_defaults(func=cmd_list)
 
     p_next = sub.add_parser("next")
     p_next.add_argument("--track", default="")
+    p_next.add_argument("--affiliation", default="")
+    p_next.add_argument("--role", default="")
     p_next.add_argument("--work-id", default="")
     p_next.add_argument("--model", default="local-agent")
     p_next.add_argument("--local-only", action="store_true")

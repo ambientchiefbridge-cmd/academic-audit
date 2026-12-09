@@ -23,6 +23,7 @@ from forensics.baseline_and_figures import (  # noqa: E402
     verify_subpanel_duplication,
 )
 from forensics.funding_and_coi import verify_undisclosed_coi  # noqa: E402
+from forensics.law_review_overlap import verify_law_review_overlap  # noqa: E402
 from forensics.plagiarism_and_mills import verify_spinbot_plagiarism  # noqa: E402
 from forensics.reexecution_sandbox import run_reexecution_witness  # noqa: E402
 from forensics.regression_consistency import verify_regression_parameter  # noqa: E402
@@ -31,6 +32,7 @@ from forensics.source_anchor import (  # noqa: E402
     fetch_canonical_openalex_snapshot,
     fetch_clinicaltrials_study,
     fetch_jats_xml,
+    fetch_oa_pdf,
     sha256_bytes,
     verify_quote_anchor,
 )
@@ -120,6 +122,23 @@ def _load_canonical_source(
                 raw, _, _ = fetch_canonical_openalex_snapshot(doi_or_id, cache_dir, force_refresh=live_fetch)
             except Exception as exc:
                 errors.append(f"Gate A: failed fetching OpenAlex canonical snapshot for {doi_or_id}: {exc}")
+                continue
+        elif kind == "oa_pdf":
+            pdf_url = str(entry.get("url") or "").strip()
+            mirrors = [str(u) for u in (entry.get("mirror_urls") or []) if u]
+            if not pdf_url:
+                errors.append(f"Gate A: oa_pdf source {sid!r} missing url")
+                continue
+            try:
+                raw, _, _, _ = fetch_oa_pdf(
+                    pdf_url,
+                    cache_dir=cache_dir,
+                    source_id=sid,
+                    mirror_urls=mirrors,
+                    force_refresh=live_fetch,
+                )
+            except Exception as exc:
+                errors.append(f"Gate A: failed fetching oa_pdf source {sid!r}: {exc}")
                 continue
         elif kind == "inline_fixture_xml":
             # Allowed for local unit tests only when live_fetch is False
@@ -230,6 +249,51 @@ def _run_kernel_check(
                 first_person_appropriation_tokens=params.get("first_person_appropriation_tokens"),
                 min_synonym_pairs=int(params.get("min_synonym_pairs", 4)),
                 min_retained_anchors=int(params.get("min_retained_anchors", 4)),
+            )
+        elif ctype == "law_review_overlap":
+            target_sid = str((locator or {}).get("source_id") or params.get("target_source_id") or "")
+            if target_sid not in sources:
+                return {}, errors + [f"Gate A: law_review_overlap missing target source {target_sid!r}"]
+            prior_sid = str(params.get("prior_source_id") or "")
+            if prior_sid not in sources:
+                return {}, errors + [f"Gate A: law_review_overlap missing prior_source_id {prior_sid!r} in sources"]
+            prior_kind = str(params.get("prior_source_kind") or "oa_pdf").lower()
+            prior_quote = str(params.get("prior_passage_quote") or "").strip()
+            prior_pub_year = int(params.get("prior_pub_year") or 0)
+            if prior_kind == "openalex_canonical_json":
+                prior_obj = json.loads(sources[prior_sid].decode("utf-8"))
+                if not prior_pub_year:
+                    prior_pub_year = int(prior_obj.get("publication_year") or 0)
+                if not prior_quote:
+                    prior_quote = str(prior_obj.get("abstract_text") or prior_obj.get("title") or "")
+            prior_loc: dict[str, Any] = {
+                "source_kind": prior_kind,
+                "verbatim_quote": prior_quote,
+            }
+            if params.get("prior_page_start") is not None:
+                prior_loc["page_start"] = params.get("prior_page_start")
+            if params.get("prior_page_end") is not None:
+                prior_loc["page_end"] = params.get("prior_page_end")
+            if params.get("prior_xpath"):
+                prior_loc["xpath"] = params.get("prior_xpath")
+            ok_prior, msg_prior = verify_quote_anchor(sources[prior_sid], prior_loc)
+            if not ok_prior:
+                errors.append(f"Gate A: prior passage anchor failed for check {check.get('id')}: {msg_prior}")
+            res = verify_law_review_overlap(
+                target_passage=str((locator or {}).get("verbatim_quote") or ""),
+                prior_passage=prior_quote,
+                target_pub_year=int(params["target_pub_year"]),
+                prior_pub_year=prior_pub_year,
+                shared_authors=list(params.get("shared_authors") or []),
+                prior_author_surnames=list(params.get("prior_author_surnames") or []),
+                prior_work_title_anchor=str(params.get("prior_work_title_anchor") or ""),
+                target_pdf_bytes=sources[target_sid],
+                target_page_start=(locator or {}).get("page_start"),
+                target_page_end=(locator or {}).get("page_end"),
+                max_historical_pub_year=int(params.get("max_historical_pub_year", 2015)),
+                min_passage_words=int(params.get("min_passage_words", 35)),
+                min_contiguous_words=int(params.get("min_contiguous_words", 25)),
+                check_mode=str(params.get("check_mode") or "unattributed_overlap"),
             )
         elif ctype == "funding_coi":
             target_sid = str((locator or {}).get("source_id") or params.get("target_source_id") or "")

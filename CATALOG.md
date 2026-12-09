@@ -1,6 +1,6 @@
 # Academic audit catalog
 
-Verified audits: 12 (11 confirmed findings, 1 clean controls) | Open cohort works in queue: 45
+Verified audits: 12 (11 confirmed findings, 1 clean controls) | Open cohort works in queue: 87
 
 ## Published machine-verified audits
 
@@ -68,3 +68,18 @@ Verified audits: 12 (11 confirmed findings, 1 clean controls) | Open cohort work
 | `psyc-pmc7467300` | `psych-behavior` | 57 | `PMC7467300` | PLoS ONE | Gamification as an approach to improve resilience and reduce attrition in mobile mental health  |
 | `psyc-pmc7591048` | `psych-behavior` | 57 | `PMC7591048` | PLoS ONE | Assessing concerns for the economic consequence of the COVID-19 response and mental health prob |
 | `psyc-pmc7343392` | `psych-behavior` | 56 | `PMC7343392` | eLife | Dynamic behavior of the locus coeruleus during arousal-related memory processing in a multi-mod |
+| `lawr-barrett-1998-1de72a` | `law-reviews` | 96 | `` | Marquette Law Review | Catholic Judges in Capital Cases |
+| `lawr-kavanaugh-2009-d87174` | `law-reviews` | 96 | `` | Minnesota Law Review | Separation of Powers During the Forty-Fourth Presidency and Beyond |
+| `lawr-kavanaugh-1989-da0787` | `law-reviews` | 68 | `` | The Yale Law Journal | Defense Presence and Participation: A Procedural Minimum for Batson v. Kentucky Hearings |
+| `lawr-bibas-2001-0d74ea` | `law-reviews` | 68 | `` | The Yale Law Journal | Judicial Fact-Finding and Sentence Enhancements in a World of Guilty Pleas |
+| `lawr-bibas-2004-74326a` | `law-reviews` | 68 | `` | Harvard Law Review | Plea Bargaining outside the Shadow of Trial |
+| `lawr-kagan-1996-d16d28` | `law-reviews` | 68 | `` | The University of Chicago Law Review | Private Speech, Public Purpose: The Role of Governmental Motive in First Amendment Doctrine |
+| `lawr-kagan-2001-6d0c9e` | `law-reviews` | 68 | `` | Harvard Law Review | Presidential Administration |
+| `lawr-calabresi-1961-408c28` | `law-reviews` | 68 | `` | The Yale Law Journal | Some Thoughts on Risk Distribution and the Law of Torts |
+| `lawr-calabresi-1968-32479c` | `law-reviews` | 68 | `` | The Journal of Law and Economics | Transaction Costs, Resource Allocation and Liability Rules--A Comment |
+| `lawr-pillard-2005-3f52e7` | `law-reviews` | 68 | `` | Michigan Law Review | The Unfulfilled Promise of the Constitution in Executive Hands |
+| `lawr-liu-2006-4105c0` | `law-reviews` | 96 | `` | Yale Law Journal | Education, Equality, and National Citizenship |
+| `lawr-liu-2002-96a0c0` | `law-reviews` | 68 | `` | Michigan Law Review | The Causation Fallacy: Bakke and the Basic Arithmetic of Selective Admissions |
+| `lawr-warren-1987-5e41cb` | `law-reviews` | 68 | `` | The University of Chicago Law Review | Bankruptcy Policy |
+| `lawr-warren-1992-e41a70` | `law-reviews` | 68 | `` | The Yale Law Journal | The Untenable Case for Repeal of Chapter 11 |
+| `lawr-raskin-1993-ee3a8b` | `law-reviews` | 96 | `` | University of Pennsylvania Law Review | Legal Aliens, Local Citizens: The Historical, Constitutional and Theoretical Meanings of Alien  |

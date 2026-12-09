@@ -5,6 +5,7 @@ from __future__ import annotations
 import calendar
 from datetime import date
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
@@ -15,6 +16,7 @@ import urllib.parse
 import urllib.request
 
 from lxml import etree
+from pypdf import PdfReader
 
 USER_AGENT = "academic-audit/1.0 (+https://github.com/ambientchiefbridge-cmd/academic-audit; mailto:academic-audit@users.noreply.github.com)"
 NCT_RE = re.compile(r"\bNCT\d{8}\b")
@@ -186,6 +188,76 @@ def fetch_clinicaltrials_study(nct_id: str, cache_dir: Path, force_refresh: bool
     return data
 
 
+def fetch_oa_pdf(
+    url: str,
+    cache_dir: Path,
+    source_id: str,
+    mirror_urls: list[str] | None = None,
+    force_refresh: bool = False,
+) -> tuple[bytes, Path, str, str]:
+    """Fetch a canonical public open-access or archival PDF, validate %PDF- magic, cache locally, and return (bytes, path, sha256, used_url)."""
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    safe = re.sub(r"[^A-Za-z0-9._-]+", "_", source_id.strip()) or "source_pdf"
+    dest = cache_dir / f"{safe}.pdf"
+    primary = url.strip()
+    if dest.is_file() and not force_refresh:
+        raw = dest.read_bytes()
+        if raw[:5] == b"%PDF-" and len(raw) > 256:
+            return raw, dest, sha256_bytes(raw), primary
+
+    candidates: list[str] = []
+    for cand in [primary, *(mirror_urls or [])]:
+        c = str(cand or "").strip()
+        if c and c not in candidates:
+            candidates.append(c)
+    if not candidates:
+        raise RuntimeError(f"No URL provided for oa_pdf source {source_id!r}")
+
+    last_err: Exception | None = None
+    for cand_url in candidates:
+        try:
+            raw = _http_get(cand_url, timeout=45, retries=3)
+            if raw[:5] != b"%PDF-" or len(raw) <= 256:
+                raise RuntimeError(f"Response from {cand_url} is not a valid PDF (magic={raw[:16]!r}, bytes={len(raw)})")
+            dest.write_bytes(raw)
+            return raw, dest, sha256_bytes(raw), cand_url
+        except Exception as exc:
+            last_err = exc
+    raise RuntimeError(f"OA PDF fetch failed for {source_id!r}: {last_err}")
+
+
+def normalize_pdf_text(text: str) -> str:
+    """Normalize PDF ligatures, typography, soft hyphenation, and whitespace for deterministic lexical checks."""
+    repl = (
+        ("\ufb00", "ff"),
+        ("\ufb01", "fi"),
+        ("\ufb02", "fl"),
+        ("\ufb03", "ffi"),
+        ("\ufb04", "ffl"),
+        ("\u2018", "'"),
+        ("\u2019", "'"),
+        ("\u201c", '"'),
+        ("\u201d", '"'),
+        ("\u2212", "-"),
+        ("\u2013", "-"),
+        ("\u2014", "-"),
+        ("\u00a0", " "),
+        ("\u2009", " "),
+        ("\u00ad", ""),
+    )
+    cleaned = text
+    for old, new in repl:
+        cleaned = cleaned.replace(old, new)
+    cleaned = re.sub(r"([A-Za-z])-\s*\r?\n\s*([a-z])", r"\1\2", cleaned)
+    return " ".join(cleaned.split())
+
+
+def extract_pdf_pages_text(pdf_bytes: bytes) -> list[str]:
+    """Extract normalized text per 1-based page from canonical PDF bytes using pypdf."""
+    reader = PdfReader(io.BytesIO(pdf_bytes))
+    return [normalize_pdf_text(page.extract_text() or "") for page in reader.pages]
+
+
 def _parse_jats_date(node: etree._Element | None) -> str | None:
     if node is None:
         return None
@@ -345,12 +417,41 @@ def verify_quote_anchor(canonical_bytes: bytes, locator: dict[str, Any]) -> tupl
             haystack = " ".join(" ".join(n.itertext()) if isinstance(n, etree._Element) else str(n) for n in nodes)
         else:
             haystack = " ".join(root.itertext())
+        norm_haystack = _normalize_ws(haystack)
+        norm_quote = _normalize_ws(quote)
+    elif source_kind == "oa_pdf":
+        pages = extract_pdf_pages_text(canonical_bytes)
+        if not pages:
+            return False, "PDF contained zero extractable pages"
+        p_start = locator.get("page_start")
+        p_end = locator.get("page_end")
+        if p_start is not None or p_end is not None:
+            try:
+                ps = int(p_start if p_start is not None else p_end)
+                pe = int(p_end if p_end is not None else p_start)
+            except (TypeError, ValueError):
+                return False, f"Invalid page_start/page_end: {p_start!r}, {p_end!r}"
+            if ps < 1 or pe < ps or pe > len(pages):
+                return False, f"Page range [{ps}, {pe}] out of bounds for {len(pages)}-page PDF"
+            norm_haystack = " ".join(pages[ps - 1 : pe])
+        else:
+            norm_haystack = " ".join(pages)
+        norm_quote = normalize_pdf_text(quote)
+        if norm_quote not in norm_haystack:
+            # Also tolerate intra-word line-break hyphenation that remained as '- ' in single-line extraction
+            dehyph_hay = re.sub(r"([A-Za-z])-\s+([a-z])", r"\1\2", norm_haystack)
+            dehyph_q = re.sub(r"([A-Za-z])-\s+([a-z])", r"\1\2", norm_quote)
+            if dehyph_q in dehyph_hay:
+                norm_haystack, norm_quote = dehyph_hay, dehyph_q
+            else:
+                loc_desc = f"pages {p_start}-{p_end}" if p_start is not None else "document"
+                return False, f"Verbatim quote not found in canonical oa_pdf at {loc_desc}"
     else:
         haystack = canonical_bytes.decode("utf-8", errors="replace")
+        norm_haystack = _normalize_ws(haystack)
+        norm_quote = _normalize_ws(quote)
 
-    norm_haystack = _normalize_ws(haystack)
-    norm_quote = _normalize_ws(quote)
-    if norm_quote not in norm_haystack:
+    if source_kind != "oa_pdf" and norm_quote not in norm_haystack:
         return False, f"Verbatim quote not found in canonical {source_kind} at {locator.get('xpath') or 'document'}"
 
     for num_tok in locator.get("anchored_numbers") or []:

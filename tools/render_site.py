@@ -171,6 +171,7 @@ def _base_html(title: str, active_nav: str, body: str, depth: int = 0) -> str:
         ("methods/index.html", "Taxonomy"),
         ("authors/index.html", "Authors (ORCID)"),
         ("editors/index.html", "Editors (JATS)"),
+        ("roster/index.html", "Law Review Roster"),
     ]
     nav_html = " | ".join(
         f'<a href="{prefix}{href}"' + (' style="font-weight:bold;"' if name == active_nav else "") + f">{name}</a>"
@@ -209,7 +210,8 @@ footer {{ margin-top: 28px; padding-top: 12px; border-top: 1px solid #d0d7de; fo
   Downloadable open data: <a href="{prefix}data/audits.jsonl">audits.jsonl</a>,
   <a href="{prefix}data/by_journal.csv">by_journal.csv</a>,
   <a href="{prefix}data/by_author_orcid.csv">by_author_orcid.csv</a>,
-  <a href="{prefix}data/by_editor.csv">by_editor.csv</a>.
+  <a href="{prefix}data/by_editor.csv">by_editor.csv</a>,
+  <a href="{prefix}data/law_review_authors.csv">law_review_authors.csv</a>.
 </footer>
 </body>
 </html>
@@ -324,6 +326,55 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     _write_csv(data_dir / "by_author_orcid.csv", actor_fields, author_rows_all)
     _write_csv(data_dir / "by_editor.csv", actor_fields, editor_rows_all)
 
+    # 2b. Historical law review author roster (>10-year cohort, pub_year <= 2015)
+    roster_path = root / "catalog" / "law_review_authors.json"
+    roster_authors = (
+        json.loads(roster_path.read_text(encoding="utf-8")).get("authors", [])
+        if roster_path.is_file()
+        else []
+    )
+    lawr_works = [w for w in works if w.get("track") == "law-reviews"]
+    audits_by_wid = {r["work_id"]: r for r in records}
+    roster_csv_rows: list[dict[str, Any]] = []
+    for a in roster_authors:
+        aid = str(a.get("author_id") or "")
+        aworks = [w for w in lawr_works if str(w.get("roster_author_id") or "") == aid]
+        pdf_cnt = sum(1 for w in aworks if w.get("oa_pdf_url"))
+        audited_aw = [audits_by_wid[w["id"]] for w in aworks if w["id"] in audits_by_wid]
+        find_cnt = sum(1 for r in audited_aw if r["effective_verdict"] == "FINDING_CONFIRMED")
+        clean_cnt = sum(1 for r in audited_aw if r["effective_verdict"] == "REPRODUCED_CLEAN")
+        roster_csv_rows.append(
+            {
+                "author_id": aid,
+                "name": str(a.get("name") or ""),
+                "role": str(a.get("role") or ""),
+                "political_affiliation": str(a.get("political_affiliation") or ""),
+                "current_position": str(a.get("current_position") or ""),
+                "institution": str(a.get("institution") or ""),
+                "affiliation_basis": str(a.get("affiliation_basis") or ""),
+                "cataloged_pre2016_articles": len(aworks),
+                "pdf_verified_articles": pdf_cnt,
+                "audited_papers": len(audited_aw),
+                "confirmed_finding_papers": find_cnt,
+                "clean_reproduced_papers": clean_cnt,
+            }
+        )
+    roster_fields = [
+        "author_id",
+        "name",
+        "role",
+        "political_affiliation",
+        "current_position",
+        "institution",
+        "affiliation_basis",
+        "cataloged_pre2016_articles",
+        "pdf_verified_articles",
+        "audited_papers",
+        "confirmed_finding_papers",
+        "clean_reproduced_papers",
+    ]
+    _write_csv(data_dir / "law_review_authors.csv", roster_fields, roster_csv_rows)
+
     # 3. CATALOG.md
     total_n = len(records)
     finding_n = sum(1 for r in records if r["effective_verdict"] == "FINDING_CONFIRMED")
@@ -381,7 +432,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             f"<td><a href=\"audits/{wid}/index.html\">{html.escape(r['title'])}</a></td></tr>"
         )
     index_body = f"""<h1>Academic audit</h1>
-<p>Crowdsourced, deterministic computational audits across six open-access research tracks. Every merged finding and clean control is independently verified by the base-branch forensic kernel against canonical public XML, trial registries, or SHA-256 datasets and timestamped via RFC 3161.</p>
+<p>Crowdsourced, deterministic computational audits across seven open-access research tracks, including a &gt;10-year historical law review cohort (published 2015 or earlier). Every merged finding and clean control is independently verified by the base-branch forensic kernel against canonical public XML, archival PDFs, trial registries, or SHA-256 datasets and timestamped via RFC 3161.</p>
 <div class="kpi-grid">
   <div class="kpi"><div class="val">{total_n}</div><div class="lbl">Verified audits (denominator)</div></div>
   <div class="kpi"><div class="val">{finding_n}</div><div class="lbl">Confirmed discrepancies</div></div>
@@ -443,6 +494,135 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     (docs_dir / "methods").mkdir(parents=True, exist_ok=True)
     (docs_dir / "methods" / "index.html").write_text(_base_html("Taxonomy", "Taxonomy", methods_body, depth=1), encoding="utf-8", newline="\n")
 
+    # Law Review Roster & >10-Year Historical Catalog page
+    role_labels = {
+        "sitting_judge": "Sitting judge",
+        "politician": "Politician",
+        "professor": "Law professor",
+    }
+    roster_trs: list[str] = []
+    for r in roster_csv_rows:
+        aff = html.escape(str(r["political_affiliation"]))
+        role_k = html.escape(str(r["role"]))
+        role_disp = html.escape(role_labels.get(str(r["role"]), str(r["role"])))
+        roster_trs.append(
+            f'<tr data-affiliation="{aff}" data-role="{role_k}">'
+            f'<td><code>{html.escape(str(r["author_id"]))}</code></td>'
+            f'<td>{html.escape(str(r["name"]))}</td>'
+            f'<td>{role_disp}</td>'
+            f'<td><code>{aff}</code></td>'
+            f'<td>{html.escape(str(r["current_position"]))}</td>'
+            f'<td>{html.escape(str(r["affiliation_basis"]))}</td>'
+            f'<td>{r["cataloged_pre2016_articles"]} ({r["pdf_verified_articles"]} PDF)</td>'
+            f'<td>{r["audited_papers"]} ({r["confirmed_finding_papers"]} finding / {r["clean_reproduced_papers"]} clean)</td>'
+            f"</tr>"
+        )
+    article_trs: list[str] = []
+    for w in sorted(lawr_works, key=lambda x: (str(x.get("roster_author_name") or ""), int(x.get("pub_year") or 0), x["id"])):
+        wid = str(w["id"])
+        aff = html.escape(str(w.get("political_affiliation") or ""))
+        role_k = html.escape(str(w.get("author_role") or ""))
+        role_disp = html.escape(role_labels.get(str(w.get("author_role") or ""), str(w.get("author_role") or "")))
+        aud = audits_by_wid.get(wid)
+        if aud:
+            status_html = f'<a href="../audits/{html.escape(wid)}/index.html"><code>{html.escape(aud["effective_verdict"])}</code></a>'
+        else:
+            status_html = "<code>QUEUED</code>"
+        pdf_url = str(w.get("oa_pdf_url") or "")
+        doi_str = str(w.get("doi") or "")
+        link_parts = []
+        if pdf_url:
+            link_parts.append(f'<a href="{html.escape(pdf_url)}" rel="noopener noreferrer">Archival PDF</a>')
+        if doi_str:
+            link_parts.append(f'<a href="https://doi.org/{html.escape(doi_str)}" rel="noopener noreferrer">DOI</a>')
+        links_html = " | ".join(link_parts) if link_parts else "Metadata only"
+        article_trs.append(
+            f'<tr data-affiliation="{aff}" data-role="{role_k}">'
+            f'<td><code>{html.escape(wid)}</code></td>'
+            f'<td>{html.escape(str(w.get("roster_author_name") or ""))}</td>'
+            f'<td>{role_disp}</td>'
+            f'<td><code>{aff}</code></td>'
+            f'<td>{html.escape(str(w.get("pub_year") or ""))}</td>'
+            f'<td>{html.escape(str(w.get("journal_name") or ""))}</td>'
+            f'<td>{html.escape(str(w.get("title") or ""))}</td>'
+            f'<td>{links_html}</td>'
+            f'<td>{status_html}</td>'
+            f"</tr>"
+        )
+    roster_body = f"""<h1>Historical law review author roster and catalog (published 2015 or earlier)</h1>
+<div class="note">
+  Political affiliation tags record verifiable public-record facts only: official congressional ballot party for sitting politicians, appointing executive party from Federal Judicial Center or state executive records for sitting judges (reflecting appointment history rather than judicial rulings), and confirmed partisan presidential administration service or primary ballot candidacy for professors. Career scholars with no partisan office or administration appointment are labeled <code>Unclassified</code>. Every cataloged article satisfies <code>pub_year &lt;= 2015</code> (&gt;10 years old). Download <a href="../data/law_review_authors.csv">law_review_authors.csv</a>.
+</div>
+<div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:14px 0; padding:10px 12px; background:#f6f8fa; border:1px solid #d0d7de; border-radius:4px;">
+  <label for="filter-affiliation">Political affiliation:
+    <select id="filter-affiliation">
+      <option value="">All affiliations</option>
+      <option value="Democratic">Democratic</option>
+      <option value="Republican">Republican</option>
+      <option value="Unclassified">Unclassified</option>
+    </select>
+  </label>
+  <label for="filter-role">Author role:
+    <select id="filter-role">
+      <option value="">All roles</option>
+      <option value="sitting_judge">Sitting judge</option>
+      <option value="politician">Politician</option>
+      <option value="professor">Law professor</option>
+    </select>
+  </label>
+  <label for="filter-search">Search:
+    <input id="filter-search" type="search" placeholder="Name, journal, or title..." style="padding:3px 6px;">
+  </label>
+  <span id="filter-summary" style="font-size:12.5px; color:#444;"></span>
+</div>
+<h2>Author roster ({len(roster_csv_rows)} authors)</h2>
+<table id="roster-table">
+  <thead><tr><th>Author ID</th><th>Name</th><th>Role</th><th>Affiliation</th><th>Current position</th><th>Public-record affiliation basis</th><th>Cataloged &le;2015</th><th>Audits</th></tr></thead>
+  <tbody>{''.join(roster_trs) if roster_trs else '<tr><td colspan="8">No roster authors configured yet.</td></tr>'}</tbody>
+</table>
+<h2>Cataloged &gt;10-year-old law review articles ({len(lawr_works)} works)</h2>
+<table id="articles-table">
+  <thead><tr><th>Work ID</th><th>Author</th><th>Role</th><th>Affiliation</th><th>Year</th><th>Journal</th><th>Title</th><th>Source</th><th>Status</th></tr></thead>
+  <tbody>{''.join(article_trs) if article_trs else '<tr><td colspan="9">No law review articles ingested yet.</td></tr>'}</tbody>
+</table>
+<script>
+(function() {{
+  var affSel = document.getElementById('filter-affiliation');
+  var roleSel = document.getElementById('filter-role');
+  var qInp = document.getElementById('filter-search');
+  var summary = document.getElementById('filter-summary');
+  function applyFilters() {{
+    var aff = affSel.value;
+    var role = roleSel.value;
+    var q = (qInp.value || '').toLowerCase().trim();
+    function filterRows(tableId) {{
+      var rows = document.querySelectorAll('#' + tableId + ' tbody tr[data-affiliation]');
+      var shown = 0;
+      for (var i = 0; i < rows.length; i++) {{
+        var r = rows[i];
+        var okAff = !aff || r.getAttribute('data-affiliation') === aff;
+        var okRole = !role || r.getAttribute('data-role') === role;
+        var okQ = !q || r.textContent.toLowerCase().indexOf(q) !== -1;
+        var vis = okAff && okRole && okQ;
+        r.style.display = vis ? '' : 'none';
+        if (vis) shown++;
+      }}
+      return shown;
+    }}
+    var aCnt = filterRows('roster-table');
+    var wCnt = filterRows('articles-table');
+    summary.textContent = 'Showing ' + aCnt + ' author(s) and ' + wCnt + ' article(s).';
+  }}
+  affSel.addEventListener('change', applyFilters);
+  roleSel.addEventListener('change', applyFilters);
+  qInp.addEventListener('input', applyFilters);
+  applyFilters();
+}})();
+</script>
+"""
+    (docs_dir / "roster").mkdir(parents=True, exist_ok=True)
+    (docs_dir / "roster" / "index.html").write_text(_base_html("Law Review Roster", "Law Review Roster", roster_body, depth=1), encoding="utf-8", newline="\n")
+
     # 5. Sitemap and Atom feed
     urls = [
         f"{PAGES_BASE_URL}/",
@@ -452,6 +632,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         f"{PAGES_BASE_URL}/methods/",
         f"{PAGES_BASE_URL}/authors/",
         f"{PAGES_BASE_URL}/editors/",
+        f"{PAGES_BASE_URL}/roster/",
     ] + [f"{PAGES_BASE_URL}/audits/{r['work_id']}/" for r in records]
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'

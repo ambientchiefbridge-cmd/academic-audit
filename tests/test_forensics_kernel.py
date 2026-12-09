@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 from pathlib import Path
 import shutil
@@ -12,6 +13,8 @@ import unittest
 
 import numpy as np
 from PIL import Image
+from pypdf import PdfWriter
+from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -21,6 +24,7 @@ from forensics.baseline_and_figures import (  # noqa: E402
     verify_subpanel_duplication,
 )
 from forensics.funding_and_coi import verify_undisclosed_coi  # noqa: E402
+from forensics.law_review_overlap import verify_law_review_overlap  # noqa: E402
 from forensics.plagiarism_and_mills import verify_spinbot_plagiarism  # noqa: E402
 from forensics.reexecution_sandbox import run_reexecution_witness  # noqa: E402
 from forensics.regression_consistency import verify_regression_parameter  # noqa: E402
@@ -421,6 +425,108 @@ class TestForensicsKernel(unittest.TestCase):
             comparator_coi_quote="Author received funding from Facebook for evaluation.",
         )
         self.assertEqual(res_coi["verdict_code"], "UNDISCLOSED_FUNDING_OR_COI")
+
+    def test_law_review_overlap_finding_and_false_positive_guards(self) -> None:
+        passage = (
+            "Constitutional review of administrative agencies requires courts to examine whether legislative "
+            "delegation supplies an intelligible principle capable of constraining discretionary rulemaking across "
+            "independent federal commissions and executive departments operating without direct electoral accountability "
+            "over decades of statutory interpretation."
+        )
+        # 1. Unquoted verbatim overlap >10 years old (2012 vs 2004), disjoint authors, no footnote citation -> FINDING
+        res_find = verify_law_review_overlap(
+            target_passage=passage,
+            prior_passage=passage,
+            target_pub_year=2012,
+            prior_pub_year=2004,
+            shared_authors=[],
+            prior_author_surnames=["Blackstone"],
+            prior_work_title_anchor="Delegation and Federal Commissions",
+            target_full_text=f"Part II. {passage} Footnote 14: See Chevron U.S.A. Inc. v. NRDC.",
+        )
+        self.assertEqual(res_find["verdict_code"], "UNATTRIBUTED_VERBATIM_OVERLAP")
+        self.assertGreaterEqual(res_find["max_contiguous_words"], 35)
+
+        # 2. Same passage enclosed in quotation marks -> REPRODUCED_CLEAN (quote guard)
+        res_quoted = verify_law_review_overlap(
+            target_passage=passage,
+            prior_passage=passage,
+            target_pub_year=2012,
+            prior_pub_year=2004,
+            shared_authors=[],
+            prior_author_surnames=["Blackstone"],
+            target_full_text=f'Part II. As scholars note, "{passage}" Footnote 14: Id.',
+        )
+        self.assertEqual(res_quoted["verdict_code"], "REPRODUCED_CLEAN")
+        self.assertTrue(res_quoted["enclosed_in_quotes"])
+
+        # 3. Same passage with prior author surname cited in page footnotes -> REPRODUCED_CLEAN (attribution guard)
+        res_cited = verify_law_review_overlap(
+            target_passage=passage,
+            prior_passage=passage,
+            target_pub_year=2012,
+            prior_pub_year=2004,
+            shared_authors=[],
+            prior_author_surnames=["Blackstone"],
+            target_full_text=f"Part II. {passage} Footnote 14: See Blackstone, Delegation and Federal Commissions (2004).",
+        )
+        self.assertEqual(res_cited["verdict_code"], "REPRODUCED_CLEAN")
+        self.assertTrue(res_cited["cited_in_local_footnotes_or_page"])
+
+        # 4. Article published after 2015 (not >10 years old) -> fails historical_cutoff_ok
+        res_recent = verify_law_review_overlap(
+            target_passage=passage,
+            prior_passage=passage,
+            target_pub_year=2020,
+            prior_pub_year=2004,
+            shared_authors=[],
+            prior_author_surnames=["Blackstone"],
+            target_full_text=f"Part II. {passage}",
+        )
+        self.assertFalse(res_recent["historical_cutoff_ok"])
+        self.assertEqual(res_recent["verdict_code"], "REPRODUCED_CLEAN")
+
+        # 5. Real in-memory pypdf PDF anchor test (source_kind="oa_pdf", page_start=1, page_end=1)
+        writer = PdfWriter()
+        for page_txt in ("Page one constitutional doctrine analysis.", "Page two unrelated appendix."):
+            page = writer.add_blank_page(width=612, height=792)
+            font_dict = DictionaryObject(
+                {
+                    NameObject("/Type"): NameObject("/Font"),
+                    NameObject("/Subtype"): NameObject("/Type1"),
+                    NameObject("/BaseFont"): NameObject("/Helvetica"),
+                }
+            )
+            page[NameObject("/Resources")] = DictionaryObject(
+                {NameObject("/Font"): DictionaryObject({NameObject("/F1"): writer._add_object(font_dict)})}
+            )
+            stream = DecodedStreamObject()
+            stream.set_data(f"BT /F1 12 Tf 72 720 Td ({page_txt}) Tj ET".encode("latin-1"))
+            page[NameObject("/Contents")] = writer._add_object(stream)
+        buf = io.BytesIO()
+        writer.write(buf)
+        pdf_bytes = buf.getvalue()
+
+        ok_p1, msg_p1 = verify_quote_anchor(
+            pdf_bytes,
+            {
+                "source_kind": "oa_pdf",
+                "page_start": 1,
+                "page_end": 1,
+                "verbatim_quote": "constitutional doctrine analysis",
+            },
+        )
+        self.assertTrue(ok_p1, msg_p1)
+        bad_p1, _ = verify_quote_anchor(
+            pdf_bytes,
+            {
+                "source_kind": "oa_pdf",
+                "page_start": 1,
+                "page_end": 1,
+                "verbatim_quote": "unrelated appendix",
+            },
+        )
+        self.assertFalse(bad_p1)
 
 
 if __name__ == "__main__":
