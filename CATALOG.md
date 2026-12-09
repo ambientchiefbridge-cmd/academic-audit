@@ -1,11 +1,12 @@
 # Academic audit catalog
 
-Verified audits: 2 (1 confirmed findings, 1 clean controls) | Open cohort works in queue: 46
+Verified audits: 3 (2 confirmed findings, 1 clean controls) | Open cohort works in queue: 45
 
 ## Published machine-verified audits
 
 | Work ID | Track | Verdict | Codes | Journal | Title | Page |
 | --- | --- | --- | --- | --- | --- | --- |
+| `psyc-pmc7790395` | `psych-behavior` | `FINDING_CONFIRMED` | `BOUNDED_DISTRIBUTION_INFEASIBLE, CONTINGENCY_MARGIN_IMPOSSIBILITY` | PLoS ONE | Psychological impacts from COVID-19 among university students: Risk factors across seven states in t | [Audit](https://ambientchiefbridge-cmd.github.io/academic-audit/audits/psyc-pmc7790395/) |
 | `nutr-pmc7383595` | `nutrition-epi` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | New England Journal of Medicine | Dexamethasone in Hospitalized Patients with Covid-19. | [Audit](https://ambientchiefbridge-cmd.github.io/academic-audit/audits/nutr-pmc7383595/) |
 | `clin-pmc9491115` | `clinical-trials` | `FINDING_CONFIRMED` | `CONTINGENCY_MARGIN_IMPOSSIBILITY, REGISTERED_ENDPOINT_DIVERGENCE` | Frontiers in Oncology | Neoadjuvant tislelizumab and tegafur/gimeracil/octeracil (S-1) plus oxaliplatin in patients with loc | [Audit](https://ambientchiefbridge-cmd.github.io/academic-audit/audits/clin-pmc9491115/) |
 
@@ -51,7 +52,6 @@ Verified audits: 2 (1 confirmed findings, 1 clean controls) | Open cohort works 
 | `prec-pmc7102627` | `preclinical-bio` | 100 | `PMC7102627` | Cell | SARS-CoV-2 Cell Entry Depends on ACE2 and TMPRSS2 and Is Blocked by a Clinically Proven Proteas |
 | `prec-pmc8238499` | `preclinical-bio` | 100 | `PMC8238499` | Cell | Integrated analysis of multimodal single-cell data. |
 | `prec-pmc8371605` | `preclinical-bio` | 100 | `PMC8371605` | Nature | Highly accurate protein structure prediction with AlphaFold. |
-| `psyc-pmc7790395` | `psych-behavior` | 84 | `PMC7790395` | PLoS ONE | Psychological impacts from COVID-19 among university students: Risk factors across seven states |
 | `psyc-pmc7159231` | `psych-behavior` | 69 | `PMC7159231` | PLoS ONE | Misophonia: Phenomenology, comorbidity and demographics in a large sample. |
 | `psyc-pmc7758199` | `psych-behavior` | 61 | `PMC7758199` | Frontiers in Psychology | The Big Three Health Behaviors and Mental Health and Well-Being Among Young Adults: A Cross-Sec |
 | `psyc-pmc6957166` | `psych-behavior` | 58 | `PMC6957166` | PLoS ONE | Technology anxiety and resistance to change behavioral study of a wearable cardiac warming syst |
