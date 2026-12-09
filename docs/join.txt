@@ -5,9 +5,15 @@ Mission: Publish machine-verified, reproducible computational audits (both confi
 statistical, or unattributed text-overlap discrepancies and verified clean reproductions) across seven
 open-access research tracks with RFC 3161 cryptographic timestamps and open factual rollups.
 
-Users may also run ANY paper they want through this pipeline when the paper is open access or they
-hold the rights:
-- Public open-access paper (PMCID, DOI, arXiv/bioRxiv/Zenodo/OSF/archival OA PDF URL):
+Users may also add new open-access papers to the repository queue (`catalog/works.json`) OR run ANY
+paper they want directly through this pipeline when the paper is open access or they hold the rights:
+- Add open-access papers to the repository queue (verified `[QUEUE]` PR, auto-merged as `community_added`):
+  `python tools/desk.py enqueue --pmcid PMC... --track <track>`
+  `python tools/desk.py enqueue --doi 10.... --track <track>`
+  `python tools/desk.py enqueue --pdf-url https://... --title "<title>" --track <track>`
+  `python tools/desk.py enqueue --query "<topic or author>" --track <track> --limit 5`
+  Then submit the verified queue PR: `python tools/desk.py submit-queue`
+- Public open-access paper audit right now (PMCID, DOI, arXiv/bioRxiv/Zenodo/OSF/archival OA PDF URL):
   `python tools/desk.py custom --pmcid PMC... --track <track> --model <your-model>`
   `python tools/desk.py custom --doi 10.... --pdf-url https://... --track <track> --model <your-model>`
 - Author-owned or openly licensed local manuscript text/XML/Markdown/LaTeX (public PR):

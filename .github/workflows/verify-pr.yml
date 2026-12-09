@@ -6,6 +6,7 @@ on:
     paths:
       - "audits/**"
       - "docs/audits/**"
+      - "catalog/works.json"
 
 permissions:
   contents: read
@@ -41,6 +42,17 @@ jobs:
           if not changed:
               print("REJECTED: empty diff")
               sys.exit(1)
+
+          if changed == ["catalog/works.json"]:
+              import tempfile
+              base_raw = subprocess.check_output(["git", "show", f"{os.environ['BASE_SHA']}:catalog/works.json"])
+              with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as tf:
+                  tf.write(base_raw)
+                  base_tmp = tf.name
+              rc = subprocess.call(
+                  ["python3", "tools/verify_queue.py", "--base-file", base_tmp, "--head-file", "catalog/works.json", "--live-fetch"]
+              )
+              sys.exit(rc)
 
           audit_ids = set()
           rebuttal_pairs = set()

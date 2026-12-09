@@ -22,6 +22,7 @@ import sys
 import tempfile
 import time
 from typing import Any
+import urllib.parse
 
 from lxml import etree
 
@@ -36,6 +37,7 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 from forensics.source_anchor import (  # noqa: E402
+    _http_get,
     extract_jats_editorial_metadata,
     extract_pdf_pages_text,
     fetch_clinicaltrials_study,
@@ -55,6 +57,7 @@ from verify_audit import (  # noqa: E402
     MAX_AUTHORIZED_TEXT_BYTES,
     verify_audit,
 )
+from verify_queue import is_public_https_url, normalize_doi, verify_queue_additions  # noqa: E402
 from verify_rebuttal import verify_rebuttal  # noqa: E402
 
 UPSTREAM_REPO = os.environ.get("ACADEMIC_AUDIT_UPSTREAM", "ambientchiefbridge-cmd/academic-audit")
@@ -1136,6 +1139,407 @@ def cmd_submit(args: argparse.Namespace) -> int:
     return 0
 
 
+def _extract_basic_jats_meta(xml_bytes: bytes) -> dict[str, Any]:
+    meta: dict[str, Any] = {"title": "", "journal_name": "", "pub_year": None, "doi": ""}
+    try:
+        parser = etree.XMLParser(recover=True)
+        root = etree.fromstring(xml_bytes, parser=parser)
+    except Exception:
+        return meta
+    title_nodes = root.xpath(".//article-meta//title-group/article-title")
+    if title_nodes:
+        meta["title"] = " ".join(" ".join(title_nodes[0].itertext()).split())[:380]
+    j_nodes = root.xpath(".//journal-meta//journal-title")
+    if j_nodes:
+        meta["journal_name"] = " ".join(" ".join(j_nodes[0].itertext()).split())[:190]
+    for node in root.xpath(".//article-meta/article-id[@pub-id-type='doi']"):
+        txt = "".join(node.itertext()).strip()
+        if txt:
+            meta["doi"] = txt
+            break
+    for node in root.xpath(".//article-meta/pub-date/year"):
+        txt = "".join(node.itertext()).strip()
+        if txt.isdigit():
+            yr = int(txt)
+            if 1800 <= yr <= 2100:
+                meta["pub_year"] = yr
+                break
+    return meta
+
+
+def _split_tokens(values: list[str] | None) -> list[str]:
+    out: list[str] = []
+    for v in values or []:
+        for tok in re.split(r"[\s,;]+", str(v or "").strip()):
+            tok = tok.strip()
+            if tok and tok not in out:
+                out.append(tok)
+    return out
+
+
+def cmd_enqueue(args: argparse.Namespace) -> int:
+    """Resolve and append open-access candidate papers to catalog/works.json with stratum='community_added'."""
+    tracks_path = ROOT / "catalog" / "tracks.json"
+    tracks_data = json.loads(tracks_path.read_text(encoding="utf-8")) if tracks_path.is_file() else {"tracks": []}
+    valid_tracks = {str(t.get("id") or "") for t in (tracks_data.get("tracks") or []) if t.get("id")}
+    track = str(args.track or "psych-behavior").strip()
+    if valid_tracks and track not in valid_tracks:
+        print(f"Invalid --track {track!r}. Choose one of: {', '.join(sorted(valid_tracks))}")
+        return 1
+
+    pmcids = _split_tokens(args.pmcid)
+    dois = _split_tokens(args.doi)
+    pdf_url = str(args.pdf_url or "").strip()
+    query = str(args.query or "").strip()
+    if not any([pmcids, dois, pdf_url, query]):
+        print("Provide at least one of --pmcid, --doi, --pdf-url, or --query.")
+        return 1
+
+    works_path = ROOT / "catalog" / "works.json"
+    old_data = json.loads(works_path.read_text(encoding="utf-8")) if works_path.is_file() else {
+        "schema": "academic-audit-works.v1",
+        "generated_at_utc": _now_utc_iso(),
+        "works": [],
+    }
+    existing_works = list(old_data.get("works") or [])
+    existing_ids = {str(w.get("id") or "") for w in existing_works}
+    existing_pmcids = {str(w.get("pmcid") or "").strip().upper() for w in existing_works if w.get("pmcid")}
+    existing_dois = {normalize_doi(str(w.get("doi") or "")) for w in existing_works if w.get("doi")}
+    done_ids = _completed_ids()
+
+    prefix = "lawr" if track == "law-reviews" else track.split("-")[0][:4]
+    cache_dir = STATE_DIR / "cache" / "_enqueue"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    added: list[dict[str, Any]] = []
+    limit = min(max(1, int(args.limit or 5)), 15)
+
+    def _register_entry(entry: dict[str, Any]) -> bool:
+        wid = str(entry.get("id") or "")
+        pmc = str(entry.get("pmcid") or "").strip().upper()
+        ndoi = normalize_doi(str(entry.get("doi") or ""))
+        if wid in existing_ids or wid in done_ids:
+            print(f"SKIP duplicate id: {wid}")
+            return False
+        if pmc and pmc in existing_pmcids:
+            print(f"SKIP duplicate pmcid: {pmc}")
+            return False
+        if ndoi and ndoi in existing_dois:
+            print(f"SKIP duplicate doi: {ndoi}")
+            return False
+        existing_ids.add(wid)
+        if pmc:
+            existing_pmcids.add(pmc)
+        if ndoi:
+            existing_dois.add(ndoi)
+        added.append(entry)
+        return True
+
+    def _build_from_pmcid(raw_pmc: str, fallback_meta: dict[str, Any] | None = None) -> dict[str, Any] | None:
+        pmc = raw_pmc.strip().upper()
+        if not pmc.startswith("PMC"):
+            pmc = f"PMC{pmc}"
+        if pmc in existing_pmcids:
+            print(f"SKIP already in catalog: {pmc}")
+            return None
+        try:
+            xml_bytes, _, _, _ = fetch_jats_xml(pmc, cache_dir)
+        except Exception as exc:
+            print(f"SKIP {pmc}: failed to fetch canonical JATS XML ({exc})")
+            return None
+        jmeta = _extract_basic_jats_meta(xml_bytes)
+        fb = fallback_meta or {}
+        doi_val = str(fb.get("doi") or jmeta.get("doi") or "").strip()
+        oa_meta: dict[str, Any] = {}
+        if doi_val and not fb.get("authors"):
+            try:
+                oa_meta = resolve_doi_open_access(doi_val, cache_dir).get("work_meta") or {}
+            except Exception:
+                oa_meta = {}
+        title_val = str(args.title or fb.get("title") or oa_meta.get("title") or jmeta.get("title") or pmc).strip()[:380]
+        journal_val = str(args.journal or fb.get("journal_name") or oa_meta.get("journal_name") or jmeta.get("journal_name") or "").strip()[:190]
+        pub_year = int(args.pub_year) if args.pub_year else (fb.get("pub_year") or oa_meta.get("pub_year") or jmeta.get("pub_year"))
+        entry: dict[str, Any] = {
+            "id": f"{prefix}-{pmc.lower()}",
+            "track": track,
+            "stratum": "community_added",
+            "score": 85,
+            "pmcid": pmc,
+            "doi": doi_val,
+            "openalex_id": str(fb.get("openalex_id") or oa_meta.get("openalex_id") or ""),
+            "title": title_val,
+            "pub_year": pub_year,
+            "journal_name": journal_val,
+            "journal_issn": str(fb.get("journal_issn") or oa_meta.get("journal_issn") or ""),
+            "subfield": str(fb.get("subfield") or oa_meta.get("subfield") or ""),
+            "is_retracted": bool(fb.get("is_retracted") or oa_meta.get("is_retracted", False)),
+            "authors": fb.get("authors") or oa_meta.get("authors") or [],
+            "institutions": fb.get("institutions") or oa_meta.get("institutions") or [],
+            "funders": fb.get("funders") or oa_meta.get("funders") or [],
+        }
+        return entry
+
+    for raw_pmc in pmcids:
+        entry = _build_from_pmcid(raw_pmc)
+        if entry:
+            _register_entry(entry)
+
+    for raw_doi in dois:
+        resolved = resolve_doi_open_access(raw_doi, cache_dir)
+        wmeta = resolved.get("work_meta") or {}
+        if resolved.get("pmcid"):
+            entry = _build_from_pmcid(str(resolved["pmcid"]), fallback_meta=wmeta)
+            if entry:
+                _register_entry(entry)
+            continue
+        cand_pdf = str(resolved.get("oa_pdf_url") or "").strip()
+        if cand_pdf and is_public_https_url(cand_pdf):
+            title_val = str(args.title or wmeta.get("title") or raw_doi).strip()[:380]
+            slug = re.sub(r"[^a-z0-9]+", "-", title_val.lower()).strip("-")[:18] or "paper"
+            h6 = hashlib.sha1(f"{raw_doi}|{cand_pdf}".encode("utf-8")).hexdigest()[:6]
+            wid = f"{prefix}-{slug}-{h6}"
+            try:
+                pdf_bytes, _, pdf_sha, used_url = fetch_oa_pdf(cand_pdf, cache_dir=cache_dir, source_id=f"pdf_{wid}")
+                pages = extract_pdf_pages_text(pdf_bytes)
+                if not pages or not any(p.strip() for p in pages):
+                    raise RuntimeError("PDF contained zero extractable text pages")
+            except Exception as exc:
+                print(f"SKIP DOI {raw_doi}: open-access PDF verification failed ({exc})")
+                continue
+            entry = {
+                "id": wid,
+                "track": track,
+                "stratum": "community_added",
+                "score": 85,
+                "pmcid": "",
+                "doi": str(resolved.get("doi") or raw_doi),
+                "openalex_id": str(wmeta.get("openalex_id") or ""),
+                "title": title_val,
+                "pub_year": int(args.pub_year) if args.pub_year else wmeta.get("pub_year"),
+                "journal_name": str(args.journal or wmeta.get("journal_name") or "").strip()[:190],
+                "journal_issn": str(wmeta.get("journal_issn") or ""),
+                "subfield": str(wmeta.get("subfield") or ""),
+                "is_retracted": bool(wmeta.get("is_retracted", False)),
+                "oa_pdf_url": used_url,
+                "oa_pdf_sha256": pdf_sha,
+                "authors": wmeta.get("authors") or [],
+                "institutions": wmeta.get("institutions") or [],
+                "funders": wmeta.get("funders") or [],
+            }
+            _register_entry(entry)
+        else:
+            print(f"SKIP DOI {raw_doi}: no public Europe PMC PMCID or HTTPS open-access PDF found.")
+
+    if pdf_url:
+        if not is_public_https_url(pdf_url):
+            print(f"Invalid --pdf-url {pdf_url!r}: must be a public https:// URL.")
+            return 1
+        title_seed = str(args.title or Path(urllib.parse.urlparse(pdf_url).path).stem or "paper").strip()
+        slug = re.sub(r"[^a-z0-9]+", "-", title_seed.lower()).strip("-")[:18] or "paper"
+        h6 = hashlib.sha1(pdf_url.encode("utf-8")).hexdigest()[:6]
+        wid = f"{prefix}-{slug}-{h6}"
+        try:
+            pdf_bytes, _, pdf_sha, used_url = fetch_oa_pdf(pdf_url, cache_dir=cache_dir, source_id=f"pdf_{wid}")
+            pages = extract_pdf_pages_text(pdf_bytes)
+            if not pages or not any(p.strip() for p in pages):
+                print("PDF contained zero extractable text pages.")
+                return 1
+        except Exception as exc:
+            print(f"Failed to fetch --pdf-url: {exc}")
+            return 1
+        title_val = str(args.title or (pages[0].strip()[:120] if pages and pages[0].strip() else title_seed)).strip()[:380]
+        entry = {
+            "id": wid,
+            "track": track,
+            "stratum": "community_added",
+            "score": 85,
+            "pmcid": "",
+            "doi": "",
+            "title": title_val,
+            "pub_year": int(args.pub_year) if args.pub_year else None,
+            "journal_name": str(args.journal or "").strip()[:190],
+            "oa_pdf_url": used_url,
+            "oa_pdf_sha256": pdf_sha,
+            "authors": [],
+            "institutions": [],
+            "funders": [],
+        }
+        _register_entry(entry)
+
+    if query:
+        q_params = urllib.parse.urlencode(
+            {
+                "query": f"OPEN_ACCESS:y AND IN_EPMC:y AND ({query})",
+                "format": "json",
+                "resultType": "lite",
+                "pageSize": "30",
+                "sort": "CITED desc",
+            }
+        )
+        epmc_url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/search?{q_params}"
+        raw_epmc = _http_get(epmc_url, timeout=25, retries=1)
+        results = (json.loads(raw_epmc.decode("utf-8")).get("resultList") or {}).get("result") or []
+        q_added = 0
+        for rec in results:
+            if q_added >= limit:
+                break
+            cand_pmc = str(rec.get("pmcid") or "").strip().upper()
+            if not cand_pmc or cand_pmc in existing_pmcids:
+                continue
+            py = int(rec["pubYear"]) if str(rec.get("pubYear") or "").isdigit() else None
+            if track == "law-reviews" and (py is None or not (1850 <= py <= 2015)):
+                continue
+            fb = {
+                "doi": str(rec.get("doi") or "").strip(),
+                "title": " ".join(str(rec.get("title") or "").split()),
+                "journal_name": str(rec.get("journalTitle") or "").strip(),
+                "pub_year": py,
+            }
+            entry = _build_from_pmcid(cand_pmc, fallback_meta=fb)
+            if entry and _register_entry(entry):
+                q_added += 1
+
+    if not added:
+        print("No new open-access works were added to catalog/works.json.")
+        return 1
+
+    updated_data = {
+        "schema": "academic-audit-works.v1",
+        "generated_at_utc": _now_utc_iso(),
+        "works": existing_works + added,
+    }
+    ok, errs, _ = verify_queue_additions(ROOT, old_data, updated_data, live_fetch=False)
+    if not ok:
+        print("Queue validation failed:")
+        for e in errs:
+            print(f"  - {e}")
+        return 1
+
+    works_path.write_text(json.dumps(updated_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    print(f"ENQUEUED {len(added)} work(s) into catalog/works.json:")
+    for w in added:
+        print(f"  - {w['id']} ({w['track']}) | PMCID={w.get('pmcid') or '-'} | {str(w.get('title') or '')[:90]}")
+    print("Next: run `python tools/desk.py submit-queue` to open a verified pull request adding these papers to the repo.")
+    return 0
+
+
+def cmd_submit_queue(args: argparse.Namespace) -> int:
+    """Submit newly added community_added entries in catalog/works.json as a verified [QUEUE] PR."""
+    works_path = ROOT / "catalog" / "works.json"
+    if not works_path.is_file():
+        print("catalog/works.json not found.")
+        return 1
+    cur_data = json.loads(works_path.read_text(encoding="utf-8"))
+    cur_works = list(cur_data.get("works") or [])
+
+    fetch_res = _run(["git", "fetch", UPSTREAM_GIT_URL, "main"], check=False)
+    base_ref = "FETCH_HEAD" if fetch_res.returncode == 0 else "HEAD"
+    base_raw = _run(["git", "show", f"{base_ref}:catalog/works.json"]).stdout
+    base_data = json.loads(base_raw)
+    base_works = list(base_data.get("works") or [])
+    base_ids = {str(w.get("id") or "") for w in base_works}
+
+    added = [w for w in cur_works if str(w.get("id") or "") not in base_ids]
+    if not added:
+        print("No new community_added works in catalog/works.json to submit. Run 'python tools/desk.py enqueue ...' first.")
+        return 1
+
+    merged_data = {
+        "schema": "academic-audit-works.v1",
+        "generated_at_utc": _now_utc_iso(),
+        "works": base_works + added,
+    }
+    ok, errs, _ = verify_queue_additions(ROOT, base_data, merged_data, live_fetch=True)
+    if not ok:
+        print("REJECTED QUEUE ADDITION (local live verification):")
+        for err in errs:
+            print(f"  - {err}")
+        return 1
+
+    first_id = re.sub(r"[^a-z0-9-]+", "-", str(added[0].get("id") or "paper").lower()).strip("-")[:32]
+    branch = f"queue/add-{first_id}-{len(added)}"
+    login = _gh_login()
+    owner = UPSTREAM_REPO.split("/")[0]
+    is_owner = bool(login) and login.lower() == owner.lower()
+
+    _run(["git", "checkout", "-B", branch, base_ref])
+    works_path.write_text(json.dumps(merged_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    _run(["git", "add", "catalog/works.json"])
+    diff = _run(["git", "diff", "--cached", "--name-only"]).stdout.strip()
+    if not diff:
+        print("Nothing staged for catalog/works.json.")
+        return 1
+
+    msg = f"Add {len(added)} open-access paper(s) to queue"
+    _run(["git", "commit", "-m", msg])
+    push_remote, head_arg = _resolve_push_remote_and_head(branch, login)
+    _run(["git", "push", "-u", push_remote, branch, "--force-with-lease"])
+
+    pr_title = f"[QUEUE] Add {len(added)} open-access paper(s) to queue"
+    body_lines = [
+        f"Adds {len(added)} verified open-access candidate paper(s) (`stratum: community_added`) to `catalog/works.json`.",
+        "",
+    ]
+    for w in added:
+        body_lines.append(
+            f"- `{w['id']}` (`{w.get('track', '')}`): {str(w.get('title') or '')[:120]} "
+            f"(PMCID: `{w.get('pmcid') or '-'}`, DOI: `{w.get('doi') or '-'}`)"
+        )
+    pr_res = _gh([
+        "pr", "create", "--repo", UPSTREAM_REPO,
+        "--base", "main", "--head", head_arg,
+        "--title", pr_title, "--body", "\n".join(body_lines),
+    ])
+    if pr_res.returncode != 0:
+        view = _gh(["pr", "view", head_arg, "--repo", UPSTREAM_REPO, "--json", "url,number"], check=True)
+        pr_info = json.loads(view.stdout)
+        pr_url = pr_info["url"]
+        pr_num = str(pr_info["number"])
+    else:
+        pr_url = pr_res.stdout.strip().splitlines()[-1].strip()
+        pr_num = pr_url.rstrip("/").rsplit("/", 1)[-1]
+
+    merged = False
+    if not getattr(args, "no_wait", False):
+        deadline = time.time() + 240
+        while time.time() < deadline:
+            st = _gh(["pr", "view", pr_num, "--repo", UPSTREAM_REPO, "--json", "state,statusCheckRollup"])
+            if st.returncode == 0 and st.stdout.strip():
+                pdata = json.loads(st.stdout)
+                if pdata.get("state") == "MERGED":
+                    merged = True
+                    break
+                checks = pdata.get("statusCheckRollup") or []
+                verify_checks = [c for c in checks if "verify" in str(c.get("name", "")).lower()]
+                if verify_checks:
+                    concl = [str(c.get("conclusion") or "").upper() for c in verify_checks]
+                    if any(c in ("FAILURE", "CANCELLED", "TIMED_OUT") for c in concl):
+                        print(f"CI_FAILED for PR #{pr_num}: {concl}")
+                        return 1
+                    if all(c == "SUCCESS" for c in concl):
+                        for _ in range(6):
+                            time.sleep(5)
+                            st2 = _gh(["pr", "view", pr_num, "--repo", UPSTREAM_REPO, "--json", "state"])
+                            if st2.returncode == 0 and json.loads(st2.stdout).get("state") == "MERGED":
+                                merged = True
+                                break
+                        if merged:
+                            break
+                        if is_owner:
+                            mres = _gh(["pr", "merge", pr_num, "--repo", UPSTREAM_REPO, "--squash", "--delete-branch"])
+                            if mres.returncode == 0:
+                                merged = True
+                                break
+            time.sleep(8)
+
+    _run(["git", "checkout", "main"], check=False)
+    fetch_after = _run(["git", "fetch", UPSTREAM_GIT_URL, "main"], check=False)
+    if fetch_after.returncode == 0 and not _run(["git", "status", "--porcelain"], check=False).stdout.strip():
+        _run(["git", "reset", "--hard", "FETCH_HEAD"], check=False)
+
+    print(json.dumps({"added_ids": [w["id"] for w in added], "pr_url": pr_url, "merged": merged}, indent=2))
+    return 0
+
+
 def cmd_release(args: argparse.Namespace) -> int:
     wid = args.work_id
     closed = _close_claim_issues(wid, f"Released lease: `{args.reason}`")
@@ -1244,6 +1648,22 @@ def main(argv: list[str] | None = None) -> int:
     p_sub.add_argument("--live-fetch", action="store_true")
     p_sub.add_argument("--no-wait", action="store_true")
     p_sub.set_defaults(func=cmd_submit)
+
+    p_enq = sub.add_parser("enqueue")
+    p_enq.add_argument("--pmcid", action="append", default=[])
+    p_enq.add_argument("--doi", action="append", default=[])
+    p_enq.add_argument("--pdf-url", default="")
+    p_enq.add_argument("--query", default="")
+    p_enq.add_argument("--track", default="psych-behavior")
+    p_enq.add_argument("--limit", type=int, default=5)
+    p_enq.add_argument("--title", default="")
+    p_enq.add_argument("--journal", default="")
+    p_enq.add_argument("--pub-year", type=int, default=0)
+    p_enq.set_defaults(func=cmd_enqueue)
+
+    p_sq = sub.add_parser("submit-queue")
+    p_sq.add_argument("--no-wait", action="store_true")
+    p_sq.set_defaults(func=cmd_submit_queue)
 
     p_rel = sub.add_parser("release")
     p_rel.add_argument("work_id")

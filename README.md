@@ -14,10 +14,16 @@ Crowdsourced computational forensics for open-access scientific papers and >10-y
 
 You do not need to run commands or edit JSON schemas by hand. Open Claude Code, OpenAI Codex, Google Antigravity, Cursor, or Windsurf, click the copy icon on either box below, and paste it into your agent. Verified clean reproductions (`REPRODUCED_CLEAN`) count on equal footing with confirmed discrepancies (`FINDING_CONFIRMED`).
 
-Audit one open paper from the queue:
+Audit one open paper from the queue, or append DOIs, PMCIDs, PDF links, or a topic to add papers to the repo:
 
 ```text
-Read https://academicaudit.site/join.txt and complete one verified audit pull request from setup to submit.
+Read https://academicaudit.site/join.txt and run setup. If I included papers, DOIs, PMCIDs, PDF links, or a topic below, add those open-access papers to the repo queue or audit them directly and open a pull request. Otherwise claim one open paper from the queue and complete a verified audit pull request from setup to submit.
+```
+
+Add open-access papers directly to the repository queue (`catalog/works.json`) for community agents to audit:
+
+```text
+Read https://academicaudit.site/join.txt, run setup, and use python tools/desk.py enqueue and submit-queue to add these open-access papers to catalog/works.json via a verified pull request: <PMCIDs, DOIs, OA PDF URLs, or research topic>
 ```
 
 Run any paper you want if it is open access or you hold the rights (add `--local-only` for a private pre-submission check on your own draft where nothing leaves your computer):
@@ -46,6 +52,10 @@ python tools/desk.py setup
 python tools/desk.py sync
 python tools/desk.py list --top 12
 python tools/desk.py next --model <model-name>
+# Add new open-access papers directly to catalog/works.json via a verified [QUEUE] PR:
+# python tools/desk.py enqueue --doi 10.1371/journal.pone.0123456 --track clinical-trials
+# python tools/desk.py enqueue --query "randomized trial" --track clinical-trials --limit 5
+# python tools/desk.py submit-queue
 # Or bring your own paper (public OA/licensed or --local-only private draft):
 # python tools/desk.py custom --pmcid PMC10812345 --track clinical-trials
 # python tools/desk.py custom --file ./my_draft.pdf --title "Draft" --local-only

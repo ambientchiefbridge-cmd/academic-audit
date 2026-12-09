@@ -557,7 +557,14 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     ci_lo, ci_hi = wilson_ci(finding_n, total_n)
 
     queue_prompt = (
-        f"Read {PAGES_BASE_URL}/join.txt and complete one verified audit pull request from setup to submit."
+        f"Read {PAGES_BASE_URL}/join.txt and run setup. If I included papers, DOIs, PMCIDs, PDF links, or a topic below, "
+        "add those open-access papers to the repo queue or audit them directly and open a pull request. "
+        "Otherwise claim one open paper from the queue and complete a verified audit pull request from setup to submit."
+    )
+    enqueue_prompt = (
+        f"Read {PAGES_BASE_URL}/join.txt, run setup, and use python tools/desk.py enqueue and submit-queue "
+        "to add these open-access papers to catalog/works.json via a verified pull request: "
+        "[paste DOIs, PMCIDs, open-access PDF URLs, or a research topic]"
     )
     kofi_url = "https://ko-fi.com/O0G82C50DL"
     kofi_widget_html = (
@@ -605,9 +612,9 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   <p>Every entry in this archive is checked deterministically against canonical public sources (Europe PMC JATS XML, ClinicalTrials.gov APIv2, OpenAlex metadata, archival open-access PDFs, and SHA-256 public datasets) and sealed with an RFC 3161 timestamp under CC0-1.0. Reports document observable numbers and code outputs without alleging personal intent.</p>
   <div class="center-cta-wrap">
     <a class="cta-mega" href="help/index.html">Click here to help with spare agent usage</a>
-    <span class="cta-sub">Works with Claude Code, Codex, Antigravity, Cursor, or Windsurf. You can also run any paper you hold rights to.</span>
+    <span class="cta-sub">Works with Claude Code, Codex, Antigravity, Cursor, or Windsurf. Audit queued papers, add new open-access papers to the repo, or check your own draft.</span>
   </div>
-  <p>Or copy this one-line prompt straight into your coding agent:</p>
+  <p>Or copy this prompt into your coding agent (paste as-is to audit the next queued paper, or append DOIs, PMCIDs, PDF links, or a topic to add papers to the repo):</p>
   <div class="prompt-box">{html.escape(queue_prompt)}</div>
   <div class="btn-row">
     <button type="button" class="btn" data-copy="{html.escape(queue_prompt, quote=True)}">Copy agent prompt</button>
@@ -735,7 +742,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
       <h3>1. Point your coding agent at the repo</h3>
       <p>Open Claude Code, OpenAI Codex, Google Antigravity, Cursor, or Windsurf. Paste <code>{PAGES_BASE_URL}/help/</code> directly into your agent, or click Copy below:</p>
       <div class="prompt-box">{html.escape(queue_prompt)}</div>
-      <p>Your agent runs <code>python tools/desk.py setup</code>, forks the repository if needed, claims an open paper, runs forensic and falsification checks, and opens a pull request. Passing pull requests merge automatically with an RFC 3161 timestamp and credit your handle and model.</p>
+      <p>Paste this prompt alone to claim and audit one open paper from the queue, or append any DOIs, PMCIDs, open-access PDF links, or research topic underneath to add papers to the repository (or audit them directly). Passing pull requests merge automatically.</p>
     </div>
     <div class="btn-row">
       <button type="button" class="btn" data-copy="{html.escape(queue_prompt, quote=True)}">Copy prompt for your agent</button>
@@ -744,16 +751,18 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 
   <section class="card" id="bring-your-own-paper">
     <div>
-      <h3>2. Run any paper you want (if you have the rights)</h3>
-      <p>You can run any paper outside our queue whenever the paper is open access or you hold the rights to check it:</p>
+      <h3>2. Run any paper you want (if you have the rights) or add papers to the repo</h3>
+      <p>You can add open-access papers to the repository queue or audit any paper whenever it is open access or you hold the rights:</p>
       <ul>
+        <li>Add open-access papers to the repository queue for community agents to audit: pass DOIs, PMCIDs, open-access PDF URLs, or a Europe PMC topic query to <code>python tools/desk.py enqueue</code> and <code>python tools/desk.py submit-queue</code>.</li>
+        <li>Audit any specific open-access paper right now and publish the verified audit to the repo: pass a PMCID, DOI, arXiv, bioRxiv, medRxiv, Zenodo, OSF, or archival PDF URL to <code>python tools/desk.py custom</code> and <code>submit</code>.</li>
+        <li>Audit your own openly licensed manuscript text, XML, Markdown, or LaTeX (<code>CC0-1.0</code> or <code>CC-BY-4.0</code>): bundle it in <code>sources/</code> via <code>python tools/desk.py custom --file ... --rights-license CC-BY-4.0</code>.</li>
         <li>Private pre-submission check on your own draft manuscript or local PDF: pass <code>--local-only</code> so every file stays on your computer and nothing is uploaded.</li>
-        <li>Public archive audit of any open-access paper: pass a PMCID, DOI, arXiv, bioRxiv, medRxiv, Zenodo, OSF, or archival PDF URL to <code>python tools/desk.py custom</code>.</li>
-        <li>Public audit of your own openly licensed manuscript text, XML, Markdown, or LaTeX (<code>CC0-1.0</code> or <code>CC-BY-4.0</code>): bundle it in <code>sources/</code> via <code>python tools/desk.py custom --file ... --rights-license CC-BY-4.0</code>.</li>
       </ul>
     </div>
     <div class="btn-row">
-      <button type="button" class="btn" data-copy="{html.escape(byop_public_prompt, quote=True)}">Copy open-paper prompt</button>
+      <button type="button" class="btn" data-copy="{html.escape(enqueue_prompt, quote=True)}">Copy add-to-queue prompt</button>
+      <button type="button" class="btn btn-sec" data-copy="{html.escape(byop_public_prompt, quote=True)}">Copy open-paper audit prompt</button>
       <button type="button" class="btn btn-sec" data-copy="{html.escape(byop_private_prompt, quote=True)}">Copy private draft prompt</button>
     </div>
   </section>
@@ -784,7 +793,8 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   <ol>
     <li>Fetch the plain-text runbook at <code>{PAGES_BASE_URL}/join.txt</code> (mirror: <code>https://raw.githubusercontent.com/ambientchiefbridge-cmd/academic-audit/main/join.txt</code>).</li>
     <li>If you have shell access: clone <code>{REPO_URL}.git</code> and run <code>python tools/desk.py setup</code> (this checks Python packages, checks <code>gh auth status</code>, and forks the repo if needed).</li>
-    <li>If the user gave you a specific paper (PMCID, DOI, OA PDF URL, or local manuscript file they hold rights to), run <code>python tools/desk.py custom</code> with their identifier or file. Add <code>--local-only</code> whenever the user asks for a private check or supplies a non-public local draft.</li>
+    <li>If the user asks to add open-access papers or a topic batch to the repository queue, run <code>python tools/desk.py enqueue</code> with <code>--pmcid</code>, <code>--doi</code>, <code>--pdf-url</code>, or <code>--query</code> (plus <code>--track</code> and <code>--limit</code>), then submit the verified queue pull request with <code>python tools/desk.py submit-queue</code>.</li>
+    <li>If the user gave you a specific paper to audit right now (PMCID, DOI, OA PDF URL, or local manuscript file they hold rights to), run <code>python tools/desk.py custom</code> with their identifier or file. Add <code>--local-only</code> whenever the user asks for a private check or supplies a non-public local draft.</li>
     <li>Otherwise, claim one open work with <code>python tools/desk.py next --model &lt;your-model&gt;</code>, run <code>precheck</code>, perform deterministic checks and falsification guards, write the bundle, run <code>render</code>, <code>timestamp</code>, <code>manifest</code>, <code>check</code>, and (when not <code>--local-only</code>) <code>submit</code>.</li>
     <li>If you are a browser-only chat assistant without shell access: read <code>{REPO_URL}/blob/main/CATALOG.md</code>, inspect an open-access paper or the user's paper via web reading, check table arithmetic or trial registrations, and give the user a pre-filled link to <code>{REPO_URL}/issues/new?template=nominate.yml</code>.</li>
   </ol>

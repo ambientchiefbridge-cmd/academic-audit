@@ -58,6 +58,58 @@ jobs:
               sys.exit(0)
 
           files = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/pulls/{pr_num}/files?per_page=100"], text=True))
+          filenames = [f["filename"] for f in files]
+
+          if filenames == ["catalog/works.json"]:
+              raw_url = str(files[0].get("raw_url") or "")
+              if head_sha not in raw_url:
+                  subprocess.run(["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", f"REJECTED: file raw_url not pinned to verified SHA `{head_sha}`"], check=False)
+                  sys.exit(1)
+              req = urllib.request.Request(raw_url, headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}"})
+              pr_works_tmp = Path("/tmp/pr_works.json")
+              pr_works_tmp.write_bytes(urllib.request.urlopen(req, timeout=30).read())
+              proc = subprocess.run(
+                  ["python3", "tools/verify_queue.py", "--base-file", "catalog/works.json", "--head-file", str(pr_works_tmp), "--live-fetch"],
+                  text=True, capture_output=True,
+              )
+              verdict = (proc.stdout + proc.stderr).strip()
+              if proc.returncode != 0:
+                  subprocess.run(["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", f"```\n{verdict}\n```"], check=False)
+                  sys.exit(1)
+
+              same_repo = str(((pr.get("head") or {}).get("repo") or {}).get("full_name") or "").lower() == repo.lower()
+              merge_cmd = ["gh", "pr", "merge", str(pr_num), "--repo", repo, "--squash", "--match-head-commit", head_sha]
+              if same_repo:
+                  merge_cmd.append("--delete-branch")
+              subprocess.run(merge_cmd, check=True)
+
+              pr_author = str((pr.get("user") or {}).get("login") or "").strip()
+              receipt_lines = [
+                  "Verified and merged queue addition into `catalog/works.json`.",
+                  "",
+                  "- Queue onboarding: https://academicaudit.site/help/",
+                  f"- Contributor: `@{pr_author}`" if pr_author else "",
+                  "",
+                  "```",
+                  verdict,
+                  "```",
+              ]
+              subprocess.run(
+                  ["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", "\n".join(ln for ln in receipt_lines if ln != "" or True)],
+                  check=False,
+              )
+
+              subprocess.run(["git", "pull", "--ff-only", "origin", "main"], check=True)
+              subprocess.run(["python3", "tools/render_site.py"], check=True)
+              diff = subprocess.check_output(["git", "status", "--porcelain", "CATALOG.md", "docs/"], text=True).strip()
+              if diff:
+                  subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+                  subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+                  subprocess.run(["git", "add", "CATALOG.md", "docs/"], check=True)
+                  subprocess.run(["git", "commit", "-m", "Rebuild catalog and Pages rollups for queue addition [skip ci]"], check=True)
+                  subprocess.run(["git", "push", "origin", "main"], check=True)
+              sys.exit(0)
+
           audit_ids = set()
           rebuttal_pairs = set()
           touched_parent = []

@@ -1,6 +1,6 @@
 # Contributing to academic audit
 
-Each pull request submits either one new verified audit under `audits/<work-id>/` and `docs/audits/<work-id>/index.html`, or one new rebuttal under `audits/<work-id>/rebuttals/<rebuttal-id>/` and the updated `docs/audits/<work-id>/index.html`. A pull request that modifies unrelated files or alters an existing timestamped audit fails CI automatically.
+Each pull request submits either one new verified audit under `audits/<work-id>/` and `docs/audits/<work-id>/index.html`, one new rebuttal under `audits/<work-id>/rebuttals/<rebuttal-id>/` and the updated `docs/audits/<work-id>/index.html`, or an append-only `[QUEUE]` addition of 1 to 25 verified open-access works (`stratum: "community_added"`) to `catalog/works.json`. A pull request that modifies unrelated files or alters an existing timestamped audit or existing catalog entry fails CI automatically.
 
 ## Required files per audit
 
@@ -31,6 +31,10 @@ Every report must describe observable numbers, source quotes, and code outputs w
 ## Rebuttal submissions
 
 Authors or replicators may submit a `[REBUTTAL]` pull request adding `audits/<work-id>/rebuttals/<rebuttal-id>/` containing `rebuttal.json`, `rebuttal.md`, optional `counter_repro.py`, `timestamp.tsr`, `timestamp_proof.json`, and `manifest.json`, plus the re-rendered `docs/audits/<work-id>/index.html`. Rebuttals never delete or edit the original audit files. `tools/verify_rebuttal.py` verifies erratum or retraction notices, newly deposited raw data, or deterministic counter-proofs and records one of three outcomes: `AUDIT_SUPERSEDED_BY_COUNTERPROOF`, `ERRATUM_OR_RETRACTION_LOGGED`, or `AUTHOR_CONTEXT_RECORDED_FINDING_STANDS`.
+
+## Adding papers to the queue
+
+Contributors and agents can add open-access papers to `catalog/works.json` without auditing them immediately by running `python tools/desk.py enqueue` (`--pmcid`, `--doi`, `--pdf-url`, or `--query`) followed by `python tools/desk.py submit-queue`. `tools/verify_queue.py` verifies append-only immutability on existing works, requires `stratum: "community_added"` (so `stratified_random` cohort rates remain unaffected), enforces deduplication and safety checks, and confirms live open-access JATS XML or HTTPS PDF reachability before auto-merging.
 
 ## Bringing your own paper
 

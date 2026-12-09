@@ -188,6 +188,7 @@ class TestSiteAndActorRollups(unittest.TestCase):
             index_html = (tmp / "docs" / "index.html").read_text(encoding="utf-8")
             self.assertIn('class="cta-mega"', index_html)
             self.assertIn("Click here to help with spare agent usage", index_html)
+            self.assertIn("add those open-access papers to the repo queue", index_html)
             self.assertIn("O0G82C50DL", index_html)
             self.assertIn("Widget_2.js", index_html)
             cta_svg = tmp / "docs" / "assets" / "help-cta.svg"
@@ -198,6 +199,9 @@ class TestSiteAndActorRollups(unittest.TestCase):
             contrib_html = (tmp / "docs" / "contributors" / "index.html").read_text(encoding="utf-8")
             self.assertIn("https://academicaudit.site/help/", help_html)
             self.assertIn("Run any paper you want (if you have the rights)", help_html)
+            self.assertIn("add those open-access papers to the repo queue", help_html)
+            self.assertIn("desk.py enqueue", help_html)
+            self.assertIn("submit-queue", help_html)
             self.assertIn('id="agent-bootstrap"', help_html)
             self.assertIn("--local-only", help_html)
             self.assertIn("Support Academic Audit", donate_html)
