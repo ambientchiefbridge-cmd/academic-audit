@@ -191,6 +191,16 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
 
     body_html = _markdown_to_html(report_md, bundle_dir)
     badge_class = "badge-clean" if verdict == "REPRODUCED_CLEAN" else "badge-finding"
+    verdict_label = "Reproduced Clean" if verdict == "REPRODUCED_CLEAN" else "Finding Confirmed"
+    social_title = f"{verdict_label}: {title}"
+    codes_join = ", ".join(codes) if codes else verdict
+    social_desc = (
+        f"Machine-verified computational audit ({work_id}, {track})"
+        + (f" in {journal}" if journal else "")
+        + f". Verdict codes: {codes_join}. Checked against canonical public sources under CC0-1.0."
+    )
+    social_img_url = f"{PAGES_BASE_URL}/assets/audits/{work_id}.png?v=1"
+    social_img_alt = f"Academic Audit {verdict_label} card for {work_id}: {title}"
 
     json_ld = json.dumps(
         {
@@ -214,6 +224,22 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
 <meta name="citation_title" content="Computational audit: {html.escape(title)}">
 <meta name="citation_publication_date" content="{pub_date}">
 <meta name="citation_public_url" content="{PAGES_BASE_URL}/audits/{html.escape(work_id)}/">
+<meta name="description" content="{html.escape(social_desc, quote=True)}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Academic Audit">
+<meta property="og:title" content="{html.escape(social_title, quote=True)}">
+<meta property="og:description" content="{html.escape(social_desc, quote=True)}">
+<meta property="og:url" content="{PAGES_BASE_URL}/audits/{html.escape(work_id)}/">
+<meta property="og:image" content="{html.escape(social_img_url, quote=True)}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{html.escape(social_img_alt, quote=True)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{html.escape(social_title, quote=True)}">
+<meta name="twitter:description" content="{html.escape(social_desc, quote=True)}">
+<meta name="twitter:image" content="{html.escape(social_img_url, quote=True)}">
+<meta name="twitter:image:alt" content="{html.escape(social_img_alt, quote=True)}">
 <script type="application/ld+json">{json_ld}</script>
 <style>
 body {{ font: 15px/1.55 Georgia, 'Times New Roman', serif; color: #16181a; max-width: 920px; margin: 0 auto; padding: 24px 18px; background: #fcfcfd; }}

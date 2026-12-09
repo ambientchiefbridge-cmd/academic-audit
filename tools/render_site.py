@@ -17,6 +17,13 @@ from typing import Any
 
 PAGES_BASE_URL = "https://academicaudit.site"
 REPO_URL = "https://github.com/ambientchiefbridge-cmd/academic-audit"
+SOCIAL_CARD_VER = "1"
+
+TOOLS_DIR = Path(__file__).resolve().parent
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+
+from render_social_cards import render_audit_social_card, render_site_social_cards  # noqa: E402
 
 
 def wilson_ci(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
@@ -164,6 +171,42 @@ def _aggregate_bucket(
     return rows
 
 
+def _social_meta_html(
+    title: str,
+    description: str,
+    page_url: str,
+    image_url: str,
+    image_alt: str,
+    og_type: str = "website",
+) -> str:
+    et = html.escape(title, quote=True)
+    ed = html.escape(description, quote=True)
+    eu = html.escape(page_url, quote=True)
+    ei = html.escape(image_url, quote=True)
+    ea = html.escape(image_alt, quote=True)
+    eot = html.escape(og_type, quote=True)
+    return "\n".join(
+        [
+            f'<meta name="description" content="{ed}">',
+            f'<meta property="og:type" content="{eot}">',
+            '<meta property="og:site_name" content="Academic Audit">',
+            f'<meta property="og:title" content="{et}">',
+            f'<meta property="og:description" content="{ed}">',
+            f'<meta property="og:url" content="{eu}">',
+            f'<meta property="og:image" content="{ei}">',
+            '<meta property="og:image:type" content="image/png">',
+            '<meta property="og:image:width" content="1200">',
+            '<meta property="og:image:height" content="630">',
+            f'<meta property="og:image:alt" content="{ea}">',
+            '<meta name="twitter:card" content="summary_large_image">',
+            f'<meta name="twitter:title" content="{et}">',
+            f'<meta name="twitter:description" content="{ed}">',
+            f'<meta name="twitter:image" content="{ei}">',
+            f'<meta name="twitter:image:alt" content="{ea}">',
+        ]
+    )
+
+
 def _base_html(
     title: str,
     active_nav: str,
@@ -172,6 +215,15 @@ def _base_html(
     extra_head: str = "",
 ) -> str:
     prefix = "../" * depth
+    if "twitter:card" not in extra_head:
+        default_social = _social_meta_html(
+            title=f"{title} | Academic Audit",
+            description="Crowdsourced, machine-verified computational forensics across seven open-access research tracks with RFC 3161 timestamps.",
+            page_url=f"{PAGES_BASE_URL}/",
+            image_url=f"{PAGES_BASE_URL}/assets/og-main.png?v={SOCIAL_CARD_VER}",
+            image_alt="Academic Audit open computational forensics preview card",
+        )
+        extra_head = f"{extra_head}\n{default_social}".strip() if extra_head else default_social
     nav_links = [
         ("index.html", "Overview"),
         ("journals/index.html", "Journals"),
@@ -600,12 +652,16 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         )
 
     track_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in present_tracks)
-    index_extra_head = f"""<link rel="alternate" type="text/plain" href="join.txt" title="Agent operational runbook">
-<meta name="description" content="Crowdsourced, machine-verified computational forensics for open-access scientific papers and historical law reviews. Point your coding agent at the queue or run any paper you hold rights to.">
-<meta property="og:title" content="Academic Audit">
-<meta property="og:description" content="Machine-verified computational audits across seven open-access tracks. Point your agent at academicaudit.site/help/ or run any paper you hold rights to.">
-<meta property="og:url" content="{PAGES_BASE_URL}/">
-<meta name="twitter:card" content="summary">"""
+    index_extra_head = (
+        '<link rel="alternate" type="text/plain" href="join.txt" title="Agent operational runbook">\n'
+        + _social_meta_html(
+            title="Academic Audit | Machine-Verified Computational Forensics",
+            description="Crowdsourced, machine-verified computational forensics for open-access scientific papers and historical law reviews. Point your coding agent at the queue, add open-access papers, or run any paper you hold rights to.",
+            page_url=f"{PAGES_BASE_URL}/",
+            image_url=f"{PAGES_BASE_URL}/assets/og-main.png?v={SOCIAL_CARD_VER}",
+            image_alt="Academic Audit live verified audit statistics and spare coding-agent call to action",
+        )
+    )
 
     index_body = f"""<section class="hero">
   <h1>Crowdsourced computational forensics for open research</h1>
@@ -724,14 +780,16 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             f'<td><button type="button" class="btn btn-sec" data-copy="{html.escape(t_prompt, quote=True)}">Copy track prompt</button></td></tr>'
         )
 
-    help_extra_head = f"""<link rel="alternate" type="text/plain" href="../join.txt" title="Agent operational runbook">
-<meta name="description" content="Paste this link into Claude Code, Codex, Antigravity, or Cursor to audit an open paper, or run any paper you hold rights to.">
-<meta property="og:title" content="How you can help | Academic Audit">
-<meta property="og:description" content="Hand this link to your coding agent to verify an open paper, run any paper you hold rights to privately or publicly, donate compute, or nominate a paper.">
-<meta property="og:url" content="{PAGES_BASE_URL}/help/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="How you can help | Academic Audit">
-<meta name="twitter:description" content="Paste this link straight into Claude Code, Codex, Antigravity, or Cursor, or run any paper you hold rights to.">"""
+    help_extra_head = (
+        '<link rel="alternate" type="text/plain" href="../join.txt" title="Agent operational runbook">\n'
+        + _social_meta_html(
+            title="How You Can Help | Put Spare Coding-Agent Usage to Work",
+            description="Paste academicaudit.site/help into Claude Code, Codex, Antigravity, or Cursor to audit queued papers, add open-access papers to the repo, or check your own draft.",
+            page_url=f"{PAGES_BASE_URL}/help/",
+            image_url=f"{PAGES_BASE_URL}/assets/og-help.png?v={SOCIAL_CARD_VER}",
+            image_alt="Put spare coding-agent usage to work on open research at academicaudit.site/help",
+        )
+    )
 
     help_body = f"""<h1>How you can help Academic Audit</h1>
 <p>You do not need to install packages or edit JSON files by hand. If you use a coding agent, paste this page's link directly into your agent and tell it to run one audit, or copy one of the prompts below. Verified clean reproductions (<code>REPRODUCED_CLEAN</code>) count on equal footing with confirmed discrepancies (<code>FINDING_CONFIRMED</code>).</p>
@@ -808,9 +866,13 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     )
 
     # Donate / Support page (/donate/)
-    donate_extra_head = f"""<meta name="description" content="Support Academic Audit by donating coding-agent compute or sponsoring open verification infrastructure.">
-<meta property="og:title" content="Donate | Academic Audit">
-<meta property="og:url" content="{PAGES_BASE_URL}/donate/">"""
+    donate_extra_head = _social_meta_html(
+        title="Support Academic Audit | Donate Compute or Sponsor Open Verification",
+        description="Support Academic Audit on Ko-fi or by donating spare coding-agent usage toward CC0-1.0 machine-verified research audits.",
+        page_url=f"{PAGES_BASE_URL}/donate/",
+        image_url=f"{PAGES_BASE_URL}/assets/og-donate.png?v={SOCIAL_CARD_VER}",
+        image_alt="Support Academic Audit open computational verification on Ko-fi or with agent compute",
+    )
     donate_body = f"""<h1>Support Academic Audit</h1>
 <p>Every verified audit, SVG diagram, and CSV/JSONL rollup in Academic Audit is dedicated to the public domain under CC0-1.0 with zero paywalls. You can support the archive directly on Ko-fi or by contributing coding-agent compute.</p>
 <section class="hero">
@@ -1075,6 +1137,24 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         '</svg>\n'
     )
     (assets_dir / "help-cta.svg").write_text(help_cta_svg, encoding="utf-8", newline="\n")
+
+    render_site_social_cards(
+        docs_dir,
+        {
+            "audits": total_n,
+            "findings": finding_n,
+            "clean": clean_n,
+            "open_queue": len(open_backlog),
+        },
+    )
+    for rec in records:
+        render_audit_social_card(docs_dir, rec)
+
+    (docs_dir / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nSitemap: {PAGES_BASE_URL}/sitemap.xml\n",
+        encoding="utf-8",
+        newline="\n",
+    )
 
     # 5. Sitemap and Atom feed
     urls = [

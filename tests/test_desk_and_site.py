@@ -10,6 +10,8 @@ import sys
 import tempfile
 import unittest
 
+from PIL import Image
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
@@ -106,6 +108,11 @@ class TestSiteAndActorRollups(unittest.TestCase):
             editors_html = (tmp / "docs" / "editors" / "index.html").read_text(encoding="utf-8")
             self.assertIn("Alex Handling", editors_html)
             self.assertIn("32.5", editors_html)  # median of 30..35
+
+            audit_card = tmp / "docs" / "assets" / "audits" / "clin-pmc100000.png"
+            self.assertTrue(audit_card.is_file())
+            with Image.open(audit_card) as im:
+                self.assertEqual(im.size, (1200, 630))
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
@@ -189,15 +196,25 @@ class TestSiteAndActorRollups(unittest.TestCase):
             self.assertIn('class="cta-mega"', index_html)
             self.assertIn("Click here to help with spare agent usage", index_html)
             self.assertIn("add those open-access papers to the repo queue", index_html)
+            self.assertIn('content="summary_large_image"', index_html)
+            self.assertIn("https://academicaudit.site/assets/og-main.png?v=1", index_html)
             self.assertIn("O0G82C50DL", index_html)
             self.assertIn("Widget_2.js", index_html)
             cta_svg = tmp / "docs" / "assets" / "help-cta.svg"
             self.assertTrue(cta_svg.is_file())
             self.assertIn("Click here to help with spare agent usage", cta_svg.read_text(encoding="utf-8"))
+            self.assertTrue((tmp / "docs" / "robots.txt").is_file())
+            for cname in ("og-main.png", "og-help.png", "og-donate.png"):
+                cpath = tmp / "docs" / "assets" / cname
+                self.assertTrue(cpath.is_file(), f"Missing {cname}")
+                with Image.open(cpath) as im:
+                    self.assertEqual(im.size, (1200, 630))
             help_html = (tmp / "docs" / "help" / "index.html").read_text(encoding="utf-8")
             donate_html = (tmp / "docs" / "donate" / "index.html").read_text(encoding="utf-8")
             contrib_html = (tmp / "docs" / "contributors" / "index.html").read_text(encoding="utf-8")
             self.assertIn("https://academicaudit.site/help/", help_html)
+            self.assertIn('content="summary_large_image"', help_html)
+            self.assertIn("https://academicaudit.site/assets/og-help.png?v=1", help_html)
             self.assertIn("Run any paper you want (if you have the rights)", help_html)
             self.assertIn("add those open-access papers to the repo queue", help_html)
             self.assertIn("desk.py enqueue", help_html)
