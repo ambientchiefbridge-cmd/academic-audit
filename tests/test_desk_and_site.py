@@ -215,6 +215,38 @@ class TestSiteAndActorRollups(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_next_random_skips_metadata_only_and_honors_exclude_track(self) -> None:
+        import desk
+        from unittest.mock import patch
+
+        tmp = Path(tempfile.mkdtemp(prefix="audit_rand_test_"))
+        try:
+            (tmp / "catalog").mkdir(parents=True, exist_ok=True)
+            (tmp / "audits").mkdir(parents=True, exist_ok=True)
+            works = [
+                {"id": "stub-no-ft", "track": "law-reviews", "score": 100, "title": "Metadata Stub Only"},
+                {"id": "lawr-pdf-ok", "track": "law-reviews", "score": 99, "title": "Law Review PDF", "oa_pdf_url": "https://example.org/a.pdf"},
+                {"id": "psyc-pmc111", "track": "psych-behavior", "score": 50, "title": "Psych Paper", "pmcid": "PMC111"},
+            ]
+            (tmp / "catalog" / "works.json").write_text(json.dumps({"works": works}) + "\n", encoding="utf-8", newline="\n")
+
+            def fake_fetch_jats(pmcid: str, cache_dir: Path, **_: object) -> tuple[bytes, Path, str, str]:
+                xml = b"<article><body><p>Sample text</p></body></article>"
+                p = cache_dir / f"{pmcid}_fullText.xml"
+                p.write_bytes(xml)
+                return xml, p, "abc123", f"https://example.org/{pmcid}.xml"
+
+            with patch.object(desk, "ROOT", tmp), patch.object(desk, "STATE_DIR", tmp / ".desk"), patch.object(
+                desk, "fetch_jats_xml", side_effect=fake_fetch_jats
+            ):
+                rc = desk.main(["next", "--random", "--exclude-track", "law-reviews", "--local-only", "--model", "test"])
+                self.assertEqual(rc, 0)
+                self.assertTrue((tmp / "audits" / "psyc-pmc111" / "source_snapshot.json").is_file())
+                self.assertFalse((tmp / "audits" / "stub-no-ft").exists())
+                self.assertFalse((tmp / "audits" / "lawr-pdf-ok").exists())
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
 
 if __name__ == "__main__":
     unittest.main()

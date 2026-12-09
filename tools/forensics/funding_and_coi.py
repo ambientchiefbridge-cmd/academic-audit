@@ -7,6 +7,8 @@ from typing import Any
 
 from lxml import etree
 
+from forensics.source_anchor import extract_pdf_pages_text, normalize_pdf_text
+
 KNOWN_INDUSTRY_FUNDREF_PARENTS: dict[str, dict[str, Any]] = {
     "10.13039/100019021": {
         "funder_name": "Foundation for a Smoke-Free World",
@@ -35,6 +37,17 @@ def _norm(text: str) -> str:
     return " ".join(text.replace("\u2019", "'").split())
 
 
+def _extract_doc_text(raw_bytes: bytes) -> str:
+    head = raw_bytes.lstrip()
+    if head.startswith(b"%PDF-"):
+        return _norm(normalize_pdf_text(" ".join(extract_pdf_pages_text(raw_bytes))))
+    if head.startswith(b"{"):
+        return _norm(raw_bytes.decode("utf-8", errors="replace"))
+    parser = etree.XMLParser(recover=True)
+    root = etree.fromstring(raw_bytes, parser=parser)
+    return _norm(" ".join(root.itertext()))
+
+
 def _extract_author_orcids(root: etree._Element) -> set[str]:
     found: set[str] = set()
     for cid in root.xpath(".//contrib[@contrib-type='author']//contrib-id"):
@@ -53,8 +66,42 @@ def verify_undisclosed_coi(
     comparator_xml_bytes: bytes | None = None,
     shared_orcid: str = "",
     comparator_coi_quote: str = "",
+    undisclosed_entity_terms: list[str] | None = None,
+    shared_author_surname: str = "",
 ) -> dict[str, Any]:
-    """Verify documentary contradiction between a 'no competing interests' statement and FundRef or same-ORCID COI disclosures."""
+    """Verify documentary contradiction between a 'no competing interests' or star-footnote disclosure and FundRef or same-author COI records."""
+    if check_mode == "pdf_undisclosed_affiliation_or_funder":
+        t_text = _extract_doc_text(target_xml_bytes)
+        norm_bio = _norm(normalize_pdf_text(claimed_no_coi_quote))
+        bio_quote_anchored = bool(norm_bio and norm_bio in t_text)
+        entity_terms = [str(t).strip() for t in (undisclosed_entity_terms or industry_parent_terms or []) if str(t).strip()]
+        entity_mentions = [t for t in entity_terms if t.lower() in t_text.lower()]
+        entity_omitted_in_target = bool(entity_terms) and (len(entity_mentions) == 0)
+
+        comparator_verified = False
+        if comparator_xml_bytes is not None and comparator_coi_quote and shared_author_surname:
+            c_text = _extract_doc_text(comparator_xml_bytes)
+            norm_comp = _norm(normalize_pdf_text(comparator_coi_quote))
+            comp_quote_ok = bool(norm_comp and norm_comp in c_text)
+            surname_re = re.compile(rf"\b{re.escape(shared_author_surname.strip())}\b", re.IGNORECASE)
+            author_in_both = bool(surname_re.search(t_text) and surname_re.search(c_text))
+            entity_in_comp = any(t.lower() in c_text.lower() for t in entity_terms)
+            comparator_verified = comp_quote_ok and author_in_both and entity_in_comp
+
+        confirmed = bio_quote_anchored and entity_omitted_in_target and comparator_verified
+        return {
+            "check_type": "funding_coi",
+            "check_mode": check_mode,
+            "bio_disclosure_quote_anchored": bio_quote_anchored,
+            "undisclosed_entity_terms_checked": entity_terms,
+            "entity_terms_mentioned_in_target": entity_mentions,
+            "entity_omitted_in_target": entity_omitted_in_target,
+            "shared_author_surname": shared_author_surname or None,
+            "comparator_disclosure_verified": comparator_verified,
+            "feasible": not confirmed,
+            "verdict_code": "UNDISCLOSED_FUNDING_OR_COI" if confirmed else "REPRODUCED_CLEAN",
+        }
+
     parser = etree.XMLParser(recover=True)
     t_root = etree.fromstring(target_xml_bytes, parser=parser)
     t_text = _norm(" ".join(t_root.itertext()))

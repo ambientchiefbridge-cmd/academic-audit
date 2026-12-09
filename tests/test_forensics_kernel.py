@@ -528,6 +528,59 @@ class TestForensicsKernel(unittest.TestCase):
         )
         self.assertFalse(bad_p1)
 
+    def test_pdf_undisclosed_affiliation_or_funder_coi(self) -> None:
+        from pypdf import PdfWriter
+        from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+
+        def _make_pdf(text: str) -> bytes:
+            writer = PdfWriter()
+            page = writer.add_blank_page(width=612, height=792)
+            font_dict = DictionaryObject(
+                {
+                    NameObject("/Type"): NameObject("/Font"),
+                    NameObject("/Subtype"): NameObject("/Type1"),
+                    NameObject("/BaseFont"): NameObject("/Helvetica"),
+                }
+            )
+            page[NameObject("/Resources")] = DictionaryObject(
+                {NameObject("/Font"): DictionaryObject({NameObject("/F1"): writer._add_object(font_dict)})}
+            )
+            stream = DecodedStreamObject()
+            stream.set_data(f"BT /F1 12 Tf 72 720 Td ({text}) Tj ET".encode("latin-1"))
+            page[NameObject("/Contents")] = writer._add_object(stream)
+            buf = io.BytesIO()
+            writer.write(buf)
+            return buf.getvalue()
+
+        target_pdf = _make_pdf("By Jane Vance. Professor of Law, State University. No external support reported.")
+        comp_pdf = _make_pdf("By Jane Vance. Consulting counsel retained by Acme Energy Corp in 2012 litigation.")
+
+        flagged = verify_undisclosed_coi(
+            target_xml_bytes=target_pdf,
+            claimed_no_coi_quote="Professor of Law, State University. No external support reported.",
+            check_mode="pdf_undisclosed_affiliation_or_funder",
+            comparator_xml_bytes=comp_pdf,
+            comparator_coi_quote="Consulting counsel retained by Acme Energy Corp in 2012 litigation.",
+            undisclosed_entity_terms=["Acme Energy"],
+            shared_author_surname="Vance",
+        )
+        self.assertEqual(flagged["verdict_code"], "UNDISCLOSED_FUNDING_OR_COI")
+        self.assertTrue(flagged["entity_omitted_in_target"])
+        self.assertTrue(flagged["comparator_disclosure_verified"])
+
+        disclosed_pdf = _make_pdf("By Jane Vance. Professor of Law. Author served as counsel to Acme Energy Corp.")
+        clean = verify_undisclosed_coi(
+            target_xml_bytes=disclosed_pdf,
+            claimed_no_coi_quote="Professor of Law. Author served as counsel to Acme Energy Corp.",
+            check_mode="pdf_undisclosed_affiliation_or_funder",
+            comparator_xml_bytes=comp_pdf,
+            comparator_coi_quote="Consulting counsel retained by Acme Energy Corp in 2012 litigation.",
+            undisclosed_entity_terms=["Acme Energy"],
+            shared_author_surname="Vance",
+        )
+        self.assertEqual(clean["verdict_code"], "REPRODUCED_CLEAN")
+        self.assertFalse(clean["entity_omitted_in_target"])
+
 
 if __name__ == "__main__":
     unittest.main()

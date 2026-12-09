@@ -380,6 +380,8 @@ def _run_kernel_check(
                 comparator_xml_bytes=comp_bytes,
                 shared_orcid=str(params.get("shared_orcid") or ""),
                 comparator_coi_quote=str(params.get("comparator_coi_quote") or ""),
+                undisclosed_entity_terms=params.get("undisclosed_entity_terms"),
+                shared_author_surname=str(params.get("shared_author_surname") or ""),
             )
         elif ctype == "reexecution_sandbox":
             if trusted_kernel_only:

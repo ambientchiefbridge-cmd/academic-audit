@@ -76,6 +76,30 @@ NHST_CHI2_RE = re.compile(
     r"(?:chi2|χ2|X2)\s*\(\s*(\d+(?:\.\d+)?)(?:\s*,\s*N\s*=\s*\d+)?\s*\)\s*=\s*(\d+(?:\.\d+)?)\s*[,;]\s*p\s*([<>=])\s*(0?\.\d+)",
     re.IGNORECASE,
 )
+SPINBOT_TELLS: tuple[str, ...] = (
+    "screen perusers",
+    "occupation fulfillment",
+    "client surveys",
+    "ocular exterior",
+    "profound learning",
+    "counterfeit consciousness",
+    "arbitrary timberland",
+    "guileless bayes",
+    "bosom malignancy",
+    "vitality utilization",
+    "fluffy logic",
+    "hereditary calculation",
+    "help vector machine",
+    "mean square mistake",
+    "flag to commotion",
+    "innate calculation",
+)
+PDF_DISCLOSURE_RE = re.compile(
+    r"\b(?:thank|funded|funding|grant|support(?:ed)?\s+by|counsel|amicus|amici|represented|"
+    r"retained|consultant|consulting|client|fellow|foundation|institute|disclos\w+|conflict)\b",
+    re.IGNORECASE,
+)
+COI_SNIPPET_RE = re.compile(r"\b(?:conflict|competing\s+interest|disclos\w+)\b", re.IGNORECASE)
 
 
 def _tool_env() -> dict[str, str]:
@@ -319,9 +343,20 @@ def _role_matches(actual_role: str, requested_role: str) -> bool:
     return ar == rf
 
 
-def _matches_filters(work: dict[str, Any], track: str = "", affiliation: str = "", role: str = "") -> bool:
-    if track and str(work.get("track") or "").lower() != track.lower():
+def _matches_filters(
+    work: dict[str, Any],
+    track: str = "",
+    affiliation: str = "",
+    role: str = "",
+    exclude_track: str = "",
+) -> bool:
+    w_track = str(work.get("track") or "").lower()
+    if track and w_track != track.lower():
         return False
+    if exclude_track:
+        excluded = {t.strip().lower() for t in str(exclude_track).split(",") if t.strip()}
+        if w_track in excluded:
+            return False
     if affiliation and str(work.get("political_affiliation") or "").lower() != affiliation.lower():
         return False
     if role and not _role_matches(str(work.get("author_role") or ""), role):
@@ -375,11 +410,14 @@ def cmd_list(args: argparse.Namespace) -> int:
     claimed = set() if args.local_only else _open_remote_claims()
     aff_f = str(getattr(args, "affiliation", "") or "").strip()
     role_f = str(getattr(args, "role", "") or "").strip()
+    excl_f = str(getattr(args, "exclude_track", "") or "").strip()
+    ft_only = bool(getattr(args, "full_text_only", False))
     filtered = [
         w for w in works
         if w["id"] not in done
         and w["id"] not in claimed
-        and _matches_filters(w, track=args.track, affiliation=aff_f, role=role_f)
+        and (not ft_only or bool(w.get("pmcid") or w.get("oa_pdf_url")))
+        and _matches_filters(w, track=args.track, affiliation=aff_f, role=role_f, exclude_track=excl_f)
     ]
     filtered.sort(key=lambda w: (-int(w.get("score", 0)), w["id"]))
     for w in filtered[: args.top]:
@@ -429,77 +467,108 @@ def cmd_next(args: argparse.Namespace) -> int:
         if work["id"] in done:
             print(f"Work {work['id']} is already audited.")
             return 1
+        ordered = [work]
     else:
         aff_f = str(getattr(args, "affiliation", "") or "").strip()
         role_f = str(getattr(args, "role", "") or "").strip()
+        excl_f = str(getattr(args, "exclude_track", "") or "").strip()
         candidates = [
             w for w in works
             if w["id"] not in done
             and w["id"] not in claimed
-            and _matches_filters(w, track=args.track, affiliation=aff_f, role=role_f)
+            and bool(w.get("pmcid") or w.get("oa_pdf_url"))
+            and _matches_filters(w, track=args.track, affiliation=aff_f, role=role_f, exclude_track=excl_f)
         ]
         if not candidates:
-            print("No unclaimed works available.")
+            print("No unclaimed full-text works available.")
             return 1
         candidates.sort(key=lambda w: (-int(w.get("score", 0)), w["id"]))
         if getattr(args, "deterministic", False):
-            work = candidates[0]
+            ordered = [candidates[0]]
+        elif getattr(args, "random", False):
+            ordered = random.sample(candidates, len(candidates))
         else:
-            work = random.choice(candidates[: min(10, len(candidates))])
-    wid = work["id"]
-    cache_dir = STATE_DIR / "cache" / wid
-    cache_dir.mkdir(parents=True, exist_ok=True)
+            pool = candidates[: min(10, len(candidates))]
+            ordered = random.sample(pool, len(pool))
 
-    # Fetch canonical NCBI PMC JATS XML + NCT records into local cache
+    chosen_work: dict[str, Any] | None = None
     sources: list[dict[str, Any]] = []
-    if work.get("pmcid"):
-        xml_bytes, xml_path, xml_sha, used_url = fetch_jats_xml(work["pmcid"], cache_dir)
-        jats_meta = extract_jats_editorial_metadata(xml_bytes)
-        sources.append(
-            {
-                "id": f"pmc_{work['pmcid'].lower()}",
-                "kind": "jats_xml",
-                "pmcid": work["pmcid"],
-                "url": used_url,
-                "sha256": xml_sha,
-            }
-        )
-        for nct in jats_meta.get("nct_ids") or []:
-            try:
-                nct_data = fetch_clinicaltrials_study(nct, cache_dir)
-                nct_raw = (json.dumps(nct_data, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
-                import hashlib
-                sources.append(
+    cache_dir = STATE_DIR / "cache"
+    last_exc: Exception | None = None
+
+    for cand in ordered[: min(3, len(ordered))]:
+        wid_try = cand["id"]
+        cdir_try = STATE_DIR / "cache" / wid_try
+        cdir_try.mkdir(parents=True, exist_ok=True)
+        sources_try: list[dict[str, Any]] = []
+        try:
+            # Fetch canonical NCBI PMC JATS XML + NCT records or OA PDF into local cache
+            if cand.get("pmcid"):
+                xml_bytes, xml_path, xml_sha, used_url = fetch_jats_xml(cand["pmcid"], cdir_try)
+                jats_meta = extract_jats_editorial_metadata(xml_bytes)
+                sources_try.append(
                     {
-                        "id": f"ctgov_{nct.lower()}",
-                        "kind": "clinicaltrials_json",
-                        "nct_id": nct,
-                        "url": f"https://clinicaltrials.gov/api/v2/studies/{nct}",
-                        "sha256": hashlib.sha256(nct_raw).hexdigest(),
+                        "id": f"pmc_{cand['pmcid'].lower()}",
+                        "kind": "jats_xml",
+                        "pmcid": cand["pmcid"],
+                        "url": used_url,
+                        "sha256": xml_sha,
                     }
                 )
-            except Exception:
-                pass
-        (cache_dir / "jats_editorial_meta.json").write_text(
-            json.dumps(jats_meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
-        )
-    elif work.get("oa_pdf_url"):
-        mirrors = [work["original_pdf_url"]] if work.get("original_pdf_url") and work["original_pdf_url"] != work["oa_pdf_url"] else []
-        _, _, pdf_sha, used_url = fetch_oa_pdf(
-            work["oa_pdf_url"],
-            cache_dir=cache_dir,
-            source_id=f"pdf_{wid}",
-            mirror_urls=mirrors,
-        )
-        src_entry: dict[str, Any] = {
-            "id": f"pdf_{wid}",
-            "kind": "oa_pdf",
-            "url": used_url,
-            "sha256": pdf_sha,
-        }
-        if mirrors:
-            src_entry["mirror_urls"] = mirrors
-        sources.append(src_entry)
+                for nct in jats_meta.get("nct_ids") or []:
+                    try:
+                        nct_data = fetch_clinicaltrials_study(nct, cdir_try)
+                        nct_raw = (json.dumps(nct_data, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+                        sources_try.append(
+                            {
+                                "id": f"ctgov_{nct.lower()}",
+                                "kind": "clinicaltrials_json",
+                                "nct_id": nct,
+                                "url": f"https://clinicaltrials.gov/api/v2/studies/{nct}",
+                                "sha256": hashlib.sha256(nct_raw).hexdigest(),
+                            }
+                        )
+                    except Exception:
+                        pass
+                (cdir_try / "jats_editorial_meta.json").write_text(
+                    json.dumps(jats_meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
+                )
+            elif cand.get("oa_pdf_url"):
+                mirrors = (
+                    [cand["original_pdf_url"]]
+                    if cand.get("original_pdf_url") and cand["original_pdf_url"] != cand["oa_pdf_url"]
+                    else []
+                )
+                _, _, pdf_sha, used_url = fetch_oa_pdf(
+                    cand["oa_pdf_url"],
+                    cache_dir=cdir_try,
+                    source_id=f"pdf_{wid_try}",
+                    mirror_urls=mirrors,
+                )
+                src_entry: dict[str, Any] = {
+                    "id": f"pdf_{wid_try}",
+                    "kind": "oa_pdf",
+                    "url": used_url,
+                    "sha256": pdf_sha,
+                }
+                if mirrors:
+                    src_entry["mirror_urls"] = mirrors
+                sources_try.append(src_entry)
+            chosen_work = cand
+            sources = sources_try
+            cache_dir = cdir_try
+            break
+        except Exception as exc:
+            last_exc = exc
+            if getattr(args, "work_id", ""):
+                raise
+            print(f"Transient fetch failure for {wid_try} ({exc}); trying next candidate...")
+
+    if chosen_work is None:
+        raise RuntimeError(f"Failed to fetch canonical source for selected candidates: {last_exc}")
+
+    work = chosen_work
+    wid = work["id"]
 
     if not args.local_only:
         _gh(
@@ -819,6 +888,18 @@ def cmd_precheck(args: argparse.Namespace) -> int:
                     break
             if len(candidates) >= 25:
                 break
+        star_footnote_disclosure_lines: list[dict[str, Any]] = []
+        for idx, ptxt in enumerate(pages[:3], start=1):
+            for s in re.split(r"(?<=[.!?])\s+", ptxt):
+                sc = s.strip()
+                if not sc:
+                    continue
+                if sc.startswith(("*", "\u2020")) or PDF_DISCLOSURE_RE.search(sc):
+                    star_footnote_disclosure_lines.append({"page": idx, "excerpt": sc[:300]})
+                    if len(star_footnote_disclosure_lines) >= 12:
+                        break
+            if len(star_footnote_disclosure_lines) >= 12:
+                break
         leads = {
             "work_id": wid,
             "source_kind": "oa_pdf",
@@ -826,13 +907,15 @@ def cmd_precheck(args: argparse.Namespace) -> int:
             "page_count": len(pages),
             "word_count": len(words),
             "quoted_spans_detected": len(quoted_spans),
+            "star_footnote_disclosure_lines": star_footnote_disclosure_lines,
             "unquoted_analytical_candidates": candidates,
         }
         out_path = cache_dir / "precheck_leads.json"
         out_path.write_text(json.dumps(leads, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
         print(
             f"Precheck {wid} (oa_pdf): pages={len(pages)}, words={len(words)}, "
-            f"quoted_spans={len(quoted_spans)}, unquoted_candidates={len(candidates)}"
+            f"quoted_spans={len(quoted_spans)}, disclosure_lines={len(star_footnote_disclosure_lines)}, "
+            f"unquoted_candidates={len(candidates)}"
         )
         print(f"Saved leads to {out_path}")
         return 0
@@ -856,9 +939,25 @@ def cmd_precheck(args: argparse.Namespace) -> int:
         res = verify_nhst("chi2", stat_v, float(p_str), op, df1=df1, p_decimals=max(2, len(p_str) - 1))
         nhst_leads.append({"quote": m.group(0), **res})
 
+    low_text = full_text.lower()
+    spinbot_tells_found = [phrase for phrase in SPINBOT_TELLS if phrase in low_text]
+    funding_groups = [
+        " ".join(" ".join(fg.itertext()).split())
+        for fg in root.xpath(".//funding-group")
+        if "".join(fg.itertext()).strip()
+    ]
+    coi_snippets = [
+        s.strip()[:300]
+        for s in re.split(r"(?<=[.!?])\s+", full_text)
+        if COI_SNIPPET_RE.search(s)
+    ][:5]
+
     leads = {
         "work_id": wid,
         "editorial_metadata": jats_meta,
+        "spinbot_tells_found": spinbot_tells_found,
+        "funding_groups": funding_groups,
+        "coi_snippets": coi_snippets,
         "nhst_candidates_scanned": len(nhst_leads),
         "nhst_flagged": [x for x in nhst_leads if x["verdict_code"] != "REPRODUCED_CLEAN"],
         "nhst_clean_sample": [x for x in nhst_leads if x["verdict_code"] == "REPRODUCED_CLEAN"][:10],
@@ -868,6 +967,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
     print(
         f"Precheck {wid}: tables={jats_meta['table_count']}, figures={jats_meta['figure_count']}, "
         f"editors={len(jats_meta['editors'])}, ncts={len(jats_meta['nct_ids'])}, "
+        f"spinbot_tells={len(spinbot_tells_found)}, funding_groups={len(funding_groups)}, "
         f"nhst_scanned={len(nhst_leads)}, nhst_flagged={len(leads['nhst_flagged'])}"
     )
     print(f"Saved leads to {out_path}")
@@ -1567,20 +1667,24 @@ def main(argv: list[str] | None = None) -> int:
 
     p_list = sub.add_parser("list")
     p_list.add_argument("--track", default="")
+    p_list.add_argument("--exclude-track", default="")
     p_list.add_argument("--affiliation", default="")
     p_list.add_argument("--role", default="")
+    p_list.add_argument("--full-text-only", action="store_true")
     p_list.add_argument("--top", type=int, default=12)
     p_list.add_argument("--local-only", action="store_true")
     p_list.set_defaults(func=cmd_list)
 
     p_next = sub.add_parser("next")
     p_next.add_argument("--track", default="")
+    p_next.add_argument("--exclude-track", default="")
     p_next.add_argument("--affiliation", default="")
     p_next.add_argument("--role", default="")
     p_next.add_argument("--work-id", default="")
     p_next.add_argument("--model", default="local-agent")
     p_next.add_argument("--local-only", action="store_true")
     p_next.add_argument("--deterministic", action="store_true")
+    p_next.add_argument("--random", action="store_true")
     p_next.set_defaults(func=cmd_next)
 
     p_cus = sub.add_parser("custom")
