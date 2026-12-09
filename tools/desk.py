@@ -15,6 +15,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import time
 from typing import Any
 
 from lxml import etree
@@ -32,11 +33,11 @@ if str(TOOLS_DIR) not in sys.path:
 from forensics.source_anchor import (  # noqa: E402
     extract_jats_editorial_metadata,
     fetch_clinicaltrials_study,
-    fetch_europe_pmc_jats,
+    fetch_jats_xml,
     fetch_openalex_work,
 )
 from forensics.stat_consistency import verify_nhst  # noqa: E402
-from render_audit import render_audit  # noqa: E402
+from render_audit import PAGES_BASE_URL, render_audit  # noqa: E402
 from render_site import render_site  # noqa: E402
 from timestamp_proof import compute_bundle_payload_sha256, request_timestamp  # noqa: E402
 from verify_audit import verify_audit  # noqa: E402
@@ -167,33 +168,47 @@ def cmd_list(args: argparse.Namespace) -> int:
     return 0
 
 
+def _close_claim_issues(wid: str, comment: str) -> None:
+    res = _gh(["issue", "list", "--repo", UPSTREAM_REPO, "--state", "open", "--label", "claimed", "--json", "number,title"])
+    if res.returncode == 0 and res.stdout.strip():
+        for iss in json.loads(res.stdout):
+            if f"[CLAIM] {wid}" in str(iss.get("title") or ""):
+                _gh(["issue", "close", str(iss["number"]), "--repo", UPSTREAM_REPO, "--comment", comment])
+
+
 def cmd_next(args: argparse.Namespace) -> int:
     works = _load_works()
     done = _completed_ids()
     claimed = set() if args.local_only else _open_remote_claims()
-    candidates = [
-        w for w in works
-        if w["id"] not in done and w["id"] not in claimed and (not args.track or w["track"] == args.track)
-    ]
-    if not candidates:
-        print("No unclaimed works available.")
-        return 1
-    work = candidates[0]
+    if getattr(args, "work_id", ""):
+        work = _work_by_id(args.work_id)
+        if work["id"] in done:
+            print(f"Work {work['id']} is already audited.")
+            return 1
+    else:
+        candidates = [
+            w for w in works
+            if w["id"] not in done and w["id"] not in claimed and (not args.track or w["track"] == args.track)
+        ]
+        if not candidates:
+            print("No unclaimed works available.")
+            return 1
+        work = candidates[0]
     wid = work["id"]
     cache_dir = STATE_DIR / "cache" / wid
     cache_dir.mkdir(parents=True, exist_ok=True)
 
-    # Fetch canonical Europe PMC JATS XML + NCT records into local cache
+    # Fetch canonical NCBI PMC JATS XML + NCT records into local cache
     sources: list[dict[str, Any]] = []
     if work.get("pmcid"):
-        xml_bytes, xml_path, xml_sha = fetch_europe_pmc_jats(work["pmcid"], cache_dir)
+        xml_bytes, xml_path, xml_sha, used_url = fetch_jats_xml(work["pmcid"], cache_dir)
         jats_meta = extract_jats_editorial_metadata(xml_bytes)
         sources.append(
             {
-                "id": f"epmc_{work['pmcid'].lower()}",
+                "id": f"pmc_{work['pmcid'].lower()}",
                 "kind": "jats_xml",
                 "pmcid": work["pmcid"],
-                "url": f"https://www.ebi.ac.uk/europepmc/webservices/rest/{work['pmcid']}/fullTextXML",
+                "url": used_url,
                 "sha256": xml_sha,
             }
         )
@@ -251,7 +266,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
     if not xml_files:
         work = _work_by_id(wid)
         if work.get("pmcid"):
-            _, xml_path, _ = fetch_europe_pmc_jats(work["pmcid"], cache_dir)
+            _, xml_path, _, _ = fetch_jats_xml(work["pmcid"], cache_dir)
             xml_files = [xml_path]
         else:
             print(f"No JATS XML found for {wid}")
@@ -404,20 +419,104 @@ def cmd_submit(args: argparse.Namespace) -> int:
     if rc != 0:
         return rc
     branch = f"rebuttal/{wid}-{args.rebuttal}" if args.rebuttal else f"audit/{wid}"
-    _run(["git", "checkout", "-b", branch])
+    _run(["git", "checkout", "-B", branch, "main"])
     if args.rebuttal:
         _run(["git", "add", f"audits/{wid}/rebuttals/{args.rebuttal}", f"docs/audits/{wid}/index.html"])
         msg = f"Add rebuttal {args.rebuttal} for {wid}"
         pr_title = f"[REBUTTAL] {wid}/{args.rebuttal}"
+        pr_body = f"Verified rebuttal `{args.rebuttal}` for audited work `{wid}`."
     else:
+        mf = json.loads((ROOT / "audits" / wid / "manifest.json").read_text(encoding="utf-8"))
+        wm = mf.get("work_meta") or {}
         _run(["git", "add", f"audits/{wid}", f"docs/audits/{wid}/index.html"])
         msg = f"Add verified audit {wid}"
-        pr_title = f"[AUDIT] {wid}"
+        pr_title = f"[AUDIT] {wid}: {str(wm.get('title') or wid)[:72]}"
+        pr_body = "\n".join([
+            f"Machine-verified computational audit `{wid}` (`{mf.get('track', '')}`).",
+            "",
+            f"- Verdict: `{mf.get('overall_verdict', '')}` (`{', '.join(mf.get('verdict_codes') or [])}`)",
+            f"- DOI / PMCID: `{wm.get('doi', '')}` / `{wm.get('pmcid', '')}`",
+            f"- Journal: {wm.get('journal_name', '')}",
+            f"- Bundle Payload SHA-256: `{mf.get('payload_sha256', '')}`",
+            "- Licenses: `CC0-1.0` (audit record/diagrams), `Apache-2.0` (verification code)",
+        ])
+
+    diff = _run(["git", "diff", "--cached", "--name-only"]).stdout.strip()
+    if not diff:
+        print(f"Nothing staged for {wid}")
+        return 1
     _run(["git", "commit", "-m", msg])
-    _run(["git", "push", "-u", "origin", branch])
-    res = _gh(["pr", "create", "--repo", UPSTREAM_REPO, "--title", pr_title, "--body", f"Automated desk submission for `{wid}`."])
-    print(res.stdout.strip() or res.stderr.strip())
-    return res.returncode
+    _run(["git", "push", "-u", "origin", branch, "--force-with-lease"])
+
+    pr_res = _gh([
+        "pr", "create", "--repo", UPSTREAM_REPO,
+        "--base", "main", "--head", branch,
+        "--title", pr_title, "--body", pr_body,
+    ])
+    if pr_res.returncode != 0:
+        view = _gh(["pr", "view", branch, "--repo", UPSTREAM_REPO, "--json", "url,number"], check=True)
+        pr_info = json.loads(view.stdout)
+        pr_url = pr_info["url"]
+        pr_num = str(pr_info["number"])
+    else:
+        pr_url = pr_res.stdout.strip().splitlines()[-1].strip()
+        pr_num = pr_url.rstrip("/").rsplit("/", 1)[-1]
+
+    merged = False
+    if not getattr(args, "no_wait", False):
+        deadline = time.time() + 240
+        while time.time() < deadline:
+            st = _gh(["pr", "view", pr_num, "--repo", UPSTREAM_REPO, "--json", "state,statusCheckRollup"])
+            if st.returncode == 0 and st.stdout.strip():
+                pdata = json.loads(st.stdout)
+                if pdata.get("state") == "MERGED":
+                    merged = True
+                    break
+                checks = pdata.get("statusCheckRollup") or []
+                verify_checks = [c for c in checks if "verify" in str(c.get("name", "")).lower()]
+                if verify_checks:
+                    concl = [str(c.get("conclusion") or "").upper() for c in verify_checks]
+                    if any(c in ("FAILURE", "CANCELLED", "TIMED_OUT") for c in concl):
+                        print(f"CI_FAILED for PR #{pr_num}: {concl}")
+                        return 1
+                    if all(c == "SUCCESS" for c in concl):
+                        # Give workflow_run Auto-Merge Verified Audit 30s to comment and squash-merge
+                        for _ in range(6):
+                            time.sleep(5)
+                            st2 = _gh(["pr", "view", pr_num, "--repo", UPSTREAM_REPO, "--json", "state"])
+                            if st2.returncode == 0 and json.loads(st2.stdout).get("state") == "MERGED":
+                                merged = True
+                                break
+                        if merged:
+                            break
+                        mres = _gh(["pr", "merge", pr_num, "--repo", UPSTREAM_REPO, "--squash", "--delete-branch"])
+                        if mres.returncode == 0:
+                            merged = True
+                            break
+            time.sleep(8)
+
+    _run(["git", "checkout", "main"])
+    _run(["git", "fetch", "origin", "main"])
+    _run(["git", "merge", "--ff-only", "origin/main"])
+
+    if merged:
+        render_site(ROOT)
+        st = _run(["git", "status", "--porcelain", "CATALOG.md", "docs/"]).stdout.strip()
+        if st:
+            _run(["git", "add", "CATALOG.md", "docs/"])
+            _run(["git", "commit", "-m", f"Update catalog and Pages rollups for {wid} [skip ci]"])
+            _run(["git", "push", "origin", "main"])
+        if not args.rebuttal:
+            _close_claim_issues(wid, f"Published and merged in {pr_url}.")
+
+    result = {
+        "work_id": wid,
+        "pr_url": pr_url,
+        "merged": merged,
+        "pages_url": f"{PAGES_BASE_URL}/audits/{wid}/",
+    }
+    print(json.dumps(result, indent=2))
+    return 0
 
 
 def cmd_release(args: argparse.Namespace) -> int:
@@ -447,6 +546,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_next = sub.add_parser("next")
     p_next.add_argument("--track", default="")
+    p_next.add_argument("--work-id", default="")
     p_next.add_argument("--model", default="local-agent")
     p_next.add_argument("--local-only", action="store_true")
     p_next.set_defaults(func=cmd_next)
@@ -488,6 +588,7 @@ def main(argv: list[str] | None = None) -> int:
     p_sub.add_argument("work_id")
     p_sub.add_argument("--rebuttal", default="")
     p_sub.add_argument("--live-fetch", action="store_true")
+    p_sub.add_argument("--no-wait", action="store_true")
     p_sub.set_defaults(func=cmd_submit)
 
     p_rel = sub.add_parser("release")

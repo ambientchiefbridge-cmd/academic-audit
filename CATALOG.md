@@ -51,11 +51,11 @@ Verified audits: 2 (1 confirmed findings, 1 clean controls) | Open cohort works 
 | `prec-pmc7102627` | `preclinical-bio` | 100 | `PMC7102627` | Cell | SARS-CoV-2 Cell Entry Depends on ACE2 and TMPRSS2 and Is Blocked by a Clinically Proven Proteas |
 | `prec-pmc8238499` | `preclinical-bio` | 100 | `PMC8238499` | Cell | Integrated analysis of multimodal single-cell data. |
 | `prec-pmc8371605` | `preclinical-bio` | 100 | `PMC8371605` | Nature | Highly accurate protein structure prediction with AlphaFold. |
-| `psyc-pmc10653297` | `psych-behavior` | 100 | `PMC10653297` | Hepatology | A multisociety Delphi consensus statement on new fatty liver disease nomenclature. |
-| `psyc-pmc305345` | `psych-behavior` | 100 | `PMC305345` | BMC Medical Research Methodology | The development of QUADAS: a tool for the quality assessment of studies of diagnostic accuracy  |
-| `psyc-pmc3541470` | `psych-behavior` | 100 | `PMC3541470` | BMJ | SPIRIT 2013 explanation and elaboration: guidance for protocols of clinical trials. |
-| `psyc-pmc4010955` | `psych-behavior` | 100 | `PMC4010955` | NeuroImage | Permutation inference for the general linear model. |
-| `psyc-pmc5008686` | `psych-behavior` | 100 | `PMC5008686` | Nature Neuroscience | Functional connectome fingerprinting: identifying individuals using patterns of brain connectiv |
-| `psyc-pmc6004510` | `psych-behavior` | 100 | `PMC6004510` | Frontiers in Public Health | Best Practices for Developing and Validating Scales for Health, Social, and Behavioral Research |
-| `psyc-pmc8691845` | `psych-behavior` | 100 | `PMC8691845` | The Lancet Infectious Diseases | A clinical case definition of post-COVID-19 condition by a Delphi consensus. |
-| `psyc-pmc9617234` | `psych-behavior` | 100 | `PMC9617234` | Implementation Science | The updated Consolidated Framework for Implementation Research based on user feedback. |
+| `psyc-pmc7790395` | `psych-behavior` | 84 | `PMC7790395` | PLoS ONE | Psychological impacts from COVID-19 among university students: Risk factors across seven states |
+| `psyc-pmc7159231` | `psych-behavior` | 69 | `PMC7159231` | PLoS ONE | Misophonia: Phenomenology, comorbidity and demographics in a large sample. |
+| `psyc-pmc7758199` | `psych-behavior` | 61 | `PMC7758199` | Frontiers in Psychology | The Big Three Health Behaviors and Mental Health and Well-Being Among Young Adults: A Cross-Sec |
+| `psyc-pmc6957166` | `psych-behavior` | 58 | `PMC6957166` | PLoS ONE | Technology anxiety and resistance to change behavioral study of a wearable cardiac warming syst |
+| `psyc-pmc8292632` | `psych-behavior` | 58 | `PMC8292632` | Frontiers in Psychology | Mistrust and Beliefs in Conspiracy Theories Differently Mediate the Effects of Psychological Fa |
+| `psyc-pmc7467300` | `psych-behavior` | 57 | `PMC7467300` | PLoS ONE | Gamification as an approach to improve resilience and reduce attrition in mobile mental health  |
+| `psyc-pmc7591048` | `psych-behavior` | 57 | `PMC7591048` | PLoS ONE | Assessing concerns for the economic consequence of the COVID-19 response and mental health prob |
+| `psyc-pmc7343392` | `psych-behavior` | 56 | `PMC7343392` | eLife | Dynamic behavior of the locus coeruleus during arousal-related memory processing in a multi-mod |

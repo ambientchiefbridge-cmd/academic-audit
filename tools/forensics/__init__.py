@@ -11,6 +11,7 @@ from .source_anchor import (
     extract_jats_editorial_metadata,
     fetch_clinicaltrials_study,
     fetch_europe_pmc_jats,
+    fetch_jats_xml,
     fetch_openalex_work,
     verify_quote_anchor,
 )
@@ -27,6 +28,7 @@ __all__ = [
     "extract_jats_editorial_metadata",
     "fetch_clinicaltrials_study",
     "fetch_europe_pmc_jats",
+    "fetch_jats_xml",
     "fetch_openalex_work",
     "run_reexecution_witness",
     "verify_baseline_table_carlisle",

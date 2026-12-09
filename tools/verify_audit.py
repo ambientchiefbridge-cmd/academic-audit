@@ -26,7 +26,7 @@ from forensics.reexecution_sandbox import run_reexecution_witness  # noqa: E402
 from forensics.registry_diff import verify_trial_registry_alignment  # noqa: E402
 from forensics.source_anchor import (  # noqa: E402
     fetch_clinicaltrials_study,
-    fetch_europe_pmc_jats,
+    fetch_jats_xml,
     sha256_bytes,
     verify_quote_anchor,
 )
@@ -85,14 +85,15 @@ def _load_canonical_source(
         raw: bytes | None = None
         if kind == "jats_xml":
             pmcid = str(entry.get("pmcid") or "").strip()
+            url_override = str(entry.get("url") or "").strip()
             local_file = cache_dir / f"{pmcid.upper()}_fullText.xml" if pmcid else None
             if not live_fetch and local_file and local_file.is_file():
                 raw = local_file.read_bytes()
             elif pmcid:
                 try:
-                    raw, _, _ = fetch_europe_pmc_jats(pmcid, cache_dir, force_refresh=live_fetch)
+                    raw, _, _, _ = fetch_jats_xml(pmcid, cache_dir, url_override=url_override, force_refresh=live_fetch)
                 except Exception as exc:
-                    errors.append(f"Gate A: failed fetching Europe PMC XML for {pmcid}: {exc}")
+                    errors.append(f"Gate A: failed fetching JATS XML for {pmcid}: {exc}")
                     continue
         elif kind == "clinicaltrials_json":
             nct_id = str(entry.get("nct_id") or "").strip()

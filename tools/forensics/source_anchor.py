@@ -61,22 +61,49 @@ def _http_get(url: str, timeout: int = 30, retries: int = 2) -> bytes:
     raise RuntimeError(f"HTTP GET failed for {url}: {last_err}")
 
 
-def fetch_europe_pmc_jats(pmcid: str, cache_dir: Path, force_refresh: bool = False) -> tuple[bytes, Path, str]:
-    """Fetch canonical Europe PMC JATS fullTextXML, cache locally, and return (bytes, path, sha256)."""
+def fetch_jats_xml(
+    pmcid: str,
+    cache_dir: Path,
+    url_override: str = "",
+    force_refresh: bool = False,
+) -> tuple[bytes, Path, str, str]:
+    """Fetch canonical JATS XML (defaulting to fast NCBI PMC E-utilities, respecting url_override)."""
     clean_id = pmcid.strip().upper()
     if not clean_id.startswith("PMC"):
         clean_id = f"PMC{clean_id}"
+    numeric_id = clean_id.removeprefix("PMC")
     cache_dir.mkdir(parents=True, exist_ok=True)
     dest = cache_dir / f"{clean_id}_fullText.xml"
+    default_ncbi_url = f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id={numeric_id}&retmode=xml"
+    epmc_url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{clean_id}/fullTextXML"
+    used_url = url_override.strip() or default_ncbi_url
+
     if dest.is_file() and not force_refresh:
         raw = dest.read_bytes()
-        return raw, dest, sha256_bytes(raw)
-    url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{clean_id}/fullTextXML"
-    raw = _http_get(url, timeout=35)
-    if b"<article" not in raw[:4096].lower():
-        raise RuntimeError(f"Europe PMC response for {clean_id} is not valid JATS XML")
-    dest.write_bytes(raw)
-    return raw, dest, sha256_bytes(raw)
+        return raw, dest, sha256_bytes(raw), used_url
+
+    if url_override.strip():
+        candidates = [url_override.strip()]
+    else:
+        candidates = [default_ncbi_url, epmc_url]
+
+    last_err: Exception | None = None
+    for cand_url in candidates:
+        try:
+            raw = _http_get(cand_url, timeout=35)
+            if b"<article" not in raw[:8192].lower():
+                raise RuntimeError(f"Response from {cand_url} is not valid JATS XML")
+            dest.write_bytes(raw)
+            return raw, dest, sha256_bytes(raw), cand_url
+        except Exception as exc:
+            last_err = exc
+    raise RuntimeError(f"JATS XML fetch failed for {clean_id}: {last_err}")
+
+
+def fetch_europe_pmc_jats(pmcid: str, cache_dir: Path, force_refresh: bool = False) -> tuple[bytes, Path, str]:
+    """Fetch canonical JATS fullTextXML, cache locally, and return (bytes, path, sha256)."""
+    raw, dest, sha, _ = fetch_jats_xml(pmcid, cache_dir, force_refresh=force_refresh)
+    return raw, dest, sha
 
 
 def fetch_openalex_work(doi_or_id: str, cache_dir: Path, force_refresh: bool = False) -> dict[str, Any]:
@@ -151,7 +178,7 @@ def extract_jats_editorial_metadata(xml_bytes: bytes) -> dict[str, Any]:
     tree = etree.ElementTree(root)
 
     editors: list[dict[str, Any]] = []
-    seen_editors: set[tuple[str, str]] = set()
+    seen_editors: set[str] = set()
     for contrib in root.xpath(".//contrib"):
         ctype = (contrib.get("contrib-type") or "").strip().lower()
         role_text = " ".join(" ".join(r.itertext()) for r in contrib.xpath(".//role")).strip().lower()
@@ -174,10 +201,10 @@ def extract_jats_editorial_metadata(xml_bytes: bytes) -> dict[str, Any]:
             role = "reviewing_editor"
         elif "senior" in role_text:
             role = "senior_editor"
-        key = (name.lower(), role)
-        if key in seen_editors:
+        dedup_key = orcid or name.lower()
+        if dedup_key in seen_editors:
             continue
-        seen_editors.add(key)
+        seen_editors.add(dedup_key)
         editors.append(
             {
                 "name": name,
@@ -195,8 +222,8 @@ def extract_jats_editorial_metadata(xml_bytes: bytes) -> dict[str, Any]:
             front_text,
         ):
             name = " ".join(match.group(1).split())
-            if name and (name.lower(), "handling_editor") not in seen_editors:
-                seen_editors.add((name.lower(), "handling_editor"))
+            if name and name.lower() not in seen_editors:
+                seen_editors.add(name.lower())
                 editors.append(
                     {
                         "name": name,
