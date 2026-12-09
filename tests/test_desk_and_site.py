@@ -180,6 +180,24 @@ class TestSiteAndActorRollups(unittest.TestCase):
             self.assertIn('id="filter-role"', roster_html)
             self.assertIn("Appointed by Republican President (FJC record)", roster_html)
             self.assertIn("Historical Separation Analysis", roster_html)
+
+            # Verify /help/, /donate/, /contributors/, and mirrored join.txt/llms.txt
+            (tmp / "join.txt").write_text("Join runbook\n", encoding="utf-8", newline="\n")
+            (tmp / "llms.txt").write_text("# LLMs\n", encoding="utf-8", newline="\n")
+            render_site(tmp, min_actor_papers=5)
+            help_html = (tmp / "docs" / "help" / "index.html").read_text(encoding="utf-8")
+            donate_html = (tmp / "docs" / "donate" / "index.html").read_text(encoding="utf-8")
+            contrib_html = (tmp / "docs" / "contributors" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("https://academicaudit.site/help/", help_html)
+            self.assertIn("Run any paper you want (if you have the rights)", help_html)
+            self.assertIn('id="agent-bootstrap"', help_html)
+            self.assertIn("--local-only", help_html)
+            self.assertIn("Support Academic Audit", donate_html)
+            self.assertIn("Contributors and agent models", contrib_html)
+            self.assertTrue((tmp / "docs" / "join.txt").is_file())
+            self.assertTrue((tmp / "docs" / "llms.txt").is_file())
+            self.assertTrue((tmp / "docs" / "data" / "by_contributor.csv").is_file())
+            self.assertTrue((tmp / "docs" / "data" / "by_model.csv").is_file())
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 

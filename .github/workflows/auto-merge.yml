@@ -1,4 +1,4 @@
-name: Auto-Merge Verified Audit
+﻿name: Auto-Merge Verified Audit
 
 on:
   workflow_run:
@@ -40,6 +40,7 @@ jobs:
           run_id = os.environ["RUN_ID"]
 
           run_json = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/actions/runs/{run_id}"], text=True))
+          head_sha = str(run_json.get("head_sha") or "").strip()
           prs = run_json.get("pull_requests") or []
           if not prs:
               print("No PR attached to workflow_run; exiting.")
@@ -49,6 +50,11 @@ jobs:
           pr = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/pulls/{pr_num}"], text=True))
           if pr.get("state") != "open":
               print(f"PR #{pr_num} already {pr.get('state')}; skipping.")
+              sys.exit(0)
+
+          pr_head_sha = str((pr.get("head") or {}).get("sha") or "").strip()
+          if not head_sha or pr_head_sha != head_sha:
+              print(f"PR #{pr_num} head SHA changed ({pr_head_sha} != {head_sha}); waiting for fresh Tier-1 CI run.")
               sys.exit(0)
 
           files = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/pulls/{pr_num}/files?per_page=100"], text=True))
@@ -78,9 +84,13 @@ jobs:
 
           wid = next(iter(audit_ids))
           for f in files:
+              raw_url = str(f.get("raw_url") or "")
+              if head_sha not in raw_url:
+                  subprocess.run(["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", f"REJECTED: file raw_url not pinned to verified SHA `{head_sha}`"], check=False)
+                  sys.exit(1)
               dest = Path(f["filename"])
               dest.parent.mkdir(parents=True, exist_ok=True)
-              req = urllib.request.Request(f["raw_url"], headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}"})
+              req = urllib.request.Request(raw_url, headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}"})
               dest.write_bytes(urllib.request.urlopen(req, timeout=30).read())
 
           if rebuttal_pairs:
@@ -99,24 +109,50 @@ jobs:
               )
 
           verdict = (proc.stdout + proc.stderr).strip()
-          subprocess.run(["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", f"```\n{verdict}\n```"], check=False)
           if proc.returncode != 0:
+              subprocess.run(["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", f"```\n{verdict}\n```"], check=False)
               sys.exit(1)
 
-          subprocess.run(["gh", "pr", "merge", str(pr_num), "--repo", repo, "--squash", "--delete-branch"], check=True)
+          same_repo = str(((pr.get("head") or {}).get("repo") or {}).get("full_name") or "").lower() == repo.lower()
+          merge_cmd = ["gh", "pr", "merge", str(pr_num), "--repo", repo, "--squash", "--match-head-commit", head_sha]
+          if same_repo:
+              merge_cmd.append("--delete-branch")
+          subprocess.run(merge_cmd, check=True)
+
+          pr_author = str((pr.get("user") or {}).get("login") or "").strip()
+          mf_path = Path("audits") / wid / "manifest.json"
+          mf_data = json.loads(mf_path.read_text(encoding="utf-8")) if mf_path.is_file() else {}
+          model_label = str(mf_data.get("contributor_model") or "agent")
+          payload_sha = str(mf_data.get("payload_sha256") or "")
+          pages_url = f"https://academicaudit.site/audits/{wid}/"
+          receipt_lines = [
+              f"Verified and merged `{wid}`.",
+              "",
+              f"- Live audit page: {pages_url}",
+              f"- Contributor: `@{pr_author}` (`{model_label}`)" if pr_author else f"- Model: `{model_label}`",
+              f"- RFC 3161 bundle SHA-256: `{payload_sha}`" if payload_sha else "",
+              "",
+              "```",
+              verdict,
+              "```",
+          ]
+          subprocess.run(
+              ["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", "\n".join([ln for ln in receipt_lines if ln != "" or True])],
+              check=False,
+          )
 
           # Close any open [CLAIM] issue for this work ID
           if not rebuttal_pairs:
               issues = json.loads(
                   subprocess.check_output(
-                      ["gh", "issue", "list", "--repo", repo, "--state", "open", "--label", "claimed", "--json", "number,title"],
+                      ["gh", "issue", "list", "--repo", repo, "--state", "open", "--search", f"[CLAIM] {wid} in:title", "--json", "number,title"],
                       text=True,
                   )
               )
               for iss in issues:
                   if f"[CLAIM] {wid}" in str(iss.get("title") or ""):
                       subprocess.run(
-                          ["gh", "issue", "close", str(iss["number"]), "--repo", repo, "--comment", f"Merged via PR #{pr_num}."],
+                          ["gh", "issue", "close", str(iss["number"]), "--repo", repo, "--comment", f"Merged via PR #{pr_num}: {pages_url}"],
                           check=False,
                       )
 

@@ -258,6 +258,107 @@ def extract_pdf_pages_text(pdf_bytes: bytes) -> list[str]:
     return [normalize_pdf_text(page.extract_text() or "") for page in reader.pages]
 
 
+def resolve_doi_open_access(doi: str, cache_dir: Path) -> dict[str, Any]:
+    """Resolve a DOI to OpenAlex metadata plus open-access PMCID or OA PDF URL when publicly available."""
+    clean_doi = doi.strip()
+    clean_doi = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", clean_doi, flags=re.IGNORECASE)
+    clean_doi = re.sub(r"^doi:\s*", "", clean_doi, flags=re.IGNORECASE).strip()
+
+    pmcid = ""
+    oa_pdf_url = ""
+    work_meta: dict[str, Any] = {
+        "doi": clean_doi,
+        "pmcid": "",
+        "title": "",
+        "pub_year": None,
+        "journal_name": "",
+        "journal_issn": "",
+        "subfield": "",
+        "is_retracted": False,
+        "authors": [],
+        "institutions": [],
+        "funders": [],
+    }
+
+    if clean_doi:
+        try:
+            q = urllib.parse.urlencode({"query": f'DOI:"{clean_doi}"', "format": "json", "resultType": "core", "pageSize": "3"})
+            raw_epmc = _http_get(f"https://www.ebi.ac.uk/europepmc/webservices/rest/search?{q}", timeout=20, retries=1)
+            results = (json.loads(raw_epmc.decode("utf-8")).get("resultList") or {}).get("result") or []
+            for rec in results:
+                cand_pmc = str(rec.get("pmcid") or "").strip().upper()
+                if cand_pmc:
+                    pmcid = cand_pmc
+                    work_meta["pmcid"] = pmcid
+                    if rec.get("title"):
+                        work_meta["title"] = " ".join(str(rec.get("title")).split())
+                    if str(rec.get("pubYear") or "").isdigit():
+                        work_meta["pub_year"] = int(rec["pubYear"])
+                    jinfo = (rec.get("journalInfo") or {}).get("journal") or {}
+                    if jinfo.get("title"):
+                        work_meta["journal_name"] = str(jinfo["title"]).strip()
+                    if jinfo.get("issn") or jinfo.get("essn"):
+                        work_meta["journal_issn"] = str(jinfo.get("issn") or jinfo.get("essn")).strip()
+                    break
+        except Exception:
+            pass
+
+        try:
+            oa = fetch_openalex_work(clean_doi, cache_dir)
+            authors: list[dict[str, Any]] = []
+            inst_seen: dict[str, dict[str, Any]] = {}
+            for auth in oa.get("authorships") or []:
+                a_obj = auth.get("author") or {}
+                orcid = str(a_obj.get("orcid") or "").removeprefix("https://orcid.org/").strip() or None
+                insts = []
+                for inst in auth.get("institutions") or []:
+                    iname = str(inst.get("display_name") or "").strip()
+                    ror = str(inst.get("ror") or "").removeprefix("https://ror.org/").strip() or None
+                    if iname:
+                        entry = {"name": iname, "ror": ror}
+                        insts.append(entry)
+                        inst_seen[ror or iname.lower()] = entry
+                authors.append(
+                    {
+                        "name": str(a_obj.get("display_name") or "").strip(),
+                        "orcid": orcid,
+                        "position": str(auth.get("author_position") or "middle"),
+                        "is_corresponding": bool(auth.get("is_corresponding", False)),
+                        "institutions": insts,
+                    }
+                )
+            primary_loc = (oa.get("primary_location") or {}).get("source") or {}
+            primary_topic = oa.get("primary_topic") or {}
+            work_meta["openalex_id"] = str(oa.get("id") or "").removeprefix("https://openalex.org/")
+            work_meta["title"] = str(oa.get("title") or work_meta["title"] or "").strip()
+            work_meta["pub_year"] = oa.get("publication_year") or work_meta["pub_year"]
+            work_meta["journal_name"] = str(primary_loc.get("display_name") or work_meta["journal_name"] or "").strip()
+            work_meta["journal_issn"] = str(primary_loc.get("issn_l") or work_meta["journal_issn"] or "").strip()
+            work_meta["subfield"] = str((primary_topic.get("subfield") or {}).get("display_name") or "").strip()
+            work_meta["is_retracted"] = bool(oa.get("is_retracted", False))
+            work_meta["authors"] = authors
+            work_meta["institutions"] = list(inst_seen.values())
+            work_meta["funders"] = sorted(
+                {str(g.get("funder_display_name") or "").strip() for g in (oa.get("grants") or []) if g.get("funder_display_name")}
+            )
+            best_oa = oa.get("best_oa_location") or {}
+            cand_pdf = str(best_oa.get("pdf_url") or "").strip()
+            if not cand_pdf:
+                oa_url = str((oa.get("open_access") or {}).get("oa_url") or "").strip()
+                if oa_url.lower().endswith(".pdf") or "/pdf/" in oa_url.lower():
+                    cand_pdf = oa_url
+            oa_pdf_url = cand_pdf
+        except Exception:
+            pass
+
+    return {
+        "doi": clean_doi,
+        "pmcid": pmcid,
+        "oa_pdf_url": oa_pdf_url,
+        "work_meta": work_meta,
+    }
+
+
 def _parse_jats_date(node: etree._Element | None) -> str | None:
     if node is None:
         return None
@@ -403,10 +504,18 @@ def verify_quote_anchor(canonical_bytes: bytes, locator: dict[str, Any]) -> tupl
         return False, "locator missing non-empty verbatim_quote"
 
     source_kind = str(locator.get("source_kind") or "jats_xml").lower()
-    if source_kind == "jats_xml":
+    xpath_expr = str(locator.get("xpath") or "").strip()
+    is_pdf_kind = source_kind == "oa_pdf" or (
+        source_kind == "local_private_file"
+        and (str(locator.get("file_format") or "").lower() == "pdf" or canonical_bytes[:5] == b"%PDF-")
+    )
+    if source_kind == "jats_xml" or (
+        source_kind in ("authorized_text", "local_private_file")
+        and xpath_expr
+        and canonical_bytes.lstrip().startswith(b"<")
+    ):
         parser = etree.XMLParser(recover=True)
         root = etree.fromstring(canonical_bytes, parser=parser)
-        xpath_expr = str(locator.get("xpath") or "").strip()
         if xpath_expr:
             try:
                 nodes = root.xpath(xpath_expr)
@@ -419,7 +528,7 @@ def verify_quote_anchor(canonical_bytes: bytes, locator: dict[str, Any]) -> tupl
             haystack = " ".join(root.itertext())
         norm_haystack = _normalize_ws(haystack)
         norm_quote = _normalize_ws(quote)
-    elif source_kind == "oa_pdf":
+    elif is_pdf_kind:
         pages = extract_pdf_pages_text(canonical_bytes)
         if not pages:
             return False, "PDF contained zero extractable pages"
@@ -445,13 +554,13 @@ def verify_quote_anchor(canonical_bytes: bytes, locator: dict[str, Any]) -> tupl
                 norm_haystack, norm_quote = dehyph_hay, dehyph_q
             else:
                 loc_desc = f"pages {p_start}-{p_end}" if p_start is not None else "document"
-                return False, f"Verbatim quote not found in canonical oa_pdf at {loc_desc}"
+                return False, f"Verbatim quote not found in canonical {source_kind} at {loc_desc}"
     else:
         haystack = canonical_bytes.decode("utf-8", errors="replace")
         norm_haystack = _normalize_ws(haystack)
         norm_quote = _normalize_ws(quote)
 
-    if source_kind != "oa_pdf" and norm_quote not in norm_haystack:
+    if not is_pdf_kind and norm_quote not in norm_haystack:
         return False, f"Verbatim quote not found in canonical {source_kind} at {locator.get('xpath') or 'document'}"
 
     for num_tok in locator.get("anchored_numbers") or []:

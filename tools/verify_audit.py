@@ -58,6 +58,23 @@ REQUIRED_SECTIONS: tuple[str, ...] = (
 PLACEHOLDER_RE = re.compile(r"\b(?:TODO|TBD|FIXME|lorem\s+ipsum)\b|\[(?:insert|placeholder)[^\]]*\]", re.IGNORECASE)
 SVG_REF_RE = re.compile(r"diagrams/[A-Za-z0-9._-]+\.svg")
 MIN_PROSE_WORDS = 500
+ALLOWED_BUNDLE_LICENSES = {
+    "cc0-1.0",
+    "cc-by-4.0",
+    "cc-by-3.0",
+    "cc-by-sa-4.0",
+    "public-domain",
+    "author-authorized-cc0",
+}
+ALLOWED_RIGHTS_BASES = {
+    "open_access",
+    "author_own_work",
+    "open_license",
+    "public_domain",
+    "explicit_permission",
+}
+ALLOWED_BUNDLE_TEXT_EXTS = {".xml", ".txt", ".md", ".tex", ".html", ".json", ".csv"}
+MAX_AUTHORIZED_TEXT_BYTES = 2_000_000
 
 
 def _strip_code_fences(md_text: str) -> str:
@@ -75,10 +92,14 @@ def _load_canonical_source(
     snapshot: dict[str, Any],
     cache_dir: Path,
     live_fetch: bool = False,
+    bundle_dir: Path | None = None,
 ) -> tuple[dict[str, bytes], list[str]]:
-    """Resolve and verify SHA-256 of canonical JATS XML / NCT JSON sources referenced in source_snapshot.json."""
+    """Resolve and verify SHA-256 of canonical JATS XML / OA PDF / NCT JSON / authorized sources."""
     sources: dict[str, bytes] = {}
     errors: list[str] = []
+
+    if snapshot.get("local_only") is True and live_fetch:
+        errors.append("Gate A: bundle marked local_only=true cannot be merged to public CI")
 
     for entry in snapshot.get("sources") or []:
         sid = str(entry.get("id") or "").strip()
@@ -139,6 +160,53 @@ def _load_canonical_source(
                 )
             except Exception as exc:
                 errors.append(f"Gate A: failed fetching oa_pdf source {sid!r}: {exc}")
+                continue
+        elif kind == "authorized_text":
+            rel = str(entry.get("bundle_file") or "").strip()
+            if not re.fullmatch(r"sources/[A-Za-z0-9._-]+", rel):
+                errors.append(f"Gate A: authorized_text source {sid!r} bundle_file must match sources/<filename>: {rel!r}")
+                continue
+            ext = Path(rel).suffix.lower()
+            if ext == ".pdf":
+                errors.append(
+                    "Gate A: raw PDF binaries cannot be committed in sources/; use oa_pdf with a public URL or --local-only for private local PDF checks"
+                )
+                continue
+            if ext not in ALLOWED_BUNDLE_TEXT_EXTS:
+                errors.append(f"Gate A: authorized_text source {sid!r} has disallowed extension {ext!r}")
+                continue
+            r_basis = str(entry.get("rights_basis") or "").strip().lower()
+            r_lic = str(entry.get("rights_license") or "").strip().lower()
+            r_decl = str(entry.get("rights_declaration") or "").strip()
+            if r_basis not in ALLOWED_RIGHTS_BASES:
+                errors.append(f"Gate A: authorized_text source {sid!r} missing valid rights_basis ({sorted(ALLOWED_RIGHTS_BASES)})")
+                continue
+            if r_lic not in ALLOWED_BUNDLE_LICENSES:
+                errors.append(f"Gate A: authorized_text source {sid!r} missing valid open redistribution rights_license ({sorted(ALLOWED_BUNDLE_LICENSES)})")
+                continue
+            if len(r_decl) < 15:
+                errors.append(f"Gate A: authorized_text source {sid!r} requires a non-empty rights_declaration (>=15 chars)")
+                continue
+            p = (bundle_dir / rel) if bundle_dir is not None else None
+            if not p or not p.is_file():
+                errors.append(f"Gate A: missing authorized_text file {rel!r}")
+                continue
+            if p.stat().st_size > MAX_AUTHORIZED_TEXT_BYTES:
+                errors.append(f"Gate A: authorized_text file {rel!r} exceeds {MAX_AUTHORIZED_TEXT_BYTES} bytes")
+                continue
+            raw = p.read_bytes()
+        elif kind == "local_private_file":
+            if live_fetch:
+                errors.append(
+                    "Gate A: local_private_file source is restricted to --local-only private runs and cannot be merged to the public archive without a public URL or open redistribution license"
+                )
+                continue
+            rel = str(entry.get("local_file") or "").strip()
+            p = cache_dir / rel if rel else None
+            if p and p.is_file():
+                raw = p.read_bytes()
+            else:
+                errors.append(f"Gate A: missing local_private_file {rel!r} in cache")
                 continue
         elif kind == "inline_fixture_xml":
             # Allowed for local unit tests only when live_fetch is False
@@ -316,12 +384,29 @@ def _run_kernel_check(
         elif ctype == "reexecution_sandbox":
             if trusted_kernel_only:
                 # In base-branch auto-merge, untrusted contributor repro.py already ran inside Tier-1 isolated CI;
-                # validate spec structure and dataset SHA-256 without executing untrusted PR code on main.
+                # validate repro script presence and dataset SHA-256 without executing untrusted PR code on main.
+                script_rel = str(params.get("script") or "repro.py")
+                script_src = bundle_dir / script_rel
+                if not script_src.is_file():
+                    errors.append(f"Gate A: reexecution_sandbox missing reproduction script {script_rel!r}")
+                for ds in params.get("datasets") or []:
+                    rel_name = str(ds.get("filename") or "").strip()
+                    exp_sha = str(ds.get("sha256") or "").strip().lower()
+                    if not rel_name or not exp_sha:
+                        errors.append("Gate A: reexecution_sandbox dataset entry missing filename or sha256")
+                        continue
+                    cand = next((p for p in (bundle_dir / rel_name, bundle_dir / "data" / rel_name) if p.is_file()), None)
+                    if cand is not None:
+                        act_sha = sha256_file(cand).lower()
+                        if act_sha != exp_sha:
+                            errors.append(
+                                f"Gate A: reexecution_sandbox dataset SHA-256 mismatch for {rel_name}: expected {exp_sha}, got {act_sha}"
+                            )
                 res = {
                     "check_type": "reexecution_sandbox",
-                    "ok": True,
+                    "ok": not errors,
                     "verdict_code": str(check.get("claimed_verdict") or "REPRODUCED_CLEAN"),
-                    "note": "Verified in Tier-1 isolated PR sandbox; skipped untrusted execution on trusted main runner",
+                    "note": "Verified in Tier-1 isolated PR sandbox; validated bundle files and skipped untrusted execution on trusted main runner",
                 }
             else:
                 res = run_reexecution_witness(bundle_dir, params, cache_dir=cache_dir)
@@ -368,7 +453,7 @@ def _run_gate_a(
     if proof.get("work_id") != work_id:
         errors.append(f"Gate A: proof.json work_id {proof.get('work_id')!r} != directory {work_id!r}")
 
-    sources, src_errors = _load_canonical_source(snapshot, cache_dir=cache_dir, live_fetch=live_fetch)
+    sources, src_errors = _load_canonical_source(snapshot, cache_dir=cache_dir, live_fetch=live_fetch, bundle_dir=bundle_dir)
     errors.extend(src_errors)
 
     checks = proof.get("checks") or []
@@ -499,8 +584,12 @@ def _run_gate_c(
 ) -> tuple[bool, list[str]]:
     errors: list[str] = []
 
-    # 1. Confidentiality + defamation-safe neutral-language scan (excluding appended rebuttals/)
-    safety_hits = scan_directory(bundle_dir, check_intent_language=True, exclude_top_dirs={"rebuttals"})
+    # 1. Confidentiality + defamation-safe neutral-language scan (excluding appended rebuttals/ and bundled sources/)
+    safety_hits = scan_directory(bundle_dir, check_intent_language=True, exclude_top_dirs={"rebuttals", "sources"})
+    sources_dir = bundle_dir / "sources"
+    if sources_dir.is_dir():
+        for hit in scan_directory(sources_dir, check_intent_language=False):
+            safety_hits.append({**hit, "file": f"sources/{hit['file']}"})
     for hit in safety_hits:
         errors.append(f"Gate C: safety/language rule '{hit['rule']}' triggered in {hit['file']} ({hit['match']!r})")
 

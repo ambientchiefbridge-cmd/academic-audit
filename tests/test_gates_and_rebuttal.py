@@ -239,6 +239,159 @@ class TestGatesAndRebuttal(unittest.TestCase):
         self.assertTrue(ok, errs)
         self.assertEqual(meta["outcome"], "AUDIT_SUPERSEDED_BY_COUNTERPROOF")
 
+    def test_local_private_file_passes_local_and_fails_live_ci(self) -> None:
+        wid = "byop-private-001"
+        bdir = self.tmp / "audits" / wid
+        cdir = self.tmp / ".desk" / "cache" / wid
+        (bdir / "diagrams").mkdir(parents=True, exist_ok=True)
+        cdir.mkdir(parents=True, exist_ok=True)
+        raw = b"Draft manuscript text. Mean score was 3.47 (N = 18) on a 1 to 5 single-item integer scale.\n"
+        (cdir / "draft.txt").write_bytes(raw)
+        sha = hashlib.sha256(raw).hexdigest()
+        (bdir / "source_snapshot.json").write_text(
+            json.dumps(
+                {
+                    "schema": "academic-audit-snapshot.v1",
+                    "work_id": wid,
+                    "stratum": "bring_your_own",
+                    "local_only": True,
+                    "sources": [{"id": "local_source", "kind": "local_private_file", "local_file": "draft.txt", "sha256": sha}],
+                },
+                indent=2,
+            ) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        (bdir / "diagrams" / "mechanism.svg").write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="80"><rect width="200" height="80" fill="#fff"/></svg>\n',
+            encoding="utf-8",
+            newline="\n",
+        )
+        proof = json.loads((self.bdir / "proof.json").read_text(encoding="utf-8"))
+        proof["work_id"] = wid
+        proof["checks"][0]["source_locator"] = {
+            "source_id": "local_source",
+            "source_kind": "local_private_file",
+            "verbatim_quote": "Mean score was 3.47 (N = 18) on a 1 to 5 single-item integer scale.",
+            "anchored_numbers": ["3.47", "18"],
+        }
+        (bdir / "proof.json").write_text(json.dumps(proof, indent=2) + "\n", encoding="utf-8", newline="\n")
+        (bdir / "report.md").write_text(_make_prose_report(), encoding="utf-8", newline="\n")
+        render_audit(self.tmp, wid, model_name="unit-test")
+        psha, entries = compute_bundle_payload_sha256(bdir)
+        (bdir / "manifest.json").write_text(
+            json.dumps(
+                {
+                    "work_id": wid,
+                    "track": "psych-behavior",
+                    "overall_verdict": "FINDING_CONFIRMED",
+                    "payload_sha256": psha,
+                    "files": {k: {"sha256": v, "bytes": (bdir / k).stat().st_size} for k, v in entries.items()},
+                },
+                indent=2,
+            ) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        ok_local, errs_local, _ = verify_audit(self.tmp, wid, live_fetch=False, skip_timestamp=True, cache_dir=cdir)
+        self.assertTrue(ok_local, errs_local)
+        ok_ci, errs_ci, _ = verify_audit(self.tmp, wid, live_fetch=True, skip_timestamp=True, cache_dir=cdir)
+        self.assertFalse(ok_ci)
+        self.assertTrue(any("local_private_file" in e or "local_only" in e for e in errs_ci))
+
+    def test_authorized_text_rights_and_sources_gate_c(self) -> None:
+        wid = "byop-open-001"
+        bdir = self.tmp / "audits" / wid
+        (bdir / "diagrams").mkdir(parents=True, exist_ok=True)
+        (bdir / "sources").mkdir(parents=True, exist_ok=True)
+        # Source discusses accounting fraud as subject matter (allowed in sources/ while blocked in report.md)
+        src_bytes = b"Study of accounting fraud detection. Mean score was 3.47 (N = 18) on a 1 to 5 single-item integer scale.\n"
+        (bdir / "sources" / "manuscript.md").write_bytes(src_bytes)
+        src_sha = hashlib.sha256(src_bytes).hexdigest()
+
+        def _write_snap(lic: str) -> None:
+            (bdir / "source_snapshot.json").write_text(
+                json.dumps(
+                    {
+                        "schema": "academic-audit-snapshot.v1",
+                        "work_id": wid,
+                        "stratum": "bring_your_own",
+                        "local_only": False,
+                        "sources": [
+                            {
+                                "id": "bundle_source",
+                                "kind": "authorized_text",
+                                "bundle_file": "sources/manuscript.md",
+                                "sha256": src_sha,
+                                "rights_basis": "author_own_work",
+                                "rights_license": lic,
+                                "rights_declaration": "Submitted under CC-BY-4.0 by corresponding author.",
+                            }
+                        ],
+                    },
+                    indent=2,
+                ) + "\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+
+        _write_snap("CC-BY-4.0")
+        (bdir / "diagrams" / "mechanism.svg").write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="80"><rect width="200" height="80" fill="#fff"/></svg>\n',
+            encoding="utf-8",
+            newline="\n",
+        )
+        proof = json.loads((self.bdir / "proof.json").read_text(encoding="utf-8"))
+        proof["work_id"] = wid
+        proof["checks"][0]["source_locator"] = {
+            "source_id": "bundle_source",
+            "source_kind": "authorized_text",
+            "verbatim_quote": "Mean score was 3.47 (N = 18) on a 1 to 5 single-item integer scale.",
+            "anchored_numbers": ["3.47", "18"],
+        }
+        (bdir / "proof.json").write_text(json.dumps(proof, indent=2) + "\n", encoding="utf-8", newline="\n")
+        (bdir / "report.md").write_text(_make_prose_report(), encoding="utf-8", newline="\n")
+        render_audit(self.tmp, wid, model_name="unit-test")
+
+        def _remake_manifest() -> None:
+            psha, entries = compute_bundle_payload_sha256(bdir)
+            (bdir / "manifest.json").write_text(
+                json.dumps(
+                    {
+                        "work_id": wid,
+                        "track": "psych-behavior",
+                        "overall_verdict": "FINDING_CONFIRMED",
+                        "payload_sha256": psha,
+                        "files": {k: {"sha256": v, "bytes": (bdir / k).stat().st_size} for k, v in entries.items()},
+                    },
+                    indent=2,
+                ) + "\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+
+        _remake_manifest()
+        ok, errs, _ = verify_audit(self.tmp, wid, live_fetch=True, skip_timestamp=True)
+        self.assertTrue(ok, errs)
+
+        # Unapproved license rejected by Gate A
+        _write_snap("all-rights-reserved")
+        _remake_manifest()
+        ok_bad_lic, errs_bad_lic, _ = verify_audit(self.tmp, wid, live_fetch=True, skip_timestamp=True)
+        self.assertFalse(ok_bad_lic)
+        self.assertTrue(any("rights_license" in e for e in errs_bad_lic))
+
+        # Confidentiality pattern (SSN) inside sources/ still rejected by Gate C
+        _write_snap("CC-BY-4.0")
+        bad_src = src_bytes + b"Participant SSN 123-45-6789.\n"
+        (bdir / "sources" / "manuscript.md").write_bytes(bad_src)
+        src_sha = hashlib.sha256(bad_src).hexdigest()
+        _write_snap("CC-BY-4.0")
+        _remake_manifest()
+        ok_phi, errs_phi, _ = verify_audit(self.tmp, wid, live_fetch=True, skip_timestamp=True)
+        self.assertFalse(ok_phi)
+        self.assertTrue(any("personal_financial_tax" in e for e in errs_phi))
+
 
 if __name__ == "__main__":
     unittest.main()

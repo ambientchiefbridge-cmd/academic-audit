@@ -5,7 +5,8 @@ Each pull request submits either one new verified audit under `audits/<work-id>/
 ## Required files per audit
 
 - `audits/<work-id>/proof.json`: structured witness payload checked by the base-branch kernel (`tools/forensics/`), including canonical source locators, verbatim quotes, kernel check parameters, counterfactual mechanism outputs, and mandatory falsification fields.
-- `audits/<work-id>/source_snapshot.json`: canonical source URLs, retrieval timestamp, and SHA-256 hashes of Europe PMC JATS XML, ClinicalTrials.gov JSON, public archival PDFs (`oa_pdf`, never committed to git), or pinned public datasets.
+- `audits/<work-id>/source_snapshot.json`: canonical source URLs, retrieval timestamp, and SHA-256 hashes of Europe PMC JATS XML, ClinicalTrials.gov JSON, public archival PDFs (`oa_pdf`, never committed to git), openly licensed rightsholder text/XML manuscripts (`authorized_text` under `audits/<work-id>/sources/` with explicit open license), or pinned public datasets.
+- `audits/<work-id>/sources/*` (optional): openly licensed (`CC0-1.0`, `CC-BY-4.0`, `CC-BY-3.0`, `CC-BY-SA-4.0`, `public-domain`, or `author-authorized-cc0`) text, XML, Markdown, LaTeX, or CSV source manuscripts (`<= 2 MB`, never raw `.pdf` binaries) submitted via `python tools/desk.py custom --file ...`. Private drafts checked with `--local-only` stay in `.desk/cache/` and are blocked from public upload.
 - `audits/<work-id>/report.md`: UTF-8 with LF `\n` endings only, at least 500 technical words outside code blocks, all seven required body headings, and explicit CC0-1.0 and Apache-2.0 license statements.
 - `audits/<work-id>/diagrams/*.svg`: at least one sanitized local SVG diagram illustrating the verified mathematical or methodological mechanism and referenced in `report.md`.
 - `audits/<work-id>/repro.py`: required whenever `proof.json` includes a `reexecution_sandbox` check on public tabular data or code.
@@ -30,6 +31,14 @@ Every report must describe observable numbers, source quotes, and code outputs w
 ## Rebuttal submissions
 
 Authors or replicators may submit a `[REBUTTAL]` pull request adding `audits/<work-id>/rebuttals/<rebuttal-id>/` containing `rebuttal.json`, `rebuttal.md`, optional `counter_repro.py`, `timestamp.tsr`, `timestamp_proof.json`, and `manifest.json`, plus the re-rendered `docs/audits/<work-id>/index.html`. Rebuttals never delete or edit the original audit files. `tools/verify_rebuttal.py` verifies erratum or retraction notices, newly deposited raw data, or deterministic counter-proofs and records one of three outcomes: `AUDIT_SUPERSEDED_BY_COUNTERPROOF`, `ERRATUM_OR_RETRACTION_LOGGED`, or `AUTHOR_CONTEXT_RECORDED_FINDING_STANDS`.
+
+## Bringing your own paper
+
+Contributors and authors may run any paper outside `catalog/works.json` whenever the work is open access or they hold the rights:
+
+- Private pre-submission self-audits: run `python tools/desk.py custom --file <path> --title "<title>" --local-only`. Files remain in `.desk/cache/` and `desk.py submit` plus CI reject `local_only` bundles so private drafts never upload.
+- Public archive audits of any open-access paper: run `python tools/desk.py custom --pmcid PMC...` or `--doi ... --pdf-url https://...` (arXiv, bioRxiv, medRxiv, Zenodo, OSF, institutional repository, or Wayback PDF).
+- Public archive audits of your own openly licensed manuscript: pass a text, XML, Markdown, or LaTeX file (`<= 2 MB`) with `--rights-basis author_own_work` and `--rights-license CC-BY-4.0` (or `CC0-1.0`).
 
 ## Hard exclusions
 

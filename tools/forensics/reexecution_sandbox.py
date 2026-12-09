@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -109,9 +110,18 @@ def run_reexecution_witness(
         runner_path = tmp / "_sandbox_runner.py"
         runner_path.write_text(SANDBOX_RUNNER, encoding="utf-8", newline="\n")
 
+        minimal_env = {
+            "PYTHONIOENCODING": "utf-8",
+            "PATH": os.environ.get("PATH", ""),
+        }
+        for key in ("SYSTEMROOT", "TEMP", "TMP", "HOME"):
+            if os.environ.get(key):
+                minimal_env[key] = os.environ[key]
+
         proc = subprocess.run(
-            [sys.executable, str(runner_path), str(dest_script)],
+            [sys.executable, "-I", str(runner_path), str(dest_script)],
             cwd=work,
+            env=minimal_env,
             capture_output=True,
             text=True,
             encoding="utf-8",

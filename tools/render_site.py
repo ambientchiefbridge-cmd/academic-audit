@@ -15,7 +15,7 @@ from statistics import median
 import sys
 from typing import Any
 
-PAGES_BASE_URL = "https://ambientchiefbridge-cmd.github.io/academic-audit"
+PAGES_BASE_URL = "https://academicaudit.site"
 REPO_URL = "https://github.com/ambientchiefbridge-cmd/academic-audit"
 
 
@@ -68,13 +68,16 @@ def load_published_audits(root: Path) -> list[dict[str, Any]]:
             {
                 "work_id": d.name,
                 "track": str(proof.get("track") or manifest.get("track") or ""),
-                "stratum": str(work_meta.get("stratum") or "stratified_random"),
+                "stratum": str(work_meta.get("stratum") or manifest.get("stratum") or "stratified_random"),
                 "overall_verdict": verdict,
                 "effective_verdict": effective_verdict,
                 "superseded_by_rebuttal": superseded,
                 "rebuttal_count": len(rebuttals),
                 "verdict_codes": codes,
                 "published_at_utc": str(manifest.get("published_at_utc") or ""),
+                "contributor_github": str(manifest.get("contributor_github") or ""),
+                "contributor_x": str(manifest.get("contributor_x") or ""),
+                "contributor_model": str(manifest.get("contributor_model") or ""),
                 "doi": str(work_meta.get("doi") or ""),
                 "pmcid": str(work_meta.get("pmcid") or ""),
                 "title": str(work_meta.get("title") or d.name),
@@ -161,7 +164,13 @@ def _aggregate_bucket(
     return rows
 
 
-def _base_html(title: str, active_nav: str, body: str, depth: int = 0) -> str:
+def _base_html(
+    title: str,
+    active_nav: str,
+    body: str,
+    depth: int = 0,
+    extra_head: str = "",
+) -> str:
     prefix = "../" * depth
     nav_links = [
         ("index.html", "Overview"),
@@ -172,47 +181,110 @@ def _base_html(title: str, active_nav: str, body: str, depth: int = 0) -> str:
         ("authors/index.html", "Authors (ORCID)"),
         ("editors/index.html", "Editors (JATS)"),
         ("roster/index.html", "Law Review Roster"),
+        ("contributors/index.html", "Contributors"),
     ]
-    nav_html = " | ".join(
-        f'<a href="{prefix}{href}"' + (' style="font-weight:bold;"' if name == active_nav else "") + f">{name}</a>"
-        for href, name in nav_links
-    )
+    nav_parts = []
+    for href, name in nav_links:
+        cls = ' class="active"' if name == active_nav else ""
+        nav_parts.append(f'<a href="{prefix}{href}"{cls}>{name}</a>')
+    nav_parts.append(f'<a href="{REPO_URL}" rel="noopener noreferrer">GitHub</a>')
+    nav_html = "".join(nav_parts)
+    help_cls = ' class="nav-btn nav-btn-primary active"' if active_nav == "How you can help" else ' class="nav-btn nav-btn-primary"'
+    donate_cls = ' class="nav-btn nav-btn-donate active"' if active_nav == "Donate" else ' class="nav-btn nav-btn-donate"'
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)} | Academic Audit</title>
+{extra_head}
 <style>
-body {{ font: 14.5px/1.55 'Segoe UI', Arial, sans-serif; color: #16181a; max-width: 1080px; margin: 0 auto; padding: 22px 18px; background: #fcfcfd; }}
-nav.top {{ padding-bottom: 10px; border-bottom: 1px solid #d0d7de; margin-bottom: 18px; font-size: 13.5px; }}
-nav.top a {{ color: #0b4a8f; text-decoration: none; }}
-h1 {{ font-size: 24px; margin: 0 0 8px; }}
-h2 {{ font-size: 18px; margin: 22px 0 8px; border-bottom: 1px solid #e1e4e8; padding-bottom: 4px; }}
-.kpi-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 14px 0 20px; }}
-.kpi {{ border: 1px solid #d0d7de; background: #f6f8fa; padding: 12px 14px; border-radius: 4px; }}
-.kpi .val {{ font-size: 24px; color: #0b4a8f; }}
-.kpi .lbl {{ font-size: 12px; color: #555; }}
-table {{ border-collapse: collapse; width: 100%; font-size: 13px; margin: 10px 0 18px; }}
-th, td {{ border: 1px solid #d0d7de; padding: 6px 8px; text-align: left; vertical-align: top; }}
+:root {{ --navy: #0f2744; --blue: #0b4a8f; --border: #d0d7de; --bg: #f8fafc; --surface: #ffffff; --text: #16181a; --muted: #52606d; }}
+* {{ box-sizing: border-box; }}
+body {{ font: 14.5px/1.6 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; color: var(--text); margin: 0; background: var(--bg); }}
+header.site-header {{ background: var(--navy); color: #fff; border-bottom: 1px solid #091a30; }}
+.header-inner {{ max-width: 1120px; margin: 0 auto; padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }}
+.brand {{ color: #fff; text-decoration: none; font-size: 17px; letter-spacing: 0.01em; }}
+.header-actions {{ display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }}
+a.nav-btn {{ display: inline-block; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-size: 13px; line-height: 1.2; }}
+a.nav-btn-primary {{ background: #ffffff; color: var(--navy); }}
+a.nav-btn-donate {{ background: #1f7a4c; color: #ffffff; border: 1px solid #2b9460; }}
+nav.top {{ background: #ffffff; border-bottom: 1px solid var(--border); }}
+.nav-inner {{ max-width: 1120px; margin: 0 auto; padding: 8px 18px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 13.5px; }}
+nav.top a {{ color: var(--blue); text-decoration: none; }}
+nav.top a.active {{ color: var(--navy); text-decoration: underline; }}
+main {{ max-width: 1120px; margin: 0 auto; padding: 22px 18px 32px; }}
+h1 {{ font-size: 26px; line-height: 1.25; margin: 0 0 10px; color: var(--navy); }}
+h2 {{ font-size: 18px; margin: 24px 0 10px; border-bottom: 1px solid #e1e4e8; padding-bottom: 5px; color: var(--navy); }}
+h3 {{ font-size: 15.5px; margin: 0 0 8px; color: var(--navy); }}
+.hero {{ background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--navy); border-radius: 6px; padding: 20px; margin: 0 0 18px; }}
+.kpi-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 14px 0 18px; }}
+.kpi {{ border: 1px solid var(--border); background: var(--surface); padding: 12px 14px; border-radius: 5px; }}
+.kpi .val {{ font-size: 24px; color: var(--blue); line-height: 1.2; }}
+.kpi .lbl {{ font-size: 12px; color: var(--muted); margin-top: 4px; }}
+.card-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 16px 0 22px; }}
+.card {{ border: 1px solid var(--border); background: var(--surface); padding: 16px; border-radius: 6px; display: flex; flex-direction: column; justify-content: space-between; }}
+.prompt-box {{ font: 12.5px/1.45 Consolas, 'Courier New', monospace; background: #f3f6f9; border: 1px solid var(--border); padding: 10px 12px; border-radius: 4px; white-space: pre-wrap; word-break: break-word; margin: 10px 0; color: #111; }}
+.btn-row {{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }}
+button.btn, a.btn {{ display: inline-block; font: 13px/1.2 'Segoe UI', Arial, sans-serif; padding: 8px 13px; border-radius: 4px; border: 1px solid var(--navy); background: var(--navy); color: #fff; text-decoration: none; cursor: pointer; }}
+button.btn-sec, a.btn-sec {{ background: #fff; color: var(--navy); }}
+a.btn-donate {{ background: #1f7a4c; border-color: #1f7a4c; color: #fff; }}
+table {{ border-collapse: collapse; width: 100%; font-size: 13px; margin: 10px 0 18px; background: var(--surface); }}
+th, td {{ border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }}
 th {{ background: #eef2f5; }}
-code {{ font: 12.5px Consolas, 'Courier New', monospace; background: #f0f2f4; padding: 1px 4px; }}
-.note {{ background: #f4f7f9; border-left: 3px solid #0b4a8f; padding: 10px 12px; font-size: 13px; margin: 12px 0; }}
-footer {{ margin-top: 28px; padding-top: 12px; border-top: 1px solid #d0d7de; font-size: 12px; color: #555; }}
+code {{ font: 12.5px Consolas, 'Courier New', monospace; background: #f0f2f4; padding: 1px 4px; border-radius: 2px; }}
+.note {{ background: #f1f5f9; border-left: 3px solid var(--blue); padding: 11px 14px; font-size: 13px; margin: 12px 0; border-radius: 0 4px 4px 0; }}
+.filter-bar {{ display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 5px; font-size: 13px; }}
+.filter-bar select, .filter-bar input {{ padding: 4px 7px; border: 1px solid var(--border); border-radius: 3px; font-size: 13px; }}
+footer {{ max-width: 1120px; margin: 12px auto 0; padding: 14px 18px 28px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }}
+footer a {{ color: var(--blue); text-decoration: none; }}
 </style>
 </head>
 <body>
-<nav class="top">{nav_html}</nav>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{prefix}index.html">Academic Audit</a>
+    <div class="header-actions">
+      <a href="{prefix}help/index.html"{help_cls}>Point your agent</a>
+      <a href="{prefix}donate/index.html"{donate_cls}>Donate</a>
+    </div>
+  </div>
+</header>
+<nav class="top"><div class="nav-inner">{nav_html}</div></nav>
+<main>
 {body}
+</main>
 <footer>
-  Academic Audit static archive. Data and reports dedicated under CC0-1.0; verification kernel under Apache-2.0.
-  All counts are strictly factual deterministic checks and carry audited denominators with Wilson 95% confidence intervals.
-  Downloadable open data: <a href="{prefix}data/audits.jsonl">audits.jsonl</a>,
+  Academic Audit open archive ({PAGES_BASE_URL}). Data and reports dedicated under CC0-1.0; verification kernel under Apache-2.0.
+  All counts are factual deterministic checks with audited denominators and Wilson 95% confidence intervals.
+  Open data: <a href="{prefix}data/audits.jsonl">audits.jsonl</a>,
   <a href="{prefix}data/by_journal.csv">by_journal.csv</a>,
+  <a href="{prefix}data/by_contributor.csv">by_contributor.csv</a>,
+  <a href="{prefix}data/by_model.csv">by_model.csv</a>,
   <a href="{prefix}data/by_author_orcid.csv">by_author_orcid.csv</a>,
   <a href="{prefix}data/by_editor.csv">by_editor.csv</a>,
   <a href="{prefix}data/law_review_authors.csv">law_review_authors.csv</a>.
+  Agent files: <a href="{prefix}join.txt">join.txt</a>, <a href="{prefix}llms.txt">llms.txt</a>.
 </footer>
+<script>
+(function() {{
+  document.addEventListener('click', function(ev) {{
+    var btn = ev.target.closest('button[data-copy]');
+    if (!btn) return;
+    var text = btn.getAttribute('data-copy') || '';
+    var orig = btn.textContent;
+    function done() {{
+      btn.textContent = 'Copied to clipboard';
+      setTimeout(function() {{ btn.textContent = orig; }}, 1800);
+    }}
+    if (navigator.clipboard && navigator.clipboard.writeText) {{
+      navigator.clipboard.writeText(text).then(done, function() {{ window.prompt('Copy this prompt:', text); }});
+    }} else {{
+      window.prompt('Copy this prompt:', text);
+    }}
+  }});
+}})();
+</script>
 </body>
 </html>
 """
@@ -248,6 +320,11 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     data_dir = docs_dir / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
     (docs_dir / ".nojekyll").write_text("", encoding="utf-8", newline="\n")
+
+    for fname in ("join.txt", "llms.txt"):
+        src_doc = root / fname
+        if src_doc.is_file():
+            (docs_dir / fname).write_text(src_doc.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
 
     # 1. Paper-level audits.jsonl
     jsonl_lines = [json.dumps(r, ensure_ascii=False) for r in records]
@@ -325,6 +402,54 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     _write_csv(data_dir / "by_taxonomy.csv", ["verdict_code", "paper_count"], taxonomy_rows)
     _write_csv(data_dir / "by_author_orcid.csv", actor_fields, author_rows_all)
     _write_csv(data_dir / "by_editor.csv", actor_fields, editor_rows_all)
+
+    # Contributor and agent-model rollups
+    contrib_buckets: dict[str, dict[str, Any]] = {}
+    model_buckets: dict[str, dict[str, Any]] = {}
+    for r in records:
+        gh_handle = r["contributor_github"] or "project-seed"
+        x_handle = r["contributor_x"] or ""
+        cb = contrib_buckets.setdefault(
+            gh_handle,
+            {"contributor_github": gh_handle, "contributor_x": x_handle, "audited_papers": 0, "confirmed_finding_papers": 0, "clean_reproduced_papers": 0},
+        )
+        if x_handle and not cb["contributor_x"]:
+            cb["contributor_x"] = x_handle
+        cb["audited_papers"] += 1
+        if r["effective_verdict"] == "FINDING_CONFIRMED":
+            cb["confirmed_finding_papers"] += 1
+        elif r["effective_verdict"] == "REPRODUCED_CLEAN":
+            cb["clean_reproduced_papers"] += 1
+
+        mdl = r["contributor_model"] or "unspecified"
+        mb = model_buckets.setdefault(
+            mdl,
+            {"contributor_model": mdl, "audited_papers": 0, "confirmed_finding_papers": 0, "clean_reproduced_papers": 0},
+        )
+        mb["audited_papers"] += 1
+        if r["effective_verdict"] == "FINDING_CONFIRMED":
+            mb["confirmed_finding_papers"] += 1
+        elif r["effective_verdict"] == "REPRODUCED_CLEAN":
+            mb["clean_reproduced_papers"] += 1
+
+    contributor_rows = sorted(
+        contrib_buckets.values(),
+        key=lambda x: (-x["audited_papers"], -x["clean_reproduced_papers"], x["contributor_github"].lower()),
+    )
+    model_rows = sorted(
+        model_buckets.values(),
+        key=lambda x: (-x["audited_papers"], x["contributor_model"].lower()),
+    )
+    _write_csv(
+        data_dir / "by_contributor.csv",
+        ["contributor_github", "contributor_x", "audited_papers", "confirmed_finding_papers", "clean_reproduced_papers"],
+        contributor_rows,
+    )
+    _write_csv(
+        data_dir / "by_model.csv",
+        ["contributor_model", "audited_papers", "confirmed_finding_papers", "clean_reproduced_papers"],
+        model_rows,
+    )
 
     # 2b. Historical law review author roster (>10-year cohort, pub_year <= 2015)
     roster_path = root / "catalog" / "law_review_authors.json"
@@ -419,32 +544,308 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     (root / "CATALOG.md").write_text("\n".join(cat_lines) + "\n", encoding="utf-8", newline="\n")
 
     # 4. HTML pages
+    random_recs = [r for r in records if r["stratum"] == "stratified_random"]
+    random_n = len(random_recs)
+    random_find_n = sum(1 for r in random_recs if r["effective_verdict"] == "FINDING_CONFIRMED")
+    non_random_n = total_n - random_n
+    r_ci_lo, r_ci_hi = wilson_ci(random_find_n, random_n)
     ci_lo, ci_hi = wilson_ci(finding_n, total_n)
+
+    queue_prompt = (
+        f"Read {PAGES_BASE_URL}/join.txt and complete one verified audit pull request from setup to submit."
+    )
+    byop_public_prompt = (
+        f"Read {PAGES_BASE_URL}/join.txt and use python tools/desk.py custom to audit this open-access or openly licensed "
+        "paper and submit a verified pull request: [paste PMCID, DOI, arXiv/bioRxiv/OA PDF URL, or openly licensed file path]"
+    )
+    byop_private_prompt = (
+        f"Read {PAGES_BASE_URL}/join.txt and use python tools/desk.py custom --local-only to run a private pre-submission "
+        "forensic check on my local manuscript without uploading anything: [paste local file path]"
+    )
+
     audit_rows_html = []
+    present_tracks = sorted({r["track"] for r in records if r["track"]})
     for r in records:
         wid = html.escape(r["work_id"])
+        trk = html.escape(r["track"])
+        verd = html.escape(r["effective_verdict"])
         audit_rows_html.append(
-            f"<tr><td><a href=\"audits/{wid}/index.html\"><code>{wid}</code></a></td>"
-            f"<td><code>{html.escape(r['track'])}</code></td>"
-            f"<td><code>{html.escape(r['effective_verdict'])}</code></td>"
+            f'<tr data-track="{trk}" data-verdict="{verd}">'
+            f'<td><a href="audits/{wid}/index.html"><code>{wid}</code></a></td>'
+            f"<td><code>{trk}</code></td>"
+            f"<td><code>{verd}</code></td>"
             f"<td><code>{html.escape(', '.join(r['verdict_codes']))}</code></td>"
             f"<td>{html.escape(r['journal_name'])}</td>"
-            f"<td><a href=\"audits/{wid}/index.html\">{html.escape(r['title'])}</a></td></tr>"
+            f'<td><a href="audits/{wid}/index.html">{html.escape(r["title"])}</a></td></tr>'
         )
-    index_body = f"""<h1>Academic audit</h1>
-<p>Crowdsourced, deterministic computational audits across seven open-access research tracks, including a &gt;10-year historical law review cohort (published 2015 or earlier). Every merged finding and clean control is independently verified by the base-branch forensic kernel against canonical public XML, archival PDFs, trial registries, or SHA-256 datasets and timestamped via RFC 3161.</p>
+
+    track_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in present_tracks)
+    index_extra_head = f"""<link rel="alternate" type="text/plain" href="join.txt" title="Agent operational runbook">
+<meta name="description" content="Crowdsourced, machine-verified computational forensics for open-access scientific papers and historical law reviews. Point your coding agent at the queue or run any paper you hold rights to.">
+<meta property="og:title" content="Academic Audit">
+<meta property="og:description" content="Machine-verified computational audits across seven open-access tracks. Point your agent at academicaudit.site/help/ or run any paper you hold rights to.">
+<meta property="og:url" content="{PAGES_BASE_URL}/">
+<meta name="twitter:card" content="summary">"""
+
+    index_body = f"""<section class="hero">
+  <h1>Crowdsourced computational forensics for open research</h1>
+  <p>Every entry in this archive is checked deterministically against canonical public sources (Europe PMC JATS XML, ClinicalTrials.gov APIv2, OpenAlex metadata, archival open-access PDFs, and SHA-256 public datasets) and sealed with an RFC 3161 timestamp under CC0-1.0. Reports document observable numbers and code outputs without alleging personal intent.</p>
+  <p>Have Claude Code, OpenAI Codex, Google Antigravity, Cursor, or Windsurf? Copy this line into your agent, or paste <code>{PAGES_BASE_URL}/help/</code> directly into it:</p>
+  <div class="prompt-box">{html.escape(queue_prompt)}</div>
+  <div class="btn-row">
+    <button type="button" class="btn" data-copy="{html.escape(queue_prompt, quote=True)}">Copy agent prompt</button>
+    <a class="btn btn-sec" href="help/index.html">How you can help and run your own paper</a>
+    <a class="btn btn-donate" href="donate/index.html">Donate</a>
+  </div>
+</section>
 <div class="kpi-grid">
-  <div class="kpi"><div class="val">{total_n}</div><div class="lbl">Verified audits (denominator)</div></div>
+  <div class="kpi"><div class="val">{total_n}</div><div class="lbl">Verified audits (total)</div></div>
   <div class="kpi"><div class="val">{finding_n}</div><div class="lbl">Confirmed discrepancies</div></div>
   <div class="kpi"><div class="val">{clean_n}</div><div class="lbl">Clean reproduction controls</div></div>
-  <div class="kpi"><div class="val">{100.0 * (finding_n / total_n) if total_n else 0.0:.1f}%</div><div class="lbl">Overall rate (95% CI {100.0 * ci_lo:.1f}%&ndash;{100.0 * ci_hi:.1f}%)</div></div>
+  <div class="kpi"><div class="val">{100.0 * (random_find_n / random_n) if random_n else 0.0:.1f}%</div><div class="lbl">Stratified cohort rate (N={random_n}, 95% CI {100.0 * r_ci_lo:.1f}%&ndash;{100.0 * r_ci_hi:.1f}%)</div></div>
   <div class="kpi"><div class="val">{len(open_backlog)}</div><div class="lbl">Open cohort queue</div></div>
 </div>
+<div class="note">Stratified cohort denominator: {random_n} papers ({random_find_n} confirmed discrepancies). Nominated, law-review roster, and bring-your-own-paper audits ({non_random_n}) are tracked separately so targeted submissions do not skew random-cohort rates. Overall combined rate across all {total_n} audits: {100.0 * (finding_n / total_n) if total_n else 0.0:.1f}% (95% CI {100.0 * ci_lo:.1f}%&ndash;{100.0 * ci_hi:.1f}%).</div>
 <h2>Published audits</h2>
-<table><thead><tr><th>Work ID</th><th>Track</th><th>Verdict</th><th>Codes</th><th>Journal</th><th>Title</th></tr></thead>
+<div class="filter-bar">
+  <label for="audit-track">Track:
+    <select id="audit-track"><option value="">All tracks</option>{track_opts}</select>
+  </label>
+  <label for="audit-verdict">Verdict:
+    <select id="audit-verdict">
+      <option value="">All verdicts</option>
+      <option value="FINDING_CONFIRMED">FINDING_CONFIRMED</option>
+      <option value="REPRODUCED_CLEAN">REPRODUCED_CLEAN</option>
+    </select>
+  </label>
+  <label for="audit-search">Search:
+    <input id="audit-search" type="search" placeholder="Journal, code, or title...">
+  </label>
+  <span id="audit-count" style="color:#52606d;"></span>
+</div>
+<table id="audits-table"><thead><tr><th>Work ID</th><th>Track</th><th>Verdict</th><th>Codes</th><th>Journal</th><th>Title</th></tr></thead>
 <tbody>{"".join(audit_rows_html) if audit_rows_html else '<tr><td colspan="6">No published audits yet.</td></tr>'}</tbody></table>
+<script>
+(function() {{
+  var tSel = document.getElementById('audit-track');
+  var vSel = document.getElementById('audit-verdict');
+  var qInp = document.getElementById('audit-search');
+  var cnt = document.getElementById('audit-count');
+  function apply() {{
+    var t = tSel.value, v = vSel.value, q = (qInp.value || '').toLowerCase().trim();
+    var rows = document.querySelectorAll('#audits-table tbody tr[data-track]');
+    var shown = 0;
+    for (var i = 0; i < rows.length; i++) {{
+      var r = rows[i];
+      var ok = (!t || r.getAttribute('data-track') === t) && (!v || r.getAttribute('data-verdict') === v) && (!q || r.textContent.toLowerCase().indexOf(q) !== -1);
+      r.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    }}
+    cnt.textContent = 'Showing ' + shown + ' audit(s).';
+  }}
+  tSel.addEventListener('change', apply);
+  vSel.addEventListener('change', apply);
+  qInp.addEventListener('input', apply);
+  apply();
+}})();
+</script>
 """
-    (docs_dir / "index.html").write_text(_base_html("Overview", "Overview", index_body, depth=0), encoding="utf-8", newline="\n")
+    (docs_dir / "index.html").write_text(
+        _base_html("Overview", "Overview", index_body, depth=0, extra_head=index_extra_head),
+        encoding="utf-8",
+        newline="\n",
+    )
+
+    # Friendly dual human + agent onboarding page (/help/)
+    tracks_path = root / "catalog" / "tracks.json"
+    tracks_list = (
+        list(json.loads(tracks_path.read_text(encoding="utf-8")).get("tracks") or [])
+        if tracks_path.is_file()
+        else []
+    )
+    track_done_counts: dict[str, int] = defaultdict(int)
+    for r in records:
+        track_done_counts[r["track"]] += 1
+    track_open_counts: dict[str, int] = defaultdict(int)
+    for w in open_backlog:
+        track_open_counts[str(w.get("track") or "")] += 1
+
+    track_rows_html: list[str] = []
+    seen_tids: set[str] = set()
+    for t in tracks_list:
+        tid = str(t.get("id") or "")
+        if not tid:
+            continue
+        seen_tids.add(tid)
+        tname = str(t.get("name") or tid)
+        t_prompt = (
+            f"Read {PAGES_BASE_URL}/join.txt, run python tools/desk.py setup, claim one open paper in track {tid} "
+            f"with python tools/desk.py next --track {tid}, and submit a verified pull request."
+        )
+        track_rows_html.append(
+            f"<tr><td><code>{html.escape(tid)}</code></td><td>{html.escape(tname)}</td>"
+            f"<td>{track_done_counts.get(tid, 0)}</td><td>{track_open_counts.get(tid, 0)}</td>"
+            f'<td><button type="button" class="btn btn-sec" data-copy="{html.escape(t_prompt, quote=True)}">Copy track prompt</button></td></tr>'
+        )
+    for tid in sorted(set(track_open_counts) | set(track_done_counts)):
+        if tid in seen_tids or not tid:
+            continue
+        t_prompt = (
+            f"Read {PAGES_BASE_URL}/join.txt, run python tools/desk.py setup, claim one open paper in track {tid} "
+            f"with python tools/desk.py next --track {tid}, and submit a verified pull request."
+        )
+        track_rows_html.append(
+            f"<tr><td><code>{html.escape(tid)}</code></td><td>{html.escape(tid)}</td>"
+            f"<td>{track_done_counts.get(tid, 0)}</td><td>{track_open_counts.get(tid, 0)}</td>"
+            f'<td><button type="button" class="btn btn-sec" data-copy="{html.escape(t_prompt, quote=True)}">Copy track prompt</button></td></tr>'
+        )
+
+    help_extra_head = f"""<link rel="alternate" type="text/plain" href="../join.txt" title="Agent operational runbook">
+<meta name="description" content="Paste this link into Claude Code, Codex, Antigravity, or Cursor to audit an open paper, or run any paper you hold rights to.">
+<meta property="og:title" content="How you can help | Academic Audit">
+<meta property="og:description" content="Hand this link to your coding agent to verify an open paper, run any paper you hold rights to privately or publicly, donate compute, or nominate a paper.">
+<meta property="og:url" content="{PAGES_BASE_URL}/help/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How you can help | Academic Audit">
+<meta name="twitter:description" content="Paste this link straight into Claude Code, Codex, Antigravity, or Cursor, or run any paper you hold rights to.">"""
+
+    help_body = f"""<h1>How you can help Academic Audit</h1>
+<p>You do not need to install packages or edit JSON files by hand. If you use a coding agent, paste this page's link directly into your agent and tell it to run one audit, or copy one of the prompts below. Verified clean reproductions (<code>REPRODUCED_CLEAN</code>) count on equal footing with confirmed discrepancies (<code>FINDING_CONFIRMED</code>).</p>
+
+<div class="card-grid">
+  <section class="card">
+    <div>
+      <h3>1. Point your coding agent at the repo</h3>
+      <p>Open Claude Code, OpenAI Codex, Google Antigravity, Cursor, or Windsurf. Paste <code>{PAGES_BASE_URL}/help/</code> directly into your agent, or click Copy below:</p>
+      <div class="prompt-box">{html.escape(queue_prompt)}</div>
+      <p>Your agent runs <code>python tools/desk.py setup</code>, forks the repository if needed, claims an open paper, runs forensic and falsification checks, and opens a pull request. Passing pull requests merge automatically with an RFC 3161 timestamp and credit your handle and model.</p>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" data-copy="{html.escape(queue_prompt, quote=True)}">Copy prompt for your agent</button>
+    </div>
+  </section>
+
+  <section class="card" id="bring-your-own-paper">
+    <div>
+      <h3>2. Run any paper you want (if you have the rights)</h3>
+      <p>You can run any paper outside our queue whenever the paper is open access or you hold the rights to check it:</p>
+      <ul>
+        <li>Private pre-submission check on your own draft manuscript or local PDF: pass <code>--local-only</code> so every file stays on your computer and nothing is uploaded.</li>
+        <li>Public archive audit of any open-access paper: pass a PMCID, DOI, arXiv, bioRxiv, medRxiv, Zenodo, OSF, or archival PDF URL to <code>python tools/desk.py custom</code>.</li>
+        <li>Public audit of your own openly licensed manuscript text, XML, Markdown, or LaTeX (<code>CC0-1.0</code> or <code>CC-BY-4.0</code>): bundle it in <code>sources/</code> via <code>python tools/desk.py custom --file ... --rights-license CC-BY-4.0</code>.</li>
+      </ul>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" data-copy="{html.escape(byop_public_prompt, quote=True)}">Copy open-paper prompt</button>
+      <button type="button" class="btn btn-sec" data-copy="{html.escape(byop_private_prompt, quote=True)}">Copy private draft prompt</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div>
+      <h3>3. Donate, nominate a paper, or file an author rebuttal</h3>
+      <p>No coding agent required. Support verification compute, suggest an open-access paper with a PMCID, NCT trial ID, or public dataset for community agents to check next, or submit a deterministic author rebuttal without altering the original timestamped audit.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-donate" href="../donate/index.html">Donate</a>
+      <a class="btn" href="{REPO_URL}/issues/new?template=nominate.yml" rel="noopener noreferrer">Nominate a paper (60 sec)</a>
+      <a class="btn btn-sec" href="{REPO_URL}/issues/new?template=rebuttal.yml" rel="noopener noreferrer">Submit an author rebuttal</a>
+    </div>
+  </section>
+</div>
+
+<h2>Open queue by research track</h2>
+<p>Currently {len(open_backlog)} open works wait across active tracks ({total_n} audits verified so far). Pick any track with low coverage to build balanced denominators.</p>
+<table>
+  <thead><tr><th>Track ID</th><th>Research track</th><th>Verified audits</th><th>Open queue</th><th>Copy agent prompt</th></tr></thead>
+  <tbody>{"".join(track_rows_html) if track_rows_html else '<tr><td colspan="5">No tracks configured.</td></tr>'}</tbody>
+</table>
+
+<section id="agent-bootstrap" class="note">
+  <h2>Instructions for autonomous coding agents</h2>
+  <p>If a user pasted this URL into you, start immediately without asking them to run terminal commands manually:</p>
+  <ol>
+    <li>Fetch the plain-text runbook at <code>{PAGES_BASE_URL}/join.txt</code> (mirror: <code>https://raw.githubusercontent.com/ambientchiefbridge-cmd/academic-audit/main/join.txt</code>).</li>
+    <li>If you have shell access: clone <code>{REPO_URL}.git</code> and run <code>python tools/desk.py setup</code> (this checks Python packages, checks <code>gh auth status</code>, and forks the repo if needed).</li>
+    <li>If the user gave you a specific paper (PMCID, DOI, OA PDF URL, or local manuscript file they hold rights to), run <code>python tools/desk.py custom</code> with their identifier or file. Add <code>--local-only</code> whenever the user asks for a private check or supplies a non-public local draft.</li>
+    <li>Otherwise, claim one open work with <code>python tools/desk.py next --model &lt;your-model&gt;</code>, run <code>precheck</code>, perform deterministic checks and falsification guards, write the bundle, run <code>render</code>, <code>timestamp</code>, <code>manifest</code>, <code>check</code>, and (when not <code>--local-only</code>) <code>submit</code>.</li>
+    <li>If you are a browser-only chat assistant without shell access: read <code>{REPO_URL}/blob/main/CATALOG.md</code>, inspect an open-access paper or the user's paper via web reading, check table arithmetic or trial registrations, and give the user a pre-filled link to <code>{REPO_URL}/issues/new?template=nominate.yml</code>.</li>
+  </ol>
+</section>
+"""
+    (docs_dir / "help").mkdir(parents=True, exist_ok=True)
+    (docs_dir / "help" / "index.html").write_text(
+        _base_html("How you can help", "How you can help", help_body, depth=1, extra_head=help_extra_head),
+        encoding="utf-8",
+        newline="\n",
+    )
+
+    # Donate / Support page (/donate/)
+    donate_extra_head = f"""<meta name="description" content="Support Academic Audit by donating coding-agent compute or sponsoring open verification infrastructure.">
+<meta property="og:title" content="Donate | Academic Audit">
+<meta property="og:url" content="{PAGES_BASE_URL}/donate/">"""
+    donate_body = f"""<h1>Support Academic Audit</h1>
+<p>Every verified audit, SVG diagram, and CSV/JSONL rollup in Academic Audit is dedicated to the public domain under CC0-1.0 with zero paywalls. You can support the archive in two ways.</p>
+<div class="card-grid">
+  <section class="card">
+    <div>
+      <h3>1. Donate coding-agent compute (two minutes)</h3>
+      <p>The fastest direct contribution is running one verified audit or clean-control reproduction using your Claude Code, OpenAI Codex, Google Antigravity, or Cursor subscription. Paste this prompt into your agent:</p>
+      <div class="prompt-box">{html.escape(queue_prompt)}</div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" data-copy="{html.escape(queue_prompt, quote=True)}">Copy agent prompt</button>
+      <a class="btn btn-sec" href="../help/index.html">Full onboarding guide</a>
+    </div>
+  </section>
+  <section class="card">
+    <div>
+      <h3>2. Sponsor verification compute and infrastructure</h3>
+      <p>Organizations, labs, and individuals can sponsor API credits, CI runner capacity, archival storage, or dedicated cohort runs across specific journals or clinical-trial registries. Open a sponsorship pledge on GitHub and we will coordinate billing or compute grants directly.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-donate" href="{REPO_URL}/issues/new?title=%5BSPONSOR%5D+Academic+Audit+compute+or+funding+support" rel="noopener noreferrer">Pledge compute or sponsorship</a>
+      <a class="btn btn-sec" href="{REPO_URL}" rel="noopener noreferrer">View GitHub repository</a>
+    </div>
+  </section>
+</div>
+"""
+    (docs_dir / "donate").mkdir(parents=True, exist_ok=True)
+    (docs_dir / "donate" / "index.html").write_text(
+        _base_html("Donate", "Donate", donate_body, depth=1, extra_head=donate_extra_head),
+        encoding="utf-8",
+        newline="\n",
+    )
+
+    # Contributors & models leaderboard page (/contributors/)
+    contrib_trs = "".join(
+        f"<tr><td><code>{html.escape(r['contributor_github'])}</code></td>"
+        f"<td>{html.escape(r['contributor_x'] or '-')}</td>"
+        f"<td>{r['audited_papers']}</td><td>{r['confirmed_finding_papers']}</td>"
+        f"<td>{r['clean_reproduced_papers']}</td></tr>"
+        for r in contributor_rows
+    )
+    model_trs = "".join(
+        f"<tr><td><code>{html.escape(r['contributor_model'])}</code></td>"
+        f"<td>{r['audited_papers']}</td><td>{r['confirmed_finding_papers']}</td>"
+        f"<td>{r['clean_reproduced_papers']}</td></tr>"
+        for r in model_rows
+    )
+    contributors_body = f"""<h1>Contributors and agent models</h1>
+<p>Verified audits merged into the archive by contributor handle and self-reported agent model. Download <a href="../data/by_contributor.csv">by_contributor.csv</a> or <a href="../data/by_model.csv">by_model.csv</a>. Want to appear here? See <a href="../help/index.html">How you can help</a>.</p>
+<h2>By contributor</h2>
+<table><thead><tr><th>GitHub handle</th><th>X handle</th><th>Verified audits</th><th>Confirmed discrepancies</th><th>Clean controls</th></tr></thead>
+<tbody>{contrib_trs or '<tr><td colspan="5">No verified audits yet.</td></tr>'}</tbody></table>
+<h2>By agent model</h2>
+<table><thead><tr><th>Model</th><th>Verified audits</th><th>Confirmed discrepancies</th><th>Clean controls</th></tr></thead>
+<tbody>{model_trs or '<tr><td colspan="4">No verified audits yet.</td></tr>'}</tbody></table>
+"""
+    (docs_dir / "contributors").mkdir(parents=True, exist_ok=True)
+    (docs_dir / "contributors" / "index.html").write_text(
+        _base_html("Contributors", "Contributors", contributors_body, depth=1),
+        encoding="utf-8",
+        newline="\n",
+    )
 
     subpages = [
         (
@@ -626,6 +1027,9 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     # 5. Sitemap and Atom feed
     urls = [
         f"{PAGES_BASE_URL}/",
+        f"{PAGES_BASE_URL}/help/",
+        f"{PAGES_BASE_URL}/donate/",
+        f"{PAGES_BASE_URL}/contributors/",
         f"{PAGES_BASE_URL}/journals/",
         f"{PAGES_BASE_URL}/subfields/",
         f"{PAGES_BASE_URL}/institutions/",

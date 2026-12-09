@@ -10,7 +10,7 @@ import re
 from typing import Any
 import urllib.parse
 
-PAGES_BASE_URL = "https://ambientchiefbridge-cmd.github.io/academic-audit"
+PAGES_BASE_URL = "https://academicaudit.site"
 REPO_URL = "https://github.com/ambientchiefbridge-cmd/academic-audit"
 
 _HEAD = re.compile(r"^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$")
@@ -217,8 +217,11 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
 <script type="application/ld+json">{json_ld}</script>
 <style>
 body {{ font: 15px/1.55 Georgia, 'Times New Roman', serif; color: #16181a; max-width: 920px; margin: 0 auto; padding: 24px 18px; background: #fcfcfd; }}
-nav.crumb {{ font: 13px/1.4 'Segoe UI', Arial, sans-serif; margin-bottom: 14px; color: #555; }}
+nav.crumb {{ font: 13px/1.6 'Segoe UI', Arial, sans-serif; margin-bottom: 14px; color: #555; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid #d0d7de; }}
 nav.crumb a {{ color: #0b4a8f; text-decoration: none; }}
+nav.crumb .nav-actions {{ display: flex; gap: 8px; flex-wrap: wrap; }}
+nav.crumb a.pill {{ background: #0f2744; color: #fff; padding: 4px 10px; border-radius: 4px; font-size: 12.5px; }}
+nav.crumb a.pill-donate {{ background: #fff; color: #0f2744; border: 1px solid #0f2744; }}
 header.cover {{ border: 1px solid #cfd8dc; background: #f4f7f9; padding: 16px 18px; border-radius: 4px; margin-bottom: 20px; }}
 header.cover h1 {{ font: 22px/1.28 'Segoe UI', Arial, sans-serif; margin: 0 0 10px; }}
 .badge {{ display: inline-block; font: 12px/1 'Segoe UI', Arial, sans-serif; padding: 4px 8px; border-radius: 3px; letter-spacing: 0.03em; }}
@@ -240,7 +243,10 @@ footer {{ margin-top: 28px; padding-top: 12px; border-top: 1px solid #d0d7de; fo
 </style>
 </head>
 <body>
-<nav class="crumb"><a href="../../index.html">Academic Audit</a> / <a href="../../journals/index.html">Journals</a> / <a href="../../authors/index.html">Authors</a> / <a href="../../editors/index.html">Editors</a> / <code>{html.escape(work_id)}</code></nav>
+<nav class="crumb">
+  <div><a href="../../index.html">Academic Audit</a> / <a href="../../journals/index.html">Journals</a> / <a href="../../authors/index.html">Authors</a> / <a href="../../editors/index.html">Editors</a> / <a href="../../roster/index.html">Law Review Roster</a> / <a href="../../contributors/index.html">Contributors</a> / <code>{html.escape(work_id)}</code></div>
+  <div class="nav-actions"><a class="pill" href="../../help/index.html">Point your agent</a><a class="pill pill-donate" href="../../donate/index.html">Donate</a></div>
+</nav>
 <header class="cover">
   <span class="badge {badge_class}">{html.escape(verdict)}</span>
   <h1>{html.escape(title)}</h1>

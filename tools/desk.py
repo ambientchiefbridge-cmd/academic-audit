@@ -9,12 +9,17 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timedelta, timezone
+import hashlib
+import importlib.util
 import json
 import os
 from pathlib import Path
+import random
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from typing import Any
 
@@ -37,15 +42,23 @@ from forensics.source_anchor import (  # noqa: E402
     fetch_jats_xml,
     fetch_oa_pdf,
     fetch_openalex_work,
+    resolve_doi_open_access,
+    sha256_bytes,
 )
 from forensics.stat_consistency import verify_nhst  # noqa: E402
 from render_audit import PAGES_BASE_URL, render_audit  # noqa: E402
 from render_site import render_site  # noqa: E402
 from timestamp_proof import compute_bundle_payload_sha256, request_timestamp  # noqa: E402
-from verify_audit import verify_audit  # noqa: E402
+from verify_audit import (  # noqa: E402
+    ALLOWED_BUNDLE_LICENSES,
+    ALLOWED_BUNDLE_TEXT_EXTS,
+    MAX_AUTHORIZED_TEXT_BYTES,
+    verify_audit,
+)
 from verify_rebuttal import verify_rebuttal  # noqa: E402
 
 UPSTREAM_REPO = os.environ.get("ACADEMIC_AUDIT_UPSTREAM", "ambientchiefbridge-cmd/academic-audit")
+UPSTREAM_GIT_URL = f"https://github.com/{UPSTREAM_REPO}.git"
 STATE_DIR = ROOT / ".desk"
 
 NHST_T_RE = re.compile(
@@ -86,7 +99,29 @@ def _run(cmd: list[str], cwd: Path = ROOT, check: bool = True, timeout: int = 12
 
 
 def _gh(args: list[str], check: bool = False) -> subprocess.CompletedProcess[str]:
-    return _run(["gh", *args], cwd=ROOT, check=check)
+    try:
+        return _run(["gh", *args], cwd=ROOT, check=check)
+    except FileNotFoundError:
+        return subprocess.CompletedProcess(["gh", *args], returncode=127, stdout="", stderr="gh CLI not found")
+
+
+def _gh_login() -> str:
+    res = _gh(["api", "user", "--jq", ".login"], check=False)
+    if res.returncode == 0 and res.stdout.strip():
+        return res.stdout.strip().splitlines()[0].strip()
+    return ""
+
+
+def _sanitize_x_handle(raw: str) -> str:
+    cleaned = re.sub(r"[^A-Za-z0-9_]", "", str(raw or "").strip().lstrip("@"))[:15]
+    return f"@{cleaned}" if cleaned else ""
+
+
+def _remote_points_to_upstream(remote_name: str = "origin") -> bool:
+    res = _run(["git", "remote", "get-url", remote_name], check=False)
+    if res.returncode != 0:
+        return False
+    return UPSTREAM_REPO.lower() in res.stdout.strip().lower().rstrip("/")
 
 
 def _now_utc_iso() -> str:
@@ -104,7 +139,17 @@ def _work_by_id(work_id: str) -> dict[str, Any]:
     for w in _load_works():
         if w["id"] == work_id:
             return w
-    raise KeyError(f"Work ID not found in catalog/works.json: {work_id}")
+    custom_meta = STATE_DIR / "cache" / work_id / "work_meta.json"
+    if custom_meta.is_file():
+        return json.loads(custom_meta.read_text(encoding="utf-8"))
+    proof_path = ROOT / "audits" / work_id / "proof.json"
+    if proof_path.is_file():
+        pdata = json.loads(proof_path.read_text(encoding="utf-8"))
+        wm = dict(pdata.get("work_meta") or {})
+        wm.setdefault("id", work_id)
+        wm.setdefault("track", pdata.get("track", ""))
+        return wm
+    raise KeyError(f"Work ID not found in catalog/works.json or local custom cache: {work_id}")
 
 
 def _completed_ids() -> set[str]:
@@ -116,7 +161,22 @@ def _completed_ids() -> set[str]:
 
 def _open_remote_claims() -> set[str]:
     claimed: set[str] = set()
-    res = _gh(["issue", "list", "--repo", UPSTREAM_REPO, "--state", "open", "--label", "claimed", "--limit", "100", "--json", "title,updatedAt"])
+    res = _gh(
+        [
+            "issue",
+            "list",
+            "--repo",
+            UPSTREAM_REPO,
+            "--state",
+            "open",
+            "--search",
+            "[CLAIM] in:title",
+            "--limit",
+            "100",
+            "--json",
+            "title,updatedAt",
+        ]
+    )
     if res.returncode == 0 and res.stdout.strip():
         cutoff = datetime.now(timezone.utc) - timedelta(hours=6)
         try:
@@ -146,12 +206,96 @@ def _open_remote_claims() -> set[str]:
     return claimed
 
 
+def cmd_setup(args: argparse.Namespace) -> int:
+    if sys.version_info < (3, 10):
+        print(json.dumps({"ok": False, "error": f"Python 3.10+ required, found {sys.version.split()[0]}"}))
+        return 1
+
+    required_mods = [
+        ("numpy", "numpy"),
+        ("scipy", "scipy"),
+        ("lxml", "lxml"),
+        ("PIL", "Pillow"),
+        ("pypdf", "pypdf"),
+    ]
+    missing_pkgs = [pkg for mod, pkg in required_mods if importlib.util.find_spec(mod) is None]
+    if missing_pkgs:
+        inst = _run([sys.executable, "-m", "pip", "install", *missing_pkgs], check=False, timeout=180)
+        if inst.returncode != 0:
+            print(json.dumps({"ok": False, "error": f"Failed installing dependencies: {missing_pkgs}", "stderr": inst.stderr.strip()[-500:]}, indent=2))
+            return 1
+
+    if getattr(args, "local_only", False):
+        print(
+            json.dumps(
+                {
+                    "ok": True,
+                    "mode": "local_only_ready",
+                    "python": sys.version.split()[0],
+                    "installed_missing": missing_pkgs,
+                    "hint": "Use `python tools/desk.py custom --file <path> --local-only` or `next --local-only`.",
+                },
+                indent=2,
+            )
+        )
+        return 0
+
+    auth = _gh(["auth", "status"], check=False)
+    login = _gh_login() if auth.returncode == 0 else ""
+    if not login:
+        print(
+            json.dumps(
+                {
+                    "ok": True,
+                    "mode": "local_only_ready",
+                    "gh_authenticated": False,
+                    "python": sys.version.split()[0],
+                    "installed_missing": missing_pkgs,
+                    "hint": "Run `gh auth login` to submit public PRs, or pass `--local-only` to audit papers privately on your machine.",
+                },
+                indent=2,
+            )
+        )
+        return 0
+
+    owner = UPSTREAM_REPO.split("/")[0]
+    forked_remote = False
+    if login.lower() != owner.lower() and _remote_points_to_upstream("origin"):
+        fres = _gh(["repo", "fork", UPSTREAM_REPO, "--remote", "--remote-name", "origin"], check=False)
+        if fres.returncode == 0:
+            forked_remote = True
+
+    _run(["git", "fetch", UPSTREAM_GIT_URL, "main"], check=False)
+    print(
+        json.dumps(
+            {
+                "ok": True,
+                "mode": "public_pr_ready",
+                "gh_authenticated": True,
+                "github_user": login,
+                "upstream": UPSTREAM_REPO,
+                "forked_remote": forked_remote,
+                "installed_missing": missing_pkgs,
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
 def cmd_sync(args: argparse.Namespace) -> int:
-    res = _run(["git", "pull", "--ff-only", "origin", "main"], check=False)
-    if res.returncode == 0:
-        print(res.stdout.strip() or "Synced with origin/main.")
-    else:
-        print("Local-only repo or remote unreachable; skipped git pull.")
+    fetch_res = _run(["git", "fetch", UPSTREAM_GIT_URL, "main"], check=False)
+    if fetch_res.returncode != 0:
+        print("Local-only repo or upstream remote unreachable; skipped git sync.")
+        return 0
+    branch_res = _run(["git", "rev-parse", "--abbrev-ref", "HEAD"], check=False)
+    dirty_res = _run(["git", "status", "--porcelain"], check=False)
+    if branch_res.stdout.strip() == "main" and not dirty_res.stdout.strip():
+        merge_res = _run(["git", "merge", "--ff-only", "FETCH_HEAD"], check=False)
+        if merge_res.returncode == 0:
+            print(merge_res.stdout.strip() or f"Synced main with {UPSTREAM_REPO}@main.")
+            return 0
+    print(f"Fetched {UPSTREAM_REPO}@main (FETCH_HEAD updated; local branch not fast-forwarded).")
     return 0
 
 
@@ -233,12 +377,34 @@ def cmd_list(args: argparse.Namespace) -> int:
     return 0
 
 
-def _close_claim_issues(wid: str, comment: str) -> None:
-    res = _gh(["issue", "list", "--repo", UPSTREAM_REPO, "--state", "open", "--label", "claimed", "--json", "number,title"])
+def _close_claim_issues(wid: str, comment: str) -> int:
+    login = _gh_login().lower()
+    owner = UPSTREAM_REPO.split("/")[0].lower()
+    res = _gh(
+        [
+            "issue",
+            "list",
+            "--repo",
+            UPSTREAM_REPO,
+            "--state",
+            "open",
+            "--search",
+            f"[CLAIM] {wid} in:title",
+            "--json",
+            "number,title,author",
+        ]
+    )
+    closed = 0
     if res.returncode == 0 and res.stdout.strip():
         for iss in json.loads(res.stdout):
-            if f"[CLAIM] {wid}" in str(iss.get("title") or ""):
-                _gh(["issue", "close", str(iss["number"]), "--repo", UPSTREAM_REPO, "--comment", comment])
+            if f"[CLAIM] {wid}" not in str(iss.get("title") or ""):
+                continue
+            author_login = str((iss.get("author") or {}).get("login") or "").lower()
+            if login and (login == owner or login == author_login):
+                cres = _gh(["issue", "close", str(iss["number"]), "--repo", UPSTREAM_REPO, "--comment", comment])
+                if cres.returncode == 0:
+                    closed += 1
+    return closed
 
 
 def cmd_next(args: argparse.Namespace) -> int:
@@ -262,7 +428,11 @@ def cmd_next(args: argparse.Namespace) -> int:
         if not candidates:
             print("No unclaimed works available.")
             return 1
-        work = candidates[0]
+        candidates.sort(key=lambda w: (-int(w.get("score", 0)), w["id"]))
+        if getattr(args, "deterministic", False):
+            work = candidates[0]
+        else:
+            work = random.choice(candidates[: min(10, len(candidates))])
     wid = work["id"]
     cache_dir = STATE_DIR / "cache" / wid
     cache_dir.mkdir(parents=True, exist_ok=True)
@@ -323,7 +493,6 @@ def cmd_next(args: argparse.Namespace) -> int:
             [
                 "issue", "create", "--repo", UPSTREAM_REPO,
                 "--title", f"[CLAIM] {wid}",
-                "--label", "claimed",
                 "--body", f"Claimed by `{args.model}` at `{_now_utc_iso()}` (6-hour lease).\nDOI: `{work.get('doi')}` | PMCID: `{work.get('pmcid')}`",
             ]
         )
@@ -335,6 +504,7 @@ def cmd_next(args: argparse.Namespace) -> int:
         snap = {
             "schema": "academic-audit-snapshot.v1",
             "work_id": wid,
+            "stratum": str(work.get("stratum") or "stratified_random"),
             "retrieved_at_utc": _now_utc_iso(),
             "sources": sources,
         }
@@ -345,12 +515,231 @@ def cmd_next(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_custom(args: argparse.Namespace) -> int:
+    """Initialize a bring-your-own-paper audit bundle (public OA/rightsholder-licensed or --local-only private)."""
+    pmcid = str(args.pmcid or "").strip().upper()
+    if pmcid and not pmcid.startswith("PMC"):
+        pmcid = f"PMC{pmcid}"
+    doi = str(args.doi or "").strip()
+    pdf_url = str(args.pdf_url or "").strip()
+    xml_url = str(args.xml_url or "").strip()
+    file_arg = str(args.file or "").strip()
+
+    if not any([pmcid, doi, pdf_url, xml_url, file_arg]):
+        print("Provide at least one of --pmcid, --doi, --pdf-url, --xml-url, or --file.")
+        return 1
+
+    tmp_cache = STATE_DIR / "cache" / "_custom_lookup"
+    resolved_meta: dict[str, Any] = {}
+    if doi and (not args.local_only or not any([pmcid, pdf_url, xml_url, file_arg])):
+        resolved = resolve_doi_open_access(doi, tmp_cache)
+        doi = resolved.get("doi") or doi
+        if not pmcid and resolved.get("pmcid"):
+            pmcid = resolved["pmcid"]
+        if not pdf_url and resolved.get("oa_pdf_url"):
+            pdf_url = resolved["oa_pdf_url"]
+        resolved_meta = resolved.get("work_meta") or {}
+
+    title = str(args.title or resolved_meta.get("title") or "").strip()
+    if not title:
+        if file_arg:
+            title = Path(file_arg).stem.replace("_", " ").replace("-", " ").strip()
+        elif pmcid:
+            title = pmcid
+        elif doi:
+            title = doi
+        else:
+            title = "Custom paper audit"
+
+    if args.work_id:
+        wid = str(args.work_id).strip().lower()
+        if not re.fullmatch(r"[a-z0-9-]+", wid):
+            print(f"Invalid --work-id {wid!r}: use lowercase letters, digits, and hyphens only.")
+            return 1
+    elif pmcid:
+        wid = f"byop-{pmcid.lower()}"
+    else:
+        seed = doi or pdf_url or xml_url or (str(Path(file_arg).name) + "|" + title)
+        slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:18] or "paper"
+        h6 = hashlib.sha1(seed.encode("utf-8")).hexdigest()[:6]
+        wid = f"byop-{slug}-{h6}"
+
+    cache_dir = STATE_DIR / "cache" / wid
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    bundle_dir = ROOT / "audits" / wid
+    bundle_dir.mkdir(parents=True, exist_ok=True)
+
+    sources: list[dict[str, Any]] = []
+    jats_meta: dict[str, Any] = {}
+    local_only = bool(args.local_only)
+
+    if pmcid or xml_url:
+        fetch_id = pmcid or wid.upper()
+        xml_bytes, _, xml_sha, used_url = fetch_jats_xml(fetch_id, cache_dir, url_override=xml_url)
+        jats_meta = extract_jats_editorial_metadata(xml_bytes)
+        sources.append(
+            {
+                "id": f"pmc_{fetch_id.lower()}",
+                "kind": "jats_xml",
+                "pmcid": fetch_id,
+                "url": used_url,
+                "sha256": xml_sha,
+            }
+        )
+        for nct in jats_meta.get("nct_ids") or []:
+            try:
+                nct_data = fetch_clinicaltrials_study(nct, cache_dir)
+                nct_raw = (json.dumps(nct_data, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+                sources.append(
+                    {
+                        "id": f"ctgov_{nct.lower()}",
+                        "kind": "clinicaltrials_json",
+                        "nct_id": nct,
+                        "url": f"https://clinicaltrials.gov/api/v2/studies/{nct}",
+                        "sha256": hashlib.sha256(nct_raw).hexdigest(),
+                    }
+                )
+            except Exception:
+                pass
+        (cache_dir / "jats_editorial_meta.json").write_text(
+            json.dumps(jats_meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
+        )
+    elif pdf_url:
+        _, _, pdf_sha, used_url = fetch_oa_pdf(pdf_url, cache_dir=cache_dir, source_id=f"pdf_{wid}")
+        sources.append(
+            {
+                "id": f"pdf_{wid}",
+                "kind": "oa_pdf",
+                "url": used_url,
+                "sha256": pdf_sha,
+            }
+        )
+
+    if file_arg:
+        src_path = Path(file_arg).expanduser().resolve()
+        if not src_path.is_file():
+            print(f"File not found: {src_path}")
+            return 1
+        ext = src_path.suffix.lower()
+        safe_name = re.sub(r"[^A-Za-z0-9._-]+", "_", src_path.name)
+        raw_bytes = src_path.read_bytes()
+        fsha = sha256_bytes(raw_bytes)
+        if local_only:
+            dest_local = cache_dir / safe_name
+            shutil.copy2(src_path, dest_local)
+            sources.append(
+                {
+                    "id": "local_source",
+                    "kind": "local_private_file",
+                    "local_file": safe_name,
+                    "file_format": ext.lstrip(".") or "txt",
+                    "sha256": fsha,
+                }
+            )
+        else:
+            if ext == ".pdf":
+                print(
+                    "Raw PDF binaries cannot be committed to the public repository. Pass --local-only for a private local PDF audit, "
+                    "host the PDF at a public open-access URL (arXiv, bioRxiv, Zenodo, OSF) and pass --pdf-url, or pass an openly licensed text/XML/Markdown/LaTeX file with --rights-license."
+                )
+                return 1
+            if ext not in ALLOWED_BUNDLE_TEXT_EXTS:
+                print(f"Unsupported public bundle file extension {ext!r}. Allowed: {sorted(ALLOWED_BUNDLE_TEXT_EXTS)}")
+                return 1
+            if len(raw_bytes) > MAX_AUTHORIZED_TEXT_BYTES:
+                print(f"File exceeds maximum public bundle size of {MAX_AUTHORIZED_TEXT_BYTES} bytes.")
+                return 1
+            r_lic = str(args.rights_license or "").strip()
+            if r_lic.lower() not in ALLOWED_BUNDLE_LICENSES:
+                print(
+                    f"Public bundle submission of a local file requires --rights-license in {sorted(ALLOWED_BUNDLE_LICENSES)} "
+                    "(or pass --local-only for a private local check)."
+                )
+                return 1
+            r_basis = str(args.rights_basis or "author_own_work").strip()
+            r_holder = str(args.rights_holder or "contributor").strip()
+            src_dir = bundle_dir / "sources"
+            src_dir.mkdir(parents=True, exist_ok=True)
+            dest_bundle = src_dir / safe_name
+            shutil.copy2(src_path, dest_bundle)
+            sources.append(
+                {
+                    "id": "bundle_source",
+                    "kind": "authorized_text",
+                    "bundle_file": f"sources/{safe_name}",
+                    "sha256": fsha,
+                    "rights_basis": r_basis,
+                    "rights_license": r_lic,
+                    "rights_declaration": f"Submitted under {r_lic} ({r_basis}) by {r_holder}",
+                }
+            )
+
+    if not sources:
+        print(
+            "Could not resolve an open-access full text (PMCID or OA PDF URL) for that DOI. "
+            "Pass --pdf-url with a public open-access PDF, or pass --file with --local-only for a private local audit."
+        )
+        return 1
+
+    work_meta = {
+        "id": wid,
+        "track": str(args.track or "psych-behavior"),
+        "stratum": "bring_your_own",
+        "title": title,
+        "doi": doi,
+        "pmcid": pmcid,
+        "journal_name": str(args.journal or resolved_meta.get("journal_name") or "Preprint / Author Manuscript"),
+        "journal_issn": str(resolved_meta.get("journal_issn") or ""),
+        "pub_year": int(args.pub_year) if args.pub_year else resolved_meta.get("pub_year"),
+        "subfield": str(resolved_meta.get("subfield") or ""),
+        "is_retracted": bool(resolved_meta.get("is_retracted", False)),
+        "authors": resolved_meta.get("authors") or [],
+        "institutions": resolved_meta.get("institutions") or [],
+        "funders": resolved_meta.get("funders") or [],
+        "editors": jats_meta.get("editors") or [],
+        "review_timeline": jats_meta.get("review_timeline") or {},
+        "rights_basis": str(args.rights_basis or ("author_own_work" if file_arg else "open_access")),
+        "rights_license": str(args.rights_license or ("private-local-only" if local_only else "open-access")),
+        "local_only": local_only,
+    }
+    (cache_dir / "work_meta.json").write_text(
+        json.dumps(work_meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
+    )
+
+    snap = {
+        "schema": "academic-audit-snapshot.v1",
+        "work_id": wid,
+        "stratum": "bring_your_own",
+        "local_only": local_only,
+        "retrieved_at_utc": _now_utc_iso(),
+        "sources": sources,
+    }
+    (bundle_dir / "source_snapshot.json").write_text(
+        json.dumps(snap, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
+    )
+
+    mode_label = "LOCAL_ONLY (private)" if local_only else "PUBLIC_READY"
+    print(f"INITIALIZED {wid} [{mode_label}] ({work_meta['track']}) | sources={len(sources)}")
+    print(f"Next step: python tools/desk.py precheck {wid}")
+    return 0
+
+
 def cmd_precheck(args: argparse.Namespace) -> int:
     wid = args.work_id
     cache_dir = STATE_DIR / "cache" / wid
-    xml_files = sorted(cache_dir.glob("*_fullText.xml"))
-    pdf_files = sorted(cache_dir.glob("*.pdf"))
-    if not xml_files and not pdf_files:
+    bundle_dir = ROOT / "audits" / wid
+    xml_files = sorted(cache_dir.glob("*_fullText.xml")) if cache_dir.is_dir() else []
+    pdf_files = sorted(cache_dir.glob("*.pdf")) if cache_dir.is_dir() else []
+    bundle_sources = sorted((bundle_dir / "sources").glob("*")) if (bundle_dir / "sources").is_dir() else []
+    local_text_files = [
+        p
+        for p in (sorted(cache_dir.glob("*")) if cache_dir.is_dir() else [])
+        if p.is_file()
+        and p.suffix.lower() in ALLOWED_BUNDLE_TEXT_EXTS
+        and p.name not in ("work_meta.json", "jats_editorial_meta.json", "precheck_leads.json")
+        and not p.name.endswith("_fullText.xml")
+    ]
+    if not xml_files and not pdf_files and not bundle_sources and not local_text_files:
         work = _work_by_id(wid)
         if work.get("pmcid"):
             _, xml_path, _, _ = fetch_jats_xml(work["pmcid"], cache_dir)
@@ -360,8 +749,45 @@ def cmd_precheck(args: argparse.Namespace) -> int:
             _, pdf_path, _, _ = fetch_oa_pdf(work["oa_pdf_url"], cache_dir, source_id=f"pdf_{wid}", mirror_urls=mirrors)
             pdf_files = [pdf_path]
         else:
-            print(f"No JATS XML or OA PDF found for {wid}")
+            print(f"No JATS XML, OA PDF, or authorized text source found for {wid}")
             return 1
+
+    if not xml_files and not pdf_files and (bundle_sources or local_text_files):
+        text_file = bundle_sources[0] if bundle_sources else local_text_files[0]
+        raw_bytes = text_file.read_bytes()
+        if text_file.suffix.lower() == ".xml" and raw_bytes.lstrip().startswith(b"<"):
+            root = etree.fromstring(raw_bytes, parser=etree.XMLParser(recover=True))
+            full_text = " ".join(" ".join(root.itertext()).replace("\u2212", "-").split())
+        else:
+            full_text = " ".join(raw_bytes.decode("utf-8", errors="replace").replace("\u2212", "-").split())
+        nhst_leads: list[dict[str, Any]] = []
+        for m in NHST_T_RE.finditer(full_text):
+            df1, stat_v, op, p_str = float(m.group(1)), float(m.group(2)), m.group(3), m.group(4)
+            nhst_leads.append({"quote": m.group(0), **verify_nhst("t", stat_v, float(p_str), op, df1=df1, p_decimals=max(2, len(p_str) - 1))})
+        for m in NHST_F_RE.finditer(full_text):
+            df1, df2, stat_v, op, p_str = float(m.group(1)), float(m.group(2)), float(m.group(3)), m.group(4), m.group(5)
+            nhst_leads.append({"quote": m.group(0), **verify_nhst("f", stat_v, float(p_str), op, df1=df1, df2=df2, p_decimals=max(2, len(p_str) - 1))})
+        for m in NHST_CHI2_RE.finditer(full_text):
+            df1, stat_v, op, p_str = float(m.group(1)), float(m.group(2)), m.group(3), m.group(4)
+            nhst_leads.append({"quote": m.group(0), **verify_nhst("chi2", stat_v, float(p_str), op, df1=df1, p_decimals=max(2, len(p_str) - 1))})
+        leads = {
+            "work_id": wid,
+            "source_kind": "authorized_text" if bundle_sources else "local_private_file",
+            "source_file": text_file.name,
+            "word_count": len(re.findall(r"[A-Za-z0-9']+", full_text)),
+            "nhst_candidates_scanned": len(nhst_leads),
+            "nhst_flagged": [x for x in nhst_leads if x["verdict_code"] != "REPRODUCED_CLEAN"],
+            "nhst_clean_sample": [x for x in nhst_leads if x["verdict_code"] == "REPRODUCED_CLEAN"][:10],
+        }
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        out_path = cache_dir / "precheck_leads.json"
+        out_path.write_text(json.dumps(leads, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        print(
+            f"Precheck {wid} ({leads['source_kind']}): words={leads['word_count']}, "
+            f"nhst_scanned={len(nhst_leads)}, nhst_flagged={len(leads['nhst_flagged'])}"
+        )
+        print(f"Saved leads to {out_path}")
+        return 0
 
     if not xml_files and pdf_files:
         pdf_bytes = pdf_files[0].read_bytes()
@@ -499,18 +925,29 @@ def cmd_manifest(args: argparse.Namespace) -> int:
 
     bdir = ROOT / "audits" / args.work_id
     proof = json.loads((bdir / "proof.json").read_text(encoding="utf-8"))
+    snap_path = bdir / "source_snapshot.json"
+    snap = json.loads(snap_path.read_text(encoding="utf-8")) if snap_path.is_file() else {}
     payload_sha, entries = compute_bundle_payload_sha256(bdir)
     files_map = {rel: {"sha256": sha, "bytes": (bdir / rel).stat().st_size} for rel, sha in entries.items()}
+    contrib_gh = str(getattr(args, "contributor", "") or os.environ.get("ACADEMIC_AUDIT_CONTRIBUTOR") or "").strip()
+    if not contrib_gh:
+        contrib_gh = _gh_login()
+    contrib_x = _sanitize_x_handle(getattr(args, "x_handle", "") or os.environ.get("ACADEMIC_AUDIT_X", ""))
+    work_meta = proof.get("work_meta") or {}
+    stratum = str(work_meta.get("stratum") or snap.get("stratum") or "stratified_random")
     mf = {
         "schema": "academic-audit-manifest.v1",
         "work_id": args.work_id,
         "track": proof.get("track"),
+        "stratum": stratum,
         "overall_verdict": proof.get("overall_verdict"),
         "verdict_codes": sorted({str(c.get("claimed_verdict") or "") for c in (proof.get("checks") or []) if c.get("claimed_verdict")}),
         "contributor_model": args.model or "",
+        "contributor_github": contrib_gh,
+        "contributor_x": contrib_x,
         "published_at_utc": _now_utc_iso(),
         "payload_sha256": payload_sha,
-        "work_meta": proof.get("work_meta") or {},
+        "work_meta": work_meta,
         "files": files_map,
     }
     (bdir / "manifest.json").write_text(json.dumps(mf, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -539,13 +976,56 @@ def cmd_check(args: argparse.Namespace) -> int:
     return 1
 
 
+def _resolve_push_remote_and_head(branch: str, login: str) -> tuple[str, str]:
+    owner = UPSTREAM_REPO.split("/")[0]
+    if login and login.lower() != owner.lower():
+        if _remote_points_to_upstream("origin"):
+            has_fork = _run(["git", "remote", "get-url", "fork"], check=False).returncode == 0
+            if not has_fork:
+                _gh(["repo", "fork", UPSTREAM_REPO, "--remote", "--remote-name", "fork"], check=True)
+            return "fork", f"{login}:{branch}"
+        return "origin", f"{login}:{branch}"
+    return "origin", branch
+
+
 def cmd_submit(args: argparse.Namespace) -> int:
     wid = args.work_id
+    snap_path = ROOT / "audits" / wid / "source_snapshot.json"
+    if not args.rebuttal and snap_path.is_file():
+        snap = json.loads(snap_path.read_text(encoding="utf-8"))
+        if snap.get("local_only") is True or any(
+            str(s.get("kind") or "").lower() == "local_private_file" for s in (snap.get("sources") or [])
+        ):
+            print("Refusing public submit: bundle was created with --local-only for private local inspection.")
+            return 1
+
     rc = cmd_check(args)
     if rc != 0:
         return rc
     branch = f"rebuttal/{wid}-{args.rebuttal}" if args.rebuttal else f"audit/{wid}"
-    _run(["git", "checkout", "-B", branch, "main"])
+    login = _gh_login()
+    owner = UPSTREAM_REPO.split("/")[0]
+    is_owner = bool(login) and login.lower() == owner.lower()
+
+    tmp_stage = Path(tempfile.mkdtemp(prefix="aca-submit-"))
+    try:
+        src_audit = ROOT / "audits" / wid
+        src_html = ROOT / "docs" / "audits" / wid / "index.html"
+        shutil.copytree(src_audit, tmp_stage / "audit_dir")
+        if src_html.is_file():
+            shutil.copy2(src_html, tmp_stage / "index.html")
+        fetch_res = _run(["git", "fetch", UPSTREAM_GIT_URL, "main"], check=False)
+        base_ref = "FETCH_HEAD" if fetch_res.returncode == 0 else "main"
+        _run(["git", "checkout", "-B", branch, base_ref])
+        if src_audit.exists():
+            shutil.rmtree(src_audit)
+        shutil.copytree(tmp_stage / "audit_dir", src_audit)
+        if (tmp_stage / "index.html").is_file():
+            src_html.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(tmp_stage / "index.html", src_html)
+    finally:
+        shutil.rmtree(tmp_stage, ignore_errors=True)
+
     if args.rebuttal:
         _run(["git", "add", f"audits/{wid}/rebuttals/{args.rebuttal}", f"docs/audits/{wid}/index.html"])
         msg = f"Add rebuttal {args.rebuttal} for {wid}"
@@ -563,6 +1043,7 @@ def cmd_submit(args: argparse.Namespace) -> int:
             f"- Verdict: `{mf.get('overall_verdict', '')}` (`{', '.join(mf.get('verdict_codes') or [])}`)",
             f"- DOI / PMCID: `{wm.get('doi', '')}` / `{wm.get('pmcid', '')}`",
             f"- Journal: {wm.get('journal_name', '')}",
+            f"- Contributor / Model: `{mf.get('contributor_github') or login or 'community'}` / `{mf.get('contributor_model') or 'agent'}`",
             f"- Bundle Payload SHA-256: `{mf.get('payload_sha256', '')}`",
             "- Licenses: `CC0-1.0` (audit record/diagrams), `Apache-2.0` (verification code)",
         ])
@@ -572,15 +1053,16 @@ def cmd_submit(args: argparse.Namespace) -> int:
         print(f"Nothing staged for {wid}")
         return 1
     _run(["git", "commit", "-m", msg])
-    _run(["git", "push", "-u", "origin", branch, "--force-with-lease"])
+    push_remote, head_arg = _resolve_push_remote_and_head(branch, login)
+    _run(["git", "push", "-u", push_remote, branch, "--force-with-lease"])
 
     pr_res = _gh([
         "pr", "create", "--repo", UPSTREAM_REPO,
-        "--base", "main", "--head", branch,
+        "--base", "main", "--head", head_arg,
         "--title", pr_title, "--body", pr_body,
     ])
     if pr_res.returncode != 0:
-        view = _gh(["pr", "view", branch, "--repo", UPSTREAM_REPO, "--json", "url,number"], check=True)
+        view = _gh(["pr", "view", head_arg, "--repo", UPSTREAM_REPO, "--json", "url,number"], check=True)
         pr_info = json.loads(view.stdout)
         pr_url = pr_info["url"]
         pr_num = str(pr_info["number"])
@@ -606,7 +1088,6 @@ def cmd_submit(args: argparse.Namespace) -> int:
                         print(f"CI_FAILED for PR #{pr_num}: {concl}")
                         return 1
                     if all(c == "SUCCESS" for c in concl):
-                        # Give workflow_run Auto-Merge Verified Audit 30s to comment and squash-merge
                         for _ in range(6):
                             time.sleep(5)
                             st2 = _gh(["pr", "view", pr_num, "--repo", UPSTREAM_REPO, "--json", "state"])
@@ -615,21 +1096,23 @@ def cmd_submit(args: argparse.Namespace) -> int:
                                 break
                         if merged:
                             break
-                        mres = _gh(["pr", "merge", pr_num, "--repo", UPSTREAM_REPO, "--squash", "--delete-branch"])
-                        if mres.returncode == 0:
-                            merged = True
-                            break
+                        if is_owner:
+                            mres = _gh(["pr", "merge", pr_num, "--repo", UPSTREAM_REPO, "--squash", "--delete-branch"])
+                            if mres.returncode == 0:
+                                merged = True
+                                break
             time.sleep(8)
 
-    _run(["git", "checkout", "main"])
-    _run(["git", "fetch", "origin", "main"])
-    _run(["git", "reset", "--hard", "origin/main"])
+    _run(["git", "checkout", "main"], check=False)
+    fetch_after = _run(["git", "fetch", UPSTREAM_GIT_URL, "main"], check=False)
+    if fetch_after.returncode == 0 and not _run(["git", "status", "--porcelain"], check=False).stdout.strip():
+        _run(["git", "reset", "--hard", "FETCH_HEAD"], check=False)
 
     if merged:
-        # Wait briefly for Auto-Merge bot to push its Pages rebuild commit, then sync
         time.sleep(6)
-        _run(["git", "fetch", "origin", "main"])
-        _run(["git", "reset", "--hard", "origin/main"])
+        fetch_final = _run(["git", "fetch", UPSTREAM_GIT_URL, "main"], check=False)
+        if fetch_final.returncode == 0 and not _run(["git", "status", "--porcelain"], check=False).stdout.strip():
+            _run(["git", "reset", "--hard", "FETCH_HEAD"], check=False)
         if not args.rebuttal:
             _close_claim_issues(wid, f"Published and merged in {pr_url}.")
 
@@ -645,20 +1128,21 @@ def cmd_submit(args: argparse.Namespace) -> int:
 
 def cmd_release(args: argparse.Namespace) -> int:
     wid = args.work_id
-    res = _gh(["issue", "list", "--repo", UPSTREAM_REPO, "--state", "open", "--label", "claimed", "--json", "number,title"])
-    if res.returncode == 0 and res.stdout.strip():
-        for iss in json.loads(res.stdout):
-            if f"[CLAIM] {wid}" in str(iss.get("title") or ""):
-                _gh(["issue", "close", str(iss["number"]), "--repo", UPSTREAM_REPO, "--comment", f"Released lease: `{args.reason}`"])
-                print(f"Closed claim issue #{iss['number']} for {wid} ({args.reason})")
-                return 0
-    print(f"No open remote claim issue found for {wid} (reason={args.reason}).")
+    closed = _close_claim_issues(wid, f"Released lease: `{args.reason}`")
+    if closed:
+        print(f"Closed {closed} claim issue(s) for {wid} ({args.reason})")
+        return 0
+    print(f"No closable open remote claim issue found for {wid} (reason={args.reason}).")
     return 0
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Crowdsourced desk CLI for academic-audit.")
     sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p_setup = sub.add_parser("setup")
+    p_setup.add_argument("--local-only", action="store_true")
+    p_setup.set_defaults(func=cmd_setup)
 
     sub.add_parser("sync").set_defaults(func=cmd_sync)
 
@@ -682,7 +1166,30 @@ def main(argv: list[str] | None = None) -> int:
     p_next.add_argument("--work-id", default="")
     p_next.add_argument("--model", default="local-agent")
     p_next.add_argument("--local-only", action="store_true")
+    p_next.add_argument("--deterministic", action="store_true")
     p_next.set_defaults(func=cmd_next)
+
+    p_cus = sub.add_parser("custom")
+    p_cus.add_argument("--pmcid", default="")
+    p_cus.add_argument("--doi", default="")
+    p_cus.add_argument("--pdf-url", default="")
+    p_cus.add_argument("--xml-url", default="")
+    p_cus.add_argument("--file", default="")
+    p_cus.add_argument("--title", default="")
+    p_cus.add_argument("--journal", default="")
+    p_cus.add_argument("--pub-year", type=int, default=0)
+    p_cus.add_argument("--track", default="psych-behavior")
+    p_cus.add_argument("--work-id", default="")
+    p_cus.add_argument(
+        "--rights-basis",
+        default="",
+        choices=["", "open_access", "author_own_work", "open_license", "public_domain", "explicit_permission"],
+    )
+    p_cus.add_argument("--rights-license", default="")
+    p_cus.add_argument("--rights-holder", default="")
+    p_cus.add_argument("--model", default="local-agent")
+    p_cus.add_argument("--local-only", action="store_true")
+    p_cus.set_defaults(func=cmd_custom)
 
     p_pre = sub.add_parser("precheck")
     p_pre.add_argument("work_id")
@@ -698,6 +1205,8 @@ def main(argv: list[str] | None = None) -> int:
     p_ren = sub.add_parser("render")
     p_ren.add_argument("work_id")
     p_ren.add_argument("--model", default="")
+    p_ren.add_argument("--contributor", default="")
+    p_ren.add_argument("--x-handle", default="")
     p_ren.set_defaults(func=cmd_render)
 
     p_ts = sub.add_parser("timestamp")
@@ -708,6 +1217,8 @@ def main(argv: list[str] | None = None) -> int:
     p_mf = sub.add_parser("manifest")
     p_mf.add_argument("work_id")
     p_mf.add_argument("--model", default="")
+    p_mf.add_argument("--contributor", default="")
+    p_mf.add_argument("--x-handle", default="")
     p_mf.add_argument("--rebuttal", default="")
     p_mf.set_defaults(func=cmd_manifest)
 
