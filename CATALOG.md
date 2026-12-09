@@ -1,11 +1,12 @@
 # Academic audit catalog
 
-Verified audits: 16 (11 confirmed findings, 5 clean controls) | Open cohort works in queue: 293
+Verified audits: 17 (12 confirmed findings, 5 clean controls) | Open cohort works in queue: 292
 
 ## Published machine-verified audits
 
 | Work ID | Track | Verdict | Codes | Journal | Title | Page |
 | --- | --- | --- | --- | --- | --- | --- |
+| `appl-pmc8546498` | `applied-econ` | `FINDING_CONFIRMED` | `REGRESSION_CI_STAT_IMPOSSIBILITY` | BMJ | Strengthening the reporting of observational studies in epidemiology using mendelian randomisation ( | [Audit](https://academicaudit.site/audits/appl-pmc8546498/) |
 | `lawr-laster-2013-579db1` | `law-reviews` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | Fordham Journal of Corporate & Financial Law | Revlon Is a Standard of Review: Why It's True and What It Means | [Audit](https://academicaudit.site/audits/lawr-laster-2013-579db1/) |
 | `lawr-rodriguez-2014-4317f5` | `law-reviews` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | St. Mary's Law Journal | The Decline of Civil Jury Trials: A Positive Development, Myth, or the End of Justice as We Now Know | [Audit](https://academicaudit.site/audits/lawr-rodriguez-2014-4317f5/) |
 | `lawr-whitehouse-2014-106121` | `law-reviews` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | William & Mary Law Review | Restoring the Civil Jury's Role in the Structure of Our Government | [Audit](https://academicaudit.site/audits/lawr-whitehouse-2014-106121/) |
@@ -65,7 +66,6 @@ Verified audits: 16 (11 confirmed findings, 5 clean controls) | Open cohort work
 | `appl-pmc7783927` | `applied-econ` | 100 | `PMC7783927` | Diabetes Care | Social Determinants of Health and Diabetes: A Scientific Review. |
 | `appl-pmc8159796` | `applied-econ` | 100 | `PMC8159796` | European Journal of Epidemiology | Mendelian randomisation for mediation analysis: current methods and challenges for implementati |
 | `appl-pmc8482308` | `applied-econ` | 100 | `PMC8482308` | BMJ | A new framework for developing and evaluating complex interventions: update of Medical Research |
-| `appl-pmc8546498` | `applied-econ` | 100 | `PMC8546498` | BMJ | Strengthening the reporting of observational studies in epidemiology using mendelian randomisat |
 | `appl-pmc8938267` | `applied-econ` | 100 | `PMC8938267` | Nature Medicine | Long-term cardiovascular outcomes of COVID-19. |
 | `clin-pmc9786338` | `clinical-trials` | 68 | `PMC9786338` | Pharmaceutics | PLGA-Based Nanomedicine: History of Advancement and Development in Clinical Applications of Mul |
 | `clin-pmc9307133` | `clinical-trials` | 58 | `PMC9307133` | Cochrane Database of Systematic Reviews | Intratympanic corticosteroids for sudden sensorineural hearing loss. |
@@ -87,3 +87,4 @@ Verified audits: 16 (11 confirmed findings, 5 clean controls) | Open cohort work
 | `clin-pmc10469924` | `clinical-trials` | 50 | `PMC10469924` | Frontiers in Oncology | New insights into molecular signaling pathways and current advancements in prostate cancer diag |
 | `clin-pmc11235274` | `clinical-trials` | 50 | `PMC11235274` | Frontiers in Transplantation | Treatment of steroid-refractory graft versus host disease in children. |
 | `clin-pmc12266845` | `clinical-trials` | 50 | `PMC12266845` | Einstein (São Paulo) | Inspiratory muscle training for chronic critically ill patients: a systematic review and meta-a |
+| `clin-pmc12439153` | `clinical-trials` | 50 | `PMC12439153` | BMJ Open | Protocol for the SUPPORTED study: a Danish multicentre complex intervention for first-time fath |
