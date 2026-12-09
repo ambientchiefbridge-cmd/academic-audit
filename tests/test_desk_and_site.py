@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Unit tests for Wilson 95% CI rollups, factual ORCID author and JATS editor tables, and render_site."""
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+
+from render_site import render_site, wilson_ci  # noqa: E402
+
+
+class TestSiteAndActorRollups(unittest.TestCase):
+    def test_wilson_ci_bounds(self) -> None:
+        lo, hi = wilson_ci(0, 10)
+        self.assertEqual(lo, 0.0)
+        self.assertGreater(hi, 0.20)
+        self.assertLess(hi, 0.35)
+
+        lo2, hi2 = wilson_ci(5, 10)
+        self.assertAlmostEqual((lo2 + hi2) / 2.0, 0.5, places=2)
+
+    def test_factual_author_and_editor_rollups_thresholding(self) -> None:
+        tmp = Path(tempfile.mkdtemp(prefix="aca-site-test-"))
+        try:
+            (tmp / "catalog").mkdir(parents=True, exist_ok=True)
+            (tmp / "catalog" / "works.json").write_text(json.dumps({"works": []}) + "\n", encoding="utf-8", newline="\n")
+
+            # Create 6 audited papers sharing one ORCID author and one JATS editor (exceeds threshold N>=5)
+            # plus 1 paper for a second ORCID author (below threshold N=1 -> exported in CSV, omitted from public HTML)
+            for idx in range(6):
+                wid = f"clin-pmc10000{idx}"
+                ad = tmp / "audits" / wid
+                ad.mkdir(parents=True, exist_ok=True)
+                verdict = "FINDING_CONFIRMED" if idx < 2 else "REPRODUCED_CLEAN"
+                code = "DECISION_P_MISMATCH" if idx < 2 else "REPRODUCED_CLEAN"
+                authors = [{"name": "Jane Researcher", "orcid": "0000-0001-1111-1111"}]
+                if idx == 0:
+                    authors.append({"name": "Solo Coauthor", "orcid": "0000-0002-2222-2222"})
+                work_meta = {
+                    "title": f"Trial paper {idx}",
+                    "doi": f"10.1000/trial.{idx}",
+                    "pmcid": f"PMC10000{idx}",
+                    "journal_name": "Open Clinical Journal",
+                    "journal_issn": "2044-6055",
+                    "subfield": "Clinical Medicine",
+                    "authors": authors,
+                    "institutions": [{"name": "Example Medical Center", "ror": "012345678"}],
+                    "editors": [{"name": "Alex Handling", "orcid": "0000-0003-3333-3333", "role": "academic_editor"}],
+                    "review_timeline": {"turnaround_days": 30 + idx},
+                }
+                (ad / "proof.json").write_text(
+                    json.dumps(
+                        {
+                            "work_id": wid,
+                            "track": "clinical-trials",
+                            "overall_verdict": verdict,
+                            "work_meta": work_meta,
+                            "checks": [{"id": "c1", "claimed_verdict": code}],
+                        }
+                    ) + "\n",
+                    encoding="utf-8",
+                    newline="\n",
+                )
+                (ad / "manifest.json").write_text(
+                    json.dumps(
+                        {
+                            "work_id": wid,
+                            "track": "clinical-trials",
+                            "overall_verdict": verdict,
+                            "published_at_utc": f"2026-12-0{idx + 1}T00:00:00Z",
+                            "work_meta": work_meta,
+                        }
+                    ) + "\n",
+                    encoding="utf-8",
+                    newline="\n",
+                )
+
+            stats = render_site(tmp, min_actor_papers=5)
+            self.assertEqual(stats["audits"], 6)
+            self.assertEqual(stats["findings"], 2)
+            self.assertEqual(stats["clean"], 4)
+            self.assertEqual(stats["authors_tracked"], 2)
+            self.assertEqual(stats["editors_tracked"], 1)
+
+            # Full CSV exports both authors; HTML table shows only N>=5 author
+            with (tmp / "docs" / "data" / "by_author_orcid.csv").open("r", encoding="utf-8") as fh:
+                rows = list(csv.DictReader(fh))
+            self.assertEqual(len(rows), 2)
+            by_key = {r["key"]: r for r in rows}
+            self.assertEqual(by_key["0000-0001-1111-1111"]["audited_papers"], "6")
+            self.assertEqual(by_key["0000-0001-1111-1111"]["confirmed_finding_papers"], "2")
+            self.assertEqual(by_key["0000-0001-1111-1111"]["meets_display_threshold"], "True")
+            self.assertEqual(by_key["0000-0002-2222-2222"]["meets_display_threshold"], "False")
+
+            authors_html = (tmp / "docs" / "authors" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("Jane Researcher", authors_html)
+            self.assertNotIn("Solo Coauthor", authors_html)
+
+            editors_html = (tmp / "docs" / "editors" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("Alex Handling", editors_html)
+            self.assertIn("32.5", editors_html)  # median of 30..35
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    unittest.main()

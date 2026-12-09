@@ -1,0 +1,135 @@
+{
+  "schema": "academic-audit-taxonomy.v1",
+  "verdicts": {
+    "ARITHMETIC_IMPOSSIBILITY": {
+      "severity": "MATHEMATICAL_IMPOSSIBILITY",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["grim", "grimmer"],
+      "description": "Reported summary mean or standard deviation cannot arise from any valid integer or multi-item discrete sample of size N under standard rounding rules.",
+      "required_falsification_fields": [
+        "instrument_items_per_score_verified",
+        "items_quote",
+        "unweighted_sample_confirmed"
+      ]
+    },
+    "BOUNDED_DISTRIBUTION_INFEASIBLE": {
+      "severity": "MATHEMATICAL_IMPOSSIBILITY",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["sprite_milp"],
+      "description": "Exact MILP and Popoviciu/Bhatia-Davis bounds prove no bounded distribution on [scale_min, scale_max] of size N matches the reported mean and standard deviation.",
+      "required_falsification_fields": [
+        "instrument_items_per_score_verified",
+        "items_quote",
+        "scale_bounds_quote"
+      ]
+    },
+    "DECISION_P_MISMATCH": {
+      "severity": "DECISION_FLIPPING_ERROR",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["nhst", "contingency"],
+      "description": "Exact analytical p-value recomputed from the reported test statistic and degrees of freedom crosses the significance threshold (alpha = 0.05, 0.01, or 0.005) opposite to the published claim.",
+      "required_falsification_fields": [
+        "model_adjustment_checked",
+        "methods_quote",
+        "tailedness_verified"
+      ]
+    },
+    "MINOR_NHST_DRIFT": {
+      "severity": "MINOR_NUMERICAL_DRIFT",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["nhst"],
+      "description": "Recomputed analytical p-value deviates materially from the reported p-value beyond rounding bounds without flipping the stated significance threshold.",
+      "required_falsification_fields": [
+        "model_adjustment_checked",
+        "methods_quote",
+        "tailedness_verified"
+      ]
+    },
+    "DF_SAMPLE_SIZE_MISMATCH": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["nhst"],
+      "description": "Reported degrees of freedom are inconsistent with the stated sample size and model structure with no declared missingness or exclusion.",
+      "required_falsification_fields": [
+        "model_adjustment_checked",
+        "methods_quote",
+        "exclusions_searched"
+      ]
+    },
+    "CONTINGENCY_MARGIN_IMPOSSIBILITY": {
+      "severity": "MATHEMATICAL_IMPOSSIBILITY",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["contingency"],
+      "description": "Reported contingency table cells, row/column totals, percentages, or exact test p-values violate arithmetic conservation.",
+      "required_falsification_fields": [
+        "table_footnotes_checked",
+        "missing_data_footnote_quote"
+      ]
+    },
+    "REGISTERED_ENDPOINT_DIVERGENCE": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["registry_diff"],
+      "description": "Published primary outcome measure, evaluation timeframe, or analyzed enrollment diverges materially from the ClinicalTrials.gov NCT registration without disclosure in the text.",
+      "required_falsification_fields": [
+        "amendment_disclosure_searched",
+        "methods_quote"
+      ]
+    },
+    "UNDECLARED_SUBSET_DEPENDENCE": {
+      "severity": "DECISION_FLIPPING_ERROR",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["reexecution_sandbox"],
+      "description": "Sandboxed re-analysis of the authors' deposited dataset shows the literal Methods pipeline fails to reach the published statistic, while an undocumented row exclusion or specification subset reproduces it.",
+      "required_falsification_fields": [
+        "dataset_sha256_verified",
+        "exclusions_searched",
+        "methods_quote"
+      ]
+    },
+    "PREPROCESSING_DATA_LEAKAGE": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["reexecution_sandbox"],
+      "description": "Sandboxed re-execution demonstrates preprocessing, feature selection, or split overlap leaking test-fold information into training, with headline metric collapse under leak-free cross-validation.",
+      "required_falsification_fields": [
+        "dataset_sha256_verified",
+        "split_protocol_quote"
+      ]
+    },
+    "BASELINE_DISTRIBUTION_ANOMALY": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["baseline_carlisle"],
+      "description": "Correlation-adjusted Carlisle-Stouffer baseline distribution test remains outside p < 0.001 (hyper-uniform or randomization-broken) across plausible inter-variable correlations.",
+      "required_falsification_fields": [
+        "stratified_randomization_checked",
+        "methods_quote"
+      ]
+    },
+    "SUBPANEL_DUPLICATION_MATCH": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["subpanel_duplication"],
+      "description": "Deterministic D4 dihedral SSIM and Harris-RANSAC affine alignment confirm high similarity between distinct figure sub-panels representing different experimental conditions.",
+      "required_falsification_fields": [
+        "distinct_conditions_verified",
+        "figure_legend_quote"
+      ]
+    },
+    "REPRODUCED_CLEAN": {
+      "severity": "REPRODUCED_CLEAN",
+      "category": "REPRODUCED_CLEAN",
+      "kernel_checks": ["grim", "grimmer", "sprite_milp", "nhst", "contingency", "registry_diff", "reexecution_sandbox", "baseline_carlisle"],
+      "description": "All audited summary statistics, table margins, registry records, or deposited dataset pipelines reproduce within standard rounding tolerances with zero confirmed anomalies.",
+      "required_falsification_fields": [
+        "methods_quote"
+      ]
+    }
+  },
+  "rebuttal_outcomes": [
+    "AUDIT_SUPERSEDED_BY_COUNTERPROOF",
+    "ERRATUM_OR_RETRACTION_LOGGED",
+    "AUTHOR_CONTEXT_RECORDED_FINDING_STANDS"
+  ]
+}

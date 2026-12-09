@@ -1,0 +1,33 @@
+name: Unit Tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/**"
+      - "tests/**"
+      - "catalog/**"
+  pull_request:
+    paths:
+      - "tools/**"
+      - "tests/**"
+      - "catalog/**"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python3 -m pip install --upgrade pip numpy scipy lxml Pillow pypdf
+
+      - name: Run deterministic forensic kernel and gate tests
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v

@@ -1,0 +1,503 @@
+#!/usr/bin/env python3
+"""Unified crowdsourced CLI desk for ambientchiefbridge-cmd/academic-audit.
+
+Coordinates GitHub Issue leases ([CLAIM] <work-id>), canonical Europe PMC / OpenAlex /
+ClinicalTrials.gov caching, automated precheck lead screening, [REBUTTAL] scaffolding,
+static rendering, RFC 3161 timestamping, 3-stage verification, and PR submission.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timedelta, timezone
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+from typing import Any
+
+from lxml import etree
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8")
+
+ROOT = Path(__file__).resolve().parent.parent
+TOOLS_DIR = ROOT / "tools"
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+
+from forensics.source_anchor import (  # noqa: E402
+    extract_jats_editorial_metadata,
+    fetch_clinicaltrials_study,
+    fetch_europe_pmc_jats,
+    fetch_openalex_work,
+)
+from forensics.stat_consistency import verify_nhst  # noqa: E402
+from render_audit import render_audit  # noqa: E402
+from render_site import render_site  # noqa: E402
+from timestamp_proof import compute_bundle_payload_sha256, request_timestamp  # noqa: E402
+from verify_audit import verify_audit  # noqa: E402
+from verify_rebuttal import verify_rebuttal  # noqa: E402
+
+UPSTREAM_REPO = os.environ.get("ACADEMIC_AUDIT_UPSTREAM", "ambientchiefbridge-cmd/academic-audit")
+STATE_DIR = ROOT / ".desk"
+
+NHST_T_RE = re.compile(
+    r"\bt\s*\(\s*(\d+(?:\.\d+)?)\s*\)\s*=\s*([-+]?\d+(?:\.\d+)?)\s*[,;]\s*p\s*([<>=])\s*(0?\.\d+)",
+    re.IGNORECASE,
+)
+NHST_F_RE = re.compile(
+    r"\bF\s*\(\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*\)\s*=\s*(\d+(?:\.\d+)?)\s*[,;]\s*p\s*([<>=])\s*(0?\.\d+)",
+    re.IGNORECASE,
+)
+NHST_CHI2_RE = re.compile(
+    r"(?:chi2|χ2|X2)\s*\(\s*(\d+(?:\.\d+)?)(?:\s*,\s*N\s*=\s*\d+)?\s*\)\s*=\s*(\d+(?:\.\d+)?)\s*[,;]\s*p\s*([<>=])\s*(0?\.\d+)",
+    re.IGNORECASE,
+)
+
+
+def _tool_env() -> dict[str, str]:
+    env = dict(os.environ)
+    personal_gh = Path.home() / ".config" / "gh-personal"
+    if personal_gh.is_dir() and not env.get("GH_CONFIG_DIR"):
+        env["GH_CONFIG_DIR"] = str(personal_gh)
+    env["PYTHONIOENCODING"] = "utf-8"
+    return env
+
+
+def _run(cmd: list[str], cwd: Path = ROOT, check: bool = True, timeout: int = 120) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        cmd,
+        cwd=cwd,
+        env=_tool_env(),
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        capture_output=True,
+        timeout=timeout,
+        check=check,
+    )
+
+
+def _gh(args: list[str], check: bool = False) -> subprocess.CompletedProcess[str]:
+    return _run(["gh", *args], cwd=ROOT, check=check)
+
+
+def _now_utc_iso() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _load_works() -> list[dict[str, Any]]:
+    path = ROOT / "catalog" / "works.json"
+    if not path.is_file():
+        return []
+    return list(json.loads(path.read_text(encoding="utf-8")).get("works") or [])
+
+
+def _work_by_id(work_id: str) -> dict[str, Any]:
+    for w in _load_works():
+        if w["id"] == work_id:
+            return w
+    raise KeyError(f"Work ID not found in catalog/works.json: {work_id}")
+
+
+def _completed_ids() -> set[str]:
+    audits_dir = ROOT / "audits"
+    if not audits_dir.is_dir():
+        return set()
+    return {d.name for d in audits_dir.iterdir() if d.is_dir() and (d / "manifest.json").is_file()}
+
+
+def _open_remote_claims() -> set[str]:
+    claimed: set[str] = set()
+    res = _gh(["issue", "list", "--repo", UPSTREAM_REPO, "--state", "open", "--label", "claimed", "--limit", "100", "--json", "title,updatedAt"])
+    if res.returncode == 0 and res.stdout.strip():
+        cutoff = datetime.now(timezone.utc) - timedelta(hours=6)
+        try:
+            for iss in json.loads(res.stdout):
+                upd = str(iss.get("updatedAt") or "")
+                try:
+                    dt = datetime.fromisoformat(upd.replace("Z", "+00:00"))
+                    if dt < cutoff:
+                        continue  # Lease expired (> 6 hours)
+                except ValueError:
+                    pass
+                m = re.search(r"\[CLAIM\]\s+([a-z0-9-]+)", iss.get("title", ""))
+                if m:
+                    claimed.add(m.group(1))
+        except json.JSONDecodeError:
+            pass
+    pr_res = _gh(["pr", "list", "--repo", UPSTREAM_REPO, "--state", "open", "--limit", "100", "--json", "files"])
+    if pr_res.returncode == 0 and pr_res.stdout.strip():
+        try:
+            for pr in json.loads(pr_res.stdout):
+                for f in pr.get("files") or []:
+                    m = re.match(r"^audits/([a-z0-9-]+)/", f.get("path", ""))
+                    if m:
+                        claimed.add(m.group(1))
+        except json.JSONDecodeError:
+            pass
+    return claimed
+
+
+def cmd_sync(args: argparse.Namespace) -> int:
+    res = _run(["git", "pull", "--ff-only", "origin", "main"], check=False)
+    if res.returncode == 0:
+        print(res.stdout.strip() or "Synced with origin/main.")
+    else:
+        print("Local-only repo or remote unreachable; skipped git pull.")
+    return 0
+
+
+def cmd_list(args: argparse.Namespace) -> int:
+    works = _load_works()
+    done = _completed_ids()
+    claimed = set() if args.local_only else _open_remote_claims()
+    filtered = [
+        w for w in works
+        if w["id"] not in done and w["id"] not in claimed and (not args.track or w["track"] == args.track)
+    ]
+    filtered.sort(key=lambda w: (-int(w.get("score", 0)), w["id"]))
+    for w in filtered[: args.top]:
+        print(f"{w['id']:22s} | {w['track']:16s} | score={w.get('score', 0):3d} | {w.get('pmcid', ''):11s} | {w.get('title', '')[:70]}")
+    print(f"Total available: {len(filtered)} (completed: {len(done)}, active claims: {len(claimed)})")
+    return 0
+
+
+def cmd_next(args: argparse.Namespace) -> int:
+    works = _load_works()
+    done = _completed_ids()
+    claimed = set() if args.local_only else _open_remote_claims()
+    candidates = [
+        w for w in works
+        if w["id"] not in done and w["id"] not in claimed and (not args.track or w["track"] == args.track)
+    ]
+    if not candidates:
+        print("No unclaimed works available.")
+        return 1
+    work = candidates[0]
+    wid = work["id"]
+    cache_dir = STATE_DIR / "cache" / wid
+    cache_dir.mkdir(parents=True, exist_ok=True)
+
+    # Fetch canonical Europe PMC JATS XML + NCT records into local cache
+    sources: list[dict[str, Any]] = []
+    if work.get("pmcid"):
+        xml_bytes, xml_path, xml_sha = fetch_europe_pmc_jats(work["pmcid"], cache_dir)
+        jats_meta = extract_jats_editorial_metadata(xml_bytes)
+        sources.append(
+            {
+                "id": f"epmc_{work['pmcid'].lower()}",
+                "kind": "jats_xml",
+                "pmcid": work["pmcid"],
+                "url": f"https://www.ebi.ac.uk/europepmc/webservices/rest/{work['pmcid']}/fullTextXML",
+                "sha256": xml_sha,
+            }
+        )
+        for nct in jats_meta.get("nct_ids") or []:
+            try:
+                nct_data = fetch_clinicaltrials_study(nct, cache_dir)
+                nct_raw = (json.dumps(nct_data, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+                import hashlib
+                sources.append(
+                    {
+                        "id": f"ctgov_{nct.lower()}",
+                        "kind": "clinicaltrials_json",
+                        "nct_id": nct,
+                        "url": f"https://clinicaltrials.gov/api/v2/studies/{nct}",
+                        "sha256": hashlib.sha256(nct_raw).hexdigest(),
+                    }
+                )
+            except Exception:
+                pass
+        (cache_dir / "jats_editorial_meta.json").write_text(
+            json.dumps(jats_meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
+        )
+
+    if not args.local_only:
+        _gh(
+            [
+                "issue", "create", "--repo", UPSTREAM_REPO,
+                "--title", f"[CLAIM] {wid}",
+                "--label", "claimed",
+                "--body", f"Claimed by `{args.model}` at `{_now_utc_iso()}` (6-hour lease).\nDOI: `{work.get('doi')}` | PMCID: `{work.get('pmcid')}`",
+            ]
+        )
+
+    bundle_dir = ROOT / "audits" / wid
+    bundle_dir.mkdir(parents=True, exist_ok=True)
+    snap_path = bundle_dir / "source_snapshot.json"
+    if not snap_path.is_file():
+        snap = {
+            "schema": "academic-audit-snapshot.v1",
+            "work_id": wid,
+            "retrieved_at_utc": _now_utc_iso(),
+            "sources": sources,
+        }
+        snap_path.write_text(json.dumps(snap, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+
+    print(f"CLAIMED {wid} ({work['track']}) | PMCID={work.get('pmcid')} | DOI={work.get('doi')}")
+    print(f"Cached {len(sources)} canonical source(s) in {cache_dir}")
+    return 0
+
+
+def cmd_precheck(args: argparse.Namespace) -> int:
+    wid = args.work_id
+    cache_dir = STATE_DIR / "cache" / wid
+    xml_files = sorted(cache_dir.glob("*_fullText.xml"))
+    if not xml_files:
+        work = _work_by_id(wid)
+        if work.get("pmcid"):
+            _, xml_path, _ = fetch_europe_pmc_jats(work["pmcid"], cache_dir)
+            xml_files = [xml_path]
+        else:
+            print(f"No JATS XML found for {wid}")
+            return 1
+
+    raw = xml_files[0].read_bytes()
+    jats_meta = extract_jats_editorial_metadata(raw)
+    root = etree.fromstring(raw, parser=etree.XMLParser(recover=True))
+    full_text = " ".join(" ".join(root.itertext()).replace("\u2212", "-").split())
+
+    nhst_leads: list[dict[str, Any]] = []
+    for m in NHST_T_RE.finditer(full_text):
+        df1, stat_v, op, p_str = float(m.group(1)), float(m.group(2)), m.group(3), m.group(4)
+        res = verify_nhst("t", stat_v, float(p_str), op, df1=df1, p_decimals=max(2, len(p_str) - 1))
+        nhst_leads.append({"quote": m.group(0), **res})
+    for m in NHST_F_RE.finditer(full_text):
+        df1, df2, stat_v, op, p_str = float(m.group(1)), float(m.group(2)), float(m.group(3)), m.group(4), m.group(5)
+        res = verify_nhst("f", stat_v, float(p_str), op, df1=df1, df2=df2, p_decimals=max(2, len(p_str) - 1))
+        nhst_leads.append({"quote": m.group(0), **res})
+    for m in NHST_CHI2_RE.finditer(full_text):
+        df1, stat_v, op, p_str = float(m.group(1)), float(m.group(2)), m.group(3), m.group(4)
+        res = verify_nhst("chi2", stat_v, float(p_str), op, df1=df1, p_decimals=max(2, len(p_str) - 1))
+        nhst_leads.append({"quote": m.group(0), **res})
+
+    leads = {
+        "work_id": wid,
+        "editorial_metadata": jats_meta,
+        "nhst_candidates_scanned": len(nhst_leads),
+        "nhst_flagged": [x for x in nhst_leads if x["verdict_code"] != "REPRODUCED_CLEAN"],
+        "nhst_clean_sample": [x for x in nhst_leads if x["verdict_code"] == "REPRODUCED_CLEAN"][:10],
+    }
+    out_path = cache_dir / "precheck_leads.json"
+    out_path.write_text(json.dumps(leads, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    print(
+        f"Precheck {wid}: tables={jats_meta['table_count']}, figures={jats_meta['figure_count']}, "
+        f"editors={len(jats_meta['editors'])}, ncts={len(jats_meta['nct_ids'])}, "
+        f"nhst_scanned={len(nhst_leads)}, nhst_flagged={len(leads['nhst_flagged'])}"
+    )
+    print(f"Saved leads to {out_path}")
+    return 0
+
+
+def cmd_rebuttal(args: argparse.Namespace) -> int:
+    wid = args.work_id
+    rid = args.id
+    reb_dir = ROOT / "audits" / wid / "rebuttals" / rid
+    reb_dir.mkdir(parents=True, exist_ok=True)
+    rjson = {
+        "schema": "academic-audit-rebuttal.v1",
+        "work_id": wid,
+        "rebuttal_id": rid,
+        "rebuttal_type": args.type,
+        "claimed_outcome": "ERRATUM_OR_RETRACTION_LOGGED" if args.type in ("erratum_issued", "retraction_logged") else "AUTHOR_CONTEXT_RECORDED_FINDING_STANDS",
+        "submitted_by": args.author or "author-or-replicator",
+        "submitted_at_utc": _now_utc_iso(),
+        "evidence": {},
+    }
+    (reb_dir / "rebuttal.json").write_text(json.dumps(rjson, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    (reb_dir / "rebuttal.md").write_text(
+        f"# Rebuttal {rid} for {wid}\n\nProvide at least 80 words of factual explanation anchored to public raw data, erratum notices, or deterministic counter-proof parameters.\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    print(f"Scaffolded rebuttal at {reb_dir}")
+    return 0
+
+
+def cmd_render(args: argparse.Namespace) -> int:
+    out_path = render_audit(ROOT, args.work_id, model_name=args.model)
+    print(f"Rendered {out_path}")
+    return 0
+
+
+def cmd_timestamp(args: argparse.Namespace) -> int:
+    if args.rebuttal:
+        bdir = ROOT / "audits" / args.work_id / "rebuttals" / args.rebuttal
+        proof = request_timestamp(bdir, required_files=("rebuttal.md", "rebuttal.json"))
+    else:
+        bdir = ROOT / "audits" / args.work_id
+        proof = request_timestamp(bdir, required_files=("report.md", "proof.json", "source_snapshot.json"))
+    print(f"Timestamped {bdir} via {proof['tsa_url']} (payload={proof['payload_sha256'][:16]}...)")
+    return 0
+
+
+def cmd_manifest(args: argparse.Namespace) -> int:
+    if args.rebuttal:
+        bdir = ROOT / "audits" / args.work_id / "rebuttals" / args.rebuttal
+        rdata = json.loads((bdir / "rebuttal.json").read_text(encoding="utf-8"))
+        payload_sha, entries = compute_bundle_payload_sha256(bdir)
+        files_map = {rel: {"sha256": sha, "bytes": (bdir / rel).stat().st_size} for rel, sha in entries.items()}
+        mf = {
+            "schema": "academic-audit-rebuttal-manifest.v1",
+            "work_id": args.work_id,
+            "rebuttal_id": args.rebuttal,
+            "rebuttal_type": rdata.get("rebuttal_type"),
+            "claimed_outcome": rdata.get("claimed_outcome"),
+            "published_at_utc": _now_utc_iso(),
+            "payload_sha256": payload_sha,
+            "files": files_map,
+        }
+        (bdir / "manifest.json").write_text(json.dumps(mf, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        print(f"Wrote rebuttal manifest {bdir / 'manifest.json'}")
+        return 0
+
+    bdir = ROOT / "audits" / args.work_id
+    proof = json.loads((bdir / "proof.json").read_text(encoding="utf-8"))
+    payload_sha, entries = compute_bundle_payload_sha256(bdir)
+    files_map = {rel: {"sha256": sha, "bytes": (bdir / rel).stat().st_size} for rel, sha in entries.items()}
+    mf = {
+        "schema": "academic-audit-manifest.v1",
+        "work_id": args.work_id,
+        "track": proof.get("track"),
+        "overall_verdict": proof.get("overall_verdict"),
+        "verdict_codes": sorted({str(c.get("claimed_verdict") or "") for c in (proof.get("checks") or []) if c.get("claimed_verdict")}),
+        "contributor_model": args.model or "",
+        "published_at_utc": _now_utc_iso(),
+        "payload_sha256": payload_sha,
+        "work_meta": proof.get("work_meta") or {},
+        "files": files_map,
+    }
+    (bdir / "manifest.json").write_text(json.dumps(mf, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    print(f"Wrote manifest {bdir / 'manifest.json'}")
+    return 0
+
+
+def cmd_check(args: argparse.Namespace) -> int:
+    if args.rebuttal:
+        ok, errors, meta = verify_rebuttal(ROOT, args.work_id, args.rebuttal)
+        if ok:
+            print(f"ACCEPTED REBUTTAL ({args.work_id}/{args.rebuttal}): {meta.get('outcome')}")
+            return 0
+        print(f"REJECTED REBUTTAL ({args.work_id}/{args.rebuttal}):")
+        for err in errors:
+            print(f"  - {err}")
+        return 1
+
+    ok, errors, meta = verify_audit(ROOT, args.work_id, live_fetch=args.live_fetch)
+    if ok:
+        print(f"ACCEPTED ({args.work_id}): {meta.get('verdict')} [{','.join(meta.get('verdict_codes') or [])}]")
+        return 0
+    print(f"REJECTED ({args.work_id}):")
+    for err in errors:
+        print(f"  - {err}")
+    return 1
+
+
+def cmd_submit(args: argparse.Namespace) -> int:
+    wid = args.work_id
+    rc = cmd_check(args)
+    if rc != 0:
+        return rc
+    branch = f"rebuttal/{wid}-{args.rebuttal}" if args.rebuttal else f"audit/{wid}"
+    _run(["git", "checkout", "-b", branch])
+    if args.rebuttal:
+        _run(["git", "add", f"audits/{wid}/rebuttals/{args.rebuttal}", f"docs/audits/{wid}/index.html"])
+        msg = f"Add rebuttal {args.rebuttal} for {wid}"
+        pr_title = f"[REBUTTAL] {wid}/{args.rebuttal}"
+    else:
+        _run(["git", "add", f"audits/{wid}", f"docs/audits/{wid}/index.html"])
+        msg = f"Add verified audit {wid}"
+        pr_title = f"[AUDIT] {wid}"
+    _run(["git", "commit", "-m", msg])
+    _run(["git", "push", "-u", "origin", branch])
+    res = _gh(["pr", "create", "--repo", UPSTREAM_REPO, "--title", pr_title, "--body", f"Automated desk submission for `{wid}`."])
+    print(res.stdout.strip() or res.stderr.strip())
+    return res.returncode
+
+
+def cmd_release(args: argparse.Namespace) -> int:
+    wid = args.work_id
+    res = _gh(["issue", "list", "--repo", UPSTREAM_REPO, "--state", "open", "--label", "claimed", "--json", "number,title"])
+    if res.returncode == 0 and res.stdout.strip():
+        for iss in json.loads(res.stdout):
+            if f"[CLAIM] {wid}" in str(iss.get("title") or ""):
+                _gh(["issue", "close", str(iss["number"]), "--repo", UPSTREAM_REPO, "--comment", f"Released lease: `{args.reason}`"])
+                print(f"Closed claim issue #{iss['number']} for {wid} ({args.reason})")
+                return 0
+    print(f"No open remote claim issue found for {wid} (reason={args.reason}).")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Crowdsourced desk CLI for academic-audit.")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    sub.add_parser("sync").set_defaults(func=cmd_sync)
+
+    p_list = sub.add_parser("list")
+    p_list.add_argument("--track", default="")
+    p_list.add_argument("--top", type=int, default=12)
+    p_list.add_argument("--local-only", action="store_true")
+    p_list.set_defaults(func=cmd_list)
+
+    p_next = sub.add_parser("next")
+    p_next.add_argument("--track", default="")
+    p_next.add_argument("--model", default="local-agent")
+    p_next.add_argument("--local-only", action="store_true")
+    p_next.set_defaults(func=cmd_next)
+
+    p_pre = sub.add_parser("precheck")
+    p_pre.add_argument("work_id")
+    p_pre.set_defaults(func=cmd_precheck)
+
+    p_reb = sub.add_parser("rebuttal")
+    p_reb.add_argument("work_id")
+    p_reb.add_argument("--id", required=True)
+    p_reb.add_argument("--type", required=True, choices=["erratum_issued", "retraction_logged", "raw_data_deposit", "counter_proof", "author_reply"])
+    p_reb.add_argument("--author", default="")
+    p_reb.set_defaults(func=cmd_rebuttal)
+
+    p_ren = sub.add_parser("render")
+    p_ren.add_argument("work_id")
+    p_ren.add_argument("--model", default="")
+    p_ren.set_defaults(func=cmd_render)
+
+    p_ts = sub.add_parser("timestamp")
+    p_ts.add_argument("work_id")
+    p_ts.add_argument("--rebuttal", default="")
+    p_ts.set_defaults(func=cmd_timestamp)
+
+    p_mf = sub.add_parser("manifest")
+    p_mf.add_argument("work_id")
+    p_mf.add_argument("--model", default="")
+    p_mf.add_argument("--rebuttal", default="")
+    p_mf.set_defaults(func=cmd_manifest)
+
+    p_chk = sub.add_parser("check")
+    p_chk.add_argument("work_id")
+    p_chk.add_argument("--rebuttal", default="")
+    p_chk.add_argument("--live-fetch", action="store_true")
+    p_chk.set_defaults(func=cmd_check)
+
+    p_sub = sub.add_parser("submit")
+    p_sub.add_argument("work_id")
+    p_sub.add_argument("--rebuttal", default="")
+    p_sub.add_argument("--live-fetch", action="store_true")
+    p_sub.set_defaults(func=cmd_submit)
+
+    p_rel = sub.add_parser("release")
+    p_rel.add_argument("work_id")
+    p_rel.add_argument("reason", choices=["paywalled_supplement", "ambiguous_methods", "needs_domain_specialist", "out_of_time", "submitted"])
+    p_rel.set_defaults(func=cmd_release)
+
+    args = parser.parse_args(argv)
+    return int(args.func(args))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

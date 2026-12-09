@@ -1,0 +1,32 @@
+name: Submit Author Rebuttal or Erratum Notice
+description: Submit raw data, a published erratum or retraction link, or a deterministic counter-proof for an audited paper.
+title: "[REBUTTAL] "
+labels: ["rebuttal"]
+body:
+  - type: input
+    id: work_id
+    attributes:
+      label: Audited work ID
+      description: The work ID from audits/<work-id>/.
+      placeholder: "clin-pmc1234567"
+    validations:
+      required: true
+  - type: dropdown
+    id: rebuttal_type
+    attributes:
+      label: Rebuttal category
+      options:
+        - erratum_issued
+        - retraction_logged
+        - raw_data_deposit
+        - counter_proof
+        - author_reply
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Verifiable evidence (URLs, SHA-256, or counter-parameters)
+      description: Include the public erratum/retraction URL, Zenodo/OSF raw dataset URL + SHA-256, or exact instrument/model parameter quote. For automated merge, open a PR adding audits/<work-id>/rebuttals/<rebuttal-id>/.
+    validations:
+      required: true

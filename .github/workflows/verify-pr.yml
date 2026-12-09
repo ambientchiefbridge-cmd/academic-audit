@@ -1,0 +1,83 @@
+name: Verify Audit PR
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "audits/**"
+      - "docs/audits/**"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install verification dependencies
+        run: python3 -m pip install --upgrade pip numpy scipy lxml Pillow pypdf
+
+      - name: Enforce single-unit audit or rebuttal path scope and run deterministic gate
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess, sys
+
+          changed = subprocess.check_output(
+              ["git", "diff", "--name-only", f"{os.environ['BASE_SHA']}...{os.environ['HEAD_SHA']}"],
+              text=True,
+          ).splitlines()
+          changed = [c.strip() for c in changed if c.strip()]
+          if not changed:
+              print("REJECTED: empty diff")
+              sys.exit(1)
+
+          audit_ids = set()
+          rebuttal_pairs = set()
+          touched_parent_files = []
+
+          for path in changed:
+              m_reb = re.match(r"^audits/([a-z0-9-]+)/rebuttals/([a-z0-9-]+)/", path)
+              m_aud = re.match(r"^audits/([a-z0-9-]+)/", path)
+              m_doc = re.match(r"^docs/audits/([a-z0-9-]+)/index\.html$", path)
+              if m_reb:
+                  audit_ids.add(m_reb.group(1))
+                  rebuttal_pairs.add((m_reb.group(1), m_reb.group(2)))
+              elif m_aud:
+                  audit_ids.add(m_aud.group(1))
+                  touched_parent_files.append(path)
+              elif m_doc:
+                  audit_ids.add(m_doc.group(1))
+              else:
+                  print(f"REJECTED: disallowed path in PR: {path}")
+                  sys.exit(1)
+
+          if len(audit_ids) != 1:
+              print(f"REJECTED: PR must touch exactly one work ID, got {sorted(audit_ids)}")
+              sys.exit(1)
+
+          wid = next(iter(audit_ids))
+          if rebuttal_pairs:
+              if len(rebuttal_pairs) != 1:
+                  print(f"REJECTED: rebuttal PR must touch exactly one rebuttal ID, got {sorted(rebuttal_pairs)}")
+                  sys.exit(1)
+              if touched_parent_files:
+                  print(f"REJECTED: rebuttal PR must not modify parent audit files: {touched_parent_files}")
+                  sys.exit(1)
+              _, rid = next(iter(rebuttal_pairs))
+              rc = subprocess.call(["python3", "tools/verify_rebuttal.py", wid, rid])
+              sys.exit(rc)
+
+          rc = subprocess.call(["python3", "tools/verify_audit.py", wid, "--ci", "--live-fetch"])
+          sys.exit(rc)
+          PY

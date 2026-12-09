@@ -1,0 +1,61 @@
+# Academic audit catalog
+
+Verified audits: 2 (1 confirmed findings, 1 clean controls) | Open cohort works in queue: 46
+
+## Published machine-verified audits
+
+| Work ID | Track | Verdict | Codes | Journal | Title | Page |
+| --- | --- | --- | --- | --- | --- | --- |
+| `nutr-pmc7383595` | `nutrition-epi` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | New England Journal of Medicine | Dexamethasone in Hospitalized Patients with Covid-19. | [Audit](https://ambientchiefbridge-cmd.github.io/academic-audit/audits/nutr-pmc7383595/) |
+| `clin-pmc9491115` | `clinical-trials` | `FINDING_CONFIRMED` | `CONTINGENCY_MARGIN_IMPOSSIBILITY, REGISTERED_ENDPOINT_DIVERGENCE` | Frontiers in Oncology | Neoadjuvant tislelizumab and tegafur/gimeracil/octeracil (S-1) plus oxaliplatin in patients with loc | [Audit](https://ambientchiefbridge-cmd.github.io/academic-audit/audits/clin-pmc9491115/) |
+
+## Open stratified cohort backlog
+
+| Work ID | Track | Score | PMCID | Journal | Title |
+| --- | --- | --- | --- | --- | --- |
+| `appl-pmc4170722` | `applied-econ` | 100 | `PMC4170722` | Human Molecular Genetics | Mendelian randomization: genetic anchors for causal inference in epidemiological studies. |
+| `appl-pmc4377079` | `applied-econ` | 100 | `PMC4377079` | Genetic Epidemiology | Mendelian randomization analysis with multiple genetic variants using summarized data. |
+| `appl-pmc4849733` | `applied-econ` | 100 | `PMC4849733` | Genetic Epidemiology | Consistent Estimation in Mendelian Randomization with Some Invalid Instruments Using a Weighted |
+| `appl-pmc5062054` | `applied-econ` | 100 | `PMC5062054` | BMJ | ROBINS-I: a tool for assessing risk of bias in non-randomised studies of interventions. |
+| `appl-pmc5506233` | `applied-econ` | 100 | `PMC5506233` | European Journal of Epidemiology | Interpreting findings from Mendelian randomization using the MR-Egger method. |
+| `appl-pmc5976434` | `applied-econ` | 100 | `PMC5976434` | eLife | The MR-Base platform supports systematic causal inference across the human phenome. |
+| `appl-pmc6041728` | `applied-econ` | 100 | `PMC6041728` | BMJ | Reading Mendelian randomisation studies: a guide, glossary, and checklist for clinicians. |
+| `appl-pmc8482308` | `applied-econ` | 100 | `PMC8482308` | BMJ | A new framework for developing and evaluating complex interventions: update of Medical Research |
+| `clin-pmc9786338` | `clinical-trials` | 68 | `PMC9786338` | Pharmaceutics | PLGA-Based Nanomedicine: History of Advancement and Development in Clinical Applications of Mul |
+| `clin-pmc9307133` | `clinical-trials` | 58 | `PMC9307133` | Cochrane Database of Systematic Reviews | Intratympanic corticosteroids for sudden sensorineural hearing loss. |
+| `clin-pmc9040710` | `clinical-trials` | 57 | `PMC9040710` | Cochrane Database of Systematic Reviews | Negative pressure wound therapy for surgical wounds healing by primary closure. |
+| `clin-pmc4683944` | `clinical-trials` | 55 | `PMC4683944` | BMC Pediatrics | Motor development related to duration of exclusive breastfeeding, B vitamin status and B12 supp |
+| `clin-pmc5425617` | `clinical-trials` | 55 | `PMC5425617` | Stem Cell Reports | Responsible Translation of Stem Cell Research: An Assessment of Clinical Trial Registration and |
+| `clin-pmc8323175` | `clinical-trials` | 55 | `PMC8323175` | Diabetes Care | Association Between Glucagon-Like Peptide 1 Receptor Agonist and Sodium-Glucose Cotransporter 2 |
+| `clin-pmc5460584` | `clinical-trials` | 54 | `PMC5460584` | European Heart Journal | Risk of stroke in chronic heart failure patients with preserved ejection fraction, but without  |
+| `ml-pmc5802054` | `ml-compbio` | 100 | `PMC5802054` | Genome biology | SCANPY: large-scale single-cell gene expression data analysis. |
+| `ml-pmc6030848` | `ml-compbio` | 100 | `PMC6030848` | Nucleic Acids Research | SWISS-MODEL: homology modelling of protein structures and complexes. |
+| `ml-pmc6083837` | `ml-compbio` | 100 | `PMC6083837` | Nature Genetics | Detection of widespread horizontal pleiotropy in causal relationships inferred from Mendelian r |
+| `ml-pmc6786975` | `ml-compbio` | 100 | `PMC6786975` | Nature | The UK Biobank resource with deep phenotyping and genomic data. |
+| `ml-pmc6884693` | `ml-compbio` | 100 | `PMC6884693` | Nature Methods | Fast, sensitive and accurate integration of single-cell data with Harmony. |
+| `ml-pmc7056644` | `ml-compbio` | 100 | `PMC7056644` | Nature Methods | SciPy 1.0: fundamental algorithms for scientific computing in Python. |
+| `ml-pmc7889871` | `ml-compbio` | 100 | `PMC7889871` | Nature Communications | Inference and analysis of cell-cell communication using CellChat. |
+| `ml-pmc8005924` | `ml-compbio` | 100 | `PMC8005924` | BMJ | The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. |
+| `nutr-pmc2707010` | `nutrition-epi` | 100 | `PMC2707010` | PLoS Medicine | The PRISMA statement for reporting systematic reviews and meta-analyses of studies that evaluat |
+| `nutr-pmc2714672` | `nutrition-epi` | 100 | `PMC2714672` | BMJ | The PRISMA statement for reporting systematic reviews and meta-analyses of studies that evaluat |
+| `nutr-pmc4469799` | `nutrition-epi` | 100 | `PMC4469799` | International Journal of Epidemiology | Mendelian randomization with invalid instruments: effect estimation and bias detection through  |
+| `nutr-pmc7270627` | `nutrition-epi` | 100 | `PMC7270627` | The Lancet | Clinical course and risk factors for mortality of adult inpatients with COVID-19 in Wuhan, Chin |
+| `nutr-pmc7392084` | `nutrition-epi` | 100 | `PMC7392084` | The Lancet | Dementia prevention, intervention, and care: 2020 report of the Lancet Commission. |
+| `nutr-pmc7787219` | `nutrition-epi` | 100 | `PMC7787219` | New England Journal of Medicine | Efficacy and Safety of the mRNA-1273 SARS-CoV-2 Vaccine. |
+| `nutr-pmc8005925` | `nutrition-epi` | 100 | `PMC8005925` | BMJ | PRISMA 2020 explanation and elaboration: updated guidance and exemplars for reporting systemati |
+| `prec-pmc11168924` | `preclinical-bio` | 100 | `PMC11168924` | Nature | Accurate structure prediction of biomolecular interactions with AlphaFold 3. |
+| `prec-pmc2106263` | `preclinical-bio` | 100 | `PMC2106263` | The Journal of Cell Biology | The use of lead citrate at high pH as an electron-opaque stain in electron microscopy. |
+| `prec-pmc4739640` | `preclinical-bio` | 100 | `PMC4739640` | Nature Methods | Robust enumeration of cell subsets from tissue expression profiles. |
+| `prec-pmc7092803` | `preclinical-bio` | 100 | `PMC7092803` | New England Journal of Medicine | A Novel Coronavirus from Patients with Pneumonia in China, 2019. |
+| `prec-pmc7095418` | `preclinical-bio` | 100 | `PMC7095418` | Nature | A pneumonia outbreak associated with a new coronavirus of probable bat origin. |
+| `prec-pmc7102627` | `preclinical-bio` | 100 | `PMC7102627` | Cell | SARS-CoV-2 Cell Entry Depends on ACE2 and TMPRSS2 and Is Blocked by a Clinically Proven Proteas |
+| `prec-pmc8238499` | `preclinical-bio` | 100 | `PMC8238499` | Cell | Integrated analysis of multimodal single-cell data. |
+| `prec-pmc8371605` | `preclinical-bio` | 100 | `PMC8371605` | Nature | Highly accurate protein structure prediction with AlphaFold. |
+| `psyc-pmc10653297` | `psych-behavior` | 100 | `PMC10653297` | Hepatology | A multisociety Delphi consensus statement on new fatty liver disease nomenclature. |
+| `psyc-pmc305345` | `psych-behavior` | 100 | `PMC305345` | BMC Medical Research Methodology | The development of QUADAS: a tool for the quality assessment of studies of diagnostic accuracy  |
+| `psyc-pmc3541470` | `psych-behavior` | 100 | `PMC3541470` | BMJ | SPIRIT 2013 explanation and elaboration: guidance for protocols of clinical trials. |
+| `psyc-pmc4010955` | `psych-behavior` | 100 | `PMC4010955` | NeuroImage | Permutation inference for the general linear model. |
+| `psyc-pmc5008686` | `psych-behavior` | 100 | `PMC5008686` | Nature Neuroscience | Functional connectome fingerprinting: identifying individuals using patterns of brain connectiv |
+| `psyc-pmc6004510` | `psych-behavior` | 100 | `PMC6004510` | Frontiers in Public Health | Best Practices for Developing and Validating Scales for Health, Social, and Behavioral Research |
+| `psyc-pmc8691845` | `psych-behavior` | 100 | `PMC8691845` | The Lancet Infectious Diseases | A clinical case definition of post-COVID-19 condition by a Delphi consensus. |
+| `psyc-pmc9617234` | `psych-behavior` | 100 | `PMC9617234` | Implementation Science | The updated Consolidated Framework for Implementation Research based on user feedback. |

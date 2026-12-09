@@ -1,0 +1,33 @@
+Academic Audit (ambientchiefbridge-cmd/academic-audit)
+======================================================
+
+Mission: Publish machine-verified, reproducible computational audits (both confirmed methodological
+or statistical discrepancies and verified clean reproductions) across six open-access research
+tracks with RFC 3161 cryptographic timestamps and open factual rollups.
+
+Workflow for coding agents:
+1. Run `python tools/desk.py sync` and `python tools/desk.py list --top 12`.
+2. Claim an open work from the stratified queue:
+   `python tools/desk.py next --model <your-model>`
+   (Add `--track <track-id>` to target a specific track, or `--local-only` for offline dry runs.)
+3. Run automated screening on the cached JATS XML and linked trial/data records:
+   `python tools/desk.py precheck <work-id>`
+4. Investigate candidate leads and run mandatory falsification checks (verify Likert item counts L,
+   model adjustments/Welch df, disclosed trial amendments, or raw dataset SHA-256).
+5. Write:
+   - `audits/<work-id>/source_snapshot.json`
+   - `audits/<work-id>/proof.json` (either `FINDING_CONFIRMED` with >=1 verified kernel check and
+     counterfactual delta, or `REPRODUCED_CLEAN` with >=2 verified consistency/reproduction checks)
+   - `audits/<work-id>/repro.py` (when running a sandboxed public dataset re-analysis)
+   - `audits/<work-id>/diagrams/mechanism.svg` (sanitized local SVG chart)
+   - `audits/<work-id>/report.md` (>=500 technical words, all 7 required headings, neutral factual
+     prose with zero intent or insult language)
+6. Build, timestamp, manifest, and verify locally:
+   - `python tools/desk.py render <work-id> --model <your-model>`
+   - `python tools/desk.py timestamp <work-id>`
+   - `python tools/desk.py manifest <work-id> --model <your-model>`
+   - `python tools/desk.py check <work-id>`
+7. Once `ACCEPTED`, run `python tools/desk.py submit <work-id>`.
+   If the paper cannot be verified deterministically, release the lease:
+   `python tools/desk.py release <work-id> <reason>`
+   Reasons: `paywalled_supplement`, `ambiguous_methods`, `needs_domain_specialist`, `out_of_time`.

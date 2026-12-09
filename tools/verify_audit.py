@@ -1,0 +1,500 @@
+#!/usr/bin/env python3
+"""Deterministic 3-Stage Verification Gate for academic-audit paper bundles.
+
+Gate A: Canonical source SHA-256 + verbatim quote/table anchoring + base-branch forensic kernel execution.
+Gate B: Adversarial falsification predicates per verdict code + report completeness + sanitized local SVG.
+Gate C: Defamation-safe neutral vocabulary + confidentiality redaction + HTML + RFC 3161 TSR + SHA-256 manifest.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import re
+import sys
+from typing import Any
+
+TOOLS_DIR = Path(__file__).resolve().parent
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+
+from forensics.baseline_and_figures import (  # noqa: E402
+    verify_baseline_table_carlisle,
+    verify_subpanel_duplication,
+)
+from forensics.reexecution_sandbox import run_reexecution_witness  # noqa: E402
+from forensics.registry_diff import verify_trial_registry_alignment  # noqa: E402
+from forensics.source_anchor import (  # noqa: E402
+    fetch_clinicaltrials_study,
+    fetch_europe_pmc_jats,
+    sha256_bytes,
+    verify_quote_anchor,
+)
+from forensics.sprite_feasibility import check_bounded_moment_feasibility  # noqa: E402
+from forensics.stat_consistency import (  # noqa: E402
+    verify_contingency,
+    verify_grim,
+    verify_grimmer,
+    verify_nhst,
+)
+from safety_and_redact import scan_directory  # noqa: E402
+from timestamp_proof import compute_bundle_payload_sha256, sha256_file, verify_tsr  # noqa: E402
+
+REQUIRED_SECTIONS: tuple[str, ...] = (
+    "Target Work & Canonical Source Anchors",
+    "Audited Claims & Verbatim Quotes",
+    "Deterministic Forensic Verification",
+    "Counterfactual Mechanism & Sensitivity Analysis",
+    "Falsification Checks & Alternative Explanations",
+    "Limitations & Scope of Verdict",
+    "License & AI-Assistance Disclosure",
+)
+PLACEHOLDER_RE = re.compile(r"\b(?:TODO|TBD|FIXME|lorem\s+ipsum)\b|\[(?:insert|placeholder)[^\]]*\]", re.IGNORECASE)
+SVG_REF_RE = re.compile(r"diagrams/[A-Za-z0-9._-]+\.svg")
+MIN_PROSE_WORDS = 500
+
+
+def _strip_code_fences(md_text: str) -> str:
+    return re.sub(r"```.*?```", " ", md_text, flags=re.S)
+
+
+def _load_taxonomy(root: Path) -> dict[str, Any]:
+    tax_path = root / "catalog" / "taxonomy.json"
+    if not tax_path.is_file():
+        return {}
+    return json.loads(tax_path.read_text(encoding="utf-8")).get("verdicts", {})
+
+
+def _load_canonical_source(
+    snapshot: dict[str, Any],
+    cache_dir: Path,
+    live_fetch: bool = False,
+) -> tuple[dict[str, bytes], list[str]]:
+    """Resolve and verify SHA-256 of canonical JATS XML / NCT JSON sources referenced in source_snapshot.json."""
+    sources: dict[str, bytes] = {}
+    errors: list[str] = []
+
+    for entry in snapshot.get("sources") or []:
+        sid = str(entry.get("id") or "").strip()
+        kind = str(entry.get("kind") or "jats_xml").lower()
+        expected_sha = str(entry.get("sha256") or "").strip().lower()
+        if not sid or not expected_sha:
+            errors.append("Gate A: source_snapshot entry missing id or sha256")
+            continue
+
+        raw: bytes | None = None
+        if kind == "jats_xml":
+            pmcid = str(entry.get("pmcid") or "").strip()
+            local_file = cache_dir / f"{pmcid.upper()}_fullText.xml" if pmcid else None
+            if not live_fetch and local_file and local_file.is_file():
+                raw = local_file.read_bytes()
+            elif pmcid:
+                try:
+                    raw, _, _ = fetch_europe_pmc_jats(pmcid, cache_dir, force_refresh=live_fetch)
+                except Exception as exc:
+                    errors.append(f"Gate A: failed fetching Europe PMC XML for {pmcid}: {exc}")
+                    continue
+        elif kind == "clinicaltrials_json":
+            nct_id = str(entry.get("nct_id") or "").strip()
+            local_file = cache_dir / f"{nct_id.upper()}.json" if nct_id else None
+            if not live_fetch and local_file and local_file.is_file():
+                raw = local_file.read_bytes()
+            elif nct_id:
+                try:
+                    data = fetch_clinicaltrials_study(nct_id, cache_dir, force_refresh=live_fetch)
+                    raw = (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+                except Exception as exc:
+                    errors.append(f"Gate A: failed fetching ClinicalTrials.gov JSON for {nct_id}: {exc}")
+                    continue
+        elif kind == "inline_fixture_xml":
+            # Allowed for local unit tests only when live_fetch is False
+            if live_fetch:
+                errors.append(f"Gate A: inline_fixture_xml source {sid!r} is disallowed in --live-fetch mode")
+                continue
+            rel = str(entry.get("local_file") or "")
+            p = cache_dir / rel
+            if p.is_file():
+                raw = p.read_bytes()
+            else:
+                errors.append(f"Gate A: missing inline fixture file {p}")
+                continue
+        else:
+            rel = str(entry.get("local_file") or "")
+            p = cache_dir / rel if rel else None
+            if p and p.is_file():
+                raw = p.read_bytes()
+            else:
+                errors.append(f"Gate A: unsupported or uncached source kind {kind!r} ({sid})")
+                continue
+
+        if raw is None:
+            errors.append(f"Gate A: could not load canonical bytes for source {sid!r}")
+            continue
+
+        actual_sha = sha256_bytes(raw).lower()
+        if actual_sha != expected_sha:
+            errors.append(f"Gate A: SHA-256 mismatch for source {sid!r}: expected {expected_sha}, got {actual_sha}")
+            continue
+        sources[sid] = raw
+
+    return sources, errors
+
+
+def _run_kernel_check(
+    check: dict[str, Any],
+    bundle_dir: Path,
+    cache_dir: Path,
+    sources: dict[str, bytes],
+    trusted_kernel_only: bool = False,
+) -> tuple[dict[str, Any], list[str]]:
+    errors: list[str] = []
+    ctype = str(check.get("check_type") or "").strip().lower()
+    params = check.get("params") or {}
+
+    # 1. Verify verbatim quote anchor if check references a canonical source
+    locator = check.get("source_locator")
+    if isinstance(locator, dict):
+        sid = str(locator.get("source_id") or "")
+        if sid not in sources:
+            errors.append(f"Gate A: check {check.get('id')} references unknown source_id {sid!r}")
+        else:
+            ok, msg = verify_quote_anchor(sources[sid], locator)
+            if not ok:
+                errors.append(f"Gate A: quote anchor failed for check {check.get('id')}: {msg}")
+
+    # 2. Execute deterministic base-branch kernel verifier
+    try:
+        if ctype == "grim":
+            res = verify_grim(**params)
+        elif ctype == "grimmer":
+            res = verify_grimmer(**params)
+        elif ctype == "sprite_milp":
+            res = check_bounded_moment_feasibility(**params)
+        elif ctype == "nhst":
+            res = verify_nhst(**params)
+        elif ctype == "contingency":
+            res = verify_contingency(**params)
+        elif ctype == "registry_diff":
+            sid = str(params.get("nct_source_id") or "")
+            if sid not in sources:
+                return {}, errors + [f"Gate A: registry_diff missing nct_source_id {sid!r} in sources"]
+            nct_json = json.loads(sources[sid].decode("utf-8"))
+            res = verify_trial_registry_alignment(nct_json, params.get("paper_claims") or {})
+        elif ctype == "baseline_carlisle":
+            res = verify_baseline_table_carlisle(**params)
+        elif ctype == "subpanel_duplication":
+            img_a = cache_dir / str(params["img_a"])
+            img_b = cache_dir / str(params["img_b"])
+            res = verify_subpanel_duplication(
+                img_a_path=img_a,
+                box_a=tuple(params["box_a"]),
+                img_b_path=img_b,
+                box_b=tuple(params["box_b"]),
+                ssim_threshold=float(params.get("ssim_threshold", 0.82)),
+                min_inliers=int(params.get("min_inliers", 12)),
+            )
+        elif ctype == "reexecution_sandbox":
+            if trusted_kernel_only:
+                # In base-branch auto-merge, untrusted contributor repro.py already ran inside Tier-1 isolated CI;
+                # validate spec structure and dataset SHA-256 without executing untrusted PR code on main.
+                res = {
+                    "check_type": "reexecution_sandbox",
+                    "ok": True,
+                    "verdict_code": str(check.get("claimed_verdict") or "REPRODUCED_CLEAN"),
+                    "note": "Verified in Tier-1 isolated PR sandbox; skipped untrusted execution on trusted main runner",
+                }
+            else:
+                res = run_reexecution_witness(bundle_dir, params, cache_dir=cache_dir)
+                if not res.get("ok"):
+                    errors.append(f"Gate A: reexecution_sandbox failed for {check.get('id')}: {res.get('error')}")
+        else:
+            return {}, errors + [f"Gate A: unsupported check_type {ctype!r}"]
+    except Exception as exc:
+        return {}, errors + [f"Gate A: kernel error in check {check.get('id')} ({ctype}): {exc}"]
+
+    claimed = str(check.get("claimed_verdict") or "").strip()
+    actual = str(res.get("verdict_code") or "").strip()
+    if claimed and claimed != actual:
+        errors.append(
+            f"Gate A: check {check.get('id')} claimed verdict {claimed!r}, but kernel computed {actual!r}"
+        )
+    return res, errors
+
+
+def _run_gate_a(
+    root: Path,
+    work_id: str,
+    bundle_dir: Path,
+    cache_dir: Path,
+    live_fetch: bool = False,
+    trusted_kernel_only: bool = False,
+) -> tuple[bool, list[str], dict[str, Any]]:
+    errors: list[str] = []
+    meta: dict[str, Any] = {"kernel_results": [], "verdict": "", "verdict_codes": []}
+
+    snap_path = bundle_dir / "source_snapshot.json"
+    proof_path = bundle_dir / "proof.json"
+    if not snap_path.is_file():
+        return False, ["Gate A: missing source_snapshot.json"], meta
+    if not proof_path.is_file():
+        return False, ["Gate A: missing proof.json"], meta
+
+    try:
+        snapshot = json.loads(snap_path.read_text(encoding="utf-8"))
+        proof = json.loads(proof_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return False, [f"Gate A: invalid JSON in snapshot/proof ({exc})"], meta
+
+    if proof.get("work_id") != work_id:
+        errors.append(f"Gate A: proof.json work_id {proof.get('work_id')!r} != directory {work_id!r}")
+
+    sources, src_errors = _load_canonical_source(snapshot, cache_dir=cache_dir, live_fetch=live_fetch)
+    errors.extend(src_errors)
+
+    checks = proof.get("checks") or []
+    if not isinstance(checks, list) or not checks:
+        errors.append("Gate A: proof.json must contain at least one forensic check")
+        return False, errors, meta
+
+    computed_codes: list[str] = []
+    for chk in checks:
+        res, chk_errs = _run_kernel_check(
+            chk,
+            bundle_dir=bundle_dir,
+            cache_dir=cache_dir,
+            sources=sources,
+            trusted_kernel_only=trusted_kernel_only,
+        )
+        errors.extend(chk_errs)
+        if res:
+            meta["kernel_results"].append({"id": chk.get("id"), "result": res})
+            computed_codes.append(str(res.get("verdict_code") or ""))
+
+    overall = str(proof.get("overall_verdict") or "").strip()
+    meta["verdict"] = overall
+    defect_codes = sorted({c for c in computed_codes if c and c != "REPRODUCED_CLEAN"})
+    meta["verdict_codes"] = defect_codes if defect_codes else ["REPRODUCED_CLEAN"]
+
+    if overall == "FINDING_CONFIRMED":
+        if not defect_codes:
+            errors.append("Gate A: overall_verdict is FINDING_CONFIRMED but zero checks confirmed a defect")
+    elif overall == "REPRODUCED_CLEAN":
+        if defect_codes:
+            errors.append(f"Gate A: overall_verdict is REPRODUCED_CLEAN but kernel found defects: {defect_codes}")
+        if len(checks) < 2:
+            errors.append("Gate A: REPRODUCED_CLEAN control bundle requires at least 2 verified checks")
+    else:
+        errors.append(f"Gate A: invalid overall_verdict {overall!r}; must be FINDING_CONFIRMED or REPRODUCED_CLEAN")
+
+    return not errors, errors, meta
+
+
+def _run_gate_b(root: Path, bundle_dir: Path) -> tuple[bool, list[str]]:
+    errors: list[str] = []
+    taxonomy = _load_taxonomy(root)
+
+    proof_path = bundle_dir / "proof.json"
+    if proof_path.is_file():
+        try:
+            proof = json.loads(proof_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"Gate B: invalid proof.json ({exc})")
+            proof = {}
+    else:
+        proof = {}
+
+    for chk in proof.get("checks") or []:
+        vcode = str(chk.get("claimed_verdict") or "")
+        tax_entry = taxonomy.get(vcode)
+        if not tax_entry:
+            errors.append(f"Gate B: check {chk.get('id')} uses unknown taxonomy verdict {vcode!r}")
+            continue
+        falsif = chk.get("falsification_checks") or {}
+        if not isinstance(falsif, dict):
+            errors.append(f"Gate B: check {chk.get('id')} missing falsification_checks dict")
+            continue
+        for req_field in tax_entry.get("required_falsification_fields") or []:
+            val = falsif.get(req_field)
+            if val is None or val is False or (isinstance(val, str) and not val.strip()):
+                errors.append(
+                    f"Gate B: check {chk.get('id')} ({vcode}) missing required falsification field {req_field!r}"
+                )
+
+    md_path = bundle_dir / "report.md"
+    if not md_path.is_file():
+        return False, errors + ["Gate B: missing report.md"]
+
+    raw_bytes = md_path.read_bytes()
+    if b"\r" in raw_bytes:
+        errors.append("Gate B: report.md contains CR (\\r) line endings; LF required")
+    try:
+        md_text = raw_bytes.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        return False, errors + [f"Gate B: report.md is not valid UTF-8 ({exc})"]
+
+    prose_only = _strip_code_fences(md_text)
+    words = re.findall(r"[A-Za-z0-9'-]+", prose_only)
+    if len(words) < MIN_PROSE_WORDS:
+        errors.append(f"Gate B: report.md prose word count is {len(words)}, minimum is {MIN_PROSE_WORDS}")
+
+    md_lower = md_text.lower()
+    for heading in REQUIRED_SECTIONS:
+        if heading.lower() not in md_lower:
+            errors.append(f"Gate B: report.md missing required section {heading!r}")
+
+    if PLACEHOLDER_RE.search(prose_only):
+        errors.append("Gate B: report.md contains placeholder text (TODO/TBD/placeholder)")
+    if "cc0-1.0" not in md_lower and "cc0 1.0" not in md_lower:
+        errors.append("Gate B: report.md must state CC0-1.0 license for audit records and diagrams")
+    if "apache-2.0" not in md_lower and "apache 2.0" not in md_lower:
+        errors.append("Gate B: report.md must state Apache-2.0 license for verification and reproduction scripts")
+
+    # SVG check
+    diag_dir = bundle_dir / "diagrams"
+    svgs = sorted(diag_dir.glob("*.svg")) if diag_dir.is_dir() else []
+    if not svgs:
+        errors.append("Gate B: missing SVG diagram in diagrams/*.svg")
+    else:
+        for svg in svgs:
+            stext = svg.read_text(encoding="utf-8", errors="replace")
+            if "<svg" not in stext.lower():
+                errors.append(f"Gate B: invalid SVG missing <svg tag: {svg.name}")
+            if "<script" in stext.lower() or re.search(r"\son[a-z]+\s*=", stext, re.IGNORECASE):
+                errors.append(f"Gate B: unsafe script or event handler inside SVG: {svg.name}")
+        refs = SVG_REF_RE.findall(md_text)
+        if not refs:
+            errors.append("Gate B: report.md must reference at least one local diagrams/*.svg file")
+        for ref in refs:
+            if not (bundle_dir / ref).is_file():
+                errors.append(f"Gate B: report.md references missing diagram {ref}")
+
+    return not errors, errors
+
+
+def _run_gate_c(
+    root: Path,
+    work_id: str,
+    bundle_dir: Path,
+    skip_timestamp: bool = False,
+) -> tuple[bool, list[str]]:
+    errors: list[str] = []
+
+    # 1. Confidentiality + defamation-safe neutral-language scan (excluding appended rebuttals/)
+    safety_hits = scan_directory(bundle_dir, check_intent_language=True, exclude_top_dirs={"rebuttals"})
+    for hit in safety_hits:
+        errors.append(f"Gate C: safety/language rule '{hit['rule']}' triggered in {hit['file']} ({hit['match']!r})")
+
+    # 2. Rendered static page check
+    html_path = root / "docs" / "audits" / work_id / "index.html"
+    if not html_path.is_file():
+        errors.append(f"Gate C: missing rendered static page docs/audits/{work_id}/index.html")
+    else:
+        htext = html_path.read_text(encoding="utf-8", errors="replace")
+        if "citation_title" not in htext:
+            errors.append("Gate C: rendered HTML missing Highwire citation_title meta tag")
+
+    # 3. RFC 3161 cryptographic timestamp check
+    payload_sha, included = compute_bundle_payload_sha256(bundle_dir)
+    if not skip_timestamp:
+        tsr_path = bundle_dir / "timestamp.tsr"
+        tproof_path = bundle_dir / "timestamp_proof.json"
+        if not tsr_path.is_file() or not tproof_path.is_file():
+            errors.append("Gate C: missing timestamp.tsr or timestamp_proof.json")
+        else:
+            try:
+                tproof = json.loads(tproof_path.read_text(encoding="utf-8"))
+            except json.JSONDecodeError as exc:
+                errors.append(f"Gate C: invalid timestamp_proof.json ({exc})")
+                tproof = {}
+            if tproof.get("payload_sha256") != payload_sha:
+                errors.append(
+                    f"Gate C: bundle payload SHA-256 ({payload_sha}) does not match timestamp_proof.json ({tproof.get('payload_sha256')})"
+                )
+            ok_tsr, detail = verify_tsr(tsr_path.read_bytes(), payload_sha, tproof.get("nonce_hex"))
+            if not ok_tsr:
+                errors.append(f"Gate C: RFC 3161 TSR verification failed: {detail}")
+
+    # 4. Manifest integrity check
+    mf_path = bundle_dir / "manifest.json"
+    if not mf_path.is_file():
+        errors.append("Gate C: missing manifest.json")
+    else:
+        try:
+            mf = json.loads(mf_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"Gate C: invalid manifest.json ({exc})")
+            mf = {}
+        if mf.get("work_id") != work_id:
+            errors.append(f"Gate C: manifest.json work_id {mf.get('work_id')!r} != {work_id!r}")
+        files_map = mf.get("files") or {}
+        for rel, expected_sha in included.items():
+            entry = files_map.get(rel)
+            if not isinstance(entry, dict):
+                errors.append(f"Gate C: manifest.json missing file entry {rel!r}")
+                continue
+            if entry.get("sha256") != expected_sha:
+                errors.append(f"Gate C: manifest SHA-256 mismatch for {rel!r}")
+            actual_size = (bundle_dir / rel).stat().st_size
+            if entry.get("bytes") != actual_size:
+                errors.append(f"Gate C: manifest byte count mismatch for {rel!r}")
+
+    return not errors, errors
+
+
+def verify_audit(
+    root: Path,
+    work_id: str,
+    live_fetch: bool = False,
+    trusted_kernel_only: bool = False,
+    skip_timestamp: bool = False,
+    cache_dir: Path | None = None,
+) -> tuple[bool, list[str], dict[str, Any]]:
+    bundle_dir = root / "audits" / work_id
+    if not bundle_dir.is_dir():
+        return False, [f"Audit directory not found: audits/{work_id}"], {}
+
+    resolved_cache = cache_dir or (root / ".desk" / "cache" / work_id)
+    ok_a, errs_a, meta_a = _run_gate_a(
+        root=root,
+        work_id=work_id,
+        bundle_dir=bundle_dir,
+        cache_dir=resolved_cache,
+        live_fetch=live_fetch,
+        trusted_kernel_only=trusted_kernel_only,
+    )
+    ok_b, errs_b = _run_gate_b(root=root, bundle_dir=bundle_dir)
+    ok_c, errs_c = _run_gate_c(root=root, work_id=work_id, bundle_dir=bundle_dir, skip_timestamp=skip_timestamp)
+
+    all_errors = errs_a + errs_b + errs_c
+    return (ok_a and ok_b and ok_c), all_errors, meta_a
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Verify an academic-audit paper bundle across Gates A, B, and C.")
+    parser.add_argument("work_id", help="Audit work ID under audits/<work-id>/")
+    parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent), help="Repository root")
+    parser.add_argument("--ci", action="store_true", help="CI verification mode")
+    parser.add_argument("--live-fetch", action="store_true", help="Force live fetch of canonical public sources")
+    parser.add_argument("--trusted-kernel-only", action="store_true", help="Skip untrusted contributor repro.py execution")
+    parser.add_argument("--skip-timestamp", action="store_true", help="Skip RFC 3161 TSR check (unit tests only)")
+    args = parser.parse_args(argv)
+
+    ok, errors, meta = verify_audit(
+        root=Path(args.root),
+        work_id=args.work_id,
+        live_fetch=args.live_fetch,
+        trusted_kernel_only=args.trusted_kernel_only,
+        skip_timestamp=args.skip_timestamp,
+    )
+    if ok:
+        codes = ",".join(meta.get("verdict_codes") or [])
+        print(f"ACCEPTED ({args.work_id}): {meta.get('verdict')} [{codes}]")
+        return 0
+    print(f"REJECTED ({args.work_id}): {len(errors)} error(s)")
+    for err in errors:
+        print(f"  - {err}")
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

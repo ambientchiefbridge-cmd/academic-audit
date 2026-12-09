@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+"""Network-isolated execution sandbox for dataset and code counterfactual mechanism proofs."""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+from typing import Any
+
+SANDBOX_RUNNER = r'''
+import http.client
+import json
+import runpy
+import socket
+import sys
+import urllib.request
+
+def _blocked(*args, **kwargs):
+    raise RuntimeError("Network disabled in academic-audit forensic sandbox")
+
+socket.socket = _blocked
+socket.create_connection = _blocked
+urllib.request.urlopen = _blocked
+http.client.HTTPConnection = _blocked
+http.client.HTTPSConnection = _blocked
+
+script_path = sys.argv[1]
+sys.argv = [script_path] + sys.argv[2:]
+runpy.run_path(script_path, run_name="__main__")
+'''
+
+
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        while True:
+            chunk = fh.read(65536)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def run_reexecution_witness(
+    bundle_dir: Path,
+    spec: dict[str, Any],
+    cache_dir: Path | None = None,
+    timeout: int = 90,
+) -> dict[str, Any]:
+    """Run repro.py in a network-disabled temp dir and verify declared vs counterfactual runs."""
+    script_rel = str(spec.get("script") or "repro.py")
+    script_src = bundle_dir / script_rel
+    if not script_src.is_file():
+        return {
+            "check_type": "reexecution_sandbox",
+            "ok": False,
+            "error": f"Missing reproduction script: {script_rel}",
+            "verdict_code": "REJECTED",
+        }
+
+    # Verify SHA-256 of any required dataset inputs before copying into sandbox
+    dataset_files: list[tuple[Path, str]] = []
+    for ds in spec.get("datasets") or []:
+        rel_name = str(ds.get("filename") or "").strip()
+        expected_sha = str(ds.get("sha256") or "").strip().lower()
+        if not rel_name or not expected_sha:
+            return {
+                "check_type": "reexecution_sandbox",
+                "ok": False,
+                "error": "Dataset entry missing filename or sha256",
+                "verdict_code": "REJECTED",
+            }
+        candidates = [bundle_dir / rel_name, bundle_dir / "data" / rel_name]
+        if cache_dir is not None:
+            candidates.append(cache_dir / rel_name)
+        found = next((p for p in candidates if p.is_file()), None)
+        if found is None:
+            return {
+                "check_type": "reexecution_sandbox",
+                "ok": False,
+                "error": f"Dataset file {rel_name!r} not found in bundle or cache",
+                "verdict_code": "REJECTED",
+            }
+        actual_sha = _sha256_file(found).lower()
+        if actual_sha != expected_sha:
+            return {
+                "check_type": "reexecution_sandbox",
+                "ok": False,
+                "error": f"Dataset SHA-256 mismatch for {rel_name}: expected {expected_sha}, got {actual_sha}",
+                "verdict_code": "REJECTED",
+            }
+        dataset_files.append((found, rel_name))
+
+    tmp = Path(tempfile.mkdtemp(prefix="aca-sandbox-"))
+    try:
+        work = tmp / "work"
+        work.mkdir(parents=True, exist_ok=True)
+        dest_script = work / Path(script_rel).name
+        shutil.copy2(script_src, dest_script)
+        for src_p, rel_name in dataset_files:
+            dest_p = work / rel_name
+            dest_p.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src_p, dest_p)
+
+        runner_path = tmp / "_sandbox_runner.py"
+        runner_path.write_text(SANDBOX_RUNNER, encoding="utf-8", newline="\n")
+
+        proc = subprocess.run(
+            [sys.executable, str(runner_path), str(dest_script)],
+            cwd=work,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout,
+            check=False,
+        )
+    except subprocess.TimeoutExpired:
+        return {
+            "check_type": "reexecution_sandbox",
+            "ok": False,
+            "error": f"Sandbox execution timed out after {timeout}s",
+            "verdict_code": "REJECTED",
+        }
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    if proc.returncode != 0:
+        return {
+            "check_type": "reexecution_sandbox",
+            "ok": False,
+            "exit_code": proc.returncode,
+            "error": (proc.stderr or proc.stdout).strip()[-1000:],
+            "verdict_code": "REJECTED",
+        }
+
+    # Parse last JSON object from stdout
+    stdout_text = proc.stdout.strip()
+    try:
+        payload = json.loads(stdout_text)
+    except json.JSONDecodeError:
+        lines = [ln.strip() for ln in stdout_text.splitlines() if ln.strip()]
+        try:
+            payload = json.loads(lines[-1]) if lines else {}
+        except json.JSONDecodeError as exc:
+            return {
+                "check_type": "reexecution_sandbox",
+                "ok": False,
+                "error": f"repro.py stdout is not valid JSON: {exc}",
+                "verdict_code": "REJECTED",
+            }
+
+    declared = payload.get("declared_methods_run")
+    counterfactual = payload.get("mechanism_counterfactual_run")
+    if not isinstance(declared, dict):
+        return {
+            "check_type": "reexecution_sandbox",
+            "ok": False,
+            "error": "repro.py JSON missing declared_methods_run object",
+            "verdict_code": "REJECTED",
+        }
+
+    metric_key = str(spec.get("target_metric_key") or "statistic")
+    pub_target = float(spec["published_target"])
+    tol = float(spec.get("tolerance", 0.02))
+    div_thresh = float(spec.get("divergence_threshold", max(tol * 3.0, 0.05)))
+    expected_mode = str(spec.get("expected_mode") or "mechanism_finding").lower()
+
+    if metric_key not in declared:
+        return {
+            "check_type": "reexecution_sandbox",
+            "ok": False,
+            "error": f"declared_methods_run missing metric key {metric_key!r}",
+            "verdict_code": "REJECTED",
+        }
+
+    decl_val = float(declared[metric_key])
+    decl_delta = abs(decl_val - pub_target)
+
+    if expected_mode == "clean_reproduction":
+        clean_ok = decl_delta <= tol
+        return {
+            "check_type": "reexecution_sandbox",
+            "ok": clean_ok,
+            "feasible": clean_ok,
+            "declared_methods_run": declared,
+            "published_target": pub_target,
+            "declared_abs_delta": round(decl_delta, 6),
+            "tolerance": tol,
+            "verdict_code": "REPRODUCED_CLEAN" if clean_ok else "UNDECLARED_SUBSET_DEPENDENCE",
+        }
+
+    if not isinstance(counterfactual, dict) or metric_key not in counterfactual:
+        return {
+            "check_type": "reexecution_sandbox",
+            "ok": False,
+            "error": f"mechanism_counterfactual_run missing metric key {metric_key!r}",
+            "verdict_code": "REJECTED",
+        }
+
+    cf_val = float(counterfactual[metric_key])
+    cf_delta = abs(cf_val - pub_target)
+    mechanism_type = str(counterfactual.get("mechanism_type") or spec.get("mechanism_type") or "undeclared_subset").lower()
+
+    # Mechanism verified when literal Methods diverges from published target while counterfactual reproduces it
+    mechanism_verified = (decl_delta >= div_thresh) and (cf_delta <= tol)
+    if "leak" in mechanism_type:
+        finding_code = "PREPROCESSING_DATA_LEAKAGE"
+    else:
+        finding_code = "UNDECLARED_SUBSET_DEPENDENCE"
+
+    return {
+        "check_type": "reexecution_sandbox",
+        "ok": True,
+        "feasible": not mechanism_verified,
+        "mechanism_verified": mechanism_verified,
+        "declared_methods_run": declared,
+        "mechanism_counterfactual_run": counterfactual,
+        "published_target": pub_target,
+        "declared_abs_delta": round(decl_delta, 6),
+        "counterfactual_abs_delta": round(cf_delta, 6),
+        "tolerance": tol,
+        "divergence_threshold": div_thresh,
+        "verdict_code": finding_code if mechanism_verified else "REPRODUCED_CLEAN",
+    }

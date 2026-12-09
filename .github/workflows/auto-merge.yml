@@ -1,0 +1,134 @@
+name: Auto-Merge Verified Audit
+
+on:
+  workflow_run:
+    workflows: ["Verify Audit PR"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  merge-and-publish:
+    if: ${{ github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install verification dependencies
+        run: python3 -m pip install --upgrade pip numpy scipy lxml Pillow pypdf
+
+      - name: Re-verify PR data against trusted main kernel and auto-merge
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, shutil, subprocess, sys, urllib.request
+          from pathlib import Path
+
+          repo = os.environ["REPO"]
+          run_id = os.environ["RUN_ID"]
+
+          run_json = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/actions/runs/{run_id}"], text=True))
+          prs = run_json.get("pull_requests") or []
+          if not prs:
+              print("No PR attached to workflow_run; exiting.")
+              sys.exit(0)
+
+          pr_num = prs[0]["number"]
+          pr = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/pulls/{pr_num}"], text=True))
+          if pr.get("state") != "open":
+              print(f"PR #{pr_num} already {pr.get('state')}; skipping.")
+              sys.exit(0)
+
+          files = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/pulls/{pr_num}/files?per_page=100"], text=True))
+          audit_ids = set()
+          rebuttal_pairs = set()
+          touched_parent = []
+          for f in files:
+              p = f["filename"]
+              m_reb = re.match(r"^audits/([a-z0-9-]+)/rebuttals/([a-z0-9-]+)/", p)
+              m_aud = re.match(r"^audits/([a-z0-9-]+)/", p)
+              m_doc = re.match(r"^docs/audits/([a-z0-9-]+)/index\.html$", p)
+              if m_reb:
+                  audit_ids.add(m_reb.group(1))
+                  rebuttal_pairs.add((m_reb.group(1), m_reb.group(2)))
+              elif m_aud:
+                  audit_ids.add(m_aud.group(1))
+                  touched_parent.append(p)
+              elif m_doc:
+                  audit_ids.add(m_doc.group(1))
+              else:
+                  subprocess.run(["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", f"REJECTED: disallowed path `{p}`"], check=False)
+                  sys.exit(1)
+
+          if len(audit_ids) != 1:
+              subprocess.run(["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", f"REJECTED: multiple work IDs {sorted(audit_ids)}"], check=False)
+              sys.exit(1)
+
+          wid = next(iter(audit_ids))
+          for f in files:
+              dest = Path(f["filename"])
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              req = urllib.request.Request(f["raw_url"], headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}"})
+              dest.write_bytes(urllib.request.urlopen(req, timeout=30).read())
+
+          if rebuttal_pairs:
+              if len(rebuttal_pairs) != 1 or touched_parent:
+                  subprocess.run(["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", "REJECTED: invalid rebuttal file scope"], check=False)
+                  sys.exit(1)
+              _, rid = next(iter(rebuttal_pairs))
+              proc = subprocess.run(
+                  ["python3", "tools/verify_rebuttal.py", wid, rid, "--trusted-kernel-only"],
+                  text=True, capture_output=True,
+              )
+          else:
+              proc = subprocess.run(
+                  ["python3", "tools/verify_audit.py", wid, "--ci", "--live-fetch", "--trusted-kernel-only"],
+                  text=True, capture_output=True,
+              )
+
+          verdict = (proc.stdout + proc.stderr).strip()
+          subprocess.run(["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", f"```\n{verdict}\n```"], check=False)
+          if proc.returncode != 0:
+              sys.exit(1)
+
+          subprocess.run(["gh", "pr", "merge", str(pr_num), "--repo", repo, "--squash", "--delete-branch"], check=True)
+
+          # Close any open [CLAIM] issue for this work ID
+          if not rebuttal_pairs:
+              issues = json.loads(
+                  subprocess.check_output(
+                      ["gh", "issue", "list", "--repo", repo, "--state", "open", "--label", "claimed", "--json", "number,title"],
+                      text=True,
+                  )
+              )
+              for iss in issues:
+                  if f"[CLAIM] {wid}" in str(iss.get("title") or ""):
+                      subprocess.run(
+                          ["gh", "issue", "close", str(iss["number"]), "--repo", repo, "--comment", f"Merged via PR #{pr_num}."],
+                          check=False,
+                      )
+
+          subprocess.run(["git", "checkout", "--", "."], check=False)
+          subprocess.run(["git", "clean", "-fd", "audits/", "docs/"], check=False)
+          subprocess.run(["git", "pull", "--ff-only", "origin", "main"], check=True)
+          subprocess.run(["python3", "tools/render_site.py"], check=True)
+          diff = subprocess.check_output(["git", "status", "--porcelain", "CATALOG.md", "docs/"], text=True).strip()
+          if diff:
+              subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+              subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+              subprocess.run(["git", "add", "CATALOG.md", "docs/"], check=True)
+              subprocess.run(["git", "commit", "-m", f"Rebuild catalog and Pages rollups for {wid} [skip ci]"], check=True)
+              subprocess.run(["git", "push", "origin", "main"], check=True)
+          PY

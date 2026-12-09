@@ -1,0 +1,290 @@
+#!/usr/bin/env python3
+"""Canonical open-access source fetching, JATS editorial extraction, and quote anchoring."""
+from __future__ import annotations
+
+import calendar
+from datetime import date
+import hashlib
+import json
+from pathlib import Path
+import re
+import time
+from typing import Any
+import urllib.error
+import urllib.parse
+import urllib.request
+
+from lxml import etree
+
+USER_AGENT = "academic-audit/1.0 (+https://github.com/ambientchiefbridge-cmd/academic-audit; mailto:academic-audit@users.noreply.github.com)"
+NCT_RE = re.compile(r"\bNCT\d{8}\b")
+DATA_DEPOSIT_RE = re.compile(
+    r"https?://(?:doi\.org/10\.(?:5281/zenodo|17605/osf\.io|6084/m9\.figshare|5061/dryad)[^\s<>\"')]+|"
+    r"(?:zenodo\.org|osf\.io|figshare\.com|datadryad\.org|github\.com|www\.ncbi\.nlm\.nih\.gov/geo)[^\s<>\"')]+)",
+    re.IGNORECASE,
+)
+ORCID_RE = re.compile(r"\b\d{4}-\d{4}-\d{4}-\d{3}[0-9X]\b")
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        while True:
+            chunk = fh.read(65536)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _http_get(url: str, timeout: int = 30, retries: int = 2) -> bytes:
+    last_err: Exception | None = None
+    for attempt in range(retries + 1):
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "*/*",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_err = exc
+            if attempt < retries:
+                time.sleep(1.5 * (attempt + 1))
+    raise RuntimeError(f"HTTP GET failed for {url}: {last_err}")
+
+
+def fetch_europe_pmc_jats(pmcid: str, cache_dir: Path, force_refresh: bool = False) -> tuple[bytes, Path, str]:
+    """Fetch canonical Europe PMC JATS fullTextXML, cache locally, and return (bytes, path, sha256)."""
+    clean_id = pmcid.strip().upper()
+    if not clean_id.startswith("PMC"):
+        clean_id = f"PMC{clean_id}"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    dest = cache_dir / f"{clean_id}_fullText.xml"
+    if dest.is_file() and not force_refresh:
+        raw = dest.read_bytes()
+        return raw, dest, sha256_bytes(raw)
+    url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{clean_id}/fullTextXML"
+    raw = _http_get(url, timeout=35)
+    if b"<article" not in raw[:4096].lower():
+        raise RuntimeError(f"Europe PMC response for {clean_id} is not valid JATS XML")
+    dest.write_bytes(raw)
+    return raw, dest, sha256_bytes(raw)
+
+
+def fetch_openalex_work(doi_or_id: str, cache_dir: Path, force_refresh: bool = False) -> dict[str, Any]:
+    """Fetch OpenAlex work JSON by DOI or OpenAlex work ID (W...) and cache locally."""
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    safe = re.sub(r"[^A-Za-z0-9._-]+", "_", doi_or_id.strip())
+    dest = cache_dir / f"openalex_{safe}.json"
+    if dest.is_file() and not force_refresh:
+        return json.loads(dest.read_text(encoding="utf-8"))
+    ident = doi_or_id.strip()
+    if ident.upper().startswith("W") and ident[1:].isdigit():
+        url = f"https://api.openalex.org/works/{ident}"
+    else:
+        if not ident.lower().startswith("https://doi.org/"):
+            ident = f"https://doi.org/{ident.removeprefix('doi:').strip()}"
+        url = f"https://api.openalex.org/works/{urllib.parse.quote(ident, safe='')}"
+    raw = _http_get(url, timeout=30)
+    data = json.loads(raw.decode("utf-8"))
+    dest.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    return data
+
+
+def fetch_clinicaltrials_study(nct_id: str, cache_dir: Path, force_refresh: bool = False) -> dict[str, Any]:
+    """Fetch ClinicalTrials.gov APIv2 study record and cache locally."""
+    clean = nct_id.strip().upper()
+    if not NCT_RE.fullmatch(clean):
+        raise ValueError(f"Invalid NCT identifier: {nct_id!r}")
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    dest = cache_dir / f"{clean}.json"
+    if dest.is_file() and not force_refresh:
+        return json.loads(dest.read_text(encoding="utf-8"))
+    url = f"https://clinicaltrials.gov/api/v2/studies/{clean}"
+    raw = _http_get(url, timeout=30)
+    data = json.loads(raw.decode("utf-8"))
+    dest.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    return data
+
+
+def _parse_jats_date(node: etree._Element | None) -> str | None:
+    if node is None:
+        return None
+    year_s = (node.findtext("year") or "").strip()
+    month_s = (node.findtext("month") or "1").strip()
+    day_s = (node.findtext("day") or "1").strip()
+    if not year_s.isdigit():
+        return None
+    try:
+        y = int(year_s)
+        m = max(1, min(12, int(month_s) if month_s.isdigit() else 1))
+        max_day = calendar.monthrange(y, m)[1]
+        d = max(1, min(max_day, int(day_s) if day_s.isdigit() else 1))
+        return date(y, m, d).isoformat()
+    except ValueError:
+        return f"{year_s}-01-01"
+
+
+def _contrib_name(contrib: etree._Element) -> str:
+    surname = " ".join((contrib.findtext(".//surname") or "").split())
+    given = " ".join((contrib.findtext(".//given-names") or "").split())
+    string_name = " ".join((contrib.findtext(".//string-name") or "").split())
+    if given and surname:
+        return f"{given} {surname}"
+    if surname:
+        return surname
+    return string_name
+
+
+def extract_jats_editorial_metadata(xml_bytes: bytes) -> dict[str, Any]:
+    """Extract JATS handling editors, review turnaround timeline, NCT IDs, and data deposit URLs."""
+    parser = etree.XMLParser(recover=True, remove_comments=False)
+    root = etree.fromstring(xml_bytes, parser=parser)
+    tree = etree.ElementTree(root)
+
+    editors: list[dict[str, Any]] = []
+    seen_editors: set[tuple[str, str]] = set()
+    for contrib in root.xpath(".//contrib"):
+        ctype = (contrib.get("contrib-type") or "").strip().lower()
+        role_text = " ".join(" ".join(r.itertext()) for r in contrib.xpath(".//role")).strip().lower()
+        if "editor" not in ctype and "editor" not in role_text:
+            continue
+        name = _contrib_name(contrib)
+        if not name:
+            continue
+        orcid = None
+        for cid in contrib.xpath(".//contrib-id"):
+            txt = " ".join(cid.itertext())
+            m = ORCID_RE.search(txt)
+            if m:
+                orcid = m.group(0)
+                break
+        role = "handling_editor"
+        if "academic" in role_text:
+            role = "academic_editor"
+        elif "review" in role_text:
+            role = "reviewing_editor"
+        elif "senior" in role_text:
+            role = "senior_editor"
+        key = (name.lower(), role)
+        if key in seen_editors:
+            continue
+        seen_editors.add(key)
+        editors.append(
+            {
+                "name": name,
+                "orcid": orcid,
+                "role": role,
+                "source_xpath": tree.getpath(contrib),
+            }
+        )
+
+    # Also check JATS custom-meta or author-notes for "Academic Editor:" / "Handling Editor:" / "Edited by:" text
+    if not editors:
+        front_text = " ".join(" ".join(n.itertext()) for n in root.xpath(".//front"))
+        for match in re.finditer(
+            r"(?:(?:Academic|Handling|Reviewing|Section)\s+Editor|Edited\s+by)\s*[:]\s*([A-Z][A-Za-z.' -]{2,60}?)(?:,|\.|;|\n|$)",
+            front_text,
+        ):
+            name = " ".join(match.group(1).split())
+            if name and (name.lower(), "handling_editor") not in seen_editors:
+                seen_editors.add((name.lower(), "handling_editor"))
+                editors.append(
+                    {
+                        "name": name,
+                        "orcid": None,
+                        "role": "handling_editor",
+                        "source_xpath": "//front",
+                    }
+                )
+
+    received = _parse_jats_date(root.find(".//history/date[@date-type='received']"))
+    accepted = _parse_jats_date(root.find(".//history/date[@date-type='accepted']"))
+    pub_node = root.find(".//pub-date[@pub-type='epub']")
+    if pub_node is None:
+        pub_node = root.find(".//pub-date")
+    published = _parse_jats_date(pub_node)
+
+    turnaround_days: int | None = None
+    if received and accepted:
+        try:
+            d_rec = date.fromisoformat(received)
+            d_acc = date.fromisoformat(accepted)
+            delta = (d_acc - d_rec).days
+            if delta >= 0:
+                turnaround_days = delta
+        except ValueError:
+            pass
+
+    full_text = " ".join(root.itertext())
+    nct_ids = sorted(set(NCT_RE.findall(full_text)))
+    raw_urls = set(DATA_DEPOSIT_RE.findall(full_text))
+    for ext in root.xpath(".//@*[local-name()='href']"):
+        if DATA_DEPOSIT_RE.match(str(ext)):
+            raw_urls.add(str(ext))
+    deposit_urls = sorted(u.rstrip(".,;)]") for u in raw_urls)
+
+    return {
+        "editors": editors,
+        "review_timeline": {
+            "received_date": received,
+            "accepted_date": accepted,
+            "published_date": published,
+            "turnaround_days": turnaround_days,
+        },
+        "nct_ids": nct_ids,
+        "data_deposit_urls": deposit_urls,
+        "table_count": len(root.xpath(".//table-wrap")),
+        "figure_count": len(root.xpath(".//fig")),
+    }
+
+
+def _normalize_ws(text: str) -> str:
+    # Normalize unicode minus/spaces so typography differences do not break exact token checks
+    cleaned = text.replace("\u2212", "-").replace("\u2013", "-").replace("\u00a0", " ").replace("\u2009", " ")
+    return " ".join(cleaned.split())
+
+
+def verify_quote_anchor(canonical_bytes: bytes, locator: dict[str, Any]) -> tuple[bool, str]:
+    """Verify verbatim_quote and optional anchored_numbers exist verbatim in canonical JATS XML or JSON."""
+    quote = str(locator.get("verbatim_quote") or "").strip()
+    if not quote:
+        return False, "locator missing non-empty verbatim_quote"
+
+    source_kind = str(locator.get("source_kind") or "jats_xml").lower()
+    if source_kind == "jats_xml":
+        parser = etree.XMLParser(recover=True)
+        root = etree.fromstring(canonical_bytes, parser=parser)
+        xpath_expr = str(locator.get("xpath") or "").strip()
+        if xpath_expr:
+            try:
+                nodes = root.xpath(xpath_expr)
+            except etree.XPathError as exc:
+                return False, f"Invalid XPath {xpath_expr!r}: {exc}"
+            if not nodes:
+                return False, f"XPath matched zero nodes: {xpath_expr!r}"
+            haystack = " ".join(" ".join(n.itertext()) if isinstance(n, etree._Element) else str(n) for n in nodes)
+        else:
+            haystack = " ".join(root.itertext())
+    else:
+        haystack = canonical_bytes.decode("utf-8", errors="replace")
+
+    norm_haystack = _normalize_ws(haystack)
+    norm_quote = _normalize_ws(quote)
+    if norm_quote not in norm_haystack:
+        return False, f"Verbatim quote not found in canonical {source_kind} at {locator.get('xpath') or 'document'}"
+
+    for num_tok in locator.get("anchored_numbers") or []:
+        tok = _normalize_ws(str(num_tok))
+        if tok and tok not in norm_quote:
+            return False, f"Anchored numeric token {tok!r} not present inside verbatim_quote"
+
+    return True, "OK"
