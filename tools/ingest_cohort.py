@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stratified open-access cohort ingestor querying Europe PMC and OpenAlex across all six tracks."""
+"""Stratified open-access cohort ingestor querying Europe PMC (core US-academic metadata) across all six tracks."""
 from __future__ import annotations
 
 import argparse
@@ -31,6 +31,33 @@ NOISE_TITLE_RE = re.compile(
     r"reply to|comment on|response to|front matter|back matter|masthead|table of contents|editorial)\b",
     re.IGNORECASE,
 )
+ORCID_RE = re.compile(r"\b\d{4}-\d{4}-\d{4}-\d{3}[0-9X]\b")
+US_GEO_RE = re.compile(
+    r"(?:\bUnited States(?: of America)?\b|\bU\.?S\.?A\.?\b|"
+    r",\s*(?:AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)(?:\s+\d{5})?(?:[.,;\s]|$)|"
+    r"\.edu\b)"
+)
+ACADEMIC_INST_RE = re.compile(
+    r"\b(?:University|Univ\.|College|Institute|School of|Medical Center|Health System|Hospital|Clinic|"
+    r"Laboratory|Center for|Department of|Division of|Polytechnic|Caltech|MIT|UCLA|UCSF|UCSD|NYU|UNC|USC|"
+    r"UPenn|UMich|UT Southwestern|MD Anderson|Memorial Sloan Kettering|Mayo Clinic|Cleveland Clinic|"
+    r"Broad Institute|Salk Institute|Scripps Research|Fred Hutchinson|Dana-Farber|Brigham and Women's|"
+    r"Massachusetts General|Johns Hopkins|Mount Sinai|Cedars-Sinai|Vanderbilt|Stanford|Harvard|Yale|"
+    r"Princeton|Columbia|Cornell|Duke|Northwestern|Berkeley)\b",
+    re.IGNORECASE,
+)
+INST_CLAUSE_RE = re.compile(
+    r"\b(?:University[^,;]*|[^,;]*University|[^,;]*College[^,;]*|[^,;]*Institute[^,;]*|"
+    r"[^,;]*School of Medicine|[^,;]*School of Public Health|Mayo Clinic|Cleveland Clinic|"
+    r"Memorial Sloan Kettering[^,;]*|MD Anderson[^,;]*|Massachusetts General Hospital|"
+    r"Brigham and Women's Hospital|Johns Hopkins[^,;]*|Fred Hutchinson[^,;]*|Dana-Farber[^,;]*|"
+    r"Broad Institute|Salk Institute|Scripps Research|Mount Sinai[^,;]*|Cedars-Sinai[^,;]*)\b",
+    re.IGNORECASE,
+)
+DEPT_PREFIX_RE = re.compile(
+    r"^(?:Department|Dept\.?|Division|Section|Program|Center|Centre|Unit|Laboratory|Lab|Office|Faculty)\s+of\s+[^,]+$",
+    re.IGNORECASE,
+)
 
 
 def _slug_work_id(pmcid: str, track: str) -> str:
@@ -43,29 +70,142 @@ def _clean_text(s: str) -> str:
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", str(s or ""))).split())
 
 
-def _parse_author_string(author_str: str, limit: int = 4) -> list[dict[str, Any]]:
-    raw = _clean_text(author_str).rstrip(".")
-    if not raw:
-        return []
-    out: list[dict[str, Any]] = []
-    for part in raw.split(","):
-        name = part.strip().rstrip(".")
+def _is_us_academic_aff(aff: str) -> bool:
+    txt = _clean_text(aff)
+    if not txt:
+        return False
+    return bool(US_GEO_RE.search(txt) and ACADEMIC_INST_RE.search(txt))
+
+
+def _extract_institution_name(aff: str) -> str:
+    txt = _clean_text(aff)
+    parts = [p.strip(" .;") for p in re.split(r"[,;]", txt) if p.strip(" .;")]
+    for part in parts:
+        if DEPT_PREFIX_RE.match(part):
+            continue
+        m = INST_CLAUSE_RE.search(part)
+        if m:
+            cand = re.sub(r"\s+\d{5}(?:-\d{4})?$", "", part).strip(" .;-")
+            if 4 <= len(cand) <= 120:
+                return cand
+    for part in parts:
+        if ACADEMIC_INST_RE.search(part) and not DEPT_PREFIX_RE.match(part):
+            cand = re.sub(r"\s+\d{5}(?:-\d{4})?$", "", part).strip(" .;-")
+            if 4 <= len(cand) <= 120:
+                return cand
+    return txt[:110].strip(" .;,")
+
+
+def _author_affs(author_obj: dict[str, Any]) -> list[str]:
+    details = (author_obj.get("authorAffiliationDetailsList") or {}).get("authorAffiliation") or []
+    out: list[str] = []
+    for item in details:
+        a = _clean_text(item.get("affiliation") or "")
+        if a:
+            out.append(a)
+    return out
+
+
+def _extract_us_academic_core_meta(
+    rec: dict[str, Any],
+    require_us_academic: bool = True,
+) -> dict[str, Any] | None:
+    """Verify lead/senior US academic authorship and extract ORCIDs, US institutions, and grant funders."""
+    top_aff = _clean_text(rec.get("affiliation") or "")
+    raw_authors = (rec.get("authorList") or {}).get("author") or []
+
+    first_affs = _author_affs(raw_authors[0]) if raw_authors else []
+    last_affs = _author_affs(raw_authors[-1]) if len(raw_authors) > 1 else []
+    lead_senior_affs = ([top_aff] if top_aff else []) + first_affs + last_affs
+
+    has_us_lead_or_senior = any(_is_us_academic_aff(a) for a in lead_senior_affs)
+    if require_us_academic and not has_us_lead_or_senior:
+        return None
+
+    # Collect up to 4 unique clean US institutions (prioritizing lead/senior affiliations)
+    all_us_affs = [a for a in lead_senior_affs if _is_us_academic_aff(a)]
+    if len(all_us_affs) < 4:
+        for au in raw_authors[1:-1]:
+            for a in _author_affs(au):
+                if _is_us_academic_aff(a):
+                    all_us_affs.append(a)
+                    if len(all_us_affs) >= 8:
+                        break
+            if len(all_us_affs) >= 8:
+                break
+
+    institutions: list[dict[str, Any]] = []
+    seen_insts: set[str] = set()
+    for a in all_us_affs:
+        iname = _extract_institution_name(a)
+        key = iname.lower()
+        if iname and key not in seen_insts:
+            seen_insts.add(key)
+            institutions.append({"name": iname, "ror": None})
+            if len(institutions) >= 4:
+                break
+
+    if require_us_academic and not institutions:
+        return None
+
+    # Extract up to 5 structured authors (first 4 + last/senior author if >4) with ORCIDs
+    n_auth = len(raw_authors)
+    if n_auth <= 5:
+        selected_indices = list(range(n_auth))
+    else:
+        selected_indices = [0, 1, 2, 3, n_auth - 1]
+
+    authors: list[dict[str, Any]] = []
+    for idx in selected_indices:
+        au = raw_authors[idx]
+        first_n = _clean_text(au.get("firstName") or "")
+        last_n = _clean_text(au.get("lastName") or "")
+        full_n = _clean_text(au.get("fullName") or "")
+        name = f"{first_n} {last_n}".strip() if (first_n and last_n) else full_n
         if not name or len(name) > 100:
             continue
-        out.append({"name": name, "orcid": None})
-        if len(out) >= limit:
-            break
-    return out
+        orcid = None
+        aid = au.get("authorId") or {}
+        if str(aid.get("type") or "").upper() == "ORCID":
+            m_orc = ORCID_RE.search(str(aid.get("value") or ""))
+            if m_orc:
+                orcid = m_orc.group(0)
+        if idx == 0:
+            pos = "first"
+        elif idx == n_auth - 1 and n_auth > 1:
+            pos = "last"
+        else:
+            pos = "middle"
+        authors.append({"name": name, "orcid": orcid, "position": pos})
+
+    # Extract up to 6 unique grant agencies
+    funders: list[str] = []
+    seen_funders: set[str] = set()
+    for gr in ((rec.get("grantsList") or {}).get("grant") or []):
+        agency = _clean_text(gr.get("agency") or "")
+        if agency and len(agency) <= 100 and agency.lower() not in seen_funders:
+            seen_funders.add(agency.lower())
+            funders.append(agency)
+            if len(funders) >= 6:
+                break
+
+    return {
+        "authors": authors,
+        "institutions": institutions,
+        "funders": funders,
+    }
 
 
 def _search_europe_pmc_paginated(
     query: str,
     max_results: int,
     sort: str = "",
+    result_type: str = "core",
 ) -> list[dict[str, Any]]:
     collected: list[dict[str, Any]] = []
     cursor = "*"
-    page_size = min(1000, max(50, max_results))
+    page_cap = 250 if result_type == "core" else 1000
+    page_size = min(page_cap, max(50, max_results))
     max_pages = max(1, (max_results + page_size - 1) // page_size + 2)
 
     for _ in range(max_pages):
@@ -74,14 +214,14 @@ def _search_europe_pmc_paginated(
         qparams: dict[str, str] = {
             "query": query,
             "format": "json",
-            "resultType": "lite",
+            "resultType": result_type,
             "pageSize": str(page_size),
             "cursorMark": cursor,
         }
         if sort:
             qparams["sort"] = sort
         url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/search?{urllib.parse.urlencode(qparams)}"
-        raw = _http_get(url, timeout=35, retries=2)
+        raw = _http_get(url, timeout=40, retries=2)
         data = json.loads(raw.decode("utf-8"))
         batch = list((data.get("resultList") or {}).get("result") or [])
         if not batch:
@@ -152,15 +292,15 @@ def _fetch_track_records(track: dict[str, Any], limit_per_track: int) -> tuple[d
         subqueries = [str(track["epmc_query"]).strip()]
 
     n_sub = len(subqueries)
-    base_quota = max(25, (limit_per_track + n_sub - 1) // n_sub)
+    base_quota = max(50, (limit_per_track + n_sub - 1) // n_sub)
     records: list[dict[str, Any]] = []
     for idx, sq in enumerate(subqueries):
         sort_val = "CITED desc" if idx == 0 else ""
-        # Over-fetch ~1.35x per subquery so after hygiene filtering and cross-track dedup we hit target quotas.
-        fetch_n = min(2000, max(100, int(base_quota * 1.35)))
+        # Over-fetch ~1.9x per subquery so strict lead/senior US academic filtering + cross-track dedup still meets quota.
+        fetch_n = min(1500, max(150, int(base_quota * 1.9)))
         try:
-            batch = _search_europe_pmc_paginated(sq, max_results=fetch_n, sort=sort_val)
-            print(f"  [{tid:16s}] subquery {idx + 1}/{n_sub} (sort={sort_val or 'default'}): fetched {len(batch)} raw rows", flush=True)
+            batch = _search_europe_pmc_paginated(sq, max_results=fetch_n, sort=sort_val, result_type="core")
+            print(f"  [{tid:16s}] subquery {idx + 1}/{n_sub} (sort={sort_val or 'default'}): fetched {len(batch)} core rows", flush=True)
             records.extend(batch)
         except Exception as exc:
             print(f"  [{tid:16s}] subquery {idx + 1}/{n_sub} failed: {exc}", flush=True)
@@ -173,6 +313,7 @@ def ingest_cohort(
     enrich_jats: bool = False,
     dry_run: bool = False,
     skip_openalex: bool = False,
+    allow_global: bool = False,
 ) -> list[dict[str, Any]]:
     tracks_data = json.loads((root / "catalog" / "tracks.json").read_text(encoding="utf-8"))
     tracks = [t for t in (tracks_data.get("tracks") or []) if str(t.get("epmc_query") or "").strip()]
@@ -180,7 +321,6 @@ def ingest_cohort(
 
     works_path = root / "catalog" / "works.json"
     existing_data = json.loads(works_path.read_text(encoding="utf-8")) if works_path.is_file() else {"works": []}
-    # Strict append-only immutability: preserve ALL existing works verbatim.
     preserved_works = list(existing_data.get("works") or [])
 
     seen_ids: set[str] = {str(w.get("id") or "") for w in preserved_works if w.get("id")}
@@ -190,10 +330,11 @@ def ingest_cohort(
     with concurrent.futures.ThreadPoolExecutor(max_workers=min(6, max(1, len(tracks)))) as ex:
         track_batches = list(ex.map(lambda tr: _fetch_track_records(tr, limit_per_track), tracks))
 
-    raw_candidates: list[tuple[dict[str, Any], dict[str, Any]]] = []
+    raw_candidates: list[tuple[dict[str, Any], dict[str, Any], dict[str, Any]]] = []
     for track, results in track_batches:
         tid = track["id"]
         added = 0
+        us_filtered_out = 0
         for rec in results:
             if added >= limit_per_track:
                 break
@@ -210,17 +351,18 @@ def ingest_cohort(
             if not WORK_ID_RE.fullmatch(wid) or wid in seen_ids:
                 continue
 
-            pub_type = str(rec.get("pubType") or "").lower()
-            if any(bad in pub_type for bad in ("retracted", "erratum", "published erratum", "corrigendum")):
-                continue
+            pub_type_raw = rec.get("pubType") or ((rec.get("pubTypeList") or {}).get("pubType") or [])
+            pub_type = " ".join(str(x) for x in pub_type_raw).lower() if isinstance(pub_type_raw, list) else str(pub_type_raw).lower()
+            if any(bad in pub_type for bad in ("retracted", "erratum", "published erratum", "corrigendum", "review")):
+                if "peer-review" not in pub_type:
+                    continue
 
             title = _clean_text(rec.get("title") or "")
             if not (10 <= len(title) <= 385) or NOISE_TITLE_RE.match(title):
                 continue
 
-            journal_title = _clean_text(
-                rec.get("journalTitle") or ((rec.get("journalInfo") or {}).get("journal") or {}).get("title") or ""
-            )
+            jinfo_j = (rec.get("journalInfo") or {}).get("journal") or {}
+            journal_title = _clean_text(rec.get("journalTitle") or jinfo_j.get("title") or "")
             if not (1 <= len(journal_title) <= 195):
                 continue
 
@@ -231,24 +373,31 @@ def ingest_cohort(
             if not (1995 <= pub_year <= 2026):
                 continue
 
+            core_meta = _extract_us_academic_core_meta(rec, require_us_academic=not allow_global)
+            if core_meta is None:
+                us_filtered_out += 1
+                continue
+
             seen_ids.add(wid)
             seen_pmcids.add(pmcid)
             seen_dois.add(ndoi)
-            raw_candidates.append((track, rec))
+            raw_candidates.append((track, rec, core_meta))
             added += 1
-        print(f"  [{tid:16s}] selected {added} new deduplicated works", flush=True)
+        print(
+            f"  [{tid:16s}] selected {added} verified US-academic works (filtered_non_us_lead={us_filtered_out})",
+            flush=True,
+        )
 
-    def _enrich_one(pair: tuple[dict[str, Any], dict[str, Any]]) -> dict[str, Any] | None:
-        track, rec = pair
+    def _enrich_one(triple: tuple[dict[str, Any], dict[str, Any], dict[str, Any]]) -> dict[str, Any] | None:
+        track, rec, core_meta = triple
         tid = track["id"]
         pmcid = str(rec.get("pmcid") or "").strip().upper()
         doi = str(rec.get("doi") or "").strip()
         title = _clean_text(rec.get("title") or "")
-        journal_title = _clean_text(
-            rec.get("journalTitle") or ((rec.get("journalInfo") or {}).get("journal") or {}).get("title") or ""
-        )
+        jinfo_j = (rec.get("journalInfo") or {}).get("journal") or {}
+        journal_title = _clean_text(rec.get("journalTitle") or jinfo_j.get("title") or "")
         issn = str(
-            rec.get("journalIssn") or ((rec.get("journalInfo") or {}).get("journal") or {}).get("issn") or ""
+            rec.get("journalIssn") or jinfo_j.get("issn") or jinfo_j.get("essn") or ""
         ).split(",")[0].strip()
         pub_year = int(str(rec.get("pubYear") or "").strip())
         cited_by = int(rec.get("citedByCount") or 0)
@@ -261,9 +410,9 @@ def ingest_cohort(
             "field": "",
             "cited_by_count": cited_by,
             "is_retracted": False,
-            "authors": _parse_author_string(str(rec.get("authorString") or ""), limit=4),
-            "institutions": [],
-            "funders": [],
+            "authors": core_meta["authors"],
+            "institutions": core_meta["institutions"],
+            "funders": core_meta["funders"],
         }
         if skip_openalex:
             oa_meta = fallback_meta
@@ -310,9 +459,9 @@ def ingest_cohort(
             "subfield": oa_meta.get("subfield") or (track.get("openalex_topic_hints") or [""])[0],
             "cited_by_count": max(cited_by, int(oa_meta.get("cited_by_count") or 0)),
             "is_retracted": False,
-            "authors": oa_meta.get("authors") or [],
-            "institutions": oa_meta.get("institutions") or [],
-            "funders": oa_meta.get("funders") or [],
+            "authors": oa_meta.get("authors") or core_meta["authors"],
+            "institutions": oa_meta.get("institutions") or core_meta["institutions"],
+            "funders": oa_meta.get("funders") or core_meta["funders"],
             "editors": jats_meta.get("editors") or [],
             "review_timeline": jats_meta.get("review_timeline"),
             "nct_ids": jats_meta.get("nct_ids") or [],
@@ -323,7 +472,7 @@ def ingest_cohort(
         return work_obj
 
     if skip_openalex and not enrich_jats:
-        new_epmc_works = [w for w in (_enrich_one(p) for p in raw_candidates) if w is not None]
+        new_epmc_works = [w for w in (_enrich_one(t) for t in raw_candidates) if w is not None]
     else:
         with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
             new_epmc_works = [w for w in ex.map(_enrich_one, raw_candidates) if w is not None]
@@ -339,20 +488,23 @@ def ingest_cohort(
         }
         works_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
+    orcid_works = sum(1 for w in new_epmc_works if any(a.get("orcid") for a in (w.get("authors") or [])))
+    funded_works = sum(1 for w in new_epmc_works if w.get("funders"))
     print(
-        f"Preserved {len(preserved_works)} existing works + appended {len(new_epmc_works)} new Europe PMC works "
-        f"(total={len(works)}, dry_run={dry_run})",
+        f"Preserved {len(preserved_works)} existing works + appended {len(new_epmc_works)} US-academic works "
+        f"(with_orcid={orcid_works}, with_funders={funded_works}, total={len(works)}, dry_run={dry_run})",
         flush=True,
     )
     return works
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Ingest stratified open-access works across all six tracks.")
+    parser = argparse.ArgumentParser(description="Ingest stratified US-academic open-access works across all six tracks.")
     parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent))
     parser.add_argument("--limit-per-track", type=int, default=8)
     parser.add_argument("--enrich-jats", action="store_true", help="Also download JATS XML to extract editors/NCTs")
-    parser.add_argument("--skip-openalex", action="store_true", help="Use fast Europe PMC metadata without OpenAlex per-DOI lookups")
+    parser.add_argument("--skip-openalex", action="store_true", help="Use fast Europe PMC core metadata without OpenAlex per-DOI lookups")
+    parser.add_argument("--allow-global", action="store_true", help="Allow non-US lead/senior authors instead of enforcing US academic authorship")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
 
@@ -362,6 +514,7 @@ def main(argv: list[str] | None = None) -> int:
         enrich_jats=args.enrich_jats,
         dry_run=args.dry_run,
         skip_openalex=args.skip_openalex,
+        allow_global=args.allow_global,
     )
     return 0
 

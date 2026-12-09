@@ -57,21 +57,24 @@ LEGAL_VENUE_KEYWORDS: tuple[str, ...] = (
     "bar journal",
 )
 CLOUDFLARE_REPO_FRAGMENTS: tuple[str, ...] = (
+    "openyls.law.yale.edu",
+    "elischolar.library.yale.edu",
+    "dash.harvard.edu",
     "scholarship.law.",
     "digitalcommons.",
+    "scholarlycommons.",
+    "repository.law.",
     "commons.stmarytx.edu",
     "repository.uchastings.edu",
     "repository.uclawsf.edu",
     "chicagounbound.uchicago.edu",
     "escholarship.org",
     "lawdigitalcommons.",
-    "scholarlycommons.law.",
     "ir.lawnet.fordham.edu",
     "via.library.depaul.edu",
     "lawecommons.luc.edu",
     "dsc.duq.edu",
     "insight.dickinsonlaw.psu.edu",
-    "repository.law.umich.edu",
     "open.mitchellhamline.edu",
 )
 
@@ -99,7 +102,7 @@ def _get_json(url: str, timeout: int = 8) -> dict[str, Any]:
 
 
 class _LimitedRedirect(urllib.request.HTTPRedirectHandler):
-    max_redirections = 3
+    max_redirections = 6
 
 
 _OPENER = urllib.request.build_opener(_LimitedRedirect)
@@ -154,22 +157,36 @@ def _extract_pdf_url_from_landing(landing_url: str) -> str:
     return ""
 
 
-def _verify_pdf_matches_author(pdf_url: str, author_surname: str) -> tuple[bool, str, int]:
-    """Download PDF (bounded) and confirm page 1 or 2 contains author_surname; return (ok, page1_snippet, page_count)."""
-    data, _ = _fetch_bounded(pdf_url, max_bytes=None, timeout=10)
+def _verify_pdf_matches_author(
+    pdf_url: str,
+    author_surname: str,
+    title: str = "",
+) -> tuple[bool, str, int]:
+    """Download PDF (bounded up to 9 MB) and confirm pages 1-3 or last page match author_surname or title words."""
+    data, _ = _fetch_bounded(pdf_url, max_bytes=9_000_000, timeout=18)
     if not data or data[:5] != b"%PDF-":
         return False, "", 0
     try:
         rd = PdfReader(io.BytesIO(data))
-        p1 = " ".join((rd.pages[0].extract_text() or "").split()) if rd.pages else ""
-        p2 = " ".join((rd.pages[1].extract_text() or "").split()) if len(rd.pages) > 1 else ""
-        comb = f"{p1} {p2}".lower()
-        return (author_surname.lower() in comb), p1[:240], len(rd.pages)
+        if not rd.pages:
+            return False, "", 0
+        sample_idxs = sorted({i for i in (0, 1, 2, len(rd.pages) - 1) if 0 <= i < len(rd.pages)})
+        texts = [" ".join((rd.pages[i].extract_text() or "").split()) for i in sample_idxs]
+        comb = " ".join(texts).lower()
+        if author_surname and author_surname.lower() in comb:
+            return True, texts[0][:240], len(rd.pages)
+        if title:
+            title_words = [w for w in re.findall(r"[a-z]{5,}", title.lower()) if w not in ("about", "under", "their", "which", "these", "those", "between", "through")]
+            early = " ".join(texts[:2]).lower()
+            hits = sum(1 for w in set(title_words) if w in early)
+            if hits >= min(3, max(1, len(set(title_words)))):
+                return True, texts[0][:240], len(rd.pages)
+        return False, texts[0][:240], len(rd.pages)
     except Exception:
         return False, "", 0
 
 
-def _resolve_oa_pdf(raw_url: str, author_surname: str = "") -> tuple[str, str]:
+def _resolve_oa_pdf(raw_url: str, author_surname: str = "", title: str = "") -> tuple[str, str]:
     """Resolve a candidate PDF URL to a CI-accessible HTTP 200 %PDF- URL (using Wayback playback if blocked)."""
     u = str(raw_url or "").strip()
     if not u:
@@ -183,19 +200,16 @@ def _resolve_oa_pdf(raw_url: str, author_surname: str = "") -> tuple[str, str]:
     if not needs_wb:
         ok, final_u = _probe_pdf_url(u, timeout=6)
         if ok and is_public_https_url(final_u):
-            if author_surname:
-                matched, _, _ = _verify_pdf_matches_author(final_u, author_surname)
+            if author_surname or title:
+                matched, _, _ = _verify_pdf_matches_author(final_u, author_surname, title=title)
                 if not matched:
                     return "", u
             return final_u, u
-        # Fallback to Wayback playback for non-Cloudflare .edu repository PDFs that block bots or moved.
-        if ".edu/" not in ul:
-            return "", u
     wb_probe = f"https://web.archive.org/web/2024id_/{u}"
-    ok_wb, final_wb = _probe_pdf_url(wb_probe, timeout=8)
+    ok_wb, final_wb = _probe_pdf_url(wb_probe, timeout=10)
     if ok_wb and "web.archive.org/web/" in final_wb and is_public_https_url(final_wb):
-        if author_surname:
-            matched, _, _ = _verify_pdf_matches_author(final_wb, author_surname)
+        if author_surname or title:
+            matched, _, _ = _verify_pdf_matches_author(final_wb, author_surname, title=title)
             if not matched:
                 return "", u
         return final_wb, u
@@ -555,7 +569,7 @@ def ingest_law_reviews(
                     cand_pdfs.append(lp)
             if not rec["oa_pdf_url"]:
                 for cp in cand_pdfs[:3]:
-                    oa_pdf, orig_pdf = _resolve_oa_pdf(cp, author_surname=surname)
+                    oa_pdf, orig_pdf = _resolve_oa_pdf(cp, author_surname=surname, title=rec.get("title", ""))
                     if oa_pdf:
                         rec["oa_pdf_url"] = oa_pdf
                         rec["original_pdf_url"] = orig_pdf
@@ -579,7 +593,7 @@ def ingest_law_reviews(
                     if probes_done >= probe_cap:
                         break
                     probes_done += 1
-                    oa_pdf, orig_pdf = _resolve_oa_pdf(cp, author_surname=surname)
+                    oa_pdf, orig_pdf = _resolve_oa_pdf(cp, author_surname=surname, title=cand.get("title", ""))
                     if oa_pdf:
                         break
                 rec = _build_work_record(
@@ -655,6 +669,48 @@ def ingest_law_reviews(
             appended.append(w)
 
         merged_all = existing_works + appended
+
+        # Backfill missing oa_pdf_url on existing unaudited law-reviews records that have a DOI
+        audits_dir = root / "audits"
+        completed_ids = {
+            d.name for d in audits_dir.iterdir() if d.is_dir() and (d / "manifest.json").is_file()
+        } if audits_dir.is_dir() else set()
+        backfill_targets = [
+            w
+            for w in existing_works
+            if w.get("track") == "law-reviews"
+            and not w.get("oa_pdf_url")
+            and w.get("doi")
+            and str(w.get("id") or "") not in completed_ids
+        ]
+
+        def _try_backfill(w: dict[str, Any]) -> tuple[dict[str, Any], str, str]:
+            rname = str(w.get("roster_author_name") or "")
+            toks = rname.split()
+            surname = toks[-2] if (len(toks) >= 2 and toks[-1].lower() in ("jr.", "jr", "iii", "ii", "iv")) else (toks[-1] if toks else "")
+            cands = _lookup_oa_pdf_candidates(str(w.get("doi") or ""))
+            for cp in cands[:2]:
+                oa_u, orig_u = _resolve_oa_pdf(cp, author_surname=surname, title=str(w.get("title") or ""))
+                if oa_u and is_public_https_url(oa_u):
+                    return w, oa_u, orig_u
+            return w, "", ""
+
+        backfilled = 0
+        if backfill_targets:
+            print(f"Probing archival OA PDF backfill for {len(backfill_targets)} unaudited law-reviews DOIs...", flush=True)
+            with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+                for w, oa_u, orig_u in ex.map(_try_backfill, backfill_targets):
+                    if oa_u:
+                        w["oa_pdf_url"] = oa_u
+                        w["original_pdf_url"] = orig_u
+                        role_w = str(w.get("author_role") or "")
+                        w["score"] = (
+                            97
+                            if role_w in ("federal_district_judge", "state_lower_judge")
+                            else (96 if role_w in ("sitting_judge", "politician") else 92)
+                        )
+                        backfilled += 1
+
         out_obj = {
             "schema": existing_data.get("schema", "academic-audit-works.v1"),
             "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -665,7 +721,8 @@ def ingest_law_reviews(
         total_lawr_pdf = sum(1 for w in merged_all if w.get("track") == "law-reviews" and w.get("oa_pdf_url"))
         print(
             f"Updated catalog/works.json: preserved {len(existing_works)} existing works + appended "
-            f"{len(appended)} new law-reviews works (law-reviews={total_lawr}, pdf_verified={total_lawr_pdf}, total={len(merged_all)}).",
+            f"{len(appended)} new law-reviews works + backfilled {backfilled} archival PDFs "
+            f"(law-reviews={total_lawr}, pdf_verified={total_lawr_pdf}, total={len(merged_all)}).",
             flush=True,
         )
     return ingested
