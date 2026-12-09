@@ -306,12 +306,22 @@ def _load_law_review_authors() -> list[dict[str, Any]]:
     return list(json.loads(path.read_text(encoding="utf-8")).get("authors") or [])
 
 
+def _role_matches(actual_role: str, requested_role: str) -> bool:
+    rf = requested_role.strip().lower()
+    if not rf:
+        return True
+    ar = str(actual_role or "").strip().lower()
+    if rf == "all_judges":
+        return ar in ("sitting_judge", "federal_district_judge", "state_lower_judge")
+    return ar == rf
+
+
 def _matches_filters(work: dict[str, Any], track: str = "", affiliation: str = "", role: str = "") -> bool:
     if track and str(work.get("track") or "").lower() != track.lower():
         return False
     if affiliation and str(work.get("political_affiliation") or "").lower() != affiliation.lower():
         return False
-    if role and str(work.get("author_role") or "").lower() != role.lower():
+    if role and not _role_matches(str(work.get("author_role") or ""), role):
         return False
     return True
 
@@ -334,16 +344,16 @@ def cmd_authors(args: argparse.Namespace) -> int:
     filtered = [
         a for a in authors
         if (not aff_f or str(a.get("political_affiliation") or "").lower() == aff_f)
-        and (not role_f or str(a.get("role") or "").lower() == role_f)
+        and _role_matches(str(a.get("role") or ""), role_f)
     ]
-    print(f"{'AUTHOR_ID':20s} | {'NAME':22s} | {'ROLE':13s} | {'AFFILIATION':12s} | {'<=2015':6s} | {'PDF':3s} | BASIS")
-    print("-" * 124)
+    print(f"{'AUTHOR_ID':20s} | {'NAME':22s} | {'ROLE':22s} | {'AFFILIATION':12s} | {'<=2015':6s} | {'PDF':3s} | BASIS")
+    print("-" * 132)
     for a in filtered:
         aid = str(a.get("author_id") or "")
         print(
-            f"{aid:20s} | {str(a.get('name') or '')[:22]:22s} | {str(a.get('role') or ''):13s} | "
+            f"{aid:20s} | {str(a.get('name') or '')[:22]:22s} | {str(a.get('role') or ''):22s} | "
             f"{str(a.get('political_affiliation') or ''):12s} | {by_author_total.get(aid, 0):6d} | "
-            f"{by_author_pdf.get(aid, 0):3d} | {str(a.get('affiliation_basis') or '')[:58]}"
+            f"{by_author_pdf.get(aid, 0):3d} | {str(a.get('affiliation_basis') or '')[:55]}"
         )
     aff_counts: dict[str, int] = {}
     role_counts: dict[str, int] = {}

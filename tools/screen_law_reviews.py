@@ -24,6 +24,7 @@ TOOLS_DIR = ROOT / "tools"
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
+from forensics.law_review_overlap import _max_contiguous_word_run, _ngram_containment  # noqa: E402
 from forensics.source_anchor import extract_pdf_pages_text, fetch_oa_pdf  # noqa: E402
 
 USER_AGENT = "academic-audit/1.0 (+https://github.com/ambientchiefbridge-cmd/academic-audit; mailto:academic-audit@users.noreply.github.com)"
@@ -31,6 +32,9 @@ WORD_RE = re.compile(r"[a-z0-9']+")
 LEGAL_CITE_NOISE_RE = re.compile(
     r"(?:\b\d+\s+(?:U\.S\.|S\.\s*Ct\.|F\.2d|F\.3d|F\.\s*Supp\.|U\.S\.C\.)\b|\bRestatement\b|\bFed\.\s*R\.\b)",
     re.IGNORECASE,
+)
+FOOTNOTE_ARTICLE_RE = re.compile(
+    r"([A-Z][A-Za-z.' -]{2,35}),\s+([A-Z][^,]{12,95}),\s+\d+\s+[A-Z][A-Za-z.&' ]{3,35}\s+L\.\s*(?:Rev|J)\.?\s+\d+\s*\((\d{4})\)"
 )
 
 
@@ -105,6 +109,38 @@ def _crossref_prior_check(phrase: str, target_year: int, target_surnames: set[st
     return hits
 
 
+def _role_matches(actual: str, requested: str) -> bool:
+    rf = requested.strip().lower()
+    if rf in ("", "all"):
+        return True
+    ar = str(actual or "").lower()
+    if rf == "lower_judges":
+        return ar in ("federal_district_judge", "state_lower_judge")
+    if rf in ("sitting_judge", "all_judges"):
+        return ar in ("sitting_judge", "federal_district_judge", "state_lower_judge")
+    return ar == rf
+
+
+def _extract_cited_prior_articles(pages: list[str], target_year: int) -> list[dict[str, Any]]:
+    """Extract cited pre-publication secondary law review articles from footnotes."""
+    seen: set[str] = set()
+    cited: list[dict[str, Any]] = []
+    for ptxt in pages:
+        for m in FOOTNOTE_ARTICLE_RE.finditer(ptxt):
+            auth, title, yr_s = m.group(1).strip(), m.group(2).strip(), m.group(3)
+            yr = int(yr_s)
+            if yr >= target_year or yr < 1965:
+                continue
+            key = f"{auth.lower()}|{yr}|{title[:30].lower()}"
+            if key in seen:
+                continue
+            seen.add(key)
+            cited.append({"author": auth, "title": title, "year": yr})
+            if len(cited) >= 12:
+                return cited
+    return cited
+
+
 def screen_law_reviews(
     root: Path,
     limit: int = 12,
@@ -119,7 +155,7 @@ def screen_law_reviews(
         and w.get("oa_pdf_url")
         and int(w.get("pub_year") or 9999) <= 2015
         and (affiliation == "all" or str(w.get("political_affiliation") or "").lower() == affiliation.lower())
-        and (role == "all" or str(w.get("author_role") or "").lower() == role.lower())
+        and _role_matches(str(w.get("author_role") or ""), role)
     ]
     selected = lawr[:limit]
 
@@ -167,6 +203,7 @@ def screen_law_reviews(
                 if hits:
                     cr_leads.append({"page": smp["page"], "excerpt": smp["text"][:160], "hits": hits})
 
+        cited_prior = _extract_cited_prior_articles(pages, int(w["pub_year"]))
         rec = {
             "work_id": wid,
             "author": w.get("roster_author_name"),
@@ -179,12 +216,13 @@ def screen_law_reviews(
             "sha256": sha,
             "page_count": len(pages),
             "unquoted_analytical_sentences": len(unquoted),
+            "cited_prior_law_review_articles": cited_prior,
             "crossref_prior_leads": cr_leads,
         }
         doc_summaries.append(rec)
         print(
-            f"SCREENED {wid:26s} | {str(w.get('political_affiliation')):12s} | {w.get('pub_year')} | "
-            f"pages={len(pages):3d} | unquoted_sents={len(unquoted):4d} | cr_leads={len(cr_leads)}",
+            f"SCREENED {wid:26s} | {str(w.get('political_affiliation')):12s} | {str(w.get('author_role')):22s} | {w.get('pub_year')} | "
+            f"pages={len(pages):3d} | unquoted={len(unquoted):4d} | cited_prior={len(cited_prior):2d} | cr_leads={len(cr_leads)}",
             flush=True,
         )
 
