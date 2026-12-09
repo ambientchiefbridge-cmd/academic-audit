@@ -126,6 +126,50 @@ def fetch_openalex_work(doi_or_id: str, cache_dir: Path, force_refresh: bool = F
     return data
 
 
+def reconstruct_openalex_abstract(inv_index: dict[str, list[int]] | None) -> str:
+    if not isinstance(inv_index, dict) or not inv_index:
+        return ""
+    pos_map: dict[int, str] = {}
+    for word, positions in inv_index.items():
+        for pos in positions:
+            pos_map[int(pos)] = str(word)
+    return " ".join(pos_map[i] for i in sorted(pos_map))
+
+
+def fetch_canonical_openalex_snapshot(
+    doi_or_id: str,
+    cache_dir: Path,
+    force_refresh: bool = False,
+) -> tuple[bytes, Path, str]:
+    """Build an immutable canonical OpenAlex JSON snapshot (excluding mutable citation counts) for stable CI SHA-256."""
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    safe = re.sub(r"[^A-Za-z0-9._-]+", "_", doi_or_id.strip())
+    dest = cache_dir / f"openalex_canonical_{safe}.json"
+    if dest.is_file() and not force_refresh:
+        raw = dest.read_bytes()
+        return raw, dest, sha256_bytes(raw)
+    oa = fetch_openalex_work(doi_or_id, cache_dir, force_refresh=force_refresh)
+    authors = [
+        {
+            "name": str((a.get("author") or {}).get("display_name") or "").strip(),
+            "orcid": str((a.get("author") or {}).get("orcid") or "").removeprefix("https://orcid.org/").strip() or None,
+        }
+        for a in (oa.get("authorships") or [])
+    ]
+    immutable = {
+        "schema": "openalex-immutable.v1",
+        "id": str(oa.get("id") or ""),
+        "doi": str(oa.get("doi") or ""),
+        "title": str(oa.get("title") or ""),
+        "publication_year": oa.get("publication_year"),
+        "authors": authors,
+        "abstract_text": reconstruct_openalex_abstract(oa.get("abstract_inverted_index")),
+    }
+    raw = (json.dumps(immutable, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
+    dest.write_bytes(raw)
+    return raw, dest, sha256_bytes(raw)
+
+
 def fetch_clinicaltrials_study(nct_id: str, cache_dir: Path, force_refresh: bool = False) -> dict[str, Any]:
     """Fetch ClinicalTrials.gov APIv2 study record and cache locally."""
     clean = nct_id.strip().upper()

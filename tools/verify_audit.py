@@ -22,9 +22,13 @@ from forensics.baseline_and_figures import (  # noqa: E402
     verify_baseline_table_carlisle,
     verify_subpanel_duplication,
 )
+from forensics.funding_and_coi import verify_undisclosed_coi  # noqa: E402
+from forensics.plagiarism_and_mills import verify_spinbot_plagiarism  # noqa: E402
 from forensics.reexecution_sandbox import run_reexecution_witness  # noqa: E402
+from forensics.regression_consistency import verify_regression_parameter  # noqa: E402
 from forensics.registry_diff import verify_trial_registry_alignment  # noqa: E402
 from forensics.source_anchor import (  # noqa: E402
+    fetch_canonical_openalex_snapshot,
     fetch_clinicaltrials_study,
     fetch_jats_xml,
     sha256_bytes,
@@ -107,6 +111,16 @@ def _load_canonical_source(
                 except Exception as exc:
                     errors.append(f"Gate A: failed fetching ClinicalTrials.gov JSON for {nct_id}: {exc}")
                     continue
+        elif kind == "openalex_canonical_json":
+            doi_or_id = str(entry.get("doi") or entry.get("openalex_id") or "").strip()
+            if not doi_or_id:
+                errors.append(f"Gate A: openalex_canonical_json source {sid!r} missing doi or openalex_id")
+                continue
+            try:
+                raw, _, _ = fetch_canonical_openalex_snapshot(doi_or_id, cache_dir, force_refresh=live_fetch)
+            except Exception as exc:
+                errors.append(f"Gate A: failed fetching OpenAlex canonical snapshot for {doi_or_id}: {exc}")
+                continue
         elif kind == "inline_fixture_xml":
             # Allowed for local unit tests only when live_fetch is False
             if live_fetch:
@@ -193,6 +207,47 @@ def _run_kernel_check(
                 box_b=tuple(params["box_b"]),
                 ssim_threshold=float(params.get("ssim_threshold", 0.82)),
                 min_inliers=int(params.get("min_inliers", 12)),
+            )
+        elif ctype == "regression_consistency":
+            res = verify_regression_parameter(**params)
+        elif ctype == "spinbot_plagiarism":
+            prior_sid = str(params.get("prior_source_id") or "")
+            if prior_sid not in sources:
+                return {}, errors + [f"Gate A: spinbot_plagiarism missing prior_source_id {prior_sid!r} in sources"]
+            prior_raw = sources[prior_sid]
+            prior_obj = json.loads(prior_raw.decode("utf-8"))
+            prior_passage = str(prior_obj.get("abstract_text") or "")
+            prior_pub_year = int(prior_obj.get("publication_year") or params.get("prior_pub_year") or 0)
+            target_passage = str((locator or {}).get("verbatim_quote") or "")
+            res = verify_spinbot_plagiarism(
+                target_passage=target_passage,
+                prior_passage=prior_passage,
+                target_pub_year=int(params["target_pub_year"]),
+                prior_pub_year=prior_pub_year,
+                shared_authors=list(params.get("shared_authors") or []),
+                documented_synonym_pairs=list(params.get("documented_synonym_pairs") or []),
+                retained_anchor_tokens=list(params.get("retained_anchor_tokens") or []),
+                first_person_appropriation_tokens=params.get("first_person_appropriation_tokens"),
+                min_synonym_pairs=int(params.get("min_synonym_pairs", 4)),
+                min_retained_anchors=int(params.get("min_retained_anchors", 4)),
+            )
+        elif ctype == "funding_coi":
+            target_sid = str((locator or {}).get("source_id") or params.get("target_source_id") or "")
+            if target_sid not in sources:
+                return {}, errors + [f"Gate A: funding_coi missing target source {target_sid!r}"]
+            comp_sid = str(params.get("comparator_source_id") or "")
+            comp_bytes = sources.get(comp_sid) if comp_sid else None
+            if comp_sid and comp_bytes is None:
+                return {}, errors + [f"Gate A: funding_coi missing comparator_source_id {comp_sid!r}"]
+            res = verify_undisclosed_coi(
+                target_xml_bytes=sources[target_sid],
+                claimed_no_coi_quote=str((locator or {}).get("verbatim_quote") or params.get("claimed_no_coi_quote") or ""),
+                check_mode=str(params.get("check_mode") or "intra_xml_industry_funder_omission"),
+                expected_fundref_id=str(params.get("expected_fundref_id") or ""),
+                industry_parent_terms=params.get("industry_parent_terms"),
+                comparator_xml_bytes=comp_bytes,
+                shared_orcid=str(params.get("shared_orcid") or ""),
+                comparator_coi_quote=str(params.get("comparator_coi_quote") or ""),
             )
         elif ctype == "reexecution_sandbox":
             if trusted_kernel_only:

@@ -5,10 +5,14 @@ from .baseline_and_figures import (
     verify_baseline_table_carlisle,
     verify_subpanel_duplication,
 )
+from .funding_and_coi import verify_undisclosed_coi
+from .plagiarism_and_mills import verify_spinbot_plagiarism
 from .reexecution_sandbox import run_reexecution_witness
+from .regression_consistency import verify_regression_parameter
 from .registry_diff import verify_trial_registry_alignment
 from .source_anchor import (
     extract_jats_editorial_metadata,
+    fetch_canonical_openalex_snapshot,
     fetch_clinicaltrials_study,
     fetch_europe_pmc_jats,
     fetch_jats_xml,
@@ -26,6 +30,7 @@ from .stat_consistency import (
 __all__ = [
     "check_bounded_moment_feasibility",
     "extract_jats_editorial_metadata",
+    "fetch_canonical_openalex_snapshot",
     "fetch_clinicaltrials_study",
     "fetch_europe_pmc_jats",
     "fetch_jats_xml",
@@ -37,6 +42,9 @@ __all__ = [
     "verify_grimmer",
     "verify_nhst",
     "verify_quote_anchor",
+    "verify_regression_parameter",
+    "verify_spinbot_plagiarism",
     "verify_subpanel_duplication",
     "verify_trial_registry_alignment",
+    "verify_undisclosed_coi",
 ]

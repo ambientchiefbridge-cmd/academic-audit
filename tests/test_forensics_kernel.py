@@ -20,7 +20,10 @@ from forensics.baseline_and_figures import (  # noqa: E402
     verify_baseline_table_carlisle,
     verify_subpanel_duplication,
 )
+from forensics.funding_and_coi import verify_undisclosed_coi  # noqa: E402
+from forensics.plagiarism_and_mills import verify_spinbot_plagiarism  # noqa: E402
 from forensics.reexecution_sandbox import run_reexecution_witness  # noqa: E402
+from forensics.regression_consistency import verify_regression_parameter  # noqa: E402
 from forensics.registry_diff import verify_trial_registry_alignment  # noqa: E402
 from forensics.source_anchor import extract_jats_editorial_metadata, verify_quote_anchor  # noqa: E402
 from forensics.sprite_feasibility import check_bounded_moment_feasibility  # noqa: E402
@@ -288,6 +291,82 @@ class TestForensicsKernel(unittest.TestCase):
             },
         )
         self.assertFalse(bad_ok)
+
+    def test_regression_consistency_ci_and_t_r2_impossibility(self) -> None:
+        # B=0.219 outside [1.93, 2.36] and T=16.4 contradicting R2=0.085 at N=350
+        bad = verify_regression_parameter(
+            beta=0.219, t_stat=16.4, df_resid=348, ci_low=1.93, ci_high=2.36, reported_r2=0.085, sample_n=350
+        )
+        self.assertEqual(bad["verdict_code"], "REGRESSION_CI_STAT_IMPOSSIBILITY")
+        kinds = {a["kind"] for a in bad["anomalies"]}
+        self.assertIn("point_estimate_outside_ci", kinds)
+        self.assertIn("t_stat_r2_contradiction", kinds)
+
+        # Clean OLS slope: B=0.25, SE=0.05, t=5.0, df=348, 95% CI [0.1517, 0.3483]
+        clean = verify_regression_parameter(
+            beta=0.25, t_stat=5.0, df_resid=348, se=0.05, ci_low=0.152, ci_high=0.348
+        )
+        self.assertEqual(clean["verdict_code"], "REPRODUCED_CLEAN")
+
+    def test_spinbot_plagiarism_alignment(self) -> None:
+        prior = (
+            "BLV users face inadequate image descriptions using screen readers. "
+            "We propose Revamp using customer reviews for interactive information retrieval on a reconstructed product page "
+            "to understand the visual appearance of a product. Evaluations with eight BLV users showed Revamp helped locate key information efficiently."
+        )
+        target = (
+            "Users face insufficient picture depictions utilizing screen perusers. "
+            "Redo relies on client surveys for intuitive data recovery on a rebuilt product page. "
+            "From our meeting, we distinguished ways for BLV clients to grasp the ocular exterior of an item. "
+            "An evaluation on eight BLV users tested whether Revamp helped locate key information efficiently."
+        )
+        res = verify_spinbot_plagiarism(
+            target_passage=target,
+            prior_passage=prior,
+            target_pub_year=2023,
+            prior_pub_year=2021,
+            shared_authors=[],
+            documented_synonym_pairs=[
+                ["screen readers", "screen perusers"],
+                ["inadequate image descriptions", "insufficient picture depictions"],
+                ["customer reviews", "client surveys"],
+                ["visual appearance of a product", "ocular exterior of an item"],
+            ],
+            retained_anchor_tokens=["BLV", "product page", "eight", "Revamp", "key information efficiently"],
+            first_person_appropriation_tokens=["From our meeting, we distinguished"],
+        )
+        self.assertEqual(res["verdict_code"], "DISGUISED_PLAGIARISM_SPINBOT")
+        self.assertEqual(len(res["first_person_appropriation_matches"]), 1)
+
+    def test_undisclosed_coi_intra_xml_and_comparator_orcid(self) -> None:
+        target_xml = b"""<article><front><article-meta>
+          <contrib-group><contrib contrib-type="author">
+            <contrib-id contrib-id-type="orcid">https://orcid.org/0000-0002-0336-311X</contrib-id>
+            <name><surname>Tester</surname><given-names>A</given-names></name>
+          </contrib></contrib-group>
+          <funding-group><award-group><funding-source><institution-wrap>
+            <institution-id institution-id-type="FundRef">http://dx.doi.org/10.13039/100019021</institution-id>
+            <institution>Foundation for a Smoke-Free World</institution>
+          </institution-wrap></funding-source><award-id>P-0062</award-id></award-group></funding-group>
+        </article-meta></front><body><p>Conflict of Interest: The authors declare no competing interests.</p></body></article>"""
+        comp_xml = b"""<article><front><article-meta>
+          <contrib-group><contrib contrib-type="author">
+            <contrib-id contrib-id-type="orcid">https://orcid.org/0000-0002-0336-311X</contrib-id>
+            <name><surname>Tester</surname><given-names>A</given-names></name>
+          </contrib></contrib-group>
+        </article-meta></front><body><p>Conflicts of Interest: Author had a service agreement with KAC funded by Global Action to End Smoking.</p></body></article>"""
+        res = verify_undisclosed_coi(
+            target_xml_bytes=target_xml,
+            claimed_no_coi_quote="The authors declare no competing interests.",
+            check_mode="intra_xml_industry_funder_omission",
+            expected_fundref_id="10.13039/100019021",
+            industry_parent_terms=["Philip Morris"],
+            comparator_xml_bytes=comp_xml,
+            shared_orcid="0000-0002-0336-311X",
+            comparator_coi_quote="Author had a service agreement with KAC funded by Global Action to End Smoking.",
+        )
+        self.assertEqual(res["verdict_code"], "UNDISCLOSED_FUNDING_OR_COI")
+        self.assertTrue(res["comparator_orcid_coi_verified"])
 
 
 if __name__ == "__main__":

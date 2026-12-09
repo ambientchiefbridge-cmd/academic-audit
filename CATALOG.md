@@ -1,6 +1,6 @@
 # Academic audit catalog
 
-Verified audits: 3 (2 confirmed findings, 1 clean controls) | Open cohort works in queue: 45
+Verified audits: 3 (2 confirmed findings, 1 clean controls) | Open cohort works in queue: 49
 
 ## Published machine-verified audits
 
@@ -22,6 +22,7 @@ Verified audits: 3 (2 confirmed findings, 1 clean controls) | Open cohort works 
 | `appl-pmc5976434` | `applied-econ` | 100 | `PMC5976434` | eLife | The MR-Base platform supports systematic causal inference across the human phenome. |
 | `appl-pmc6041728` | `applied-econ` | 100 | `PMC6041728` | BMJ | Reading Mendelian randomisation studies: a guide, glossary, and checklist for clinicians. |
 | `appl-pmc8482308` | `applied-econ` | 100 | `PMC8482308` | BMJ | A new framework for developing and evaluating complex interventions: update of Medical Research |
+| `appl-pmc10159831` | `applied-econ` | 95 | `PMC10159831` | Journal of Consumer Policy | The Potential Impact of E-cigarettes on the Life-Years Lost from Conventional Smoking in the Ru |
 | `clin-pmc9786338` | `clinical-trials` | 68 | `PMC9786338` | Pharmaceutics | PLGA-Based Nanomedicine: History of Advancement and Development in Clinical Applications of Mul |
 | `clin-pmc9307133` | `clinical-trials` | 58 | `PMC9307133` | Cochrane Database of Systematic Reviews | Intratympanic corticosteroids for sudden sensorineural hearing loss. |
 | `clin-pmc9040710` | `clinical-trials` | 57 | `PMC9040710` | Cochrane Database of Systematic Reviews | Negative pressure wound therapy for surgical wounds healing by primary closure. |
@@ -52,6 +53,9 @@ Verified audits: 3 (2 confirmed findings, 1 clean controls) | Open cohort works 
 | `prec-pmc7102627` | `preclinical-bio` | 100 | `PMC7102627` | Cell | SARS-CoV-2 Cell Entry Depends on ACE2 and TMPRSS2 and Is Blocked by a Clinically Proven Proteas |
 | `prec-pmc8238499` | `preclinical-bio` | 100 | `PMC8238499` | Cell | Integrated analysis of multimodal single-cell data. |
 | `prec-pmc8371605` | `preclinical-bio` | 100 | `PMC8371605` | Nature | Highly accurate protein structure prediction with AlphaFold. |
+| `psyc-pmc10376566` | `psych-behavior` | 95 | `PMC10376566` | Behavioral Sciences | A Study and Analysis of the Relationship between Visual-Auditory Logos and Consumer Behavior |
+| `psyc-pmc13422854` | `psych-behavior` | 95 | `PMC13422854` | PLoS ONE | Third- and concerned-party positions in moral dilemmas: Effect of empathy on ethical judgment |
+| `psyc-pmc9204207` | `psych-behavior` | 95 | `PMC9204207` | Frontiers in Psychology | Unlocking the Effect of Supervisor Incivility on Work Withdrawal Behavior: Conservation of Reso |
 | `psyc-pmc7159231` | `psych-behavior` | 69 | `PMC7159231` | PLoS ONE | Misophonia: Phenomenology, comorbidity and demographics in a large sample. |
 | `psyc-pmc7758199` | `psych-behavior` | 61 | `PMC7758199` | Frontiers in Psychology | The Big Three Health Behaviors and Mental Health and Well-Being Among Young Adults: A Cross-Sec |
 | `psyc-pmc6957166` | `psych-behavior` | 58 | `PMC6957166` | PLoS ONE | Technology anxiety and resistance to change behavioral study of a wearable cardiac warming syst |
