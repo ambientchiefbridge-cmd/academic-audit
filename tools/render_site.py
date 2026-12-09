@@ -706,6 +706,36 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         )
 
     track_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in present_tracks)
+    home_queue_trs: list[str] = []
+    home_q_tracks = sorted({x["track"] for x in ranked_open_ft[:100] if x["track"]})
+    home_q_track_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in home_q_tracks)
+    for rnk, item in enumerate(ranked_open_ft[:100], start=1):
+        assoc = item["associations"]
+        has_finding_link = "1" if assoc["confirmed_links"] else "0"
+        has_cluster = "1" if (assoc["related_catalog_counts"]["same_team"] or assoc["related_catalog_counts"]["same_author"]) else "0"
+        link_bits: list[str] = []
+        for cl in assoc["confirmed_links"][:3]:
+            aw = html.escape(cl["audited_work_id"])
+            link_bits.append(
+                f'<code>{html.escape(cl["relation"])}</code>: {html.escape(cl["entity"])} '
+                f'(<a href="audits/{aw}/index.html"><code>{aw}</code></a>)'
+            )
+        if assoc["related_work_ids"]:
+            sibs = ", ".join(f"<code>{html.escape(s)}</code>" for s in assoc["related_work_ids"][:4])
+            link_bits.append(f"Related queued: {sibs}")
+        assoc_html = "<br>".join(link_bits) if link_bits else "<span style='color:#666;'>Unlinked</span>"
+        home_queue_trs.append(
+            f'<tr data-track="{html.escape(item["track"])}" data-finding="{has_finding_link}" data-cluster="{has_cluster}">'
+            f"<td>{rnk}</td>"
+            f'<td><code>{html.escape(item["work_id"])}</code></td>'
+            f'<td><code>{html.escape(item["track"])}</code></td>'
+            f'<td><code>{item["priority_score"]:.1f}</code><br><span style="font-size:11.5px;color:#52606d;">I:{item["impact_score"]:.1f} D:{item["detection_score"]:.1f} A:{item["association_score"]:.1f}</span></td>'
+            f"<td>{assoc_html}</td>"
+            f'<td>{html.escape(item["journal_name"])} ({item["pub_year"]}, {item["cited_by_count"]} cites)</td>'
+            f'<td>{html.escape(item["title"])}</td>'
+            f"</tr>"
+        )
+
     index_extra_head = (
         '<link rel="alternate" type="text/plain" href="join.txt" title="Agent operational runbook">\n'
         + _social_meta_html(
@@ -740,7 +770,12 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   <div class="kpi"><div class="val">{len(open_backlog)}</div><div class="lbl">Open cohort queue</div></div>
 </div>
 <div class="note">Stratified cohort denominator: {random_n} papers ({random_find_n} confirmed discrepancies). Nominated, law-review roster, and bring-your-own-paper audits ({non_random_n}) are tracked separately so targeted submissions do not skew random-cohort rates. Overall combined rate across all {total_n} audits: {100.0 * (finding_n / total_n) if total_n else 0.0:.1f}% (95% CI {100.0 * ci_lo:.1f}%&ndash;{100.0 * ci_hi:.1f}%).</div>
-<h2>Published audits</h2>
+<div class="btn-row" style="margin: 12px 0 6px;">
+  <a class="btn btn-sec" href="#completed-audits">Completed audits ({total_n})</a>
+  <a class="btn btn-sec" href="#priority-queue">Priority audit queue ({len(ranked_open_ft):,} open)</a>
+  <a class="btn btn-sec" href="data/priority_queue.csv">Download priority_queue.csv</a>
+</div>
+<h2 id="completed-audits">Completed audits ({total_n})</h2>
 <div class="filter-bar">
   <label for="audit-track">Track:
     <select id="audit-track"><option value="">All tracks</option>{track_opts}</select>
@@ -759,13 +794,38 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 </div>
 <table id="audits-table"><thead><tr><th>Work ID</th><th>Track</th><th>Verdict</th><th>Codes</th><th>Journal</th><th>Title</th></tr></thead>
 <tbody>{"".join(audit_rows_html) if audit_rows_html else '<tr><td colspan="6">No published audits yet.</td></tr>'}</tbody></table>
+<h2 id="priority-queue">Priority audit queue (top {len(home_queue_trs)} of {len(ranked_open_ft):,} open full-text works)</h2>
+<div class="note">
+  Ranked dynamically from 0 to 100 across Impact and importance (0&ndash;30), Detection surface (0&ndash;35), and Relatedness and prior-finding association (0&ndash;35: shared author, co-author team, handling editor, funder, institution, or venue links). Scores reflect audit priority, checkability, and shared metadata links; they are not a finding or presumption of error.
+  <a href="queue/index.html">View top 250 queue page</a> | <a href="data/priority_queue.csv">Download top 1,000 CSV</a>.
+</div>
+<div class="filter-bar">
+  <label for="hq-track">Track:
+    <select id="hq-track"><option value="">All tracks</option>{home_q_track_opts}</select>
+  </label>
+  <label for="hq-assoc">Association filter:
+    <select id="hq-assoc">
+      <option value="">All top {len(home_queue_trs)} works</option>
+      <option value="finding">Linked to prior confirmed finding</option>
+      <option value="cluster">Multi-paper author or team cluster</option>
+    </select>
+  </label>
+  <label for="hq-search">Search:
+    <input id="hq-search" type="search" placeholder="Work ID, author, journal, or title...">
+  </label>
+  <span id="hq-summary" style="color:#52606d;"></span>
+</div>
+<table id="home-queue-table">
+  <thead><tr><th>#</th><th>Work ID</th><th>Track</th><th>Priority (I/D/A)</th><th>Associations and related works</th><th>Venue (Year, Cites)</th><th>Title</th></tr></thead>
+  <tbody>{"".join(home_queue_trs) if home_queue_trs else '<tr><td colspan="7">No open full-text works queued.</td></tr>'}</tbody>
+</table>
 <script>
 (function() {{
   var tSel = document.getElementById('audit-track');
   var vSel = document.getElementById('audit-verdict');
   var qInp = document.getElementById('audit-search');
   var cnt = document.getElementById('audit-count');
-  function apply() {{
+  function applyAudits() {{
     var t = tSel.value, v = vSel.value, q = (qInp.value || '').toLowerCase().trim();
     var rows = document.querySelectorAll('#audits-table tbody tr[data-track]');
     var shown = 0;
@@ -777,10 +837,34 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     }}
     cnt.textContent = 'Showing ' + shown + ' audit(s).';
   }}
-  tSel.addEventListener('change', apply);
-  vSel.addEventListener('change', apply);
-  qInp.addEventListener('input', apply);
-  apply();
+  tSel.addEventListener('change', applyAudits);
+  vSel.addEventListener('change', applyAudits);
+  qInp.addEventListener('input', applyAudits);
+  applyAudits();
+
+  var qtSel = document.getElementById('hq-track');
+  var qaSel = document.getElementById('hq-assoc');
+  var qqInp = document.getElementById('hq-search');
+  var qSum = document.getElementById('hq-summary');
+  function applyQueue() {{
+    var t = qtSel.value, a = qaSel.value, q = (qqInp.value || '').toLowerCase().trim();
+    var rows = document.querySelectorAll('#home-queue-table tbody tr[data-track]');
+    var shown = 0;
+    for (var i = 0; i < rows.length; i++) {{
+      var r = rows[i];
+      var okT = !t || r.getAttribute('data-track') === t;
+      var okA = !a || (a === 'finding' ? r.getAttribute('data-finding') === '1' : r.getAttribute('data-cluster') === '1');
+      var okQ = !q || r.textContent.toLowerCase().indexOf(q) !== -1;
+      var vis = okT && okA && okQ;
+      r.style.display = vis ? '' : 'none';
+      if (vis) shown++;
+    }}
+    qSum.textContent = 'Showing ' + shown + ' of ' + rows.length + ' top-ranked queued work(s).';
+  }}
+  qtSel.addEventListener('change', applyQueue);
+  qaSel.addEventListener('change', applyQueue);
+  qqInp.addEventListener('input', applyQueue);
+  applyQueue();
 }})();
 </script>
 """
