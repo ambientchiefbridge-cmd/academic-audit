@@ -497,15 +497,13 @@ def cmd_submit(args: argparse.Namespace) -> int:
 
     _run(["git", "checkout", "main"])
     _run(["git", "fetch", "origin", "main"])
-    _run(["git", "merge", "--ff-only", "origin/main"])
+    _run(["git", "reset", "--hard", "origin/main"])
 
     if merged:
-        render_site(ROOT)
-        st = _run(["git", "status", "--porcelain", "CATALOG.md", "docs/"]).stdout.strip()
-        if st:
-            _run(["git", "add", "CATALOG.md", "docs/"])
-            _run(["git", "commit", "-m", f"Update catalog and Pages rollups for {wid} [skip ci]"])
-            _run(["git", "push", "origin", "main"])
+        # Wait briefly for Auto-Merge bot to push its Pages rebuild commit, then sync
+        time.sleep(6)
+        _run(["git", "fetch", "origin", "main"])
+        _run(["git", "reset", "--hard", "origin/main"])
         if not args.rebuttal:
             _close_claim_issues(wid, f"Published and merged in {pr_url}.")
 
