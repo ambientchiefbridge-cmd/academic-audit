@@ -194,6 +194,7 @@ class TestSiteAndActorRollups(unittest.TestCase):
             render_site(tmp, min_actor_papers=5)
             index_html = (tmp / "docs" / "index.html").read_text(encoding="utf-8")
             self.assertIn('class="cta-mega"', index_html)
+            self.assertIn('class="dual-ledger"', index_html)
             self.assertIn('id="completed-audits"', index_html)
             self.assertIn('id="audits-table"', index_html)
             self.assertIn('id="priority-queue"', index_html)
