@@ -24,7 +24,8 @@ KNOWN_INDUSTRY_FUNDREF_PARENTS: dict[str, dict[str, Any]] = {
 
 NO_COI_RE = re.compile(
     r"\b(?:declare(?:s)?\s+no\s+(?:competing|conflict)|no\s+competing\s+(?:financial\s+)?interests|"
-    r"no\s+conflicts?\s+of\s+interest|nothing\s+to\s+disclose)\b",
+    r"no\s+conflicts?\s+of\s+interest|nothing\s+to\s+disclose|"
+    r"(?:conflicts?\s+of\s+interest|competing\s+interests?)\s*[:.]?\s*none\s+declared)\b",
     re.IGNORECASE,
 )
 ORCID_RE = re.compile(r"\b\d{4}-\d{4}-\d{4}-\d{3}[0-9X]\b")

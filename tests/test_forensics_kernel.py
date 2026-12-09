@@ -368,6 +368,60 @@ class TestForensicsKernel(unittest.TestCase):
         self.assertEqual(res["verdict_code"], "UNDISCLOSED_FUNDING_OR_COI")
         self.assertTrue(res["comparator_orcid_coi_verified"])
 
+    def test_pseudoreplication_ceiling_and_none_declared_coi(self) -> None:
+        pseudo = verify_contingency(
+            table=[[32037, 28132], [45896, 135364]],
+            stated_subject_n=4848,
+        )
+        self.assertEqual(pseudo["verdict_code"], "CONTINGENCY_MARGIN_IMPOSSIBILITY")
+        self.assertAlmostEqual(pseudo["chi2_stat_uncorrected"], 16114.11, places=1)
+        kinds = {a["kind"] for a in pseudo["anomalies"]}
+        self.assertIn("pseudoreplicated_table_exceeds_subject_n", kinds)
+        self.assertIn("chi2_exceeds_theoretical_subject_ceiling", kinds)
+
+        clean_subj = verify_contingency(
+            table=[[785, 546], [2183, 1334]],
+            stated_subject_n=4848,
+        )
+        self.assertEqual(clean_subj["verdict_code"], "REPRODUCED_CLEAN")
+
+        imp_den = verify_contingency(
+            table=[[60], [56], [26]],
+            reported_percentages=[
+                {
+                    "count": 60,
+                    "denominator": 142,
+                    "reported_pct": 41.2,
+                    "decimals": 1,
+                    "check_any_integer_denominator": True,
+                }
+            ],
+        )
+        self.assertEqual(imp_den["verdict_code"], "CONTINGENCY_MARGIN_IMPOSSIBILITY")
+        self.assertTrue(imp_den["anomalies"][0]["impossible_for_any_integer_denominator"])
+
+        target_xml = b"""<article><front><article-meta>
+          <contrib-group><contrib contrib-type="author">
+            <contrib-id contrib-id-type="orcid">https://orcid.org/0000-0001-7925-326X</contrib-id>
+            <name><surname>Tester</surname><given-names>J</given-names></name>
+          </contrib></contrib-group>
+        </article-meta></front><body><p>Conflicts of Interest: None declared.</p></body></article>"""
+        comp_xml = b"""<article><front><article-meta>
+          <contrib-group><contrib contrib-type="author">
+            <contrib-id contrib-id-type="orcid">https://orcid.org/0000-0001-7925-326X</contrib-id>
+            <name><surname>Tester</surname><given-names>J</given-names></name>
+          </contrib></contrib-group>
+        </article-meta></front><body><p>Conflicts of Interest: Author received funding from Facebook for evaluation.</p></body></article>"""
+        res_coi = verify_undisclosed_coi(
+            target_xml_bytes=target_xml,
+            claimed_no_coi_quote="Conflicts of Interest: None declared.",
+            check_mode="cross_paper_orcid_coi_contradiction",
+            comparator_xml_bytes=comp_xml,
+            shared_orcid="0000-0001-7925-326X",
+            comparator_coi_quote="Author received funding from Facebook for evaluation.",
+        )
+        self.assertEqual(res_coi["verdict_code"], "UNDISCLOSED_FUNDING_OR_COI")
+
 
 if __name__ == "__main__":
     unittest.main()

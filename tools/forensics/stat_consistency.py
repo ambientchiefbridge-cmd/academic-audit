@@ -305,8 +305,9 @@ def verify_contingency(
     p_operator: str = "=",
     p_decimals: int = 3,
     alpha: float = 0.05,
+    stated_subject_n: int | None = None,
 ) -> dict[str, Any]:
-    """Verify R x C table margin sums, percentage-to-integer feasibility, and exact Fisher/chi2 p-values."""
+    """Verify R x C table margin sums, percentage-to-integer feasibility, subject-N chi2 ceiling, and exact Fisher/chi2 p-values."""
     if not table or not all(len(row) == len(table[0]) for row in table):
         raise ValueError("table must be a non-empty rectangular integer matrix")
 
@@ -330,28 +331,38 @@ def verify_contingency(
         den = int(item["denominator"])
         pct_rep = float(item["reported_pct"])
         dec = int(item.get("decimals", 1))
+        check_any_den = bool(item.get("check_any_integer_denominator", False))
         if den <= 0:
             anomalies.append({"kind": "invalid_percentage_denominator", "item": item})
             continue
         exact_pct = (Decimal(num) * Decimal(100)) / Decimal(den)
         target_pct = _to_dec(pct_rep, dec)
         if target_pct not in _round_variants(exact_pct, dec):
-            anomalies.append(
-                {
-                    "kind": "percentage_mismatch",
-                    "count": num,
-                    "denominator": den,
-                    "reported_pct": pct_rep,
-                    "exact_pct": round(float(exact_pct), dec + 2),
-                }
-            )
+            anom: dict[str, Any] = {
+                "kind": "percentage_mismatch",
+                "count": num,
+                "denominator": den,
+                "reported_pct": pct_rep,
+                "exact_pct": round(float(exact_pct), dec + 2),
+            }
+            if check_any_den:
+                any_feasible = False
+                for cand_den in range(max(1, num), max(num * 100 + 5, 5000)):
+                    cand_pct = (Decimal(num) * Decimal(100)) / Decimal(cand_den)
+                    if target_pct in _round_variants(cand_pct, dec):
+                        any_feasible = True
+                        break
+                anom["impossible_for_any_integer_denominator"] = not any_feasible
+            anomalies.append(anom)
 
     p_variants: dict[str, float] = {}
+    chi2_uncorrected_stat: float | None = None
     p_mismatch = False
     decision_flip = False
     if len(table) >= 2 and len(table[0]) >= 2 and grand_total > 0:
         try:
-            _, p_no_yates, _, _ = stats.chi2_contingency(table, correction=False)
+            chi2_stat, p_no_yates, _, _ = stats.chi2_contingency(table, correction=False)
+            chi2_uncorrected_stat = float(chi2_stat)
             p_variants["chi2_uncorrected"] = round(float(p_no_yates), 8)
         except ValueError:
             pass
@@ -395,7 +406,36 @@ def verify_contingency(
                 }
             )
 
-    if any(a["kind"] in ("row_total_mismatch", "col_total_mismatch", "percentage_mismatch") for a in anomalies):
+    if stated_subject_n is not None and stated_subject_n > 0:
+        if grand_total > stated_subject_n:
+            anomalies.append(
+                {
+                    "kind": "pseudoreplicated_table_exceeds_subject_n",
+                    "grand_total": grand_total,
+                    "stated_subject_n": stated_subject_n,
+                    "inflation_ratio": round(grand_total / stated_subject_n, 4),
+                }
+            )
+        if chi2_uncorrected_stat is not None and chi2_uncorrected_stat > stated_subject_n + 1e-6:
+            anomalies.append(
+                {
+                    "kind": "chi2_exceeds_theoretical_subject_ceiling",
+                    "computed_chi2": round(chi2_uncorrected_stat, 4),
+                    "max_possible_subject_chi2": stated_subject_n,
+                }
+            )
+
+    if any(
+        a["kind"]
+        in (
+            "row_total_mismatch",
+            "col_total_mismatch",
+            "percentage_mismatch",
+            "pseudoreplicated_table_exceeds_subject_n",
+            "chi2_exceeds_theoretical_subject_ceiling",
+        )
+        for a in anomalies
+    ):
         verdict = "CONTINGENCY_MARGIN_IMPOSSIBILITY"
     elif decision_flip:
         verdict = "DECISION_P_MISMATCH"
@@ -409,6 +449,7 @@ def verify_contingency(
         "computed_row_totals": row_sums,
         "computed_col_totals": col_sums,
         "grand_total": grand_total,
+        "chi2_stat_uncorrected": round(chi2_uncorrected_stat, 4) if chi2_uncorrected_stat is not None else None,
         "p_variants": p_variants,
         "anomalies": anomalies,
         "feasible": not anomalies,
