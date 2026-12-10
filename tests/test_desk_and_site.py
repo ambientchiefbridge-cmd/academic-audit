@@ -346,8 +346,14 @@ class TestSiteAndActorRollups(unittest.TestCase):
                 wid = f"clin-done-{idx:03d}"
                 ad = tmp / "audits" / wid
                 ad.mkdir(parents=True, exist_ok=True)
-                verdict = "FINDING_CONFIRMED" if idx % 2 == 0 else "REPRODUCED_CLEAN"
-                code = "DECISION_P_MISMATCH" if idx % 2 == 0 else "REPRODUCED_CLEAN"
+                if idx % 6 == 0:
+                    verdict, code = "FINDING_CONFIRMED", "UNDISCLOSED_FUNDING_OR_COI"
+                elif idx % 6 == 2:
+                    verdict, code = "FINDING_CONFIRMED", "REGISTERED_ENDPOINT_DIVERGENCE"
+                elif idx % 2 == 0:
+                    verdict, code = "FINDING_CONFIRMED", "DECISION_P_MISMATCH"
+                else:
+                    verdict, code = "REPRODUCED_CLEAN", "REPRODUCED_CLEAN"
                 work_meta = {
                     "title": f"Completed audit paper {idx}",
                     "doi": f"10.1000/done.{idx}",
@@ -391,6 +397,7 @@ class TestSiteAndActorRollups(unittest.TestCase):
             render_site(tmp, min_actor_papers=5)
             home_html = (tmp / "docs" / "index.html").read_text(encoding="utf-8")
             audits_page = (tmp / "docs" / "audits" / "index.html").read_text(encoding="utf-8")
+            methods_page = (tmp / "docs" / "methods" / "index.html").read_text(encoding="utf-8")
 
             m_left = re.search(r'<table id="audits-table"[^>]*>.*?<tbody>(.*?)</tbody>', home_html, re.S)
             m_right = re.search(r'<table id="home-queue-table"[^>]*>.*?<tbody>(.*?)</tbody>', home_html, re.S)
@@ -399,17 +406,35 @@ class TestSiteAndActorRollups(unittest.TestCase):
             self.assertIsNotNone(m_right)
             self.assertIsNotNone(m_all)
 
-            left_rows = re.findall(r'<tr data-track="', m_left.group(1))
+            left_tr_tags = re.findall(r'<tr data-track="[^>]+>', m_left.group(1))
+            left_visible = [t for t in left_tr_tags if 'display:none' not in t]
+            left_hidden = [t for t in left_tr_tags if 'display:none' in t]
             right_rows = re.findall(r'<tr data-work-id="', m_right.group(1))
-            all_rows = re.findall(r'<tr data-track="', m_all.group(1))
-            self.assertEqual(len(left_rows), 25)
+            all_tr_tags = re.findall(r'<tr data-track="[^>]+>', m_all.group(1))
+            all_visible = [t for t in all_tr_tags if 'display:none' not in t]
+
+            self.assertEqual(len(left_visible), 25)
+            self.assertEqual(len(left_hidden), 5)
             self.assertEqual(len(right_rows), 25)
-            self.assertEqual(len(all_rows), 30)
+            self.assertEqual(len(all_visible), 30)
             self.assertIn("Showing 25 of 30 completed audits.", home_html)
             self.assertIn("Showing 25 of 30 open papers with full text.", home_html)
             self.assertIn('href="audits/index.html"', home_html)
             self.assertIn('href="clin-done-029/index.html"', audits_page)
             self.assertNotIn('href="audits/clin-done-029/index.html"', audits_page)
+
+            # Discrepancy-kind & category filter controls on both homepage and /audits/
+            for page_html in (home_html, audits_page):
+                self.assertIn('<optgroup label="Discrepancy category">', page_html)
+                self.assertIn('<optgroup label="Specific discrepancy kind">', page_html)
+                self.assertIn('value="family:coi"', page_html)
+                self.assertIn('value="code:UNDISCLOSED_FUNDING_OR_COI"', page_html)
+                self.assertIn('value="code:DECISION_P_MISMATCH"', page_html)
+                self.assertIn('value="code:REGISTERED_ENDPOINT_DIVERGENCE"', page_html)
+                self.assertIn('class="finding-chip"', page_html)
+                self.assertIn('data-finding-codes="UNDISCLOSED_FUNDING_OR_COI"', page_html)
+            self.assertIn("URLSearchParams", audits_page)
+            self.assertIn("../audits/index.html?kind=DECISION_P_MISMATCH", methods_page)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 

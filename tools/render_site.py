@@ -14,6 +14,7 @@ from pathlib import Path
 from statistics import median
 import sys
 from typing import Any
+import urllib.parse
 
 PAGES_BASE_URL = "https://academicaudit.site"
 REPO_URL = "https://github.com/ambientchiefbridge-cmd/academic-audit"
@@ -47,6 +48,80 @@ VERDICT_CODE_LABELS: dict[str, str] = {
     "DUPLICATE_IMAGE_REGION_DETECTED": "duplicated image region detected",
     "PRIMARY_DATA_REANALYSIS_MISMATCH": "open dataset reanalysis disagrees with text",
     "REPRODUCED_CLEAN": "reproduced clean against source checks",
+}
+
+FAMILY_LABELS: list[tuple[str, str]] = [
+    ("statistical", "Statistical & table arithmetic"),
+    ("design", "Trial registry, fragility & reanalysis"),
+    ("fabrication", "Synthetic data & figure duplication"),
+    ("coi", "Undisclosed funding or COI"),
+    ("attribution", "Plagiarism & citation integrity"),
+]
+
+VERDICT_CODE_FAMILY: dict[str, str] = {
+    "CONTINGENCY_MARGIN_IMPOSSIBILITY": "statistical",
+    "REGRESSION_CI_STAT_IMPOSSIBILITY": "statistical",
+    "DECISION_P_MISMATCH": "statistical",
+    "MINOR_NHST_DRIFT": "statistical",
+    "ARITHMETIC_IMPOSSIBILITY": "statistical",
+    "BOUNDED_DISTRIBUTION_INFEASIBLE": "statistical",
+    "DF_SAMPLE_SIZE_MISMATCH": "statistical",
+    "CORRELATION_MATRIX_OR_OLS_IMPOSSIBILITY": "statistical",
+    "PLOT_GEOMETRY_STAT_MISMATCH": "statistical",
+    "SAMPLE_SIZE_ARITHMETIC_MISMATCH": "statistical",
+    "SUMMARY_EFFECT_REPRODUCTION_MISMATCH": "statistical",
+    "REGISTERED_ENDPOINT_DIVERGENCE": "design",
+    "EVIDENTIAL_FRAGILITY_ANOMALY": "design",
+    "UNDECLARED_SUBSET_DEPENDENCE": "design",
+    "PREPROCESSING_DATA_LEAKAGE": "design",
+    "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY": "design",
+    "PRIMARY_DATA_REANALYSIS_MISMATCH": "design",
+    "SYNTHETIC_DATA_DISPERSION_ANOMALY": "fabrication",
+    "SUBPANEL_DUPLICATION_MATCH": "fabrication",
+    "DUPLICATE_IMAGE_REGION_DETECTED": "fabrication",
+    "BASELINE_DISTRIBUTION_ANOMALY": "fabrication",
+    "SPREADSHEET_OR_MICRODATA_TAMPER_ANOMALY": "fabrication",
+    "PORTFOLIO_DATA_OR_FIGURE_REUSE_ANOMALY": "fabrication",
+    "UNDISCLOSED_FUNDING_OR_COI": "coi",
+    "DISGUISED_PLAGIARISM_SPINBOT": "attribution",
+    "UNATTRIBUTED_VERBATIM_OVERLAP": "attribution",
+    "PHANTOM_OR_MISMATCHED_CITATION": "attribution",
+    "UNDISCLOSED_RETRACTED_CITATION_DEPENDENCY": "attribution",
+    "CITATION_SEQUENCE_PARAPHRASE_OVERLAP": "attribution",
+    "TABLE_SKELETON_TEMPLATE_CLONE": "attribution",
+}
+
+VERDICT_FILTER_LABELS: dict[str, str] = {
+    "CONTINGENCY_MARGIN_IMPOSSIBILITY": "Table counts or percentages mismatch",
+    "REGRESSION_CI_STAT_IMPOSSIBILITY": "Regression CI or SE contradiction",
+    "MINOR_NHST_DRIFT": "Reported p-value numerical drift",
+    "DECISION_P_MISMATCH": "Decision-flipping p-value mismatch",
+    "ARITHMETIC_IMPOSSIBILITY": "Impossible mean or SD (GRIM/GRIMMER)",
+    "BOUNDED_DISTRIBUTION_INFEASIBLE": "Bounded scale distribution infeasible (SPRITE)",
+    "DF_SAMPLE_SIZE_MISMATCH": "Degrees-of-freedom vs sample-size mismatch",
+    "SAMPLE_SIZE_ARITHMETIC_MISMATCH": "Sample-size internal arithmetic mismatch",
+    "SUMMARY_EFFECT_REPRODUCTION_MISMATCH": "Meta-analysis pooled effect mismatch",
+    "REGISTERED_ENDPOINT_DIVERGENCE": "Trial registry or timeline divergence",
+    "UNDISCLOSED_FUNDING_OR_COI": "Undisclosed funding or conflict of interest",
+    "SYNTHETIC_DATA_DISPERSION_ANOMALY": "Cloned summary tuples or dispersion anomaly",
+    "EVIDENTIAL_FRAGILITY_ANOMALY": "Evidential fragility or p-curve anomaly",
+    "PHANTOM_OR_MISMATCHED_CITATION": "Mismatched or phantom citation DOI",
+    "DISGUISED_PLAGIARISM_SPINBOT": "Disguised or paraphrased text overlap",
+    "UNATTRIBUTED_VERBATIM_OVERLAP": "Unattributed verbatim text overlap",
+    "BASELINE_DISTRIBUTION_ANOMALY": "Baseline randomization distribution anomaly",
+    "SUBPANEL_DUPLICATION_MATCH": "Duplicated figure sub-panel",
+    "DUPLICATE_IMAGE_REGION_DETECTED": "Duplicated image region",
+    "UNDECLARED_SUBSET_DEPENDENCE": "Undeclared subset dependence on reanalysis",
+    "PREPROCESSING_DATA_LEAKAGE": "Preprocessing or test-fold data leakage",
+    "PRIMARY_DATA_REANALYSIS_MISMATCH": "Open dataset reanalysis mismatch",
+    "SPREADSHEET_OR_MICRODATA_TAMPER_ANOMALY": "Spreadsheet XML or microdata tamper anomaly",
+    "CORRELATION_MATRIX_OR_OLS_IMPOSSIBILITY": "Non-PSD correlation matrix or OLS mismatch",
+    "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY": "Supplement denominator or suppression anomaly",
+    "PORTFOLIO_DATA_OR_FIGURE_REUSE_ANOMALY": "Cross-paper data or figure reuse",
+    "PLOT_GEOMETRY_STAT_MISMATCH": "Plot geometry or SD/SEM mismatch",
+    "UNDISCLOSED_RETRACTED_CITATION_DEPENDENCY": "Undisclosed retracted citation dependency",
+    "CITATION_SEQUENCE_PARAPHRASE_OVERLAP": "Citation-sequence paraphrase overlap",
+    "TABLE_SKELETON_TEMPLATE_CLONE": "Table-skeleton template clone",
 }
 
 TOOLS_DIR = Path(__file__).resolve().parent
@@ -380,7 +455,10 @@ a.entry-title:hover {{ color: var(--link); text-decoration: underline; }}
 .entry-summary {{ font: 400 13.8px/1.48 var(--serif); color: var(--ink); margin-top: 5px; }}
 .entry-summary p {{ margin: 0 0 4px; }}
 .entry-summary p:last-child {{ margin-bottom: 0; }}
-.entry-finding {{ font: 11.5px/1.35 var(--mono); color: var(--muted); margin-top: 4px; }}
+.entry-finding {{ font: 11.5px/1.35 var(--mono); color: var(--muted); margin-top: 5px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }}
+.finding-chip {{ font: 11px/1.25 var(--mono); color: var(--ink); background: var(--paper-tint); border: 1px solid var(--rule); padding: 2px 6px; cursor: pointer; text-align: left; }}
+.finding-chip:hover {{ border-color: var(--ink); background: var(--paper); }}
+.finding-chip.is-active {{ border-color: var(--crimson); color: var(--crimson); background: var(--paper); }}
 .entry-meta {{ font: 11.5px/1.35 var(--mono); color: var(--muted); margin-top: 3px; word-break: break-word; }}
 .entry-assoc {{ font-size: 13px; line-height: 1.4; color: var(--crimson); margin-top: 4px; }}
 .entry-assoc a {{ color: var(--link); font-family: var(--mono); font-size: 12px; }}
@@ -2285,7 +2363,13 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         "forensic check on my local manuscript without uploading anything: [paste local file path]"
     )
 
-    def _build_audit_row_html(r: dict[str, Any], href_prefix: str) -> str:
+    def _verdict_short_label(code: str) -> str:
+        return VERDICT_FILTER_LABELS.get(
+            code,
+            VERDICT_CODE_LABELS.get(code, code.lower().replace("_", " ")).capitalize(),
+        )
+
+    def _build_audit_row_html(r: dict[str, Any], href_prefix: str, hidden: bool = False) -> str:
         wid = html.escape(r["work_id"])
         trk = html.escape(r["track"])
         verd = html.escape(r["effective_verdict"])
@@ -2294,37 +2378,78 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         status_lbl = "DISCREPANCY" if is_finding else "CLEAN"
         yr_s = f" ({r['pub_year']})" if r.get("pub_year") else ""
         raw_codes = list(r["verdict_codes"])
-        display_codes = [c for c in raw_codes if c != "REPRODUCED_CLEAN"] if is_finding else raw_codes
-        if not display_codes:
-            display_codes = raw_codes
-        finding_text = "; ".join(
-            VERDICT_CODE_LABELS.get(c, c.lower().replace("_", " ")) for c in display_codes
-        )
+        active_finding_codes = [c for c in raw_codes if c and c != "REPRODUCED_CLEAN"] if is_finding else []
+        active_families = sorted({VERDICT_CODE_FAMILY.get(c, "statistical") for c in active_finding_codes})
+        if active_finding_codes:
+            finding_inner = "".join(
+                f'<button type="button" class="finding-chip" data-pick-filter="code:{html.escape(c)}" '
+                f'title="Filter audits by this discrepancy kind">{html.escape(_verdict_short_label(c))}</button>'
+                for c in active_finding_codes
+            )
+        else:
+            finding_inner = html.escape(VERDICT_CODE_LABELS["REPRODUCED_CLEAN"])
         summary_lines = [ln.strip() for ln in str(r.get("plain_summary") or "").splitlines() if ln.strip()]
         summary_html = "".join(f"<p>{html.escape(ln)}</p>" for ln in summary_lines)
         codes_attr = html.escape(" ".join(raw_codes).lower())
+        fcodes_attr = html.escape(" ".join(active_finding_codes))
+        fams_attr = html.escape(" ".join(active_families))
         href = f"{href_prefix}{wid}/index.html"
+        hide_attr = ' style="display:none;"' if hidden else ""
         return (
-            f'<tr data-track="{trk}" data-verdict="{verd}" data-codes="{codes_attr}">'
+            f'<tr data-track="{trk}" data-verdict="{verd}" data-codes="{codes_attr}" '
+            f'data-finding-codes="{fcodes_attr}" data-families="{fams_attr}"{hide_attr}>'
             f'<td><span class="status-mark {status_cls}">{status_lbl}</span>'
             f'<a class="mono-id" href="{href}">{wid}</a>'
             f'<div class="entry-track">{trk}</div></td>'
             f'<td><a class="entry-title" href="{href}">{html.escape(r["title"])}</a>'
             f'<div class="entry-venue"><em>{html.escape(r["journal_name"])}</em>{yr_s}</div>'
             f'<div class="entry-summary">{summary_html}</div>'
-            f'<div class="entry-finding">{html.escape(finding_text)}</div></td>'
+            f'<div class="entry-finding">{finding_inner}</div></td>'
             f"</tr>"
         )
 
     present_tracks = sorted({r["track"] for r in records if r["track"]})
     all_track_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in present_tracks)
-    all_audit_rows_html = [_build_audit_row_html(r, "") for r in records]
+    all_audit_rows_html = [_build_audit_row_html(r, "", hidden=False) for r in records]
+
+    # Build discrepancy-category and specific-discrepancy-kind dropdown options across all completed audits
+    code_counts: dict[str, int] = defaultdict(int)
+    family_counts: dict[str, int] = defaultdict(int)
+    for r in records:
+        if r["effective_verdict"] != "FINDING_CONFIRMED":
+            continue
+        fcodes = [c for c in r["verdict_codes"] if c and c != "REPRODUCED_CLEAN"]
+        for c in set(fcodes):
+            code_counts[c] += 1
+        for fam in {VERDICT_CODE_FAMILY.get(c, "statistical") for c in fcodes}:
+            family_counts[fam] += 1
+
+    fam_opt_parts = [
+        f'<option value="family:{html.escape(fk)}">{html.escape(flbl)} ({family_counts[fk]})</option>'
+        for fk, flbl in FAMILY_LABELS
+        if family_counts.get(fk, 0) > 0
+    ]
+    code_opt_parts = [
+        f'<option value="code:{html.escape(code)}">{html.escape(_verdict_short_label(code))} ({cnt})</option>'
+        for code, cnt in sorted(code_counts.items(), key=lambda kv: (-kv[1], _verdict_short_label(kv[0])))
+    ]
+    verdict_filter_options_html = (
+        f'<option value="">All findings &amp; controls ({total_n})</option>'
+        f'<optgroup label="Overall verdict">'
+        f'<option value="FINDING_CONFIRMED">Any discrepancy confirmed ({finding_n})</option>'
+        f'<option value="REPRODUCED_CLEAN">Clean control - zero discrepancies ({clean_n})</option>'
+        f'</optgroup>'
+        + (f'<optgroup label="Discrepancy category">{"".join(fam_opt_parts)}</optgroup>' if fam_opt_parts else "")
+        + (f'<optgroup label="Specific discrepancy kind">{"".join(code_opt_parts)}</optgroup>' if code_opt_parts else "")
+    )
 
     home_audit_limit = 25
-    home_audit_items = records[:home_audit_limit]
-    home_audit_rows_html = [_build_audit_row_html(r, "audits/") for r in home_audit_items]
-    home_audit_tracks = sorted({r["track"] for r in home_audit_items if r["track"]})
-    track_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in home_audit_tracks)
+    home_audit_visible_n = min(home_audit_limit, len(records))
+    home_audit_rows_html = [
+        _build_audit_row_html(r, "audits/", hidden=(idx >= home_audit_limit))
+        for idx, r in enumerate(records)
+    ]
+    track_opts = all_track_opts
     home_queue_limit = 25
     home_queue_items = ranked_open_ft[:home_queue_limit]
     home_queue_trs: list[str] = []
@@ -2558,24 +2683,20 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     <div class="col-head">
       <h2 id="completed-audits">Completed audits ({total_n})</h2>
     </div>
-    <p class="col-note">The {len(home_audit_rows_html)} most recent completed audits. Our base-branch Python kernel re-executes every check from raw public sources before a pull request can merge.</p>
+    <p class="col-note">Up to {home_audit_limit} completed audits shown below, filterable by discrepancy kind or track across all {total_n:,} verified audits. Our base-branch Python kernel re-executes every check from raw public sources before a pull request can merge.</p>
     <div class="index-filters">
       <select id="audit-track" aria-label="Filter completed audits by track"><option value="">All tracks</option>{track_opts}</select>
-      <select id="audit-verdict" aria-label="Filter completed audits by verdict">
-        <option value="">All verdicts</option>
-        <option value="FINDING_CONFIRMED">Discrepancy confirmed</option>
-        <option value="REPRODUCED_CLEAN">Clean control</option>
-      </select>
-      <input id="audit-search" type="search" placeholder="Search papers or verdict codes...">
+      <select id="audit-verdict" aria-label="Filter completed audits by discrepancy kind or verdict">{verdict_filter_options_html}</select>
+      <input id="audit-search" type="search" placeholder="Search papers or discrepancy kinds...">
       <span id="audit-count" class="index-count"></span>
     </div>
     <table id="audits-table" class="docket">
       <thead><tr><th style="width:136px;">Audit ID</th><th>Paper and finding</th></tr></thead>
       <tbody>{"".join(home_audit_rows_html) if home_audit_rows_html else '<tr><td colspan="2">No published audits yet.</td></tr>'}</tbody>
     </table>
-    <p class="col-foot">Showing {len(home_audit_rows_html)} of {total_n:,} completed audits.</p>
+    <p id="home-audit-foot" class="col-foot">Showing {home_audit_visible_n} of {total_n:,} completed audits.</p>
     <div class="btn-row">
-      <a class="btn btn-sec" href="audits/index.html">Browse all {total_n:,} audits</a>
+      <a id="home-browse-audits-btn" class="btn btn-sec" href="audits/index.html">Browse all {total_n:,} audits</a>
       <a class="btn btn-sec" href="data/audits.jsonl">Download audits.jsonl</a>
     </div>
   </section>
@@ -2617,18 +2738,66 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   var vSel = document.getElementById('audit-verdict');
   var qInp = document.getElementById('audit-search');
   var cnt = document.getElementById('audit-count');
+  var foot = document.getElementById('home-audit-foot');
+  var browseBtn = document.getElementById('home-browse-audits-btn');
+  var auditsTable = document.getElementById('audits-table');
+  var HOME_AUDIT_LIMIT = {home_audit_limit};
+  function matchesVerdictFilter(row, val) {{
+    if (!val) return true;
+    if (val === 'FINDING_CONFIRMED' || val === 'REPRODUCED_CLEAN') return row.getAttribute('data-verdict') === val;
+    if (val.indexOf('family:') === 0) return (' ' + (row.getAttribute('data-families') || '') + ' ').indexOf(' ' + val.slice(7) + ' ') !== -1;
+    if (val.indexOf('code:') === 0) return (' ' + (row.getAttribute('data-finding-codes') || '') + ' ').indexOf(' ' + val.slice(5) + ' ') !== -1;
+    return row.getAttribute('data-verdict') === val;
+  }}
   function applyAudits() {{
     var t = tSel.value, v = vSel.value, q = (qInp.value || '').toLowerCase().trim();
     var rows = document.querySelectorAll('#audits-table tbody tr[data-track]');
-    var shown = 0;
+    var matched = 0, shown = 0;
     for (var i = 0; i < rows.length; i++) {{
       var r = rows[i];
       var hay = (r.textContent + ' ' + (r.getAttribute('data-codes') || '')).toLowerCase();
-      var ok = (!t || r.getAttribute('data-track') === t) && (!v || r.getAttribute('data-verdict') === v) && (!q || hay.indexOf(q) !== -1);
-      r.style.display = ok ? '' : 'none';
-      if (ok) shown++;
+      var ok = (!t || r.getAttribute('data-track') === t) && matchesVerdictFilter(r, v) && (!q || hay.indexOf(q) !== -1);
+      if (ok) {{
+        matched++;
+        if (shown < HOME_AUDIT_LIMIT) {{
+          r.style.display = '';
+          shown++;
+        }} else {{
+          r.style.display = 'none';
+        }}
+      }} else {{
+        r.style.display = 'none';
+      }}
     }}
-    cnt.textContent = shown + '/' + rows.length;
+    cnt.textContent = shown + '/' + matched;
+    if (foot) {{
+      if (!t && !v && !q) {{
+        foot.textContent = 'Showing ' + shown + ' of ' + rows.length.toLocaleString() + ' completed audits.';
+      }} else {{
+        foot.textContent = 'Showing ' + shown + ' of ' + matched.toLocaleString() + ' matching audits (' + rows.length.toLocaleString() + ' total).';
+      }}
+    }}
+    var chips = auditsTable ? auditsTable.querySelectorAll('.finding-chip[data-pick-filter]') : [];
+    for (var c = 0; c < chips.length; c++) {{
+      chips[c].classList.toggle('is-active', chips[c].getAttribute('data-pick-filter') === v);
+    }}
+    if (browseBtn) {{
+      var params = new URLSearchParams();
+      if (v) params.set('filter', v);
+      if (t) params.set('track', t);
+      if (q) params.set('q', q);
+      var qs = params.toString();
+      browseBtn.setAttribute('href', qs ? ('audits/index.html?' + qs) : 'audits/index.html');
+    }}
+  }}
+  if (auditsTable) {{
+    auditsTable.addEventListener('click', function(ev) {{
+      var btn = ev.target && ev.target.closest ? ev.target.closest('.finding-chip[data-pick-filter]') : null;
+      if (!btn) return;
+      var pick = btn.getAttribute('data-pick-filter') || '';
+      vSel.value = (vSel.value === pick) ? '' : pick;
+      applyAudits();
+    }});
   }}
   tSel.addEventListener('change', applyAudits);
   vSel.addEventListener('change', applyAudits);
@@ -2678,15 +2847,11 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     # Full Completed Audits archive page (/audits/)
     audits_archive_body = f"""
 <h1>Completed audits ({total_n:,})</h1>
-<p class="col-note">Every published audit verified by the base-branch Python kernel from canonical public sources, sorted newest first. Download machine-readable JSONL: <a href="../data/audits.jsonl">audits.jsonl</a>.</p>
+<p class="col-note">Every published audit verified by the base-branch Python kernel from canonical public sources, sorted newest first. Filter by discrepancy category, specific discrepancy kind, track, or keyword, or click any discrepancy tag beneath a paper. Download machine-readable JSONL: <a href="../data/audits.jsonl">audits.jsonl</a>.</p>
 <div class="index-filters">
   <select id="all-audit-track" aria-label="Filter completed audits by track"><option value="">All tracks</option>{all_track_opts}</select>
-  <select id="all-audit-verdict" aria-label="Filter completed audits by verdict">
-    <option value="">All verdicts</option>
-    <option value="FINDING_CONFIRMED">Discrepancy confirmed</option>
-    <option value="REPRODUCED_CLEAN">Clean control</option>
-  </select>
-  <input id="all-audit-search" type="search" placeholder="Search papers, journals, or verdict codes...">
+  <select id="all-audit-verdict" aria-label="Filter completed audits by discrepancy kind or verdict">{verdict_filter_options_html}</select>
+  <input id="all-audit-search" type="search" placeholder="Search papers, journals, or discrepancy kinds...">
   <span id="all-audit-count" class="index-count"></span>
 </div>
 <table id="all-audits-table" class="docket">
@@ -2699,6 +2864,30 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   var vSel = document.getElementById('all-audit-verdict');
   var qInp = document.getElementById('all-audit-search');
   var cnt = document.getElementById('all-audit-count');
+  var tbl = document.getElementById('all-audits-table');
+  function matchesVerdictFilter(row, val) {{
+    if (!val) return true;
+    if (val === 'FINDING_CONFIRMED' || val === 'REPRODUCED_CLEAN') return row.getAttribute('data-verdict') === val;
+    if (val.indexOf('family:') === 0) return (' ' + (row.getAttribute('data-families') || '') + ' ').indexOf(' ' + val.slice(7) + ' ') !== -1;
+    if (val.indexOf('code:') === 0) return (' ' + (row.getAttribute('data-finding-codes') || '') + ' ').indexOf(' ' + val.slice(5) + ' ') !== -1;
+    return row.getAttribute('data-verdict') === val;
+  }}
+  function initFromUrl() {{
+    var params = new URLSearchParams(window.location.search || '');
+    var flt = params.get('filter') || '';
+    var kind = params.get('kind') || '';
+    var fam = params.get('family') || '';
+    if (!flt && kind) {{
+      flt = (kind === 'REPRODUCED_CLEAN' || kind === 'FINDING_CONFIRMED') ? kind : ('code:' + kind);
+    }} else if (!flt && fam) {{
+      flt = 'family:' + fam;
+    }}
+    if (flt) vSel.value = flt;
+    var trk = params.get('track') || '';
+    if (trk) tSel.value = trk;
+    var qv = params.get('q') || '';
+    if (qv) qInp.value = qv;
+  }}
   function applyAllAudits() {{
     var t = tSel.value, v = vSel.value, q = (qInp.value || '').toLowerCase().trim();
     var rows = document.querySelectorAll('#all-audits-table tbody tr[data-track]');
@@ -2706,15 +2895,29 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     for (var i = 0; i < rows.length; i++) {{
       var r = rows[i];
       var hay = (r.textContent + ' ' + (r.getAttribute('data-codes') || '')).toLowerCase();
-      var ok = (!t || r.getAttribute('data-track') === t) && (!v || r.getAttribute('data-verdict') === v) && (!q || hay.indexOf(q) !== -1);
+      var ok = (!t || r.getAttribute('data-track') === t) && matchesVerdictFilter(r, v) && (!q || hay.indexOf(q) !== -1);
       r.style.display = ok ? '' : 'none';
       if (ok) shown++;
     }}
     cnt.textContent = shown + '/' + rows.length;
+    var chips = tbl ? tbl.querySelectorAll('.finding-chip[data-pick-filter]') : [];
+    for (var c = 0; c < chips.length; c++) {{
+      chips[c].classList.toggle('is-active', chips[c].getAttribute('data-pick-filter') === v);
+    }}
+  }}
+  if (tbl) {{
+    tbl.addEventListener('click', function(ev) {{
+      var btn = ev.target && ev.target.closest ? ev.target.closest('.finding-chip[data-pick-filter]') : null;
+      if (!btn) return;
+      var pick = btn.getAttribute('data-pick-filter') || '';
+      vSel.value = (vSel.value === pick) ? '' : pick;
+      applyAllAudits();
+    }});
   }}
   tSel.addEventListener('change', applyAllAudits);
   vSel.addEventListener('change', applyAllAudits);
   qInp.addEventListener('input', applyAllAudits);
+  initFromUrl();
   applyAllAudits();
 }})();
 </script>
@@ -2973,7 +3176,13 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         (pdir / "index.html").write_text(_base_html(nav_name, nav_name, body, depth=1, canonical_path=f"{slug}/"), encoding="utf-8", newline="\n")
 
     # Methods / taxonomy page
-    tax_trs = "".join(f"<tr><td><code>{html.escape(r['verdict_code'])}</code></td><td>{r['paper_count']}</td></tr>" for r in taxonomy_rows)
+    tax_trs = "".join(
+        f"<tr><td><a href=\"../audits/index.html?kind={urllib.parse.quote(r['verdict_code'])}\">"
+        f"<code>{html.escape(r['verdict_code'])}</code></a> &mdash; "
+        f"{html.escape(_verdict_short_label(r['verdict_code']) if r['verdict_code'] != 'REPRODUCED_CLEAN' else 'Clean control - zero discrepancies')}</td>"
+        f"<td><a href=\"../audits/index.html?kind={urllib.parse.quote(r['verdict_code'])}\">{r['paper_count']}</a></td></tr>"
+        for r in taxonomy_rows
+    )
     retro_html = ""
     retro_json_path = data_dir / "concealment_retro_scan.json"
     if retro_json_path.is_file():
