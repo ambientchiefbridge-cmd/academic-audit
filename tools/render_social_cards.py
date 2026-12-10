@@ -225,7 +225,8 @@ def _render_help_card(out_path: Path, stats: dict[str, int]) -> Path:
     draw.text((194, 686), sub_txt, font=f_term_sub, fill="#a9c0d9")
     stat_line = (
         f"{stats.get('audits', 0)} verified audits   •   "
-        f"{stats.get('open_queue', 0)} open queue papers   •   7 research tracks"
+        f"{stats.get('open_queue', 0):,} open queue papers   •   "
+        f"{stats.get('active_tracks', 8)} active tracks (expanding)"
     )
     draw.text((194, 748), stat_line, font=f_meta, fill="#6ea8e5")
 

@@ -25,71 +25,107 @@ from priority_scorer import (
 
 SCHEMA_VERSION = "academic-audit-network-graph.v2"
 
-# Semantic 2D latent geography for the 8 academic subjects (neighboring fields share methodological kinship)
+# Semantic 2D latent geography across academia (active tracks + open expansion frontiers)
 SUBJECT_LATENT_LAYOUT: dict[str, dict[str, Any]] = {
     "clinical-trials": {
         "label": "Clinical Trials & Medicine",
         "short_label": "CLINICAL TRIALS",
-        "cx": -0.60,
-        "cy": -0.42,
-        "rx": 0.25,
-        "ry": 0.25,
+        "cx": -0.62,
+        "cy": -0.48,
+        "rx": 0.22,
+        "ry": 0.21,
     },
     "nutrition-epi": {
         "label": "Nutrition & Epidemiology",
         "short_label": "NUTRITION & EPI",
         "cx": -0.14,
-        "cy": -0.46,
-        "rx": 0.26,
-        "ry": 0.24,
-    },
-    "preclinical-bio": {
-        "label": "Preclinical & Molecular Bio",
-        "short_label": "PRECLINICAL BIO",
-        "cx": -0.66,
-        "cy": 0.28,
-        "rx": 0.23,
-        "ry": 0.26,
-    },
-    "ml-compbio": {
-        "label": "ML & Computational Biology",
-        "short_label": "ML & COMPBIO",
-        "cx": -0.22,
-        "cy": 0.34,
-        "rx": 0.25,
-        "ry": 0.25,
+        "cy": -0.50,
+        "rx": 0.22,
+        "ry": 0.21,
     },
     "psych-behavior": {
         "label": "Psychology & Behavioral",
         "short_label": "PSYCHOLOGY",
-        "cx": 0.28,
-        "cy": -0.24,
-        "rx": 0.28,
-        "ry": 0.27,
+        "cx": 0.32,
+        "cy": -0.44,
+        "rx": 0.23,
+        "ry": 0.22,
+    },
+    "preclinical-bio": {
+        "label": "Preclinical & Molecular Bio",
+        "short_label": "PRECLINICAL BIO",
+        "cx": -0.72,
+        "cy": 0.02,
+        "rx": 0.20,
+        "ry": 0.20,
+    },
+    "ml-compbio": {
+        "label": "ML & Computational Biology",
+        "short_label": "ML & COMPBIO",
+        "cx": -0.24,
+        "cy": 0.04,
+        "rx": 0.22,
+        "ry": 0.20,
     },
     "applied-econ": {
         "label": "Applied Economics & Social",
         "short_label": "APPLIED ECON",
-        "cx": 0.25,
-        "cy": 0.38,
-        "rx": 0.25,
-        "ry": 0.24,
+        "cx": 0.26,
+        "cy": 0.08,
+        "rx": 0.22,
+        "ry": 0.20,
     },
     "humanities": {
         "label": "Humanities & Cultural",
         "short_label": "HUMANITIES",
-        "cx": 0.72,
-        "cy": -0.26,
-        "rx": 0.22,
-        "ry": 0.27,
+        "cx": 0.74,
+        "cy": -0.04,
+        "rx": 0.20,
+        "ry": 0.21,
     },
     "law-reviews": {
         "label": "Law Reviews & Legal",
         "short_label": "LAW REVIEWS",
-        "cx": 0.72,
-        "cy": 0.32,
-        "rx": 0.22,
-        "ry": 0.24,
+        "cx": 0.74,
+        "cy": 0.48,
+        "rx": 0.20,
+        "ry": 0.20,
+    },
+}
+
+# Upcoming academic disciplines shown as open expansion frontiers on the full atlas
+FRONTIER_SUBJECT_LAYOUT: dict[str, dict[str, Any]] = {
+    "education-policy": {
+        "label": "Education & Public Policy",
+        "short_label": "EDUCATION & POLICY",
+        "cx": 0.74,
+        "cy": -0.52,
+        "rx": 0.19,
+        "ry": 0.18,
+    },
+    "chemistry-materials": {
+        "label": "Chemistry & Materials",
+        "short_label": "CHEMISTRY & MAT.",
+        "cx": -0.70,
+        "cy": 0.54,
+        "rx": 0.20,
+        "ry": 0.18,
+    },
+    "physics-astronomy": {
+        "label": "Physics & Astronomy",
+        "short_label": "PHYSICS & ASTRO",
+        "cx": -0.22,
+        "cy": 0.56,
+        "rx": 0.20,
+        "ry": 0.18,
+    },
+    "math-engineering": {
+        "label": "Mathematics & Engineering",
+        "short_label": "MATH & ENG.",
+        "cx": 0.26,
+        "cy": 0.58,
+        "rx": 0.20,
+        "ry": 0.18,
     },
 }
 
@@ -565,13 +601,13 @@ def _layout_hierarchical_latent_space(
         tid = r["track_id"]
         ridx = region_idx_by_track[tid]
         cat_n = int(r.get("catalog_total") or 0)
-        n_stars = max(18, min(64, int(14 + 10.5 * math.log10(max(10, cat_n)))))
+        is_frontier = r.get("status") == "frontier"
+        n_stars = 20 if is_frontier else max(18, min(56, int(14 + 9.5 * math.log10(max(10, cat_n)))))
         cx, cy, rx, ry = float(r["cx"]), float(r["cy"]), float(r["rx"]), float(r["ry"])
         for s_idx in range(n_stars):
             u1 = max(1e-6, _stable_unit_float(tid, f"s1_{s_idx}"))
             u2 = _stable_unit_float(tid, f"s2_{s_idx}")
-            # Soft radial density concentrated inside the ellipse, fading softly past boundary
-            rad_f = min(1.06, math.sqrt(-2.0 * math.log(u1)) * 0.38)
+            rad_f = min(1.04, math.sqrt(-2.0 * math.log(u1)) * 0.38)
             ang = u2 * 2.0 * math.pi
             sx = round(max(-0.96, min(0.96, cx + rx * rad_f * math.cos(ang))), 3)
             sy = round(max(-0.88, min(0.88, cy + ry * rad_f * math.sin(ang))), 3)
@@ -1232,16 +1268,21 @@ def build_network_graph(
         for mid in comp:
             node_by_id[mid]["cluster_id"] = cid
 
-    # --- Pass 7: Build Subject Latent Continents (all configured + observed tracks) ---
+    # --- Pass 7: Build Subject Latent Continents (all active tracks + open academic expansion frontiers) ---
+    combined_specs = dict(SUBJECT_LATENT_LAYOUT)
+    combined_specs.update(FRONTIER_SUBJECT_LAYOUT)
+
     all_track_ids: list[str] = list(SUBJECT_LATENT_LAYOUT.keys())
     for tid in sorted(set(track_names.keys()) | set(catalog_by_track.keys()) | {str(r.get("track") or "") for r in records}):
         if tid and tid not in all_track_ids:
             all_track_ids.append(tid)
 
-    # Keep only tracks that exist in tracks.json, catalog, or audits (keeps minimal synthetic test workspaces clean!)
+    # Keep only active tracks present in tracks.json, catalog, or audits; add open frontiers on multi-track archives
     active_tracks_pool = set(track_names.keys()) | set(catalog_by_track.keys()) | {str(r.get("track") or "") for r in records if r.get("track")}
     if active_tracks_pool:
         all_track_ids = [tid for tid in all_track_ids if tid in active_tracks_pool]
+    include_frontiers = len(active_tracks_pool) >= 4
+    frontier_ids = [tid for tid in FRONTIER_SUBJECT_LAYOUT.keys() if tid not in all_track_ids] if include_frontiers else []
 
     audit_track_findings: Counter[str] = Counter()
     audit_track_cleans: Counter[str] = Counter()
@@ -1256,8 +1297,9 @@ def build_network_graph(
 
     regions: list[dict[str, Any]] = []
     extra_slot = 0
-    for tid in all_track_ids:
-        spec = SUBJECT_LATENT_LAYOUT.get(tid)
+    for tid in all_track_ids + frontier_ids:
+        is_frontier = tid in frontier_ids
+        spec = combined_specs.get(tid)
         if spec:
             cx, cy, rx, ry = float(spec["cx"]), float(spec["cy"]), float(spec["rx"]), float(spec["ry"])
             lbl = str(spec["label"])
@@ -1267,7 +1309,7 @@ def build_network_graph(
             extra_slot += 1
             cx = round(0.55 * math.cos(ang), 3)
             cy = round(0.50 * math.sin(ang), 3)
-            rx, ry = 0.23, 0.23
+            rx, ry = 0.21, 0.20
             lbl = track_names.get(tid, tid)
             slbl = tid.upper()
 
@@ -1283,6 +1325,7 @@ def build_network_graph(
             {
                 "id": f"sub:{tid}",
                 "track_id": tid,
+                "status": "frontier" if is_frontier else "active",
                 "label": lbl,
                 "short_label": slbl,
                 "cx": cx,
@@ -1300,8 +1343,16 @@ def build_network_graph(
             }
         )
 
-    # Sort regions BEFORE building bg_points so bg_points[k][2] always matches regions[idx]
-    regions.sort(key=lambda r: (-float(r["heat_polarity"]), -int(r["finding_count"]), -int(r["audited_count"]), r["track_id"]))
+    # Sort regions BEFORE building bg_points (active tracks first by polarity, then open expansion frontiers)
+    regions.sort(
+        key=lambda r: (
+            1 if r.get("status") == "frontier" else 0,
+            -float(r["heat_polarity"]),
+            -int(r["finding_count"]),
+            -int(r["audited_count"]),
+            r["track_id"],
+        )
+    )
 
     # Compute 3-tier nested latent coordinates (Subjects -> Institutions -> Researchers -> Articles)
     bg_points = _layout_hierarchical_latent_space(nodes, edges, regions, clusters)
@@ -1333,6 +1384,8 @@ def build_network_graph(
             "total_nodes": len(nodes),
             "total_edges": len(edges),
             "subject_regions": len(regions),
+            "active_subject_regions": sum(1 for r in regions if r.get("status") != "frontier"),
+            "frontier_subject_regions": sum(1 for r in regions if r.get("status") == "frontier"),
             "article_nodes": n_articles,
             "finding_articles": n_findings,
             "clean_articles": n_clean,

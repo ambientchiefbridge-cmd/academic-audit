@@ -1,6 +1,6 @@
 # Academic audit
 
-Crowdsourced computational forensics for open-access scientific papers and >10-year-old historical US law review articles across seven research tracks: clinical trials, psychology and behavioral experiments, preclinical and molecular biology, machine learning and computational biology benchmarks, nutrition and observational epidemiology, applied economics, and law reviews (`pub_year <= 2015`).
+Crowdsourced computational audits of open-access academic research. The archive starts with eight active tracks (clinical trials, psychology and behavioral experiments, preclinical and molecular biology, machine learning and computational biology, nutrition and observational epidemiology, applied economics, humanities, and >10-year-old historical US law reviews) and is built to expand across every field of academia.
 
 <p align="center">
   <a href="https://academicaudit.site/help/">

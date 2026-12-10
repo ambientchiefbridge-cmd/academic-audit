@@ -248,7 +248,7 @@ def _base_html(
     if "twitter:card" not in extra_head:
         default_social = _social_meta_html(
             title=f"{title} | Academic Audit",
-            description="Crowdsourced, machine-verified computational forensics across seven open-access research tracks with RFC 3161 timestamps.",
+            description="Crowdsourced, machine-verified audits of published academic research across expanding disciplines with RFC 3161 timestamps and formal author rebuttals.",
             page_url=page_url,
             image_url=f"{PAGES_BASE_URL}/assets/og-main.png?v={SOCIAL_CARD_VER}",
             image_alt="Academic Audit open computational forensics preview card",
@@ -853,7 +853,10 @@ def _network_canvas_js(
       ctx.closePath();
     }
 
-    function regionPalette(pol) {
+    function regionPalette(pol, isFrontier) {
+      if (isFrontier) {
+        return { rgb: '100, 116, 139', stroke: 'rgba(148, 163, 184, 0.20)', badgeBg: 'rgba(15, 23, 42, 0.80)', badgeBorder: 'rgba(148, 163, 184, 0.30)', badgeText: '#94a3b8', star: 'rgba(148, 163, 184, 0.14)' };
+      }
       if (pol >= 0.30) {
         return { rgb: '239, 68, 68', stroke: 'rgba(248, 113, 113, 0.34)', badgeBg: 'rgba(153, 27, 27, 0.88)', badgeBorder: 'rgba(252, 165, 165, 0.72)', badgeText: '#fee2e2', star: 'rgba(252, 165, 165, 0.24)' };
       }
@@ -913,9 +916,9 @@ def _network_canvas_js(
         var rc = worldToScreen(reg.cx, reg.cy, sz.w, sz.h);
         var erx = reg.rx * scaleX;
         var ery = reg.ry * scaleY;
-        var pal = regionPalette(reg.heat_polarity || 0);
+        var pal = regionPalette(reg.heat_polarity || 0, reg.status === 'frontier');
         var isRegFocus = (activeRegId === reg.id);
-        var regDim = (activeRegId && !isRegFocus && !activeId) ? 0.35 : 1.0;
+        var regDim = (activeRegId && !isRegFocus && !activeId) ? 0.35 : (reg.status === 'frontier' ? 0.72 : 1.0);
         var pulse = (reg.heat_polarity > 0.25 && !activeId) ? (1.0 + breathe * 0.03) : 1.0;
 
         // Soft outer thermal elevation nebula
@@ -959,7 +962,7 @@ def _network_canvas_js(
         if (!bReg || (state.track && bReg.track_id !== state.track)) continue;
         var sp0 = worldToScreen(pt0[0], pt0[1], sz.w, sz.h);
         if (sp0.x < -4 || sp0.x > sz.w + 4 || sp0.y < -4 || sp0.y > sz.h + 4) continue;
-        var bPal = regionPalette(bReg.heat_polarity || 0);
+        var bPal = regionPalette(bReg.heat_polarity || 0, bReg.status === 'frontier');
         ctx.fillStyle = bPal.star;
         ctx.beginPath();
         ctx.arc(sp0.x, sp0.y, 1.25, 0, Math.PI * 2);
@@ -1222,10 +1225,12 @@ def _network_canvas_js(
         if (state.track && sreg.track_id !== state.track) continue;
         var spc = worldToScreen(sreg.cx, sreg.cy, sz.w, sz.h);
         var sry = sreg.ry * scaleY;
-        var sPal = regionPalette(sreg.heat_polarity || 0);
-        var statTag = sreg.audited_count > 0
-          ? (sreg.finding_count + 'F / ' + sreg.clean_count + 'C')
-          : (sreg.catalog_total.toLocaleString() + ' queued');
+        var sPal = regionPalette(sreg.heat_polarity || 0, sreg.status === 'frontier');
+        var statTag = sreg.status === 'frontier'
+          ? 'OPEN'
+          : (sreg.audited_count > 0
+              ? (sreg.finding_count + 'F / ' + sreg.clean_count + 'C')
+              : (sreg.catalog_total.toLocaleString() + ' queued'));
         var headerTxt = sreg.short_label + '  ·  ' + statTag;
         ctx.font = '10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
         var htw = ctx.measureText(headerTxt).width;
@@ -1329,9 +1334,11 @@ def _network_canvas_js(
         tooltipEl.innerHTML = '<div class="net-tooltip-title">' + esc(n.label) + '</div><div class="net-tooltip-sub">' + esc(sub) + '</div>';
       } else if (regId && regionMap[regId]) {
         var rg = regionMap[regId];
-        var rSub = rg.audited_count > 0
-          ? (rg.finding_count + ' confirmed discrepancies, ' + rg.clean_count + ' clean controls · ' + rg.institution_count + ' institutions')
-          : (rg.catalog_total.toLocaleString() + ' open papers queued · click to inspect');
+        var rSub = rg.status === 'frontier'
+          ? 'Open expansion frontier · click to add papers in this field'
+          : (rg.audited_count > 0
+              ? (rg.finding_count + ' confirmed discrepancies, ' + rg.clean_count + ' clean controls · ' + rg.institution_count + ' institutions')
+              : (rg.catalog_total.toLocaleString() + ' open papers queued · click to inspect'));
         tooltipEl.innerHTML = '<div class="net-tooltip-title">' + esc(rg.label) + '</div><div class="net-tooltip-sub">' + esc(rSub) + '</div>';
       } else {
         tooltipEl.style.display = 'none';
@@ -1362,9 +1369,10 @@ def _network_canvas_js(
       insts.sort(function(a, b) {
         return (b.concentration_index || 0) - (a.concentration_index || 0) || (b.finding_count || 0) - (a.finding_count || 0);
       });
+      var isFrontier = rg.status === 'frontier';
       var eyCls = rg.heat_polarity > 0.15 ? 'is-finding' : (rg.heat_polarity < -0.15 ? 'is-clean' : '');
       var html = '<div>';
-      html += '<div class="net-ins-eyebrow ' + eyCls + '">Academic subject</div>';
+      html += '<div class="net-ins-eyebrow ' + eyCls + '">' + (isFrontier ? 'Open expansion frontier' : 'Active audit track') + '</div>';
       html += '<h3 class="net-ins-title">' + esc(rg.label) + '</h3>';
       html += '<table class="net-stats-list"><tbody>';
       html += '<tr><td>Verified audits</td><td class="num">' + esc(rg.audited_count) + '</td></tr>';
@@ -1382,11 +1390,16 @@ def _network_canvas_js(
           html += '<button type="button" class="net-chip ' + cls + '" data-net-focus="' + esc(ins.id) + '">' + esc(ins.short_label || ins.label) + '</button>';
         }
         html += '</div>';
+      } else if (isFrontier) {
+        html += '<p class="net-ins-meta">Academic Audit starts with 8 active tracks and expands across all of academia. Use a coding agent to audit open-access papers in this discipline right now.</p>';
       } else {
         html += '<p class="net-ins-meta">No audits completed in this subject yet. Point a coding agent at track <code>' + esc(rg.track_id) + '</code> to map its first institutions.</p>';
       }
       html += '</div><div class="net-ins-actions">';
-      if (CFG.compact) {
+      if (isFrontier) {
+        var expPrompt = 'Read ' + CFG.baseUrl + '/join.txt, run python tools/desk.py setup, and audit an open-access paper in ' + rg.label + ' using python tools/desk.py custom or add papers to the queue.';
+        html += '<button type="button" class="btn" data-copy="' + esc(expPrompt) + '">Copy prompt for this field</button>';
+      } else if (CFG.compact) {
         html += '<a class="btn" href="' + esc(CFG.prefix) + 'network/index.html">Open full explorer</a>';
       }
       html += '<button type="button" class="btn btn-sec" data-net-clear="1">All subjects</button>';
@@ -2352,7 +2365,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
                     "@type": "Dataset",
                     "@id": f"{PAGES_BASE_URL}/#dataset",
                     "name": "Academic Audit Open Computational Forensics Dataset",
-                    "description": "Machine-verified computational audits, statistical consistency checks, trial registry comparisons, and Wilson 95% confidence interval rollups across seven open-access research tracks.",
+                    "description": "Machine-verified computational audits, statistical consistency checks, plagiarism and conflict-of-interest checks, trial registry comparisons, and Wilson 95% confidence interval rollups across active and expanding academic disciplines.",
                     "url": f"{PAGES_BASE_URL}/",
                     "license": "https://creativecommons.org/publicdomain/zero/1.0/",
                     "isAccessibleForFree": True,
@@ -2416,8 +2429,11 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     )
 
     net_regions = net_graph.get("regions") or []
+    active_regions = [r for r in net_regions if r.get("status") != "frontier"]
     if net_regions:
         def _reg_stat_html(reg: dict[str, Any]) -> str:
+            if reg.get("status") == "frontier":
+                return '<span class="net-center-stat">Open frontier</span>'
             if reg["audited_count"] > 0:
                 cls = "is-finding" if reg["heat_polarity"] > 0.15 else ("is-clean" if reg["heat_polarity"] < -0.15 else "")
                 return f'<span class="net-center-stat {cls}">{reg["finding_count"]}F / {reg["clean_count"]}C</span>'
@@ -2426,7 +2442,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         home_centers_lis = "".join(
             f'<li><button type="button" class="net-focus-link" data-map-focus="home-network-canvas" data-region-id="{html.escape(reg["id"], quote=True)}">'
             f'{html.escape(reg["label"])}</button>{_reg_stat_html(reg)}</li>'
-            for reg in net_regions[:8]
+            for reg in active_regions[:8]
         )
     else:
         home_centers_lis = '<li><span>No academic subjects mapped yet.</span></li>'
@@ -2474,7 +2490,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   <div class="col-head">
     <h2 id="network-home-heading">Latent-space map of academia</h2>
   </div>
-  <p class="col-note">Organizes {net_summary['subject_regions']} academic subjects in semantic space, with {net_summary['institution_nodes']} institutions nested inside their primary subjects and {net_summary['researcher_nodes']} researchers nested inside their institutions. Warm crimson regions show where confirmed discrepancies aggregate, emerald regions show clean controls, and queued papers carry no verdict until audited.</p>
+  <p class="col-note">Maps our {net_summary.get('active_subject_regions', net_summary['subject_regions'])} active audit tracks alongside open expansion frontiers across academia, nesting {net_summary['institution_nodes']} institutions inside their primary subjects and {net_summary['researcher_nodes']} researchers inside their institutions. We are starting with {net_summary.get('active_subject_regions', net_summary['subject_regions'])} tracks and expanding to audit every field in academia. Crimson regions show where confirmed discrepancies aggregate, emerald regions show clean controls, and queued papers carry no verdict until audited.</p>
   <div class="network-workspace is-compact">
     <div class="network-stage">
       <canvas id="home-network-canvas" aria-label="Interactive latent-space map of academic subjects, institutions, and researchers"></canvas>
@@ -3134,16 +3150,20 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     (docs_dir / "queue" / "index.html").write_text(_base_html("Priority Queue", "Priority Queue", queue_body, depth=1, canonical_path="queue/"), encoding="utf-8", newline="\n")
 
     # Dedicated Interactive Discrepancy Network Map page (/network/)
-    net_tracks = sorted({str(r.get("track_id") or "") for r in net_regions if r.get("track_id")})
+    net_tracks = sorted({str(r.get("track_id") or "") for r in active_regions if r.get("track_id")})
     net_track_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in net_tracks)
     if net_regions:
         net_centers_lis = "".join(
             f'<li><button type="button" class="net-focus-link" data-map-focus="full-network-canvas" data-region-id="{html.escape(reg["id"], quote=True)}">'
             f'{html.escape(reg["label"])}</button>'
             + (
-                f'<span class="net-center-stat {"is-finding" if reg["heat_polarity"] > 0.15 else ("is-clean" if reg["heat_polarity"] < -0.15 else "")}">{reg["finding_count"]}F / {reg["clean_count"]}C</span>'
-                if reg["audited_count"] > 0
-                else f'<span class="net-center-stat">{reg["catalog_total"]:,} queued</span>'
+                '<span class="net-center-stat">Open frontier</span>'
+                if reg.get("status") == "frontier"
+                else (
+                    f'<span class="net-center-stat {"is-finding" if reg["heat_polarity"] > 0.15 else ("is-clean" if reg["heat_polarity"] < -0.15 else "")}">{reg["finding_count"]}F / {reg["clean_count"]}C</span>'
+                    if reg["audited_count"] > 0
+                    else f'<span class="net-center-stat">{reg["catalog_total"]:,} queued</span>'
+                )
             )
             + "</li>"
             for reg in net_regions
@@ -3202,9 +3222,9 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         image_alt="Academic Audit interactive discrepancy network map of articles, researchers, and institutions",
     )
     network_body = f"""<h1>Latent-space map of academia</h1>
-<p class="lead-copy">Maps {net_summary['subject_regions']} academic subjects in semantic space, nesting {net_summary['institution_nodes']} institutions inside their primary subjects and {net_summary['researcher_nodes']} researchers inside their institutions alongside {net_summary['finding_articles'] + net_summary['clean_articles']} verified audits and {net_summary['queued_articles']} linked open-access queue papers. Crimson contours mark where confirmed discrepancies aggregate, emerald contours mark clean controls, and queued papers carry no verdict until audited.</p>
+<p class="lead-copy">Maps our {net_summary.get('active_subject_regions', net_summary['subject_regions'])} active audit tracks alongside open expansion frontiers across academia, nesting {net_summary['institution_nodes']} institutions inside their primary subjects and {net_summary['researcher_nodes']} researchers inside their institutions alongside {net_summary['finding_articles'] + net_summary['clean_articles']} verified audits and {net_summary['queued_articles']} linked open-access queue papers. We start with these active tracks and are expanding to audit every academic field. Crimson contours mark where confirmed discrepancies aggregate, emerald contours mark clean controls, and queued papers carry no verdict until audited.</p>
 <div class="kpi-grid">
-  <div class="kpi"><div class="val">{net_summary['subject_regions']}</div><div class="lbl">Academic subjects mapped ({net_summary['institution_nodes']} institutions, {net_summary['researcher_nodes']} researchers)</div></div>
+  <div class="kpi"><div class="val">{net_summary.get('active_subject_regions', net_summary['subject_regions'])} active</div><div class="lbl">Expanding across all of academia ({net_summary['institution_nodes']} institutions, {net_summary['researcher_nodes']} researchers)</div></div>
   <div class="kpi"><div class="val">{net_summary['finding_articles']}</div><div class="lbl">Confirmed discrepancy articles</div></div>
   <div class="kpi"><div class="val">{net_summary['clean_articles']}</div><div class="lbl">Clean reproduction controls</div></div>
   <div class="kpi"><div class="val">{net_summary['queued_articles']}</div><div class="lbl">Entity-linked queued candidates</div></div>
@@ -3337,6 +3357,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             "findings": finding_n,
             "clean": clean_n,
             "open_queue": len(open_backlog),
+            "active_tracks": len(active_regions) or len(tracks_list) or 8,
             "network_nodes": net_summary["total_nodes"],
             "discrepancy_centers": net_summary["discrepancy_centers"],
             "network_queued": net_summary["queued_articles"],
@@ -3361,7 +3382,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         image_alt="About Academic Audit methodology, scope, rebuttals, and open licensing",
     )
     about_body = f"""<h1>About Academic Audit</h1>
-<p class="lead-copy">Academic Audit publishes open, reproducible computational audits of scholarly papers across eight research tracks. Every completed audit opens with a 1 to 5 line plain-English explanation of what was checked and what the findings mean, followed by the full source-anchored record.</p>
+<p class="lead-copy">Academic Audit publishes open, reproducible audits of published academic research. The archive begins with eight active research tracks and is built to expand across every discipline in academia. Every completed audit opens with a 1 to 5 line plain-English explanation of what was checked and what the findings mean, followed by the full source-anchored record.</p>
 
 <h2>What these audits test</h2>
 <p>Each audit runs deterministic Python checks directly against canonical public sources pinned by SHA-256 hash: NCBI PubMed Central JATS XML, open-access archival PDFs, ClinicalTrials.gov v2 JSON records, OpenAlex and Crossref metadata, and publicly deposited datasets. Automated verifiers test table margins and percentage conservation, discrete mean and standard deviation feasibility (GRIM, GRIMMER, and SPRITE MILP), analytical test-statistic and p-value agreement, regression confidence-interval algebra, synthetic dispersion and cloned summary tuples, clinical trial endpoint changes, text overlap against earlier publications, and documented competing-interest omissions.</p>
