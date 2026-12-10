@@ -23,6 +23,7 @@ if str(TOOLS_DIR) not in sys.path:
 from forensics.archival_humanities_forensics import verify_archival_humanities_forensics  # noqa: E402
 from forensics.baseline_and_figures import (  # noqa: E402
     verify_baseline_table_carlisle,
+    verify_blot_splice_and_scale_bar,
     verify_subpanel_duplication,
 )
 from forensics.bio_reagent_forensics import verify_bio_reagent_forensics  # noqa: E402
@@ -31,6 +32,9 @@ from forensics.clinical_psych_algebra import verify_clinical_psych_algebra  # no
 from forensics.correlation_and_matrix import verify_correlation_matrix_and_regression  # noqa: E402
 from forensics.document_provenance import verify_document_provenance  # noqa: E402
 from forensics.economics_forensics import verify_economics_forensics  # noqa: E402
+from forensics.editorial_and_cartel_forensics import verify_editorial_and_cartel_forensics  # noqa: E402
+from forensics.grant_and_ethics_forensics import verify_grant_and_ethics_forensics  # noqa: E402
+from forensics.llm_and_reference_forensics import verify_llm_and_reference_forensics  # noqa: E402
 from forensics.pdf_vector_forensics import verify_pdf_vector_forensics  # noqa: E402
 from forensics.stem_metrics_forensics import verify_stem_metrics_forensics  # noqa: E402
 from forensics.fabrication_indicators import (  # noqa: E402
@@ -76,7 +80,9 @@ from forensics.stat_consistency import (  # noqa: E402
 )
 from forensics.structural_isomorphism import verify_structural_isomorphism  # noqa: E402
 from forensics.supplement_conservation import verify_supplement_conservation  # noqa: E402
+from forensics.table_ratio_and_subgroup import verify_table_ratio_and_subgroup  # noqa: E402
 from forensics.version_diff import (  # noqa: E402
+    verify_preprint_author_swap,
     verify_preprint_publication_drift,
     verify_working_paper_raw_data_diff,
 )
@@ -765,6 +771,25 @@ def _run_kernel_check(
                     n_shift_tol=float(params.get("n_shift_tol", 0.15)),
                     moment_shift_tol=float(params.get("moment_shift_tol", 0.20)),
                 )
+            elif vd_mode == "preprint_author_swap":
+                pub_sid_opt = str(params.get("published_source_id") or (locator or {}).get("source_id") or "")
+                pub_full_text = str(params.get("published_full_text") or "")
+                if pub_sid_opt and pub_sid_opt in sources and not pub_full_text:
+                    raw_p = sources[pub_sid_opt]
+                    if raw_p.lstrip().startswith(b"<"):
+                        pub_full_text = " ".join(etree.fromstring(raw_p, parser=etree.XMLParser(recover=True)).itertext())
+                    elif raw_p[:5] == b"%PDF-":
+                        pub_full_text = " ".join(extract_pdf_pages_text(raw_p))
+                    else:
+                        pub_full_text = raw_p.decode("utf-8", errors="replace")
+                res = verify_preprint_author_swap(
+                    preprint_authors=list(params.get("preprint_authors") or []),
+                    published_authors=list(params.get("published_authors") or []),
+                    discloses_authorship_change=bool(params.get("discloses_authorship_change", False)),
+                    published_full_text=pub_full_text,
+                    min_added_authors=int(params.get("min_added_authors", 2)),
+                    min_replaced_fraction=float(params.get("min_replaced_fraction", 0.5)),
+                )
             else:
                 pre_sid = str(params.get("preprint_source_id") or "")
                 pub_sid = str(params.get("published_source_id") or (locator or {}).get("source_id") or "")
@@ -1338,6 +1363,133 @@ def _run_kernel_check(
                 patent_record_json_bytes=pat_bytes,
                 paper_submission_or_pub_date=str(params.get("paper_submission_or_pub_date") or ""),
             )
+        elif ctype == "table_ratio_and_subgroup":
+            res = verify_table_ratio_and_subgroup(**params)
+        elif ctype == "llm_and_reference_forensics":
+            lr_mode = str(params.get("mode") or "").strip().lower()
+            if lr_mode == "llm_prompt_residue":
+                t_sid = str(params.get("target_source_id") or (locator or {}).get("source_id") or "")
+                t_full = str(params.get("paper_full_text") or "")
+                if t_sid:
+                    if t_sid not in sources:
+                        return {}, errors + [f"Gate A: llm_and_reference_forensics missing target_source_id {t_sid!r}"]
+                    raw_t = sources[t_sid]
+                    if raw_t[:5] == b"%PDF-":
+                        t_full = " ".join(extract_pdf_pages_text(raw_t))
+                    elif raw_t.lstrip().startswith(b"<"):
+                        t_full = " ".join(etree.fromstring(raw_t, parser=etree.XMLParser(recover=True)).itertext())
+                    else:
+                        t_full = raw_t.decode("utf-8", errors="replace")
+                res = verify_llm_and_reference_forensics(
+                    mode=lr_mode,
+                    paper_full_text=t_full,
+                    paper_title=str(params.get("paper_title") or ""),
+                    matched_excerpt=str((locator or {}).get("verbatim_quote") or params.get("matched_excerpt") or ""),
+                    paper_studies_llms_or_prompts=bool(params.get("paper_studies_llms_or_prompts", False)),
+                )
+            elif lr_mode == "doiless_phantom_reference":
+                sids = list(params.get("canonical_search_source_ids") or [])
+                single_sid = str(params.get("canonical_source_id") or "")
+                if single_sid and single_sid not in sids:
+                    sids.append(single_sid)
+                search_objs: list[dict[str, Any]] = []
+                for sid in sids:
+                    if sid not in sources:
+                        return {}, errors + [f"Gate A: llm_and_reference_forensics missing canonical_search_source_id {sid!r}"]
+                    search_objs.append(json.loads(sources[sid].decode("utf-8")))
+                if not search_objs and isinstance(params.get("canonical_search_results"), list):
+                    search_objs = list(params["canonical_search_results"])
+                res = verify_llm_and_reference_forensics(
+                    mode=lr_mode,
+                    cited_entry_quote=str((locator or {}).get("verbatim_quote") or params.get("cited_entry_quote") or ""),
+                    claimed_title=str(params.get("claimed_title") or ""),
+                    claimed_author_surnames=list(params.get("claimed_author_surnames") or []),
+                    claimed_year=params.get("claimed_year"),
+                    claimed_journal=str(params.get("claimed_journal") or ""),
+                    canonical_search_results=search_objs,
+                    databases_queried=list(params.get("databases_queried") or []),
+                    min_title_jaccard=float(params.get("min_title_jaccard", 0.55)),
+                )
+            else:
+                return {}, errors + [f"Gate A: unsupported llm_and_reference_forensics mode {lr_mode!r}"]
+        elif ctype == "grant_and_ethics_forensics":
+            ge_mode = str(params.get("mode") or "").strip().lower()
+            if ge_mode == "federal_grant_verification":
+                gsid = str(params.get("grant_source_id") or "")
+                if gsid not in sources:
+                    return {}, errors + [f"Gate A: grant_and_ethics_forensics missing grant_source_id {gsid!r}"]
+                grant_obj = json.loads(sources[gsid].decode("utf-8"))
+                res = verify_grant_and_ethics_forensics(
+                    mode=ge_mode,
+                    grant_id=str(params.get("grant_id") or ""),
+                    canonical_grant_obj=grant_obj,
+                    paper_author_surnames=list(params.get("paper_author_surnames") or []),
+                    paper_institutions=params.get("paper_institutions"),
+                    paper_pub_year=params.get("paper_pub_year"),
+                    agency=str(params.get("agency") or "nih"),
+                    discloses_subaward_or_collaboration=bool(params.get("discloses_subaward_or_collaboration", False)),
+                )
+            elif ge_mode == "recycled_ethics_approval_number":
+                res = verify_grant_and_ethics_forensics(
+                    mode=ge_mode,
+                    approval_id=str(params.get("approval_id") or ""),
+                    paper_a_meta=dict(params.get("paper_a_meta") or {}),
+                    paper_b_meta=dict(params.get("paper_b_meta") or {}),
+                    discloses_shared_cohort_or_umbrella_irb=bool(params.get("discloses_shared_cohort_or_umbrella_irb", False)),
+                )
+            else:
+                return {}, errors + [f"Gate A: unsupported grant_and_ethics_forensics mode {ge_mode!r}"]
+        elif ctype == "editorial_and_cartel_forensics":
+            res = verify_editorial_and_cartel_forensics(**params)
+        elif ctype == "blot_splice_and_scale_bar":
+            bs_mode = str(params.get("mode") or "").strip().lower()
+            if bs_mode == "loading_control_strip_reuse":
+                img_a, err_a = _resolve_image_param(
+                    sources,
+                    cache_dir,
+                    str(params.get("img_a_source_id") or ""),
+                    str(params.get("img_a") or ""),
+                )
+                img_b, err_b = _resolve_image_param(
+                    sources,
+                    cache_dir,
+                    str(params.get("img_b_source_id") or ""),
+                    str(params.get("img_b") or ""),
+                )
+                if img_a is None or img_b is None:
+                    return {}, errors + [f"Gate A: blot_splice_and_scale_bar(loading_control_strip_reuse) {err_a or err_b}"]
+                res = verify_blot_splice_and_scale_bar(
+                    mode=bs_mode,
+                    img_a_path=img_a,
+                    img_b_path=img_b,
+                    box_a=tuple(params["box_a"]) if params.get("box_a") else None,
+                    box_b=tuple(params["box_b"]) if params.get("box_b") else None,
+                    uncredited_or_distinct_conditions=bool(params.get("uncredited_or_distinct_conditions", True)),
+                    hp_ncc_threshold=float(params.get("hp_ncc_threshold", 0.78)),
+                    ssim_threshold=float(params.get("ssim_threshold", 0.88)),
+                    min_margin_over_shifted=float(params.get("min_margin_over_shifted", 0.25)),
+                    allow_inversion=bool(params.get("allow_inversion", True)),
+                )
+            elif bs_mode == "vertical_splice_discontinuity":
+                img_p, err_p = _resolve_image_param(
+                    sources,
+                    cache_dir,
+                    str(params.get("img_source_id") or params.get("img_a_source_id") or ""),
+                    str(params.get("img") or params.get("img_a") or ""),
+                )
+                if img_p is None:
+                    return {}, errors + [f"Gate A: blot_splice_and_scale_bar(vertical_splice_discontinuity) {err_p}"]
+                res = verify_blot_splice_and_scale_bar(
+                    mode=bs_mode,
+                    img_path=img_p,
+                    box=tuple(params["box"]) if params.get("box") else None,
+                    discloses_splice_line=bool(params.get("discloses_splice_line", False)),
+                    min_z_score=float(params.get("min_z_score", 5.5)),
+                    min_row_agreement=float(params.get("min_row_agreement", 0.65)),
+                    min_step_gray=float(params.get("min_step_gray", 10.0)),
+                )
+            else:
+                res = verify_blot_splice_and_scale_bar(**params)
         elif ctype == "reexecution_sandbox":
             if trusted_kernel_only:
                 # In base-branch auto-merge, untrusted contributor repro.py already ran inside Tier-1 isolated CI;

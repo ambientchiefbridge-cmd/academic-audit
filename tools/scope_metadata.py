@@ -78,6 +78,11 @@ CHECK_TYPE_TO_LAYER: dict[str, str] = {
     "clinical_psych_algebra": "statistical_tables",
     "stem_metrics_forensics": "statistical_tables",
     "archival_humanities_forensics": "plagiarism_and_overlap",
+    "table_ratio_and_subgroup": "statistical_tables",
+    "llm_and_reference_forensics": "citation_and_references",
+    "grant_and_ethics_forensics": "funding_and_coi",
+    "editorial_and_cartel_forensics": "citation_and_references",
+    "blot_splice_and_scale_bar": "figures_and_plots",
 }
 
 GIT_SHA40_RE = re.compile(r"^[0-9a-f]{40}$")

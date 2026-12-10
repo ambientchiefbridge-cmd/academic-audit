@@ -234,8 +234,8 @@
     "PHANTOM_OR_MISMATCHED_CITATION": {
       "severity": "STRUCTURAL_VALIDITY_FAILURE",
       "category": "FINDING_CONFIRMED",
-      "kernel_checks": ["citation_forensics"],
-      "description": "Anchored bibliography entry cites an explicit DOI whose canonical OpenAlex metadata resolves to completely disjoint author surnames and an unrelated work title (Jaccard overlap < 0.10).",
+      "kernel_checks": ["citation_forensics", "llm_and_reference_forensics"],
+      "description": "Anchored bibliography entry cites an explicit DOI whose canonical OpenAlex metadata resolves to completely disjoint author surnames and an unrelated work title (Jaccard overlap < 0.10), or a DOI-less reference is absent or author-chimera mismatched across two or more canonical databases.",
       "required_falsification_fields": [
         "doi_verbatim_in_reference_verified",
         "typo_or_adjacent_doi_checked",
@@ -508,10 +508,61 @@
         "claimed_and_canonical_quotes"
       ]
     },
+    "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY": {
+      "severity": "MATHEMATICAL_IMPOSSIBILITY",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["table_ratio_and_subgroup"],
+      "description": "Reported OR/HR/RR/IRR confidence intervals violate exact log-scale midpoint symmetry or decision-p consistency, pooled subgroup totals fail exact weighted-mean or ANOVA within+between SD conservation, or single-center rare-disease recruitment exceeds physical catchment incidence ceilings.",
+      "required_falsification_fields": [
+        "asymmetric_ci_or_subgroup_missingness_checked",
+        "rounding_precision_and_catchment_verified",
+        "table_or_methods_quote"
+      ]
+    },
+    "LLM_GENERATION_RESIDUE_ARTIFACT": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["llm_and_reference_forensics"],
+      "description": "Published manuscript body text outside quotation marks and non-LLM-research articles retains unambiguous unedited conversational AI assistant boilerplate or refusal text.",
+      "required_falsification_fields": [
+        "outside_quotes_and_non_llm_study_verified",
+        "verbatim_manuscript_excerpt"
+      ]
+    },
+    "GRANT_OR_ETHICS_RECORD_CONTRADICTION": {
+      "severity": "EXTERNAL_RECORD_CONTRADICTION",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["grant_and_ethics_forensics"],
+      "description": "A claimed US federal NIH RePORTER or NSF grant ID does not exist, belongs to completely disjoint PIs and institutions without subaward disclosure, or fails project timeline checks, or an identical ethics/IRB/IACUC approval ID appears across unrelated cohorts or incompatible species.",
+      "required_falsification_fields": [
+        "subaward_or_umbrella_protocol_checked",
+        "canonical_grant_or_ethics_quote"
+      ]
+    },
+    "EDITORIAL_TIMELINE_OR_CARTEL_ANOMALY": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["editorial_and_cartel_forensics"],
+      "description": "Publisher JATS review chronology contains inverted dates, 0-2 day empirical turnaround, or special-issue same-day batch acceptance stamps, or bibliography concentrates >=6 references (>=25%) on a disjoint handling editor or reviewer.",
+      "required_falsification_fields": [
+        "invited_or_transferred_manuscript_checked",
+        "editor_or_timeline_quote"
+      ]
+    },
+    "BLOT_SPLICE_OR_SCALE_CONTRADICTION": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["blot_splice_and_scale_bar"],
+      "description": "Western blot loading-control strips duplicate across distinct conditions, gel lanes contain unmarked vertical background splice discontinuities, or microscopy scale bars contradict stated magnification ratios, FOV, or physical cell/organelle sizes.",
+      "required_falsification_fields": [
+        "disclosed_splice_or_same_experiment_checked",
+        "figure_caption_quote"
+      ]
+    },
     "REPRODUCED_CLEAN": {
       "severity": "REPRODUCED_CLEAN",
       "category": "REPRODUCED_CLEAN",
-      "kernel_checks": ["grim", "grimmer", "sprite_milp", "nhst", "contingency", "registry_diff", "reexecution_sandbox", "baseline_carlisle", "law_review_overlap", "bluebook_footnote_laundering", "legal_authority_misquotation", "legal_coi_and_recycling", "synthetic_data_forensics", "citation_forensics", "citation_claim_integrity", "evidential_fragility", "spreadsheet_forensics", "correlation_matrix_forensics", "supplement_conservation", "portfolio_reuse", "plot_geometry", "structural_isomorphism", "funding_coi", "version_diff", "paper_code_drift", "economics_forensics", "document_provenance", "pdf_vector_forensics", "bio_reagent_forensics", "clinical_psych_algebra", "stem_metrics_forensics", "archival_humanities_forensics"],
+      "kernel_checks": ["grim", "grimmer", "sprite_milp", "nhst", "contingency", "registry_diff", "reexecution_sandbox", "baseline_carlisle", "law_review_overlap", "bluebook_footnote_laundering", "legal_authority_misquotation", "legal_coi_and_recycling", "synthetic_data_forensics", "citation_forensics", "citation_claim_integrity", "evidential_fragility", "spreadsheet_forensics", "correlation_matrix_forensics", "supplement_conservation", "portfolio_reuse", "plot_geometry", "structural_isomorphism", "funding_coi", "version_diff", "paper_code_drift", "economics_forensics", "document_provenance", "pdf_vector_forensics", "bio_reagent_forensics", "clinical_psych_algebra", "stem_metrics_forensics", "archival_humanities_forensics", "table_ratio_and_subgroup", "llm_and_reference_forensics", "grant_and_ethics_forensics", "editorial_and_cartel_forensics", "blot_splice_and_scale_bar"],
       "description": "All audited summary statistics, table margins, registry records, deposited dataset pipelines, biological reagents, spectral/vector figures, physical/chemical bounds, panel/historical records, archival document provenance checks, pinned code repositories, or historical attribution checks reproduce within standard tolerances with zero confirmed anomalies.",
       "required_falsification_fields": [
         "methods_quote"

@@ -495,3 +495,127 @@ def verify_working_paper_raw_data_diff(
         "feasible": not confirmed,
         "verdict_code": "UNDISCLOSED_PREPRINT_PUBLICATION_DRIFT" if confirmed else "REPRODUCED_CLEAN",
     }
+
+
+AUTHOR_CHANGE_DISCLOSURE_RE = re.compile(
+    r"\b(?:author(?:ship|s)?\s+(?:was|were|have\s+been|has\s+been)?\s*(?:updated|revised|changed|added|expanded|corrected)|"
+    r"added\s+(?:co-?)?authors?\s+(?:since|after|from)\s+(?:the\s+)?preprint|"
+    r"corrigendum\s+(?:to|regarding)\s+authorship)\b",
+    re.IGNORECASE,
+)
+
+
+def _norm_author_identity(raw_name: str) -> tuple[str, str]:
+    """Normalize an author name string to (lowercase_surname, first_initial)."""
+    s = " ".join(str(raw_name or "").replace(".", " ").split()).strip()
+    if not s:
+        return ("", "")
+    # Strip trailing ORCID/affiliation markers in parentheses
+    s = re.sub(r"\([^)]*\)", "", s).strip()
+    if "," in s:
+        last_part, rest = [p.strip() for p in s.split(",", 1)]
+        first_toks = re.findall(r"[A-Za-z]+", rest)
+        last_toks = re.findall(r"[A-Za-z-]+", last_part)
+        surname = last_toks[-1].lower() if last_toks else ""
+        first_init = first_toks[0][0].lower() if first_toks else ""
+        return (surname, first_init)
+    toks = re.findall(r"[A-Za-z-]+", s)
+    if not toks:
+        return ("", "")
+    if len(toks) == 1:
+        return (toks[0].lower(), "")
+    surname = toks[-1].lower()
+    first_init = toks[0][0].lower()
+    return (surname, first_init)
+
+
+def _surname_in_set(surname: str, candidates: set[str]) -> bool:
+    if not surname:
+        return False
+    if surname in candidates:
+        return True
+    parts = [p for p in surname.split("-") if len(p) >= 3]
+    for cand in candidates:
+        cparts = [p for p in cand.split("-") if len(p) >= 3]
+        if any(p == cand or p in cparts for p in parts):
+            return True
+    return False
+
+
+def verify_preprint_author_swap(
+    preprint_authors: list[str],
+    published_authors: list[str],
+    discloses_authorship_change: bool = False,
+    published_full_text: str = "",
+    min_added_authors: int = 2,
+    min_replaced_fraction: float = 0.5,
+) -> dict[str, Any]:
+    """Detect undisclosed authorship-for-sale / majority roster or anchor-author swaps between preprint and published versions."""
+    pre_clean = [str(a).strip() for a in (preprint_authors or []) if str(a).strip()]
+    pub_clean = [str(a).strip() for a in (published_authors or []) if str(a).strip()]
+    if not pre_clean or not pub_clean:
+        raise ValueError("preprint_author_swap requires non-empty preprint_authors and published_authors")
+
+    pre_norm = [_norm_author_identity(a) for a in pre_clean]
+    pub_norm = [_norm_author_identity(a) for a in pub_clean]
+    pre_surnames = [sn for sn, _ in pre_norm if sn]
+    pub_surnames = [sn for sn, _ in pub_norm if sn]
+    pre_set = set(pre_surnames)
+    pub_set = set(pub_surnames)
+
+    retained = sorted(sn for sn in pre_set if _surname_in_set(sn, pub_set))
+    dropped = sorted(sn for sn in pre_set if not _surname_in_set(sn, pub_set))
+    added = sorted(sn for sn in pub_set if not _surname_in_set(sn, pre_set))
+    union_n = max(1, len(pre_set | pub_set))
+    jaccard_overlap = len(retained) / float(union_n)
+    all_pre_retained = len(dropped) == 0
+
+    first_pre = pre_surnames[0] if pre_surnames else ""
+    last_pre = pre_surnames[-1] if pre_surnames else ""
+    first_pub = pub_surnames[0] if pub_surnames else ""
+    last_pub = pub_surnames[-1] if pub_surnames else ""
+
+    divergences: list[dict[str, Any]] = []
+    if len(pre_surnames) >= 2 and not all_pre_retained:
+        first_gone = bool(first_pre) and not _surname_in_set(first_pre, pub_set)
+        last_gone = bool(last_pre) and not _surname_in_set(last_pre, pub_set)
+        if first_gone or last_gone:
+            divergences.append(
+                {
+                    "kind": "first_or_last_author_replaced",
+                    "first_author_dropped": first_gone,
+                    "last_author_dropped": last_gone,
+                    "preprint_first_last": [first_pre, last_pre],
+                    "published_first_last": [first_pub, last_pub],
+                    "dropped_surnames": dropped,
+                }
+            )
+
+    if jaccard_overlap < (1.0 - float(min_replaced_fraction)) and len(added) >= int(min_added_authors) and not all_pre_retained:
+        divergences.append(
+            {
+                "kind": "majority_roster_swap",
+                "jaccard_overlap": round(jaccard_overlap, 4),
+                "added_surnames": added,
+                "dropped_surnames": dropped,
+            }
+        )
+
+    disclosed = bool(discloses_authorship_change) or bool(
+        published_full_text and AUTHOR_CHANGE_DISCLOSURE_RE.search(published_full_text)
+    )
+    confirmed = bool(divergences) and (not disclosed)
+    return {
+        "check_type": "version_diff",
+        "mode": "preprint_author_swap",
+        "preprint_author_count": len(pre_clean),
+        "published_author_count": len(pub_clean),
+        "retained_surnames": retained,
+        "dropped_surnames": dropped,
+        "added_surnames": added,
+        "jaccard_overlap": round(jaccard_overlap, 4),
+        "disclosed_in_paper": disclosed,
+        "divergences": divergences,
+        "feasible": not confirmed,
+        "verdict_code": "UNDISCLOSED_PREPRINT_PUBLICATION_DRIFT" if confirmed else "REPRODUCED_CLEAN",
+    }

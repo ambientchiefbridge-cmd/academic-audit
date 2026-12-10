@@ -58,6 +58,11 @@ PLAIN_VERDICT_EXPLANATIONS: dict[str, str] = {
     "PHYSICAL_OR_CHEMICAL_CONSERVATION_VIOLATION": "reported elemental analysis, exact mass spectroscopy, crystal structure coordinates, solar-cell efficiency, Faradaic efficiency, or battery capacity violate physical or stoichiometric laws",
     "CROSS_LANGUAGE_OVERLAP_ANOMALY": "ordered proper nouns, dates, numbers, and citations mirror an earlier uncited foreign-language work across seven or more aligned anchors",
     "PRIMARY_SOURCE_MISQUOTATION": "a claimed verbatim quotation or date attributed to a digitized historical primary source is absent from, negation-reversed relative to, or date-contradicted by the archival record",
+    "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY": "reported ratio confidence intervals violate log-scale symmetry, pooled subgroup statistics violate exact ANOVA weighted mean or SD identities, or rare-disease sample counts exceed catchment incidence limits",
+    "LLM_GENERATION_RESIDUE_ARTIFACT": "the manuscript body outside quotation marks retains unedited conversational AI assistant boilerplate or refusal text",
+    "GRANT_OR_ETHICS_RECORD_CONTRADICTION": "a claimed federal grant record fails public PI, institution, or timeline verification, or an identical ethics approval number appears across unrelated cohorts or incompatible species",
+    "EDITORIAL_TIMELINE_OR_CARTEL_ANOMALY": "peer-review chronology shows inverted dates or zero-to-two-day empirical acceptance, or citations concentrate disproportionately on the handling editor or reviewer",
+    "BLOT_SPLICE_OR_SCALE_CONTRADICTION": "loading-control blot strips are duplicated across conditions, gel lanes contain unmarked vertical splices, or scale bars contradict stated microscopy dimensions",
     "REPRODUCED_CLEAN": "all checked numbers, tables, or attributions matched canonical public records with zero discrepancies",
 }
 

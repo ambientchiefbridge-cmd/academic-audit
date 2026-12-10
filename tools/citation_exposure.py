@@ -52,6 +52,64 @@ ALZ_THEME_RULES: list[tuple[str, re.Pattern[str]]] = [
     ("Epidemiology & Population Risk", re.compile(r"\b(?:cohort|epidemiolog\w+|incidence|prevalence|risk factor|mortality|population|longitudinal)\b", re.I)),
 ]
 
+HIGH_STAKES_GUIDELINE_RE = re.compile(
+    r"\b(?:clinical\s+practice\s+guideline|cochrane\s+(?:database|systematic\s+review)|"
+    r"uspstf|preventive\s+services\s+task\s+force|cdc\s+(?:guideline|recommendation)|"
+    r"mmwr|who\s+guideline|nice\s+guideline|nccn\s+guideline|aha/acc|esc\s+guidelines?|"
+    r"practice\s+guideline|fda\s+(?:guidance|approval|advisory|label|safety\s+communication)|"
+    r"systematic\s+review\s+and\s+meta[- ]analysis)\b",
+    re.IGNORECASE,
+)
+HIGH_STAKES_LEGAL_RE = re.compile(
+    r"\b(?:supreme\s+court|court\s+of\s+appeals|district\s+court|circuit\s+court|"
+    r"f\.\s?2d|f\.\s?3d|f\.\s?4th|f\.\s?supp\.|u\.s\.\s+reports|s\.\w\.\s?3d|"
+    r"amicus\s+(?:curiae|brief)|courtlistener|law\s+review|law\s+journal|"
+    r"statute|sentencing\s+commission|regulatory\s+impact)\b",
+    re.IGNORECASE,
+)
+
+
+def classify_high_stakes_citing_work(title: str, venue: str = "", work_type: str = "") -> list[str]:
+    """Classify a downstream citing record as clinical guideline/regulatory policy or legal/court exposure."""
+    blob = f"{title} {venue} {work_type}".strip()
+    if not blob:
+        return []
+    tags: list[str] = []
+    if HIGH_STAKES_GUIDELINE_RE.search(blob):
+        tags.append("clinical_guideline_or_policy")
+    if HIGH_STAKES_LEGAL_RE.search(blob) or str(work_type or "").strip().lower() in ("opinion", "case", "court_opinion"):
+        tags.append("legal_opinion_or_scholarship")
+    return tags
+
+
+def summarize_high_stakes_citations(citing_works: list[dict[str, Any]]) -> dict[str, Any]:
+    """Summarize downstream high-stakes clinical guideline and court/legal citation counts from citing work metadata."""
+    guideline_rows: list[dict[str, Any]] = []
+    legal_rows: list[dict[str, Any]] = []
+    for cw in citing_works or []:
+        if not isinstance(cw, dict):
+            continue
+        title = str(cw.get("title") or "")
+        venue = str(cw.get("venue") or cw.get("journal") or cw.get("court") or "")
+        wtype = str(cw.get("type") or cw.get("work_type") or "")
+        tags = classify_high_stakes_citing_work(title, venue=venue, work_type=wtype)
+        entry = {
+            "id": str(cw.get("work_id") or cw.get("id") or cw.get("pmcid") or cw.get("doi") or ""),
+            "title": title[:160],
+            "venue": venue[:120],
+            "hop": cw.get("hop"),
+        }
+        if "clinical_guideline_or_policy" in tags:
+            guideline_rows.append(entry)
+        if "legal_opinion_or_policy" in tags or "legal_opinion_or_scholarship" in tags:
+            legal_rows.append(entry)
+    return {
+        "guideline_citations": len(guideline_rows),
+        "legal_citations": len(legal_rows),
+        "guideline_sample": guideline_rows[:15],
+        "legal_sample": legal_rows[:15],
+    }
+
 
 def _pmc_digits(raw: str) -> str:
     norm = normalize_pmcid(raw)
@@ -283,6 +341,7 @@ def _build_rollups_from_sets(
     non_pmc_cites: dict[str, int],
     hop1_expanded_count: int,
     source_mode: str,
+    citing_works_meta: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     seed_pmc_set = {s["pmc_num"] for s in seeds if s.get("pmc_num")}
     seed_wid_set = {s["work_id"] for s in seeds if s.get("work_id")}
@@ -403,6 +462,33 @@ def _build_rollups_from_sets(
     cat_h1_total = sum(1 for v in catalog_hits.values() if v == 1)
     cat_w2_total = len(catalog_hits)
 
+    # Classify downstream high-stakes guideline/policy and court/legal exposure
+    exposed_records: list[dict[str, Any]] = []
+    seen_hs_ids: set[str] = set()
+    for w in works:
+        wid = str(w.get("id") or "")
+        if wid in catalog_hits:
+            seen_hs_ids.add(wid)
+            exposed_records.append(
+                {
+                    "work_id": wid,
+                    "title": str(w.get("title") or ""),
+                    "venue": str(w.get("journal") or ""),
+                    "type": str(w.get("type") or w.get("track") or ""),
+                    "hop": catalog_hits[wid],
+                }
+            )
+    for cw in citing_works_meta or []:
+        if not isinstance(cw, dict):
+            continue
+        cid = str(cw.get("work_id") or cw.get("id") or cw.get("pmcid") or cw.get("doi") or "")
+        if cid and cid in seen_hs_ids:
+            continue
+        if cid:
+            seen_hs_ids.add(cid)
+        exposed_records.append(cw)
+    hs_summary = summarize_high_stakes_citations(exposed_records)
+
     return {
         "schema": SCHEMA_VERSION,
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -421,9 +507,12 @@ def _build_rollups_from_sets(
             "catalog_hop1_pct": round((100.0 * cat_h1_total / total_cat_pmc), 2) if total_cat_pmc > 0 else 0.0,
             "catalog_within_2_hops_count": int(cat_w2_total),
             "catalog_within_2_hops_pct": round((100.0 * cat_w2_total / total_cat_pmc), 2) if total_cat_pmc > 0 else 0.0,
+            "high_stakes_guideline_citations": int(hs_summary["guideline_citations"]),
+            "high_stakes_legal_citations": int(hs_summary["legal_citations"]),
         },
         "by_track": by_track,
         "alzheimers_themes": alzheimers_themes,
+        "high_stakes_exposure": hs_summary,
         "top_seeds": top_seeds[:30],
         "catalog_hits": catalog_hits,
     }

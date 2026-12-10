@@ -1051,3 +1051,290 @@ def verify_subpanel_duplication(
         "feasible": not confirmed,
         "verdict_code": "SUBPANEL_DUPLICATION_MATCH" if confirmed else "REPRODUCED_CLEAN",
     }
+
+
+def _load_gray_float(
+    img_path: Path | str,
+    box: tuple[int, int, int, int] | list[int] | None = None,
+) -> np.ndarray:
+    """Load an image or sub-box as a float64 grayscale array in [0, 1]."""
+    p = Path(img_path)
+    with Image.open(p) as im:
+        gray = im.convert("L")
+        if box is not None:
+            if len(box) != 4:
+                raise ValueError("Crop box must have 4 integer coordinates [x0, y0, x1, y1]")
+            x0, y0, x1, y1 = [int(v) for v in box]
+            gray = gray.crop((x0, y0, x1, y1))
+        return np.asarray(gray, dtype=np.float64) / 255.0
+
+
+def verify_blot_splice_and_scale_bar(
+    mode: str,
+    img_path: Path | str | None = None,
+    box: tuple[int, int, int, int] | list[int] | None = None,
+    img_a_path: Path | str | None = None,
+    img_b_path: Path | str | None = None,
+    box_a: tuple[int, int, int, int] | list[int] | None = None,
+    box_b: tuple[int, int, int, int] | list[int] | None = None,
+    uncredited_or_distinct_conditions: bool = True,
+    hp_ncc_threshold: float = 0.78,
+    ssim_threshold: float = 0.88,
+    min_margin_over_shifted: float = 0.25,
+    allow_inversion: bool = True,
+    discloses_splice_line: bool = False,
+    min_z_score: float = 5.5,
+    min_row_agreement: float = 0.65,
+    min_step_gray: float = 10.0,
+    scale_bar_px: float | None = None,
+    scale_bar_um: float | None = None,
+    panel_b_scale_bar_px: float | None = None,
+    panel_b_scale_bar_um: float | None = None,
+    claimed_magnification_ratio: float = 1.0,
+    measured_object_px: float | None = None,
+    claimed_object_um_min: float | None = None,
+    claimed_object_um_max: float | None = None,
+    panel_width_px: float | None = None,
+    claimed_fov_um: float | None = None,
+    ratio_tol: float = 0.25,
+    min_factor_contradiction: float = 2.0,
+) -> dict[str, Any]:
+    """Detect Western blot loading-control strip reuse, undisclosed vertical gel splices, and scale-bar magnification contradictions."""
+    mode_norm = str(mode or "").strip().lower()
+
+    if mode_norm == "loading_control_strip_reuse":
+        if img_a_path is None or img_b_path is None:
+            raise ValueError("loading_control_strip_reuse requires img_a_path and img_b_path")
+        arr_a = _load_gray_float(img_a_path, box_a)
+        arr_b = _load_gray_float(img_b_path, box_b)
+        if min(arr_a.shape) < 12 or min(arr_b.shape) < 12:
+            raise ValueError("Loading control strips must be at least 12 px on each side")
+        if float(np.std(arr_a) * 255.0) < 4.5 or float(np.std(arr_b) * 255.0) < 4.5:
+            return {
+                "check_type": "blot_splice_and_scale_bar",
+                "mode": mode_norm,
+                "reason": "near_flat_strip_rejected",
+                "feasible": True,
+                "verdict_code": "REPRODUCED_CLEAN",
+            }
+        # Resize B to match A's dimensions when aspect ratios are comparable
+        ha, wa = arr_a.shape
+        hb, wb = arr_b.shape
+        if (ha, wa) != (hb, wb):
+            pil_b = Image.fromarray(np.clip(arr_b * 255.0, 0, 255).astype(np.uint8), mode="L")
+            arr_b = np.asarray(pil_b.resize((wa, ha), Image.Resampling.BILINEAR), dtype=np.float64) / 255.0
+
+        variants: list[tuple[str, np.ndarray]] = [
+            ("rot0", arr_b),
+            ("fliph", np.fliplr(arr_b)),
+            ("flipv", np.flipud(arr_b)),
+            ("rot180", np.rot90(arr_b, 2)),
+        ]
+        inv_opts = (False, True) if allow_inversion else (False,)
+        fine_a = arr_a - ndimage.gaussian_filter(arr_a, sigma=1.1)
+        best: dict[str, Any] = {
+            "transform": "rot0",
+            "inverted": False,
+            "highpass_ncc": 0.0,
+            "fine_highpass_ncc": 0.0,
+            "shifted_control_ncc": 0.0,
+            "highpass_ncc_margin": 0.0,
+            "ssim": 0.0,
+            "matched": False,
+        }
+        for inv in inv_opts:
+            for tname, tarr in variants:
+                cand = (1.0 - tarr) if inv else tarr
+                hp = compute_highpass_ncc_vs_shifted(arr_a, cand, already_highpass=False)
+                fine_cand = cand - ndimage.gaussian_filter(cand, sigma=1.1)
+                fine_hp_v = _compute_ncc(fine_a, fine_cand)
+                ssim_v = _compute_ssim(arr_a, cand)
+                hp_v = float(hp["highpass_ncc"])
+                margin_v = float(hp["highpass_ncc_margin"])
+                ok = fine_hp_v >= 0.62 and (
+                    (hp_v >= float(hp_ncc_threshold) and margin_v >= float(min_margin_over_shifted) and ssim_v >= 0.72)
+                    or (ssim_v >= float(ssim_threshold) and hp_v >= 0.65 and margin_v >= 0.20)
+                )
+                score = fine_hp_v + hp_v + 0.5 * ssim_v + (2.0 if ok else 0.0)
+                best_score = (
+                    float(best["fine_highpass_ncc"])
+                    + float(best["highpass_ncc"])
+                    + 0.5 * float(best["ssim"])
+                    + (2.0 if best["matched"] else 0.0)
+                )
+                if score > best_score:
+                    best = {
+                        "transform": tname,
+                        "inverted": inv,
+                        "highpass_ncc": round(hp_v, 4),
+                        "fine_highpass_ncc": round(float(fine_hp_v), 4),
+                        "shifted_control_ncc": round(float(hp["shifted_control_ncc"]), 4),
+                        "highpass_ncc_margin": round(margin_v, 4),
+                        "ssim": round(float(ssim_v), 4),
+                        "matched": ok,
+                    }
+        confirmed = bool(best["matched"]) and bool(uncredited_or_distinct_conditions)
+        return {
+            "check_type": "blot_splice_and_scale_bar",
+            "mode": mode_norm,
+            "uncredited_or_distinct_conditions": bool(uncredited_or_distinct_conditions),
+            **best,
+            "feasible": not confirmed,
+            "verdict_code": "BLOT_SPLICE_OR_SCALE_CONTRADICTION" if confirmed else "REPRODUCED_CLEAN",
+        }
+
+    if mode_norm == "vertical_splice_discontinuity":
+        if img_path is None:
+            raise ValueError("vertical_splice_discontinuity requires img_path")
+        arr_255 = _load_gray_float(img_path, box) * 255.0
+        h, w = arr_255.shape
+        if h < 16 or w < 24:
+            raise ValueError("Gel strip crop must be at least 16x24 px for splice discontinuity check")
+
+        # Column-to-column unsigned and signed jumps on interior columns
+        diff_x = arr_255[:, 1:] - arr_255[:, :-1]  # shape (h, w-1), index c corresponds to boundary x=c+1
+        col_mean_abs = np.mean(np.abs(diff_x), axis=0)
+        border = max(3, int(round(0.08 * w)))
+        interior_idx = np.arange(border, max(border + 1, (w - 1) - border))
+
+        # Mask explicit white/black divider lines that researchers add to disclose splices
+        explicit_divider = np.zeros(w - 1, dtype=bool)
+        for c in range(w - 1):
+            col_l = arr_255[:, c]
+            col_r = arr_255[:, c + 1]
+            if (
+                float(np.mean(col_l >= 245.0)) >= 0.85
+                or float(np.mean(col_r >= 245.0)) >= 0.85
+                or float(np.mean(col_l <= 10.0)) >= 0.85
+                or float(np.mean(col_r <= 10.0)) >= 0.85
+            ):
+                explicit_divider[c] = True
+
+        # Zero out columns adjacent to explicit divider seams so honest splice markers are never flagged
+        near_divider = explicit_divider.copy()
+        for shift in (-2, -1, 1, 2):
+            near_divider |= np.roll(explicit_divider, shift)
+
+        valid_cols = [int(c) for c in interior_idx if not near_divider[c]]
+        if len(valid_cols) < 8:
+            return {
+                "check_type": "blot_splice_and_scale_bar",
+                "mode": mode_norm,
+                "explicit_divider_columns": int(np.sum(explicit_divider)),
+                "discloses_splice_line": True,
+                "feasible": True,
+                "verdict_code": "REPRODUCED_CLEAN",
+            }
+
+        bg_vals = col_mean_abs[valid_cols]
+        med = float(np.median(bg_vals))
+        mad = max(0.5, float(np.median(np.abs(bg_vals - med))) * 1.4826)
+
+        best_col = max(valid_cols, key=lambda c: float(col_mean_abs[c]))
+        peak_step = float(col_mean_abs[best_col])
+        z_score = (peak_step - med) / mad
+
+        row_med = np.median(np.abs(diff_x[:, valid_cols]), axis=1)
+        row_thresh = np.maximum(6.0, 2.5 * row_med)
+        row_agreement = float(np.mean(np.abs(diff_x[:, best_col]) > row_thresh))
+
+        edge_rows = max(2, int(round(0.20 * h)))
+        bg_diff_top_bot = np.concatenate([diff_x[:edge_rows, best_col], diff_x[-edge_rows:, best_col]])
+        bg_shift = abs(float(np.mean(bg_diff_top_bot)))
+
+        nbr_l = float(col_mean_abs[max(0, best_col - 2)])
+        nbr_r = float(col_mean_abs[min(w - 2, best_col + 2)])
+        nbr_ratio = peak_step / max(1.0, 0.5 * (nbr_l + nbr_r))
+
+        seam_detected = (
+            z_score >= float(min_z_score)
+            and row_agreement >= float(min_row_agreement)
+            and (peak_step >= float(min_step_gray) or bg_shift >= float(min_step_gray))
+            and nbr_ratio >= 3.0
+        )
+        confirmed = seam_detected and (not bool(discloses_splice_line))
+        return {
+            "check_type": "blot_splice_and_scale_bar",
+            "mode": mode_norm,
+            "peak_boundary_x": int(best_col + 1),
+            "peak_step_gray": round(peak_step, 3),
+            "background_shift_gray": round(bg_shift, 3),
+            "median_col_step": round(med, 3),
+            "z_score": round(z_score, 3),
+            "row_agreement": round(row_agreement, 4),
+            "neighbor_ratio": round(nbr_ratio, 3),
+            "explicit_divider_columns": int(np.sum(explicit_divider)),
+            "discloses_splice_line": bool(discloses_splice_line),
+            "feasible": not confirmed,
+            "verdict_code": "BLOT_SPLICE_OR_SCALE_CONTRADICTION" if confirmed else "REPRODUCED_CLEAN",
+        }
+
+    if mode_norm == "scale_bar_magnification_contradiction":
+        if scale_bar_px is None or scale_bar_um is None or float(scale_bar_px) <= 0 or float(scale_bar_um) <= 0:
+            raise ValueError("scale_bar_magnification_contradiction requires positive scale_bar_px and scale_bar_um")
+        um_per_px = float(scale_bar_um) / float(scale_bar_px)
+        contradictions: list[dict[str, Any]] = []
+
+        if panel_b_scale_bar_px is not None and panel_b_scale_bar_um is not None:
+            if float(panel_b_scale_bar_px) <= 0 or float(panel_b_scale_bar_um) <= 0:
+                raise ValueError("panel_b scale bar pixel and micron lengths must be positive")
+            um_per_px_b = float(panel_b_scale_bar_um) / float(panel_b_scale_bar_px)
+            observed_scale_ratio = um_per_px / max(1e-12, um_per_px_b)
+            expected_ratio = max(1e-12, float(claimed_magnification_ratio))
+            rel_err = abs(observed_scale_ratio - expected_ratio) / expected_ratio
+            if rel_err > float(ratio_tol):
+                contradictions.append(
+                    {
+                        "kind": "cross_panel_scale_ratio_mismatch",
+                        "um_per_px_a": round(um_per_px, 6),
+                        "um_per_px_b": round(um_per_px_b, 6),
+                        "observed_um_per_px_ratio": round(observed_scale_ratio, 4),
+                        "claimed_magnification_ratio": round(expected_ratio, 4),
+                        "rel_discrepancy": round(rel_err, 4),
+                    }
+                )
+
+        if measured_object_px is not None and float(measured_object_px) > 0:
+            implied_um = float(measured_object_px) * um_per_px
+            too_small = (
+                claimed_object_um_min is not None
+                and implied_um < float(claimed_object_um_min) / max(1.01, float(min_factor_contradiction))
+            )
+            too_large = (
+                claimed_object_um_max is not None
+                and implied_um > float(claimed_object_um_max) * max(1.01, float(min_factor_contradiction))
+            )
+            if too_small or too_large:
+                contradictions.append(
+                    {
+                        "kind": "implied_biological_structure_size_impossible",
+                        "measured_object_px": float(measured_object_px),
+                        "implied_um": round(implied_um, 4),
+                        "claimed_object_um_range": [claimed_object_um_min, claimed_object_um_max],
+                    }
+                )
+
+        if panel_width_px is not None and claimed_fov_um is not None and float(panel_width_px) > 0 and float(claimed_fov_um) > 0:
+            implied_fov = float(panel_width_px) * um_per_px
+            fov_err = abs(implied_fov - float(claimed_fov_um)) / float(claimed_fov_um)
+            if fov_err > float(ratio_tol):
+                contradictions.append(
+                    {
+                        "kind": "field_of_view_contradiction",
+                        "implied_fov_um": round(implied_fov, 4),
+                        "claimed_fov_um": float(claimed_fov_um),
+                        "rel_discrepancy": round(fov_err, 4),
+                    }
+                )
+
+        confirmed = bool(contradictions)
+        return {
+            "check_type": "blot_splice_and_scale_bar",
+            "mode": mode_norm,
+            "um_per_px": round(um_per_px, 6),
+            "contradictions": contradictions,
+            "feasible": not confirmed,
+            "verdict_code": "BLOT_SPLICE_OR_SCALE_CONTRADICTION" if confirmed else "REPRODUCED_CLEAN",
+        }
+
+    raise ValueError(f"Unsupported blot_splice_and_scale_bar mode: {mode!r}")

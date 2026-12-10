@@ -61,6 +61,11 @@ CHECK_TYPE_TO_EG_FAMILY: dict[str, str] = {
     "legal_coi_and_recycling": "reporting_completeness",
     "spinbot_plagiarism": "methodological_check",
     "law_review_overlap": "methodological_check",
+    "table_ratio_and_subgroup": "statistical_consistency",
+    "llm_and_reference_forensics": "citation_integrity",
+    "grant_and_ethics_forensics": "reporting_completeness",
+    "editorial_and_cartel_forensics": "methodological_check",
+    "blot_splice_and_scale_bar": "image_integrity",
 }
 
 

@@ -51,6 +51,7 @@ from forensics.correlation_and_matrix import (  # noqa: E402
     extract_jats_correlation_matrices,
     verify_correlation_matrix_psd,
 )
+from forensics.editorial_and_cartel_forensics import verify_review_timeline_impossibility  # noqa: E402
 from forensics.fabrication_indicators import (  # noqa: E402
     MEAN_SD_PM_RE,
     extract_jats_table_forensic_leads,
@@ -60,6 +61,7 @@ from forensics.law_review_forensics import (  # noqa: E402
     count_on_file_with_author,
     extract_bluebook_citations,
 )
+from forensics.llm_and_reference_forensics import verify_llm_prompt_residue  # noqa: E402
 from forensics.registry_diff import analyze_registry_timeline  # noqa: E402
 from forensics.reproducibility_crisis import extract_evidential_fragility_leads  # noqa: E402
 from forensics.source_anchor import (  # noqa: E402
@@ -84,6 +86,7 @@ from forensics.structural_isomorphism import (  # noqa: E402
     extract_jats_reference_dois,
     extract_jats_table_skeletons,
 )
+from forensics.table_ratio_and_subgroup import verify_log_ratio_ci_midpoint  # noqa: E402
 from forensics.version_diff import resolve_work_versions  # noqa: E402
 from plain_summary import resolve_plain_summary  # noqa: E402
 from scope_metadata import get_verifier_git_commit, infer_examination_scope  # noqa: E402
@@ -146,6 +149,65 @@ PDF_DISCLOSURE_RE = re.compile(
     re.IGNORECASE,
 )
 COI_SNIPPET_RE = re.compile(r"\b(?:conflict|competing\s+interest|disclos\w+)\b", re.IGNORECASE)
+RATIO_CI_RE = re.compile(
+    r"\b(OR|aOR|HR|aHR|RR|aRR|IRR)\s*(?:=|:)?\s*(\d+\.\d+)\s*"
+    r"(?:\(|\[|,?\s*95%\s*CI\s*[:=]?\s*\(?)\s*(\d+\.\d+)\s*(?:[-\u2013\u2014]|to|,)\s*(\d+\.\d+)\s*[\)\]]?",
+    re.IGNORECASE,
+)
+
+
+def _scan_wave2_text_leads(
+    full_text: str,
+    paper_title: str = "",
+    jats_meta: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Run fast offline Wave-2 screening for LLM residue, impossible review timelines, and log-ratio CI midpoints."""
+    llm_res: dict[str, Any] = {"verdict_code": "REPRODUCED_CLEAN", "unquoted_residue_hits": []}
+    if full_text.strip():
+        try:
+            llm_res = verify_llm_prompt_residue(full_text, paper_title=paper_title)
+        except Exception:
+            pass
+
+    timeline_res: dict[str, Any] = {"verdict_code": "REPRODUCED_CLEAN", "anomalies": []}
+    if isinstance(jats_meta, dict) and (jats_meta.get("received_date") or jats_meta.get("accepted_date")):
+        try:
+            timeline_res = verify_review_timeline_impossibility(
+                received_date=str(jats_meta.get("received_date") or ""),
+                revised_date=str(jats_meta.get("revised_date") or ""),
+                accepted_date=str(jats_meta.get("accepted_date") or ""),
+            )
+        except Exception:
+            pass
+
+    ratio_scanned = 0
+    ratio_flagged: list[dict[str, Any]] = []
+    norm_t = full_text.replace("\u2212", "-")
+    for m in RATIO_CI_RE.finditer(norm_t):
+        if ratio_scanned >= 40:
+            break
+        kind, r_s, lo_s, hi_s = m.group(1).upper(), m.group(2), m.group(3), m.group(4)
+        dec = max(len(r_s.split(".")[1]), len(lo_s.split(".")[1]), len(hi_s.split(".")[1]))
+        ratio_scanned += 1
+        try:
+            chk = verify_log_ratio_ci_midpoint(
+                ratio=float(r_s),
+                ci_low=float(lo_s),
+                ci_high=float(hi_s),
+                decimals=dec,
+                ratio_kind=kind,
+            )
+            if chk["verdict_code"] != "REPRODUCED_CLEAN":
+                ratio_flagged.append({"quote": m.group(0), **chk})
+        except Exception:
+            continue
+
+    return {
+        "llm_residue": llm_res,
+        "review_timeline": timeline_res,
+        "ratio_ci_scanned": ratio_scanned,
+        "ratio_ci_flagged": ratio_flagged,
+    }
 
 KERNEL_CHECK_SCHEMAS: dict[str, dict[str, Any]] = {
     "grim": {
@@ -467,9 +529,9 @@ KERNEL_CHECK_SCHEMAS: dict[str, dict[str, Any]] = {
         },
     },
     "version_diff": {
-        "summary": "Compare anchored preprint/working-paper and published journal versions of the same study for undisclosed outcome switches, sample-size/arm drops, significance flips, or raw microdata/summary-table distribution shifts.",
+        "summary": "Compare anchored preprint/working-paper and published journal versions of the same study for undisclosed outcome switches, sample-size/arm drops, significance flips, raw microdata/summary-table distribution shifts, or undisclosed author swaps.",
         "verdicts": ["UNDISCLOSED_PREPRINT_PUBLICATION_DRIFT", "REPRODUCED_CLEAN"],
-        "modes": ["text_claim_diff", "working_paper_raw_data_diff"],
+        "modes": ["text_claim_diff", "working_paper_raw_data_diff", "preprint_author_swap"],
         "required_params": [],
         "optional_params": [
             "mode", "preprint_source_id", "published_source_id", "preprint_claims", "published_claims",
@@ -478,6 +540,8 @@ KERNEL_CHECK_SCHEMAS: dict[str, dict[str, Any]] = {
             "working_paper_filename", "published_filename",
             "working_paper_stats", "published_stats", "variables",
             "discloses_version_change", "n_shift_tol", "moment_shift_tol",
+            "preprint_authors", "published_authors", "discloses_authorship_change",
+            "min_added_authors", "min_replaced_fraction",
         ],
         "example_params": {
             "mode": "working_paper_raw_data_diff",
@@ -613,6 +677,94 @@ KERNEL_CHECK_SCHEMAS: dict[str, dict[str, Any]] = {
             "claimed_quote": "The committee unanimously approved the measure without objection.",
             "claimed_source_year": 1892,
             "canonical_source_year": 1892,
+        },
+    },
+    "table_ratio_and_subgroup": {
+        "summary": "Verify OR/HR/RR/IRR log-scale CI midpoint symmetry and CI/p decision consistency, pooled subgroup weighted-mean and ANOVA within+between SD conservation, and rare-disease catchment recruitment ceilings.",
+        "verdicts": ["RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY", "REPRODUCED_CLEAN"],
+        "modes": ["log_ratio_ci_midpoint", "subgroup_weighted_mean_conservation", "rare_disease_recruitment_ceiling"],
+        "required_params": ["mode"],
+        "optional_params": [
+            "ratio", "ci_low", "ci_high", "decimals", "ratio_kind", "asymmetric_method_disclosed",
+            "ci_level", "reported_p", "p_operator", "p_decimals", "alpha",
+            "subgroups", "total_n", "total_mean", "total_sd", "mean_decimals", "sd_decimals",
+            "sample_sd", "missing_data_disclosed",
+            "claimed_n", "catchment_population", "annual_incidence_per_100k", "recruitment_years",
+            "single_or_listed_centers_only", "safety_multiplier",
+        ],
+        "example_params": {"mode": "log_ratio_ci_midpoint", "ratio": 2.15, "ci_low": 1.10, "ci_high": 2.40, "decimals": 2},
+    },
+    "llm_and_reference_forensics": {
+        "summary": "Detect unedited conversational LLM assistant prompt/refusal boilerplate in manuscript body text (guarded against quotes and LLM-focused papers) and verify DOI-less citations across two or more canonical bibliographic databases.",
+        "verdicts": ["LLM_GENERATION_RESIDUE_ARTIFACT", "PHANTOM_OR_MISMATCHED_CITATION", "REPRODUCED_CLEAN"],
+        "modes": ["llm_prompt_residue", "doiless_phantom_reference"],
+        "required_params": ["mode"],
+        "optional_params": [
+            "target_source_id", "paper_title", "matched_excerpt", "paper_studies_llms_or_prompts",
+            "canonical_search_source_ids", "canonical_source_id", "databases_queried",
+            "cited_entry_quote", "claimed_title", "claimed_author_surnames", "claimed_year",
+            "claimed_journal", "min_title_jaccard",
+        ],
+        "example_params": {"mode": "llm_prompt_residue", "target_source_id": "main_xml"},
+    },
+    "grant_and_ethics_forensics": {
+        "summary": "Verify NIH RePORTER / NSF Award grant numbers, PI surnames, awardee institutions, and timelines against canonical JSON snapshots, and screen recycled IRB/IACUC approval numbers across unrelated cohorts or incompatible species.",
+        "verdicts": ["GRANT_OR_ETHICS_RECORD_CONTRADICTION", "REPRODUCED_CLEAN"],
+        "modes": ["federal_grant_verification", "recycled_ethics_approval_number"],
+        "required_params": ["mode"],
+        "optional_params": [
+            "grant_source_id", "grant_id", "paper_author_surnames", "paper_institutions",
+            "paper_pub_year", "agency", "discloses_subaward_or_collaboration",
+            "approval_id", "paper_a_meta", "paper_b_meta", "discloses_shared_cohort_or_umbrella_irb",
+        ],
+        "example_params": {
+            "mode": "federal_grant_verification",
+            "grant_source_id": "nih_reporter_r01",
+            "grant_id": "R01CA123456",
+            "paper_author_surnames": ["Smith"],
+        },
+    },
+    "editorial_and_cartel_forensics": {
+        "summary": "Detect JATS peer-review chronology inversions, 0-2 day empirical turnaround anomalies, special-issue same-day batch acceptances, and disjoint handling-editor or reviewer citation stuffing.",
+        "verdicts": ["EDITORIAL_TIMELINE_OR_CARTEL_ANOMALY", "REPRODUCED_CLEAN"],
+        "modes": ["review_timeline_impossibility", "editor_or_reviewer_citation_stuffing"],
+        "required_params": ["mode"],
+        "optional_params": [
+            "received_date", "revised_date", "accepted_date", "published_date",
+            "article_kind", "is_invited_or_editorial", "transferred_manuscript_disclosed",
+            "special_issue_batch_dates",
+            "reference_records", "target_author_surnames", "handling_editor_surnames",
+            "reviewer_surnames", "cited_target_author_name", "min_stuffed_refs",
+            "min_stuffed_fraction", "unrelated_domain_verified",
+        ],
+        "example_params": {
+            "mode": "review_timeline_impossibility",
+            "received_date": "2024-05-10",
+            "accepted_date": "2024-05-01",
+            "article_kind": "empirical",
+        },
+    },
+    "blot_splice_and_scale_bar": {
+        "summary": "Verify Western blot loading-control strip reuse across distinct conditions, unmarked vertical background splice seams in gel strips, and microscopy scale-bar vs magnification/object/FOV contradictions.",
+        "verdicts": ["BLOT_SPLICE_OR_SCALE_CONTRADICTION", "REPRODUCED_CLEAN"],
+        "modes": ["loading_control_strip_reuse", "vertical_splice_discontinuity", "scale_bar_magnification_contradiction"],
+        "required_params": ["mode"],
+        "optional_params": [
+            "img_a_source_id", "img_b_source_id", "img_source_id", "img_a", "img_b", "img",
+            "box_a", "box_b", "box", "uncredited_or_distinct_conditions",
+            "hp_ncc_threshold", "ssim_threshold", "min_margin_over_shifted", "allow_inversion",
+            "discloses_splice_line", "min_z_score", "min_row_agreement", "min_step_gray",
+            "scale_bar_px", "scale_bar_um", "panel_b_scale_bar_px", "panel_b_scale_bar_um",
+            "claimed_magnification_ratio", "measured_object_px", "claimed_object_um_min",
+            "claimed_object_um_max", "panel_width_px", "claimed_fov_um",
+            "ratio_tol", "min_factor_contradiction",
+        ],
+        "example_params": {
+            "mode": "scale_bar_magnification_contradiction",
+            "scale_bar_px": 100,
+            "scale_bar_um": 50,
+            "panel_width_px": 500,
+            "claimed_fov_um": 50.0,
         },
     },
 }
@@ -2218,6 +2370,8 @@ def cmd_precheck(args: argparse.Namespace) -> int:
         for m in NHST_CHI2_RE.finditer(full_text):
             df1, stat_v, op, p_str = float(m.group(1)), float(m.group(2)), m.group(3), m.group(4)
             nhst_leads.append({"quote": m.group(0), **verify_nhst("chi2", stat_v, float(p_str), op, df1=df1, p_decimals=max(2, len(p_str) - 1))})
+        work_title_hint = str(_work_by_id(wid).get("title") or "") if wid else ""
+        wave2_leads = _scan_wave2_text_leads(full_text, paper_title=work_title_hint)
         leads = {
             "work_id": wid,
             "source_kind": "authorized_text" if bundle_sources else "local_private_file",
@@ -2226,6 +2380,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
             "nhst_candidates_scanned": len(nhst_leads),
             "nhst_flagged": [x for x in nhst_leads if x["verdict_code"] != "REPRODUCED_CLEAN"],
             "nhst_clean_sample": [x for x in nhst_leads if x["verdict_code"] == "REPRODUCED_CLEAN"][:10],
+            "wave2_leads": wave2_leads,
         }
         cache_dir.mkdir(parents=True, exist_ok=True)
         out_path = cache_dir / "precheck_leads.json"
@@ -2345,6 +2500,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
                 continue
 
         linked_code_repos = extract_linked_github_repos(full_text)
+        wave2_leads = _scan_wave2_text_leads(full_text, paper_title=str(work_rec.get("title") or ""))
         leads = {
             "work_id": wid,
             "source_kind": "oa_pdf",
@@ -2368,6 +2524,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
                 "total_flagged": len(pdf_td_leads),
             },
             "fragility_leads": pdf_frag_leads,
+            "wave2_leads": wave2_leads,
         }
         out_path = cache_dir / "precheck_leads.json"
         out_path.write_text(json.dumps(leads, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -2528,6 +2685,11 @@ def cmd_precheck(args: argparse.Namespace) -> int:
                 )
 
     linked_code_repos = extract_linked_github_repos(full_text)
+    wave2_leads = _scan_wave2_text_leads(
+        full_text,
+        paper_title=str(target_work.get("title") or ""),
+        jats_meta=jats_meta,
+    )
     leads = {
         "work_id": wid,
         "editorial_metadata": jats_meta,
@@ -2544,6 +2706,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
         "external_registry_checks": external_registry_checks,
         "version_links": version_links_pre,
         "linked_code_repos": linked_code_repos,
+        "wave2_leads": wave2_leads,
     }
     out_path = cache_dir / "precheck_leads.json"
     out_path.write_text(json.dumps(leads, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -2558,7 +2721,10 @@ def cmd_precheck(args: argparse.Namespace) -> int:
         f"corr_non_psd={len(corr_flagged)}, supplements={supp_count}, "
         f"retracted_refs={ret_refs}, external_checks={ext_hits}, s3_figs={fig_blob_count}, "
         f"fig_clones={len(s3_figure_scan.get('confirmed_duplications') or [])}, "
-        f"github_repos={len(linked_code_repos)}"
+        f"github_repos={len(linked_code_repos)}, "
+        f"ratio_ci_flagged={len(wave2_leads['ratio_ci_flagged'])}, "
+        f"llm_residue={len(wave2_leads['llm_residue'].get('unquoted_residue_hits') or [])}, "
+        f"timeline_flags={len(wave2_leads['review_timeline'].get('anomalies') or [])}"
     )
     if work_track in ("alzheimers-neuro", "preclinical-bio") or fig_blob_count > 0:
         print(f"Cross-paper lab sweep hint: python tools/desk.py lab-sweep --work-id {wid}")
