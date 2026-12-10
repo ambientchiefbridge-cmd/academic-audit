@@ -29,6 +29,7 @@ VERDICT_CODE_LABELS: dict[str, str] = {
     "SUMMARY_EFFECT_REPRODUCTION_MISMATCH": "meta-analysis pooled effect fails reproduction",
     "REGISTERED_ENDPOINT_DIVERGENCE": "published outcome diverges from trial registry",
     "DISGUISED_PLAGIARISM_SPINBOT": "unattributed textual overlap or paraphrasing",
+    "UNATTRIBUTED_VERBATIM_OVERLAP": "unattributed verbatim or near-verbatim text overlap",
     "UNDISCLOSED_FUNDING_OR_COI": "undisclosed funding or conflict of interest",
     "DUPLICATE_IMAGE_REGION_DETECTED": "duplicated image region detected",
     "PRIMARY_DATA_REANALYSIS_MISMATCH": "open dataset reanalysis disagrees with text",

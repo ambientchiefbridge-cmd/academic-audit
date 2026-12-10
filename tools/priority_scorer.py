@@ -91,6 +91,23 @@ TIER1_VENUES: set[str] = {
     "michigan law review",
     "virginia law review",
     "california law review",
+    "critical inquiry",
+    "pmla",
+    "american historical review",
+    "past & present",
+    "past and present",
+    "journal of philosophy",
+    "philosophical review",
+    "mind",
+    "nous",
+    "ethics",
+    "history and theory",
+    "new literary history",
+    "representations",
+    "language",
+    "linguistic inquiry",
+    "speculum",
+    "classical quarterly",
 }
 
 TIER2_VENUES: set[str] = {
@@ -114,6 +131,15 @@ TIER2_VENUES: set[str] = {
     "georgetown law journal",
     "vanderbilt law review",
     "cornell law review",
+    "environmental humanities",
+    "small axe",
+    "small axe a caribbean journal of criticism",
+    "public culture",
+    "signs",
+    "applied linguistics",
+    "discourse studies",
+    "language teaching",
+    "church history",
 }
 
 TRIAL_TITLE_RE = re.compile(
@@ -589,6 +615,8 @@ def score_catalog_works(
         surface_pts = 0.0
         if track == "law-reviews":
             surface_pts += 6.0 if LAW_COI_TITLE_RE.search(title) else 2.0
+        elif track == "humanities":
+            surface_pts += 4.5
         else:
             if track == "clinical-trials" or w.get("nct_ids") or TRIAL_TITLE_RE.search(title):
                 surface_pts += 6.5

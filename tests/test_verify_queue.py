@@ -164,6 +164,45 @@ class TestVerifyQueue(unittest.TestCase):
         self.assertTrue(any("confidentiality/safety scan" in e for e in errs3))
         self.assertTrue(any("public https:// URL" in e for e in errs3))
 
+    def test_humanities_track_year_bounds_and_prefix(self) -> None:
+        base = _base_catalog()
+        head_ok = copy.deepcopy(base)
+        head_ok["works"].append(
+            {
+                "id": "huma-hartman-2008-a1b2c3",
+                "track": "humanities",
+                "stratum": "community_added",
+                "score": 90,
+                "pmcid": "",
+                "doi": "10.1215/07990537-2008-004",
+                "title": "Venus in Two Acts",
+                "pub_year": 2008,
+                "journal_name": "Small Axe",
+                "oa_pdf_url": "https://example.org/venus.pdf",
+            }
+        )
+        ok, errs, added = verify_queue_additions(ROOT, base, head_ok, live_fetch=False)
+        self.assertTrue(ok, errs)
+        self.assertEqual(len(added), 1)
+
+        head_bad = copy.deepcopy(base)
+        head_bad["works"].append(
+            {
+                "id": "huma-post2022-2023-ff00aa",
+                "track": "humanities",
+                "stratum": "community_added",
+                "score": 85,
+                "pmcid": "",
+                "title": "Post-2022 humanities essay exceeding cutoff",
+                "pub_year": 2023,
+                "journal_name": "Critical Inquiry",
+                "oa_pdf_url": "https://example.org/post2022.pdf",
+            }
+        )
+        ok_bad, errs_bad, _ = verify_queue_additions(ROOT, base, head_bad, live_fetch=False)
+        self.assertFalse(ok_bad)
+        self.assertTrue(any("2000 and 2022" in e for e in errs_bad))
+
 
 if __name__ == "__main__":
     unittest.main()

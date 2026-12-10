@@ -14,6 +14,8 @@ import re
 import sys
 from typing import Any
 
+from lxml import etree
+
 TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
@@ -248,6 +250,7 @@ def _run_kernel_check(
     cache_dir: Path,
     sources: dict[str, bytes],
     trusted_kernel_only: bool = False,
+    track: str = "",
 ) -> tuple[dict[str, Any], list[str]]:
     errors: list[str] = []
     ctype = str(check.get("check_type") or "").strip().lower()
@@ -347,6 +350,18 @@ def _run_kernel_check(
             ok_prior, msg_prior = verify_quote_anchor(sources[prior_sid], prior_loc)
             if not ok_prior:
                 errors.append(f"Gate A: prior passage anchor failed for check {check.get('id')}: {msg_prior}")
+            raw_target = sources[target_sid]
+            if raw_target[:5] == b"%PDF-":
+                t_pdf_bytes: bytes | None = raw_target
+                t_full_text = ""
+            else:
+                t_pdf_bytes = None
+                if raw_target.lstrip().startswith(b"<"):
+                    xml_root = etree.fromstring(raw_target, parser=etree.XMLParser(recover=True))
+                    t_full_text = " ".join(xml_root.itertext())
+                else:
+                    t_full_text = raw_target.decode("utf-8", errors="replace")
+            default_cutoff = 2022 if track == "humanities" else 2015
             res = verify_law_review_overlap(
                 target_passage=str((locator or {}).get("verbatim_quote") or ""),
                 prior_passage=prior_quote,
@@ -355,10 +370,11 @@ def _run_kernel_check(
                 shared_authors=list(params.get("shared_authors") or []),
                 prior_author_surnames=list(params.get("prior_author_surnames") or []),
                 prior_work_title_anchor=str(params.get("prior_work_title_anchor") or ""),
-                target_pdf_bytes=sources[target_sid],
+                target_pdf_bytes=t_pdf_bytes,
+                target_full_text=t_full_text,
                 target_page_start=(locator or {}).get("page_start"),
                 target_page_end=(locator or {}).get("page_end"),
-                max_historical_pub_year=int(params.get("max_historical_pub_year", 2015)),
+                max_historical_pub_year=int(params.get("max_historical_pub_year", default_cutoff)),
                 min_passage_words=int(params.get("min_passage_words", 35)),
                 min_contiguous_words=int(params.get("min_contiguous_words", 25)),
                 check_mode=str(params.get("check_mode") or "unattributed_overlap"),
@@ -464,6 +480,7 @@ def _run_gate_a(
         return False, errors, meta
 
     computed_codes: list[str] = []
+    proof_track = str(proof.get("track") or "").strip().lower()
     for chk in checks:
         res, chk_errs = _run_kernel_check(
             chk,
@@ -471,6 +488,7 @@ def _run_gate_a(
             cache_dir=cache_dir,
             sources=sources,
             trusted_kernel_only=trusted_kernel_only,
+            track=proof_track,
         )
         errors.extend(chk_errs)
         if res:

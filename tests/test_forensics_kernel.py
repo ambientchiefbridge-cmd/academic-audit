@@ -581,6 +581,43 @@ class TestForensicsKernel(unittest.TestCase):
         self.assertEqual(clean["verdict_code"], "REPRODUCED_CLEAN")
         self.assertFalse(clean["entity_omitted_in_target"])
 
+    def test_humanities_text_overlap_2022_cutoff_and_clean_control(self) -> None:
+        passage = (
+            "Archival silence in Atlantic historiography compels historians to confront the limits of colonial "
+            "ledgers while testing whether narrative reconstruction introduces speculative claims that exceed "
+            "surviving documentary witnesses across early modern maritime records and parish registers."
+        )
+        res_find = verify_law_review_overlap(
+            target_passage=passage,
+            prior_passage=passage,
+            target_pub_year=2021,
+            prior_pub_year=2008,
+            shared_authors=[],
+            prior_author_surnames=["Hartman"],
+            prior_work_title_anchor="Archival Silence and Maritime Records",
+            target_pdf_bytes=None,
+            target_full_text=f"Section 2. {passage} Endnote 7: See Braudel (1972).",
+            max_historical_pub_year=2022,
+        )
+        self.assertTrue(res_find["historical_cutoff_ok"])
+        self.assertEqual(res_find["verdict_code"], "UNATTRIBUTED_VERBATIM_OVERLAP")
+
+        res_clean = verify_law_review_overlap(
+            target_passage=passage,
+            prior_passage="Early Greek lyric poetry circulated through sympotic performance networks across archaic city states.",
+            target_pub_year=2021,
+            prior_pub_year=2008,
+            shared_authors=[],
+            prior_author_surnames=["Nagy"],
+            prior_work_title_anchor="Archaic Lyric Performance",
+            target_pdf_bytes=None,
+            target_full_text=f"Section 2. {passage}",
+            max_historical_pub_year=2022,
+            check_mode="attribution_control",
+        )
+        self.assertEqual(res_clean["verdict_code"], "REPRODUCED_CLEAN")
+        self.assertLess(res_clean["max_contiguous_words"], 5)
+
 
 if __name__ == "__main__":
     unittest.main()

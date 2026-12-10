@@ -72,6 +72,7 @@ def _load_valid_tracks(root: Path) -> set[str]:
             "nutrition-epi",
             "applied-econ",
             "law-reviews",
+            "humanities",
         }
     data = json.loads(tracks_path.read_text(encoding="utf-8"))
     return {str(t.get("id") or "").strip() for t in (data.get("tracks") or []) if t.get("id")}
@@ -170,6 +171,11 @@ def verify_queue_additions(
                 py = w.get("pub_year")
                 if isinstance(py, bool) or not isinstance(py, int) or not (1850 <= py <= 2015):
                     errors.append(f"{wid}: law-reviews work must have integer pub_year between 1850 and 2015")
+
+            if track == "humanities":
+                py = w.get("pub_year")
+                if isinstance(py, bool) or not isinstance(py, int) or not (2000 <= py <= 2022):
+                    errors.append(f"{wid}: humanities work must have integer pub_year between 2000 and 2022")
 
             if w.get("stratum") != "community_added":
                 errors.append(f"{wid}: stratum must be 'community_added' (got {w.get('stratum')!r})")
