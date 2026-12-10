@@ -1,6 +1,6 @@
 # Academic audit catalog
 
-Verified audits: 26 (18 confirmed findings, 8 clean controls) | Open cohort works in queue: 37954
+Verified audits: 26 (18 confirmed findings, 8 clean controls) | Open cohort works in queue: 37964
 
 ## Published machine-verified audits
 
@@ -91,7 +91,7 @@ Verified audits: 26 (18 confirmed findings, 8 clean controls) | Open cohort work
 | 52 | `nutr-pmc9707744` | `nutrition-epi` | 47.3 (6.7/11.9/28.8) | `PMC9707744` | finding:same_author(Tyler J VanderWeele->appl-pmc8546498), finding:same_journal(PloS one->clin-pmc5884496) | Identifying pathways to religious service attendance among older adults: A lagged exposure |
 | 53 | `nutr-pmc6066282` | `nutrition-epi` | 47.3 (23.9/8.0/15.4) | `PMC6066282` | finding:same_institution(University of North Caro->nutr-pmc2020496), finding:same_institution(University of California->psyc-pmc8196355) | An Integrated TCGA Pan-Cancer Clinical Data Resource to Drive High-Quality Survival Outcom |
 | 54 | `appl-pmc8938267` | `applied-econ` | 47.3 (23.4/8.0/15.9) | `PMC8938267` | finding:same_institution(Saint Louis University->psyc-pmc12960516), cluster:team(17) | Long-term cardiovascular outcomes of COVID-19. |
-| 55 | `nutr-pmc2910600` | `nutrition-epi` | 47.2 (24.8/10.2/12.3) | `PMC2910600` | finding:same_institution(University of North Caro->nutr-pmc2020496), finding:same_journal(PLoS Medicine->nutr-pmc2020496) | Social relationships and mortality risk: a meta-analytic review. |
+| 55 | `nutr-pmc2910600` | `nutrition-epi` | 47.2 (24.8/10.2/12.2) | `PMC2910600` | finding:same_institution(University of North Caro->nutr-pmc2020496), finding:same_journal(PLoS Medicine->nutr-pmc2020496) | Social relationships and mortality risk: a meta-analytic review. |
 | 56 | `nutr-pmc6227755` | `nutrition-epi` | 47.1 (24.2/6.8/16.0) | `PMC6227755` | finding:same_institution(Harvard University->appl-pmc8546498), finding:same_institution(Harvard University->clin-pmc5884496) | Global, regional, and national comparative risk assessment of 84 behavioural, environmenta |
 | 57 | `nutr-pmc13267013` | `nutrition-epi` | 47.0 (1.5/12.5/33.0) | `PMC13267013` | finding:same_team(Joanne Salas & Scott Sec->psyc-pmc12960516), finding:same_author(Joanne Salas->psyc-pmc12960516) | Prescription opioid use and 12-month depression trajectories. |
 | 58 | `ml-pmc4636487` | `ml-compbio` | 46.9 (26.3/6.0/14.7) | `PMC4636487` | finding:same_institution(University of Lausanne->nutr-pmc2020496), finding:same_institution(Oregon Health & Science ->psyc-pmc7790395) | The consensus molecular subtypes of colorectal cancer. |
