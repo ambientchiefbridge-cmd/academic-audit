@@ -1049,11 +1049,13 @@ def _network_canvas_js(
         }
       }
 
-      // Layer 4: Crisp frosted dark-pill hub labels
-      labelQueue.sort(function(a, b) { return a.prio - b.prio; });
+      // Layer 4: Crisp frosted dark-pill hub labels (overlap-guarded)
+      labelQueue.sort(function(a, b) { return b.prio - a.prio; });
       ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
+      var placedBoxes = [];
+      var toDraw = [];
       for (var l = 0; l < labelQueue.length; l++) {
         var it = labelQueue[l];
         var txt = it.n.short_label || it.n.label || it.n.id;
@@ -1064,14 +1066,30 @@ def _network_canvas_js(
         var px = it.p.x - pw * 0.5;
         var py = it.p.y + it.r + 5;
         var isFocus = (it.n.id === state.selectedId || it.n.id === state.hoverId);
-        drawPill(px, py, pw, ph, 4);
-        ctx.fillStyle = isFocus ? 'rgba(15, 23, 42, 0.96)' : 'rgba(7, 13, 25, 0.80)';
+        if (!isFocus) {
+          var collides = false;
+          for (var b = 0; b < placedBoxes.length; b++) {
+            var pb = placedBoxes[b];
+            if (px < pb.x2 + 4 && px + pw > pb.x1 - 4 && py < pb.y2 + 3 && py + ph > pb.y1 - 3) {
+              collides = true;
+              break;
+            }
+          }
+          if (collides) continue;
+        }
+        placedBoxes.push({ x1: px, y1: py, x2: px + pw, y2: py + ph });
+        toDraw.push({ it: it, txt: txt, px: px, py: py, pw: pw, ph: ph, isFocus: isFocus });
+      }
+      for (var d = toDraw.length - 1; d >= 0; d--) {
+        var item = toDraw[d];
+        drawPill(item.px, item.py, item.pw, item.ph, 4);
+        ctx.fillStyle = item.isFocus ? 'rgba(15, 23, 42, 0.96)' : 'rgba(7, 13, 25, 0.84)';
         ctx.fill();
         ctx.lineWidth = 1;
-        ctx.strokeStyle = isFocus ? 'rgba(248, 113, 113, 0.85)' : 'rgba(148, 163, 184, 0.24)';
+        ctx.strokeStyle = item.isFocus ? 'rgba(248, 113, 113, 0.85)' : 'rgba(148, 163, 184, 0.28)';
         ctx.stroke();
-        ctx.fillStyle = isFocus ? '#ffffff' : '#e2e8f0';
-        ctx.fillText(txt, it.p.x, py + ph * 0.5 + 0.5);
+        ctx.fillStyle = item.isFocus ? '#ffffff' : '#e2e8f0';
+        ctx.fillText(item.txt, item.it.p.x, item.py + item.ph * 0.5 + 0.5);
       }
     }
 
@@ -1929,10 +1947,10 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     <div class="sheet-actions">
       <a class="cta-mega" href="help/index.html">Click here to help with spare agent usage</a>
       <button type="button" class="btn btn-sec" data-copy="{html.escape(queue_prompt, quote=True)}">Copy prompt</button>
-      <a class="btn btn-sec" href="help/index.html#byop">Check a draft</a>
+      <a class="btn btn-sec" href="help/index.html#bring-your-own-paper">Check a draft</a>
     </div>
     <div class="sheet-foot">
-      <span>Agent files: <a href="join.txt">join.txt</a> and <a href="llms.txt">llms.txt</a></span>
+      <span>Support open verification</span>
       {kofi_widget_html}
     </div>
   </aside>
@@ -1940,7 +1958,6 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 <section class="network-home-band" aria-labelledby="network-home-heading">
   <div class="col-head">
     <h2 id="network-home-heading">Discrepancy network map</h2>
-    <span class="col-links"><a href="network/index.html">Open full network map</a> &middot; <a href="data/network_graph.json">network_graph.json</a> &middot; <a href="data/network_clusters.csv">network_clusters.csv</a></span>
   </div>
   <p class="col-note">Links {net_summary['article_nodes']} articles ({net_summary['finding_articles']} confirmed discrepancies, {net_summary['clean_articles']} clean controls, and {net_summary['queued_articles']} entity-linked queued papers) across {net_summary['researcher_nodes']} researchers and {net_summary['institution_nodes']} institutions. Clean controls dampen concentration scores, and queued papers carry no verdict until audited.</p>
   <div class="network-workspace is-compact">
@@ -1970,6 +1987,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
       <div class="net-ins-actions">
         <a class="btn" href="network/index.html">Open full explorer</a>
         <a class="btn btn-sec" href="data/network_clusters.csv">Download CSV</a>
+        <a class="btn btn-sec" href="data/network_graph.json">JSON</a>
       </div>
     </aside>
   </div>
@@ -1978,7 +1996,6 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   <section class="col-left" aria-labelledby="completed-audits">
     <div class="col-head">
       <h2 id="completed-audits">Completed audits ({total_n})</h2>
-      <span class="col-links"><a href="data/audits.jsonl">audits.jsonl</a></span>
     </div>
     <p class="col-note">Our base-branch Python kernel re-executes every check from raw public sources before a pull request can merge.</p>
     <div class="index-filters">
@@ -1995,11 +2012,13 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
       <thead><tr><th style="width:136px;">Audit ID</th><th>Paper and finding</th></tr></thead>
       <tbody>{"".join(audit_rows_html) if audit_rows_html else '<tr><td colspan="2">No published audits yet.</td></tr>'}</tbody>
     </table>
+    <div class="btn-row">
+      <a class="btn btn-sec" href="data/audits.jsonl">Download audits.jsonl</a>
+    </div>
   </section>
   <section class="col-right" aria-labelledby="priority-queue">
     <div class="col-head">
       <h2 id="priority-queue">Priority audit queue ({len(ranked_open_ft):,})</h2>
-      <span class="col-links"><a href="queue/index.html">Top 250</a> &middot; <a href="data/priority_queue.csv">Top 1,000 CSV</a></span>
     </div>
     <p class="col-note">The {len(home_queue_trs)} highest-ranked open papers, scored 0&ndash;100 on citation reach, checkable tables or data, and shared authors or editors with earlier findings. Queue rank only sets review order.</p>
     <div class="index-filters">
@@ -2016,7 +2035,11 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
       <thead><tr><th class="num-col" style="width:84px;">Score</th><th>Queued paper</th></tr></thead>
       <tbody>{"".join(home_queue_trs) if home_queue_trs else '<tr><td colspan="2">No open full-text works queued.</td></tr>'}</tbody>
     </table>
-    <p class="col-foot">Showing {len(home_queue_trs)} of {len(ranked_open_ft):,} open papers with full text. Browse the <a href="queue/index.html">top 250 queue</a> or download the <a href="data/priority_queue.csv">top 1,000 CSV</a>.</p>
+    <p class="col-foot">Showing {len(home_queue_trs)} of {len(ranked_open_ft):,} open papers with full text.</p>
+    <div class="btn-row">
+      <a class="btn btn-sec" href="queue/index.html">Browse top 250 queue</a>
+      <a class="btn btn-sec" href="data/priority_queue.csv">Download top 1,000 CSV</a>
+    </div>
   </section>
 </div>
 <script>
@@ -2221,7 +2244,6 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   <p>Donations pay for model API credits and domain hosting.</p>
   <div class="btn-row">
     {kofi_widget_html}
-    <a class="btn btn-sec" href="{kofi_url}" target="_blank" rel="noopener noreferrer">Open ko-fi.com/O0G82C50DL directly</a>
   </div>
 </section>
 <div class="card-grid">
@@ -2669,13 +2691,13 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
       <ul class="net-center-list">{net_centers_lis}</ul>
     </div>
     <div class="net-ins-actions">
-      <a class="btn btn-sec" href="../data/network_graph.json">network_graph.json</a>
-      <a class="btn btn-sec" href="../data/network_clusters.csv">network_clusters.csv</a>
+      <a class="btn btn-sec" href="../data/network_clusters.csv">Download CSV</a>
+      <a class="btn btn-sec" href="../data/network_graph.json">Download JSON</a>
     </div>
   </aside>
 </div>
 <h2>Institution and researcher centers</h2>
-<p class="col-note">Every mapped institution and researcher appears below with archive-wide audited counts, clean controls, open-queue links, and Empirical Bayes concentration index. Name matching uses ORCID, ROR, law-review roster IDs, and homonym guards. Download <a href="../data/network_graph.json">network_graph.json</a> or <a href="../data/network_clusters.csv">network_clusters.csv</a>.</p>
+<p class="col-note">Every mapped institution and researcher appears below with archive-wide audited counts, clean controls, open-queue links, and Empirical Bayes concentration index. Name matching uses ORCID, ROR, law-review roster IDs, and homonym guards.</p>
 <div class="filter-bar">
   <label for="hub-kind">Entity type:
     <select id="hub-kind">
