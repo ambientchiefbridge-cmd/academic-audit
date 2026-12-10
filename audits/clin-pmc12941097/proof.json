@@ -1,0 +1,253 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc12941097",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "In Results section 3.3, the flower CBD-dominant versus THC-dominant anxiety slope is reported as beta = 0.03 with a strictly negative 95% confidence interval [-0.03, -0.002], placing the point estimate outside its own interval.\nIn Table 1, baseline demographic percentages fail arithmetic checks against stated arm totals, including 5 of 81 reported as 6.1% (exact 6.2%) and three 7 of 74 cells reported as 9.4% (exact 9.5%).\nSecondary-outcome framing against NCT03491384 is disclosed, and audited F-test controls and all 29 DOI references reproduce cleanly.",
+  "work_meta": {
+    "title": "Therapeutically Motivated Cannabis Use for Anxiety: Daily and Longitudinal Reductions Vary Between Flower and Edible Products.",
+    "doi": "10.3390/ijerph23020224",
+    "pmcid": "PMC12941097",
+    "openalex_id": null,
+    "pub_year": 2026,
+    "journal_name": "International journal of environmental research and public health",
+    "journal_issn": "1661-7827",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT03491384"
+    ],
+    "authors": [
+      {
+        "name": "Luiza Rosa",
+        "orcid": "0009-0006-6479-9300",
+        "position": "first"
+      },
+      {
+        "name": "Jonathon K Lisano",
+        "orcid": "0009-0001-9964-7028",
+        "position": "middle"
+      },
+      {
+        "name": "Carillon J Skrzynski",
+        "orcid": "0000-0003-1283-5059",
+        "position": "middle"
+      },
+      {
+        "name": "Angela D Bryan",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "L Cinnamon Bidwell",
+        "orcid": "0000-0001-6762-7586",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Colorado Boulder",
+        "ror": null
+      },
+      {
+        "name": "Institute of Cognitive Science",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIDA NIH HHS",
+      "National Institute on Drug Abuse",
+      "National Institute on Drug Abuse (NIDA)"
+    ],
+    "editors": [
+      {
+        "name": "Lindsey M. West",
+        "orcid": null,
+        "role": "academic_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": "2025-12-04",
+      "accepted_date": "2026-02-06",
+      "published_date": "2026-02-10",
+      "turnaround_days": 64
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_reg_flower_cbd_beta",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REGRESSION_CI_STAT_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc12941097",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[3]/p",
+        "verbatim_quote": "A similar pattern emerged with participants in the CBD-dominant group when compared to the THC-dominant group ( β = 0.03, 95% CI [−0.03, −0.002], p = 0.04).",
+        "anchored_numbers": [
+          "0.03",
+          "0.002"
+        ]
+      },
+      "params": {
+        "beta": 0.03,
+        "ci_low": -0.03,
+        "ci_high": -0.002
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "methods_quote": "All statistical procedures and visualizations were conducted in R [25] using a range of packages, including dplyr, sjPlot, ltm, nlme, emmeans, and ggplot2 [26,27,28,29,30,31]."
+      },
+      "counterfactual_summary": "The positive estimate beta = 0.03 lies completely outside the 95% CI [-0.03, -0.002]; the symmetric midpoint of [-0.03, -0.002] is -0.016 (SE = 0.0071), so even negating 0.03 places it on the lower bound rather than at the interval center."
+    },
+    {
+      "id": "chk_tab1_eth_morethanone_cbd",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc12941097",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/floats-group/table-wrap[1]/table/tbody/tr[20]",
+        "verbatim_quote": "More than one race/ethnicity 5 (6.1) 6 (8.2) 7 (9.4) 1 (2.6) 5 (12.8) 3 (7.5)",
+        "anchored_numbers": [
+          "5",
+          "6.1"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            5,
+            76
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 5,
+            "denominator": 81,
+            "reported_pct": 6.1,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Note: NS = non-significant p-value > 0.05. Age was reported as mean ± standard deviation, all other measures had number of participants (percentage within the group). All data reported in this table was collected during baseline appointment."
+      },
+      "counterfactual_summary": "Ethnicity counts in Flower CBD (n = 81) sum to exactly 81 (0+4+1+63+4+5+4), and exact 5/81 is 6.173% (rounds to 6.2%), not 6.1%; reported percentages sum to 99.8%, ruling out forced 100.0% rounding."
+    },
+    {
+      "id": "chk_tab1_eth_hispanic_thc",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc12941097",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/floats-group/table-wrap[1]/table/tbody/tr[19]",
+        "verbatim_quote": "Hispanic/Latino 4 (4.9) 4 (5.5) 7 (9.4) 2 (5.3) 0 (0) 0 (0)",
+        "anchored_numbers": [
+          "7",
+          "9.4"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            7,
+            67
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 7,
+            "denominator": 74,
+            "reported_pct": 9.4,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Note: NS = non-significant p-value > 0.05. Age was reported as mean ± standard deviation, all other measures had number of participants (percentage within the group). All data reported in this table was collected during baseline appointment."
+      },
+      "counterfactual_summary": "With Flower THC denominator n = 74, 7/74 equals 9.459% (rounds to 9.5%), not 9.4%; the same column rounds 44/74 (59.459%) up to 59.5% and 33/74 (44.595%) up to 44.6%, ruling out uniform truncation."
+    },
+    {
+      "id": "chk_nhst_edible_baseline",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12941097",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/floats-group/table-wrap[2]",
+        "verbatim_quote": "fewer edible products ( F (1, 334) = 9.46, p = 0.002) than the edibles group."
+      },
+      "params": {
+        "test_type": "F",
+        "stat": 9.46,
+        "reported_p": 0.002,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "df1": 1.0,
+        "df2": 334.0
+      },
+      "falsification_checks": {
+        "methods_quote": "Group-level differences in baseline variables such as age and cannabis expectancies were evaluated using ANOVA."
+      },
+      "counterfactual_summary": "F(1, 334) = 9.46 yields exact p = 0.00227, reproducing reported p = 0.002."
+    },
+    {
+      "id": "chk_nhst_flower_grouptime",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12941097",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[3]/p",
+        "verbatim_quote": "shold for significance ( F (2, 6027) = 2.93, p = 0.053). Follow-up analyses ind"
+      },
+      "params": {
+        "test_type": "F",
+        "stat": 2.93,
+        "reported_p": 0.053,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "df1": 2.0,
+        "df2": 6027.0
+      },
+      "falsification_checks": {
+        "methods_quote": "Linear mixed-effects models tested whether anxiety changed over time, differed by cannabinoid group, and varied with use."
+      },
+      "counterfactual_summary": "F(2, 6027) = 2.93 yields exact p = 0.05347, reproducing reported p = 0.053."
+    },
+    {
+      "id": "chk_ref1_azcarate",
+      "check_type": "citation_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12941097",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/back/ref-list/ref[1]",
+        "verbatim_quote": "1. Azcarate P.M. Zhang A.J. Keyhani S. Steigerwald S. Ishida J.H. Cohen B.E. Medical reasons for marijuana use, forms of use, and patient perception of physician attitudes among the US population J. Gen. Intern. Med. 2020 35 1979 1986 10.1007/s11606-020-05800-7 32291715 PMC7352011"
+      },
+      "params": {
+        "canonical_source_id": "oa_10_1007_s11606_020_05800_7",
+        "cited_doi": "10.1007/s11606-020-05800-7",
+        "claimed_author_surnames": [
+          "Azcarate",
+          "Zhang",
+          "Keyhani",
+          "Steigerwald",
+          "Ishida",
+          "Cohen"
+        ],
+        "claimed_title": "Medical reasons for marijuana use, forms of use, and patient perception of physician attitudes among the US population"
+      },
+      "falsification_checks": {
+        "methods_quote": "Canonical OpenAlex record for DOI 10.1007/s11606-020-05800-7 matches all six authors and full title."
+      },
+      "counterfactual_summary": "Reference 1 DOI resolves cleanly to Azcarate et al. (2020) with title Jaccard 1.0."
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc3917707",
+  "track": "applied-econ",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Two tables in Palmer et al. (2012) contain mathematically impossible count-percentage and margin entries in the ALSPAC empirical example.\nIn Table 1, the FTO genotype counts (868, 2413, 810) sum to 4091 instead of the stated 5091, and 868/5091 is 17% rather than 37%; restoring the dropped digit to 1868 reconciles the sum, percentage, and Hardy-Weinberg p-value (0.51).\nIn Table 2, GNPDA2 maternal education reports 69/458 as 13% instead of 15%, while the printed odds ratio confirms 69/458 was the true data entry; regression intervals and 45 citations pass.",
+  "work_meta": {
+    "title": "Using multiple genetic variants as instrumental variables for modifiable risk factors.",
+    "doi": "10.1177/0962280210394459",
+    "pmcid": "PMC3917707",
+    "openalex_id": "W2151096860",
+    "pub_year": 2012,
+    "journal_name": "Statistical Methods in Medical Research",
+    "journal_issn": "0962-2802",
+    "subfield": "Genetics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Tom Palmer",
+        "orcid": "0000-0003-4655-4511",
+        "position": "first",
+        "is_corresponding": true,
+        "institutions": [
+          {
+            "name": "University of Bristol",
+            "ror": "0524sp257"
+          }
+        ]
+      },
+      {
+        "name": "D.A. Lawlor",
+        "orcid": "0000-0002-6793-2262",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Bristol",
+            "ror": "0524sp257"
+          }
+        ]
+      },
+      {
+        "name": "Roger M. Harbord",
+        "orcid": "0000-0002-2257-8271",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Bristol",
+            "ror": "0524sp257"
+          }
+        ]
+      },
+      {
+        "name": "Nuala A. Sheehan",
+        "orcid": "0000-0001-9094-2605",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Leicester",
+            "ror": "04h699437"
+          }
+        ]
+      },
+      {
+        "name": "Jonathan H. Tobias",
+        "orcid": "0000-0002-7475-3932",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Bristol",
+            "ror": "0524sp257"
+          }
+        ]
+      },
+      {
+        "name": "Nicholas John Timpson",
+        "orcid": "0000-0002-7141-9189",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Bristol",
+            "ror": "0524sp257"
+          }
+        ]
+      },
+      {
+        "name": "George Davey Smith",
+        "orcid": "0000-0002-1407-8314",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Bristol",
+            "ror": "0524sp257"
+          }
+        ]
+      },
+      {
+        "name": "Jonathan A C Sterne",
+        "orcid": "0000-0001-8496-6053",
+        "position": "last",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Bristol",
+            "ror": "0524sp257"
+          }
+        ]
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Bristol",
+        "ror": "0524sp257"
+      },
+      {
+        "name": "University of Leicester",
+        "ror": "04h699437"
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2012-06-01",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_table2_gnpda2_mea_pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc3917707",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[4]/p[2]/table-wrap",
+        "verbatim_quote": "2532) 151/838 (18%) 203/1236 (16%) 69/458 (13%) 0.90 (0.77, 1.04), p = 0.159 HHSC",
+        "anchored_numbers": [
+          "69",
+          "458",
+          "13"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            69,
+            389
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 69,
+            "denominator": 458,
+            "reported_pct": 13.0,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "MEA: Mother’s highest educational achievement is a binary variable derived from the groups 0 = CSE, O-level, Vocational and 1 = A-level and degree. HHSC: Head of household social class coded as categorical variable I, II, III non-manual, III manual, IV and V. * Assuming an additive genetic model."
+      },
+      "counterfactual_summary": "In Table 2 (GNPDA2, 2 risk alleles), 69/458 equals 15.07% (rounds to 15%), not 13%. Fitting the additive logistic regression on (151/838, 203/1236, 69/458) reproduces the printed OR = 0.898 (0.772, 1.043), p = 0.159, whereas any count yielding 13% (59 to 61) would shift the result to OR = 0.84, p = 0.021-0.034."
+    },
+    {
+      "id": "chk_table1_fto_margin_and_pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc3917707",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[3]/p[1]/table-wrap",
+        "verbatim_quote": "FTO (rs9939609): 5091 (92%) TT = 0: 868 (37%) 0.51 TA = 1: 2413 (47%) AA = 2: 810 (16%)",
+        "anchored_numbers": [
+          "5091",
+          "868",
+          "37",
+          "2413",
+          "47",
+          "810",
+          "16"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            868,
+            2413,
+            810
+          ]
+        ],
+        "reported_row_totals": [
+          5091
+        ],
+        "reported_percentages": [
+          {
+            "count": 868,
+            "denominator": 5091,
+            "reported_pct": 37.0,
+            "decimals": 0
+          },
+          {
+            "count": 2413,
+            "denominator": 5091,
+            "reported_pct": 47.0,
+            "decimals": 0
+          },
+          {
+            "count": 810,
+            "denominator": 5091,
+            "reported_pct": 16.0,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "HWE: Hardy–Weinberg Equilibrium."
+      },
+      "counterfactual_summary": "The three FTO genotype counts in Table 1 sum to 4091, leaving 1000 participants unaccounted for relative to N = 5091, and 868/5091 = 17.05% rather than 37%. Restoring the dropped leading digit (1868) reconciles the total (5091), percentage (36.69% -> 37%), and Hardy-Weinberg equilibrium test (chi2 = 0.437, p = 0.509 -> 0.51)."
+    },
+    {
+      "id": "chk_table2_fto_mea_control",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc3917707",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[4]/p[2]/table-wrap",
+        "verbatim_quote": "(95% CI), p -value FTO MEA (2421) 139/857 (16%) 189/1161 (16%) 69/403 (17%) 1.03 (",
+        "anchored_numbers": [
+          "139",
+          "857",
+          "16"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            139,
+            718
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 139,
+            "denominator": 857,
+            "reported_pct": 16.0,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Genotypes were incorporated into IV models assuming an additive genetic model for the genotypes coded 0, 1 and 2, as shown in Table 1 . Height and height-squared were included as covariates in analyses."
+      },
+      "counterfactual_summary": "In Table 2 (FTO, 0 risk alleles), 139/857 equals 16.22%, matching the reported 16% and confirming standard unweighted integer percentage rounding in neighboring cells."
+    },
+    {
+      "id": "chk_table3_allele_score_ci_control",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc3917707",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[4]/p[3]/table-wrap",
+        "verbatim_quote": "eighted allele score (4 SNPs) 0.06 (0.04, 0.08) 0.0069 33.15 1.40 (0.99, 1.9",
+        "anchored_numbers": [
+          "0.06",
+          "0.04",
+          "0.08"
+        ]
+      },
+      "params": {
+        "beta": 0.06,
+        "ci_low": 0.04,
+        "ci_high": 0.08
+      },
+      "falsification_checks": {
+        "methods_quote": "Genotypes were incorporated into IV models assuming an additive genetic model for the genotypes coded 0, 1 and 2, as shown in Table 1 . Height and height-squared were included as covariates in analyses."
+      },
+      "counterfactual_summary": "In Table 3, the unweighted allele score first-stage coefficient 0.06 lies symmetrically inside its reported 95% confidence interval [0.04, 0.08]."
+    },
+    {
+      "id": "chk_cite_control_ref2",
+      "check_type": "citation_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc3917707",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/back/ref-list/ref[2]",
+        "verbatim_quote": "2 Davey Smith G Ebrahim S 'Mendelian randomization': can genetic epidemiology contribute to understanding environmental determinants of disease . Int J Epidemiol 2003 ; 32 : 1 – 22 12689998 10.1093/ije/dyg070"
+      },
+      "params": {
+        "canonical_source_id": "oa_10_1093_ije_dyg070",
+        "cited_doi": "10.1093/ije/dyg070",
+        "claimed_author_surnames": [
+          "Davey Smith",
+          "Ebrahim"
+        ],
+        "claimed_title": "'Mendelian randomization': can genetic epidemiology contribute to understanding environmental determinants of disease"
+      },
+      "falsification_checks": {
+        "methods_quote": "Genotypes were incorporated into IV models assuming an additive genetic model for the genotypes coded 0, 1 and 2, as shown in Table 1 . Height and height-squared were included as covariates in analyses."
+      },
+      "counterfactual_summary": "Cited DOI 10.1093/ije/dyg070 matches the canonical OpenAlex record for Davey Smith and Ebrahim (2003) with title Jaccard 1.0."
+    }
+  ]
+}

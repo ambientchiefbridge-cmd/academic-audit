@@ -1,0 +1,234 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "psyc-pmc7717538",
+  "track": "psych-behavior",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Three linear regression confidence intervals in the Abstract and Results of Rosoff et al. (2020) exclude their own point estimates.\nFor genetically predicted smoking on UK Biobank triglycerides, the printed interval bounds match the standard error and 95% half-width rather than lower and upper limits.\nFor alcohol consumption on apolipoprotein B, the lower bound carries a tenfold decimal shift (-0.016 instead of -0.16), inverting the interval; control estimates and 49 checked citations pass.",
+  "work_meta": {
+    "title": "Evaluating the relationship between alcohol consumption, tobacco use, and cardiovascular disease: A multivariable Mendelian randomization study.",
+    "doi": "10.1371/journal.pmed.1003410",
+    "pmcid": "PMC7717538",
+    "openalex_id": null,
+    "pub_year": 2020,
+    "journal_name": "PLoS medicine",
+    "journal_issn": "1549-1277",
+    "subfield": "Psychology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Daniel B Rosoff",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "George Davey Smith",
+        "orcid": "0000-0002-1407-8314",
+        "position": "middle"
+      },
+      {
+        "name": "Nehal Mehta",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Toni-Kim Clarke",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Falk W Lohoff",
+        "orcid": "0000-0002-0480-7755",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "National Institute on Alcohol Abuse and Alcoholism",
+        "ror": null
+      },
+      {
+        "name": "and Blood Institute",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Intramural NIH HHS",
+      "National Institutes of Health, Division of Intramural Clinical and Biological Research",
+      "Medical Research Council"
+    ],
+    "editors": [
+      {
+        "name": "Dipender Gill",
+        "orcid": null,
+        "role": "academic_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": "2019-10-10",
+      "accepted_date": "2020-10-15",
+      "published_date": "2020-12-04",
+      "turnaround_days": 371
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_ci_abstract_smoking_trg",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REGRESSION_CI_STAT_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc7717538",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/front/article-meta/abstract[1]/sec[2]/p",
+        "verbatim_quote": "ated with increased TRG (beta 0.097, 95% CI, 0.014–0.027, P value = 6.59 × 10 −12 ). A",
+        "anchored_numbers": [
+          "0.097",
+          "0.014",
+          "0.027"
+        ]
+      },
+      "params": {
+        "beta": 0.097,
+        "ci_low": 0.014,
+        "ci_high": 0.027
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "methods_quote": "Estimates are presented as the IVW MR (with MR–Egger as the complementary method presented to draw inferences about causality), estimate (ß) (with 95% confidence interval (CI)), or, for the binary outcomes, as the odds ratios (ORs) (with 95% CI) per SD increase in the exposures (e.g., per SD increase of log-transformed alcoholic drinks per week)."
+      },
+      "counterfactual_summary": "For smoking and UK Biobank triglycerides, beta = 0.097 lies outside the reported 95% CI [0.014, 0.027]. From P = 6.59e-12 (z = 6.866), the implied standard error is 0.0141 and 1.96*SE is 0.0277, matching the printed pair (0.014, 0.027) while the Wald 95% CI should be [0.069, 0.125]."
+    },
+    {
+      "id": "chk_ci_results_alcohol_apob",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REGRESSION_CI_STAT_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc7717538",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/p[1]",
+        "verbatim_quote": "ecreased levels of ApoB (beta −0.09, 95% CI, −0.016, −0.017, P value = 0.016) and lipopro",
+        "anchored_numbers": [
+          "−0.09",
+          "−0.016",
+          "−0.017"
+        ]
+      },
+      "params": {
+        "beta": -0.09,
+        "ci_low": -0.016,
+        "ci_high": -0.017
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "methods_quote": "Estimates are presented as the IVW MR (with MR–Egger as the complementary method presented to draw inferences about causality), estimate (ß) (with 95% confidence interval (CI)), or, for the binary outcomes, as the odds ratios (ORs) (with 95% CI) per SD increase in the exposures (e.g., per SD increase of log-transformed alcoholic drinks per week)."
+      },
+      "counterfactual_summary": "For alcohol consumption and ApoB, beta = -0.09 falls outside the inverted interval [-0.016, -0.017]. From P = 0.016 (z = 2.409), the implied standard error is 0.0374, yielding a Wald 95% CI of [-0.163, -0.017], which shows an extra zero entered in -0.016 instead of -0.16."
+    },
+    {
+      "id": "chk_ci_results_smoking_trg_ukb",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REGRESSION_CI_STAT_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc7717538",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/p[2]",
+        "verbatim_quote": "lue = 2.22 × 10 −4 ; UKB beta 0.10, 95% CI, 0.01, 0.03, P value = 6.59 × 10 −12 ), a",
+        "anchored_numbers": [
+          "0.10",
+          "0.01",
+          "0.03"
+        ]
+      },
+      "params": {
+        "beta": 0.1,
+        "ci_low": 0.01,
+        "ci_high": 0.03
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "methods_quote": "Estimates are presented as the IVW MR (with MR–Egger as the complementary method presented to draw inferences about causality), estimate (ß) (with 95% confidence interval (CI)), or, for the binary outcomes, as the odds ratios (ORs) (with 95% CI) per SD increase in the exposures (e.g., per SD increase of log-transformed alcoholic drinks per week)."
+      },
+      "counterfactual_summary": "In the Results prose, UK Biobank smoking on triglycerides reports beta = 0.10 outside 95% CI [0.01, 0.03] with P = 6.59e-12. Rounding the Abstract SE and 1.96*SE pair (0.014, 0.027) to two decimals reproduces (0.01, 0.03), whereas the implied Wald 95% CI is [0.07, 0.13]."
+    },
+    {
+      "id": "chk_ci_control_alcohol_trg",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7717538",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/front/article-meta/abstract[1]/sec[2]/p",
+        "verbatim_quote": "), triglycerides (TRG) (beta −0.23, 95% CI, −0.30, −0.15, P value = 4.69 × 10 −10 ), a",
+        "anchored_numbers": [
+          "−0.23",
+          "−0.30",
+          "−0.15"
+        ]
+      },
+      "params": {
+        "beta": -0.23,
+        "ci_low": -0.3,
+        "ci_high": -0.15
+      },
+      "falsification_checks": {
+        "methods_quote": "Estimates are presented as the IVW MR (with MR–Egger as the complementary method presented to draw inferences about causality), estimate (ß) (with 95% confidence interval (CI)), or, for the binary outcomes, as the odds ratios (ORs) (with 95% CI) per SD increase in the exposures (e.g., per SD increase of log-transformed alcoholic drinks per week)."
+      },
+      "counterfactual_summary": "Reported point estimate lies symmetrically inside its 95% confidence interval, confirming standard IVW MR Wald interval reporting in neighboring prose claims."
+    },
+    {
+      "id": "chk_ci_control_alcohol_sbp",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7717538",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/front/article-meta/abstract[1]/sec[2]/p",
+        "verbatim_quote": "essure (BP) measurement (beta 0.11, 95% CI, 0.03–0.18, P value = 4.72 × 10 −3 ), an",
+        "anchored_numbers": [
+          "0.11",
+          "0.03",
+          "0.18"
+        ]
+      },
+      "params": {
+        "beta": 0.11,
+        "ci_low": 0.03,
+        "ci_high": 0.18
+      },
+      "falsification_checks": {
+        "methods_quote": "Estimates are presented as the IVW MR (with MR–Egger as the complementary method presented to draw inferences about causality), estimate (ß) (with 95% confidence interval (CI)), or, for the binary outcomes, as the odds ratios (ORs) (with 95% CI) per SD increase in the exposures (e.g., per SD increase of log-transformed alcoholic drinks per week)."
+      },
+      "counterfactual_summary": "Reported point estimate lies symmetrically inside its 95% confidence interval, confirming standard IVW MR Wald interval reporting in neighboring prose claims."
+    },
+    {
+      "id": "chk_cite_control_ref1",
+      "check_type": "citation_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7717538",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/back/ref-list/ref[1]",
+        "verbatim_quote": "1 Roth GA , Forouzanfar MH , Moran AE , Barber R , Nguyen G , Feigin VL , et al Demographic and Epidemiologic Drivers of Global Cardiovascular Mortality . N Engl J Med . 2015 ; 372 ( 14 ): 1333 – 1341 . 10.1056/NEJMoa1406656 25830423 PMC4482354"
+      },
+      "params": {
+        "canonical_source_id": "oa_10_1056_nejmoa1406656",
+        "cited_doi": "10.1056/NEJMoa1406656",
+        "claimed_author_surnames": [
+          "Roth",
+          "Forouzanfar",
+          "Moran",
+          "Barber",
+          "Nguyen",
+          "Feigin"
+        ],
+        "claimed_title": "Demographic and Epidemiologic Drivers of Global Cardiovascular Mortality"
+      },
+      "falsification_checks": {
+        "methods_quote": "Estimates are presented as the IVW MR (with MR–Egger as the complementary method presented to draw inferences about causality), estimate (ß) (with 95% confidence interval (CI)), or, for the binary outcomes, as the odds ratios (ORs) (with 95% CI) per SD increase in the exposures (e.g., per SD increase of log-transformed alcoholic drinks per week)."
+      },
+      "counterfactual_summary": "Cited DOI 10.1056/NEJMoa1406656 matches the canonical OpenAlex record for Roth et al. with exact title overlap (Jaccard 1.0) and six shared author surnames."
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc8423936",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Deterministic verification of Prochaska et al. (2021) confirmed four arithmetic impossibilities in baseline percentage tables.\nIn Table 1, three past-30-day substance use treatment rows report percentages computed with swapped arm denominators (88 versus 92) or the pooled sample total (180) rather than the randomized arm sizes.\nIn Table 2, the treatment-arm share reporting worsening mental health (57 of 88, 64.8%) is printed as 64.5%, which implies a denominator above 88.\nPrimary outcome tests, adjacent medication counts, and cited reference metadata reproduced cleanly, and two automated probe flags were falsified.",
+  "work_meta": {
+    "title": "A randomized controlled trial of a therapeutic relational agent for reducing substance misuse during the COVID-19 pandemic.",
+    "doi": "10.1016/j.drugalcdep.2021.108986",
+    "pmcid": "PMC8423936",
+    "openalex_id": null,
+    "pub_year": 2021,
+    "journal_name": "Drug and alcohol dependence",
+    "journal_issn": "0376-8716",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT04096001",
+      "NCT04460027"
+    ],
+    "authors": [
+      {
+        "name": "Judith J Prochaska",
+        "orcid": "0000-0001-7925-326X",
+        "position": "first"
+      },
+      {
+        "name": "Erin A Vogel",
+        "orcid": "0000-0002-7193-8720",
+        "position": "middle"
+      },
+      {
+        "name": "Amy Chieng",
+        "orcid": "0000-0003-2739-7338",
+        "position": "middle"
+      },
+      {
+        "name": "Michael Baiocchi",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Athena Robinson",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Stanford University",
+        "ror": null
+      },
+      {
+        "name": "School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Institutes of Health",
+      "National Institute on Drug Abuse",
+      "NIDA NIH HHS",
+      "National Heart, Lung, and Blood Institute",
+      "NHLBI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": "2021-05-05",
+      "accepted_date": "2021-07-25",
+      "published_date": "2021-08-27",
+      "turnaround_days": 81
+    }
+  },
+  "checks": [
+    {
+      "id": "t1_row29_self_help_swapped_denom",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc8423936",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[4]/p[1]/table-wrap/table/tbody/tr[29]",
+        "verbatim_quote": "Self-help groups 13.0% (12) 11.4% (10)",
+        "anchored_numbers": [
+          "12",
+          "13.0",
+          "10",
+          "11.4"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            12,
+            76
+          ],
+          [
+            10,
+            82
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 12,
+            "denominator": 88,
+            "reported_pct": 13.0,
+            "decimals": 1
+          },
+          {
+            "count": 10,
+            "denominator": 92,
+            "reported_pct": 11.4,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "NA Participants responding \"not applicable\" are treated as missing. M Mean days of use are calculated among those who report any use of that substance in the past 30 days. § N = 179 reporting. S Calculated by summing days of past-month use of 10 substances. PD Only asked of participants who reported a psychiatric diagnosis. # Categories are not mutually exclusive. *p < .05 significant group differences on CAGE-AID score at screening and DAST-10 score at baseline."
+      },
+      "counterfactual_summary": "W-SUDS 12/88 equals 13.6% and Waitlist 10/92 equals 10.9%; reported 13.0% (12/92) and 11.4% (10/88) swap arm denominators, requiring n=92 > 88 in W-SUDS."
+    },
+    {
+      "id": "t1_row30_outpatient_swapped_denom",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc8423936",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[4]/p[1]/table-wrap/table/tbody/tr[30]",
+        "verbatim_quote": "Outpatient Services 13.0% (12) 12.5% (11)",
+        "anchored_numbers": [
+          "12",
+          "13.0",
+          "11",
+          "12.5"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            12,
+            76
+          ],
+          [
+            11,
+            81
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 12,
+            "denominator": 88,
+            "reported_pct": 13.0,
+            "decimals": 1
+          },
+          {
+            "count": 11,
+            "denominator": 92,
+            "reported_pct": 12.5,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "NA Participants responding \"not applicable\" are treated as missing. M Mean days of use are calculated among those who report any use of that substance in the past 30 days. § N = 179 reporting. S Calculated by summing days of past-month use of 10 substances. PD Only asked of participants who reported a psychiatric diagnosis. # Categories are not mutually exclusive. *p < .05 significant group differences on CAGE-AID score at screening and DAST-10 score at baseline."
+      },
+      "counterfactual_summary": "W-SUDS 12/88 equals 13.6% and Waitlist 11/92 equals 12.0%; reported 13.0% (12/92) and 12.5% (11/88) again invert arm denominators."
+    },
+    {
+      "id": "t1_row31_iop_total_n_denom",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc8423936",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[4]/p[1]/table-wrap/table/tbody/tr[31]",
+        "verbatim_quote": "Intensive Outpatient / Residential 1.7% (3) 0.6% (1)",
+        "anchored_numbers": [
+          "3",
+          "1.7",
+          "1",
+          "0.6"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            3,
+            85
+          ],
+          [
+            1,
+            91
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 3,
+            "denominator": 88,
+            "reported_pct": 1.7,
+            "decimals": 1
+          },
+          {
+            "count": 1,
+            "denominator": 92,
+            "reported_pct": 0.6,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "NA Participants responding \"not applicable\" are treated as missing. M Mean days of use are calculated among those who report any use of that substance in the past 30 days. § N = 179 reporting. S Calculated by summing days of past-month use of 10 substances. PD Only asked of participants who reported a psychiatric diagnosis. # Categories are not mutually exclusive. *p < .05 significant group differences on CAGE-AID score at screening and DAST-10 score at baseline."
+      },
+      "counterfactual_summary": "W-SUDS 3/88 equals 3.4% and Waitlist 1/92 equals 1.1%; reported 1.7% (3/180) and 0.6% (1/180) divide by pooled N=180, exceeding both arm totals."
+    },
+    {
+      "id": "t2_row27_mh_worsening_pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc8423936",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/p[4]/table-wrap/table/tbody/tr[27]",
+        "verbatim_quote": "Worsening of Mental/Emotional Health (mod-to-extreme) 64.5% (57) 63.0% (58)",
+        "anchored_numbers": [
+          "57",
+          "64.5",
+          "58",
+          "63.0"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            57,
+            31
+          ],
+          [
+            58,
+            34
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 57,
+            "denominator": 88,
+            "reported_pct": 64.5,
+            "decimals": 1
+          },
+          {
+            "count": 58,
+            "denominator": 92,
+            "reported_pct": 63.0,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Table 2 has no table-wrap-foot; subset denominators appear inline only on COVID Precautions rows (n=153 to 179), whereas Pandemic-related Mental Health Effects rows use full arm totals (N=88, N=92)."
+      },
+      "counterfactual_summary": "W-SUDS 57/88 equals 64.77% (64.8%), not 64.5%; achieving 64.5% from n=57 implies a denominator of 88.37, exceeding the 88-participant treatment arm."
+    },
+    {
+      "id": "t1_row32_sud_med_clean_control",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8423936",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[4]/p[1]/table-wrap/table/tbody/tr[32]",
+        "verbatim_quote": "Past 30 Day Medication Use for SUD Treatment 5.7% (5) 8.7% (8)",
+        "anchored_numbers": [
+          "5",
+          "5.7",
+          "8",
+          "8.7"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            5,
+            83
+          ],
+          [
+            8,
+            84
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 5,
+            "denominator": 88,
+            "reported_pct": 5.7,
+            "decimals": 1
+          },
+          {
+            "count": 8,
+            "denominator": 92,
+            "reported_pct": 8.7,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Paired samples t-tests and chi-square tests compared the groups on baseline variables. EOT survey completion was 84% (152/180)."
+      },
+      "counterfactual_summary": "Adjacent row reproduces cleanly under arm denominators N=88 (5/88=5.68% -> 5.7%) and N=92 (8/92=8.70% -> 8.7%)."
+    },
+    {
+      "id": "t1_row52_alcohol_clean_control",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8423936",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[4]/p[1]/table-wrap/table/tbody/tr[52]",
+        "verbatim_quote": "Alcohol 16.8 (9.4) 79 (89.8%) 16.8 (10.1) 74 (80.4%)",
+        "anchored_numbers": [
+          "79",
+          "89.8",
+          "74",
+          "80.4"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            79,
+            9
+          ],
+          [
+            74,
+            18
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 79,
+            "denominator": 88,
+            "reported_pct": 89.8,
+            "decimals": 1
+          },
+          {
+            "count": 74,
+            "denominator": 92,
+            "reported_pct": 80.4,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Paired samples t-tests and chi-square tests compared the groups on baseline variables. EOT survey completion was 84% (152/180)."
+      },
+      "counterfactual_summary": "Past-30-day alcohol counts match N=88 (79/88=89.77%) and N=92 (74/92=80.43%), falsifying automated header-misaligned leads."
+    },
+    {
+      "id": "glm_primary_f_test_clean",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8423936",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[2]/p[1]",
+        "verbatim_quote": "than the waitlist group (F (1,148) = 4.53, p = .035). The estimated marginal"
+      },
+      "params": {
+        "test_type": "F",
+        "stat": 4.53,
+        "reported_p": 0.035,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "df1": 1.0,
+        "df2": 148.0
+      },
+      "falsification_checks": {
+        "methods_quote": "General Linear Models (multivariate models) tested for group differences in changes in the primary outcome and secondary outcomes."
+      },
+      "counterfactual_summary": "Reported primary GLM test F(1, 148) = 4.53 yields exact p = 0.03496, matching reported p = .035."
+    },
+    {
+      "id": "ref2_baumel_2019_clean",
+      "check_type": "citation_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8423936",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/back/ref-list/ref[2]",
+        "verbatim_quote": "Baumel A. Muench F. Edan S. Kane J.M. Objective user engagement with mental health apps: systematic search and panel-based usage analysis J. Med. Internet Res. 21 9 2019 e14567 10.2196/14567 PMC6785720 31573916"
+      },
+      "params": {
+        "canonical_source_id": "oa_10_2196_14567",
+        "cited_doi": "10.2196/14567",
+        "claimed_author_surnames": [
+          "Baumel",
+          "Muench",
+          "Edan",
+          "Kane"
+        ],
+        "claimed_title": "Objective user engagement with mental health apps: systematic search and panel-based usage analysis"
+      },
+      "falsification_checks": {
+        "methods_quote": "Reference metadata verified verbatim against canonical OpenAlex record for DOI 10.2196/14567."
+      },
+      "counterfactual_summary": "Cited DOI 10.2196/14567 matches all four author surnames and achieves exact title match (Jaccard 1.00)."
+    }
+  ]
+}

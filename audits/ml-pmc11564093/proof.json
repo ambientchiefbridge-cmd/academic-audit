@@ -1,0 +1,204 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc11564093",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Deterministic percentage-to-count verification of Shen et al. (2024) identifies an arithmetic discrepancy in the main Results summary of nonlinearly dysregulated molecules.\nThe text reports that 81.03% of molecules (9,106 out of 11,305) changed in at least one age stage relative to baseline, whereas 9,106 / 11,305 equals 80.55% (a gap of 0.48 percentage points, or 54 molecules).\nAdjacent feature-proportion claims using the same 11,305 denominator (749 linear features at 6.6% and 8,556 transcripts at 75.7%), total sample sums (5,405 across five specimen types), and 50 checked reference DOIs reproduce cleanly.\nThe PMC XML also carries a July 15, 2026 Editor's Note questioning peak-detection analyses.",
+  "work_meta": {
+    "title": "Nonlinear dynamics of multi-omics profiles during human aging.",
+    "doi": "10.1038/s43587-024-00692-2",
+    "pmcid": "PMC11564093",
+    "openalex_id": null,
+    "pub_year": 2024,
+    "journal_name": "Nature aging",
+    "journal_issn": "2662-8465",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Xiaotao Shen",
+        "orcid": "0000-0002-9608-9964",
+        "position": "first"
+      },
+      {
+        "name": "Chuchu Wang",
+        "orcid": "0000-0003-2015-7331",
+        "position": "middle"
+      },
+      {
+        "name": "Xin Zhou",
+        "orcid": "0000-0001-8089-4507",
+        "position": "middle"
+      },
+      {
+        "name": "Wenyu Zhou",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Michael P Snyder",
+        "orcid": "0000-0003-0784-7987",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Stanford University School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "Stanford Center for Genomics and Personalized Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIDDK NIH HHS",
+      "NHGRI NIH HHS",
+      "NIH HHS",
+      "NCATS NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": "2023-12-09",
+      "accepted_date": "2024-07-22",
+      "published_date": "2024-08-14",
+      "turnaround_days": 226
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_dysregulated_pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc11564093",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p[2]",
+        "verbatim_quote": "Interestingly, using this approach, 81.03% of molecules (9,106 out of 11,305) exhibited changes in at least one age stage compared to the baseline (Fig. 1e and Extended Data Fig. 2a ).",
+        "anchored_numbers": [
+          "81.03",
+          "9,106",
+          "11,305"
+        ]
+      },
+      "params": {
+        "table": [[9106], [2199]],
+        "reported_col_totals": [11305],
+        "reported_percentages": [
+          {"count": 9106, "denominator": 11305, "reported_pct": 81.03}
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "No tables appear in the main text; Methods (sec[4]/sec[9]/p[2]) state no data were excluded from the analyses, and the parenthetical explicitly specifies numerator 9,106 and denominator 11,305 rather than an across-omics mean."
+      },
+      "counterfactual_summary": "Exact division yields 9,106 / 11,305 = 80.55% rather than 81.03%; achieving 81.03% requires either 9,160 dysregulated features out of 11,305 (+54) or a smaller denominator of 11,238 (-67)."
+    },
+    {
+      "id": "chk_linear_pct_ctrl",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11564093",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p[2]",
+        "verbatim_quote": "749 out of 11,305, 6.6%; only genus level was used for microbiome data; Methods ) linearly changed during human aging",
+        "anchored_numbers": [
+          "749",
+          "11,305",
+          "6.6"
+        ]
+      },
+      "params": {
+        "table": [[749], [10556]],
+        "reported_col_totals": [11305],
+        "reported_percentages": [
+          {"count": 749, "denominator": 11305, "reported_pct": 6.6}
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "For all data processing, statistical analysis and data visualization tasks, RStudio, along with R language (v.4.2.1), was employed."
+      },
+      "counterfactual_summary": "749 / 11,305 equals 6.63%, matching the reported 6.6% within one-decimal rounding."
+    },
+    {
+      "id": "chk_transcript_share_ctrl",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11564093",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[2]/p[1]",
+        "verbatim_quote": "expected because transcripts dominate the multi-omics data (8,556 out of 11,305, 75.7%).",
+        "anchored_numbers": [
+          "8,556",
+          "11,305",
+          "75.7"
+        ]
+      },
+      "params": {
+        "table": [[8556], [2749]],
+        "reported_col_totals": [11305],
+        "reported_percentages": [
+          {"count": 8556, "denominator": 11305, "reported_pct": 75.7}
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "All the omics data were acquired randomly. No statistical methods were used to predetermine the sample size, but our sample sizes are similar to those reported in previous publications5,76–79, and no data were excluded from the analyses."
+      },
+      "counterfactual_summary": "8,556 / 11,305 equals 75.68%, matching the reported 75.7% within one-decimal rounding."
+    },
+    {
+      "id": "chk_sample_totals_ctrl",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11564093",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p[1]",
+        "verbatim_quote": "In total, 5,405 biological samples (including 1,440 blood samples, 926 stool samples, 1,116 skin swab samples, 1,001 oral swab samples and 922 nasal swab samples) were collected.",
+        "anchored_numbers": [
+          "5,405",
+          "1,440",
+          "926",
+          "1,116",
+          "1,001",
+          "922"
+        ]
+      },
+      "params": {
+        "table": [[1440], [926], [1116], [1001], [922]],
+        "reported_col_totals": [5405]
+      },
+      "falsification_checks": {
+        "methods_quote": "The cohort comprised 108 participants who underwent follow-up assessments."
+      },
+      "counterfactual_summary": "The five specimen-type counts sum exactly to 5,405 biological samples."
+    },
+    {
+      "id": "chk_citation_ref1_ctrl",
+      "check_type": "citation_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11564093",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/back/ref-list/ref[1]",
+        "verbatim_quote": "1. Hou Y Ageing as a risk factor for neurodegenerative disease Nat. Rev. Neurol. 2019 15 565 581 10.1038/s41582-019-0244-7 31501588 Hou, Y. et al. Ageing as a risk factor for neurodegenerative disease. Nat. Rev. Neurol. 15 , 565–581 (2019). 31501588 10.1038/s41582-019-0244-7"
+      },
+      "params": {
+        "canonical_source_id": "oa_10_1038_s41582_019_0244_7",
+        "cited_doi": "10.1038/s41582-019-0244-7",
+        "claimed_author_surnames": [
+          "Hou"
+        ],
+        "claimed_title": "Ageing as a risk factor for neurodegenerative disease"
+      },
+      "falsification_checks": {
+        "methods_quote": "Reference 1 in PMC11564093 cites Hou et al. (2019) Nat. Rev. Neurol. 15:565-581 under DOI 10.1038/s41582-019-0244-7."
+      },
+      "counterfactual_summary": "OpenAlex metadata for DOI 10.1038/s41582-019-0244-7 matches author surname Hou and the full title (Jaccard 1.0)."
+    }
+  ]
+}

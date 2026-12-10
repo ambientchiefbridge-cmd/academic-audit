@@ -1,0 +1,195 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc7051054",
+  "track": "nutrition-epi",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "Deterministic verification of Hagerty et al. (2020, PLoS ONE) found no confirmed numerical or bibliographic impossibilities across all audited baseline summaries, regression models, and references.\nBoth primary Aim 2 simple regressions reproduced cleanly from their reported 95% confidence intervals (drinks per 30 days predicting microbiome richness, b = -0.004, p = 0.037; BDI predicting evenness, b = 0.021, p = 0.0032), and integer-scaled baseline AUDIT and BDI means passed GRIM granularity checks at n = 64.\nAll 38 DOI-bearing references matched canonical OpenAlex metadata, and non-integer TLFB drink totals plus an uncounted 49% female mention in Discussion were ruled out as non-defects under falsification guards.",
+  "work_meta": {
+    "title": "An empirically derived method for measuring human gut microbiome alpha diversity: Demonstrated utility in predicting health-related outcomes among a human clinical sample.",
+    "doi": "10.1371/journal.pone.0229204",
+    "pmcid": "PMC7051054",
+    "openalex_id": null,
+    "pub_year": 2020,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Sarah L Hagerty",
+        "orcid": "0000-0002-1082-5511",
+        "position": "first"
+      },
+      {
+        "name": "Kent E Hutchison",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Christopher A Lowry",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Angela D Bryan",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Colorado Boulder",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Institute on Alcohol Abuse and Alcoholism",
+      "National Science Foundation",
+      "NIAAA NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Pratibha V. Nerurkar",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": "2019-08-22",
+      "accepted_date": "2020-01-31",
+      "published_date": "2020-03-02",
+      "turnaround_days": 162
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_1",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7051054",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[2]/p[2]",
+        "verbatim_quote": "That is, richness, but not evenness, of species within the human gut microbiome was associated with recent alcohol consumption ( b = -.004, p = .037, 95% CI: -0.0074, -0.00024) such that greater alcohol consumption is associated with less richness of species within the microbiome (as expected based on our working theoretical model).",
+        "anchored_numbers": [
+          "-.004",
+          "-0.0074",
+          "-0.00024"
+        ]
+      },
+      "params": {
+        "beta": -0.004,
+        "ci_low": -0.0074,
+        "ci_high": -0.00024,
+        "df_resid": 62
+      },
+      "falsification_checks": {
+        "methods_quote": "Simple regression models tested the relationships between the microbiome richness and evenness composite measures and the four human health-related variables of interest. Diet was operationalized as the average number of fruits and vegetables consumed over the previous 30 days per the Fruits and Vegetable Screener [ 23"
+      },
+      "counterfactual_summary": "The 95% confidence interval [-0.0074, -0.00024] has midpoint -0.00382 (rounds to -0.004) and implied SE 0.00179 at df=62, yielding p = 0.0369, matching the reported p = 0.037."
+    },
+    {
+      "id": "chk_2",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7051054",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[2]/p[2]",
+        "verbatim_quote": "That is, evenness, but not richness, is significantly associated with participants’ scores on the BDI ( b = .021, p = .0032, 95% CI: 0.0075, 0.035), such that greater depressive symptoms is associated with less evenness of microbial species.",
+        "anchored_numbers": [
+          ".021",
+          "0.0075",
+          "0.035"
+        ]
+      },
+      "params": {
+        "beta": 0.021,
+        "ci_low": 0.0075,
+        "ci_high": 0.035,
+        "df_resid": 62
+      },
+      "falsification_checks": {
+        "methods_quote": "Simple regression models tested the relationships between the microbiome richness and evenness composite measures and the four human health-related variables of interest. Diet was operationalized as the average number of fruits and vegetables consumed over the previous 30 days per the Fruits and Vegetable Screener [ 23"
+      },
+      "counterfactual_summary": "The 95% confidence interval [0.0075, 0.035] has midpoint 0.02125 (rounds to 0.021) and implied SE 0.00688 at df=62, yielding p = 0.0030, consistent within rounding with the reported p = 0.0032."
+    },
+    {
+      "id": "chk_3",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7051054",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[3]/table-wrap/alternatives/table/tbody/tr[2]",
+        "verbatim_quote": "AUDIT 19.39 8.07",
+        "anchored_numbers": [
+          "19.39"
+        ]
+      },
+      "params": {
+        "reported_mean": 19.39,
+        "n": 64,
+        "decimals": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "All 64 participants completed each of the study procedures relevant to the current set of analyses outlined below. Behavioral and biological data for these 64 individuals were collected between September 2016 and December 2018. A summary of relevant sample characteristics at base"
+      },
+      "counterfactual_summary": "GRIM confirms that integer sum 1241 divided by n = 64 equals 19.390625, which rounds cleanly to the reported baseline AUDIT mean of 19.39."
+    },
+    {
+      "id": "chk_4",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7051054",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[3]/table-wrap/alternatives/table/tbody/tr[6]",
+        "verbatim_quote": "BDI 12.45 7.54",
+        "anchored_numbers": [
+          "12.45"
+        ]
+      },
+      "params": {
+        "reported_mean": 12.45,
+        "n": 64,
+        "decimals": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "All 64 participants completed each of the study procedures relevant to the current set of analyses outlined below. Behavioral and biological data for these 64 individuals were collected between September 2016 and December 2018. A summary of relevant sample characteristics at base"
+      },
+      "counterfactual_summary": "GRIM confirms that integer sum 797 divided by n = 64 equals 12.453125, which rounds cleanly to the reported baseline BDI mean of 12.45."
+    },
+    {
+      "id": "chk_5",
+      "check_type": "citation_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7051054",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/back/ref-list/ref[1]",
+        "verbatim_quote": "1 Hagerty SL , Ellingson JM , Helmuth TB , Bidwell LC , Hutchison KE , Bryan AD . An Overview and Proposed Research Framework for Studying Co-Occurring Mental- and Physical-Health Dysfunction . Perspect Psychol Sci . 2019 7 1 ; 14 ( 4 ): 633 – 45 . 10.1177/1745691619827010 31173535 PMC6778441"
+      },
+      "params": {
+        "canonical_source_id": "oa_10_1177_1745691619827010",
+        "cited_doi": "10.1177/1745691619827010",
+        "claimed_author_surnames": [
+          "Hagerty",
+          "Ellingson",
+          "Helmuth",
+          "Bidwell",
+          "Hutchison",
+          "Bryan"
+        ],
+        "claimed_title": "An Overview and Proposed Research Framework for Studying Co-Occurring Mental- and Physical-Health Dysfunction"
+      },
+      "falsification_checks": {
+        "methods_quote": "Reference metadata verified verbatim against canonical OpenAlex record for DOI 10.1177/1745691619827010."
+      },
+      "counterfactual_summary": "Citation check confirms exact title match (Jaccard 1.0) and complete author-surname agreement against the canonical OpenAlex record."
+    }
+  ]
+}

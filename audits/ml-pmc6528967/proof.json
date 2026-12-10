@@ -1,0 +1,230 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc6528967",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Deterministic contingency verification of Steenwyk et al. (2019) identifies a subgroup margin and percentage impossibility in Figure 5 caption panel Eiv.\nAmong 989 examined genes under the crown-branch evolution hypothesis (272 supporting the null and 717 rejecting it), panel Eiv reports 481 (21.54%) genes with faster FEL crown rates and 504 (50.96%) with faster SEL crown rates, summing to 985 instead of 717 (1,257 across all three outcomes vs 989 total) while 481 / 989 equals 48.63%.\nTwo automated divergence-time interval leads in the Results text were falsified because million-years-ago credible intervals are reported oldest-to-youngest.\nAdjacent Figure 5 panels C and D and sampled reference DOIs reproduce cleanly.",
+  "work_meta": {
+    "title": "Extensive loss of cell-cycle and DNA repair genes in an ancient lineage of bipolar budding yeasts.",
+    "doi": "10.1371/journal.pbio.3000255",
+    "pmcid": "PMC6528967",
+    "openalex_id": null,
+    "pub_year": 2019,
+    "journal_name": "PLoS biology",
+    "journal_issn": "1544-9173",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Jacob L Steenwyk",
+        "orcid": "0000-0002-8436-595X",
+        "position": "first"
+      },
+      {
+        "name": "Dana A Opulente",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Jacek Kominek",
+        "orcid": "0000-0002-1916-0122",
+        "position": "middle"
+      },
+      {
+        "name": "Xing-Xing Shen",
+        "orcid": "0000-0001-5765-1419",
+        "position": "middle"
+      },
+      {
+        "name": "Antonis Rokas",
+        "orcid": "0000-0002-7248-6551",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Vanderbilt University",
+        "ror": null
+      },
+      {
+        "name": "Wisconsin Energy Institute",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "John Simon Guggenheim Memorial Foundation",
+      "DOE Office of Science",
+      "NIEHS NIH HHS",
+      "National Science Foundation",
+      "Slovenian Research Agency",
+      "CONICET"
+    ],
+    "editors": [
+      {
+        "name": "Sophien Kamoun",
+        "orcid": null,
+        "role": "academic_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": "2019-02-10",
+      "accepted_date": "2019-04-18",
+      "published_date": "2019-05-21",
+      "turnaround_days": 67
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_fig5_e_crown_counts",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6528967",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[3]/sec[1]/fig/caption/p",
+        "verbatim_quote": "(Eii) 272 (27.50%) genes supported H O , and 717 (72.50%) genes supported H FEL–SEL crown . (Eiii) Among the genes that supported H FEL–SEL crown , we examined the distribution of the difference between ω 1 and ω 2 as specified in part Di. The median ω 1 and ω 2 values were 0.06 and 0.07, respectively. (Eiv) 481 (21.54%) genes significantly rejected H O and had higher ω 1 than ω 2 values, while 504 (50.96%) genes had higher ω 2 than ω 1 values.",
+        "anchored_numbers": [
+          "272",
+          "27.50",
+          "717",
+          "72.50",
+          "481",
+          "21.54",
+          "504",
+          "50.96"
+        ]
+      },
+      "params": {
+        "table": [[272], [481], [504]],
+        "reported_col_totals": [989],
+        "reported_percentages": [
+          {"count": 481, "denominator": 989, "reported_pct": 21.54}
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Table 1 footnote: Abbreviations: FEL, faster-evolving lineage; SEL, slower-evolving lineage. Methods state: A few genes could not be analyzed because of fatal interruptions or errors during use in paml, version 4.9 [158]; these genes were removed from the analysis. Neither N = 989 nor N = 983 reconciles 272 + 481 + 504 = 1,257 or 481 / 989 = 48.63% vs 21.54%."
+      },
+      "counterfactual_summary": "Replacing the copied count 481 (from panel Div) with 213 restores both the rejecting-gene sum (213 + 504 = 717), the total-gene margin (272 + 213 + 504 = 989), and the printed percentage (213 / 989 = 21.537% -> 21.54%)."
+    },
+    {
+      "id": "chk_fig5_c_hfel_ctrl",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6528967",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[3]/sec[1]/fig/caption/p",
+        "verbatim_quote": "(Cii) 246 (24.87%) genes supported H O , and 743 (75.13%) genes supported H FEL . (Ciii) Among the genes that supported H FEL , we examined the distribution of the difference between ω 1 and ω 2 as specified in part Ci. The median ω 1 and ω 2 values were 0.71 and 0.06, respectively. (Civ) 725 (73.31%) genes significantly rejected H O and had higher ω 1 values than ω 2 values, while 18 (1.82%) genes significantly rejected H O and had higher ω 2 than ω 1 values.",
+        "anchored_numbers": [
+          "246",
+          "24.87",
+          "743",
+          "75.13",
+          "725",
+          "73.31",
+          "18",
+          "1.82"
+        ]
+      },
+      "params": {
+        "table": [[246], [725], [18]],
+        "reported_col_totals": [989],
+        "reported_percentages": [
+          {"count": 246, "denominator": 989, "reported_pct": 24.87},
+          {"count": 725, "denominator": 989, "reported_pct": 73.31},
+          {"count": 18, "denominator": 989, "reported_pct": 1.82}
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "To determine whether each of the alternative hypotheses was significantly different from the null hypothesis, we used the LRT (α = 0.01)."
+      },
+      "counterfactual_summary": "Panel C counts sum exactly to 989 (246 + 725 + 18 = 989; 725 + 18 = 743) and all percentages match to two decimal places."
+    },
+    {
+      "id": "chk_fig5_d_hsel_ctrl",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6528967",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[3]/sec[1]/fig/caption/p",
+        "verbatim_quote": "(Dii) 455 (46.29%) genes supported H O , and 528 (53.71%) genes supported H SEL . (Diii) Among the genes that supported H SEL , we examined the distribution of the difference between ω 1 and ω 2 as specified in part Di. The median ω 1 and ω 2 values were 0.27 and 0.07, respectively. (Div) 481 (48.93%) genes significantly rejected H O and had higher ω 1 than ω 2 values, while 47 (4.78%) genes significantly rejected H O and had higher ω 2 than ω 1 values.",
+        "anchored_numbers": [
+          "455",
+          "46.29",
+          "528",
+          "53.71",
+          "481",
+          "48.93",
+          "47",
+          "4.78"
+        ]
+      },
+      "params": {
+        "table": [[455], [481], [47]],
+        "reported_col_totals": [983],
+        "reported_percentages": [
+          {"count": 455, "denominator": 983, "reported_pct": 46.29},
+          {"count": 481, "denominator": 983, "reported_pct": 48.93},
+          {"count": 47, "denominator": 983, "reported_pct": 4.78}
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "A few genes could not be analyzed because of fatal interruptions or errors during use in paml, version 4.9 [158]; these genes were removed from the analysis."
+      },
+      "counterfactual_summary": "Panel D counts sum exactly to 983 (455 + 481 + 47 = 983; 481 + 47 = 528) and all percentages match to two decimal places."
+    },
+    {
+      "id": "chk_divtime_fel_ci_ctrl",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6528967",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p[1]",
+        "verbatim_quote": "eir crown groups estimated at 87.16 (95% CI: 112.75–61.38) and 53.59 (95% CI: 80.21–33.",
+        "anchored_numbers": [
+          "87.16",
+          "112.75",
+          "61.38"
+        ]
+      },
+      "params": {
+        "beta": 87.16,
+        "ci_low": 61.38,
+        "ci_high": 112.75
+      },
+      "falsification_checks": {
+        "methods_quote": "To estimate divergence times among the 25 Hanseniaspora genomes, we used the Bayesian method MCMCTree in paml, version 4.9 [138] and the concatenated 1,034-gene matrix."
+      },
+      "counterfactual_summary": "When ordered numerically from lower bound to upper bound (61.38 to 112.75 mya), the FEL crown divergence estimate of 87.16 mya falls near the midpoint, falsifying the automated reversed-bound alert."
+    },
+    {
+      "id": "chk_citation_ref1_ctrl",
+      "check_type": "citation_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6528967",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/back/ref-list/ref[1]",
+        "verbatim_quote": "1 Lindahl T . Quality Control by DNA Repair . Science (80-) . 1999 ; 286 : 1897 – 1905 . 10.1126/science.286.5446.1897 10583946"
+      },
+      "params": {
+        "canonical_source_id": "oa_10_1126_science_286_5446_1897",
+        "cited_doi": "10.1126/science.286.5446.1897",
+        "claimed_author_surnames": [
+          "Lindahl"
+        ],
+        "claimed_title": "Quality Control by DNA Repair"
+      },
+      "falsification_checks": {
+        "methods_quote": "Reference list entry 1 in PMC6528967 cites Lindahl (1999) Science 286:1897-1905 under DOI 10.1126/science.286.5446.1897."
+      },
+      "counterfactual_summary": "OpenAlex metadata for DOI 10.1126/science.286.5446.1897 matches the author surname and exact title (Jaccard 1.0)."
+    }
+  ]
+}

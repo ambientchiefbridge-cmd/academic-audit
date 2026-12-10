@@ -1,0 +1,265 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "psyc-pmc8571303",
+  "track": "psych-behavior",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Deterministic verification of Drennan et al. (2021, Scientific Reports) confirmed two baseline percentage impossibilities in Table 1 and one minor p-value rounding drift in the subjective drug-liking analysis.\nIn Table 1 row 17, prescribed psychiatric medication percentages of 3.4% overall (2/54 = 3.7%) and 6.3% in the THC arm (2/28 = 7.1%) cannot arise from missing data and instead match stale pre-exclusion denominators of 58 and 32, while footnote a states a third conflicting value of 2.5% (2/81).\nFor immediate post-use drug liking, F(1, 51) = 6.28 gives exact p = 0.0154 rather than p = 0.01, whereas control demographic percentages, paired t-tests, and all 48 DOI references reproduced cleanly.",
+  "work_meta": {
+    "title": "Acute objective and subjective intoxication effects of legal-market high potency THC-dominant versus CBD-dominant cannabis concentrates.",
+    "doi": "10.1038/s41598-021-01128-2",
+    "pmcid": "PMC8571303",
+    "openalex_id": null,
+    "pub_year": 2021,
+    "journal_name": "Scientific reports",
+    "journal_issn": "2045-2322",
+    "subfield": "Psychology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "M L Drennan",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "H C Karoly",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "A D Bryan",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "K E Hutchison",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "L C Bidwell",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Colorado State University",
+        "ror": null
+      },
+      {
+        "name": "Institute of Cognitive Science",
+        "ror": null
+      },
+      {
+        "name": "University of Colorado Boulder",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Colorado Department of Public Health and Environment"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": "2021-07-19",
+      "accepted_date": "2021-10-20",
+      "published_date": "2021-11-05",
+      "turnaround_days": 93
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_1",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc8571303",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/p/table-wrap/table/tbody/tr[17]",
+        "verbatim_quote": "Prescribed psychiatric medications a , No. (%) 2 (3.4) 2 (6.3) 0",
+        "anchored_numbers": [
+          "2",
+          "3.4"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            2,
+            52
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 2,
+            "denominator": 54,
+            "reported_pct": 3.4,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "a The 2 participants (2.5%) endorsing psychiatric medications reported taking prescriptions for attention-deficit/ hyperactivity disorder (ADHD)."
+      },
+      "counterfactual_summary": "With overall n=54, 2 participants equals 3.70% (rounds to 3.7%), not 3.4%. Missing data would shrink the denominator below 54 and raise the percentage above 3.7%; obtaining 3.4% requires a stale pre-exclusion denominator of n=58 (2/58 = 3.45%) or n=59 (2/59 = 3.39%), matching the 58 participants remaining after 17 COVID-19 and 6 missing-blood exclusions before 4 baseline-THC exclusions."
+    },
+    {
+      "id": "chk_2",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc8571303",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/p/table-wrap/table/tbody/tr[17]",
+        "verbatim_quote": "Prescribed psychiatric medications a , No. (%) 2 (3.4) 2 (6.3) 0",
+        "anchored_numbers": [
+          "2",
+          "6.3"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            2,
+            26
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 2,
+            "denominator": 28,
+            "reported_pct": 6.3,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "a The 2 participants (2.5%) endorsing psychiatric medications reported taking prescriptions for attention-deficit/ hyperactivity disorder (ADHD)."
+      },
+      "counterfactual_summary": "In the THC concentrate arm (n=28), 2 participants equals 7.14% (rounds to 7.1%), not 6.3%. Missing data cannot reduce 7.1% to 6.3%; obtaining 6.3% requires a larger denominator of n=32 (2/32 = 6.25%), consistent with retaining the 4 excluded baseline-THC outliers in the THC arm denominator (28 + 4 = 32)."
+    },
+    {
+      "id": "chk_3",
+      "check_type": "nhst",
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "source_locator": {
+        "source_id": "pmc_pmc8571303",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[4]/p[1]",
+        "verbatim_quote": "A significant difference between groups was seen immediately post-use for overall drug liking, with a higher rating in the THC concentrate group ( F 1,51 = 6.28, p = 0.01; Fig. 1 c).",
+        "anchored_numbers": [
+          "1",
+          "51",
+          "6.28",
+          "0.01"
+        ]
+      },
+      "params": {
+        "test_type": "F",
+        "stat": 6.28,
+        "df1": 1,
+        "df2": 51,
+        "reported_p": 0.01,
+        "tails": 1
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "Between-group differences over time were analyzed using Repeated Measures Analyses of Covariance (RM ANCOVA) in R. Sex was included as a covariate in all models due to potential differences between males and females in cannabis concentrate use 39 and functioning of the endocannabinoid system 40 – 42 . Within-group diff",
+        "tailedness_verified": true
+      },
+      "counterfactual_summary": "For F(1, 51) = 6.28, the exact upper-tail probability is 0.01544 (rounding range [0.01541, 0.01548] across F in [6.275, 6.285]), which rounds to 0.02 rather than 0.01, consistent with two-decimal truncation while preserving significance at alpha = 0.05."
+    },
+    {
+      "id": "chk_4",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8571303",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/p/table-wrap/table/tbody/tr[3]",
+        "verbatim_quote": "Women, No. (%) 26 (48.1) 12 (42.9) 14 (53.8)",
+        "anchored_numbers": [
+          "26",
+          "48.1"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            26,
+            28
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 26,
+            "denominator": 54,
+            "reported_pct": 48.1,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Fifty-four participants (28 male, 26 female) provided informed consent and had complete data for the baseline and experimental appointments that were included in analyses."
+      },
+      "counterfactual_summary": "Control verification confirms 26/54 = 48.148%, which rounds cleanly to the reported 48.1% in Table 1."
+    },
+    {
+      "id": "chk_5",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8571303",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[4]/p[1]",
+        "verbatim_quote": "Specifically, ARCI scores increased significantly from pre-use to immediate post-use for THC-dominant users ( t 27 = -7.08, p < 0.001) to a larger extent than for CBD-dominant users ( t 25 = -2.42, p = 0.02).",
+        "anchored_numbers": [
+          "25",
+          "-2.42",
+          "0.02"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": -2.42,
+        "df1": 25,
+        "reported_p": 0.02,
+        "tails": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "Between-group differences over time were analyzed using Repeated Measures Analyses of Covariance (RM ANCOVA) in R. Sex was included as a covariate in all models due to potential differences between males and females in cannabis concentrate use 39 and functioning of the endocannabinoid system 40 – 42 . Within-group diff"
+      },
+      "counterfactual_summary": "Control verification confirms two-tailed p = 0.0231 for t(25) = -2.42, rounding cleanly to the reported p = 0.02."
+    },
+    {
+      "id": "chk_6",
+      "check_type": "citation_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8571303",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/back/ref-list/ref[3]",
+        "verbatim_quote": "3. Bidwell LC York SL Mueller RL Bryan AD Hutchison KE Exploring cannabis concentrates on the legal market: User profiles, product strength, and health-related outcomes Addict. Behav. Rep. 2018 8 102 106 10.1016/j.abrep.2018.08.004 30167450 PMC6111049"
+      },
+      "params": {
+        "canonical_source_id": "oa_10_1016_j_abrep_2018_08_004",
+        "cited_doi": "10.1016/j.abrep.2018.08.004",
+        "claimed_author_surnames": [
+          "Bidwell",
+          "York",
+          "Mueller",
+          "Bryan",
+          "Hutchison"
+        ],
+        "claimed_title": "Exploring cannabis concentrates on the legal market: User profiles, product strength, and health-related outcomes"
+      },
+      "falsification_checks": {
+        "methods_quote": "Reference metadata verified verbatim against canonical OpenAlex record for DOI 10.1016/j.abrep.2018.08.004."
+      },
+      "counterfactual_summary": "Control citation check confirms exact title match (Jaccard 1.0) and shared author surnames against the canonical OpenAlex record."
+    }
+  ]
+}

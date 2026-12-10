@@ -1,0 +1,210 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc11616879",
+  "track": "applied-econ",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This audit examined trial registration alignment, hierarchical model confidence intervals, difference-in-differences estimates, and DOI citations in the 2024 PLoS ONE cluster-randomized trial by Boehmer and colleagues.\nIn Table 3, the unadjusted difference-in-differences estimate for Self-rated health is printed as 0.78 (SE 0.18) with p = 0.67, which implies a test statistic of 4.33 and a two-sided p-value below 0.0001 (or below 0.005 even at df = 6), reversing significance relative to p = 0.67.\nBecause the within-arm means in the same row (ICAN 0.14 minus Standard Care 0.06) equal 0.08 and 0.08 / 0.18 yields p = 0.66, the printed 0.78 reflects a nearly tenfold digit error, while registered primary outcome alignment, Table 2 intervals, and sampled DOI citations verified cleanly.",
+  "work_meta": {
+    "title": "Care for patients living with chronic conditions using the ICAN Discussion Aid: A mixed methods cluster-randomized trial.",
+    "doi": "10.1371/journal.pone.0314605",
+    "pmcid": "PMC11616879",
+    "openalex_id": null,
+    "pub_year": 2024,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Economics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT03017196"
+    ],
+    "authors": [
+      {
+        "name": "Kasey R Boehmer",
+        "orcid": "0000-0002-5637-6803",
+        "position": "first"
+      },
+      {
+        "name": "Anjali Thota",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Paige Organick-Lee",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Megan Branda",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Victor Montori",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Mayo Clinic",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Gordon and Betty Moore Foundation",
+      "National Institute for Health Research North Thames Applied Research Collaborative",
+      "NIDDK NIH HHS",
+      "National Institute of Diabetes and Digestive and Kidney Diseases",
+      "NCATS NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Yue Chang",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": "2023-12-22",
+      "accepted_date": "2024-11-10",
+      "published_date": "2024-12-04",
+      "turnaround_days": 324
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_nhst_t3_self_rated_health",
+      "check_type": "nhst",
+      "claimed_verdict": "DECISION_P_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc11616879",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[2]/table-wrap[2]",
+        "verbatim_quote": "Self-rated health 0.06 (0.12) 0.14 (0.14) 0.78 (0.18) 0.67 0.06 (0.12) 0.07 (0.14) 0.01 (0.19) 0.96",
+        "anchored_numbers": [
+          "0.78",
+          "0.18",
+          "0.67"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 4.3333,
+        "df1": 495.0,
+        "reported_p": 0.67,
+        "p_operator": "=",
+        "p_decimals": 2
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "tailedness_verified": true,
+        "methods_quote": "The HGLMS for both patient and clinician outcomes were conducted as difference-in-difference (D-I-D) analysis to evaluate average intervention effects between arms over time. Table 3 footnotes: a. Unadjusted estimates, clustered by site; b. Least Squares Means differences between time points within arms; c. Difference in difference analysis comparing post to pre intervention between arms (ICAN vs. Standard Care)."
+      },
+      "counterfactual_summary": "A point estimate of 0.78 with SE = 0.18 implies t = 4.333 (p = 0.000018 at df = 495, or p = 0.0049 even at df = 6), incompatible with printed p = 0.67; replacing 0.78 with ICAN minus Standard Care (0.14 - 0.06 = 0.08) gives t = 0.444 and p = 0.66."
+    },
+    {
+      "id": "chk_reg_t2_personal_rel_ctrl",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11616879",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[2]/table-wrap[1]",
+        "verbatim_quote": "7) 0.94 Personal relationship -0.32 (-1.11, 0.46) 0.46 Health promotion 0.11 (",
+        "anchored_numbers": [
+          "-0.32",
+          "-1.11",
+          "0.46"
+        ]
+      },
+      "params": {
+        "beta": -0.32,
+        "ci_low": -1.11,
+        "ci_high": 0.46
+      },
+      "falsification_checks": {
+        "methods_quote": "Mean differences between arms for continuous patient survey outcomes (in person and by postal) were modeled using hierarchical generalized linear models (HGLM) with random main effects specified at the site level."
+      },
+      "counterfactual_summary": "The Table 2 Personal relationship estimate -0.32 matches the interval midpoint (-1.11 + 0.46) / 2 = -0.325 within two-decimal rounding."
+    },
+    {
+      "id": "chk_reg_t2_tx_burden_ctrl",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11616879",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[2]/table-wrap[1]",
+        "verbatim_quote": ", 0.42) 0.74 Treatment burden -1.88 (-5.92, 2.17) 0.36 Self-efficacy to manage",
+        "anchored_numbers": [
+          "-1.88",
+          "-5.92",
+          "2.17"
+        ]
+      },
+      "params": {
+        "beta": -1.88,
+        "ci_low": -5.92,
+        "ci_high": 2.17
+      },
+      "falsification_checks": {
+        "methods_quote": "Mean differences between arms for continuous patient survey outcomes (in person and by postal) were modeled using hierarchical generalized linear models (HGLM) with random main effects specified at the site level."
+      },
+      "counterfactual_summary": "The Table 2 Treatment burden estimate -1.88 matches the midpoint (-5.92 + 2.17) / 2 = -1.875 and implies p = 0.36, matching the printed value."
+    },
+    {
+      "id": "chk_reg_t2_confidence_ctrl",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11616879",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[2]/table-wrap[1]",
+        "verbatim_quote": "in discussing with clinician -0.21 (-0.64, 0.22) 0.33 Patient Postal Survey S",
+        "anchored_numbers": [
+          "-0.21",
+          "-0.64",
+          "0.22"
+        ]
+      },
+      "params": {
+        "beta": -0.21,
+        "ci_low": -0.64,
+        "ci_high": 0.22
+      },
+      "falsification_checks": {
+        "methods_quote": "Mean differences between arms for continuous patient survey outcomes (in person and by postal) were modeled using hierarchical generalized linear models (HGLM) with random main effects specified at the site level."
+      },
+      "counterfactual_summary": "The Table 2 Confidence estimate -0.21 sits at the exact midpoint (-0.64 + 0.22) / 2 = -0.210 with implied p = 0.34 matching 0.33."
+    },
+    {
+      "id": "chk_cit_ref4",
+      "check_type": "citation_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11616879",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/back/ref-list/ref[4]",
+        "verbatim_quote": "4 Shippee ND , Shah ND , May CR , Mair FS , Montori VM . Cumulative complexity: a functional, patient-centered model of patient complexity can improve research and practice . J Clin Epidemiol . 2012 ; 65 ( 10 ): 1041 – 51 . doi: 10.1016/j.jclinepi.2012.05.005 . 22910536"
+      },
+      "params": {
+        "canonical_source_id": "oa_10_1016_j_jclinepi_2012_05_005",
+        "cited_doi": "10.1016/j.jclinepi.2012.05.005",
+        "claimed_author_surnames": [
+          "Shippee",
+          "Shah",
+          "May",
+          "Mair",
+          "Montori"
+        ],
+        "claimed_title": "Cumulative complexity: a functional, patient-centered model of patient complexity can improve research and practice"
+      },
+      "falsification_checks": {
+        "methods_quote": "26 of 27 DOI-bearing references in the JATS XML were checked against cached OpenAlex canonical records with zero mismatches."
+      },
+      "counterfactual_summary": "DOI 10.1016/j.jclinepi.2012.05.005 resolves to Shippee et al. (2012) with all five surnames shared and title Jaccard similarity 1.0."
+    }
+  ]
+}

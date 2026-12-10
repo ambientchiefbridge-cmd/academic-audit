@@ -1,0 +1,247 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc8074987",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This audit checked paired t-tests, sample percentages, trial registration alignment, competing-interest disclosures, and DOI references in the 2021 JMIR Woebot substance-use study by Prochaska and colleagues.\nThree localized reporting inconsistencies survived falsification: in Table 3, the paired test for Testing personal control reports t(50) = 2.42 with p = .03 instead of exact p = 0.0192 (rounding to .02); in Table 3, 11 of 51 participants is printed as 21.5% instead of 21.6% (exact 21.57%); and in Results prose, 5 of 101 participants is printed as 4.9% instead of 5.0% (which Table 1 prints accurately as 5.0%).\nRegistered primary endpoints in NCT04096001, Woebot Health employment disclosures, sibling Table 3 t-tests, the craving odds ratio interval, and all 46 checked DOI references verified cleanly.",
+  "work_meta": {
+    "title": "A Therapeutic Relational Agent for Reducing Problematic Substance Use (Woebot): Development and Usability Study.",
+    "doi": "10.2196/24850",
+    "pmcid": "PMC8074987",
+    "openalex_id": null,
+    "pub_year": 2021,
+    "journal_name": "Journal of medical Internet research",
+    "journal_issn": "1439-4456",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT04096001"
+    ],
+    "authors": [
+      {
+        "name": "Judith J Prochaska",
+        "orcid": "0000-0001-7925-326X",
+        "position": "first"
+      },
+      {
+        "name": "Erin A Vogel",
+        "orcid": "0000-0002-7193-8720",
+        "position": "middle"
+      },
+      {
+        "name": "Amy Chieng",
+        "orcid": "0000-0003-2739-7338",
+        "position": "middle"
+      },
+      {
+        "name": "Matthew Kendra",
+        "orcid": "0000-0002-4065-1217",
+        "position": "middle"
+      },
+      {
+        "name": "Athena Robinson",
+        "orcid": "0000-0002-1393-1563",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIDA NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Rita Kukafka",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[1]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": "2020-10-07",
+      "accepted_date": "2021-01-31",
+      "published_date": "2021-03-23",
+      "turnaround_days": 116
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_nhst_t3_personal_control",
+      "check_type": "nhst",
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "source_locator": {
+        "source_id": "pmc_pmc8074987",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[5]/table-wrap",
+        "verbatim_quote": "Testing personal control 51.7 (31.0) 63.4 (30.6) 2.42 (50) .03"
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 2.42,
+        "reported_p": 0.03,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "df1": 50.0
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "Paired samples t tests and McNemar nonparametric tests examined within-subject changes from pre- to posttreatment on measures of substance use, confidence, cravings, mood, and pain.",
+        "tailedness_verified": true
+      },
+      "counterfactual_summary": "For t(50) = 2.42, exact two-sided p is 0.0192 (range 0.0190 to 0.0194 across rounded t in [2.415, 2.425]), which rounds to .02 rather than .03 (obtaining p = .03 at df = 50 requires t = 2.234)."
+    },
+    {
+      "id": "chk_cont_t3_pain_11_51",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc8074987",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[5]/table-wrap",
+        "verbatim_quote": "Moderately or quite a bit or extremely 11 (21.5) 11 (22)",
+        "anchored_numbers": [
+          "11",
+          "21.5"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            11,
+            40
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 11,
+            "denominator": 51,
+            "reported_pct": 21.5,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Table 3 caption: Pre- to posttreatment changes in substance use and mental health measures (n=51). Data Analyses: Missing data on individual survey items was minimal. In a single instance, a participant's average score values were imputed when missing 1 item on the PHQ-8."
+      },
+      "counterfactual_summary": "With 40 + 11 = 51 complete paired responses, 11 / 51 equals 21.5686%, which rounds to 21.6% rather than 21.5% (leaving 78.4% + 21.5% = 99.9%)."
+    },
+    {
+      "id": "chk_cont_prose_5_101",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc8074987",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[2]/p",
+        "verbatim_quote": "cocaine (7/101, 6.9%), and other (5/101, 4.9%). Over a third (37/101, 36.6%) indi",
+        "anchored_numbers": [
+          "5",
+          "101",
+          "4.9"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            5,
+            96
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 5,
+            "denominator": 101,
+            "reported_pct": 4.9,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Table 1 reports the identical primary-substance category as Other (eg, club drugs, pain killers, and sedatives): 5 (5.0) out of N=101, confirming standard one-decimal rounding rather than truncation or missing-data reweighting."
+      },
+      "counterfactual_summary": "Dividing 5 by 101 yields 4.9505%, which rounds to 5.0% (as printed in Table 1) rather than 4.9%."
+    },
+    {
+      "id": "chk_nhst_t3_phq8_ctrl",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8074987",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[5]/table-wrap",
+        "verbatim_quote": "Patient Health Questionnaire-8 item depression, mean (SD) 10.7 (5.3) 8.6 (5.1) −2.91 (50) .005"
+      },
+      "params": {
+        "test_type": "t",
+        "stat": -2.91,
+        "reported_p": 0.005,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "df1": 50.0
+      },
+      "falsification_checks": {
+        "methods_quote": "Paired samples t tests and McNemar nonparametric tests examined within-subject changes from pre- to posttreatment on measures of substance use, confidence, cravings, mood, and pain."
+      },
+      "counterfactual_summary": "For paired t(50) = -2.91, exact two-sided p is 0.00538, matching the printed .005 cleanly."
+    },
+    {
+      "id": "chk_reg_craving_or_ctrl",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8074987",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/front/article-meta/abstract/sec[4]/p",
+        "verbatim_quote": "avings in the app; odds ratio 0.48, 95% CI 0.32-0.73). Posttreatment assessment co",
+        "anchored_numbers": [
+          "0.48",
+          "0.32",
+          "0.73"
+        ]
+      },
+      "params": {
+        "beta": 0.48,
+        "ci_low": 0.32,
+        "ci_high": 0.73
+      },
+      "falsification_checks": {
+        "methods_quote": "To examine changes over time, generalized estimating equation linear models were run with week entered as a factor, setting week 1 as the reference category."
+      },
+      "counterfactual_summary": "The geometric mean sqrt(0.32 * 0.73) = 0.483 matches the reported odds ratio of 0.48."
+    },
+    {
+      "id": "chk_cit_ref6",
+      "check_type": "citation_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8074987",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/back/ref-list/ref[6]",
+        "verbatim_quote": "6 Giroux I Goulet A Mercier J Jacques C Bouchard S Online and mobile interventions for problem gambling, alcohol, and drugs: a systematic review Front Psychol 2017 8 954 10.3389/fpsyg.2017.00954 10.3389/fpsyg.2017.00954 28649211 28649211 PMC5465385"
+      },
+      "params": {
+        "canonical_source_id": "oa_10_3389_fpsyg_2017_00954",
+        "cited_doi": "10.3389/fpsyg.2017.00954",
+        "claimed_author_surnames": [
+          "Giroux",
+          "Goulet",
+          "Mercier",
+          "Jacques",
+          "Bouchard"
+        ],
+        "claimed_title": "Online and mobile interventions for problem gambling, alcohol, and drugs: a systematic review"
+      },
+      "falsification_checks": {
+        "methods_quote": "46 of 47 DOI-bearing references in the JATS XML were checked against cached OpenAlex canonical records with zero mismatches."
+      },
+      "counterfactual_summary": "DOI 10.3389/fpsyg.2017.00954 resolves to Giroux et al. (2017) with all five surnames matched and title Jaccard similarity 1.0."
+    }
+  ]
+}

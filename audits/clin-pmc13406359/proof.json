@@ -1,0 +1,249 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc13406359",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Four independent arithmetic discrepancies appear across Results and Table 1 of PMC13406359.\nIn the two-group sensitivity model excluding THC-dominant products, F(2, 2502) = 7.48 is reported with p = 0.006 whereas exact p is 0.00058 (matching df1 = 1 instead of 2).\nResults section 3.1 lists arm counts 97, 112, and 36 summing to 245 against declared N = 243, Table 1's single-item Cannabis Pain Expectancy mean 2.14 is impossible for n = 34 (yet feasible for n = 36), and two 2-of-112 race cells print 1.7% instead of 1.8%.\nSecondary-analysis disclosure for NCT03522324, primary interaction F-tests, and all 41 DOI references reproduce cleanly.",
+  "work_meta": {
+    "title": "Lower Pain Intensity Is Associated with the Use of Recreational Edible Cannabis Products Containing Delta-9-Tetrahydrocannabinol: A Secondary Analysis in Adults Self-Managing Their Chronic Low Back Pain.",
+    "doi": "10.3390/biomedicines14071642",
+    "pmcid": "PMC13406359",
+    "openalex_id": null,
+    "pub_year": 2026,
+    "journal_name": "Biomedicines",
+    "journal_issn": "2227-9059",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT03522324"
+    ],
+    "authors": [
+      {
+        "name": "Jonathon K Lisano",
+        "orcid": "0009-0001-9964-7028",
+        "position": "first"
+      },
+      {
+        "name": "Luiza Rosa",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Carillon J Skrzynski",
+        "orcid": "0000-0003-1283-5059",
+        "position": "middle"
+      },
+      {
+        "name": "Angela D Bryan",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "L Cinnamon Bidwell",
+        "orcid": "0000-0001-6762-7586",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Institute of Cognitive Science",
+        "ror": null
+      },
+      {
+        "name": "University of Colorado Boulder",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIDA NIH HHS",
+      "Rocky Mountain Cannabis Research Center",
+      "NCCIH NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Konstantinos Dimas",
+        "orcid": null,
+        "role": "academic_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": "2026-05-21",
+      "accepted_date": "2026-07-17",
+      "published_date": "2026-07-21",
+      "turnaround_days": 57
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_nhst_sens_grouptime",
+      "check_type": "nhst",
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "source_locator": {
+        "source_id": "pmc_pmc13406359",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[2]/sec[2]/p[4]",
+        "verbatim_quote": ") and the group × time ( F (2,2502) = 7.48, p = 0.006) interactions remained s"
+      },
+      "params": {
+        "test_type": "F",
+        "stat": 7.48,
+        "reported_p": 0.006,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "df1": 2.0,
+        "df2": 2502.0
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "All linear mixed effect models included random intercepts to account for subject-level clustering and per-participant autoregressive (order 1) error structures over time.",
+        "tailedness_verified": "Omnibus F-test in R nlme linear mixed-effects ANOVA; excluding the THC-dominant arm leaves two groups (df1 = 1), where F(1, 2502) = 7.48 yields p = 0.00628 versus p = 0.00058 for printed df1 = 2."
+      },
+      "counterfactual_summary": "Recomputed two-group F(1, 2502) = 7.48 yields p = 0.00628 (rounds to 0.006), confirming printed df1 = 2 was carried over from the three-group model and yields exact p = 0.000577 (delta 0.00542)."
+    },
+    {
+      "id": "chk_sec31_arm_sum",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13406359",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/p[1]",
+        "verbatim_quote": "Of the 243 participants, 97 self-selected into a CBD-Dominant product, 112 into a THC + CBD product, and 36 into a THC-Dominant product.",
+        "anchored_numbers": [
+          "243",
+          "97",
+          "112",
+          "36"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            97,
+            112,
+            36
+          ]
+        ],
+        "reported_row_totals": [
+          243
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Note. N = 243. All data reported were collected during the baseline visit. Unless noted, results are reported as mean ± standard deviation."
+      },
+      "counterfactual_summary": "Arm counts 97 + 112 + 36 sum to 245 rather than declared N = 243; Table 1 instead prints THC-Dominant as n = 34 (97 + 112 + 34 = 243)."
+    },
+    {
+      "id": "chk_grim_expectancy_thc",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13406359",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/floats-group/table-wrap[1]/table/tbody/tr[22]",
+        "verbatim_quote": "Cannabis Pain Expectancy 2.12 ± 0.53 2.07 ± 0.55 2.14 ± 0.56 0.69",
+        "anchored_numbers": [
+          "2.14"
+        ]
+      },
+      "params": {
+        "reported_mean": 2.14,
+        "n": 34,
+        "decimals": 2
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": true,
+        "items_quote": "Participants’ expectations that cannabis would reduce pain were assessed using a single item from the Impact of Marijuana on Pain (IMP) for “Decreased Pain”... Responses were coded on a 0–3 scale, with 0 = “No improvement at all” and 3 = “Very improved.”",
+        "unweighted_sample_confirmed": true
+      },
+      "counterfactual_summary": "For n = 34 integer 0-3 scores, nearest feasible means are 72/34 = 2.12 and 73/34 = 2.15 (infeasible down to n = 30); with Results section 3.1's n = 36, 77/36 = 2.1389 rounds cleanly to 2.14."
+    },
+    {
+      "id": "chk_tab1_race_asian_thccbd",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13406359",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/floats-group/table-wrap[1]/table/tbody/tr[10]",
+        "verbatim_quote": "Asian 1 (1.0) 2 (1.7) 1 (2.9)",
+        "anchored_numbers": [
+          "2",
+          "1.7"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            2,
+            110
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 2,
+            "denominator": 112,
+            "reported_pct": 1.7,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Note. N = 243. All data reported were collected during the baseline visit. Unless noted, results are reported as mean ± standard deviation."
+      },
+      "counterfactual_summary": "Race counts in THC + CBD (n = 112) sum to exactly 112 (0+2+2+7+6+95+0); exact 2/112 equals 1.786% (rounds to 1.8%), not 1.7%, and printed percentages sum to 99.9% rather than 100.0%."
+    },
+    {
+      "id": "chk_nhst_primary_use_group",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13406359",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[2]/sec[2]/p[1]",
+        "verbatim_quote": "1. use status × group ( F (2,2917) = 6.13, p = 0.002) and 2. group × time ( F"
+      },
+      "params": {
+        "test_type": "F",
+        "stat": 6.13,
+        "reported_p": 0.002,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "df1": 2.0,
+        "df2": 2917.0
+      },
+      "falsification_checks": {
+        "methods_quote": "Separate linear mixed effects models were then run to assess 1. the association between cannabis use/no use in the past 24 h and pain intensity."
+      },
+      "counterfactual_summary": "F(2, 2917) = 6.13 yields exact p = 0.00220, reproducing reported p = 0.002."
+    },
+    {
+      "id": "chk_ref1_lucas",
+      "check_type": "citation_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13406359",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/back/ref-list/ref[1]",
+        "verbatim_quote": "1. Lucas J.W. Sohi I. Chronic pain and high-impact chronic pain in U.S. adults, 2023 NCHS Data Brief, No 518 National Center for Health Statistics Hyattsville, MD, USA 2024 10.15620/cdc/169630 PMC11726267 39751180"
+      },
+      "params": {
+        "canonical_source_id": "oa_10_15620_cdc_169630",
+        "cited_doi": "10.15620/cdc/169630",
+        "claimed_author_surnames": [
+          "Lucas",
+          "Sohi"
+        ],
+        "claimed_title": "Chronic pain and high-impact chronic pain in U.S. adults, 2023"
+      },
+      "falsification_checks": {
+        "methods_quote": "Canonical OpenAlex record for DOI 10.15620/cdc/169630 matches authors Lucas and Sohi and full title."
+      },
+      "counterfactual_summary": "Reference 1 DOI resolves cleanly to Lucas & Sohi (2024) with title Jaccard 1.0."
+    }
+  ]
+}
