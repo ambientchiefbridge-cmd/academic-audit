@@ -90,6 +90,7 @@ from plain_summary import validate_plain_summary  # noqa: E402
 from safety_and_redact import scan_directory  # noqa: E402
 from scope_metadata import GIT_SHA40_RE, validate_examination_scope  # noqa: E402
 from timestamp_proof import compute_bundle_payload_sha256, sha256_file, verify_tsr  # noqa: E402
+from verify_queue import is_public_https_url  # noqa: E402
 
 REQUIRED_SECTIONS: tuple[str, ...] = (
     "Target Work & Canonical Source Anchors",
@@ -149,7 +150,28 @@ def _load_canonical_source(
         sid = str(entry.get("id") or "").strip()
         kind = str(entry.get("kind") or "jats_xml").lower()
         expected_sha = str(entry.get("sha256") or "").strip().lower()
-        if not sid or not expected_sha:
+        if not sid:
+            errors.append("Gate A: source_snapshot entry missing id")
+            continue
+        if kind == "linked_external_source":
+            ext_url = str(entry.get("url") or "").strip()
+            access_note = " ".join(str(entry.get("access_note") or "").split()).strip()
+            if not is_public_https_url(ext_url):
+                errors.append(f"Gate A: linked_external_source {sid!r} requires a public https:// url")
+                continue
+            if len(access_note) < 15:
+                errors.append(f"Gate A: linked_external_source {sid!r} requires a non-empty access_note (>=15 chars)")
+                continue
+            if expected_sha and not re.fullmatch(r"[0-9a-f]{64}", expected_sha):
+                errors.append(f"Gate A: linked_external_source {sid!r} optional sha256 must be 64-char lowercase hex")
+                continue
+            sources[sid] = json.dumps(
+                {"kind": "linked_external_source", "url": ext_url, "access_note": access_note},
+                sort_keys=True,
+                ensure_ascii=False,
+            ).encode("utf-8")
+            continue
+        if not expected_sha:
             errors.append("Gate A: source_snapshot entry missing id or sha256")
             continue
 

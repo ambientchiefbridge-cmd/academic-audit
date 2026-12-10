@@ -569,6 +569,14 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
     title = str(work_meta.get("title") or work_id)
     doi = str(work_meta.get("doi") or "").strip()
     pmcid = str(work_meta.get("pmcid") or "").strip()
+    external_url = str(work_meta.get("external_url") or "").strip()
+    if not external_url:
+        for src_entry in snapshot.get("sources") or []:
+            if isinstance(src_entry, dict) and str(src_entry.get("kind") or "").lower() == "linked_external_source":
+                cand_u = str(src_entry.get("url") or "").strip()
+                if cand_u.startswith("https://"):
+                    external_url = cand_u
+                    break
     journal = str(work_meta.get("journal_name") or "").strip()
     pub_year = work_meta.get("pub_year")
     track = str(proof.get("track") or "")
@@ -733,6 +741,10 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
         cite_parts.append(
             f'<a href="https://pmc.ncbi.nlm.nih.gov/articles/{html.escape(clean_pmc, quote=True)}/" rel="noopener noreferrer">{html.escape(clean_pmc)}</a>'
         )
+    if external_url.startswith("https://"):
+        cite_parts.append(
+            f'<a href="{html.escape(external_url, quote=True)}" rel="noopener noreferrer">Article link</a>'
+        )
     citation_html = " &middot; ".join(cite_parts)
 
     verdict_label = "Reproduced Clean" if is_clean else "Finding Confirmed"
@@ -750,6 +762,9 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
     if doi:
         about_work["identifier"] = f"https://doi.org/{doi}"
         about_work["sameAs"] = f"https://doi.org/{doi}"
+    elif external_url.startswith("https://"):
+        about_work["url"] = external_url
+        about_work["sameAs"] = external_url
     if journal:
         about_work["isPartOf"] = {"@type": "Periodical", "name": journal}
 

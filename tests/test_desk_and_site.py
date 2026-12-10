@@ -539,6 +539,167 @@ class TestSiteAndActorRollups(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_linked_external_source_verification_and_render(self) -> None:
+        from render_audit import render_audit
+        from scope_metadata import infer_examination_scope
+        from timestamp_proof import compute_bundle_payload_sha256
+        from verify_audit import verify_audit
+
+        tmp = Path(tempfile.mkdtemp(prefix="aca-ext-link-test-"))
+        try:
+            wid = "appl-ext999"
+            bdir = tmp / "audits" / wid
+            (bdir / "diagrams").mkdir(parents=True, exist_ok=True)
+            (tmp / "catalog").mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / "catalog" / "taxonomy.json", tmp / "catalog" / "taxonomy.json")
+
+            repro_code = (
+                "import json\n"
+                'print(json.dumps({"declared_methods_run": {"ifr_pct": 0.25}}))\n'
+            )
+            (bdir / "repro_check.py").write_text(repro_code, encoding="utf-8", newline="\n")
+            (bdir / "diagrams" / "mechanism.svg").write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 40"><rect width="100" height="40"/></svg>\n',
+                encoding="utf-8",
+                newline="\n",
+            )
+            snap = {
+                "schema": "academic-audit-snapshot.v1",
+                "work_id": wid,
+                "stratum": "community_added",
+                "retrieved_at_utc": "2026-12-10T20:00:00Z",
+                "sources": [
+                    {
+                        "id": "ext_art",
+                        "kind": "linked_external_source",
+                        "url": "https://example.org/article/999",
+                        "access_note": "Hosted behind publisher verification; linked externally without redistributing protected text.",
+                    }
+                ],
+            }
+            (bdir / "source_snapshot.json").write_text(json.dumps(snap, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+            prose_words = " ".join(["verification"] * 430)
+            report_md = (
+                "# Audit Report: External Linked Article\n\n"
+                "## Target Work & Canonical Source Anchors\n\nTarget work anchor.\n\n"
+                "## Audited Claims & Verbatim Quotes\n\nConcise quote.\n\n"
+                "## Deterministic Forensic Verification\n\nExact arithmetic.\n\n"
+                "## Counterfactual Mechanism & Sensitivity Analysis\n\n![Diagram](diagrams/mechanism.svg)\n\nSensitivity bounds.\n\n"
+                "## Falsification Checks & Alternative Explanations\n\nAlternative checks.\n\n"
+                f"## Limitations & Scope of Verdict\n\n{prose_words}\n"
+            )
+            (bdir / "report.md").write_text(report_md, encoding="utf-8", newline="\n")
+
+            proof = {
+                "schema": "academic-audit-proof.v1",
+                "work_id": wid,
+                "track": "applied-econ",
+                "overall_verdict": "REPRODUCED_CLEAN",
+                "plain_summary": "This audit checks the published table formula using an independent sandbox script and confirms exact numerical agreement while linking directly to the external article.",
+                "work_meta": {
+                    "title": "External Linked Article",
+                    "doi": "",
+                    "pmcid": "",
+                    "external_url": "https://example.org/article/999",
+                    "pub_year": 2026,
+                    "journal_name": "Observational Studies",
+                    "subfield": "Applied Econometrics",
+                    "stratum": "community_added",
+                    "is_retracted": False,
+                    "nct_ids": [],
+                    "authors": [{"name": "Jane Author", "orcid": None, "position": "first", "is_corresponding": True, "institutions": []}],
+                    "institutions": [],
+                    "funders": [],
+                    "editors": [],
+                    "review_timeline": {"received_date": None, "accepted_date": "2026-07-15", "published_date": "2026-07-15", "turnaround_days": None},
+                },
+                "checks": [
+                    {
+                        "id": "chk-1",
+                        "check_type": "reexecution_sandbox",
+                        "claimed_verdict": "REPRODUCED_CLEAN",
+                        "source_locator": {
+                            "source_id": "ext_art",
+                            "source_kind": "linked_external_source",
+                            "verbatim_quote": "Virus A has an IFR of 0.250% under baseline zero mortality.",
+                            "anchored_numbers": ["0.250"],
+                        },
+                        "params": {
+                            "script": "repro_check.py",
+                            "datasets": [],
+                            "expected_mode": "clean_reproduction",
+                            "target_metric_key": "ifr_pct",
+                            "published_target": 0.25,
+                            "tolerance": 1e-6,
+                        },
+                        "falsification_checks": {"methods_quote": "Baseline mortality rates are zero."},
+                    },
+                    {
+                        "id": "chk-2",
+                        "check_type": "reexecution_sandbox",
+                        "claimed_verdict": "REPRODUCED_CLEAN",
+                        "source_locator": {
+                            "source_id": "ext_art",
+                            "source_kind": "linked_external_source",
+                            "verbatim_quote": "By contrast, virus B has an IFR of 0.225% under zero baseline.",
+                            "anchored_numbers": ["0.225"],
+                        },
+                        "params": {
+                            "script": "repro_check.py",
+                            "datasets": [],
+                            "expected_mode": "clean_reproduction",
+                            "target_metric_key": "ifr_pct",
+                            "published_target": 0.25,
+                            "tolerance": 1e-6,
+                        },
+                        "falsification_checks": {"methods_quote": "Population shares are 0.75 and 0.25."},
+                    },
+                ],
+            }
+            (bdir / "proof.json").write_text(json.dumps(proof, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+            out_html = render_audit(tmp, wid, model_name="TestModel")
+            rendered = out_html.read_text(encoding="utf-8")
+            self.assertIn('href="https://example.org/article/999"', rendered)
+            self.assertIn(">Article link</a>", rendered)
+            self.assertIn("linked external article (not redistributed)", rendered)
+
+            payload_sha, entries = compute_bundle_payload_sha256(bdir)
+            mf = {
+                "schema": "academic-audit-manifest.v1",
+                "work_id": wid,
+                "track": proof["track"],
+                "stratum": "community_added",
+                "overall_verdict": proof["overall_verdict"],
+                "verdict_codes": ["REPRODUCED_CLEAN"],
+                "plain_summary": proof["plain_summary"],
+                "examination_scope": infer_examination_scope(proof, snap),
+                "verifier_git_commit": "",
+                "contributor_model": "TestModel",
+                "contributor_github": "test-user",
+                "contributor_x": "",
+                "published_at_utc": "2026-12-10T20:00:00Z",
+                "payload_sha256": payload_sha,
+                "work_meta": proof["work_meta"],
+                "files": {rel: {"sha256": sha, "bytes": (bdir / rel).stat().st_size} for rel, sha in entries.items()},
+            }
+            (bdir / "manifest.json").write_text(json.dumps(mf, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+            ok, errors, meta = verify_audit(tmp, wid, live_fetch=True, skip_timestamp=True)
+            self.assertTrue(ok, f"Expected linked_external_source to pass, got errors={errors}")
+            self.assertEqual(meta.get("verdict"), "REPRODUCED_CLEAN")
+
+            # Reject oversized quote (>600 chars) on linked_external_source
+            bad_proof = json.loads(json.dumps(proof))
+            bad_proof["checks"][0]["source_locator"]["verbatim_quote"] = "0.250 " + ("word " * 140)
+            (bdir / "proof.json").write_text(json.dumps(bad_proof, indent=2) + "\n", encoding="utf-8", newline="\n")
+            ok_bad, errs_bad, _ = verify_audit(tmp, wid, live_fetch=True, skip_timestamp=True)
+            self.assertFalse(ok_bad)
+            self.assertTrue(any("15 to 600 characters" in e for e in errs_bad), errs_bad)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
 
 if __name__ == "__main__":
     unittest.main()

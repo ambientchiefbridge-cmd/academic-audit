@@ -1,0 +1,129 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-muse1009317",
+  "track": "applied-econ",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "All mathematical derivations in Equations (1) through (14) and every synthetic value in Tables 1 and 2 reproduce to three decimal places under exact rational arithmetic. Three independent verification scripts confirmed the IFR selection and vaccine composition examples as well as scaling invariance. Minor production typos appear in the WHO 2020a reference date (August 4, 2000 instead of 2020) and an unmatched parenthesis in Appendix A Equation (12), and the individual attribution wording for Equation (8) relies implicitly on monotonicity.",
+  "work_meta": {
+    "title": "What Does the Infection Fatality Rate Really Measure?",
+    "doi": "",
+    "pmcid": "",
+    "external_url": "https://muse.jhu.edu/article/1009317",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "Observational Studies",
+    "journal_issn": "2767-3324",
+    "subfield": "Applied Econometrics & Causal Inference",
+    "stratum": "community_added",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Ivan Korolev",
+        "orcid": null,
+        "position": "first",
+        "is_corresponding": true,
+        "institutions": [
+          {
+            "name": "Binghamton University",
+            "ror": "008rmbt77"
+          }
+        ]
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Binghamton University",
+        "ror": "008rmbt77"
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": "2026-07-15",
+      "published_date": "2026-07-15",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "muse_1009317",
+        "source_kind": "linked_external_source",
+        "verbatim_quote": "when the virus spreads primarily among younger individuals, the IFR equals 0.231% in the younger population but 0.280% in the older population. When the virus spreads primarily among older individuals, the IFR rises to 0.429% and 0.520%",
+        "anchored_numbers": [
+          "0.231",
+          "0.280",
+          "0.429",
+          "0.520"
+        ]
+      },
+      "params": {
+        "script": "repro_table1.py",
+        "datasets": [],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "max_abs_error_pct",
+        "published_target": 0.0,
+        "tolerance": 0.0005
+      },
+      "falsification_checks": {
+        "methods_quote": "For the young-skewing virus, qyoung = 0.40, qold = 0.10; for the old-skewing virus, qyoung = 0.10, qold = 0.40."
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "muse_1009317",
+        "source_kind": "linked_external_source",
+        "verbatim_quote": "Despite being less lethal than virus B, virus A has an IFR of 0.250%. By contrast, virus B has an IFR of 0.225%. ... the aggregate IFR increases from 0.225% to 0.233%",
+        "anchored_numbers": [
+          "0.250",
+          "0.225",
+          "0.233"
+        ]
+      },
+      "params": {
+        "script": "repro_table2.py",
+        "datasets": [],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "max_abs_error_pct",
+        "published_target": 0.0,
+        "tolerance": 0.0005
+      },
+      "falsification_checks": {
+        "methods_quote": "Since baseline mortality is zero, the IFR equals the ATT in all three rows. Excess deaths are reported as a percentage of the total population."
+      }
+    },
+    {
+      "id": "chk-3",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "muse_1009317",
+        "source_kind": "linked_external_source",
+        "verbatim_quote": "Comparing equations (10) and (7), the IFR coincides with the ATT when pg(0) = 0 for all groups with positive infection probability.",
+        "anchored_numbers": [
+          "10",
+          "7"
+        ]
+      },
+      "params": {
+        "script": "repro_identities.py",
+        "datasets": [],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "max_algebraic_residual",
+        "published_target": 0.0,
+        "tolerance": 1e-12
+      },
+      "falsification_checks": {
+        "methods_quote": "the IFR remains unchanged because the scaling factor cancels out in equation (10)."
+      }
+    }
+  ]
+}

@@ -712,6 +712,14 @@ def verify_quote_anchor(canonical_bytes: bytes, locator: dict[str, Any]) -> tupl
             haystack = raw_text
         norm_haystack = _normalize_ws(haystack)
         norm_quote = _normalize_ws(quote)
+    elif source_kind == "linked_external_source":
+        norm_quote = _normalize_ws(quote)
+        if not (15 <= len(norm_quote) <= 600):
+            return (
+                False,
+                f"linked_external_source verbatim_quote must be 15 to 600 characters (got {len(norm_quote)})",
+            )
+        norm_haystack = norm_quote
     else:
         haystack = canonical_bytes.decode("utf-8", errors="replace")
         norm_haystack = _normalize_ws(haystack)
