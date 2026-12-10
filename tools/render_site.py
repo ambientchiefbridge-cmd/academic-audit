@@ -20,6 +20,21 @@ REPO_URL = "https://github.com/ambientchiefbridge-cmd/academic-audit"
 SOCIAL_CARD_VER = "1"
 INDEXNOW_KEY = "8f4c2a9e7b1d6c3f5a0e8d2b4c6f9a1e"
 
+VERDICT_CODE_LABELS: dict[str, str] = {
+    "DECISION_P_MISMATCH": "reported p-value disagrees with test statistic",
+    "CONTINGENCY_MARGIN_IMPOSSIBILITY": "2x2 table counts fail margin or p-value check",
+    "BOUNDED_DISTRIBUTION_INFEASIBLE": "reported mean or SD infeasible for integer N",
+    "SAMPLE_SIZE_ARITHMETIC_MISMATCH": "sample size counts fail internal arithmetic",
+    "REGRESSION_CI_STAT_IMPOSSIBILITY": "regression CI or SE disagrees with point estimate",
+    "SUMMARY_EFFECT_REPRODUCTION_MISMATCH": "meta-analysis pooled effect fails reproduction",
+    "REGISTERED_ENDPOINT_DIVERGENCE": "published outcome diverges from trial registry",
+    "DISGUISED_PLAGIARISM_SPINBOT": "unattributed textual overlap or paraphrasing",
+    "UNDISCLOSED_FUNDING_OR_COI": "undisclosed funding or conflict of interest",
+    "DUPLICATE_IMAGE_REGION_DETECTED": "duplicated image region detected",
+    "PRIMARY_DATA_REANALYSIS_MISMATCH": "open dataset reanalysis disagrees with text",
+    "REPRODUCED_CLEAN": "reproduced clean against source checks",
+}
+
 TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
@@ -265,145 +280,139 @@ def _base_html(
 {extra_head}
 <style>
 :root {{
-  --ink: #0b192c;
-  --navy: #0f2744;
-  --blue: #0b4a8f;
-  --paper: #f5f4ef;
-  --bg: #f5f4ef;
-  --surface: #ffffff;
-  --surface-alt: #faf9f5;
-  --border: #d6d3c9;
-  --border-strong: #b8b4a6;
-  --text: #16181a;
-  --muted: #525860;
-  --finding-fg: #b42318;
-  --finding-bg: #fef3f2;
-  --finding-bd: #fecdca;
-  --clean-fg: #067647;
-  --clean-bg: #ecfdf3;
-  --clean-bd: #abefc6;
-  --assoc-fg: #9a3412;
-  --assoc-bg: #fff7ed;
-  --assoc-bd: #fed7aa;
-  --serif: 'Charter', 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
-  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --paper: #faf8f3;
+  --paper-tint: #f2efe6;
+  --ink: #141413;
+  --muted: #57564f;
+  --rule: #d5d0c3;
+  --link: #173b6c;
+  --crimson: #961b14;
+  --forest: #165b33;
+  --serif: Georgia, 'Iowan Old Style', 'Charter', 'Palatino Linotype', 'Book Antiqua', serif;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
 }}
 * {{ box-sizing: border-box; }}
-body {{ font: 14.5px/1.55 var(--sans); color: var(--text); margin: 0; background: var(--paper); -webkit-font-smoothing: antialiased; }}
-header.site-header {{ background: var(--ink); color: #fff; border-bottom: 2px solid #1e3a5f; }}
-.header-inner {{ max-width: 1440px; margin: 0 auto; padding: 12px clamp(14px, 2.2vw, 30px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }}
-.brand {{ color: #fff; text-decoration: none; font: 600 19px/1.2 var(--serif); letter-spacing: 0.01em; }}
+body {{ font: 15.5px/1.52 var(--serif); color: var(--ink); margin: 0; background: var(--paper); }}
+a {{ color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2px; }}
+a:hover {{ color: var(--ink); }}
+header.site-header {{ background: var(--paper); border-bottom: 2px solid var(--ink); }}
+.header-inner {{ max-width: 1380px; margin: 0 auto; padding: 15px clamp(16px, 2.5vw, 34px) 12px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }}
+.brand-block {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; }}
+.brand {{ color: var(--ink); text-decoration: none; font: 700 23px/1.1 var(--serif); letter-spacing: -0.015em; }}
+.brand-sub {{ font: italic 14px/1.2 var(--serif); color: var(--muted); }}
 .header-actions {{ display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }}
-a.nav-btn {{ display: inline-block; padding: 6px 12px; border-radius: 3px; text-decoration: none; font: 600 12.5px/1.2 var(--sans); }}
-a.nav-btn-primary {{ background: #ffffff; color: var(--ink); }}
-a.nav-btn-donate {{ background: #1f7a4c; color: #ffffff; border: 1px solid #2b9460; }}
-nav.top {{ background: var(--surface-alt); border-bottom: 1px solid var(--border); }}
-.nav-inner {{ max-width: 1440px; margin: 0 auto; padding: 8px clamp(14px, 2.2vw, 30px); display: flex; flex-wrap: wrap; gap: 15px; font-size: 13px; }}
-nav.top a {{ color: var(--blue); text-decoration: none; font-weight: 500; }}
-nav.top a.active {{ color: var(--ink); text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }}
-main {{ max-width: 1440px; margin: 0 auto; padding: 20px clamp(14px, 2.2vw, 30px) 34px; }}
-h1 {{ font: 700 clamp(24px, 2.4vw, 33px)/1.18 var(--serif); letter-spacing: -0.015em; margin: 0 0 10px; color: var(--ink); }}
-h2 {{ font: 700 19px/1.25 var(--serif); margin: 22px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 5px; color: var(--ink); }}
-h3 {{ font: 600 15.5px/1.3 var(--sans); margin: 0 0 8px; color: var(--ink); }}
-.hero {{ background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--ink); border-radius: 4px; padding: 20px; margin: 0 0 18px; }}
-.hero-split {{ display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr); gap: 22px; background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--ink); border-radius: 4px; padding: clamp(18px, 2.3vw, 26px); margin: 0 0 16px; box-shadow: 0 1px 2px rgba(11, 25, 44, 0.04); }}
-.kicker {{ font: 600 11px/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.09em; color: var(--blue); margin-bottom: 8px; display: block; }}
-.hero-lead {{ font-size: 15px; line-height: 1.58; color: #2b3036; margin: 10px 0 14px; max-width: 64ch; }}
-.hero-cta-row {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }}
-.terminal-card {{ background: #0d1b2a; color: #e2e8f0; border: 1px solid #1e334d; border-radius: 4px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }}
-.terminal-head {{ display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; background: #08121e; border-bottom: 1px solid #1e334d; font: 11px/1.2 var(--mono); color: #94a3b8; letter-spacing: 0.04em; }}
-.terminal-body {{ font: 12px/1.5 var(--mono); padding: 12px 14px; color: #f1f5f9; white-space: pre-wrap; word-break: break-word; margin: 0; }}
-.terminal-foot {{ padding: 8px 12px; background: #102133; border-top: 1px solid #1e334d; font-size: 12px; color: #cbd5e1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }}
-.btn-term {{ background: #f8fafc; color: #0b192c; border: 1px solid #cbd5e1; font: 600 12px/1 var(--sans); padding: 6px 11px; border-radius: 3px; cursor: pointer; }}
-.btn-term:hover {{ background: #e2e8f0; }}
-.telemetry-strip {{ background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 14px 18px; margin: 0 0 18px; }}
-.kpi-band {{ display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }}
-.kpi-cell {{ border-left: 2px solid var(--border); padding-left: 12px; }}
-.kpi-cell.is-finding {{ border-left-color: var(--finding-fg); }}
-.kpi-cell.is-clean {{ border-left-color: var(--clean-fg); }}
-.kpi-cell.is-queue {{ border-left-color: var(--blue); }}
-.kpi-cell .val {{ font: 700 24px/1.15 var(--serif); color: var(--ink); font-variant-numeric: tabular-nums; }}
-.kpi-cell .lbl {{ font-size: 12px; color: var(--muted); margin-top: 3px; }}
-.ratio-bar-wrap {{ margin-top: 12px; padding-top: 10px; border-top: 1px solid #eceae2; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 12.5px; color: var(--muted); }}
-.ratio-track {{ flex: 0 1 220px; height: 8px; background: #e5e7eb; border-radius: 2px; overflow: hidden; display: flex; min-width: 150px; }}
-.ratio-seg-finding {{ background: var(--finding-fg); height: 100%; }}
-.ratio-seg-clean {{ background: var(--clean-fg); height: 100%; }}
-.dual-ledger {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; margin: 6px 0 24px; }}
-.ledger-pane {{ background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--ink); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }}
-.ledger-pane.pane-queue {{ border-top-color: var(--blue); }}
-.pane-head {{ padding: 14px 16px 10px; border-bottom: 1px solid var(--border); background: var(--surface-alt); }}
-.pane-head-top {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }}
-.pane-head h2 {{ font: 700 18px/1.25 var(--serif); margin: 0; border: 0; padding: 0; color: var(--ink); }}
-.pane-sub {{ font-size: 12.5px; color: var(--muted); margin: 5px 0 0; line-height: 1.45; }}
-.pane-filters {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 9px 14px; background: #fff; border-bottom: 1px solid var(--border); font-size: 12.5px; }}
-.pane-filters select, .pane-filters input {{ padding: 4px 7px; border: 1px solid var(--border); border-radius: 3px; font-size: 12.5px; background: var(--surface-alt); }}
-.pane-filters input[type="search"] {{ flex: 1 1 130px; min-width: 110px; }}
-.pane-count {{ font: 11.5px/1.2 var(--mono); color: var(--muted); margin-left: auto; }}
-.pane-scroll {{ max-height: 780px; overflow-y: auto; overflow-x: auto; -webkit-overflow-scrolling: touch; }}
-.pane-scroll table {{ margin: 0; border: 0; font-size: 12.8px; font-variant-numeric: tabular-nums; }}
-.pane-scroll th {{ position: sticky; top: 0; z-index: 2; background: #f1efe8; font: 600 11px/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: #3f4650; border-top: 0; border-left: 0; border-right: 0; border-bottom: 1px solid var(--border); }}
-.pane-scroll td {{ padding: 9px 10px; border-left: 0; border-right: 0; border-bottom: 1px solid #ebe8df; }}
-.pane-scroll tbody tr:hover {{ background: #faf9f4; }}
-.verdict-pill {{ display: inline-block; font: 600 10.5px/1.2 var(--mono); padding: 2px 6px; border-radius: 3px; border: 1px solid transparent; letter-spacing: 0.02em; }}
-.verdict-finding {{ color: var(--finding-fg); background: var(--finding-bg); border-color: var(--finding-bd); }}
-.verdict-clean {{ color: var(--clean-fg); background: var(--clean-bg); border-color: var(--clean-bd); }}
-.track-tag {{ display: inline-block; font: 11px/1.2 var(--mono); color: var(--muted); background: #f1efe8; padding: 1px 5px; border-radius: 2px; margin-top: 3px; }}
-.code-chip {{ display: inline-block; font: 10.8px/1.25 var(--mono); background: #f4f3ee; border: 1px solid #e2dfd5; color: #262b31; padding: 1px 5px; border-radius: 2px; margin: 1px 2px 1px 0; word-break: break-word; }}
-.assoc-chip {{ display: inline-block; font: 10.8px/1.3 var(--mono); color: var(--assoc-fg); background: var(--assoc-bg); border: 1px solid var(--assoc-bd); padding: 2px 5px; border-radius: 2px; margin: 1px 0; }}
-.assoc-chip a {{ color: var(--assoc-fg); font-weight: 600; }}
-.work-title-link {{ color: var(--ink); text-decoration: none; font-weight: 600; line-height: 1.35; display: block; }}
-.work-title-link:hover {{ color: var(--blue); text-decoration: underline; }}
-.work-meta-line {{ font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.35; }}
-.prio-num {{ font: 700 15px/1.1 var(--mono); color: var(--ink); }}
-.rnk-lbl {{ font: 11px var(--mono); color: var(--muted); }}
-.ida-lbl {{ font: 10.5px var(--mono); color: var(--muted); }}
-.q-title {{ font-weight: 600; color: var(--ink); margin-top: 2px; line-height: 1.35; }}
-.sparkbar {{ display: flex; width: 76px; height: 5px; background: #e6e4dc; border-radius: 2px; overflow: hidden; margin: 4px 0 3px; }}
-.sb-i {{ background: var(--ink); height: 100%; }}
-.sb-d {{ background: var(--blue); height: 100%; }}
-.sb-a {{ background: #d97706; height: 100%; }}
-.kpi-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 14px 0 18px; }}
-.kpi {{ border: 1px solid var(--border); background: var(--surface); padding: 12px 14px; border-radius: 4px; }}
-.kpi .val {{ font: 700 24px/1.2 var(--serif); color: var(--blue); font-variant-numeric: tabular-nums; }}
-.kpi .lbl {{ font-size: 12px; color: var(--muted); margin-top: 4px; }}
-.card-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 16px 0 22px; }}
-.card {{ border: 1px solid var(--border); background: var(--surface); padding: 16px; border-radius: 4px; display: flex; flex-direction: column; justify-content: space-between; }}
-.prompt-box {{ font: 12.5px/1.45 var(--mono); background: #f3f6f9; border: 1px solid var(--border); padding: 10px 12px; border-radius: 4px; white-space: pre-wrap; word-break: break-word; margin: 10px 0; color: #111; }}
+a.nav-btn {{ display: inline-block; padding: 6px 11px; text-decoration: none; font: 12px/1.2 var(--mono); border: 1px solid var(--ink); }}
+a.nav-btn-primary {{ background: var(--ink); color: var(--paper); }}
+a.nav-btn-primary:hover {{ background: var(--link); border-color: var(--link); color: var(--paper); }}
+a.nav-btn-donate {{ background: var(--paper); color: var(--ink); border-color: var(--rule); }}
+a.nav-btn-donate:hover {{ border-color: var(--ink); }}
+nav.top {{ background: var(--paper); border-bottom: 1px solid var(--rule); }}
+.nav-inner {{ max-width: 1380px; margin: 0 auto; padding: 8px clamp(16px, 2.5vw, 34px); display: flex; flex-wrap: wrap; gap: 18px; font: 12.5px/1.3 var(--mono); }}
+nav.top a {{ color: var(--muted); text-decoration: none; }}
+nav.top a:hover {{ color: var(--ink); text-decoration: underline; }}
+nav.top a.active {{ color: var(--ink); text-decoration: underline; text-underline-offset: 4px; font-weight: 700; }}
+main {{ max-width: 1380px; margin: 0 auto; padding: 20px clamp(16px, 2.5vw, 34px) 38px; }}
+h1 {{ font: 700 clamp(25px, 2.45vw, 34px)/1.14 var(--serif); letter-spacing: -0.015em; margin: 0 0 12px; color: var(--ink); }}
+h2 {{ font: 700 19px/1.22 var(--serif); margin: 22px 0 10px; border-bottom: 1px solid var(--ink); padding-bottom: 5px; color: var(--ink); }}
+h3 {{ font: 700 16px/1.28 var(--serif); margin: 0 0 8px; color: var(--ink); }}
+.lead-grid {{ display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 36px; padding: 6px 0 22px; border-bottom: 2px solid var(--ink); align-items: start; }}
+.lead-copy {{ font: 15.5px/1.55 var(--serif); color: var(--ink); margin: 0 0 16px; max-width: 60ch; }}
+table.ledger-summary {{ width: 100%; border-collapse: collapse; margin: 0; background: transparent; font-variant-numeric: tabular-nums; }}
+table.ledger-summary td {{ border: 0; border-top: 1px solid var(--rule); padding: 6px 0; font-size: 14px; vertical-align: baseline; }}
+table.ledger-summary tr:last-child td {{ border-bottom: 1px solid var(--rule); }}
+table.ledger-summary td.sum-val {{ font: 700 14px/1.3 var(--mono); text-align: right; white-space: nowrap; padding-left: 16px; }}
+.sum-val.is-finding {{ color: var(--crimson); }}
+.sum-val.is-clean {{ color: var(--forest); }}
+.summary-note {{ font-size: 13px; line-height: 1.45; color: var(--muted); margin: 9px 0 0; }}
+.prompt-sheet {{ background: var(--paper-tint); border: 1px solid var(--rule); padding: 18px 20px; }}
+.sheet-title {{ font: 700 16px/1.25 var(--serif); margin: 0 0 8px; color: var(--ink); }}
+.sheet-copy {{ font-size: 13.5px; line-height: 1.45; color: var(--muted); margin: 0 0 10px; }}
+.prompt-text {{ font: 12px/1.5 var(--mono); background: var(--paper); border: 1px solid var(--rule); padding: 10px 12px; color: var(--ink); white-space: pre-wrap; word-break: break-word; margin: 0 0 12px; }}
+.sheet-actions {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }}
+.sheet-foot {{ margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font: 12px/1.3 var(--mono); color: var(--muted); }}
+.dual-ledger {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; margin: 0 0 28px; align-items: start; }}
+.col-left {{ padding: 20px 26px 8px 0; border-right: 1px solid var(--rule); min-width: 0; }}
+.col-right {{ padding: 20px 0 8px 26px; min-width: 0; }}
+.col-head {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); }}
+.col-head h2 {{ font: 700 19px/1.2 var(--serif); margin: 0; border: 0; padding: 0; }}
+.col-links {{ font: 12px/1.2 var(--mono); color: var(--muted); }}
+.col-links a {{ color: var(--link); text-decoration: none; }}
+.col-links a:hover {{ text-decoration: underline; }}
+.col-note {{ font-size: 13.5px; line-height: 1.45; color: var(--muted); margin: 8px 0 10px; }}
+.index-filters {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 7px 0 9px; border-bottom: 1px solid var(--rule); }}
+.index-filters select, .index-filters input {{ font: 12px/1.3 var(--mono); padding: 4px 6px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }}
+.index-filters input[type="search"] {{ flex: 1 1 130px; min-width: 110px; }}
+.index-count {{ font: 12px/1.2 var(--mono); color: var(--muted); margin-left: auto; }}
+table.docket {{ width: 100%; border-collapse: collapse; margin: 0; background: transparent; font-variant-numeric: tabular-nums; }}
+table.docket th {{ border: 0; border-bottom: 1px solid var(--rule); padding: 7px 8px 7px 0; font: 700 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: transparent; text-align: left; }}
+table.docket th.num-col {{ text-align: right; padding-right: 12px; }}
+table.docket td {{ border: 0; border-bottom: 1px solid var(--rule); padding: 10px 8px 10px 0; vertical-align: top; }}
+table.docket tbody tr:hover {{ background: var(--paper-tint); }}
+.status-mark {{ display: block; font: 700 11px/1.2 var(--mono); letter-spacing: 0.04em; margin-bottom: 3px; }}
+.status-finding {{ color: var(--crimson); }}
+.status-clean {{ color: var(--forest); }}
+.mono-id {{ font: 12px/1.3 var(--mono); color: var(--link); text-decoration: none; word-break: break-word; }}
+.mono-id:hover {{ text-decoration: underline; }}
+.entry-track {{ font: 11px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }}
+.entry-title {{ color: var(--ink); text-decoration: none; font: 600 15px/1.35 var(--serif); display: block; }}
+a.entry-title:hover {{ color: var(--link); text-decoration: underline; }}
+.entry-venue {{ font-size: 13.5px; line-height: 1.38; color: var(--muted); margin-top: 2px; }}
+.entry-finding {{ font-size: 13px; line-height: 1.4; color: var(--ink); margin-top: 4px; }}
+.entry-meta {{ font: 11.5px/1.35 var(--mono); color: var(--muted); margin-top: 3px; word-break: break-word; }}
+.entry-assoc {{ font-size: 13px; line-height: 1.4; color: var(--crimson); margin-top: 4px; }}
+.entry-assoc a {{ color: var(--link); font-family: var(--mono); font-size: 12px; }}
+.score-col {{ text-align: right; padding-right: 12px !important; white-space: nowrap; }}
+.score-val {{ font: 700 15px/1.15 var(--mono); color: var(--ink); }}
+.score-rank {{ font: 11px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }}
+.score-parts {{ font: 11px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }}
+.col-foot {{ margin-top: 12px; font: 12px/1.45 var(--mono); color: var(--muted); }}
+.hero {{ border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 18px 0; margin: 0 0 18px; }}
+.kpi-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin: 14px 0 18px; }}
+.kpi {{ border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 10px 0; }}
+.kpi .val {{ font: 700 22px/1.2 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }}
+.kpi .lbl {{ font-size: 13px; color: var(--muted); margin-top: 4px; }}
+.card-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 16px 0 22px; }}
+.card {{ border: 1px solid var(--rule); background: var(--paper-tint); padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; }}
+.prompt-box {{ font: 12px/1.48 var(--mono); background: var(--paper); border: 1px solid var(--rule); padding: 10px 12px; white-space: pre-wrap; word-break: break-word; margin: 10px 0; color: var(--ink); }}
 .btn-row {{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }}
-button.btn, a.btn {{ display: inline-block; font: 600 13px/1.2 var(--sans); padding: 8px 13px; border-radius: 4px; border: 1px solid var(--ink); background: var(--ink); color: #fff; text-decoration: none; cursor: pointer; }}
-button.btn-sec, a.btn-sec {{ background: #fff; color: var(--ink); border-color: var(--border-strong); }}
-button.btn-sec:hover, a.btn-sec:hover {{ border-color: var(--ink); }}
-a.btn-donate {{ background: #1f7a4c; border-color: #1f7a4c; color: #fff; }}
+button.btn, a.btn {{ display: inline-block; font: 12.5px/1.2 var(--mono); padding: 8px 12px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); text-decoration: none; cursor: pointer; }}
+button.btn:hover, a.btn:hover {{ background: var(--link); border-color: var(--link); color: var(--paper); }}
+button.btn-sec, a.btn-sec {{ background: var(--paper); color: var(--ink); border-color: var(--ink); }}
+button.btn-sec:hover, a.btn-sec:hover {{ background: var(--ink); color: var(--paper); }}
+a.btn-donate {{ background: var(--forest); border-color: var(--forest); color: var(--paper); }}
 .center-cta-wrap {{ text-align: center; margin: 22px auto 20px; padding: 6px 0; }}
-a.cta-mega {{ display: inline-block; background: var(--ink); color: #ffffff; font: 600 15px/1.25 var(--sans); padding: 11px 20px; border-radius: 4px; border: 1px solid var(--ink); text-decoration: none; transition: background 0.15s ease, border-color 0.15s ease; }}
-a.cta-mega:hover, a.cta-mega:focus {{ background: var(--blue); border-color: var(--blue); }}
+a.cta-mega {{ display: inline-block; background: var(--ink); color: var(--paper); font: 700 13px/1.25 var(--mono); padding: 10px 15px; border: 1px solid var(--ink); text-decoration: none; }}
+a.cta-mega:hover, a.cta-mega:focus {{ background: var(--link); border-color: var(--link); color: var(--paper); }}
 .cta-sub {{ display: block; font-size: 13px; color: var(--muted); margin-top: 8px; }}
 .kofi-wrap {{ display: inline-flex; align-items: center; vertical-align: middle; }}
-table {{ border-collapse: collapse; width: 100%; font-size: 13px; margin: 10px 0 18px; background: var(--surface); font-variant-numeric: tabular-nums; }}
-th, td {{ border: 1px solid var(--border); padding: 7px 9px; text-align: left; vertical-align: top; }}
-th {{ background: #f1efe8; }}
-code {{ font: 12px var(--mono); background: #f1efe8; padding: 1px 4px; border-radius: 2px; }}
-.note {{ background: var(--surface-alt); border-left: 3px solid var(--blue); padding: 11px 14px; font-size: 13px; margin: 12px 0; border-radius: 0 4px 4px 0; }}
-.filter-bar {{ display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; font-size: 13px; }}
-.filter-bar select, .filter-bar input {{ padding: 4px 7px; border: 1px solid var(--border); border-radius: 3px; font-size: 13px; }}
-footer {{ max-width: 1440px; margin: 12px auto 0; padding: 14px clamp(14px, 2.2vw, 30px) 28px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }}
-footer a {{ color: var(--blue); text-decoration: none; }}
-@media (max-width: 1080px) {{
-  .hero-split, .dual-ledger {{ grid-template-columns: 1fr; }}
-  .kpi-band {{ grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); }}
+table {{ border-collapse: collapse; width: 100%; font-size: 14px; margin: 10px 0 18px; background: transparent; font-variant-numeric: tabular-nums; }}
+th, td {{ border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); border-left: 0; border-right: 0; padding: 8px 10px 8px 0; text-align: left; vertical-align: top; }}
+th {{ font: 700 11.5px/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); border-bottom: 1px solid var(--ink); }}
+code {{ font: 12.5px var(--mono); background: transparent; padding: 0; }}
+.note {{ background: var(--paper-tint); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 11px 14px; font-size: 14px; margin: 12px 0; }}
+.filter-bar {{ display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0; padding: 8px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font: 12.5px/1.3 var(--mono); }}
+.filter-bar select, .filter-bar input {{ padding: 4px 7px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: 12.5px/1.3 var(--mono); }}
+footer {{ max-width: 1380px; margin: 12px auto 0; padding: 14px clamp(16px, 2.5vw, 34px) 28px; border-top: 1px solid var(--ink); font: 12.5px/1.5 var(--mono); color: var(--muted); }}
+footer a {{ color: var(--link); }}
+@media (max-width: 1020px) {{
+  .lead-grid, .dual-ledger {{ grid-template-columns: 1fr; }}
+  .lead-grid {{ gap: 22px; }}
+  .col-left {{ padding: 20px 0 22px; border-right: 0; border-bottom: 2px solid var(--ink); }}
+  .col-right {{ padding: 20px 0 8px; }}
 }}
 @media (max-width: 640px) {{
-  .pane-scroll {{ max-height: 560px; }}
-  .hero-cta-row a.cta-mega {{ width: 100%; text-align: center; }}
-  .pane-filters {{ gap: 6px; }}
+  .sheet-actions a.cta-mega {{ width: 100%; text-align: center; }}
+  .index-filters {{ gap: 6px; }}
 }}
 </style>
 </head>
 <body>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="{prefix}index.html">Academic Audit</a>
+    <div class="brand-block">
+      <a class="brand" href="{prefix}index.html">Academic Audit</a>
+      <span class="brand-sub">Open archive of machine-verified research audits</span>
+    </div>
     <div class="header-actions">
       <a href="{prefix}help/index.html"{help_cls}>Point your agent</a>
       <a href="{prefix}donate/index.html"{donate_cls}>Donate</a>
@@ -796,57 +805,67 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         wid = html.escape(r["work_id"])
         trk = html.escape(r["track"])
         verd = html.escape(r["effective_verdict"])
-        pill_cls = "verdict-finding" if r["effective_verdict"] == "FINDING_CONFIRMED" else "verdict-clean"
-        yr_s = f" &middot; {r['pub_year']}" if r.get("pub_year") else ""
-        codes_html = "".join(f'<span class="code-chip">{html.escape(c)}</span>' for c in r["verdict_codes"])
+        is_finding = r["effective_verdict"] == "FINDING_CONFIRMED"
+        status_cls = "status-finding" if is_finding else "status-clean"
+        status_lbl = "DISCREPANCY" if is_finding else "CLEAN"
+        yr_s = f" ({r['pub_year']})" if r.get("pub_year") else ""
+        raw_codes = list(r["verdict_codes"])
+        display_codes = [c for c in raw_codes if c != "REPRODUCED_CLEAN"] if is_finding else raw_codes
+        if not display_codes:
+            display_codes = raw_codes
+        finding_text = "; ".join(
+            VERDICT_CODE_LABELS.get(c, c.lower().replace("_", " ")) for c in display_codes
+        )
+        codes_attr = html.escape(" ".join(raw_codes).lower())
         audit_rows_html.append(
-            f'<tr data-track="{trk}" data-verdict="{verd}">'
-            f'<td><span class="verdict-pill {pill_cls}">{verd}</span><br>'
-            f'<a href="audits/{wid}/index.html"><code>{wid}</code></a><br>'
-            f'<span class="track-tag">{trk}</span></td>'
-            f'<td><a class="work-title-link" href="audits/{wid}/index.html">{html.escape(r["title"])}</a>'
-            f'<div class="work-meta-line">{html.escape(r["journal_name"])}{yr_s}</div></td>'
-            f"<td>{codes_html}</td></tr>"
+            f'<tr data-track="{trk}" data-verdict="{verd}" data-codes="{codes_attr}">'
+            f'<td><span class="status-mark {status_cls}">{status_lbl}</span>'
+            f'<a class="mono-id" href="audits/{wid}/index.html">{wid}</a>'
+            f'<div class="entry-track">{trk}</div></td>'
+            f'<td><a class="entry-title" href="audits/{wid}/index.html">{html.escape(r["title"])}</a>'
+            f'<div class="entry-venue"><em>{html.escape(r["journal_name"])}</em>{yr_s}</div>'
+            f'<div class="entry-finding">{html.escape(finding_text)}</div></td>'
+            f"</tr>"
         )
 
     track_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in present_tracks)
+    home_queue_limit = 25
+    home_queue_items = ranked_open_ft[:home_queue_limit]
     home_queue_trs: list[str] = []
-    home_q_tracks = sorted({x["track"] for x in ranked_open_ft[:75] if x["track"]})
+    home_q_tracks = sorted({x["track"] for x in home_queue_items if x["track"]})
     home_q_track_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in home_q_tracks)
-    for rnk, item in enumerate(ranked_open_ft[:75], start=1):
+    for rnk, item in enumerate(home_queue_items, start=1):
         assoc = item["associations"]
         has_finding_link = "1" if assoc["confirmed_links"] else "0"
         has_cluster = "1" if (assoc["related_catalog_counts"]["same_team"] or assoc["related_catalog_counts"]["same_author"]) else "0"
-        wi = min(100, max(0, round(item["impact_score"])))
-        wd = min(100 - wi, max(0, round(item["detection_score"])))
-        wa = min(100 - wi - wd, max(0, round(item["association_score"])))
-        link_bits: list[str] = []
+        assoc_parts: list[str] = []
         for cl in assoc["confirmed_links"][:2]:
             aw = html.escape(cl["audited_work_id"])
-            link_bits.append(
-                f'<span class="assoc-chip">{html.escape(cl["relation"])}: {html.escape(cl["entity"][:22])} '
-                f'(<a href="audits/{aw}/index.html">{aw}</a>)</span>'
+            rel = html.escape(cl["relation"].replace("_", " "))
+            ent = html.escape(cl["entity"])
+            assoc_parts.append(
+                f'Linked to <a href="audits/{aw}/index.html">{aw}</a> ({rel}: {ent})'
             )
         if assoc["related_work_ids"]:
-            sibs = ", ".join(f"<code>{html.escape(s)}</code>" for s in assoc["related_work_ids"][:3])
-            link_bits.append(f'<div class="work-meta-line">Cluster: {sibs}</div>')
-        assoc_html = "".join(link_bits) if link_bits else '<span class="rnk-lbl">-</span>'
+            sibs = ", ".join(html.escape(s) for s in assoc["related_work_ids"][:3])
+            assoc_parts.append(f"Cluster: {sibs}")
+        assoc_line = f'<div class="entry-assoc">{"; ".join(assoc_parts)}</div>' if assoc_parts else ""
         home_queue_trs.append(
             f'<tr data-track="{html.escape(item["track"])}" data-finding="{has_finding_link}" data-cluster="{has_cluster}">'
-            f'<td><span class="rnk-lbl">#{rnk}</span> '
-            f'<span class="prio-num">{item["priority_score"]:.1f}</span>'
-            f'<div class="sparkbar" title="Impact {item["impact_score"]:.1f} / Detection {item["detection_score"]:.1f} / Association {item["association_score"]:.1f}">'
-            f'<span class="sb-i" style="width:{wi}%"></span><span class="sb-d" style="width:{wd}%"></span><span class="sb-a" style="width:{wa}%"></span></div>'
-            f'<div class="ida-lbl">I:{item["impact_score"]:.0f} D:{item["detection_score"]:.0f} A:{item["association_score"]:.0f}</div></td>'
-            f'<td><code>{html.escape(item["work_id"])}</code> <span class="track-tag">{html.escape(item["track"])}</span>'
-            f'<div class="q-title">{html.escape(item["title"])}</div>'
-            f'<div class="work-meta-line">{html.escape(item["journal_name"])} &middot; {item["pub_year"]} &middot; {item["cited_by_count"]:,} cites</div></td>'
-            f"<td>{assoc_html}</td>"
+            f'<td class="score-col">'
+            f'<div class="score-val">{item["priority_score"]:.1f}</div>'
+            f'<div class="score-rank">#{rnk}</div>'
+            f'<div class="score-parts" title="Impact / Detection / Association">'
+            f'{item["impact_score"]:.0f}/{item["detection_score"]:.0f}/{item["association_score"]:.0f}</div></td>'
+            f'<td><div class="entry-title">{html.escape(item["title"])}</div>'
+            f'<div class="entry-venue"><em>{html.escape(item["journal_name"])}</em> ({item["pub_year"]}, {item["cited_by_count"]:,} citations)</div>'
+            f'<div class="entry-meta">{html.escape(item["work_id"])} / {html.escape(item["track"])}</div>'
+            f"{assoc_line}</td>"
             f"</tr>"
         )
 
     finding_pct = 100.0 * (finding_n / total_n) if total_n else 0.0
-    clean_pct = 100.0 * (clean_n / total_n) if total_n else 0.0
+    random_pct = 100.0 * (random_find_n / random_n) if random_n else 0.0
 
     site_json_ld = json.dumps(
         {
@@ -917,95 +936,79 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         + f'\n<script type="application/ld+json">{site_json_ld}</script>'
     )
 
-    index_body = f"""<section class="hero-split">
+    index_body = f"""<section class="lead-grid">
   <div>
-    <span class="kicker">Open computational forensics &middot; CC0-1.0 &middot; RFC 3161 timestamped</span>
     <h1>Machine-verified audits of open research and judicial scholarship</h1>
-    <p class="hero-lead">Every record is checked deterministically against canonical public XML, trial registries, open datasets, and archival PDFs, then sealed with a cryptographic timestamp. Reports publish exact numbers, equations, and provenance without alleging personal intent.</p>
-    <div class="hero-cta-row">
+    <p class="lead-copy">Every audit checks canonical public XML, trial registries, open datasets, and archival PDFs deterministically and seals the record with an RFC 3161 timestamp. Reports state exact equations, counts, and provenance under CC0-1.0 without alleging personal intent.</p>
+    <table class="ledger-summary" aria-label="Archive summary counts">
+      <tbody>
+        <tr><td>Completed verified audits</td><td class="sum-val">{total_n}</td></tr>
+        <tr><td>Confirmed discrepancies</td><td class="sum-val is-finding">{finding_n} ({finding_pct:.1f}%, 95% CI {100.0 * ci_lo:.1f}%&ndash;{100.0 * ci_hi:.1f}%)</td></tr>
+        <tr><td>Clean reproduction controls</td><td class="sum-val is-clean">{clean_n}</td></tr>
+        <tr><td>Stratified random cohort (N={random_n})</td><td class="sum-val">{random_find_n}/{random_n} ({random_pct:.1f}%, 95% CI {100.0 * r_ci_lo:.1f}%&ndash;{100.0 * r_ci_hi:.1f}%)</td></tr>
+        <tr><td>Open full-text queue</td><td class="sum-val">{len(ranked_open_ft):,} of {len(open_backlog):,} cataloged</td></tr>
+      </tbody>
+    </table>
+    <p class="summary-note">Stratified random cohort ({random_n} audited) is reported separately from targeted, judicial-roster, and user-submitted audits ({non_random_n}).</p>
+  </div>
+  <aside class="prompt-sheet" aria-label="Contribute with a coding agent">
+    <h2 class="sheet-title">Run an audit with spare coding-agent usage</h2>
+    <p class="sheet-copy">Paste this prompt into Claude Code, Codex, Antigravity, or Cursor to claim a queued paper or add open-access papers to the queue.</p>
+    <pre class="prompt-text">{html.escape(queue_prompt)}</pre>
+    <div class="sheet-actions">
       <a class="cta-mega" href="help/index.html">Click here to help with spare agent usage</a>
-      <a class="btn btn-sec" href="help/index.html#byop">Check your own paper</a>
+      <button type="button" class="btn btn-sec" data-copy="{html.escape(queue_prompt, quote=True)}">Copy prompt</button>
+      <a class="btn btn-sec" href="help/index.html#byop">Check a draft</a>
+    </div>
+    <div class="sheet-foot">
+      <span>Runbook: <a href="join.txt">join.txt</a> / <a href="llms.txt">llms.txt</a></span>
       {kofi_widget_html}
     </div>
-  </div>
-  <div class="terminal-card">
-    <div class="terminal-head">
-      <span>AGENT DISPATCH PROMPT &middot; join.txt</span>
-      <button type="button" class="btn-term" data-copy="{html.escape(queue_prompt, quote=True)}">Copy prompt</button>
-    </div>
-    <pre class="terminal-body">{html.escape(queue_prompt)}</pre>
-    <div class="terminal-foot">
-      <span>Paste into Claude Code, Codex, Antigravity, or Cursor</span>
-      <a href="join.txt" style="color:#93c5fd;text-decoration:none;font-family:var(--mono);">join.txt &rarr;</a>
-    </div>
-  </div>
-</section>
-<section class="telemetry-strip" aria-label="Archive telemetry">
-  <div class="kpi-band">
-    <div class="kpi-cell"><div class="val">{total_n}</div><div class="lbl">Completed verified audits</div></div>
-    <div class="kpi-cell is-finding"><div class="val">{finding_n}</div><div class="lbl">Confirmed discrepancies</div></div>
-    <div class="kpi-cell is-clean"><div class="val">{clean_n}</div><div class="lbl">Clean reproduction controls</div></div>
-    <div class="kpi-cell"><div class="val">{100.0 * (random_find_n / random_n) if random_n else 0.0:.1f}%</div><div class="lbl">Stratified cohort rate (N={random_n}, 95% CI {100.0 * r_ci_lo:.1f}%&ndash;{100.0 * r_ci_hi:.1f}%)</div></div>
-    <div class="kpi-cell is-queue"><div class="val">{len(ranked_open_ft):,}</div><div class="lbl">Open full-text queue ({len(open_backlog):,} catalog)</div></div>
-  </div>
-  <div class="ratio-bar-wrap">
-    <div class="ratio-track" aria-label="Confirmed discrepancies versus clean controls">
-      <span class="ratio-seg-finding" style="width:{finding_pct:.1f}%"></span>
-      <span class="ratio-seg-clean" style="width:{clean_pct:.1f}%"></span>
-    </div>
-    <span>Combined rate: {finding_pct:.1f}% (95% CI {100.0 * ci_lo:.1f}%&ndash;{100.0 * ci_hi:.1f}%). Stratified random cohort ({random_n} audited, {random_find_n} confirmed) is tracked separately from targeted, roster, and bring-your-own-paper audits ({non_random_n}).</span>
-  </div>
+  </aside>
 </section>
 <div class="dual-ledger">
-  <section class="ledger-pane" aria-labelledby="completed-audits">
-    <div class="pane-head">
-      <div class="pane-head-top">
-        <h2 id="completed-audits">Completed audits ({total_n})</h2>
-        <a href="data/audits.jsonl" style="font:12px var(--mono);color:var(--blue);text-decoration:none;">audits.jsonl</a>
-      </div>
-      <p class="pane-sub">Published bundles reproduced by the base-branch forensic kernel and timestamped via DigiCert RFC 3161.</p>
+  <section class="col-left" aria-labelledby="completed-audits">
+    <div class="col-head">
+      <h2 id="completed-audits">Completed audits ({total_n})</h2>
+      <span class="col-links"><a href="data/audits.jsonl">audits.jsonl</a></span>
     </div>
-    <div class="pane-filters">
+    <p class="col-note">Published bundles independently reproduced by the base-branch verification kernel and sealed with DigiCert RFC 3161 timestamps.</p>
+    <div class="index-filters">
       <select id="audit-track" aria-label="Filter completed audits by track"><option value="">All tracks</option>{track_opts}</select>
       <select id="audit-verdict" aria-label="Filter completed audits by verdict">
         <option value="">All verdicts</option>
-        <option value="FINDING_CONFIRMED">FINDING_CONFIRMED</option>
-        <option value="REPRODUCED_CLEAN">REPRODUCED_CLEAN</option>
+        <option value="FINDING_CONFIRMED">Discrepancy confirmed</option>
+        <option value="REPRODUCED_CLEAN">Clean control</option>
       </select>
-      <input id="audit-search" type="search" placeholder="Search completed audits...">
-      <span id="audit-count" class="pane-count"></span>
+      <input id="audit-search" type="search" placeholder="Filter by title, venue, code...">
+      <span id="audit-count" class="index-count"></span>
     </div>
-    <div class="pane-scroll">
-      <table id="audits-table">
-        <thead><tr><th style="width:142px;">Verdict &amp; ID</th><th>Work &amp; Venue</th><th style="width:185px;">Verified Codes</th></tr></thead>
-        <tbody>{"".join(audit_rows_html) if audit_rows_html else '<tr><td colspan="3">No published audits yet.</td></tr>'}</tbody>
-      </table>
-    </div>
+    <table id="audits-table" class="docket">
+      <thead><tr><th style="width:136px;">Status &amp; ID</th><th>Work, Venue &amp; Verification Result</th></tr></thead>
+      <tbody>{"".join(audit_rows_html) if audit_rows_html else '<tr><td colspan="2">No published audits yet.</td></tr>'}</tbody>
+    </table>
   </section>
-  <section class="ledger-pane pane-queue" aria-labelledby="priority-queue">
-    <div class="pane-head">
-      <div class="pane-head-top">
-        <h2 id="priority-queue">Priority audit queue ({len(ranked_open_ft):,})</h2>
-        <span style="font:12px var(--mono);"><a href="queue/index.html" style="color:var(--blue);text-decoration:none;">Top 250</a> &middot; <a href="data/priority_queue.csv" style="color:var(--blue);text-decoration:none;">CSV (1,000)</a></span>
-      </div>
-      <p class="pane-sub">Top {len(home_queue_trs)} open full-text works scored 0&ndash;100 across Impact (ink), Detection surface (blue), and Association links (amber). Priority reflects audit value and shared metadata links, not a presumption of error.</p>
+  <section class="col-right" aria-labelledby="priority-queue">
+    <div class="col-head">
+      <h2 id="priority-queue">Priority audit queue ({len(ranked_open_ft):,})</h2>
+      <span class="col-links"><a href="queue/index.html">Top 250</a> / <a href="data/priority_queue.csv">CSV (1,000)</a></span>
     </div>
-    <div class="pane-filters">
+    <p class="col-note">Top {len(home_queue_trs)} open full-text works ranked 0&ndash;100 by Impact, Detection surface, and Association links (I/D/A). Score reflects audit value and shared metadata links, not a presumption of error.</p>
+    <div class="index-filters">
       <select id="hq-track" aria-label="Filter queue by track"><option value="">All tracks</option>{home_q_track_opts}</select>
       <select id="hq-assoc" aria-label="Filter queue by association">
         <option value="">All top {len(home_queue_trs)}</option>
         <option value="finding">Prior-finding link</option>
         <option value="cluster">Author/team cluster</option>
       </select>
-      <input id="hq-search" type="search" placeholder="Search queue, author, venue...">
-      <span id="hq-summary" class="pane-count"></span>
+      <input id="hq-search" type="search" placeholder="Filter queue, venue, cluster...">
+      <span id="hq-summary" class="index-count"></span>
     </div>
-    <div class="pane-scroll">
-      <table id="home-queue-table">
-        <thead><tr><th style="width:104px;">Priority</th><th>Queued Work &amp; Venue</th><th style="width:190px;">Associations</th></tr></thead>
-        <tbody>{"".join(home_queue_trs) if home_queue_trs else '<tr><td colspan="3">No open full-text works queued.</td></tr>'}</tbody>
-      </table>
-    </div>
+    <table id="home-queue-table" class="docket">
+      <thead><tr><th class="num-col" style="width:84px;">Score</th><th>Queued Work, Venue &amp; Links</th></tr></thead>
+      <tbody>{"".join(home_queue_trs) if home_queue_trs else '<tr><td colspan="2">No open full-text works queued.</td></tr>'}</tbody>
+    </table>
+    <p class="col-foot">Showing top {len(home_queue_trs)} of {len(ranked_open_ft):,} open full-text works. Full tables: <a href="queue/index.html">top 250 queue</a> or <a href="data/priority_queue.csv">top 1,000 CSV</a>.</p>
   </section>
 </div>
 <script>
@@ -1020,7 +1023,8 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     var shown = 0;
     for (var i = 0; i < rows.length; i++) {{
       var r = rows[i];
-      var ok = (!t || r.getAttribute('data-track') === t) && (!v || r.getAttribute('data-verdict') === v) && (!q || r.textContent.toLowerCase().indexOf(q) !== -1);
+      var hay = (r.textContent + ' ' + (r.getAttribute('data-codes') || '')).toLowerCase();
+      var ok = (!t || r.getAttribute('data-track') === t) && (!v || r.getAttribute('data-verdict') === v) && (!q || hay.indexOf(q) !== -1);
       r.style.display = ok ? '' : 'none';
       if (ok) shown++;
     }}
