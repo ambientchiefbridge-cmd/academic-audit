@@ -39,6 +39,7 @@ TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
+from network_graph import build_network_graph, extract_network_hub_rows  # noqa: E402
 from priority_scorer import score_catalog_works  # noqa: E402
 from render_social_cards import render_audit_social_card, render_site_social_cards  # noqa: E402
 
@@ -253,6 +254,7 @@ def _base_html(
     extra_head = f"{extra_head}\n{discovery_links}".strip()
     nav_links = [
         ("index.html", "Overview"),
+        ("network/index.html", "Network Map"),
         ("queue/index.html", "Priority Queue"),
         ("journals/index.html", "Journals"),
         ("subfields/index.html", "Subfields"),
@@ -288,6 +290,7 @@ def _base_html(
   --link: #173b6c;
   --crimson: #961b14;
   --forest: #165b33;
+  --amber: #b45309;
   --serif: Georgia, 'Iowan Old Style', 'Charter', 'Palatino Linotype', 'Book Antiqua', serif;
   --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
 }}
@@ -392,13 +395,65 @@ code {{ font: 12.5px var(--mono); background: transparent; padding: 0; }}
 .note {{ background: var(--paper-tint); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 11px 14px; font-size: 14px; margin: 12px 0; }}
 .filter-bar {{ display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0; padding: 8px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font: 12.5px/1.3 var(--mono); }}
 .filter-bar select, .filter-bar input {{ padding: 4px 7px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: 12.5px/1.3 var(--mono); }}
+.network-home-band {{ padding: 20px 0 22px; border-bottom: 2px solid var(--ink); }}
+.network-workspace {{ display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(290px, 1fr); gap: 18px; align-items: stretch; margin: 12px 0 18px; }}
+.network-workspace.is-compact {{ grid-template-columns: minmax(0, 1.85fr) minmax(270px, 1fr); margin: 10px 0 0; }}
+.network-stage {{ position: relative; border: 1px solid var(--rule); background: var(--paper); overflow: hidden; min-height: 540px; }}
+.network-workspace.is-compact .network-stage {{ min-height: 340px; height: 340px; }}
+.network-stage canvas {{ display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }}
+.network-stage canvas:active {{ cursor: grabbing; }}
+.net-toolbar {{ position: absolute; top: 10px; right: 10px; display: flex; gap: 4px; z-index: 2; }}
+.net-toolbar button {{ font: 11.5px/1.2 var(--mono); padding: 4px 8px; border: 1px solid var(--rule); background: rgba(250, 248, 243, 0.94); color: var(--ink); cursor: pointer; }}
+.net-toolbar button:hover {{ border-color: var(--ink); background: var(--paper-tint); }}
+.net-legend {{ position: absolute; left: 10px; bottom: 10px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 6px 10px; border: 1px solid var(--rule); background: rgba(250, 248, 243, 0.94); font: 11px/1.25 var(--mono); color: var(--muted); pointer-events: none; max-width: calc(100% - 20px); }}
+.net-leg-item {{ display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }}
+.net-swatch {{ display: inline-block; width: 9px; height: 9px; flex: 0 0 auto; }}
+.net-swatch.circle-find {{ border-radius: 50%; background: var(--crimson); }}
+.net-swatch.circle-clean {{ border-radius: 50%; background: var(--forest); }}
+.net-swatch.circle-queue {{ border-radius: 50%; background: #fffaf0; border: 1.5px solid var(--amber); }}
+.net-swatch.diamond-res {{ background: #fbeae8; border: 1.5px solid var(--crimson); transform: rotate(45deg); width: 8px; height: 8px; }}
+.net-swatch.sq-inst {{ border-radius: 2px; background: #f8dedb; border: 1.5px solid var(--crimson); }}
+.net-swatch.halo-dot {{ border-radius: 50%; background: rgba(150, 27, 20, 0.24); border: 1px solid rgba(150, 27, 20, 0.45); }}
+.network-inspector {{ border: 1px solid var(--rule); background: var(--paper-tint); padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; min-height: 340px; max-height: 540px; overflow-y: auto; }}
+.network-workspace.is-compact .network-inspector {{ max-height: 340px; }}
+.net-ins-eyebrow {{ font: 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 4px; }}
+.net-ins-eyebrow.is-finding {{ color: var(--crimson); }}
+.net-ins-eyebrow.is-clean {{ color: var(--forest); }}
+.net-ins-eyebrow.is-queued {{ color: var(--amber); }}
+.net-ins-title {{ font: 700 16px/1.28 var(--serif); margin: 0 0 6px; color: var(--ink); }}
+.net-ins-meta {{ font: 12px/1.4 var(--mono); color: var(--muted); margin: 0 0 10px; word-break: break-word; }}
+.net-stats-list {{ width: 100%; border-collapse: collapse; margin: 0 0 10px; font-variant-numeric: tabular-nums; }}
+.net-stats-list td {{ border: 0; border-top: 1px solid var(--rule); padding: 4px 0; font-size: 13px; }}
+.net-stats-list tr:last-child td {{ border-bottom: 1px solid var(--rule); }}
+.net-stats-list td.num {{ font: 12.5px/1.3 var(--mono); text-align: right; white-space: nowrap; }}
+.net-list-head {{ font: 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 10px 0 6px; }}
+.net-center-list {{ list-style: none; margin: 0; padding: 0; }}
+.net-center-list li {{ border-top: 1px solid var(--rule); padding: 6px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; }}
+.net-center-list li:last-child {{ border-bottom: 1px solid var(--rule); }}
+.net-focus-link {{ background: none; border: 0; padding: 0; color: var(--link); font: 13.5px/1.35 var(--serif); text-align: left; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }}
+.net-focus-link:hover {{ color: var(--ink); }}
+.net-center-stat {{ font: 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }}
+.net-center-stat.is-finding {{ color: var(--crimson); }}
+.net-chip-list {{ display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 8px; }}
+.net-chip {{ font: 11.5px/1.25 var(--mono); padding: 3px 6px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; text-decoration: none; }}
+.net-chip:hover {{ border-color: var(--ink); }}
+.net-chip.is-finding {{ border-color: var(--crimson); color: var(--crimson); }}
+.net-chip.is-clean {{ border-color: var(--forest); color: var(--forest); }}
+.net-chip.is-queued {{ border-color: var(--amber); color: var(--amber); }}
+.net-ins-actions {{ display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--rule); }}
+.net-controls {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; padding: 8px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font: 12px/1.3 var(--mono); }}
+.net-controls select, .net-controls input[type="search"] {{ padding: 4px 7px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: 12px/1.3 var(--mono); }}
+.net-controls input[type="search"] {{ flex: 1 1 180px; min-width: 150px; }}
+.net-controls label {{ display: inline-flex; align-items: center; gap: 5px; color: var(--ink); }}
 footer {{ max-width: 1380px; margin: 12px auto 0; padding: 14px clamp(16px, 2.5vw, 34px) 28px; border-top: 1px solid var(--ink); font: 12.5px/1.5 var(--mono); color: var(--muted); }}
 footer a {{ color: var(--link); }}
 @media (max-width: 1020px) {{
-  .lead-grid, .dual-ledger {{ grid-template-columns: 1fr; }}
+  .lead-grid, .dual-ledger, .network-workspace, .network-workspace.is-compact {{ grid-template-columns: 1fr; }}
   .lead-grid {{ gap: 22px; }}
   .col-left {{ padding: 20px 0 22px; border-right: 0; border-bottom: 2px solid var(--ink); }}
   .col-right {{ padding: 20px 0 8px; }}
+  .network-stage {{ min-height: 400px; height: 400px; }}
+  .network-inspector {{ max-height: none; }}
 }}
 @media (max-width: 640px) {{
   .sheet-actions a.cta-mega {{ width: 100%; text-align: center; }}
@@ -432,7 +487,9 @@ footer a {{ color: var(--link); }}
   <a href="{prefix}data/by_author_orcid.csv">by_author_orcid.csv</a>,
   <a href="{prefix}data/by_editor.csv">by_editor.csv</a>,
   <a href="{prefix}data/law_review_authors.csv">law_review_authors.csv</a>,
-  <a href="{prefix}data/priority_queue.csv">priority_queue.csv</a>.
+  <a href="{prefix}data/priority_queue.csv">priority_queue.csv</a>,
+  <a href="{prefix}data/network_graph.json">network_graph.json</a>,
+  <a href="{prefix}data/network_clusters.csv">network_clusters.csv</a>.
   Agent files: <a href="{prefix}join.txt">join.txt</a>, <a href="{prefix}llms.txt">llms.txt</a>.
 </footer>
 <script>
@@ -476,6 +533,707 @@ def _render_rollup_table(rows: list[dict[str, Any]], col1_header: str, id_header
         f"<table><thead><tr><th>{html.escape(col1_header)}</th><th>{html.escape(id_header)}</th>"
         f"<th>Audited N</th><th>Findings</th><th>Clean</th><th>Finding rate</th><th>Wilson 95% CI</th>"
         f"<th>Median turnaround (d)</th></tr></thead><tbody>{''.join(trs)}</tbody></table>"
+    )
+
+
+def _network_canvas_js(
+    *,
+    canvas_id: str,
+    inspector_id: str,
+    prefix: str,
+    compact: bool,
+    data_script_id: str = "",
+    data_fetch_url: str = "",
+    controls_prefix: str = "",
+) -> str:
+    """Return self-contained vanilla JS for the HiDPI Canvas network map and node inspector."""
+    cfg = json.dumps(
+        {
+            "canvasId": canvas_id,
+            "inspectorId": inspector_id,
+            "prefix": prefix,
+            "compact": compact,
+            "dataScriptId": data_script_id,
+            "dataFetchUrl": data_fetch_url,
+            "controlsPrefix": controls_prefix,
+            "baseUrl": PAGES_BASE_URL,
+        },
+        ensure_ascii=False,
+    )
+    return (
+        "<script>\n"
+        "(function() {\n"
+        f"  var CFG = {cfg};\n"
+        r"""  var canvas = document.getElementById(CFG.canvasId);
+  var inspector = document.getElementById(CFG.inspectorId);
+  if (!canvas || !inspector) return;
+  var ctx = canvas.getContext('2d');
+  var defaultInspectorHtml = inspector.innerHTML;
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function auditPromptFor(wid) {
+    return 'Read ' + CFG.baseUrl + '/join.txt, run python tools/desk.py setup, claim queued work '
+      + wid + ' with python tools/desk.py next --work-id ' + wid
+      + ', and submit a verified audit pull request.';
+  }
+
+  function boot(graph) {
+    var nodes = (graph && graph.nodes) ? graph.nodes : [];
+    var edges = (graph && graph.edges) ? graph.edges : [];
+    var nodeMap = {};
+    var adj = {};
+    var incEdges = {};
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      n._x = typeof n.x === 'number' ? n.x : 0;
+      n._y = typeof n.y === 'number' ? n.y : 0;
+      nodeMap[n.id] = n;
+      adj[n.id] = {};
+      incEdges[n.id] = [];
+    }
+    for (var j = 0; j < edges.length; j++) {
+      var e = edges[j];
+      if (!nodeMap[e.source] || !nodeMap[e.target]) continue;
+      adj[e.source][e.target] = e.relation;
+      adj[e.target][e.source] = e.relation;
+      incEdges[e.source].push(e);
+      incEdges[e.target].push(e);
+    }
+
+    var state = {
+      zoom: CFG.compact ? 1.04 : 1.0,
+      panX: 0,
+      panY: 0,
+      hoverId: null,
+      selectedId: null,
+      dragNodeId: null,
+      panning: false,
+      moved: false,
+      downX: 0,
+      downY: 0,
+      lastX: 0,
+      lastY: 0,
+      viewMode: 'all',
+      track: '',
+      showQueued: true,
+      search: '',
+      visibleSet: {}
+    };
+
+    var pfx = CFG.controlsPrefix || '';
+    var viewSel = pfx ? document.getElementById(pfx + '-view') : null;
+    var trackSel = pfx ? document.getElementById(pfx + '-track') : null;
+    var queuedChk = pfx ? document.getElementById(pfx + '-queued') : null;
+    var searchInp = pfx ? document.getElementById(pfx + '-search') : null;
+    var countEl = pfx ? document.getElementById(pfx + '-count') : null;
+    var zoomInBtn = document.getElementById(CFG.canvasId + '-zin');
+    var zoomOutBtn = document.getElementById(CFG.canvasId + '-zout');
+    var resetBtn = document.getElementById(CFG.canvasId + '-reset');
+
+    function rebuildVisible() {
+      var vis = {};
+      var q = (state.search || '').toLowerCase().trim();
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        if (!state.showQueued && n.kind === 'article' && n.status === 'queued') continue;
+        if (state.viewMode === 'centers') {
+          if (n.kind === 'article' && n.status === 'clean') continue;
+          if (n.kind !== 'article' && (n.finding_count || 0) === 0 && (n.concentration_index || 0) < 15) continue;
+        } else if (state.viewMode === 'researchers') {
+          if (n.kind === 'institution') continue;
+        } else if (state.viewMode === 'institutions') {
+          if (n.kind === 'researcher') continue;
+        }
+        if (state.track) {
+          if (n.kind === 'article') {
+            if (n.track !== state.track) continue;
+          } else {
+            var trks = n.tracks || [];
+            if (trks.indexOf(state.track) === -1) continue;
+          }
+        }
+        vis[n.id] = true;
+      }
+      // Keep only entities with at least one visible edge when filtering removes their neighbors
+      if (state.track || !state.showQueued || state.viewMode !== 'all') {
+        var connected = {};
+        for (var j = 0; j < edges.length; j++) {
+          var e = edges[j];
+          if (vis[e.source] && vis[e.target]) {
+            connected[e.source] = true;
+            connected[e.target] = true;
+          }
+        }
+        for (var k in vis) {
+          if (!connected[k] && nodeMap[k] && nodeMap[k].kind !== 'article') {
+            delete vis[k];
+          }
+        }
+      }
+      state.visibleSet = vis;
+      if (countEl) {
+        var vc = 0;
+        for (var id in vis) if (vis[id]) vc++;
+        countEl.textContent = vc + ' of ' + nodes.length + ' nodes';
+      }
+      if (q) {
+        var best = null;
+        for (var m = 0; m < nodes.length; m++) {
+          var cand = nodes[m];
+          if (!vis[cand.id]) continue;
+          var hay = ((cand.label || '') + ' ' + (cand.work_id || '') + ' ' + (cand.identifier || '') + ' ' + (cand.journal || '')).toLowerCase();
+          if (hay.indexOf(q) !== -1) {
+            if (!best || (cand.concentration_index || 0) > (best.concentration_index || 0)) {
+              best = cand;
+            }
+          }
+        }
+        if (best) {
+          focusNode(best.id, false);
+          return;
+        }
+      }
+      draw();
+    }
+
+    function getSize() {
+      var rect = canvas.getBoundingClientRect();
+      return { w: Math.max(260, rect.width || 640), h: Math.max(240, rect.height || 340) };
+    }
+
+    function worldToScreen(wx, wy, w, h) {
+      var base = Math.min(w * 0.44, h * 0.43);
+      return {
+        x: w * 0.5 + wx * base * state.zoom + state.panX,
+        y: h * 0.5 + wy * base * state.zoom + state.panY
+      };
+    }
+
+    function screenToWorld(sx, sy, w, h) {
+      var base = Math.min(w * 0.44, h * 0.43);
+      return {
+        x: (sx - w * 0.5 - state.panX) / (base * state.zoom),
+        y: (sy - h * 0.5 - state.panY) / (base * state.zoom)
+      };
+    }
+
+    function nodeRadius(n) {
+      if (n.kind === 'article') {
+        if (n.status === 'finding') return 7.2;
+        if (n.status === 'clean') return 6.4;
+        return 4.6;
+      }
+      var deg = (n.audited_count || 0) + (n.mapped_queued_count || 0);
+      var boost = Math.min(5.2, Math.log(1 + deg) / Math.LN2 * 1.15);
+      return (n.kind === 'institution' ? 7.2 : 6.0) + boost;
+    }
+
+    function drawRoundedRect(x, y, r) {
+      var s = r * 1.9;
+      var cr = 2.6;
+      var x0 = x - s * 0.5;
+      var y0 = y - s * 0.5;
+      ctx.beginPath();
+      ctx.moveTo(x0 + cr, y0);
+      ctx.lineTo(x0 + s - cr, y0);
+      ctx.quadraticCurveTo(x0 + s, y0, x0 + s, y0 + cr);
+      ctx.lineTo(x0 + s, y0 + s - cr);
+      ctx.quadraticCurveTo(x0 + s, y0 + s, x0 + s - cr, y0 + s);
+      ctx.lineTo(x0 + cr, y0 + s);
+      ctx.quadraticCurveTo(x0, y0 + s, x0, y0 + s - cr);
+      ctx.lineTo(x0, y0 + cr);
+      ctx.quadraticCurveTo(x0, y0, x0 + cr, y0);
+      ctx.closePath();
+    }
+
+    function drawDiamond(x, y, r) {
+      var d = r * 1.18;
+      ctx.beginPath();
+      ctx.moveTo(x, y - d);
+      ctx.lineTo(x + d, y);
+      ctx.lineTo(x, y + d);
+      ctx.lineTo(x - d, y);
+      ctx.closePath();
+    }
+
+    function draw() {
+      var sz = getSize();
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      var cw = Math.round(sz.w * dpr);
+      var ch = Math.round(sz.h * dpr);
+      if (canvas.width !== cw || canvas.height !== ch) {
+        canvas.width = cw;
+        canvas.height = ch;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, sz.w, sz.h);
+
+      // Background archival grid
+      ctx.fillStyle = '#faf8f3';
+      ctx.fillRect(0, 0, sz.w, sz.h);
+      ctx.strokeStyle = 'rgba(213, 208, 195, 0.35)';
+      ctx.lineWidth = 1;
+      var gStep = 44;
+      for (var gx = (state.panX % gStep + gStep) % gStep; gx < sz.w; gx += gStep) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, sz.h); ctx.stroke();
+      }
+      for (var gy = (state.panY % gStep + gStep) % gStep; gy < sz.h; gy += gStep) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(sz.w, gy); ctx.stroke();
+      }
+
+      var activeId = state.hoverId || state.selectedId;
+      var activeNb = activeId ? (adj[activeId] || {}) : null;
+      var screenPos = {};
+      for (var i = 0; i < nodes.length; i++) {
+        var nd = nodes[i];
+        if (!state.visibleSet[nd.id]) continue;
+        screenPos[nd.id] = worldToScreen(nd._x, nd._y, sz.w, sz.h);
+      }
+
+      // Layer 1: Discrepancy concentration heat halos
+      for (var h = 0; h < nodes.length; h++) {
+        var hn = nodes[h];
+        if (!state.visibleSet[hn.id] || hn.kind === 'article') continue;
+        var conc = hn.concentration_index || 0;
+        if ((hn.finding_count || 0) < 1 || conc < 35) continue;
+        var hp = screenPos[hn.id];
+        var hRad = (24 + conc * 0.68) * Math.sqrt(Math.max(0.7, state.zoom));
+        var dim = activeId && activeId !== hn.id && !activeNb[hn.id];
+        var alpha = (dim ? 0.05 : 0.14 + Math.min(0.14, (conc - 35) / 260));
+        var grad = ctx.createRadialGradient(hp.x, hp.y, 4, hp.x, hp.y, hRad);
+        grad.addColorStop(0, 'rgba(150, 27, 20, ' + alpha.toFixed(3) + ')');
+        grad.addColorStop(0.55, 'rgba(150, 27, 20, ' + (alpha * 0.42).toFixed(3) + ')');
+        grad.addColorStop(1, 'rgba(150, 27, 20, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(hp.x, hp.y, hRad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Layer 2: Edges
+      for (var eIdx = 0; eIdx < edges.length; eIdx++) {
+        var ed = edges[eIdx];
+        if (!state.visibleSet[ed.source] || !state.visibleSet[ed.target]) continue;
+        var p1 = screenPos[ed.source];
+        var p2 = screenPos[ed.target];
+        var srcN = nodeMap[ed.source];
+        var isLit = !activeId || ed.source === activeId || ed.target === activeId;
+        ctx.save();
+        if (ed.relation === 'edited_by') {
+          ctx.setLineDash([5, 3]);
+        } else if (ed.relation === 'affiliated_with') {
+          ctx.setLineDash([2, 3]);
+        } else {
+          ctx.setLineDash([]);
+        }
+        if (activeId && !isLit) {
+          ctx.strokeStyle = 'rgba(87, 86, 79, 0.06)';
+          ctx.lineWidth = 0.8;
+        } else if (activeId && isLit) {
+          ctx.strokeStyle = srcN.status === 'finding' ? 'rgba(150, 27, 20, 0.85)' : (srcN.status === 'clean' ? 'rgba(22, 91, 51, 0.85)' : 'rgba(180, 83, 9, 0.82)');
+          ctx.lineWidth = 1.8;
+        } else {
+          ctx.strokeStyle = srcN.status === 'finding' ? 'rgba(150, 27, 20, 0.34)' : (srcN.status === 'clean' ? 'rgba(22, 91, 51, 0.28)' : 'rgba(87, 86, 79, 0.22)');
+          ctx.lineWidth = srcN.status === 'finding' ? 1.25 : 0.95;
+        }
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Layer 3: Nodes
+      var labelQueue = [];
+      for (var nIdx = 0; nIdx < nodes.length; nIdx++) {
+        var n = nodes[nIdx];
+        if (!state.visibleSet[n.id]) continue;
+        var p = screenPos[n.id];
+        var r = nodeRadius(n);
+        var isSelf = (n.id === state.selectedId || n.id === state.hoverId);
+        var isNb = activeId && (n.id === activeId || !!activeNb[n.id]);
+        var alphaN = (activeId && !isNb) ? 0.16 : 1.0;
+
+        ctx.save();
+        ctx.globalAlpha = alphaN;
+        if (n.kind === 'article') {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          if (n.status === 'finding') {
+            ctx.fillStyle = '#961b14';
+            ctx.fill();
+            ctx.lineWidth = isSelf ? 2.4 : 1.3;
+            ctx.strokeStyle = isSelf ? '#141413' : '#5e100c';
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, Math.max(2, r - 2.6), 0, Math.PI * 2);
+            ctx.lineWidth = 1.1;
+            ctx.strokeStyle = 'rgba(250, 248, 243, 0.85)';
+            ctx.stroke();
+          } else if (n.status === 'clean') {
+            ctx.fillStyle = '#165b33';
+            ctx.fill();
+            ctx.lineWidth = isSelf ? 2.4 : 1.2;
+            ctx.strokeStyle = isSelf ? '#141413' : '#0d3b21';
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = '#fffaf0';
+            ctx.fill();
+            ctx.lineWidth = isSelf ? 2.4 : 1.6;
+            ctx.strokeStyle = isSelf ? '#141413' : '#b45309';
+            ctx.stroke();
+          }
+        } else if (n.kind === 'researcher') {
+          drawDiamond(p.x, p.y, r);
+          if ((n.finding_count || 0) >= 1) {
+            ctx.fillStyle = (n.clean_count || 0) >= 1 ? '#f5ede0' : '#fbeae8';
+            ctx.strokeStyle = isSelf ? '#141413' : ((n.clean_count || 0) >= 1 ? '#b45309' : '#961b14');
+          } else if ((n.clean_count || 0) >= 1) {
+            ctx.fillStyle = '#eaf4ee';
+            ctx.strokeStyle = isSelf ? '#141413' : '#165b33';
+          } else {
+            ctx.fillStyle = '#f2efe6';
+            ctx.strokeStyle = isSelf ? '#141413' : '#57564f';
+          }
+          ctx.fill();
+          ctx.lineWidth = isSelf ? 2.4 : 1.5;
+          ctx.stroke();
+        } else {
+          drawRoundedRect(p.x, p.y, r);
+          if ((n.finding_count || 0) >= 1 && (n.clean_count || 0) === 0) {
+            ctx.fillStyle = '#f8dedb';
+            ctx.strokeStyle = isSelf ? '#141413' : '#961b14';
+          } else if ((n.finding_count || 0) >= 1 && (n.clean_count || 0) >= 1) {
+            ctx.fillStyle = '#f5ede0';
+            ctx.strokeStyle = isSelf ? '#141413' : '#b45309';
+          } else if ((n.clean_count || 0) >= 1) {
+            ctx.fillStyle = '#e6f2eb';
+            ctx.strokeStyle = isSelf ? '#141413' : '#165b33';
+          } else {
+            ctx.fillStyle = '#eef2f7';
+            ctx.strokeStyle = isSelf ? '#141413' : '#173b6c';
+          }
+          ctx.fill();
+          ctx.lineWidth = isSelf ? 2.4 : 1.5;
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        var showLbl = false;
+        if (isSelf) {
+          showLbl = true;
+        } else if (activeId && isNb) {
+          showLbl = true;
+        } else if (!activeId) {
+          if (n.kind !== 'article' && (n.concentration_index || 0) >= (CFG.compact ? 42.5 : 41.0)) {
+            showLbl = true;
+          } else if (state.zoom >= 1.55 && n.kind !== 'article') {
+            showLbl = true;
+          } else if (state.zoom >= 2.05 && n.kind === 'article' && n.status !== 'queued') {
+            showLbl = true;
+          }
+        }
+        if (showLbl) {
+          labelQueue.push({ n: n, p: p, r: r, prio: isSelf ? 3 : (n.concentration_index || 0) });
+        }
+      }
+
+      // Layer 4: Labels with subtle cream halo
+      labelQueue.sort(function(a, b) { return a.prio - b.prio; });
+      ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      for (var l = 0; l < labelQueue.length; l++) {
+        var it = labelQueue[l];
+        var txt = it.n.short_label || it.n.label || it.n.id;
+        var ly = it.p.y + it.r + 4;
+        ctx.lineWidth = 3.2;
+        ctx.strokeStyle = 'rgba(250, 248, 243, 0.92)';
+        ctx.strokeText(txt, it.p.x, ly);
+        ctx.fillStyle = (it.n.id === state.selectedId || it.n.id === state.hoverId) ? '#141413' : '#2f2e2b';
+        ctx.fillText(txt, it.p.x, ly);
+      }
+    }
+
+    function renderInspector(nid) {
+      var n = nodeMap[nid];
+      if (!n) {
+        inspector.innerHTML = defaultInspectorHtml;
+        bindInspectorFocusButtons();
+        return;
+      }
+      var nbs = [];
+      for (var nbId in adj[nid]) {
+        if (nodeMap[nbId]) nbs.push({ node: nodeMap[nbId], rel: adj[nid][nbId] });
+      }
+      nbs.sort(function(a, b) {
+        var ka = a.node.status === 'finding' ? 0 : (a.node.status === 'clean' ? 1 : 2);
+        var kb = b.node.status === 'finding' ? 0 : (b.node.status === 'clean' ? 1 : 2);
+        if (ka !== kb) return ka - kb;
+        return (b.node.concentration_index || 0) - (a.node.concentration_index || 0);
+      });
+
+      var html = '<div>';
+      if (n.kind === 'article') {
+        var eyCls = n.status === 'finding' ? 'is-finding' : (n.status === 'clean' ? 'is-clean' : 'is-queued');
+        var eyTxt = n.status === 'finding' ? 'Confirmed discrepancy' : (n.status === 'clean' ? 'Clean reproduction control' : 'Queued open-access paper');
+        html += '<div class="net-ins-eyebrow ' + eyCls + '">' + esc(eyTxt) + '</div>';
+        html += '<h3 class="net-ins-title">' + esc(n.label) + '</h3>';
+        html += '<div class="net-ins-meta">' + esc(n.work_id) + ' (' + esc(n.track) + ')'
+          + (n.journal ? '<br>' + esc(n.journal) + (n.pub_year ? ' (' + esc(n.pub_year) + ')' : '') : '') + '</div>';
+        html += '<table class="net-stats-list"><tbody>';
+        if (n.status === 'queued') {
+          html += '<tr><td>Priority score</td><td class="num">' + esc(n.priority_score) + ' / 100</td></tr>';
+          html += '<tr><td>Impact, detection, association</td><td class="num">' + esc(n.impact_score) + ' / ' + esc(n.detection_score) + ' / ' + esc(n.association_score) + '</td></tr>';
+          html += '<tr><td>Citations</td><td class="num">' + esc(n.cited_by_count || 0) + '</td></tr>';
+          html += '<tr><td>Verdict status</td><td class="num">Unreviewed</td></tr>';
+        } else {
+          html += '<tr><td>Verdict</td><td class="num">' + esc(n.verdict) + '</td></tr>';
+          if (n.verdict_codes && n.verdict_codes.length) {
+            html += '<tr><td>Codes</td><td class="num">' + esc(n.verdict_codes.join(', ')) + '</td></tr>';
+          }
+        }
+        html += '</tbody></table>';
+      } else {
+        var kindLbl = n.kind === 'institution' ? 'Institution' : ('Researcher (' + ((n.roles || ['author']).join(', ')) + ')');
+        var eCls = (n.finding_count || 0) >= 1 ? 'is-finding' : ((n.clean_count || 0) >= 1 ? 'is-clean' : 'is-queued');
+        html += '<div class="net-ins-eyebrow ' + eCls + '">' + esc(kindLbl) + '</div>';
+        html += '<h3 class="net-ins-title">' + esc(n.label) + '</h3>';
+        html += '<div class="net-ins-meta">'
+          + (n.external_url ? '<a href="' + esc(n.external_url) + '" target="_blank" rel="noopener noreferrer">' + esc(n.identifier) + '</a>' : esc(n.identifier))
+          + '</div>';
+        html += '<table class="net-stats-list"><tbody>';
+        html += '<tr><td>Audited papers</td><td class="num">' + esc(n.audited_count || 0) + '</td></tr>';
+        html += '<tr><td>Confirmed discrepancies</td><td class="num">' + esc(n.finding_count || 0) + '</td></tr>';
+        html += '<tr><td>Clean controls</td><td class="num">' + esc(n.clean_count || 0) + '</td></tr>';
+        html += '<tr><td>Open full-text queue</td><td class="num">' + esc(n.queued_count || 0) + ' (' + esc(n.mapped_queued_count || 0) + ' mapped)</td></tr>';
+        html += '<tr><td>Concentration index</td><td class="num">' + esc(n.concentration_index || 0) + '</td></tr>';
+        html += '</tbody></table>';
+      }
+
+      if (nbs.length) {
+        html += '<div class="net-list-head">Connected nodes (' + nbs.length + ')</div><div class="net-chip-list">';
+        var limit = CFG.compact ? 8 : 14;
+        for (var c = 0; c < Math.min(limit, nbs.length); c++) {
+          var nb = nbs[c].node;
+          var chipCls = nb.kind === 'article'
+            ? (nb.status === 'finding' ? 'is-finding' : (nb.status === 'clean' ? 'is-clean' : 'is-queued'))
+            : ((nb.finding_count || 0) >= 1 ? 'is-finding' : '');
+          var chipTxt = nb.kind === 'article' ? nb.work_id : (nb.short_label || nb.label);
+          html += '<button type="button" class="net-chip ' + chipCls + '" data-net-focus="' + esc(nb.id) + '">' + esc(chipTxt) + '</button>';
+        }
+        html += '</div>';
+      }
+      html += '</div><div class="net-ins-actions">';
+      if (n.kind === 'article' && n.status !== 'queued' && n.audit_path) {
+        html += '<a class="btn" href="' + esc(CFG.prefix + n.audit_path) + '">Open audit report</a>';
+      } else if (n.kind === 'article' && n.status === 'queued') {
+        html += '<button type="button" class="btn" data-copy="' + esc(auditPromptFor(n.work_id)) + '">Copy prompt to audit this paper</button>';
+      } else if (n.top_queued_work_id) {
+        html += '<button type="button" class="btn" data-copy="' + esc(auditPromptFor(n.top_queued_work_id)) + '">Copy prompt for top queued paper</button>';
+      }
+      if (CFG.compact) {
+        html += '<a class="btn btn-sec" href="' + esc(CFG.prefix) + 'network/index.html">Full explorer</a>';
+      }
+      html += '<button type="button" class="btn btn-sec" data-net-clear="1">Top centers</button>';
+      html += '</div>';
+      inspector.innerHTML = html;
+      bindInspectorFocusButtons();
+    }
+
+    function focusNode(nid, updateZoom) {
+      var n = nodeMap[nid];
+      if (!n) return;
+      state.selectedId = nid;
+      if (updateZoom !== false) {
+        var sz = getSize();
+        var base = Math.min(sz.w * 0.44, sz.h * 0.43);
+        state.zoom = Math.max(state.zoom, CFG.compact ? 1.75 : 2.0);
+        state.panX = -n._x * base * state.zoom;
+        state.panY = -n._y * base * state.zoom;
+      }
+      renderInspector(nid);
+      draw();
+    }
+
+    function bindInspectorFocusButtons() {
+      var btns = inspector.querySelectorAll('[data-net-focus]');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener('click', function() {
+          var targetId = this.getAttribute('data-net-focus');
+          if (targetId) focusNode(targetId, true);
+        });
+      }
+      var clr = inspector.querySelector('[data-net-clear]');
+      if (clr) {
+        clr.addEventListener('click', function() {
+          state.selectedId = null;
+          renderInspector(null);
+          draw();
+        });
+      }
+    }
+
+    function hitTest(mx, my) {
+      var sz = getSize();
+      var bestId = null;
+      var bestDist = 1e9;
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        if (!state.visibleSet[n.id]) continue;
+        var p = worldToScreen(n._x, n._y, sz.w, sz.h);
+        var dx = mx - p.x;
+        var dy = my - p.y;
+        var rad = nodeRadius(n) + 5;
+        var d2 = dx * dx + dy * dy;
+        if (d2 <= rad * rad && d2 < bestDist) {
+          bestDist = d2;
+          bestId = n.id;
+        }
+      }
+      return bestId;
+    }
+
+    function localXY(ev) {
+      var rect = canvas.getBoundingClientRect();
+      return { x: ev.clientX - rect.left, y: ev.clientY - rect.top };
+    }
+
+    canvas.addEventListener('pointerdown', function(ev) {
+      var pt = localXY(ev);
+      state.downX = pt.x;
+      state.downY = pt.y;
+      state.lastX = pt.x;
+      state.lastY = pt.y;
+      state.moved = false;
+      var hit = hitTest(pt.x, pt.y);
+      if (hit) {
+        state.dragNodeId = hit;
+      } else {
+        state.panning = true;
+      }
+      if (canvas.setPointerCapture) canvas.setPointerCapture(ev.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', function(ev) {
+      var pt = localXY(ev);
+      var sz = getSize();
+      if (state.dragNodeId) {
+        if (Math.hypot(pt.x - state.downX, pt.y - state.downY) > 4) state.moved = true;
+        if (state.moved) {
+          var wpt = screenToWorld(pt.x, pt.y, sz.w, sz.h);
+          nodeMap[state.dragNodeId]._x = wpt.x;
+          nodeMap[state.dragNodeId]._y = wpt.y;
+          draw();
+        }
+        return;
+      }
+      if (state.panning) {
+        if (Math.hypot(pt.x - state.downX, pt.y - state.downY) > 3) state.moved = true;
+        state.panX += pt.x - state.lastX;
+        state.panY += pt.y - state.lastY;
+        state.lastX = pt.x;
+        state.lastY = pt.y;
+        draw();
+        return;
+      }
+      var hit = hitTest(pt.x, pt.y);
+      if (hit !== state.hoverId) {
+        state.hoverId = hit;
+        canvas.style.cursor = hit ? 'pointer' : 'grab';
+        draw();
+      }
+    });
+
+    canvas.addEventListener('pointerup', function(ev) {
+      var pt = localXY(ev);
+      if (!state.moved) {
+        var hit = hitTest(pt.x, pt.y);
+        if (hit) {
+          state.selectedId = hit;
+          renderInspector(hit);
+        } else {
+          state.selectedId = null;
+          renderInspector(null);
+        }
+        draw();
+      }
+      state.dragNodeId = null;
+      state.panning = false;
+    });
+
+    canvas.addEventListener('wheel', function(ev) {
+      ev.preventDefault();
+      var pt = localXY(ev);
+      var sz = getSize();
+      var factor = ev.deltaY < 0 ? 1.15 : 0.87;
+      var nextZoom = Math.max(0.55, Math.min(5.0, state.zoom * factor));
+      var wBefore = screenToWorld(pt.x, pt.y, sz.w, sz.h);
+      state.zoom = nextZoom;
+      var base = Math.min(sz.w * 0.44, sz.h * 0.43);
+      state.panX = pt.x - sz.w * 0.5 - wBefore.x * base * state.zoom;
+      state.panY = pt.y - sz.h * 0.5 - wBefore.y * base * state.zoom;
+      draw();
+    }, { passive: false });
+
+    if (zoomInBtn) zoomInBtn.addEventListener('click', function() { state.zoom = Math.min(5.0, state.zoom * 1.25); draw(); });
+    if (zoomOutBtn) zoomOutBtn.addEventListener('click', function() { state.zoom = Math.max(0.55, state.zoom * 0.8); draw(); });
+    if (resetBtn) resetBtn.addEventListener('click', function() {
+      state.zoom = CFG.compact ? 1.04 : 1.0;
+      state.panX = 0;
+      state.panY = 0;
+      state.selectedId = null;
+      renderInspector(null);
+      draw();
+    });
+
+    if (viewSel) viewSel.addEventListener('change', function() { state.viewMode = viewSel.value; rebuildVisible(); });
+    if (trackSel) trackSel.addEventListener('change', function() { state.track = trackSel.value; rebuildVisible(); });
+    if (queuedChk) queuedChk.addEventListener('change', function() { state.showQueued = queuedChk.checked; rebuildVisible(); });
+    if (searchInp) searchInp.addEventListener('input', function() { state.search = searchInp.value; rebuildVisible(); });
+
+    // External Focus-on-map buttons (e.g., from below-canvas table or server-rendered centers list)
+    document.addEventListener('click', function(ev) {
+      var btn = ev.target.closest('[data-map-focus="' + CFG.canvasId + '"]');
+      if (!btn) return;
+      var targetId = btn.getAttribute('data-node-id');
+      if (targetId && nodeMap[targetId]) {
+        focusNode(targetId, true);
+        canvas.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+
+    window.addEventListener('resize', draw);
+    bindInspectorFocusButtons();
+    rebuildVisible();
+  }
+
+  if (CFG.dataScriptId) {
+    var el = document.getElementById(CFG.dataScriptId);
+    if (el) {
+      try { boot(JSON.parse(el.textContent)); } catch (err) { /* noop */ }
+    }
+  } else if (CFG.dataFetchUrl) {
+    fetch(CFG.dataFetchUrl)
+      .then(function(r) { return r.json(); })
+      .then(boot)
+      .catch(function() {
+        var sz = { w: canvas.clientWidth || 600, h: canvas.clientHeight || 340 };
+        canvas.width = sz.w;
+        canvas.height = sz.h;
+        ctx.fillStyle = '#faf8f3';
+        ctx.fillRect(0, 0, sz.w, sz.h);
+        ctx.fillStyle = '#57564f';
+        ctx.font = '13px ui-monospace, Menlo, monospace';
+        ctx.fillText('Open the full interactive network map at /network/', 18, 32);
+      });
+  }
+})();
+</script>"""
     )
 
 
@@ -715,6 +1473,29 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     ]
     _write_csv(data_dir / "priority_queue.csv", prio_fields, prio_csv_rows)
 
+    # 2c. Article, researcher, and institution discrepancy network graph
+    net_graph = build_network_graph(root, records=records, works=works, scored_catalog=scored_catalog)
+    net_hub_rows = extract_network_hub_rows(net_graph)
+    net_summary = net_graph["generated_summary"]
+    net_graph_json_str = json.dumps(net_graph, ensure_ascii=False, separators=(",", ":"))
+    (data_dir / "network_graph.json").write_text(net_graph_json_str + "\n", encoding="utf-8", newline="\n")
+    net_cluster_fields = [
+        "hub_id",
+        "kind",
+        "label",
+        "identifier",
+        "roles",
+        "audited_papers",
+        "confirmed_finding_papers",
+        "clean_reproduced_papers",
+        "linked_open_queue_papers",
+        "mapped_queue_papers",
+        "concentration_index",
+        "connected_finding_ids",
+        "top_queued_work_id",
+    ]
+    _write_csv(data_dir / "network_clusters.csv", net_cluster_fields, net_hub_rows)
+
     # 3. CATALOG.md
     total_n = len(records)
     finding_n = sum(1 for r in records if r["effective_verdict"] == "FINDING_CONFIRMED")
@@ -916,6 +1697,16 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
                             "encodingFormat": "text/csv",
                             "contentUrl": f"{PAGES_BASE_URL}/data/priority_queue.csv",
                         },
+                        {
+                            "@type": "DataDownload",
+                            "encodingFormat": "application/json",
+                            "contentUrl": f"{PAGES_BASE_URL}/data/network_graph.json",
+                        },
+                        {
+                            "@type": "DataDownload",
+                            "encodingFormat": "text/csv",
+                            "contentUrl": f"{PAGES_BASE_URL}/data/network_clusters.csv",
+                        },
                     ],
                 },
             ],
@@ -933,6 +1724,25 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             image_alt="Academic Audit live verified audit statistics and spare coding-agent call to action",
         )
         + f'\n<script type="application/ld+json">{site_json_ld}</script>'
+    )
+
+    home_top_hubs = [h for h in net_hub_rows if h["confirmed_finding_papers"] >= 1][:7]
+    if home_top_hubs:
+        home_centers_lis = "".join(
+            f'<li><button type="button" class="net-focus-link" data-map-focus="home-network-canvas" data-node-id="{html.escape(h["hub_id"], quote=True)}">'
+            f'{html.escape(h["label"])}</button>'
+            f'<span class="net-center-stat is-finding">{h["confirmed_finding_papers"]}F / {h["clean_reproduced_papers"]}C &middot; {h["mapped_queue_papers"]}Q</span></li>'
+            for h in home_top_hubs
+        )
+    else:
+        home_centers_lis = '<li><span>No confirmed discrepancy hubs mapped yet.</span></li>'
+
+    home_net_js = _network_canvas_js(
+        canvas_id="home-network-canvas",
+        inspector_id="home-network-inspector",
+        prefix="",
+        compact=True,
+        data_fetch_url="data/network_graph.json",
     )
 
     index_body = f"""<section class="lead-grid">
@@ -964,6 +1774,42 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
       {kofi_widget_html}
     </div>
   </aside>
+</section>
+<section class="network-home-band" aria-labelledby="network-home-heading">
+  <div class="col-head">
+    <h2 id="network-home-heading">Discrepancy network map</h2>
+    <span class="col-links"><a href="network/index.html">Open full network map</a> &middot; <a href="data/network_graph.json">network_graph.json</a> &middot; <a href="data/network_clusters.csv">network_clusters.csv</a></span>
+  </div>
+  <p class="col-note">Links {net_summary['article_nodes']} articles ({net_summary['finding_articles']} confirmed discrepancies, {net_summary['clean_articles']} clean controls, and {net_summary['queued_articles']} entity-linked queued papers) across {net_summary['researcher_nodes']} researchers and {net_summary['institution_nodes']} institutions. Clean controls dampen concentration scores, and queued papers carry no verdict until audited.</p>
+  <div class="network-workspace is-compact">
+    <div class="network-stage">
+      <canvas id="home-network-canvas" aria-label="Interactive network map of articles, researchers, and institutions"></canvas>
+      <div class="net-toolbar">
+        <button type="button" id="home-network-canvas-zin" title="Zoom in">+</button>
+        <button type="button" id="home-network-canvas-zout" title="Zoom out">-</button>
+        <button type="button" id="home-network-canvas-reset" title="Reset view">Reset</button>
+      </div>
+      <div class="net-legend">
+        <span class="net-leg-item"><span class="net-swatch circle-find"></span>Discrepancy</span>
+        <span class="net-leg-item"><span class="net-swatch circle-clean"></span>Clean</span>
+        <span class="net-leg-item"><span class="net-swatch circle-queue"></span>Queued lead</span>
+        <span class="net-leg-item"><span class="net-swatch diamond-res"></span>Researcher</span>
+        <span class="net-leg-item"><span class="net-swatch sq-inst"></span>Institution</span>
+      </div>
+    </div>
+    <aside id="home-network-inspector" class="network-inspector" aria-label="Network hub inspector">
+      <div>
+        <div class="net-ins-eyebrow is-finding">Top discrepancy centers</div>
+        <h3 class="net-ins-title">Click any node or center</h3>
+        <p class="net-ins-meta">Select a hub below or click any circle, diamond, or square on the map to inspect verified records and linked open-access papers.</p>
+        <ul class="net-center-list">{home_centers_lis}</ul>
+      </div>
+      <div class="net-ins-actions">
+        <a class="btn" href="network/index.html">Open full explorer</a>
+        <a class="btn btn-sec" href="data/network_clusters.csv">Download CSV</a>
+      </div>
+    </aside>
+  </div>
 </section>
 <div class="dual-ledger">
   <section class="col-left" aria-labelledby="completed-audits">
@@ -1059,6 +1905,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   applyQueue();
 }})();
 </script>
+{home_net_js}
 """
     (docs_dir / "index.html").write_text(
         _base_html("Overview", "Overview", index_body, depth=0, extra_head=index_extra_head),
@@ -1545,6 +2392,185 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     (docs_dir / "queue").mkdir(parents=True, exist_ok=True)
     (docs_dir / "queue" / "index.html").write_text(_base_html("Priority Queue", "Priority Queue", queue_body, depth=1, canonical_path="queue/"), encoding="utf-8", newline="\n")
 
+    # Dedicated Interactive Discrepancy Network Map page (/network/)
+    net_tracks = sorted({str(n.get("track") or "") for n in net_graph["nodes"] if n.get("kind") == "article" and n.get("track")})
+    net_track_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in net_tracks)
+    net_top_hubs = [h for h in net_hub_rows if h["confirmed_finding_papers"] >= 1][:10]
+    if net_top_hubs:
+        net_centers_lis = "".join(
+            f'<li><button type="button" class="net-focus-link" data-map-focus="full-network-canvas" data-node-id="{html.escape(h["hub_id"], quote=True)}">'
+            f'{html.escape(h["label"])}</button>'
+            f'<span class="net-center-stat is-finding">{h["confirmed_finding_papers"]}F / {h["clean_reproduced_papers"]}C &middot; {h["concentration_index"]:.1f}</span></li>'
+            for h in net_top_hubs
+        )
+    else:
+        net_centers_lis = '<li><span>No confirmed discrepancy hubs mapped yet.</span></li>'
+
+    net_hub_trs: list[str] = []
+    for h in net_hub_rows:
+        kind_s = html.escape(str(h["kind"]))
+        id_txt = html.escape(str(h["identifier"]))
+        if h.get("external_url"):
+            id_cell = f'<a href="{html.escape(str(h["external_url"]), quote=True)}" target="_blank" rel="noopener noreferrer"><code>{id_txt}</code></a>'
+        else:
+            id_cell = f'<code>{id_txt}</code>'
+        q_prompt = (
+            f"Read {PAGES_BASE_URL}/join.txt, run python tools/desk.py setup, claim queued work {h['top_queued_work_id']} "
+            f"with python tools/desk.py next --work-id {h['top_queued_work_id']}, and submit a verified audit pull request."
+            if h.get("top_queued_work_id")
+            else ""
+        )
+        act_bits = [
+            f'<button type="button" class="btn btn-sec" data-map-focus="full-network-canvas" data-node-id="{html.escape(str(h["hub_id"]), quote=True)}">Focus</button>'
+        ]
+        if q_prompt:
+            act_bits.append(
+                f'<button type="button" class="btn btn-sec" data-copy="{html.escape(q_prompt, quote=True)}">Copy audit prompt</button>'
+            )
+        net_hub_trs.append(
+            f'<tr data-kind="{kind_s}" data-finding="{"1" if h["confirmed_finding_papers"] else "0"}">'
+            f'<td>{html.escape(str(h["label"]))}</td>'
+            f'<td><code>{kind_s}</code></td>'
+            f'<td>{id_cell}</td>'
+            f'<td>{h["audited_papers"]}</td>'
+            f'<td>{h["confirmed_finding_papers"]}</td>'
+            f'<td>{h["clean_reproduced_papers"]}</td>'
+            f'<td>{h["linked_open_queue_papers"]} ({h["mapped_queue_papers"]} mapped)</td>'
+            f'<td><code>{h["concentration_index"]:.1f}</code></td>'
+            f'<td>{" ".join(act_bits)}</td>'
+            f"</tr>"
+        )
+
+    net_embedded_json = net_graph_json_str.replace("</", "<\\/")
+    full_net_js = _network_canvas_js(
+        canvas_id="full-network-canvas",
+        inspector_id="full-network-inspector",
+        prefix="../",
+        compact=False,
+        data_script_id="network-graph-data",
+        controls_prefix="net",
+    )
+    network_extra_head = _social_meta_html(
+        title="Discrepancy Network Map | Academic Audit",
+        description="Interactive map of audited articles, researchers, and institutions showing where confirmed discrepancies and linked open-access queue candidates cluster.",
+        page_url=f"{PAGES_BASE_URL}/network/",
+        image_url=f"{PAGES_BASE_URL}/assets/og-network.png?v={SOCIAL_CARD_VER}",
+        image_alt="Academic Audit interactive discrepancy network map of articles, researchers, and institutions",
+    )
+    network_body = f"""<h1>Article, researcher, and institution network map</h1>
+<p class="lead-copy">This map connects all {net_summary['finding_articles'] + net_summary['clean_articles']} verified audits and {net_summary['queued_articles']} high-priority open-access queue papers through disambiguated researchers, JATS handling editors, and ROR institutions. Radial crimson halos mark hubs where confirmed discrepancies and linked open-access papers cluster. Clean reproduction controls dampen concentration scores, and queued papers carry no verdict until audited.</p>
+<div class="kpi-grid">
+  <div class="kpi"><div class="val">{net_summary['total_nodes']}</div><div class="lbl">Mapped nodes ({net_summary['article_nodes']} articles, {net_summary['researcher_nodes']} researchers, {net_summary['institution_nodes']} institutions)</div></div>
+  <div class="kpi"><div class="val">{net_summary['finding_articles']}</div><div class="lbl">Confirmed discrepancy articles</div></div>
+  <div class="kpi"><div class="val">{net_summary['clean_articles']}</div><div class="lbl">Clean reproduction controls</div></div>
+  <div class="kpi"><div class="val">{net_summary['queued_articles']}</div><div class="lbl">Entity-linked queued candidates</div></div>
+</div>
+<div class="net-controls">
+  <select id="net-view" aria-label="Filter network view">
+    <option value="all">All mapped clusters</option>
+    <option value="centers">Discrepancy centers only</option>
+    <option value="researchers">Researchers and articles</option>
+    <option value="institutions">Institutions and articles</option>
+  </select>
+  <select id="net-track" aria-label="Filter network by track">
+    <option value="">All tracks</option>
+    {net_track_opts}
+  </select>
+  <label><input type="checkbox" id="net-queued" checked> Show linked queued papers</label>
+  <input id="net-search" type="search" placeholder="Search researcher, institution, journal, or work ID...">
+  <span id="net-count" class="index-count"></span>
+</div>
+<div class="network-workspace">
+  <div class="network-stage">
+    <canvas id="full-network-canvas" aria-label="Full interactive network map of articles, researchers, and institutions"></canvas>
+    <div class="net-toolbar">
+      <button type="button" id="full-network-canvas-zin" title="Zoom in">Zoom in</button>
+      <button type="button" id="full-network-canvas-zout" title="Zoom out">Zoom out</button>
+      <button type="button" id="full-network-canvas-reset" title="Reset view">Reset view</button>
+    </div>
+    <div class="net-legend">
+      <span class="net-leg-item"><span class="net-swatch circle-find"></span>Confirmed discrepancy</span>
+      <span class="net-leg-item"><span class="net-swatch circle-clean"></span>Clean control</span>
+      <span class="net-leg-item"><span class="net-swatch circle-queue"></span>Queued candidate</span>
+      <span class="net-leg-item"><span class="net-swatch diamond-res"></span>Researcher</span>
+      <span class="net-leg-item"><span class="net-swatch sq-inst"></span>Institution</span>
+      <span class="net-leg-item"><span class="net-swatch halo-dot"></span>Discrepancy center halo</span>
+    </div>
+  </div>
+  <aside id="full-network-inspector" class="network-inspector" aria-label="Selected network node details">
+    <div>
+      <div class="net-ins-eyebrow is-finding">Top discrepancy centers</div>
+      <h3 class="net-ins-title">Select a hub or node</h3>
+      <p class="net-ins-meta">Click any center below or click any node on the canvas to inspect audited counts, open verified reports, or copy an agent audit prompt for a linked queued paper. Drag nodes to rearrange, drag empty canvas to pan, or scroll to zoom.</p>
+      <ul class="net-center-list">{net_centers_lis}</ul>
+    </div>
+    <div class="net-ins-actions">
+      <a class="btn btn-sec" href="../data/network_graph.json">network_graph.json</a>
+      <a class="btn btn-sec" href="../data/network_clusters.csv">network_clusters.csv</a>
+    </div>
+  </aside>
+</div>
+<h2>Institution and researcher centers</h2>
+<p class="col-note">Every mapped institution and researcher appears below with archive-wide audited counts, clean controls, open-queue links, and Empirical Bayes concentration index. Name matching uses ORCID, ROR, law-review roster IDs, and homonym guards. Download <a href="../data/network_graph.json">network_graph.json</a> or <a href="../data/network_clusters.csv">network_clusters.csv</a>.</p>
+<div class="filter-bar">
+  <label for="hub-kind">Entity type:
+    <select id="hub-kind">
+      <option value="">All entities</option>
+      <option value="institution">Institutions</option>
+      <option value="researcher">Researchers</option>
+    </select>
+  </label>
+  <label for="hub-finding">Filter:
+    <select id="hub-finding">
+      <option value="">All mapped entities</option>
+      <option value="1">Linked to confirmed discrepancy</option>
+    </select>
+  </label>
+  <label for="hub-search">Search:
+    <input id="hub-search" type="search" placeholder="Search institutions or researchers...">
+  </label>
+  <span id="hub-summary" style="color:var(--muted);"></span>
+</div>
+<table id="network-hubs-table">
+  <thead><tr><th>Entity</th><th>Type</th><th>Identifier</th><th>Audited N</th><th>Findings</th><th>Clean</th><th>Open queue</th><th>Index</th><th>Actions</th></tr></thead>
+  <tbody>{''.join(net_hub_trs) if net_hub_trs else '<tr><td colspan="9">No network entities mapped yet.</td></tr>'}</tbody>
+</table>
+<script id="network-graph-data" type="application/json">{net_embedded_json}</script>
+{full_net_js}
+<script>
+(function() {{
+  var kSel = document.getElementById('hub-kind');
+  var fSel = document.getElementById('hub-finding');
+  var qInp = document.getElementById('hub-search');
+  var sum = document.getElementById('hub-summary');
+  function applyHubs() {{
+    var k = kSel.value, f = fSel.value, q = (qInp.value || '').toLowerCase().trim();
+    var rows = document.querySelectorAll('#network-hubs-table tbody tr[data-kind]');
+    var shown = 0;
+    for (var i = 0; i < rows.length; i++) {{
+      var r = rows[i];
+      var ok = (!k || r.getAttribute('data-kind') === k)
+        && (!f || r.getAttribute('data-finding') === f)
+        && (!q || r.textContent.toLowerCase().indexOf(q) !== -1);
+      r.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    }}
+    sum.textContent = 'Showing ' + shown + ' of ' + rows.length + ' entities.';
+  }}
+  kSel.addEventListener('change', applyHubs);
+  fSel.addEventListener('change', applyHubs);
+  qInp.addEventListener('input', applyHubs);
+  applyHubs();
+}})();
+</script>
+"""
+    (docs_dir / "network").mkdir(parents=True, exist_ok=True)
+    (docs_dir / "network" / "index.html").write_text(
+        _base_html("Network Map", "Network Map", network_body, depth=1, extra_head=network_extra_head, canonical_path="network/"),
+        encoding="utf-8",
+        newline="\n",
+    )
+
     assets_dir = docs_dir / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
     help_cta_svg = (
@@ -1565,6 +2591,9 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             "findings": finding_n,
             "clean": clean_n,
             "open_queue": len(open_backlog),
+            "network_nodes": net_summary["total_nodes"],
+            "discrepancy_centers": net_summary["discrepancy_centers"],
+            "network_queued": net_summary["queued_articles"],
         },
     )
     for rec in records:
@@ -1584,6 +2613,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     latest_ymd = max(audit_dates) if audit_dates else today_ymd
     url_entries: list[tuple[str, str]] = [
         (f"{PAGES_BASE_URL}/", latest_ymd),
+        (f"{PAGES_BASE_URL}/network/", latest_ymd),
         (f"{PAGES_BASE_URL}/queue/", latest_ymd),
         (f"{PAGES_BASE_URL}/help/", latest_ymd),
         (f"{PAGES_BASE_URL}/donate/", latest_ymd),
@@ -1636,6 +2666,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         "clean": clean_n,
         "authors_tracked": len(author_rows_all),
         "editors_tracked": len(editor_rows_all),
+        "network_nodes": net_summary["total_nodes"],
     }
 
 

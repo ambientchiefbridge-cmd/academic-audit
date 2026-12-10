@@ -376,6 +376,90 @@ def _render_donate_card(out_path: Path) -> Path:
     return _save_card(img, out_path)
 
 
+def _render_network_card(out_path: Path, stats: dict[str, int]) -> Path:
+    img, draw = _make_base_canvas("#c93b2b")
+    f_eyebrow = _load_font("sans_semi", 32)
+    f_mono_sm = _load_font("mono", 32)
+    f_h1 = _load_font("sans_semi", 80)
+    f_val = _load_font("sans_semi", 82)
+    f_lbl = _load_font("sans", 30)
+    f_cta = _load_font("sans_semi", 38)
+    f_meta = _load_font("sans", 30)
+
+    # Subtle decorative node-link constellation in the upper-right header band
+    hub_pts = [
+        (1890, 265, 22, "#c93b2b"),
+        (2060, 215, 16, "#e59a4b"),
+        (2165, 315, 18, "#c93b2b"),
+        (1995, 385, 16, "#53cf91"),
+        (1775, 355, 14, "#6bb0ff"),
+        (2115, 425, 13, "#e59a4b"),
+    ]
+    edge_pairs = [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (2, 5), (3, 5), (4, 3)]
+    for a_idx, b_idx in edge_pairs:
+        ax, ay = hub_pts[a_idx][0], hub_pts[a_idx][1]
+        bx, by = hub_pts[b_idx][0], hub_pts[b_idx][1]
+        draw.line([(ax, ay), (bx, by)], fill="#355d8f", width=4)
+    # Soft concentric halo around main discrepancy hub
+    draw.ellipse((1890 - 76, 265 - 76, 1890 + 76, 265 + 76), outline="#8e2c2a", width=3)
+    draw.ellipse((1890 - 48, 265 - 48, 1890 + 48, 265 + 48), outline="#b53b34", width=3)
+    for px, py, rad, col in hub_pts:
+        draw.ellipse((px - rad, py - rad, px + rad, py + rad), fill=col, outline="#ffffff", width=3)
+
+    x_end = _draw_pill(draw, 152, 118, "ACADEMIC AUDIT", f_eyebrow, "#8e2018", "#ffffff", outline="#f07b72", height=62)
+    draw.text((x_end + 28, 130), "DISCREPANCY NETWORK MAP", font=f_eyebrow, fill="#f5b8b2")
+    dom = "academicaudit.site/network"
+    dom_w = int(draw.textlength(dom, font=f_mono_sm))
+    draw.text((2256 - dom_w, 130), dom, font=f_mono_sm, fill="#9cc2eb")
+
+    h_lines = _wrap_lines(
+        draw,
+        "Where Research Discrepancies Cluster",
+        f_h1,
+        1560,
+        2,
+    )
+    hy = 230
+    for ln in h_lines:
+        draw.text((152, hy), ln, font=f_h1, fill="#ffffff")
+        hy += 100
+
+    kpis = [
+        (str(stats.get("network_nodes", 0)), "Mapped nodes", "#6bb0ff"),
+        (str(stats.get("findings", 0)), "Confirmed findings", "#f89687"),
+        (str(stats.get("clean", 0)), "Clean controls", "#6ce0a7"),
+        (str(stats.get("network_queued", 0)), "Linked queue leads", "#f0b768"),
+    ]
+    gap = 36
+    card_w = (2256 - 152 - 3 * gap) // 4
+    for idx, (val, lbl, accent) in enumerate(kpis):
+        x0 = 152 + idx * (card_w + gap)
+        x1 = x0 + card_w
+        draw.rounded_rectangle((x0, 504, x1, 792), radius=20, fill="#09182c", outline="#284c7a", width=3)
+        draw.rounded_rectangle((x0 + 24, 528, x0 + 104, 538), radius=5, fill=accent)
+        draw.text((x0 + 30, 570), val, font=f_val, fill="#ffffff")
+        draw.text((x0 + 30, 696), lbl, font=f_lbl, fill="#a9c0d9")
+
+    _draw_pill(
+        draw,
+        152,
+        884,
+        "Explore articles, researchers, and institutions",
+        f_cta,
+        "#8e2018",
+        "#ffffff",
+        outline="#f07b72",
+        pad_x=40,
+        height=110,
+        radius=20,
+    )
+    src_meta = "ORCID  |  ROR  |  JATS  |  CC0-1.0"
+    sm_w = int(draw.textlength(src_meta, font=f_meta))
+    draw.text((2256 - sm_w, 922), src_meta, font=f_meta, fill="#a9c0d9")
+
+    return _save_card(img, out_path)
+
+
 def render_audit_social_card(docs_dir: Path, record: dict[str, Any]) -> Path:
     """Render a 1200x630 PNG verdict card for an individual verified audit."""
     wid = str(record.get("work_id") or "audit")
@@ -441,10 +525,11 @@ def render_audit_social_card(docs_dir: Path, record: dict[str, Any]) -> Path:
 
 
 def render_site_social_cards(docs_dir: Path, stats: dict[str, int]) -> dict[str, Path]:
-    """Generate og-main.png, og-help.png, and og-donate.png in docs/assets/."""
+    """Generate og-main.png, og-help.png, og-donate.png, and og-network.png in docs/assets/."""
     assets_dir = docs_dir / "assets"
     return {
         "main": _render_main_card(assets_dir / "og-main.png", stats),
         "help": _render_help_card(assets_dir / "og-help.png", stats),
         "donate": _render_donate_card(assets_dir / "og-donate.png"),
+        "network": _render_network_card(assets_dir / "og-network.png", stats),
     }

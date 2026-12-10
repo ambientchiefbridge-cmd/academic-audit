@@ -194,6 +194,8 @@ class TestSiteAndActorRollups(unittest.TestCase):
             render_site(tmp, min_actor_papers=5)
             index_html = (tmp / "docs" / "index.html").read_text(encoding="utf-8")
             self.assertIn('class="cta-mega"', index_html)
+            self.assertIn('id="network-home-heading"', index_html)
+            self.assertIn('id="home-network-canvas"', index_html)
             self.assertIn('class="dual-ledger"', index_html)
             self.assertIn('id="completed-audits"', index_html)
             self.assertIn('id="audits-table"', index_html)
@@ -214,12 +216,24 @@ class TestSiteAndActorRollups(unittest.TestCase):
             self.assertTrue((tmp / "docs" / "robots.txt").is_file())
             sitemap_xml = (tmp / "docs" / "sitemap.xml").read_text(encoding="utf-8")
             self.assertIn("<lastmod>", sitemap_xml)
+            self.assertIn("https://academicaudit.site/network/", sitemap_xml)
             self.assertIn('<link rel="canonical" href="https://academicaudit.site/roster/">', roster_html)
-            for cname in ("og-main.png", "og-help.png", "og-donate.png"):
+            for cname in ("og-main.png", "og-help.png", "og-donate.png", "og-network.png"):
                 cpath = tmp / "docs" / "assets" / cname
                 self.assertTrue(cpath.is_file(), f"Missing {cname}")
                 with Image.open(cpath) as im:
                     self.assertEqual(im.size, (1200, 630))
+            network_html = (tmp / "docs" / "network" / "index.html").read_text(encoding="utf-8")
+            self.assertIn('<link rel="canonical" href="https://academicaudit.site/network/">', network_html)
+            self.assertIn('id="full-network-canvas"', network_html)
+            self.assertIn('id="network-graph-data"', network_html)
+            self.assertIn("https://academicaudit.site/assets/og-network.png?v=2", network_html)
+            net_json_path = tmp / "docs" / "data" / "network_graph.json"
+            net_csv_path = tmp / "docs" / "data" / "network_clusters.csv"
+            self.assertTrue(net_json_path.is_file())
+            self.assertTrue(net_csv_path.is_file())
+            net_payload = json.loads(net_json_path.read_text(encoding="utf-8"))
+            self.assertEqual(net_payload["schema"], "academic-audit-network-graph.v1")
             help_html = (tmp / "docs" / "help" / "index.html").read_text(encoding="utf-8")
             donate_html = (tmp / "docs" / "donate" / "index.html").read_text(encoding="utf-8")
             contrib_html = (tmp / "docs" / "contributors" / "index.html").read_text(encoding="utf-8")
