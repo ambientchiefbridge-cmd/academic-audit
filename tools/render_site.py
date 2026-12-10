@@ -262,7 +262,7 @@ def _base_html(
     nav_links = [
         ("index.html", "Overview"),
         ("about/index.html", "About"),
-        ("network/index.html", "Network Map"),
+        ("network/index.html", "Audit Map"),
         ("queue/index.html", "Priority Queue"),
         ("journals/index.html", "Journals"),
         ("subfields/index.html", "Subfields"),
@@ -2488,12 +2488,12 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 </section>
 <section class="network-home-band" aria-labelledby="network-home-heading">
   <div class="col-head">
-    <h2 id="network-home-heading">Latent-space map of academia</h2>
+    <h2 id="network-home-heading">Audit Map</h2>
   </div>
   <p class="col-note">Maps our {net_summary.get('active_subject_regions', net_summary['subject_regions'])} active audit tracks alongside open expansion frontiers across academia, nesting {net_summary['institution_nodes']} institutions inside their primary subjects and {net_summary['researcher_nodes']} researchers inside their institutions. We are starting with {net_summary.get('active_subject_regions', net_summary['subject_regions'])} tracks and expanding to audit every field in academia. Crimson regions show where confirmed discrepancies aggregate, emerald regions show clean controls, and queued papers carry no verdict until audited.</p>
   <div class="network-workspace is-compact">
     <div class="network-stage">
-      <canvas id="home-network-canvas" aria-label="Interactive latent-space map of academic subjects, institutions, and researchers"></canvas>
+      <canvas id="home-network-canvas" aria-label="Interactive Audit Map of academic subjects, institutions, and researchers"></canvas>
       <div id="home-network-canvas-tooltip" class="net-tooltip" role="tooltip"></div>
       <div class="net-toolbar">
         <button type="button" id="home-network-canvas-zin" title="Zoom in">+</button>
@@ -3215,13 +3215,13 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         controls_prefix="net",
     )
     network_extra_head = _social_meta_html(
-        title="Discrepancy Network Map | Academic Audit",
+        title="Audit Map | Academic Audit",
         description="Interactive map of audited articles, researchers, and institutions showing where confirmed discrepancies and linked open-access queue candidates cluster.",
         page_url=f"{PAGES_BASE_URL}/network/",
         image_url=f"{PAGES_BASE_URL}/assets/og-network.png?v={SOCIAL_CARD_VER}",
-        image_alt="Academic Audit interactive discrepancy network map of articles, researchers, and institutions",
+        image_alt="Academic Audit interactive Audit Map of academic subjects, institutions, and researchers",
     )
-    network_body = f"""<h1>Latent-space map of academia</h1>
+    network_body = f"""<h1>Audit Map</h1>
 <p class="lead-copy">Maps our {net_summary.get('active_subject_regions', net_summary['subject_regions'])} active audit tracks alongside open expansion frontiers across academia, nesting {net_summary['institution_nodes']} institutions inside their primary subjects and {net_summary['researcher_nodes']} researchers inside their institutions alongside {net_summary['finding_articles'] + net_summary['clean_articles']} verified audits and {net_summary['queued_articles']} linked open-access queue papers. We start with these active tracks and are expanding to audit every academic field. Crimson contours mark where confirmed discrepancies aggregate, emerald contours mark clean controls, and queued papers carry no verdict until audited.</p>
 <div class="kpi-grid">
   <div class="kpi"><div class="val">{net_summary.get('active_subject_regions', net_summary['subject_regions'])} active</div><div class="lbl">Expanding across all of academia ({net_summary['institution_nodes']} institutions, {net_summary['researcher_nodes']} researchers)</div></div>
@@ -3246,7 +3246,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 </div>
 <div class="network-workspace">
   <div class="network-stage">
-    <canvas id="full-network-canvas" aria-label="Full interactive network map of articles, researchers, and institutions"></canvas>
+    <canvas id="full-network-canvas" aria-label="Full interactive Audit Map of academic subjects, institutions, and researchers"></canvas>
     <div id="full-network-canvas-tooltip" class="net-tooltip" role="tooltip"></div>
     <div class="net-toolbar">
       <button type="button" id="full-network-canvas-zin" title="Zoom in">Zoom in</button>
@@ -3332,7 +3332,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 """
     (docs_dir / "network").mkdir(parents=True, exist_ok=True)
     (docs_dir / "network" / "index.html").write_text(
-        _base_html("Network Map", "Network Map", network_body, depth=1, extra_head=network_extra_head, canonical_path="network/"),
+        _base_html("Audit Map", "Audit Map", network_body, depth=1, extra_head=network_extra_head, canonical_path="network/"),
         encoding="utf-8",
         newline="\n",
     )

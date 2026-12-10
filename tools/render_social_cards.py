@@ -408,7 +408,7 @@ def _render_network_card(out_path: Path, stats: dict[str, int]) -> Path:
         draw.ellipse((px - rad, py - rad, px + rad, py + rad), fill=col, outline="#ffffff", width=3)
 
     x_end = _draw_pill(draw, 152, 118, "ACADEMIC AUDIT", f_eyebrow, "#8e2018", "#ffffff", outline="#f07b72", height=62)
-    draw.text((x_end + 28, 130), "DISCREPANCY NETWORK MAP", font=f_eyebrow, fill="#f5b8b2")
+    draw.text((x_end + 28, 130), "AUDIT MAP", font=f_eyebrow, fill="#f5b8b2")
     dom = "academicaudit.site/network"
     dom_w = int(draw.textlength(dom, font=f_mono_sm))
     draw.text((2256 - dom_w, 130), dom, font=f_mono_sm, fill="#9cc2eb")
