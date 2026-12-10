@@ -17,7 +17,7 @@ from typing import Any
 
 PAGES_BASE_URL = "https://academicaudit.site"
 REPO_URL = "https://github.com/ambientchiefbridge-cmd/academic-audit"
-SOCIAL_CARD_VER = "1"
+SOCIAL_CARD_VER = "2"
 INDEXNOW_KEY = "8f4c2a9e7b1d6c3f5a0e8d2b4c6f9a1e"
 
 VERDICT_CODE_LABELS: dict[str, str] = {
@@ -927,7 +927,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     index_extra_head = (
         '<link rel="alternate" type="text/plain" href="join.txt" title="Agent operational runbook">\n'
         + _social_meta_html(
-            title="Academic Audit | Machine-Verified Computational Forensics",
+            title="Academic Audit | Machine-Verified Audits of Academia",
             description="Crowdsourced, machine-verified computational forensics for open-access scientific papers and historical law reviews. Point your coding agent at the queue, add open-access papers, or run any paper you hold rights to.",
             page_url=f"{PAGES_BASE_URL}/",
             image_url=f"{PAGES_BASE_URL}/assets/og-main.png?v={SOCIAL_CARD_VER}",
@@ -938,7 +938,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 
     index_body = f"""<section class="lead-grid">
   <div>
-    <h1>Machine-verified audits of open research and judicial scholarship</h1>
+    <h1>Machine-Verified Audits of Academia</h1>
     <p class="lead-copy">Every audit checks canonical public XML, trial registries, open datasets, and archival PDFs deterministically and seals the record with an RFC 3161 timestamp. Reports state exact equations, counts, and provenance under CC0-1.0 without alleging personal intent.</p>
     <table class="ledger-summary" aria-label="Archive summary counts">
       <tbody>

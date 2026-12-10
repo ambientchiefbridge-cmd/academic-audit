@@ -204,7 +204,8 @@ class TestSiteAndActorRollups(unittest.TestCase):
             self.assertIn('<link rel="canonical" href="https://academicaudit.site/">', index_html)
             self.assertIn('"@type": "Dataset"', index_html)
             self.assertIn('content="summary_large_image"', index_html)
-            self.assertIn("https://academicaudit.site/assets/og-main.png?v=1", index_html)
+            self.assertIn("<h1>Machine-Verified Audits of Academia</h1>", index_html)
+            self.assertIn("https://academicaudit.site/assets/og-main.png?v=2", index_html)
             self.assertIn("O0G82C50DL", index_html)
             self.assertIn("Widget_2.js", index_html)
             cta_svg = tmp / "docs" / "assets" / "help-cta.svg"
@@ -225,7 +226,7 @@ class TestSiteAndActorRollups(unittest.TestCase):
             self.assertIn("https://academicaudit.site/help/", help_html)
             self.assertIn('<link rel="canonical" href="https://academicaudit.site/help/">', help_html)
             self.assertIn('content="summary_large_image"', help_html)
-            self.assertIn("https://academicaudit.site/assets/og-help.png?v=1", help_html)
+            self.assertIn("https://academicaudit.site/assets/og-help.png?v=2", help_html)
             self.assertIn("Run any paper you want (if you have the rights)", help_html)
             self.assertIn("add those open-access papers to the repo queue", help_html)
             self.assertIn("desk.py enqueue", help_html)

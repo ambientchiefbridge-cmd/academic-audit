@@ -268,7 +268,7 @@ def _render_main_card(out_path: Path, stats: dict[str, int]) -> Path:
 
     h_lines = _wrap_lines(
         draw,
-        "Machine-verified computational audits for open science & law reviews",
+        "Machine-Verified Audits of Academia",
         f_h1,
         2080,
         2,
