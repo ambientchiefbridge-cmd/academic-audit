@@ -1,0 +1,295 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc8107137",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "work_meta": {
+    "title": "Discovering multiple types of DNA methylation from bacteria and microbiome using nanopore sequencing",
+    "doi": "10.1038/s41592-021-01109-3",
+    "pmcid": "PMC8107137",
+    "pmid": "33820988",
+    "openalex_id": "https://openalex.org/W3151608695",
+    "pub_year": 2021,
+    "journal_name": "Nature Methods",
+    "journal_issn": "1548-7091",
+    "subfield": "Molecular Biology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "authors": [
+      {
+        "name": "Alan Tourancheau",
+        "orcid": "0000-0001-7989-346X",
+        "position": "first",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Icahn School of Medicine at Mount Sinai",
+            "ror": "04a9tmd77"
+          }
+        ]
+      },
+      {
+        "name": "Edward A. Mead",
+        "orcid": "0000-0002-4588-8096",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Icahn School of Medicine at Mount Sinai",
+            "ror": "04a9tmd77"
+          }
+        ]
+      },
+      {
+        "name": "Xue-Song Zhang",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "New York University School of Medicine",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Gang Fang",
+        "orcid": "0000-0002-2462-9124",
+        "position": "last",
+        "is_corresponding": true,
+        "institutions": [
+          {
+            "name": "Icahn School of Medicine at Mount Sinai",
+            "ror": "04a9tmd77"
+          }
+        ]
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Icahn School of Medicine at Mount Sinai",
+        "ror": "04a9tmd77"
+      },
+      {
+        "name": "New York University School of Medicine",
+        "ror": null
+      }
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2021-04-05",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "c1_motif_type_breakdown",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8107137",
+        "source_kind": "jats_xml",
+        "xpath": "//body/sec[2]/sec[1]/p[1]",
+        "verbatim_quote": "According to a previous study 3 and REBASE 16 ( Methods ), these strains have a total of 46 unique methylation motifs (6mA: 28; 4mC: 7; 5mC: 11; 308,773 methylation sites in total; Fig. 1 ; Supplementary Table 2 ).",
+        "anchored_numbers": [
+          "46",
+          "28",
+          "7",
+          "11",
+          "308,773"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            28,
+            7,
+            11
+          ]
+        ],
+        "reported_row_totals": [
+          46
+        ],
+        "stated_subject_n": 46
+      },
+      "counterfactual_summary": "The enumerated methylation type counts across the seven reference bacterial strains (28 6mA motifs + 7 4mC motifs + 11 5mC motifs) sum identically to 46 total unique training motifs (60.87%, 15.22%, and 23.91%; zero discrepancy).",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Methylation motifs with an ambiguous status ( e.g. weak or partial IPD ratio peaks) or not reported in REBASE annotation were not used for the classifier training and the performance evaluation.",
+        "methods_quote": "The dataset constitutes our methylation motif signatures for motif typing and fine mapping, while we use a subset of it, [− 6 bp, + 7 bp], to examine the variation of current differences across different DNA methylation types and motifs."
+      }
+    },
+    {
+      "id": "c2_loocv_motif_accuracy",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8107137",
+        "source_kind": "jats_xml",
+        "xpath": "//body/sec[2]/sec[2]/sec[2]/p[2]",
+        "verbatim_quote": "For evaluation, we used leave-one-out cross-validation (LOOCV) strategy where one motif is held out for testing while all the other 45 motifs are used for training. With all held out individual methylation sites belonging to a single methylation motif classified, predicted methylated type and position within motif was determined from the consensus across tested occurrences ( Methods ). Overall results for k-nearest neighbors, random forest, and neural network are largely consistent in terms of accuracy for classifying individual methylation sites ( Extended Data Fig. 4c ) and methylation motifs with at least 95.7% of motifs correctly typed and fine mapped ( Extended Data Fig. 5 and 6 ).",
+        "anchored_numbers": [
+          "45",
+          "95.7"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            44,
+            2
+          ]
+        ],
+        "reported_row_totals": [
+          46
+        ],
+        "reported_percentages": [
+          {
+            "count": 44,
+            "denominator": 46,
+            "reported_pct": 95.7,
+            "decimals": 1
+          }
+        ],
+        "stated_subject_n": 46
+      },
+      "counterfactual_summary": "The reported lower bound of at least 95.7% motifs correctly typed and fine-mapped across k-NN, random forest, and neural network classifiers corresponds exactly to 44 / 46 = 95.652% rounded to one decimal place (with 45 trained + 1 held out = 46 motifs per LOOCV fold, and 46 / 46 for the neural network model).",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "while all the 46 well-characterized motifs are correctly typed and fine mapped ( Fig. 4f , Extended Data Fig. 5 and 6 ).",
+        "methods_quote": "Classifier performance evaluation was performed using leave-one-out cross-validation strategy (LOOCV) by holding out current difference vectors from one motif and training on remaining vectors (from all motifs except one)."
+      }
+    },
+    {
+      "id": "c3_motif_rediscovery",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8107137",
+        "source_kind": "jats_xml",
+        "xpath": "//body/sec[2]/sec[2]/sec[1]/p",
+        "verbatim_quote": "Overall, 45 of the total 46 well-characterized methylation motifs from seven bacteria were successfully re-discovered ( Supplementary Table 2 ). The only undetected motif, GT6mAC from H. pylori , has much fewer occurrences ( i.e. 198) than other 4-mer motifs (7169 occurrences on average).",
+        "anchored_numbers": [
+          "45",
+          "46",
+          "198",
+          "7169"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            45,
+            1
+          ]
+        ],
+        "reported_row_totals": [
+          46
+        ],
+        "reported_percentages": [
+          {
+            "count": 45,
+            "denominator": 46,
+            "reported_pct": 97.8,
+            "decimals": 1
+          }
+        ],
+        "stated_subject_n": 46
+      },
+      "counterfactual_summary": "De novo MEME peak enrichment recovers 45 of 46 reference motifs (97.83%) and explicitly identifies the single missed motif (H. pylori GT6mAC, 198 occurrences vs 7169 average for 4-mer motifs; 45 + 1 = 46 total).",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "The only undetected motif, GT6mAC from H. pylori , has much fewer occurrences ( i.e. 198) than other 4-mer motifs (7169 occurrences on average).",
+        "methods_quote": "For each pass, a limited number of input sequences are analyzed with MEME and motifs achieving a sufficient confidence (E-value <= 10 −30 ) are reported."
+      }
+    },
+    {
+      "id": "c4_mgm1_motif_typing",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8107137",
+        "source_kind": "jats_xml",
+        "xpath": "//body/sec[2]/sec[3]/p[3]",
+        "verbatim_quote": "Through the methylation binning analysis, 80 methylation motifs were detected using MEME from the thirteen bins from MGM1 sample ( Supplementary Table 7 ). We applied the methylation typing and fine mapping method and made confident prediction of methylation types and modified positions for 64 motifs (6mA: 18; 5mC: 46; Supplementary Table 11 ).",
+        "anchored_numbers": [
+          "80",
+          "64",
+          "18",
+          "46"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            18,
+            46,
+            16
+          ]
+        ],
+        "reported_row_totals": [
+          80
+        ],
+        "reported_percentages": [
+          {
+            "count": 64,
+            "denominator": 80,
+            "reported_pct": 80.0,
+            "decimals": 1
+          }
+        ],
+        "stated_subject_n": 80
+      },
+      "counterfactual_summary": "Among the 80 de novo motifs detected across the 13 MGM1 bins, the 64 confidently typed motifs decompose exactly into 18 6mA and 46 5mC motifs (18 + 46 = 64, leaving 16 lower-confidence/unmapped motifs summing to 80 total).",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "The missing ones are mostly bipartite 6mA motifs, which are usually not frequent and thus more challenging to detect using nanopore sequencing.",
+        "methods_quote": "Confirmation of de novo discovered motifs in MGM1 sample (potential 6mA and 4mC motifs) from nanopore sequencing analysis were realized with per bin motif detection from SMRT sequencing data using the SMRT portal pipeline (RS_Modification_and_Motif_Analysis.1)."
+      }
+    },
+    {
+      "id": "c5_mge_host_linking",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8107137",
+        "source_kind": "jats_xml",
+        "xpath": "//body/sec[2]/sec[3]/p[4]",
+        "verbatim_quote": "Using the SMRT metagenomic assembly with de novo discovered methylation motifs, we were able to bin 11 of the 19 annotated MGEs from this microbiome sample according to their methylation profiles (five plasmids and six conjugative transposons; Supplementary Fig. 3b ; Supplementary Table 12 ), while nine were binned with the SMRT analysis 30 . With eight MGEs binned as with SMRT analysis and three newly binned MGEs, nanopore sequencing increased MGEs linking potential compared to SMRT methylation binning likely owing to its better sensitivity to 5mC motifs.",
+        "anchored_numbers": [
+          "11",
+          "19"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            8,
+            1
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "reported_row_totals": [
+          9,
+          10
+        ],
+        "reported_col_totals": [
+          11,
+          8
+        ],
+        "stated_subject_n": 19
+      },
+      "counterfactual_summary": "Mobile genetic element host-linking across the 19 annotated MGM1 MGEs satisfies exact 2x2 marginal conservation (8 binned by both methods + 1 SMRT-only = 9 SMRT binned; 8 shared + 3 nanopore-only = 11 nanopore binned, matching 5 plasmids + 6 conjugative transposons = 11; 7 unbinned by either; Fisher exact two-sided p = 0.01976661).",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "From our nanopore-only de novo metagenome assembly, fewer MGEs were identified (eight), although similar results were obtained in terms of linking MGEs to their host genomes, i.e. four out of the eight MGEs identified were binned correctly ( Fig. 5a ).",
+        "methods_quote": "Binning focused on associating mobile genetic elements (MGEs) to host genome ( Supplementary Fig. 3b ) was performed using metagenome reference from the SMRT study where binned contigs were replaced by per-bin reassemblies 6 ."
+      }
+    }
+  ]
+}
