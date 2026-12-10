@@ -1,11 +1,12 @@
 # Academic audit catalog
 
-Verified audits: 25 (17 confirmed findings, 8 clean controls) | Open cohort works in queue: 37955
+Verified audits: 26 (18 confirmed findings, 8 clean controls) | Open cohort works in queue: 37954
 
 ## Published machine-verified audits
 
 | Work ID | Track | Verdict | Codes | Journal | Title | Page |
 | --- | --- | --- | --- | --- | --- | --- |
+| `psyc-pmc13077717` | `psych-behavior` | `FINDING_CONFIRMED` | `MINOR_NHST_DRIFT, REPRODUCED_CLEAN` | Journal of vision | Similarity-driven compression during encoding supports biased but more precise working memory. | [Audit](https://academicaudit.site/audits/psyc-pmc13077717/) |
 | `appl-pmc8159796` | `applied-econ` | `FINDING_CONFIRMED` | `CONTINGENCY_MARGIN_IMPOSSIBILITY, REGRESSION_CI_STAT_IMPOSSIBILITY` | European Journal of Epidemiology | Mendelian randomisation for mediation analysis: current methods and challenges for implementation. | [Audit](https://academicaudit.site/audits/appl-pmc8159796/) |
 | `appl-pmc4995441` | `applied-econ` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | The Lancet | Body-mass index and all-cause mortality: individual-participant-data meta-analysis of 239 prospectiv | [Audit](https://academicaudit.site/audits/appl-pmc4995441/) |
 | `ml-pmc8005925` | `ml-compbio` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | BMJ | PRISMA 2020 explanation and elaboration: updated guidance and exemplars for reporting systematic rev | [Audit](https://academicaudit.site/audits/ml-pmc8005925/) |
