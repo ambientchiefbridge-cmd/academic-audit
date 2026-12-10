@@ -272,6 +272,7 @@ def _base_html(
         ("index.html", "Overview"),
         ("about/index.html", "About"),
         ("network/index.html", "Audit Map"),
+        ("audits/index.html", "Completed Audits"),
         ("queue/index.html", "Priority Queue"),
         ("journals/index.html", "Journals"),
         ("subfields/index.html", "Subfields"),
@@ -349,7 +350,7 @@ table.ledger-summary td.sum-val {{ font: 400 14px/1.3 var(--mono); text-align: r
 .prompt-text {{ font: 12px/1.5 var(--mono); background: var(--paper); border: 1px solid var(--rule); padding: 10px 12px; color: var(--ink); white-space: pre-wrap; word-break: break-word; margin: 0 0 12px; }}
 .sheet-actions {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }}
 .sheet-foot {{ margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font: 12px/1.3 var(--mono); color: var(--muted); }}
-.dual-ledger {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; margin: 0 0 28px; align-items: start; }}
+.dual-ledger {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; margin: 0 0 28px; align-items: stretch; }}
 .col-left {{ padding: 20px 26px 8px 0; border-right: 1px solid var(--rule); min-width: 0; }}
 .col-right {{ padding: 20px 0 8px 26px; min-width: 0; }}
 .col-head {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); }}
@@ -2284,9 +2285,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         "forensic check on my local manuscript without uploading anything: [paste local file path]"
     )
 
-    audit_rows_html = []
-    present_tracks = sorted({r["track"] for r in records if r["track"]})
-    for r in records:
+    def _build_audit_row_html(r: dict[str, Any], href_prefix: str) -> str:
         wid = html.escape(r["work_id"])
         trk = html.escape(r["track"])
         verd = html.escape(r["effective_verdict"])
@@ -2304,19 +2303,28 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         summary_lines = [ln.strip() for ln in str(r.get("plain_summary") or "").splitlines() if ln.strip()]
         summary_html = "".join(f"<p>{html.escape(ln)}</p>" for ln in summary_lines)
         codes_attr = html.escape(" ".join(raw_codes).lower())
-        audit_rows_html.append(
+        href = f"{href_prefix}{wid}/index.html"
+        return (
             f'<tr data-track="{trk}" data-verdict="{verd}" data-codes="{codes_attr}">'
             f'<td><span class="status-mark {status_cls}">{status_lbl}</span>'
-            f'<a class="mono-id" href="audits/{wid}/index.html">{wid}</a>'
+            f'<a class="mono-id" href="{href}">{wid}</a>'
             f'<div class="entry-track">{trk}</div></td>'
-            f'<td><a class="entry-title" href="audits/{wid}/index.html">{html.escape(r["title"])}</a>'
+            f'<td><a class="entry-title" href="{href}">{html.escape(r["title"])}</a>'
             f'<div class="entry-venue"><em>{html.escape(r["journal_name"])}</em>{yr_s}</div>'
             f'<div class="entry-summary">{summary_html}</div>'
             f'<div class="entry-finding">{html.escape(finding_text)}</div></td>'
             f"</tr>"
         )
 
-    track_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in present_tracks)
+    present_tracks = sorted({r["track"] for r in records if r["track"]})
+    all_track_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in present_tracks)
+    all_audit_rows_html = [_build_audit_row_html(r, "") for r in records]
+
+    home_audit_limit = 25
+    home_audit_items = records[:home_audit_limit]
+    home_audit_rows_html = [_build_audit_row_html(r, "audits/") for r in home_audit_items]
+    home_audit_tracks = sorted({r["track"] for r in home_audit_items if r["track"]})
+    track_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in home_audit_tracks)
     home_queue_limit = 25
     home_queue_items = ranked_open_ft[:home_queue_limit]
     home_queue_trs: list[str] = []
@@ -2550,7 +2558,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     <div class="col-head">
       <h2 id="completed-audits">Completed audits ({total_n})</h2>
     </div>
-    <p class="col-note">Our base-branch Python kernel re-executes every check from raw public sources before a pull request can merge.</p>
+    <p class="col-note">The {len(home_audit_rows_html)} most recent completed audits. Our base-branch Python kernel re-executes every check from raw public sources before a pull request can merge.</p>
     <div class="index-filters">
       <select id="audit-track" aria-label="Filter completed audits by track"><option value="">All tracks</option>{track_opts}</select>
       <select id="audit-verdict" aria-label="Filter completed audits by verdict">
@@ -2563,9 +2571,11 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     </div>
     <table id="audits-table" class="docket">
       <thead><tr><th style="width:136px;">Audit ID</th><th>Paper and finding</th></tr></thead>
-      <tbody>{"".join(audit_rows_html) if audit_rows_html else '<tr><td colspan="2">No published audits yet.</td></tr>'}</tbody>
+      <tbody>{"".join(home_audit_rows_html) if home_audit_rows_html else '<tr><td colspan="2">No published audits yet.</td></tr>'}</tbody>
     </table>
+    <p class="col-foot">Showing {len(home_audit_rows_html)} of {total_n:,} completed audits.</p>
     <div class="btn-row">
+      <a class="btn btn-sec" href="audits/index.html">Browse all {total_n:,} audits</a>
       <a class="btn btn-sec" href="data/audits.jsonl">Download audits.jsonl</a>
     </div>
   </section>
@@ -2661,6 +2671,57 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 """
     (docs_dir / "index.html").write_text(
         _base_html("Overview", "Overview", index_body, depth=0, extra_head=index_extra_head),
+        encoding="utf-8",
+        newline="\n",
+    )
+
+    # Full Completed Audits archive page (/audits/)
+    audits_archive_body = f"""
+<h1>Completed audits ({total_n:,})</h1>
+<p class="col-note">Every published audit verified by the base-branch Python kernel from canonical public sources, sorted newest first. Download machine-readable JSONL: <a href="../data/audits.jsonl">audits.jsonl</a>.</p>
+<div class="index-filters">
+  <select id="all-audit-track" aria-label="Filter completed audits by track"><option value="">All tracks</option>{all_track_opts}</select>
+  <select id="all-audit-verdict" aria-label="Filter completed audits by verdict">
+    <option value="">All verdicts</option>
+    <option value="FINDING_CONFIRMED">Discrepancy confirmed</option>
+    <option value="REPRODUCED_CLEAN">Clean control</option>
+  </select>
+  <input id="all-audit-search" type="search" placeholder="Search papers, journals, or verdict codes...">
+  <span id="all-audit-count" class="index-count"></span>
+</div>
+<table id="all-audits-table" class="docket">
+  <thead><tr><th style="width:136px;">Audit ID</th><th>Paper and finding</th></tr></thead>
+  <tbody>{"".join(all_audit_rows_html) if all_audit_rows_html else '<tr><td colspan="2">No published audits yet.</td></tr>'}</tbody>
+</table>
+<script>
+(function() {{
+  var tSel = document.getElementById('all-audit-track');
+  var vSel = document.getElementById('all-audit-verdict');
+  var qInp = document.getElementById('all-audit-search');
+  var cnt = document.getElementById('all-audit-count');
+  function applyAllAudits() {{
+    var t = tSel.value, v = vSel.value, q = (qInp.value || '').toLowerCase().trim();
+    var rows = document.querySelectorAll('#all-audits-table tbody tr[data-track]');
+    var shown = 0;
+    for (var i = 0; i < rows.length; i++) {{
+      var r = rows[i];
+      var hay = (r.textContent + ' ' + (r.getAttribute('data-codes') || '')).toLowerCase();
+      var ok = (!t || r.getAttribute('data-track') === t) && (!v || r.getAttribute('data-verdict') === v) && (!q || hay.indexOf(q) !== -1);
+      r.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    }}
+    cnt.textContent = shown + '/' + rows.length;
+  }}
+  tSel.addEventListener('change', applyAllAudits);
+  vSel.addEventListener('change', applyAllAudits);
+  qInp.addEventListener('input', applyAllAudits);
+  applyAllAudits();
+}})();
+</script>
+"""
+    (docs_dir / "audits").mkdir(parents=True, exist_ok=True)
+    (docs_dir / "audits" / "index.html").write_text(
+        _base_html("Completed Audits", "Completed Audits", audits_archive_body, depth=1, canonical_path="audits/"),
         encoding="utf-8",
         newline="\n",
     )
@@ -3489,6 +3550,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         (f"{PAGES_BASE_URL}/", latest_ymd),
         (f"{PAGES_BASE_URL}/about/", latest_ymd),
         (f"{PAGES_BASE_URL}/network/", latest_ymd),
+        (f"{PAGES_BASE_URL}/audits/", latest_ymd),
         (f"{PAGES_BASE_URL}/queue/", latest_ymd),
         (f"{PAGES_BASE_URL}/help/", latest_ymd),
         (f"{PAGES_BASE_URL}/donate/", latest_ymd),

@@ -318,6 +318,101 @@ class TestSiteAndActorRollups(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_homepage_caps_both_columns_at_25_and_renders_full_audits_page(self) -> None:
+        import re
+
+        tmp = Path(tempfile.mkdtemp(prefix="aca-homecap-test-"))
+        try:
+            (tmp / "catalog").mkdir(parents=True, exist_ok=True)
+            open_works = [
+                {
+                    "id": f"clin-open-{i:03d}",
+                    "track": "clinical-trials",
+                    "title": f"Open randomized trial {i}",
+                    "journal_name": "Open Clinical Journal",
+                    "pub_year": 2024,
+                    "cited_by_count": 50 + i,
+                    "pmcid": f"PMC900{i:03d}",
+                    "score": 80,
+                }
+                for i in range(30)
+            ]
+            (tmp / "catalog" / "works.json").write_text(
+                json.dumps({"works": open_works}) + "\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            for idx in range(30):
+                wid = f"clin-done-{idx:03d}"
+                ad = tmp / "audits" / wid
+                ad.mkdir(parents=True, exist_ok=True)
+                verdict = "FINDING_CONFIRMED" if idx % 2 == 0 else "REPRODUCED_CLEAN"
+                code = "DECISION_P_MISMATCH" if idx % 2 == 0 else "REPRODUCED_CLEAN"
+                work_meta = {
+                    "title": f"Completed audit paper {idx}",
+                    "doi": f"10.1000/done.{idx}",
+                    "pmcid": f"PMC800{idx:03d}",
+                    "journal_name": "Open Clinical Journal",
+                    "pub_year": 2024,
+                    "subfield": "Clinical Medicine",
+                    "authors": [{"name": "Jane Researcher", "orcid": "0000-0001-1111-1111"}],
+                    "institutions": [{"name": "Example Medical Center", "ror": "012345678"}],
+                    "editors": [],
+                }
+                (ad / "proof.json").write_text(
+                    json.dumps(
+                        {
+                            "work_id": wid,
+                            "track": "clinical-trials",
+                            "overall_verdict": verdict,
+                            "work_meta": work_meta,
+                            "checks": [{"id": "c1", "claimed_verdict": code}],
+                        }
+                    )
+                    + "\n",
+                    encoding="utf-8",
+                    newline="\n",
+                )
+                (ad / "manifest.json").write_text(
+                    json.dumps(
+                        {
+                            "work_id": wid,
+                            "track": "clinical-trials",
+                            "overall_verdict": verdict,
+                            "published_at_utc": f"2026-12-01T00:{idx:02d}:00Z",
+                            "work_meta": work_meta,
+                        }
+                    )
+                    + "\n",
+                    encoding="utf-8",
+                    newline="\n",
+                )
+
+            render_site(tmp, min_actor_papers=5)
+            home_html = (tmp / "docs" / "index.html").read_text(encoding="utf-8")
+            audits_page = (tmp / "docs" / "audits" / "index.html").read_text(encoding="utf-8")
+
+            m_left = re.search(r'<table id="audits-table"[^>]*>.*?<tbody>(.*?)</tbody>', home_html, re.S)
+            m_right = re.search(r'<table id="home-queue-table"[^>]*>.*?<tbody>(.*?)</tbody>', home_html, re.S)
+            m_all = re.search(r'<table id="all-audits-table"[^>]*>.*?<tbody>(.*?)</tbody>', audits_page, re.S)
+            self.assertIsNotNone(m_left)
+            self.assertIsNotNone(m_right)
+            self.assertIsNotNone(m_all)
+
+            left_rows = re.findall(r'<tr data-track="', m_left.group(1))
+            right_rows = re.findall(r'<tr data-work-id="', m_right.group(1))
+            all_rows = re.findall(r'<tr data-track="', m_all.group(1))
+            self.assertEqual(len(left_rows), 25)
+            self.assertEqual(len(right_rows), 25)
+            self.assertEqual(len(all_rows), 30)
+            self.assertIn("Showing 25 of 30 completed audits.", home_html)
+            self.assertIn("Showing 25 of 30 open papers with full text.", home_html)
+            self.assertIn('href="audits/index.html"', home_html)
+            self.assertIn('href="clin-done-029/index.html"', audits_page)
+            self.assertNotIn('href="audits/clin-done-029/index.html"', audits_page)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
 
 if __name__ == "__main__":
     unittest.main()
