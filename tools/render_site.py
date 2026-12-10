@@ -644,7 +644,7 @@ code {{ font: 12.5px var(--mono); background: transparent; padding: 0; }}
 .network-workspace {{ display: grid; grid-template-columns: minmax(0, 2.05fr) minmax(290px, 1fr); gap: 18px; align-items: stretch; margin: 12px 0 18px; }}
 .network-workspace.is-compact {{ grid-template-columns: minmax(0, 2.05fr) minmax(280px, 1fr); margin: 10px 0 0; }}
 .network-stage {{ position: relative; border: 1px solid #1b2a41; background: #070e1a; overflow: hidden; min-height: 560px; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.14); }}
-.network-workspace.is-compact .network-stage {{ min-height: 484px; height: 484px; }}
+.network-workspace.is-compact .network-stage {{ min-height: 516px; height: 516px; }}
 .network-stage canvas {{ display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }}
 .network-stage canvas:active {{ cursor: grabbing; }}
 .net-toolbar {{ position: absolute; top: 12px; right: 12px; display: flex; gap: 5px; z-index: 3; }}
@@ -663,7 +663,7 @@ code {{ font: 12.5px var(--mono); background: transparent; padding: 0; }}
 .net-swatch.sq-inst {{ border-radius: 2px; background: rgba(248, 113, 113, 0.24); border: 1.5px solid #f87171; }}
 .net-swatch.halo-dot {{ border-radius: 50%; background: rgba(239, 68, 68, 0.34); border: 1px solid rgba(248, 113, 113, 0.72); }}
 .network-inspector {{ border: 1px solid var(--rule); background: var(--paper-tint); padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; min-height: 440px; max-height: 560px; overflow-y: auto; }}
-.network-workspace.is-compact .network-inspector {{ max-height: 484px; }}
+.network-workspace.is-compact .network-inspector {{ max-height: 516px; }}
 .net-ins-eyebrow {{ font: 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 4px; }}
 .net-ins-eyebrow.is-finding {{ color: var(--crimson); }}
 .net-ins-eyebrow.is-clean {{ color: var(--forest); }}
@@ -3003,7 +3003,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 
     net_regions = net_graph.get("regions") or []
     active_regions = [r for r in net_regions if r.get("status") != "frontier"]
-    n_active_areas = len(active_regions) or len(tracks_list) or 9
+    n_active_areas = len(active_regions) or len(tracks_list) or 10
     n_frontier_areas = max(0, len(net_regions) - len(active_regions))
     if net_regions:
         def _reg_stat_html(reg: dict[str, Any]) -> str:
@@ -3701,7 +3701,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 </div>
 
 <h2>Open queue by research track</h2>
-<p>Currently {len(ranked_open_ft):,} open full-text works ({len(open_backlog):,} total cataloged) wait across {len(tracks_list) or 9} active tracks ({total_n:,} audits verified so far). Pick any track with low coverage to build balanced denominators.</p>
+<p>Currently {len(ranked_open_ft):,} open full-text works ({len(open_backlog):,} total cataloged) wait across {len(tracks_list) or 10} active tracks ({total_n:,} audits verified so far). Pick any track with low coverage to build balanced denominators.</p>
 <table>
   <thead><tr><th>Track ID</th><th>Research track</th><th>Verified audits</th><th>Open queue</th><th>Copy agent prompt</th></tr></thead>
   <tbody>{"".join(track_rows_html) if track_rows_html else '<tr><td colspan="5">No tracks configured.</td></tr>'}</tbody>
@@ -4551,7 +4551,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             "findings": finding_n,
             "clean": clean_n,
             "open_queue": len(open_backlog),
-            "active_tracks": len(active_regions) or len(tracks_list) or 9,
+            "active_tracks": len(active_regions) or len(tracks_list) or 10,
             "network_nodes": net_summary["total_nodes"],
             "discrepancy_centers": net_summary["discrepancy_centers"],
             "network_queued": net_summary["queued_articles"],
@@ -4576,7 +4576,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         image_alt="About Academic Audit methodology, scope, rebuttals, and open licensing",
     )
     about_body = f"""<h1>About Academic Audit</h1>
-<p class="lead-copy">Academic Audit publishes open, reproducible audits of published academic research. The archive currently spans {_num_word(len(tracks_list) or 9)} active research tracks and is built to expand across every discipline in academia. Every completed audit opens with a 1 to 5 line plain-English explanation of what was checked and what the findings mean, followed by the full source-anchored record.</p>
+<p class="lead-copy">Academic Audit publishes open, reproducible audits of published academic research. The archive currently spans {_num_word(len(tracks_list) or 10)} active research tracks and is built to expand across every discipline in academia. Every completed audit opens with a 1 to 5 line plain-English explanation of what was checked and what the findings mean, followed by the full source-anchored record.</p>
 
 <h2>What these audits test</h2>
 <p>Each audit runs deterministic Python checks directly against canonical public sources pinned by SHA-256 hash: NCBI PubMed Central JATS XML and Open Data S3 figures, open-access archival PDFs, ClinicalTrials.gov v2 JSON records, OpenAlex and Crossref metadata, CourtListener canonical caselaw opinions, pinned GitHub repository commits, and publicly deposited datasets. Automated verifiers test table margins and percentage conservation, discrete mean and standard deviation feasibility (GRIM, GRIMMER, and SPRITE MILP), analytical test-statistic and p-value agreement, regression confidence-interval algebra, synthetic dispersion and cloned summary tuples, deposited spreadsheet XML and correlation-matrix consistency, calibrated plot geometry and bar-length ratios, within-paper and cross-paper figure or sub-panel duplication, paper-versus-code configuration and logic mismatches, clinical trial endpoint changes, preprint-to-published version drift, retracted-citation and citation-to-claim accuracy, text and Bluebook footnote overlap, judicial quotation fidelity, and documented competing-interest omissions.</p>

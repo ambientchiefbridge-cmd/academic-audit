@@ -100,10 +100,6 @@ SUBJECT_LATENT_LAYOUT: dict[str, dict[str, Any]] = {
         "rx": 0.20,
         "ry": 0.20,
     },
-}
-
-# Upcoming academic disciplines shown as open expansion frontiers on the full atlas
-FRONTIER_SUBJECT_LAYOUT: dict[str, dict[str, Any]] = {
     "education-policy": {
         "label": "Education & Public Policy",
         "short_label": "EDUCATION & POLICY",
@@ -112,6 +108,10 @@ FRONTIER_SUBJECT_LAYOUT: dict[str, dict[str, Any]] = {
         "rx": 0.19,
         "ry": 0.18,
     },
+}
+
+# Upcoming academic disciplines shown as open expansion frontiers on the full atlas
+FRONTIER_SUBJECT_LAYOUT: dict[str, dict[str, Any]] = {
     "chemistry-materials": {
         "label": "Chemistry & Materials",
         "short_label": "CHEMISTRY & MAT.",

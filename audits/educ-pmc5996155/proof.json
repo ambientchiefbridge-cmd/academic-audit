@@ -1,0 +1,231 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "educ-pmc5996155",
+  "track": "education-policy",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This audit checked reported correlations, confidence intervals, heterogeneity tests, and study counts in the 2018 meta-analysis of implicit theories of intelligence and academic achievement.\nFor self-reported grades, one Results passage reports r = -0.10 with a 95% confidence interval of [-0.03, 0.05], placing the point estimate outside its own interval (later reported as [-0.25, 0.05]).\nResults also report 46 included studies (39 journal articles, 6 dissertations, 1 proceedings), whereas Table 1 and the starred reference list contain 45 studies (38 articles).\nFour additional checks on overall z, Q heterogeneity, and gender meta-regression reproduced cleanly.",
+  "affects": [
+    "Results: Self-reported grades 95% CI (sec s7)",
+    "Table 1 & Results: Study count and publication-type margins (Table 1, sec s7)",
+    "Results: High school general assessment CI and Discussion sign reversal (sec s7, sec s8)"
+  ],
+  "work_meta": {
+    "title": "Implicit Theories of Intelligence and Academic Achievement: A Meta-Analytic Review",
+    "doi": "10.3389/fpsyg.2018.00829",
+    "pmcid": "PMC5996155",
+    "openalex_id": "",
+    "pub_year": 2018,
+    "journal_name": "Frontiers in psychology",
+    "journal_issn": "1664-1078",
+    "subfield": "Educational Psychology & Learning Sciences",
+    "stratum": "community_added",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Costa A",
+        "orcid": "0000-0001-5225-3059",
+        "position": "first",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Faculty of Psychology and Education Sciences, University of Porto, Porto, Portugal.",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Faria L",
+        "orcid": "0000-0002-3225-6233",
+        "position": "last",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Faculty of Psychology and Education Sciences, University of Porto, Porto, Portugal.",
+            "ror": null
+          }
+        ]
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Faculty of Psychology and Education Sciences, University of Porto, Porto, Portugal.",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Fundação para a Ciência e a Tecnologia"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2018-01-01",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "check_1_self_report_ci_impossibility",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REGRESSION_CI_STAT_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc5996155",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "assessment ( r = 0.06; 95% CI = 0.01, 0.10; p < 0.001), but showed no significant relation with self-reported grades ( r = -0.10; 95% CI = -0.03, 0.05; p = 0.190). Additionally, incremental and entity perspectives",
+        "xpath": ".//sec[@id='s7']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5996155",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "were not associated with students' self-reported achievement ( k = 5, r = -0.10, 95% CI = -0.25, 0.05; p = 0.190). For publication bias analysis, the inspection of the funnel plot (cf. Figure",
+          "xpath": ".//sec[@id='s7']"
+        }
+      ],
+      "params": {
+        "beta": -0.10,
+        "ci_low": -0.03,
+        "ci_high": 0.05,
+        "reported_p": 0.190
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "methods_quote": "Considering that the studies in the meta-analysis come from different populations, we used random-effects models and the methods suggested by Hedges et al. (Cooper et al., 2009 ). The test of possible moderator's effects was decided"
+      },
+      "counterfactual_summary": "In Results paragraph 6, the correlation for self-reported grades (r = -0.10) falls 0.07 units outside its own 95% CI [-0.03, 0.05]; four paragraphs later, the identical k = 5 incremental analysis reports 95% CI [-0.25, 0.05] (p = 0.190), indicating -0.25 was mistranscribed as -0.03."
+    },
+    {
+      "id": "check_2_table1_study_count_margin",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc5996155",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "study. Study characteristics Characteristics of included studies are summarized in Table 1 . The final sample consisted of 46 studies ( N = 412,022) reported in journal articles ( k = 39), dissertations ( k = 6), and proceedings",
+        "xpath": ".//sec[@id='s7']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5996155",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1 Studies included in the meta-analysis. Author (Year) Sample (N) Mean age ( SD ) TOI measure TOI factors General or specific-domain",
+          "xpath": ".//table-wrap[@id='T1']"
+        },
+        {
+          "source_id": "pmc_pmc5996155",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "* denotes study included in this meta-analysis. Funding. This research was supported by the Portuguese Science Foundation (Postdoctoral Grant",
+          "xpath": ".//fn-group"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            38,
+            6,
+            1
+          ]
+        ],
+        "reported_row_totals": [
+          46
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "No <table-wrap-foot> element appears on Table 1; the sole bibliography inclusion footnote reads: '* denotes study included in this meta-analysis.', matching 45 starred references and 45 Table 1 rows (38 articles, 6 dissertations, 1 proceedings)."
+      },
+      "counterfactual_summary": "Table 1 enumerates 45 studies (38 articles, 6 dissertations, 1 proceedings) and the bibliography stars 45 studies, whereas Results claims 46 studies (39 articles, 6 dissertations, 1 proceedings); either 1 journal article is omitted from Table 1 and the starred bibliography or 46 (39 articles) should be 45 (38 articles)."
+    },
+    {
+      "id": "check_3_self_report_para10_clean",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5996155",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "were not associated with students' self-reported achievement ( k = 5, r = -0.10, 95% CI = -0.25, 0.05; p = 0.190). For publication bias analysis, the inspection of the funnel plot (cf. Figure",
+        "xpath": ".//sec[@id='s7']"
+      },
+      "params": {
+        "beta": -0.10,
+        "ci_low": -0.25,
+        "ci_high": 0.05,
+        "reported_p": 0.190
+      },
+      "falsification_checks": {
+        "methods_quote": "Considering that the studies in the meta-analysis come from different populations, we used random-effects models and the methods suggested by Hedges et al. (Cooper et al., 2009 ). The test of possible moderator's effects was decided"
+      },
+      "counterfactual_summary": "In Results paragraph 10, r = -0.10 is centered inside 95% CI [-0.25, 0.05] (Fisher-z midpoint -0.102, implied two-tailed p = 0.198 vs reported p = 0.190)."
+    },
+    {
+      "id": "check_4_overall_z_test_clean",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5996155",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "sizes) was significantly positive, r = 0.07, 95% confidence interval (CI) [0.04, 0.11], z = 4.19, p < 0.001, Q W (93) = 6900.52, pQ W < 0.001, indicating that ITI are, in general, positively",
+        "xpath": ".//sec[@id='s7']"
+      },
+      "params": {
+        "test_type": "z",
+        "stat": 4.19,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "p_decimals": 3,
+        "tails": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "Considering that the studies in the meta-analysis come from different populations, we used random-effects models and the methods suggested by Hedges et al. (Cooper et al., 2009 ). The test of possible moderator's effects was decided"
+      },
+      "counterfactual_summary": "Overall weighted effect size z = 4.19 corresponds to exact two-tailed p = 0.000028, consistent with reported p < 0.001."
+    },
+    {
+      "id": "check_5_qbet_general_assessment_clean",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5996155",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "general grade assessment [ k = 10, r = -0.10, 95% CI = -0.21, 0.02; p = 0.118; Q BET (1) = 9.55, p = 0.002]. Concerning possible publication bias in the results of the general assessment",
+        "xpath": ".//sec[@id='s7']"
+      },
+      "params": {
+        "test_type": "chi2",
+        "stat": 9.55,
+        "df1": 1,
+        "reported_p": 0.002,
+        "p_operator": "=",
+        "p_decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "test, which explored variance in effect sizes between different samples' characteristics. To assess study heterogeneity, Q statistics were examined, evaluating their statistical significance at a value of 0.05. When the homogeneity test was"
+      },
+      "counterfactual_summary": "Homogeneity comparison Q_BET(1) = 9.55 yields exact chi-square p = 0.001999, matching reported p = 0.002."
+    },
+    {
+      "id": "check_6_gender_metareg_clean",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5996155",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "reported the proportion of gender. The meta-regression analysis ( Q T [1, k = 91] = 0.30, p = 0.581) showed that gender did not moderate the link between ITI and academic achievement, and thus,",
+        "xpath": ".//sec[@id='s7']"
+      },
+      "params": {
+        "test_type": "chi2",
+        "stat": 0.30,
+        "df1": 1,
+        "reported_p": 0.581,
+        "p_operator": "=",
+        "p_decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "moderator analyses were implemented to test whether the groups were significantly different. We conducted post-hoc moderator analyses, examining the potential effects that reported gender (i.e., percent male of sample), educational"
+      },
+      "counterfactual_summary": "Gender meta-regression Q_T(1) = 0.30 yields chi-square p = 0.58388 (within rounding tolerance of unrounded Q = 0.3046 for p = 0.581)."
+    }
+  ]
+}

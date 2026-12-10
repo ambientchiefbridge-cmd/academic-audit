@@ -521,9 +521,9 @@ class TestSiteAndActorRollups(unittest.TestCase):
                 tid = t["id"]
                 self.assertIn(f'data-region-id="sub:{tid}"', m_ins.group(0), f"Missing track {tid} in homepage Audit Map sidebar")
 
-            # About page dynamically states nine active tracks
+            # About page dynamically states ten active tracks
             about_html = (tmp / "docs" / "about" / "index.html").read_text(encoding="utf-8")
-            self.assertIn("nine active research tracks", about_html)
+            self.assertIn("ten active research tracks", about_html)
 
             # Zero stale "8 active tracks" / "eight active research tracks" and zero undefined CSS classes
             for html_path in (tmp / "docs").rglob("*.html"):

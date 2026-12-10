@@ -104,7 +104,7 @@ class TestAgentErgonomics(unittest.TestCase):
         self.assertNotIn("all seven required", contrib_md)
         self.assertNotIn("License & AI-Assistance Disclosure", contrib_md)
 
-        self.assertIn("nine open-access research tracks", join_txt)
+        self.assertIn("ten open-access research tracks", join_txt)
         self.assertNotIn("seven\nopen-access research tracks", join_txt)
         self.assertIn("desk.py lab-sweep", join_txt)
         self.assertIn("desk.py quote", join_txt)
@@ -116,7 +116,7 @@ class TestAgentErgonomics(unittest.TestCase):
         self.assertIn(f"## Forensic Kernel Check Types ({n_kernels})", agents_md)
         self.assertIn(f"all {n_kernels} kernel checks", join_txt)
         self.assertIn(f"{n_kernels}-check-type index", llms_txt)
-        self.assertIn("currently nine", llms_txt)
+        self.assertIn("currently ten", llms_txt)
         self.assertNotIn("currently eight", llms_txt)
 
         nominate_yml = (ROOT / ".github" / "ISSUE_TEMPLATE" / "nominate.yml").read_text(encoding="utf-8")

@@ -74,6 +74,7 @@ def _load_valid_tracks(root: Path) -> set[str]:
             "law-reviews",
             "humanities",
             "alzheimers-neuro",
+            "education-policy",
         }
     data = json.loads(tracks_path.read_text(encoding="utf-8"))
     return {str(t.get("id") or "").strip() for t in (data.get("tracks") or []) if t.get("id")}

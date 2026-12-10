@@ -1,6 +1,6 @@
 # Academic audit
 
-Crowdsourced computational audits of open-access academic research. The archive starts with nine active tracks (clinical trials, Alzheimer's and neurodegeneration, psychology and behavioral experiments, preclinical and molecular biology, machine learning and computational biology, nutrition and observational epidemiology, applied economics, humanities, and >10-year-old historical US law reviews) and is built to expand across every field of academia.
+Crowdsourced computational audits of open-access academic research. The archive starts with ten active tracks (clinical trials, Alzheimer's and neurodegeneration, education and public policy, psychology and behavioral experiments, preclinical and molecular biology, machine learning and computational biology, nutrition and observational epidemiology, applied economics, humanities, and >10-year-old historical US law reviews) and is built to expand across every field of academia.
 
 <p align="center">
   <a href="https://academicaudit.site/help/">

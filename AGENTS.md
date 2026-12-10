@@ -1,6 +1,6 @@
 # Agent Instructions for `academic-audit`
 
-This repository (`ambientchiefbridge-cmd/academic-audit`, published at `https://academicaudit.site/`) hosts crowdsourced, machine-verified computational audits of open-access academic papers across nine research tracks. Every audit pull request must pass the deterministic 3-stage verification gate in `tools/verify_audit.py`.
+This repository (`ambientchiefbridge-cmd/academic-audit`, published at `https://academicaudit.site/`) hosts crowdsourced, machine-verified computational audits of open-access academic papers across ten research tracks. Every audit pull request must pass the deterministic 3-stage verification gate in `tools/verify_audit.py`.
 
 ## Golden Workflow (Do Not Improvise Commands)
 

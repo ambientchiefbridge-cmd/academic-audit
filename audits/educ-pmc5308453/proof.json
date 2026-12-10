@@ -1,0 +1,469 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "educ-pmc5308453",
+  "track": "education-policy",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This audit checked test statistics, correlations, indirect-effect confidence intervals, and summary tables in Hamilton et al. (2016).\nIn Table 5, a control-group indirect effect of .02 (p = .359) has a printed 95% confidence interval of [.03, .07], placing the estimate outside its own interval.\nIn the ANCOVA controlling for socioeconomic status, F(3, 184) = 3.61 gives exact p = .0144 rather than the printed p < .001, and a Table 4 control correlation of .31 (n = 72) gives p = .0081 rather than p < .001.\nSeven other checks across group ANOVAs, structural model fit, gender counts, vocabulary means, and correlation matrices reproduced cleanly.",
+  "affects": [
+    "Table 5 (Indirect Effects: Control group path Storybook exposure -> phoneme awareness -> word-level literacy -> reading comprehension)",
+    "Results (Home literacy environment ANCOVA: F(3, 184) = 3.61, p < .001)",
+    "Table 4 (Zero-order correlations: Control group SES vs. Oral language r = .31***)"
+  ],
+  "work_meta": {
+    "title": "The Home Literacy Environment as a Predictor of the Early Literacy Development of Children at Family-Risk of Dyslexia",
+    "doi": "10.1080/10888438.2016.1213266",
+    "pmcid": "PMC5308453",
+    "openalex_id": "",
+    "pub_year": 2016,
+    "journal_name": "Scientific studies of reading : the official journal of the Society for the Scientific Study of Reading",
+    "journal_issn": "1532-799X",
+    "subfield": "Early Literacy, Math & Achievement",
+    "stratum": "community_added",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Hamilton LG",
+        "orcid": "0000-0003-0526-8252",
+        "position": "first",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "York St John University.",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Hayiou-Thomas ME",
+        "orcid": "0000-0003-1163-2671",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of York.",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Hulme C",
+        "orcid": "0000-0001-9499-5958",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University College London.",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Snowling MJ",
+        "orcid": null,
+        "position": "last",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Oxford.",
+            "ror": null
+          }
+        ]
+      }
+    ],
+    "institutions": [
+      {
+        "name": "York St John University.",
+        "ror": null
+      },
+      {
+        "name": "University of York.",
+        "ror": null
+      },
+      {
+        "name": "University College London.",
+        "ror": null
+      },
+      {
+        "name": "University of Oxford.",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Wellcome Trust"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2016-09-01",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_reg_table5_ci_containment",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REGRESSION_CI_STAT_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc5308453",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T0005']",
+        "verbatim_quote": "oral language → reading comprehension .07 (.02) [.03, .12] .004 .07 (.02) [.03, .12] .004 Storybook exposure → phoneme awareness → word-level literacy → reading comprehension .02 (.02) [.03, .07] .359 .04 (.02) [.02, .08] .013 Storybook exposure → emergent decoding",
+        "anchored_numbers": [
+          "02",
+          "03",
+          "07",
+          "359"
+        ]
+      },
+      "params": {
+        "beta": 0.02,
+        "se": 0.02,
+        "ci_low": 0.03,
+        "ci_high": 0.07,
+        "reported_p": 0.359,
+        "df_resid": 70
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "methods_quote": "for all outcome variables included in the model are presented in the appendix, Table A2 ). Indirect effects from SES and the HLE via precursor skills to literacy outcomes were assessed, using bias-corrected bootstrapped"
+      },
+      "counterfactual_summary": "The Table 5 control-group indirect effect estimate (0.02, SE = 0.02, p = 0.359) lies strictly below the printed 95% confidence interval [0.03, 0.07]; normal-theory bounds at df = 70 give [-0.0199, 0.0599], crossing zero consistent with p = 0.359, indicating a missing minus sign on -0.03 (compare sibling path [-0.03, 0.09], p = 0.353)."
+    },
+    {
+      "id": "chk_nhst_ancova_storybook",
+      "check_type": "nhst",
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "source_locator": {
+        "source_id": "pmc_pmc5308453",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='S0003']",
+        "verbatim_quote": "status on children’s storybook exposure was attenuated but still statistically significant, F (3, 184) = 3.61, p < .001, ω 2 = .02. (A similar pattern of results was observed in relation to parent-reported",
+        "anchored_numbers": [
+          "3",
+          "184",
+          "3.61"
+        ]
+      },
+      "params": {
+        "test_type": "f",
+        "stat": 3.61,
+        "df1": 3.0,
+        "df2": 184.0,
+        "tails": 2,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "the effect of specific caregiver and child characteristics on the HLE variables, two sets of one-way independent-samples analyses of variance were run on the storybook exposure and parental literacy instruction composite variables.",
+        "tailedness_verified": true
+      },
+      "counterfactual_summary": "Exact upper-tail F(3, 184) = 3.61 yields p = 0.014415 (0.01432 to 0.01451 across rounded F in [3.605, 3.615]), 14.4 times higher than p < .001; under df1 = 2 for the 3-group factor, p = 0.028985, while reaching p <= 0.001 at df = (3, 184) requires F >= 5.6531 (partial omega-squared >= 0.075 vs. printed omega-squared = .02)."
+    },
+    {
+      "id": "chk_nhst_table4_corr_ses_ol",
+      "check_type": "nhst",
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "source_locator": {
+        "source_id": "pmc_pmc5308453",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T0004']",
+        "verbatim_quote": "Table 4. Zero-order correlations between composite SES, HLE, and child skill variables. 1. 2. 3. 4. 5. 6. 7. 8. 1. SES .38*** -.17 .31*** -.14 .05",
+        "anchored_numbers": [
+          "31"
+        ]
+      },
+      "params": {
+        "test_type": "r",
+        "stat": 0.31,
+        "df1": 70.0,
+        "tails": 2,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "Results There was not more than 5% missing data for any variable. Raw data are presented in tables of descriptive statistics; to form composite",
+        "tailedness_verified": true
+      },
+      "counterfactual_summary": "For control group n = 72 (df = 70), Pearson r = 0.31 yields two-sided t(70) = 2.728 and p = 0.008051 (0.00706 to 0.00916 across rounded r in [0.305, 0.315]), consistent with ** (p < .01) rather than *** (p < .001); reaching p < .001 at n = 72 requires r >= 0.3797, whereas r = 0.31 gives p < .001 only at n >= 109."
+    },
+    {
+      "id": "chk_nhst_anova1_caregiver",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5308453",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='S0003']",
+        "verbatim_quote": "at-risk/caregiver not dyslexic: M = .07, SD = .89; at-risk/caregiver dyslexic: M = -.57, SD = .72; F (2, 185) = 17.84, p < .001, representing a large effect size (ω 2 = .15). When family SES was controlled in",
+        "anchored_numbers": [
+          "2",
+          "185",
+          "17.84"
+        ]
+      },
+      "params": {
+        "test_type": "f",
+        "stat": 17.84,
+        "df1": 2.0,
+        "df2": 185.0,
+        "tails": 2,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "falsification_checks": {
+        "methods_quote": "the effect of specific caregiver and child characteristics on the HLE variables, two sets of one-way independent-samples analyses of variance were run on the storybook exposure and parental literacy instruction composite variables."
+      },
+      "counterfactual_summary": "Unadjusted one-way ANOVA F(2, 185) = 17.84 yields exact p = 8.2e-08, fully consistent with printed p < .001."
+    },
+    {
+      "id": "chk_nhst_anova2_language",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5308453",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='S0003']",
+        "verbatim_quote": "significantly higher than in the family-risk/language impairment group ( M = -.58, SD = .63), F (2, 185) = 12.68, p < .001, representing a medium effect size (ω 2 = .11). When family SES was controlled,",
+        "anchored_numbers": [
+          "2",
+          "185",
+          "12.68"
+        ]
+      },
+      "params": {
+        "test_type": "f",
+        "stat": 12.68,
+        "df1": 2.0,
+        "df2": 185.0,
+        "tails": 2,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "falsification_checks": {
+        "methods_quote": "the effect of specific caregiver and child characteristics on the HLE variables, two sets of one-way independent-samples analyses of variance were run on the storybook exposure and parental literacy instruction composite variables."
+      },
+      "counterfactual_summary": "Unadjusted one-way ANOVA F(2, 185) = 12.68 yields exact p = 6.91e-06, matching printed p < .001."
+    },
+    {
+      "id": "chk_nhst_sem_fit",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5308453",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='S0003']",
+        "verbatim_quote": "control group outside brackets; coefficients for family-risk group inside brackets). χ 2 (38) = 48.24, p = .123; root mean square error of approximation = .054, 90% confidence intervals [.00, .10], comparative",
+        "anchored_numbers": [
+          "48.24",
+          "123"
+        ]
+      },
+      "params": {
+        "test_type": "chi2",
+        "stat": 48.24,
+        "df1": 38.0,
+        "reported_p": 0.123,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "falsification_checks": {
+        "methods_quote": "estimated for the two groups. The resulting model provides a good fit to the data. Figure 2. Two-group longitudinal path model predicting word-level literacy and reading comprehension. Note . Dashed line represents nonsignificant pathway; dotted line"
+      },
+      "counterfactual_summary": "Multi-group path model chi2(38) = 48.24 yields exact p = 0.123414, matching printed p = .123 within 3-decimal rounding."
+    },
+    {
+      "id": "chk_contingency_table1_gender",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5308453",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T0001']",
+        "verbatim_quote": "Family-Risk Group Difference Cohen’s d N 188 72 116 Gender (% boys) 56% 50% 60% χ 2 (1) = 1.93 Age at T2 56.54 (3.78) 55.78 (3.46) 57.01 (3.91) t (186) = 2.20* .33 Age at T3 68.29 (3.45)",
+        "anchored_numbers": [
+          "188",
+          "72",
+          "116",
+          "56",
+          "50",
+          "60",
+          "1.93"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            36,
+            36
+          ],
+          [
+            70,
+            46
+          ]
+        ],
+        "reported_row_totals": [
+          72,
+          116
+        ],
+        "reported_percentages": [
+          {
+            "count": 36,
+            "denominator": 72,
+            "reported_pct": 50,
+            "decimals": 0
+          },
+          {
+            "count": 70,
+            "denominator": 116,
+            "reported_pct": 60,
+            "decimals": 0
+          },
+          {
+            "count": 106,
+            "denominator": 188,
+            "reported_pct": 56,
+            "decimals": 0
+          }
+        ],
+        "reported_p": 0.164,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "alpha": 0.05,
+        "stated_subject_n": 188
+      },
+      "falsification_checks": {
+        "methods_quote": "avoid duplicating family-level data. Data on the HLE were unavailable for two children. The final sample consisted of 188 children (72 control, 116 family-risk). Attrition was low; two children from the family-risk group"
+      },
+      "counterfactual_summary": "Integer gender counts of 36/72 boys (50.0%) in control and 70/116 boys (60.3%) in family-risk yield 106/188 total boys (56.4%) and uncorrected chi2(1) = 1.9332 (p = 0.1644), matching Table 1."
+    },
+    {
+      "id": "chk_grim_table3_vocab",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5308453",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T0003']",
+        "verbatim_quote": "Cronbach’s α M (SD) Min Max Skewness Kurtosis M (SD) Min Max Skewness Kurtosis t Cohen’s d Age 5 Expressive vocabulary a .84 31.88 (5.95) 20 47 .20 -.54 25.78 (10.05) 2 46 -.50 -.14 5.25*** .75 Sentence structure",
+        "anchored_numbers": [
+          "31.88",
+          "20",
+          "47"
+        ]
+      },
+      "params": {
+        "n": 72,
+        "reported_mean": "31.88",
+        "decimals": 2,
+        "items_per_score": 1,
+        "scale_min": 20,
+        "scale_max": 47
+      },
+      "falsification_checks": {
+        "methods_quote": "from the Clinical Evaluation of Language Fundamentals (Semel, Wiig, & Secord, 2006 ). For Expressive Vocabulary, children are asked to name pictures of objects and actions (e.g., drawing, telescope; maximum"
+      },
+      "counterfactual_summary": "Table 3 control-group Expressive Vocabulary mean 31.88 at n = 72 corresponds to exact integer raw-score sum 2295 (2295 / 72 = 31.875)."
+    },
+    {
+      "id": "chk_corr_table4_control_psd",
+      "check_type": "correlation_matrix_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5308453",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T0004']",
+        "verbatim_quote": "Table 4. Zero-order correlations between composite SES, HLE, and child skill variables. 1. 2. 3. 4. 5. 6. 7. 8. 1. SES .38*** -.17 .31*** -.14 .05",
+        "anchored_numbers": [
+          "38",
+          "17",
+          "31"
+        ]
+      },
+      "params": {
+        "mode": "psd_feasibility",
+        "decimals": 2,
+        "labels": [
+          "SES",
+          "Storybook exposure",
+          "Literacy instruction",
+          "Oral language",
+          "Phoneme awareness",
+          "Emergent decoding",
+          "Word-level literacy",
+          "Reading comprehension"
+        ],
+        "corr_matrix": [
+          [1.0, 0.38, -0.17, 0.31, -0.14, 0.05, 0.2, 0.21],
+          [0.38, 1.0, -0.15, 0.28, 0.06, 0.22, 0.2, 0.27],
+          [-0.17, -0.15, 1.0, -0.03, 0.29, 0.06, 0.09, 0.08],
+          [0.31, 0.28, -0.03, 1.0, 0.13, 0.23, 0.21, 0.43],
+          [-0.14, 0.06, 0.29, 0.13, 1.0, 0.63, 0.58, 0.54],
+          [0.05, 0.22, 0.06, 0.23, 0.63, 1.0, 0.75, 0.6],
+          [0.2, 0.2, 0.09, 0.21, 0.58, 0.75, 1.0, 0.73],
+          [0.21, 0.27, 0.08, 0.43, 0.54, 0.6, 0.73, 1.0]
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Results There was not more than 5% missing data for any variable. Raw data are presented in tables of descriptive statistics; to form composite"
+      },
+      "counterfactual_summary": "The Table 4 control-group 8x8 correlation matrix is strictly positive definite with minimum eigenvalue 0.1747."
+    },
+    {
+      "id": "chk_corr_table4_fr_psd",
+      "check_type": "correlation_matrix_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5308453",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T0004']",
+        "verbatim_quote": "Table 4. Zero-order correlations between composite SES, HLE, and child skill variables. 1. 2. 3. 4. 5. 6. 7. 8. 1. SES .38*** -.17 .31*** -.14 .05",
+        "anchored_numbers": [
+          "38",
+          "17",
+          "31"
+        ]
+      },
+      "params": {
+        "mode": "psd_feasibility",
+        "decimals": 2,
+        "labels": [
+          "SES",
+          "Storybook exposure",
+          "Literacy instruction",
+          "Oral language",
+          "Phoneme awareness",
+          "Emergent decoding",
+          "Word-level literacy",
+          "Reading comprehension"
+        ],
+        "corr_matrix": [
+          [1.0, 0.48, -0.01, 0.28, 0.26, 0.25, 0.24, 0.31],
+          [0.48, 1.0, -0.21, 0.36, 0.25, 0.16, 0.24, 0.41],
+          [-0.01, -0.21, 1.0, 0.02, 0.09, 0.19, 0.15, 0.12],
+          [0.28, 0.36, 0.02, 1.0, 0.37, 0.45, 0.42, 0.61],
+          [0.26, 0.25, 0.09, 0.37, 1.0, 0.69, 0.74, 0.6],
+          [0.25, 0.16, 0.19, 0.45, 0.69, 1.0, 0.88, 0.8],
+          [0.24, 0.24, 0.15, 0.42, 0.74, 0.88, 1.0, 0.86],
+          [0.31, 0.41, 0.12, 0.61, 0.6, 0.8, 0.86, 1.0]
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Results There was not more than 5% missing data for any variable. Raw data are presented in tables of descriptive statistics; to form composite"
+      },
+      "counterfactual_summary": "The Table 4 family-risk 8x8 correlation matrix is strictly positive definite with minimum eigenvalue 0.0752."
+    }
+  ]
+}

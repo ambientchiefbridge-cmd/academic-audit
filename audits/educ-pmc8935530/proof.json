@@ -1,0 +1,297 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "educ-pmc8935530",
+  "track": "education-policy",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "We ran seven deterministic checks on the meta-analytic correlation matrices, relative weight regression models, and confidence intervals reported in this Review of Educational Research article. The three-by-three need-satisfaction correlation matrix and all four-by-four motivation submatrices are strictly positive definite. Closed-form regression reconstructions reproduce every explained-variance figure in the relative weight table from the published correlations, and reported confidence intervals match standard errors. All audited tabular mathematics reproduced cleanly with zero arithmetic discrepancies.",
+  "affects": [
+    "Table 1",
+    "Table 2",
+    "Table 3",
+    "Table 4"
+  ],
+  "work_meta": {
+    "title": "Pathways to Student Motivation: A Meta-Analysis of Antecedents of Autonomous and Controlled Motivations",
+    "doi": "10.3102/00346543211042426",
+    "pmcid": "PMC8935530",
+    "openalex_id": "",
+    "pub_year": 2022,
+    "journal_name": "Review of educational research",
+    "journal_issn": "0034-6543",
+    "subfield": "Educational Psychology & Learning Sciences",
+    "stratum": "community_added",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Bureau JS",
+        "orcid": "0000-0001-7105-2500",
+        "position": "first",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Université Laval.",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Howard JL",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Monash University.",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Chong JXY",
+        "orcid": "0000-0002-3840-0566",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Curtin University.",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Guay F",
+        "orcid": "0000-0002-5207-3303",
+        "position": "last",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Université Laval.",
+            "ror": null
+          }
+        ]
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Université Laval.",
+        "ror": null
+      },
+      {
+        "name": "Monash University.",
+        "ror": null
+      },
+      {
+        "name": "Curtin University.",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Social Sciences and Humanities Research Council of Canada",
+      "Fonds de Recherche du Québec-Société et Culture"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2022-02-01",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "table2_needs_psd",
+      "check_type": "correlation_matrix_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8935530",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Table 2 Correlations between basic psychological needs Autonomy Competence Relatedness Autonomy — 58 55 Competence .768 — 56 Relatedness .648 .638",
+        "xpath": ".//table-wrap[@id='table2-00346543211042426']"
+      },
+      "params": {
+        "mode": "psd_feasibility",
+        "corr_matrix": [
+          [1.0, 0.768, 0.648],
+          [0.768, 1.0, 0.638],
+          [0.648, 0.638, 1.0]
+        ],
+        "decimals": 3,
+        "labels": ["Autonomy", "Competence", "Relatedness"]
+      },
+      "counterfactual_summary": "The 3x3 meta-analytic correlation matrix of basic psychological needs in Table 2 has eigenvalues [0.231783, 0.397117, 2.371101] and is strictly positive definite without rounding perturbation.",
+      "falsification_checks": {
+        "methods_quote": "Meta-analytic calculations were conducted using the “robumeta” package within the R software ( Fisher & Tipton, 2015 ), and random-effects models"
+      }
+    },
+    {
+      "id": "table3_amotivation_ols",
+      "check_type": "correlation_matrix_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8935530",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Amotivation .15 30.34 46.90 22.77 External .004 62.43 14.27 23.30 Introjected .06 35.16 35.58 29.27 Identified .30 29.96 44.38 25.66 Intrinsic .38 39.30 42.33 18.38 Average (weighted by R2) 34.49 43.21 22.31",
+        "xpath": ".//table-wrap[@id='table3-00346543211042426']"
+      },
+      "params": {
+        "mode": "ols_reconstruction",
+        "r_xx": [
+          [1.0, 0.768, 0.648],
+          [0.768, 1.0, 0.638],
+          [0.648, 0.638, 1.0]
+        ],
+        "r_xy": [-0.34, -0.38, -0.30],
+        "n": 13439,
+        "reported_r2": 0.15,
+        "corr_decimals": 2,
+        "r2_decimals": 2,
+        "predictor_labels": ["Autonomy", "Competence", "Relatedness"]
+      },
+      "counterfactual_summary": "Closed-form OLS reconstruction for amotivation from Table 2 and Table 1 yields R^2 = 0.1529 and a positive-definite 4x4 matrix (min eigenvalue 0.2305), matching Table 3 reported R^2 = .15 within two-decimal rounding.",
+      "falsification_checks": {
+        "methods_quote": "Relative weight analysis (RWA) was conducted with the R software package ( Tonidandel & LeBreton, 2015 ). Using meta-analytic associations"
+      }
+    },
+    {
+      "id": "table3_external_ols",
+      "check_type": "correlation_matrix_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8935530",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Amotivation .15 30.34 46.90 22.77 External .004 62.43 14.27 23.30 Introjected .06 35.16 35.58 29.27 Identified .30 29.96 44.38 25.66 Intrinsic .38 39.30 42.33 18.38 Average (weighted by R2) 34.49 43.21 22.31",
+        "xpath": ".//table-wrap[@id='table3-00346543211042426']"
+      },
+      "params": {
+        "mode": "ols_reconstruction",
+        "r_xx": [
+          [1.0, 0.768, 0.648],
+          [0.768, 1.0, 0.638],
+          [0.648, 0.638, 1.0]
+        ],
+        "r_xy": [-0.04, -0.01, 0.01],
+        "n": 18842,
+        "reported_r2": 0.004,
+        "corr_decimals": 2,
+        "r2_decimals": 3,
+        "predictor_labels": ["Autonomy", "Competence", "Relatedness"]
+      },
+      "counterfactual_summary": "Closed-form OLS reconstruction for external regulation from Table 2 and Table 1 yields R^2 = 0.0042 and a positive-definite 4x4 matrix (min eigenvalue 0.2311), matching Table 3 reported R^2 = .004 within three-decimal rounding.",
+      "falsification_checks": {
+        "methods_quote": "Relative weight analysis (RWA) was conducted with the R software package ( Tonidandel & LeBreton, 2015 ). Using meta-analytic associations"
+      }
+    },
+    {
+      "id": "table3_introjected_ols",
+      "check_type": "correlation_matrix_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8935530",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Amotivation .15 30.34 46.90 22.77 External .004 62.43 14.27 23.30 Introjected .06 35.16 35.58 29.27 Identified .30 29.96 44.38 25.66 Intrinsic .38 39.30 42.33 18.38 Average (weighted by R2) 34.49 43.21 22.31",
+        "xpath": ".//table-wrap[@id='table3-00346543211042426']"
+      },
+      "params": {
+        "mode": "ols_reconstruction",
+        "r_xx": [
+          [1.0, 0.768, 0.648],
+          [0.768, 1.0, 0.638],
+          [0.648, 0.638, 1.0]
+        ],
+        "r_xy": [0.23, 0.23, 0.21],
+        "n": 17920,
+        "reported_r2": 0.06,
+        "corr_decimals": 2,
+        "r2_decimals": 2,
+        "predictor_labels": ["Autonomy", "Competence", "Relatedness"]
+      },
+      "counterfactual_summary": "Closed-form OLS reconstruction for introjected regulation from Table 2 and Table 1 yields R^2 = 0.0633 and a positive-definite 4x4 matrix (min eigenvalue 0.2318), matching Table 3 reported R^2 = .06 within two-decimal rounding.",
+      "falsification_checks": {
+        "methods_quote": "Relative weight analysis (RWA) was conducted with the R software package ( Tonidandel & LeBreton, 2015 ). Using meta-analytic associations"
+      }
+    },
+    {
+      "id": "table3_identified_ols",
+      "check_type": "correlation_matrix_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8935530",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Amotivation .15 30.34 46.90 22.77 External .004 62.43 14.27 23.30 Introjected .06 35.16 35.58 29.27 Identified .30 29.96 44.38 25.66 Intrinsic .38 39.30 42.33 18.38 Average (weighted by R2) 34.49 43.21 22.31",
+        "xpath": ".//table-wrap[@id='table3-00346543211042426']"
+      },
+      "params": {
+        "mode": "ols_reconstruction",
+        "r_xx": [
+          [1.0, 0.768, 0.648],
+          [0.768, 1.0, 0.638],
+          [0.648, 0.638, 1.0]
+        ],
+        "r_xy": [0.48, 0.53, 0.44],
+        "n": 18395,
+        "reported_r2": 0.30,
+        "corr_decimals": 2,
+        "r2_decimals": 2,
+        "predictor_labels": ["Autonomy", "Competence", "Relatedness"]
+      },
+      "counterfactual_summary": "Closed-form OLS reconstruction for identified regulation from Table 2 and Table 1 yields R^2 = 0.3041 and a positive-definite 4x4 matrix (min eigenvalue 0.2288), matching Table 3 reported R^2 = .30 within two-decimal rounding.",
+      "falsification_checks": {
+        "methods_quote": "Relative weight analysis (RWA) was conducted with the R software package ( Tonidandel & LeBreton, 2015 ). Using meta-analytic associations"
+      }
+    },
+    {
+      "id": "table3_intrinsic_ols",
+      "check_type": "correlation_matrix_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8935530",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Amotivation .15 30.34 46.90 22.77 External .004 62.43 14.27 23.30 Introjected .06 35.16 35.58 29.27 Identified .30 29.96 44.38 25.66 Intrinsic .38 39.30 42.33 18.38 Average (weighted by R2) 34.49 43.21 22.31",
+        "xpath": ".//table-wrap[@id='table3-00346543211042426']"
+      },
+      "params": {
+        "mode": "ols_reconstruction",
+        "r_xx": [
+          [1.0, 0.768, 0.648],
+          [0.768, 1.0, 0.638],
+          [0.648, 0.638, 1.0]
+        ],
+        "r_xy": [0.57, 0.58, 0.44],
+        "n": 23759,
+        "reported_r2": 0.38,
+        "corr_decimals": 2,
+        "r2_decimals": 2,
+        "predictor_labels": ["Autonomy", "Competence", "Relatedness"]
+      },
+      "counterfactual_summary": "Closed-form OLS reconstruction for intrinsic motivation from Table 2 and Table 1 yields R^2 = 0.3751 and a positive-definite 4x4 matrix (min eigenvalue 0.2317), matching Table 3 reported R^2 = .38 within two-decimal rounding.",
+      "falsification_checks": {
+        "methods_quote": "Relative weight analysis (RWA) was conducted with the R software package ( Tonidandel & LeBreton, 2015 ). Using meta-analytic associations"
+      }
+    },
+    {
+      "id": "table1_autonomy_intrinsic_ci",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8935530",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Introjected 42 17,920 .23 .17 .29 .03 .04 94.86 Identified 42 18,395 .48 .41 .56 .04 .04 94.50 Intrinsic 52 23,759 .57 .50 .63 .03 .04 94.88 Competence Amotivation 37 20,579 -.38 -.47 -.30 .04 .06 97.07 External",
+        "xpath": ".//table-wrap[@id='table1-00346543211042426']"
+      },
+      "params": {
+        "beta": 0.57,
+        "se": 0.03,
+        "ci_low": 0.50,
+        "ci_high": 0.63,
+        "df_resid": 51,
+        "ci_level": 0.95,
+        "ci_tol": 0.03
+      },
+      "counterfactual_summary": "The Table 1 autonomy-intrinsic meta-analytic correlation (rho = 0.57, SE = 0.03, k = 52) falls inside its reported 95% CI [0.50, 0.63] and matches the t-distribution interval [0.5098, 0.6302] within 0.01.",
+      "falsification_checks": {
+        "methods_quote": "Meta-analytic calculations were conducted using the “robumeta” package within the R software ( Fisher & Tipton, 2015 ), and random-effects models"
+      }
+    }
+  ]
+}

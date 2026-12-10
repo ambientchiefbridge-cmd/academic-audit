@@ -1,0 +1,336 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "educ-pmc3369194",
+  "track": "education-policy",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This audit checked sample-size accounting, degrees of freedom, test statistics, and descriptive scale summaries in the 2012 Frontiers in Psychology study of 162 second and third graders.\nAlthough the grade comparison uses all 162 children (df = 160), all six focal regressions report df = 126 or 127 with no disclosed exclusions, leaving 31 to 32 participants (about 20% of the cohort) unaccounted for.\nTwo non-significant p-values also diverge from exact values (z = -1.10 reported as p = 0.13 vs. two-tailed 0.271; t(126) = -1.45 reported as p = 0.16 vs. 0.150), while group-level SEMA means and SDs pass granularity checks.",
+  "affects": [
+    "Results: Math anxiety and its relation to math achievement",
+    "Results: Math anxiety and reading achievement",
+    "Table 1",
+    "Table 2",
+    "Figure 1",
+    "Figure 2"
+  ],
+  "work_meta": {
+    "title": "Math anxiety in second and third graders and its relation to mathematics achievement",
+    "doi": "10.3389/fpsyg.2012.00162",
+    "pmcid": "PMC3369194",
+    "openalex_id": "",
+    "pub_year": 2012,
+    "journal_name": "Frontiers in psychology",
+    "journal_issn": "1664-1078",
+    "subfield": "Early Literacy, Math & Achievement",
+    "stratum": "community_added",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Wu SS",
+        "orcid": null,
+        "position": "first",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Department of Psychology and Neuroscience, University of Colorado at Boulder Boulder, CO, USA.",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Barth M",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": []
+      },
+      {
+        "name": "Amin H",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": []
+      },
+      {
+        "name": "Malcarne V",
+        "orcid": "0000-0002-7526-9982",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": []
+      },
+      {
+        "name": "Menon V",
+        "orcid": "0000-0003-1622-9857",
+        "position": "last",
+        "is_corresponding": false,
+        "institutions": []
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Department of Psychology and Neuroscience, University of Colorado at Boulder Boulder, CO, USA.",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NICHD NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Steven E",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "//front"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2012-01-01",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_df_math_composite",
+      "check_type": "nhst",
+      "claimed_verdict": "DF_SAMPLE_SIZE_MISMATCH",
+      "affects": [
+        "Results: Math anxiety and its relation to math achievement",
+        "Figure 1"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc3369194",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "significantly and negatively correlated with math achievement [Math Composite score; β = -0.26, t (126) = -2.62, p = 0.01, R 2 = 0.43; Figure 1 ]. Additionally, a hierarchical regression indicated"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc3369194",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='s1']",
+          "verbatim_quote": "Materials and Methods Participants Participants were 162 children from the greater San Francisco Bay Area. Children were recruited via flyers sent to public"
+        },
+        {
+          "source_id": "pmc_pmc3369194",
+          "source_kind": "jats_xml",
+          "xpath": ".//body",
+          "verbatim_quote": "achievement We then examined the relationship between math anxiety and math achievement by controlling for trait anxiety (CBCL) and FSIQ (WASI FSIQ). We controlled for FSIQ in order to remove the effects of differences"
+        }
+      ],
+      "params": {
+        "test_type": "t",
+        "stat": -2.62,
+        "reported_p": 0.01,
+        "p_operator": "=",
+        "df1": 126,
+        "p_decimals": 2,
+        "stated_total_n": 162,
+        "num_groups_or_params": 4
+      },
+      "counterfactual_summary": "With N = 162 participants and 4 parameters (intercept plus SEMA, CBCL trait anxiety, and WASI FSIQ), residual df should be 158 rather than 126; df = 126 implies N = 130 (32 undeclared missing observations, 19.8% of the cohort).",
+      "falsification_checks": {
+        "model_adjustment_checked": "The hierarchical regression explicitly specifies two control variables (CBCL trait anxiety and WASI FSIQ) alongside SEMA (3 predictors, 4 parameters total); reaching df = 126 from N = 162 would require 35 predictors, none of which are mentioned.",
+        "methods_quote": "Participants were 162 children from the greater San Francisco Bay Area. ... controlling for trait anxiety (CBCL) and FSIQ (WASI FSIQ).",
+        "exclusions_searched": "Searched the full JATS XML across Materials and Methods, Results, Tables 1-2, Figures 1-3, and Appendix; zero participant exclusions, attrition counts, or missing CBCL/WASI/WIAT-II observations are disclosed, while the grade comparison reports df = 160 (N = 162)."
+      }
+    },
+    {
+      "id": "chk_df_math_reasoning",
+      "check_type": "nhst",
+      "claimed_verdict": "DF_SAMPLE_SIZE_MISMATCH",
+      "affects": [
+        "Results: Math anxiety and its relation to math achievement",
+        "Figure 2"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc3369194",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "anxiety was significantly and negatively correlated with Mathematical Reasoning [β = -0.34, t (127) = -3.66, p < 0.001, R 2 = 0.57] but not with Numerical Operations [β = -0.18, t (127) = -1.37,"
+      },
+      "params": {
+        "test_type": "t",
+        "stat": -3.66,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 127,
+        "p_decimals": 3,
+        "stated_total_n": 162,
+        "num_groups_or_params": 4
+      },
+      "counterfactual_summary": "With N = 162 and 4 parameters (intercept, SEMA, CBCL trait anxiety, WASI FSIQ), residual df should be 158 rather than 127; df = 127 implies N = 131 (31 undeclared missing observations), or N = 130 (32 missing) if one covariate was omitted.",
+      "falsification_checks": {
+        "model_adjustment_checked": "Both WIAT-II Math subtest regressions state they controlled for trait anxiety and FSIQ via hierarchical regression (4 parameters -> expected df = 158; even 3 parameters -> expected df = 159), leaving 31-32 observations unaccounted for.",
+        "methods_quote": "When we controlled for trait anxiety and FSIQ using hierarchical regression analysis, we found the same results - math anxiety was significantly and negatively correlated with Mathematical Reasoning [beta = -0.34, t(127) = -3.66, p < 0.001, R2 = 0.57]",
+        "exclusions_searched": "Searched the entire JATS XML for missingness, exclusions, or sub-sample counts; none are stated, and the same df = 127 appears in Numerical Operations, Reading Comprehension, and Word Reading regressions."
+      }
+    },
+    {
+      "id": "chk_nhst_slope_comparison",
+      "check_type": "nhst",
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "affects": [
+        "Results: Math anxiety and its relation to math achievement"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc3369194",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "0.57] but not with Numerical Operations [β = -0.18, t (127) = -1.37, p = 0.17, R 2 = 0.23]. Comparison of slopes indicated that this interaction was not significant ( z = -1.10, p = 0.13). In order to account for"
+      },
+      "params": {
+        "test_type": "z",
+        "stat": -1.1,
+        "reported_p": 0.13,
+        "p_operator": "=",
+        "tails": 2,
+        "p_decimals": 2
+      },
+      "counterfactual_summary": "For z = -1.10, the exact two-tailed p-value is 0.271332 rather than 0.13 (delta = 0.141332); reproducing p = 0.13 two-tailed requires |z| = 1.514, while an undeclared one-tailed test gives p = 0.135666 (rounds to 0.14).",
+      "falsification_checks": {
+        "model_adjustment_checked": "The z-statistic directly tests the difference between two regression slopes against the standard normal distribution with no df or covariate adjustment.",
+        "methods_quote": "Comparison of slopes indicated that this interaction was not significant (z = -1.10, p = 0.13).",
+        "tailedness_verified": "Checked both two-tailed (p = 0.2713) and undeclared one-tailed (p = 0.1357) values; neither reproduces p = 0.13 under standard rounding, and no one-tailed test is declared in the manuscript."
+      }
+    },
+    {
+      "id": "chk_nhst_reading_composite",
+      "check_type": "nhst",
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "affects": [
+        "Results: Math anxiety and reading achievement"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc3369194",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "math anxiety was not significantly correlated with the Reading Composite score [β = -0.09, t (126) = -1.45, p = 0.16, R 2 = 0.14]. Additional analyses were conducted using the Reading Comprehension"
+      },
+      "params": {
+        "test_type": "t",
+        "stat": -1.45,
+        "reported_p": 0.16,
+        "p_operator": "=",
+        "df1": 126,
+        "tails": 2,
+        "p_decimals": 2
+      },
+      "counterfactual_summary": "For t(126) = -1.45, the exact two-tailed p-value is 0.149543 (rounds to 0.15) rather than 0.16 (delta = 0.010457); across the full rounding interval [-1.455, -1.445], p lies in [0.14815, 0.15095] and never rounds to 0.16.",
+      "falsification_checks": {
+        "model_adjustment_checked": "Checked reported t(126) = -1.45 directly against the Student t(126) distribution; unrounded |t| <= 1.4307 (or df <= 31 at t = -1.45) would be required to reach p >= 0.155.",
+        "methods_quote": "After controlling for trait anxiety and FSIQ, math anxiety was not significantly correlated with the Reading Composite score [beta = -0.09, t(126) = -1.45, p = 0.16, R2 = 0.14].",
+        "tailedness_verified": "One-tailed p = 0.074772 cannot explain p = 0.16; two-tailed p = 0.149543 diverges from 0.16 beyond 2-decimal rounding tolerance without flipping significance at alpha = 0.05."
+      }
+    },
+    {
+      "id": "chk_nhst_reading_comprehension_clean",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affects": [
+        "Results: Math anxiety and reading achievement"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc3369194",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "math anxiety was not significantly correlated with either Reading Comprehension [β = -0.08, t (127) = -1.21, p = 0.23, R 2 = 0.13] or Word Reading [β = -0.11, t (127) = -1.22, p = 0.22, R 2 = 0.10]."
+      },
+      "params": {
+        "test_type": "t",
+        "stat": -1.21,
+        "reported_p": 0.23,
+        "p_operator": "=",
+        "df1": 127,
+        "tails": 2,
+        "p_decimals": 2
+      },
+      "counterfactual_summary": "For t(127) = -1.21, the exact two-tailed p-value is 0.228526, which rounds cleanly to the reported p = 0.23 (delta = 0.001474).",
+      "falsification_checks": {
+        "methods_quote": "math anxiety was not significantly correlated with either Reading Comprehension [beta = -0.08, t(127) = -1.21, p = 0.23, R2 = 0.13]"
+      }
+    },
+    {
+      "id": "chk_grimmer_sema_second_grade_clean",
+      "check_type": "grimmer",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affects": [
+        "Table 2",
+        "Results: Normative data"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc3369194",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "graders, the mean SEMA score was 34.65 (SD = 12.74) and 33.79 (SD = 10.22) for the third graders. Mean scores and percentiles are presented in Table 2 . No significant difference was found between the SEMA scores for the second and third graders,"
+      },
+      "params": {
+        "n": 86,
+        "reported_mean": "34.65",
+        "reported_sd": "12.74",
+        "mean_decimals": 2,
+        "sd_decimals": 2,
+        "items_per_score": 1,
+        "scale_min": 20,
+        "scale_max": 100
+      },
+      "counterfactual_summary": "For N = 86 second graders on the integer-summed 20-to-100 SEMA scale, M = 34.65 (sum = 2980, exact mean = 34.6512) and SD = 12.74 (sum of squares = 117046, exact SD = 12.7351) are arithmetically feasible.",
+      "falsification_checks": {
+        "methods_quote": "An individual's SEMA score was computed by summing the 20 items' ratings. ... the group consisted of 86 second graders (M = 7.61 years, SD = 0.41)"
+      }
+    },
+    {
+      "id": "chk_grimmer_sema_third_grade_clean",
+      "check_type": "grimmer",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affects": [
+        "Table 2",
+        "Results: Normative data"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc3369194",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "graders, the mean SEMA score was 34.65 (SD = 12.74) and 33.79 (SD = 10.22) for the third graders. Mean scores and percentiles are presented in Table 2 . No significant difference was found between the SEMA scores for the second and third graders,"
+      },
+      "params": {
+        "n": 76,
+        "reported_mean": "33.79",
+        "reported_sd": "10.22",
+        "mean_decimals": 2,
+        "sd_decimals": 2,
+        "items_per_score": 1,
+        "scale_min": 20,
+        "scale_max": 100
+      },
+      "counterfactual_summary": "For N = 76 third graders on the integer-summed 20-to-100 SEMA scale, M = 33.79 (sum = 2568, exact mean = 33.7895) and SD = 10.22 (sum of squares = 94598, exact SD = 10.2154) are arithmetically feasible.",
+      "falsification_checks": {
+        "methods_quote": "An individual's SEMA score was computed by summing the 20 items' ratings. ... 76 third graders (M = 8.61 years, SD = 0.39)."
+      }
+    },
+    {
+      "id": "chk_regression_cbcl_r2_clean",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affects": [
+        "Results: Math anxiety and its relation to trait anxiety"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc3369194",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "relation to trait anxiety We first examined whether math anxiety was related to trait anxiety. SEMA scores were not significantly correlated with trait anxiety, as measured by the Anxiety Problems subscale of the CBCL ( r = 0.08, p = 0.37, R 2 = 0.01)."
+      },
+      "params": {
+        "reported_r": 0.08,
+        "reported_r2": 0.01,
+        "sample_n": 130
+      },
+      "counterfactual_summary": "The bivariate correlation r = 0.08 implies R^2 = 0.0064, which rounds to the reported R^2 = 0.01 within two-decimal precision.",
+      "falsification_checks": {
+        "methods_quote": "SEMA scores were not significantly correlated with trait anxiety, as measured by the Anxiety Problems subscale of the CBCL (r = 0.08, p = 0.37, R2 = 0.01)."
+      }
+    }
+  ]
+}

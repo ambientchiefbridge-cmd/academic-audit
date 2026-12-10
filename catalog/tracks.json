@@ -217,6 +217,24 @@
         "review articles without primary experimental figures or data",
         "paywalled figures absent from PMC S3 or open-access archives"
       ]
+    },
+    {
+      "id": "education-policy",
+      "name": "Education & Public Policy",
+      "epmc_query": "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND PUB_YEAR:[2006 TO 2026] AND (\"active learning\" OR \"growth mindset\" OR \"academic achievement\" OR \"achievement gap\" OR \"math anxiety\" OR \"self-regulated learning\" OR \"reading comprehension\" OR \"undergraduate STEM\" OR \"higher education\" OR \"teacher effectiveness\") NOT TITLE:(\"patient\" OR \"clinical\" OR \"nursing\" OR \"medical student\" OR \"Escherichia\" OR \"genome-wide\")",
+      "epmc_subqueries": [
+        "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND PUB_YEAR:[2006 TO 2026] AND (JOURNAL:\"CBE life sciences education\" OR JOURNAL:\"International journal of STEM education\" OR JOURNAL:\"npj science of learning\" OR JOURNAL:\"Frontiers in education\" OR JOURNAL:\"Journal of educational psychology\")",
+        "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND PUB_YEAR:[2006 TO 2026] AND (\"growth mindset\" OR \"active learning\" OR \"achievement gap\" OR \"math anxiety\" OR \"flipped classroom\" OR \"retrieval practice\") NOT TITLE:(\"patient\" OR \"clinical\" OR \"Escherichia\")",
+        "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND PUB_YEAR:[2006 TO 2026] AND (\"early literacy\" OR \"early numeracy\" OR \"school readiness\" OR \"teacher effectiveness\" OR \"class size\" OR \"charter school\") NOT TITLE:(\"patient\" OR \"clinical\")"
+      ],
+      "openalex_topic_hints": ["Education", "Educational Psychology", "STEM Education", "Higher Education", "Education Policy"],
+      "primary_checks": ["stat_consistency", "table_margin", "grim", "grimmer", "regression_ci_algebra", "citation_retracted", "paper_code_drift"],
+      "required_proof": "SHA-256-pinned canonical Europe PMC JATS XML quote anchor (2006 <= pub_year <= 2026) with deterministic statistical, tabular, discrete-scale, or meta-analytic verification.",
+      "exclusions": [
+        "medical, nursing, or clinical patient-education articles",
+        "bacterial K-12 genomics, fish schooling, or ML active-learning false positives",
+        "commentaries or essays without verifiable quantitative data"
+      ]
     }
   ]
 }
