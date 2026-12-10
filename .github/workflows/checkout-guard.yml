@@ -1,0 +1,158 @@
+name: Checkout Lease Guard
+
+on:
+  issues:
+    types: [opened, reopened]
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+jobs:
+  guard-and-sweep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Enforce single-owner [CLAIM] leases and expire stale >6h checkouts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          python3 - <<'PY'
+          from datetime import datetime, timedelta, timezone
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          sys.path.insert(0, "tools")
+          from checkout_leases import (
+              DEFAULT_LEASE_HOURS,
+              extract_work_id_from_claim_item,
+              parse_open_items_to_checkouts,
+          )
+
+          repo = os.environ["REPO"]
+          event_name = os.environ.get("EVENT_NAME", "")
+          now = datetime.now(timezone.utc)
+          ttl = timedelta(hours=DEFAULT_LEASE_HOURS)
+
+          raw_open = subprocess.check_output(
+              ["gh", "api", f"repos/{repo}/issues?state=open&per_page=100"],
+              text=True,
+          )
+          open_items = json.loads(raw_open)
+          if not isinstance(open_items, list):
+              open_items = []
+
+          # 1. Handle newly opened/reopened [CLAIM] issue
+          if event_name == "issues":
+              iss_num = int(os.environ.get("ISSUE_NUMBER") or "0")
+              iss_author = str(os.environ.get("ISSUE_AUTHOR") or "").strip()
+              current = next((x for x in open_items if int(x.get("number") or 0) == iss_num), None)
+              title = str((current or {}).get("title") or os.environ.get("ISSUE_TITLE") or "")
+              body = str((current or {}).get("body") or "")
+              wid = extract_work_id_from_claim_item(title, body)
+              if wid:
+                  # Normalize issue title if user submitted checkout form without putting work_id in title
+                  if f"[CLAIM] {wid}".lower() not in title.lower():
+                      subprocess.run(
+                          ["gh", "issue", "edit", str(iss_num), "--repo", repo, "--title", f"[CLAIM] {wid}"],
+                          check=False,
+                      )
+                      if current is not None:
+                          current["title"] = f"[CLAIM] {wid}"
+
+                  # Reject if already audited on main
+                  if (Path("audits") / wid / "manifest.json").is_file():
+                      subprocess.run(
+                          [
+                              "gh", "issue", "close", str(iss_num), "--repo", repo,
+                              "--comment",
+                              f"Work `{wid}` has already been audited and published at https://academicaudit.site/audits/{wid}/. Closing duplicate checkout.",
+                          ],
+                          check=False,
+                      )
+                      sys.exit(0)
+
+                  # Check competing open PRs or earlier unexpired [CLAIM] issues
+                  others = [x for x in open_items if int(x.get("number") or 0) != iss_num]
+                  other_active = parse_open_items_to_checkouts(others, now_utc=now, lease_hours=DEFAULT_LEASE_HOURS)
+                  conflict = other_active.get(wid)
+                  if conflict is not None:
+                      if conflict["status"] == "pr_open":
+                          subprocess.run(
+                              [
+                                  "gh", "issue", "close", str(iss_num), "--repo", repo,
+                                  "--comment",
+                                  f"Work `{wid}` already has an open audit pull request #{conflict['number']} by @{conflict.get('claimed_by') or 'contributor'} ({conflict.get('url', '')}). Please choose another open paper from https://academicaudit.site/queue/.",
+                              ],
+                              check=False,
+                          )
+                          sys.exit(0)
+                      if conflict["number"] < iss_num and conflict.get("claimed_by", "").lower() != iss_author.lower():
+                          subprocess.run(
+                              [
+                                  "gh", "issue", "close", str(iss_num), "--repo", repo,
+                                  "--comment",
+                                  f"Work `{wid}` is already checked out by @{conflict.get('claimed_by') or 'contributor'} in #{conflict['number']} (lease active until `{conflict.get('expires_at_utc')}`). Please pick another open paper from https://academicaudit.site/queue/.",
+                              ],
+                              check=False,
+                          )
+                          sys.exit(0)
+
+                  # Valid winning lease: label as checked-out
+                  subprocess.run(
+                      [
+                          "gh", "label", "create", "checked-out", "--repo", repo,
+                          "--color", "B45309",
+                          "--description", "Active 6-hour paper checkout lease",
+                          "--force",
+                      ],
+                      check=False,
+                  )
+                  subprocess.run(
+                      ["gh", "issue", "edit", str(iss_num), "--repo", repo, "--add-label", "checked-out"],
+                      check=False,
+                  )
+
+          # 2. Sweep expired (>6h) [CLAIM] issues so the open queue stays clean
+          for item in open_items:
+              if item.get("pull_request") is not None:
+                  continue
+              wid = extract_work_id_from_claim_item(str(item.get("title") or ""), str(item.get("body") or ""))
+              if not wid:
+                  continue
+              upd_s = str(item.get("updated_at") or item.get("created_at") or "")
+              try:
+                  upd_dt = datetime.fromisoformat(upd_s.replace("Z", "+00:00"))
+              except ValueError:
+                  continue
+              if (now - upd_dt) > ttl:
+                  num = int(item.get("number") or 0)
+                  if num:
+                      subprocess.run(
+                          [
+                              "gh", "issue", "close", str(num), "--repo", repo,
+                              "--comment",
+                              f"6-hour checkout lease for `{wid}` expired without an open pull request; returning paper to the open queue. Run `python tools/desk.py checkout {wid}` or reopen if you are still auditing it.",
+                          ],
+                          check=False,
+                      )
+          PY

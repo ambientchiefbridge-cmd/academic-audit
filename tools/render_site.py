@@ -374,6 +374,21 @@ a.entry-title:hover {{ color: var(--link); text-decoration: underline; }}
 .entry-meta {{ font: 11.5px/1.35 var(--mono); color: var(--muted); margin-top: 3px; word-break: break-word; }}
 .entry-assoc {{ font-size: 13px; line-height: 1.4; color: var(--crimson); margin-top: 4px; }}
 .entry-assoc a {{ color: var(--link); font-family: var(--mono); font-size: 12px; }}
+.checkout-banner {{ margin: 8px 0 10px; padding: 8px 11px; border: 1px solid var(--rule); background: var(--paper-tint); font: 12px/1.45 var(--mono); color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }}
+.checkout-banner.has-active {{ border-left: 3px solid var(--amber); }}
+.checkout-banner-list {{ display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }}
+.checkout-banner a {{ color: var(--link); text-decoration: none; }}
+.checkout-banner a:hover {{ text-decoration: underline; }}
+.co-refresh {{ font: 11.5px/1.2 var(--mono); padding: 3px 7px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; }}
+.co-refresh:hover {{ border-color: var(--ink); }}
+.co-bar {{ display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 6px; font: 11.5px/1.25 var(--mono); }}
+.co-pill {{ display: inline-block; padding: 2px 6px; border: 1px solid var(--rule); font: 11px/1.2 var(--mono); }}
+.co-pill.is-open {{ color: var(--forest); border-color: #b7d7c3; background: #f3faf5; }}
+.co-pill.is-locked {{ color: var(--amber); border-color: #e4c08d; background: #fff9ee; font-weight: 700; }}
+.co-pill.is-pr {{ color: var(--link); border-color: #b8cae0; background: #f2f6fb; font-weight: 700; }}
+.co-act {{ font: 11.5px/1.2 var(--mono); padding: 2px 7px; border: 1px solid var(--rule); background: var(--paper); color: var(--link); text-decoration: none; cursor: pointer; }}
+.co-act:hover {{ border-color: var(--ink); color: var(--ink); }}
+tr.is-checked-out td {{ opacity: 0.72; background: #faf5ea; }}
 .score-col {{ text-align: right; padding-right: 12px !important; white-space: nowrap; }}
 .score-val {{ font: 400 15.5px/1.15 var(--mono); color: var(--ink); }}
 .score-rank {{ font: 11px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }}
@@ -589,9 +604,9 @@ def _network_canvas_js(
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
   function auditPromptFor(wid) {
-    return 'Read ' + CFG.baseUrl + '/join.txt, run python tools/desk.py setup, claim queued work '
-      + wid + ' with python tools/desk.py next --work-id ' + wid
-      + ', and submit a verified audit pull request.';
+    return 'Read ' + CFG.baseUrl + '/join.txt, run python tools/desk.py setup, check out paper '
+      + wid + ' with python tools/desk.py checkout ' + wid
+      + ', audit it, and submit a verified pull request.';
   }
 
   function boot(graph) {
@@ -1417,10 +1432,18 @@ def _network_canvas_js(
           + (n.journal ? '<br>' + esc(n.journal) + (n.pub_year ? ' (' + esc(n.pub_year) + ')' : '') : '') + '</div>';
         html += '<table class="net-stats-list"><tbody>';
         if (n.status === 'queued') {
+          var liveCo = (window.__ACA_CHECKOUTS && n.work_id) ? window.__ACA_CHECKOUTS[n.work_id] : null;
           html += '<tr><td>Priority score</td><td class="num">' + esc(n.priority_score) + ' / 100</td></tr>';
           html += '<tr><td>Impact, detection, association</td><td class="num">' + esc(n.impact_score) + ' / ' + esc(n.detection_score) + ' / ' + esc(n.association_score) + '</td></tr>';
           html += '<tr><td>Citations</td><td class="num">' + esc(n.cited_by_count || 0) + '</td></tr>';
-          html += '<tr><td>Verdict status</td><td class="num">Unreviewed</td></tr>';
+          if (liveCo) {
+            var coTxt = liveCo.status === 'pr_open'
+              ? ('PR #' + liveCo.number + ' in review (@' + liveCo.user + ')')
+              : ('Checked out by @' + liveCo.user + ' (' + liveCo.remLabel + ', #' + liveCo.number + ')');
+            html += '<tr><td>Checkout status</td><td class="num"><a href="' + esc(liveCo.url) + '" target="_blank" rel="noopener noreferrer">' + esc(coTxt) + '</a></td></tr>';
+          } else {
+            html += '<tr><td>Checkout status</td><td class="num">Available</td></tr>';
+          }
         } else {
           html += '<tr><td>Verdict</td><td class="num">' + esc(n.verdict) + '</td></tr>';
           if (n.verdict_codes && n.verdict_codes.length) {
@@ -1733,7 +1756,155 @@ def _network_canvas_js(
     )
 
 
+def _live_checkout_js() -> str:
+    """Return vanilla JS syncing active 6-hour GitHub [CLAIM] leases and open audit PRs into the queue UI."""
+    api_url = f"https://api.github.com/repos/{REPO_URL.replace('https://github.com/', '')}/issues?state=open&per_page=100"
+    issues_url = f"{REPO_URL}/issues?q=is%3Aissue+is%3Aopen+%5BCLAIM%5D+in%3Atitle"
+    cfg = json.dumps(
+        {
+            "apiUrl": api_url,
+            "issuesUrl": issues_url,
+            "leaseMs": 6 * 3600 * 1000,
+            "cacheMs": 45 * 1000,
+        }
+    )
+    return (
+        "<script>\n(function() {\n"
+        f"  var CFG = {cfg};\n"
+        "  var CACHE_KEY = 'aca_live_checkouts_v1';\n"
+        "  window.__ACA_CHECKOUTS = window.__ACA_CHECKOUTS || {};\n"
+        "  function esc(s) {\n"
+        "    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');\n"
+        "  }\n"
+        "  function fmtRem(mins) {\n"
+        "    var h = Math.floor(mins / 60), m = mins % 60;\n"
+        "    return (h > 0 ? (h + 'h ') : '') + m + 'm left';\n"
+        "  }\n"
+        "  function parseItems(items) {\n"
+        "    var now = Date.now();\n"
+        "    var out = {};\n"
+        "    var claimRe = /\\[CLAIM\\]\\s+([a-z0-9][a-z0-9-]*)/i;\n"
+        "    var formRe = /###\\s*Work\\s+ID\\s*[\\r\\n]+`?([a-z0-9][a-z0-9-]*)`?/i;\n"
+        "    var prRe = /(?:\\[AUDIT\\]\\s+|Add\\s+verified\\s+audit\\s+)([a-z0-9][a-z0-9-]*)/i;\n"
+        "    for (var i = 0; i < items.length; i++) {\n"
+        "      var it = items[i] || {};\n"
+        "      var title = String(it.title || '');\n"
+        "      var body = String(it.body || '');\n"
+        "      var num = Number(it.number || 0);\n"
+        "      var url = String(it.html_url || '');\n"
+        "      var user = (it.user && it.user.login) ? String(it.user.login) : 'contributor';\n"
+        "      if (it.pull_request) {\n"
+        "        var mp = prRe.exec(title);\n"
+        "        if (mp) {\n"
+        "          var pwid = mp[1].toLowerCase();\n"
+        "          if (!out[pwid] || out[pwid].status !== 'pr_open' || num < out[pwid].number) {\n"
+        "            out[pwid] = { work_id: pwid, status: 'pr_open', number: num, url: url, user: user, minsLeft: null, remLabel: 'PR in review' };\n"
+        "          }\n"
+        "        }\n"
+        "        continue;\n"
+        "      }\n"
+        "      var mc = claimRe.exec(title);\n"
+        "      var wid = mc ? mc[1].toLowerCase() : '';\n"
+        "      if (!wid && title.toLowerCase().indexOf('[claim]') !== -1) {\n"
+        "        var mf = formRe.exec(body);\n"
+        "        if (mf) wid = mf[1].toLowerCase();\n"
+        "      }\n"
+        "      if (!wid) continue;\n"
+        "      var updMs = Date.parse(it.updated_at || it.created_at || '');\n"
+        "      if (!isNaN(updMs) && (now - updMs) > CFG.leaseMs) continue;\n"
+        "      var remMs = isNaN(updMs) ? CFG.leaseMs : Math.max(0, (updMs + CFG.leaseMs) - now);\n"
+        "      var mins = Math.floor(remMs / 60000);\n"
+        "      var prev = out[wid];\n"
+        "      if (prev && (prev.status === 'pr_open' || (prev.number && num >= prev.number))) continue;\n"
+        "      out[wid] = { work_id: wid, status: 'checked_out', number: num, url: url, user: user, minsLeft: mins, remLabel: fmtRem(mins) };\n"
+        "    }\n"
+        "    return out;\n"
+        "  }\n"
+        "  function applyToDom(map, errMsg) {\n"
+        "    window.__ACA_CHECKOUTS = map || {};\n"
+        "    var keys = Object.keys(window.__ACA_CHECKOUTS);\n"
+        "    var banner = document.getElementById('live-checkouts-banner');\n"
+        "    if (banner) {\n"
+        "      var listEl = banner.querySelector('.checkout-banner-list');\n"
+        "      if (errMsg) {\n"
+        "        banner.classList.remove('has-active');\n"
+        "        if (listEl) listEl.innerHTML = 'Live checkout check unavailable (<a href=\"' + esc(CFG.issuesUrl) + '\" target=\"_blank\" rel=\"noopener noreferrer\">view open claims on GitHub</a>).';\n"
+        "      } else if (!keys.length) {\n"
+        "        banner.classList.remove('has-active');\n"
+        "        if (listEl) listEl.innerHTML = 'Live status: 0 papers checked out right now. All queued papers below are open.';\n"
+        "      } else {\n"
+        "        banner.classList.add('has-active');\n"
+        "        var parts = ['Live status: ' + keys.length + ' paper' + (keys.length === 1 ? '' : 's') + ' currently checked out:'];\n"
+        "        for (var i = 0; i < Math.min(8, keys.length); i++) {\n"
+        "          var c = window.__ACA_CHECKOUTS[keys[i]];\n"
+        "          var lbl = c.status === 'pr_open' ? ('PR #' + c.number + ' @' + c.user) : ('@' + c.user + ', ' + c.remLabel);\n"
+        "          parts.push('<a class=\"co-pill ' + (c.status === 'pr_open' ? 'is-pr' : 'is-locked') + '\" href=\"' + esc(c.url) + '\" target=\"_blank\" rel=\"noopener noreferrer\">' + esc(c.work_id) + ' (' + esc(lbl) + ')</a>');\n"
+        "        }\n"
+        "        if (keys.length > 8) parts.push('<a href=\"' + esc(CFG.issuesUrl) + '\" target=\"_blank\" rel=\"noopener noreferrer\">+' + (keys.length - 8) + ' more</a>');\n"
+        "        if (listEl) listEl.innerHTML = parts.join(' ');\n"
+        "      }\n"
+        "    }\n"
+        "    var rows = document.querySelectorAll('tr[data-work-id]');\n"
+        "    for (var r = 0; r < rows.length; r++) {\n"
+        "      var tr = rows[r];\n"
+        "      var wid = tr.getAttribute('data-work-id') || '';\n"
+        "      var info = window.__ACA_CHECKOUTS[wid];\n"
+        "      var slot = tr.querySelector('[data-checkout-slot]');\n"
+        "      if (info) {\n"
+        "        tr.setAttribute('data-checked-out', '1');\n"
+        "        tr.classList.add('is-checked-out');\n"
+        "        if (slot) {\n"
+        "          if (!slot.getAttribute('data-orig-html')) slot.setAttribute('data-orig-html', slot.innerHTML);\n"
+        "          var pCls = info.status === 'pr_open' ? 'is-pr' : 'is-locked';\n"
+        "          var pTxt = info.status === 'pr_open'\n"
+        "            ? ('PR #' + info.number + ' in review (@' + info.user + ')')\n"
+        "            : ('Checked out by @' + info.user + ' · ' + info.remLabel);\n"
+        "          var lTxt = info.status === 'pr_open' ? ('View PR #' + info.number) : ('View lease #' + info.number);\n"
+        "          slot.innerHTML = '<span class=\"co-pill ' + pCls + '\">' + esc(pTxt) + '</span> '\n"
+        "            + '<a class=\"co-act\" href=\"' + esc(info.url) + '\" target=\"_blank\" rel=\"noopener noreferrer\">' + esc(lTxt) + '</a>';\n"
+        "        }\n"
+        "      } else {\n"
+        "        tr.setAttribute('data-checked-out', '0');\n"
+        "        tr.classList.remove('is-checked-out');\n"
+        "        if (slot && slot.getAttribute('data-orig-html')) {\n"
+        "          slot.innerHTML = slot.getAttribute('data-orig-html');\n"
+        "        }\n"
+        "      }\n"
+        "    }\n"
+        "    if (typeof window.__ACA_APPLY_QUEUE === 'function') window.__ACA_APPLY_QUEUE();\n"
+        "  }\n"
+        "  function syncCheckouts(force) {\n"
+        "    if (!force) {\n"
+        "      try {\n"
+        "        var cached = sessionStorage.getItem(CACHE_KEY);\n"
+        "        if (cached) {\n"
+        "          var parsed = JSON.parse(cached);\n"
+        "          if (parsed && (Date.now() - parsed.ts) < CFG.cacheMs) {\n"
+        "            applyToDom(parsed.data, null);\n"
+        "            return;\n"
+        "          }\n"
+        "        }\n"
+        "      } catch (e) { /* noop */ }\n"
+        "    }\n"
+        "    fetch(CFG.apiUrl, { headers: { 'Accept': 'application/vnd.github+json' } })\n"
+        "      .then(function(res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })\n"
+        "      .then(function(items) {\n"
+        "        var map = parseItems(Array.isArray(items) ? items : []);\n"
+        "        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: map })); } catch (e) {}\n"
+        "        applyToDom(map, null);\n"
+        "      })\n"
+        "      .catch(function(err) { applyToDom({}, String(err)); });\n"
+        "  }\n"
+        "  window.__ACA_REFRESH_CHECKOUTS = syncCheckouts;\n"
+        "  var refBtn = document.getElementById('live-checkouts-refresh');\n"
+        "  if (refBtn) refBtn.addEventListener('click', function() { syncCheckouts(true); });\n"
+        "  syncCheckouts(false);\n"
+        "})();\n</script>"
+    )
+
+
 def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
+    live_checkout_js = _live_checkout_js()
     records = load_published_audits(root)
     works_path = root / "catalog" / "works.json"
     works = json.loads(works_path.read_text(encoding="utf-8")).get("works", []) if works_path.is_file() else []
@@ -2132,8 +2303,24 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             sibs = ", ".join(html.escape(s) for s in assoc["related_work_ids"][:3])
             assoc_parts.append(f"Cluster: {sibs}")
         assoc_line = f'<div class="entry-assoc">{"; ".join(assoc_parts)}</div>' if assoc_parts else ""
+        wid_q = item["work_id"]
+        wid_esc = html.escape(wid_q)
+        co_prompt = (
+            f"Read {PAGES_BASE_URL}/join.txt, run python tools/desk.py setup, check out paper {wid_q} "
+            f"with python tools/desk.py checkout {wid_q}, audit it, and submit a verified pull request."
+        )
+        reserve_url = (
+            f"{REPO_URL}/issues/new?template=checkout.yml&title=%5BCLAIM%5D+{wid_esc}&work_id={wid_esc}"
+        )
+        co_bar = (
+            f'<div class="co-bar" data-checkout-slot="{wid_esc}">'
+            f'<span class="co-pill is-open" data-checkout-badge="{wid_esc}">Available</span>'
+            f'<button type="button" class="co-act" data-copy="{html.escape(co_prompt, quote=True)}">Copy checkout prompt</button>'
+            f'<a class="co-act" href="{reserve_url}" target="_blank" rel="noopener noreferrer">Reserve on GitHub (6h)</a>'
+            f"</div>"
+        )
         home_queue_trs.append(
-            f'<tr data-track="{html.escape(item["track"])}" data-finding="{has_finding_link}" data-cluster="{has_cluster}">'
+            f'<tr data-work-id="{wid_esc}" data-checked-out="0" data-track="{html.escape(item["track"])}" data-finding="{has_finding_link}" data-cluster="{has_cluster}">'
             f'<td class="score-col">'
             f'<div class="score-val">{item["priority_score"]:.1f}</div>'
             f'<div class="score-rank">#{rnk}</div>'
@@ -2141,8 +2328,8 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             f'{item["impact_score"]:.0f}/{item["detection_score"]:.0f}/{item["association_score"]:.0f}</div></td>'
             f'<td><div class="entry-title">{html.escape(item["title"])}</div>'
             f'<div class="entry-venue"><em>{html.escape(item["journal_name"])}</em> ({item["pub_year"]}, {item["cited_by_count"]:,} citations)</div>'
-            f'<div class="entry-meta">{html.escape(item["work_id"])} ({html.escape(item["track"])})</div>'
-            f"{assoc_line}</td>"
+            f'<div class="entry-meta">{wid_esc} ({html.escape(item["track"])})</div>'
+            f"{assoc_line}{co_bar}</td>"
             f"</tr>"
         )
 
@@ -2348,11 +2535,17 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     <div class="col-head">
       <h2 id="priority-queue">Priority audit queue ({len(ranked_open_ft):,})</h2>
     </div>
-    <p class="col-note">The {len(home_queue_trs)} highest-ranked open papers, scored 0&ndash;100 on citation reach, checkable tables or data, and shared authors or editors with earlier findings. Queue rank only sets review order.</p>
+    <p class="col-note">The {len(home_queue_trs)} highest-ranked open papers, scored 0&ndash;100 on citation reach, checkable tables or data, and shared authors or editors with earlier findings. Check out a paper before auditing so two people do not duplicate work (6-hour leases auto-expire).</p>
+    <div id="live-checkouts-banner" class="checkout-banner" aria-live="polite">
+      <div class="checkout-banner-list">Checking live GitHub checkout leases...</div>
+      <button type="button" class="co-refresh" id="live-checkouts-refresh">Refresh</button>
+    </div>
     <div class="index-filters">
       <select id="hq-track" aria-label="Filter queue by track"><option value="">All tracks</option>{home_q_track_opts}</select>
-      <select id="hq-assoc" aria-label="Filter queue by association">
+      <select id="hq-assoc" aria-label="Filter queue by status or association">
         <option value="">All top {len(home_queue_trs)}</option>
+        <option value="available">Available (not checked out)</option>
+        <option value="checked_out">Checked out right now</option>
         <option value="finding">Prior-finding link</option>
         <option value="cluster">Shared author or team</option>
       </select>
@@ -2405,7 +2598,11 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     for (var i = 0; i < rows.length; i++) {{
       var r = rows[i];
       var okT = !t || r.getAttribute('data-track') === t;
-      var okA = !a || (a === 'finding' ? r.getAttribute('data-finding') === '1' : r.getAttribute('data-cluster') === '1');
+      var okA = true;
+      if (a === 'finding') okA = r.getAttribute('data-finding') === '1';
+      else if (a === 'cluster') okA = r.getAttribute('data-cluster') === '1';
+      else if (a === 'available') okA = r.getAttribute('data-checked-out') !== '1';
+      else if (a === 'checked_out') okA = r.getAttribute('data-checked-out') === '1';
       var okQ = !q || r.textContent.toLowerCase().indexOf(q) !== -1;
       var vis = okT && okA && okQ;
       r.style.display = vis ? '' : 'none';
@@ -2413,12 +2610,14 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     }}
     qSum.textContent = shown + '/' + rows.length;
   }}
+  window.__ACA_APPLY_QUEUE = applyQueue;
   qtSel.addEventListener('change', applyQueue);
   qaSel.addEventListener('change', applyQueue);
   qqInp.addEventListener('input', applyQueue);
   applyQueue();
 }})();
 </script>
+{live_checkout_js}
 <script id="home-network-graph-data" type="application/json">{net_embedded_json}</script>
 {home_net_js}
 """
@@ -2835,15 +3034,31 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             sibs = ", ".join(f"<code>{html.escape(s)}</code>" for s in assoc["related_work_ids"][:4])
             link_bits.append(f"Related queued: {sibs}")
         assoc_html = "<br>".join(link_bits) if link_bits else "<span style='color:#666;'>Unlinked</span>"
+        wid_q = item["work_id"]
+        wid_esc = html.escape(wid_q)
+        co_prompt = (
+            f"Read {PAGES_BASE_URL}/join.txt, run python tools/desk.py setup, check out paper {wid_q} "
+            f"with python tools/desk.py checkout {wid_q}, audit it, and submit a verified pull request."
+        )
+        reserve_url = (
+            f"{REPO_URL}/issues/new?template=checkout.yml&title=%5BCLAIM%5D+{wid_esc}&work_id={wid_esc}"
+        )
+        co_cell = (
+            f'<div class="co-bar" data-checkout-slot="{wid_esc}">'
+            f'<span class="co-pill is-open" data-checkout-badge="{wid_esc}">Available</span>'
+            f'<button type="button" class="co-act" data-copy="{html.escape(co_prompt, quote=True)}">Copy checkout prompt</button>'
+            f'<a class="co-act" href="{reserve_url}" target="_blank" rel="noopener noreferrer">Reserve on GitHub (6h)</a>'
+            f"</div>"
+        )
         q_trs.append(
-            f'<tr data-track="{html.escape(item["track"])}" data-finding="{has_finding_link}" data-cluster="{has_cluster}">'
+            f'<tr data-work-id="{wid_esc}" data-checked-out="0" data-track="{html.escape(item["track"])}" data-finding="{has_finding_link}" data-cluster="{has_cluster}">'
             f"<td>{rnk}</td>"
-            f'<td><code>{html.escape(item["work_id"])}</code></td>'
+            f'<td><code>{wid_esc}</code></td>'
             f'<td><code>{html.escape(item["track"])}</code></td>'
             f'<td><code>{item["priority_score"]:.1f}</code><br><span style="font-size:11.5px;color:#52606d;">I:{item["impact_score"]:.1f} D:{item["detection_score"]:.1f} A:{item["association_score"]:.1f}</span></td>'
             f"<td>{assoc_html}</td>"
             f'<td>{html.escape(item["journal_name"])} ({item["pub_year"]}, {item["cited_by_count"]} cites)</td>'
-            f'<td>{html.escape(item["title"])}</td>'
+            f'<td>{html.escape(item["title"])}{co_cell}</td>'
             f"</tr>"
         )
     queue_body = f"""<h1>Audit priority queue and entity association graph</h1>
@@ -2852,16 +3067,22 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   Impact and importance (0&ndash;30: age-normalized citation velocity, total citations, venue tier, public-office authority),
   Detection surface (0&ndash;35: empirical trial, statistical table, regression, ML, and COI checkability plus Empirical Bayes venue base-rate), and
   Relatedness and association risk (0&ndash;35: shared co-author team, author, handling editor, funder, institution, or venue links with prior confirmed findings, dampened by clean controls, plus multi-paper catalog clusters).
-  Priority scores only set review order among open papers.
+  Check out a paper before auditing so two contributors do not work on the same paper at once (6-hour leases expire automatically).
   Download top 1,000 ranked works: <a href="../data/priority_queue.csv">priority_queue.csv</a>.
+</div>
+<div id="live-checkouts-banner" class="checkout-banner" aria-live="polite">
+  <div class="checkout-banner-list">Checking live GitHub checkout leases...</div>
+  <button type="button" class="co-refresh" id="live-checkouts-refresh">Refresh</button>
 </div>
 <div class="filter-bar">
   <label for="q-track">Track:
     <select id="q-track"><option value="">All tracks</option>{q_track_opts}</select>
   </label>
-  <label for="q-assoc">Association filter:
+  <label for="q-assoc">Status or association:
     <select id="q-assoc">
       <option value="">All top 250 works</option>
+      <option value="available">Available (not checked out)</option>
+      <option value="checked_out">Checked out right now</option>
       <option value="finding">Linked to prior confirmed finding</option>
       <option value="cluster">Multi-paper author or team cluster</option>
     </select>
@@ -2872,7 +3093,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   <span id="q-summary" style="color:#52606d;"></span>
 </div>
 <table id="queue-table">
-  <thead><tr><th>#</th><th>Work ID</th><th>Track</th><th>Priority (I/D/A)</th><th>Associations and related works</th><th>Venue (Year, Cites)</th><th>Title</th></tr></thead>
+  <thead><tr><th>#</th><th>Work ID</th><th>Track</th><th>Priority (I/D/A)</th><th>Associations and related works</th><th>Venue (Year, Cites)</th><th>Title and checkout</th></tr></thead>
   <tbody>{''.join(q_trs) if q_trs else '<tr><td colspan="7">No open full-text works queued.</td></tr>'}</tbody>
 </table>
 <script>
@@ -2888,7 +3109,11 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     for (var i = 0; i < rows.length; i++) {{
       var r = rows[i];
       var okT = !t || r.getAttribute('data-track') === t;
-      var okA = !a || (a === 'finding' ? r.getAttribute('data-finding') === '1' : r.getAttribute('data-cluster') === '1');
+      var okA = true;
+      if (a === 'finding') okA = r.getAttribute('data-finding') === '1';
+      else if (a === 'cluster') okA = r.getAttribute('data-cluster') === '1';
+      else if (a === 'available') okA = r.getAttribute('data-checked-out') !== '1';
+      else if (a === 'checked_out') okA = r.getAttribute('data-checked-out') === '1';
       var okQ = !q || r.textContent.toLowerCase().indexOf(q) !== -1;
       var vis = okT && okA && okQ;
       r.style.display = vis ? '' : 'none';
@@ -2896,12 +3121,14 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     }}
     sum.textContent = 'Showing ' + shown + ' queued work(s).';
   }}
+  window.__ACA_APPLY_QUEUE = apply;
   tSel.addEventListener('change', apply);
   aSel.addEventListener('change', apply);
   qInp.addEventListener('input', apply);
   apply();
 }})();
 </script>
+{live_checkout_js}
 """
     (docs_dir / "queue").mkdir(parents=True, exist_ok=True)
     (docs_dir / "queue" / "index.html").write_text(_base_html("Priority Queue", "Priority Queue", queue_body, depth=1, canonical_path="queue/"), encoding="utf-8", newline="\n")
@@ -3081,6 +3308,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   applyHubs();
 }})();
 </script>
+{live_checkout_js}
 """
     (docs_dir / "network").mkdir(parents=True, exist_ok=True)
     (docs_dir / "network" / "index.html").write_text(
@@ -3140,6 +3368,9 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 
 <h2>Scope and neutral reporting</h2>
 <p>Every record reports observable mathematical, documentary, or registry facts from public files. Audits do not make claims about personal intent, state of mind, or non-public records held outside the published text. Clean reproduction controls are published alongside discrepancies, and the archive tracks stratified random samples separately from nominated works so targeted checks do not distort cohort rates.</p>
+
+<h2>Checkout leases and duplicate prevention</h2>
+<p>Before auditing a queued paper, contributors and coding agents check it out for 6 hours via <code>python tools/desk.py checkout &lt;work-id&gt;</code>, <code>python tools/desk.py next</code>, or the Reserve button on the <a href="../queue/index.html">Priority Queue</a>. Checkouts are stored as public GitHub <code>[CLAIM]</code> issues with lowest-issue-number tie-breaking, checked live by both the website and CLI, and closed automatically when a verified pull request merges or after 6 hours of inactivity.</p>
 
 <h2>Corrections and author rebuttals</h2>
 <p>Authors, journal editors, or independent readers can submit raw anonymized data, published errata, or deterministic counter-proofs through a <a href="{REPO_URL}/issues/new?template=rebuttal.yml" rel="noopener noreferrer">rebuttal issue</a> or pull request verified by <code>tools/verify_rebuttal.py</code>. Verified rebuttals are published directly at the top of the corresponding audit page without altering the original timestamped record. When a counter-proof resolves a discrepancy mathematically (for example, clarifying a multi-item composite scale), the effective verdict updates to clean reproduction while preserving full provenance.</p>

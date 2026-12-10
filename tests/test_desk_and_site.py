@@ -275,7 +275,14 @@ class TestSiteAndActorRollups(unittest.TestCase):
             self.assertIn("About Academic Audit", about_html)
             self.assertIn("CC0-1.0", about_html)
             self.assertIn("Apache-2.0", about_html)
+            self.assertIn("Checkout leases and duplicate prevention", about_html)
             self.assertIn("https://academicaudit.site/about/", sitemap_xml)
+            index_html = (tmp / "docs" / "index.html").read_text(encoding="utf-8")
+            queue_html = (tmp / "docs" / "queue" / "index.html").read_text(encoding="utf-8")
+            self.assertIn('id="live-checkouts-banner"', index_html)
+            self.assertIn('id="live-checkouts-banner"', queue_html)
+            self.assertIn("window.__ACA_CHECKOUTS", index_html)
+            self.assertIn("window.__ACA_CHECKOUTS", queue_html)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 

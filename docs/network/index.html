@@ -110,6 +110,21 @@ a.entry-title:hover { color: var(--link); text-decoration: underline; }
 .entry-meta { font: 11.5px/1.35 var(--mono); color: var(--muted); margin-top: 3px; word-break: break-word; }
 .entry-assoc { font-size: 13px; line-height: 1.4; color: var(--crimson); margin-top: 4px; }
 .entry-assoc a { color: var(--link); font-family: var(--mono); font-size: 12px; }
+.checkout-banner { margin: 8px 0 10px; padding: 8px 11px; border: 1px solid var(--rule); background: var(--paper-tint); font: 12px/1.45 var(--mono); color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+.checkout-banner.has-active { border-left: 3px solid var(--amber); }
+.checkout-banner-list { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.checkout-banner a { color: var(--link); text-decoration: none; }
+.checkout-banner a:hover { text-decoration: underline; }
+.co-refresh { font: 11.5px/1.2 var(--mono); padding: 3px 7px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; }
+.co-refresh:hover { border-color: var(--ink); }
+.co-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 6px; font: 11.5px/1.25 var(--mono); }
+.co-pill { display: inline-block; padding: 2px 6px; border: 1px solid var(--rule); font: 11px/1.2 var(--mono); }
+.co-pill.is-open { color: var(--forest); border-color: #b7d7c3; background: #f3faf5; }
+.co-pill.is-locked { color: var(--amber); border-color: #e4c08d; background: #fff9ee; font-weight: 700; }
+.co-pill.is-pr { color: var(--link); border-color: #b8cae0; background: #f2f6fb; font-weight: 700; }
+.co-act { font: 11.5px/1.2 var(--mono); padding: 2px 7px; border: 1px solid var(--rule); background: var(--paper); color: var(--link); text-decoration: none; cursor: pointer; }
+.co-act:hover { border-color: var(--ink); color: var(--ink); }
+tr.is-checked-out td { opacity: 0.72; background: #faf5ea; }
 .score-col { text-align: right; padding-right: 12px !important; white-space: nowrap; }
 .score-val { font: 400 15.5px/1.15 var(--mono); color: var(--ink); }
 .score-rank { font: 11px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }
@@ -320,9 +335,9 @@ footer a { color: var(--link); }
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
   function auditPromptFor(wid) {
-    return 'Read ' + CFG.baseUrl + '/join.txt, run python tools/desk.py setup, claim queued work '
-      + wid + ' with python tools/desk.py next --work-id ' + wid
-      + ', and submit a verified audit pull request.';
+    return 'Read ' + CFG.baseUrl + '/join.txt, run python tools/desk.py setup, check out paper '
+      + wid + ' with python tools/desk.py checkout ' + wid
+      + ', audit it, and submit a verified pull request.';
   }
 
   function boot(graph) {
@@ -1148,10 +1163,18 @@ footer a { color: var(--link); }
           + (n.journal ? '<br>' + esc(n.journal) + (n.pub_year ? ' (' + esc(n.pub_year) + ')' : '') : '') + '</div>';
         html += '<table class="net-stats-list"><tbody>';
         if (n.status === 'queued') {
+          var liveCo = (window.__ACA_CHECKOUTS && n.work_id) ? window.__ACA_CHECKOUTS[n.work_id] : null;
           html += '<tr><td>Priority score</td><td class="num">' + esc(n.priority_score) + ' / 100</td></tr>';
           html += '<tr><td>Impact, detection, association</td><td class="num">' + esc(n.impact_score) + ' / ' + esc(n.detection_score) + ' / ' + esc(n.association_score) + '</td></tr>';
           html += '<tr><td>Citations</td><td class="num">' + esc(n.cited_by_count || 0) + '</td></tr>';
-          html += '<tr><td>Verdict status</td><td class="num">Unreviewed</td></tr>';
+          if (liveCo) {
+            var coTxt = liveCo.status === 'pr_open'
+              ? ('PR #' + liveCo.number + ' in review (@' + liveCo.user + ')')
+              : ('Checked out by @' + liveCo.user + ' (' + liveCo.remLabel + ', #' + liveCo.number + ')');
+            html += '<tr><td>Checkout status</td><td class="num"><a href="' + esc(liveCo.url) + '" target="_blank" rel="noopener noreferrer">' + esc(coTxt) + '</a></td></tr>';
+          } else {
+            html += '<tr><td>Checkout status</td><td class="num">Available</td></tr>';
+          }
         } else {
           html += '<tr><td>Verdict</td><td class="num">' + esc(n.verdict) + '</td></tr>';
           if (n.verdict_codes && n.verdict_codes.length) {
@@ -1485,6 +1508,139 @@ footer a { color: var(--link); }
   fSel.addEventListener('change', applyHubs);
   qInp.addEventListener('input', applyHubs);
   applyHubs();
+})();
+</script>
+<script>
+(function() {
+  var CFG = {"apiUrl": "https://api.github.com/repos/ambientchiefbridge-cmd/academic-audit/issues?state=open&per_page=100", "issuesUrl": "https://github.com/ambientchiefbridge-cmd/academic-audit/issues?q=is%3Aissue+is%3Aopen+%5BCLAIM%5D+in%3Atitle", "leaseMs": 21600000, "cacheMs": 45000};
+  var CACHE_KEY = 'aca_live_checkouts_v1';
+  window.__ACA_CHECKOUTS = window.__ACA_CHECKOUTS || {};
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function fmtRem(mins) {
+    var h = Math.floor(mins / 60), m = mins % 60;
+    return (h > 0 ? (h + 'h ') : '') + m + 'm left';
+  }
+  function parseItems(items) {
+    var now = Date.now();
+    var out = {};
+    var claimRe = /\[CLAIM\]\s+([a-z0-9][a-z0-9-]*)/i;
+    var formRe = /###\s*Work\s+ID\s*[\r\n]+`?([a-z0-9][a-z0-9-]*)`?/i;
+    var prRe = /(?:\[AUDIT\]\s+|Add\s+verified\s+audit\s+)([a-z0-9][a-z0-9-]*)/i;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i] || {};
+      var title = String(it.title || '');
+      var body = String(it.body || '');
+      var num = Number(it.number || 0);
+      var url = String(it.html_url || '');
+      var user = (it.user && it.user.login) ? String(it.user.login) : 'contributor';
+      if (it.pull_request) {
+        var mp = prRe.exec(title);
+        if (mp) {
+          var pwid = mp[1].toLowerCase();
+          if (!out[pwid] || out[pwid].status !== 'pr_open' || num < out[pwid].number) {
+            out[pwid] = { work_id: pwid, status: 'pr_open', number: num, url: url, user: user, minsLeft: null, remLabel: 'PR in review' };
+          }
+        }
+        continue;
+      }
+      var mc = claimRe.exec(title);
+      var wid = mc ? mc[1].toLowerCase() : '';
+      if (!wid && title.toLowerCase().indexOf('[claim]') !== -1) {
+        var mf = formRe.exec(body);
+        if (mf) wid = mf[1].toLowerCase();
+      }
+      if (!wid) continue;
+      var updMs = Date.parse(it.updated_at || it.created_at || '');
+      if (!isNaN(updMs) && (now - updMs) > CFG.leaseMs) continue;
+      var remMs = isNaN(updMs) ? CFG.leaseMs : Math.max(0, (updMs + CFG.leaseMs) - now);
+      var mins = Math.floor(remMs / 60000);
+      var prev = out[wid];
+      if (prev && (prev.status === 'pr_open' || (prev.number && num >= prev.number))) continue;
+      out[wid] = { work_id: wid, status: 'checked_out', number: num, url: url, user: user, minsLeft: mins, remLabel: fmtRem(mins) };
+    }
+    return out;
+  }
+  function applyToDom(map, errMsg) {
+    window.__ACA_CHECKOUTS = map || {};
+    var keys = Object.keys(window.__ACA_CHECKOUTS);
+    var banner = document.getElementById('live-checkouts-banner');
+    if (banner) {
+      var listEl = banner.querySelector('.checkout-banner-list');
+      if (errMsg) {
+        banner.classList.remove('has-active');
+        if (listEl) listEl.innerHTML = 'Live checkout check unavailable (<a href="' + esc(CFG.issuesUrl) + '" target="_blank" rel="noopener noreferrer">view open claims on GitHub</a>).';
+      } else if (!keys.length) {
+        banner.classList.remove('has-active');
+        if (listEl) listEl.innerHTML = 'Live status: 0 papers checked out right now. All queued papers below are open.';
+      } else {
+        banner.classList.add('has-active');
+        var parts = ['Live status: ' + keys.length + ' paper' + (keys.length === 1 ? '' : 's') + ' currently checked out:'];
+        for (var i = 0; i < Math.min(8, keys.length); i++) {
+          var c = window.__ACA_CHECKOUTS[keys[i]];
+          var lbl = c.status === 'pr_open' ? ('PR #' + c.number + ' @' + c.user) : ('@' + c.user + ', ' + c.remLabel);
+          parts.push('<a class="co-pill ' + (c.status === 'pr_open' ? 'is-pr' : 'is-locked') + '" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.work_id) + ' (' + esc(lbl) + ')</a>');
+        }
+        if (keys.length > 8) parts.push('<a href="' + esc(CFG.issuesUrl) + '" target="_blank" rel="noopener noreferrer">+' + (keys.length - 8) + ' more</a>');
+        if (listEl) listEl.innerHTML = parts.join(' ');
+      }
+    }
+    var rows = document.querySelectorAll('tr[data-work-id]');
+    for (var r = 0; r < rows.length; r++) {
+      var tr = rows[r];
+      var wid = tr.getAttribute('data-work-id') || '';
+      var info = window.__ACA_CHECKOUTS[wid];
+      var slot = tr.querySelector('[data-checkout-slot]');
+      if (info) {
+        tr.setAttribute('data-checked-out', '1');
+        tr.classList.add('is-checked-out');
+        if (slot) {
+          if (!slot.getAttribute('data-orig-html')) slot.setAttribute('data-orig-html', slot.innerHTML);
+          var pCls = info.status === 'pr_open' ? 'is-pr' : 'is-locked';
+          var pTxt = info.status === 'pr_open'
+            ? ('PR #' + info.number + ' in review (@' + info.user + ')')
+            : ('Checked out by @' + info.user + ' · ' + info.remLabel);
+          var lTxt = info.status === 'pr_open' ? ('View PR #' + info.number) : ('View lease #' + info.number);
+          slot.innerHTML = '<span class="co-pill ' + pCls + '">' + esc(pTxt) + '</span> '
+            + '<a class="co-act" href="' + esc(info.url) + '" target="_blank" rel="noopener noreferrer">' + esc(lTxt) + '</a>';
+        }
+      } else {
+        tr.setAttribute('data-checked-out', '0');
+        tr.classList.remove('is-checked-out');
+        if (slot && slot.getAttribute('data-orig-html')) {
+          slot.innerHTML = slot.getAttribute('data-orig-html');
+        }
+      }
+    }
+    if (typeof window.__ACA_APPLY_QUEUE === 'function') window.__ACA_APPLY_QUEUE();
+  }
+  function syncCheckouts(force) {
+    if (!force) {
+      try {
+        var cached = sessionStorage.getItem(CACHE_KEY);
+        if (cached) {
+          var parsed = JSON.parse(cached);
+          if (parsed && (Date.now() - parsed.ts) < CFG.cacheMs) {
+            applyToDom(parsed.data, null);
+            return;
+          }
+        }
+      } catch (e) { /* noop */ }
+    }
+    fetch(CFG.apiUrl, { headers: { 'Accept': 'application/vnd.github+json' } })
+      .then(function(res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(function(items) {
+        var map = parseItems(Array.isArray(items) ? items : []);
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: map })); } catch (e) {}
+        applyToDom(map, null);
+      })
+      .catch(function(err) { applyToDom({}, String(err)); });
+  }
+  window.__ACA_REFRESH_CHECKOUTS = syncCheckouts;
+  var refBtn = document.getElementById('live-checkouts-refresh');
+  if (refBtn) refBtn.addEventListener('click', function() { syncCheckouts(true); });
+  syncCheckouts(false);
 })();
 </script>
 

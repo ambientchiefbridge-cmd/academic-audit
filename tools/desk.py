@@ -36,6 +36,12 @@ TOOLS_DIR = ROOT / "tools"
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
+from checkout_leases import (  # noqa: E402
+    DEFAULT_LEASE_HOURS,
+    acquire_remote_checkout,
+    fetch_active_checkouts,
+    format_lease_conflict_message,
+)
 from forensics.fabrication_indicators import (  # noqa: E402
     MEAN_SD_PM_RE,
     extract_jats_table_forensic_leads,
@@ -193,51 +199,12 @@ def _completed_ids() -> set[str]:
     return {d.name for d in audits_dir.iterdir() if d.is_dir() and (d / "manifest.json").is_file()}
 
 
+def _active_checkouts_map() -> dict[str, dict[str, Any]]:
+    return fetch_active_checkouts(UPSTREAM_REPO, gh_fn=_gh, lease_hours=DEFAULT_LEASE_HOURS)
+
+
 def _open_remote_claims() -> set[str]:
-    claimed: set[str] = set()
-    res = _gh(
-        [
-            "issue",
-            "list",
-            "--repo",
-            UPSTREAM_REPO,
-            "--state",
-            "open",
-            "--search",
-            "[CLAIM] in:title",
-            "--limit",
-            "100",
-            "--json",
-            "title,updatedAt",
-        ]
-    )
-    if res.returncode == 0 and res.stdout.strip():
-        cutoff = datetime.now(timezone.utc) - timedelta(hours=6)
-        try:
-            for iss in json.loads(res.stdout):
-                upd = str(iss.get("updatedAt") or "")
-                try:
-                    dt = datetime.fromisoformat(upd.replace("Z", "+00:00"))
-                    if dt < cutoff:
-                        continue  # Lease expired (> 6 hours)
-                except ValueError:
-                    pass
-                m = re.search(r"\[CLAIM\]\s+([a-z0-9-]+)", iss.get("title", ""))
-                if m:
-                    claimed.add(m.group(1))
-        except json.JSONDecodeError:
-            pass
-    pr_res = _gh(["pr", "list", "--repo", UPSTREAM_REPO, "--state", "open", "--limit", "100", "--json", "files"])
-    if pr_res.returncode == 0 and pr_res.stdout.strip():
-        try:
-            for pr in json.loads(pr_res.stdout):
-                for f in pr.get("files") or []:
-                    m = re.match(r"^audits/([a-z0-9-]+)/", f.get("path", ""))
-                    if m:
-                        claimed.add(m.group(1))
-        except json.JSONDecodeError:
-            pass
-    return claimed
+    return set(_active_checkouts_map().keys())
 
 
 def cmd_setup(args: argparse.Namespace) -> int:
@@ -477,7 +444,12 @@ def cmd_rank(args: argparse.Namespace) -> int:
         if not item:
             print(f"Work ID not found in catalog/works.json: {args.work_id}")
             return 1
-        print(json.dumps(item, indent=2, ensure_ascii=False))
+        out_item = dict(item)
+        if not getattr(args, "local_only", False):
+            active_chk = _active_checkouts_map().get(args.work_id)
+            if active_chk:
+                out_item["active_checkout"] = active_chk
+        print(json.dumps(out_item, indent=2, ensure_ascii=False))
         return 0
 
     done = _completed_ids()
@@ -552,14 +524,24 @@ def _close_claim_issues(wid: str, comment: str) -> int:
 def cmd_next(args: argparse.Namespace) -> int:
     works = _load_works()
     done = _completed_ids()
-    claimed = set() if args.local_only else _open_remote_claims()
+    active_map: dict[str, dict[str, Any]] = {} if args.local_only else _active_checkouts_map()
+    claimed = set(active_map.keys())
+    login = "" if args.local_only else _gh_login()
     scored_list = score_catalog_works(ROOT, works=works)
     scored_by_id = {x["work_id"]: x for x in scored_list}
-    if getattr(args, "work_id", ""):
-        work = _work_by_id(args.work_id)
+    explicit_wid = str(getattr(args, "work_id", "") or "").strip()
+    if explicit_wid:
+        work = _work_by_id(explicit_wid)
         if work["id"] in done:
-            print(f"Work {work['id']} is already audited.")
+            print(f"Work {work['id']} is already audited: {PAGES_BASE_URL}/audits/{work['id']}/")
             return 1
+        if not args.local_only and work["id"] in active_map:
+            existing = active_map[work["id"]]
+            if existing.get("status") == "pr_open" or (
+                not login or existing.get("claimed_by", "").lower() != login.lower()
+            ):
+                print(format_lease_conflict_message(work["id"], existing))
+                return 1
         ordered = [work]
     else:
         aff_f = str(getattr(args, "affiliation", "") or "").strip()
@@ -592,12 +574,36 @@ def cmd_next(args: argparse.Namespace) -> int:
             ordered = _weighted_sample_without_replacement(candidates, scored_by_id, k=5, power=3.0)
 
     chosen_work: dict[str, Any] | None = None
+    chosen_lease: dict[str, Any] = {}
     sources: list[dict[str, Any]] = []
     cache_dir = STATE_DIR / "cache"
     last_exc: Exception | None = None
 
-    for cand in ordered[: min(3, len(ordered))]:
+    for cand in ordered[: min(5, len(ordered))]:
         wid_try = cand["id"]
+        lease_try: dict[str, Any] = {"ok": True, "renewed": False, "issue_number": 0, "issue_url": ""}
+        if not args.local_only:
+            lease_try = acquire_remote_checkout(
+                wid_try,
+                cand,
+                model=str(getattr(args, "model", "") or "local-agent"),
+                repo=UPSTREAM_REPO,
+                gh_fn=_gh,
+                login=login,
+                lease_hours=DEFAULT_LEASE_HOURS,
+            )
+            if not lease_try.get("ok"):
+                existing = lease_try.get("existing")
+                if isinstance(existing, dict):
+                    msg = format_lease_conflict_message(wid_try, existing)
+                else:
+                    msg = f"Could not acquire remote checkout for {wid_try}: {lease_try.get('error') or lease_try.get('reason')}"
+                if explicit_wid:
+                    print(msg)
+                    return 1
+                print(f"{msg} Trying next candidate...")
+                continue
+
         cdir_try = STATE_DIR / "cache" / wid_try
         cdir_try.mkdir(parents=True, exist_ok=True)
         sources_try: list[dict[str, Any]] = []
@@ -655,29 +661,23 @@ def cmd_next(args: argparse.Namespace) -> int:
                     src_entry["mirror_urls"] = mirrors
                 sources_try.append(src_entry)
             chosen_work = cand
+            chosen_lease = lease_try
             sources = sources_try
             cache_dir = cdir_try
             break
         except Exception as exc:
             last_exc = exc
-            if getattr(args, "work_id", ""):
+            if not args.local_only and not lease_try.get("renewed") and lease_try.get("issue_number"):
+                _close_claim_issues(wid_try, f"Released automatically after canonical source fetch failure: `{exc}`")
+            if explicit_wid:
                 raise
             print(f"Transient fetch failure for {wid_try} ({exc}); trying next candidate...")
 
     if chosen_work is None:
-        raise RuntimeError(f"Failed to fetch canonical source for selected candidates: {last_exc}")
+        raise RuntimeError(f"Failed to check out or fetch canonical source for selected candidates: {last_exc}")
 
     work = chosen_work
     wid = work["id"]
-
-    if not args.local_only:
-        _gh(
-            [
-                "issue", "create", "--repo", UPSTREAM_REPO,
-                "--title", f"[CLAIM] {wid}",
-                "--body", f"Claimed by `{args.model}` at `{_now_utc_iso()}` (6-hour lease).\nDOI: `{work.get('doi')}` | PMCID: `{work.get('pmcid')}`",
-            ]
-        )
 
     bundle_dir = ROOT / "audits" / wid
     bundle_dir.mkdir(parents=True, exist_ok=True)
@@ -692,12 +692,33 @@ def cmd_next(args: argparse.Namespace) -> int:
         }
         snap_path.write_text(json.dumps(snap, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
+    if not args.local_only and chosen_lease.get("issue_number"):
+        (cache_dir / "checkout_lease.json").write_text(
+            json.dumps(
+                {
+                    "work_id": wid,
+                    "issue_number": chosen_lease.get("issue_number"),
+                    "issue_url": chosen_lease.get("issue_url"),
+                    "renewed": bool(chosen_lease.get("renewed")),
+                    "lease_hours": DEFAULT_LEASE_HOURS,
+                    "acquired_at_utc": _now_utc_iso(),
+                },
+                indent=2,
+            ) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+
     profile = scored_by_id.get(wid)
     if profile:
         (cache_dir / "priority_profile.json").write_text(
             json.dumps(profile, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
         )
-    print(f"CLAIMED {wid} ({work['track']}) | PMCID={work.get('pmcid')} | DOI={work.get('doi')}")
+    lease_note = ""
+    if chosen_lease.get("issue_url"):
+        verb = "renewed" if chosen_lease.get("renewed") else "6h lease"
+        lease_note = f" | Lease ({verb}): {chosen_lease['issue_url']}"
+    print(f"CLAIMED {wid} ({work['track']}) | PMCID={work.get('pmcid')} | DOI={work.get('doi')}{lease_note}")
     if profile:
         assoc = profile.get("associations") or {}
         tags_s = ", ".join((assoc.get("association_tags") or [])[:3]) or "none"
@@ -708,6 +729,77 @@ def cmd_next(args: argparse.Namespace) -> int:
             f"assoc={profile['association_score']:.1f}) | tags={tags_s} | related={rel_s}"
         )
     print(f"Cached {len(sources)} canonical source(s) in {cache_dir}")
+    return 0
+
+
+def cmd_checkout(args: argparse.Namespace) -> int:
+    """Explicitly check out a specific queued work_id with a 6-hour remote lease."""
+    args.work_id = args.pos_work_id
+    args.track = ""
+    args.exclude_track = ""
+    args.affiliation = ""
+    args.role = ""
+    args.strategy = "priority"
+    args.deterministic = False
+    args.random = False
+    return cmd_next(args)
+
+
+def cmd_claims(args: argparse.Namespace) -> int:
+    """List all currently checked-out works and open audit pull requests."""
+    active = _active_checkouts_map()
+    rows = sorted(active.values(), key=lambda r: (0 if r["status"] == "pr_open" else 1, int(r.get("number") or 0)))
+    if getattr(args, "json", False):
+        print(json.dumps(rows, indent=2, ensure_ascii=False))
+        return 0
+    if not rows:
+        print("No active checkouts or open audit pull requests right now.")
+        return 0
+    for r in rows:
+        who = f"@{r['claimed_by']}" if r.get("claimed_by") else "community"
+        if r["status"] == "pr_open":
+            st = f"PR #{r['number']} in review"
+        else:
+            mins = r.get("minutes_remaining")
+            rem = f"{mins // 60}h {mins % 60}m left" if isinstance(mins, int) else "active"
+            model_s = f" [{r['model']}]" if r.get("model") else ""
+            st = f"#{r['number']} ({rem}){model_s}"
+        print(f"{r['work_id']:26s} | {who:22s} | {st:34s} | {r.get('url', '')}")
+    print(f"Total active checkouts: {len(rows)} (lease TTL: {DEFAULT_LEASE_HOURS}h)")
+    return 0
+
+
+def cmd_renew(args: argparse.Namespace) -> int:
+    """Extend an active 6-hour checkout lease on a paper you already hold."""
+    wid = str(args.work_id).strip().lower()
+    login = _gh_login()
+    active = _active_checkouts_map()
+    existing = active.get(wid)
+    if not existing:
+        print(f"No active remote checkout found for {wid}. Run `python tools/desk.py checkout {wid}` to check it out.")
+        return 1
+    if existing["status"] == "pr_open":
+        print(f"Work {wid} already has an open pull request #{existing['number']} ({existing['url']}); no renewal needed.")
+        return 0
+    if login and existing.get("claimed_by", "").lower() != login.lower():
+        print(format_lease_conflict_message(wid, existing))
+        return 1
+    now_s = _now_utc_iso()
+    res = _gh(
+        [
+            "issue",
+            "comment",
+            str(existing["number"]),
+            "--repo",
+            UPSTREAM_REPO,
+            "--body",
+            f"Renewed {DEFAULT_LEASE_HOURS}-hour checkout lease at `{now_s}`.",
+        ]
+    )
+    if res.returncode != 0:
+        print(f"Failed to renew lease #{existing['number']} for {wid}: {res.stderr.strip()}")
+        return 1
+    print(f"Renewed {DEFAULT_LEASE_HOURS}-hour checkout lease for {wid} (#{existing['number']}, {existing['url']})")
     return 0
 
 
@@ -724,6 +816,28 @@ def cmd_custom(args: argparse.Namespace) -> int:
     if not any([pmcid, doi, pdf_url, xml_url, file_arg]):
         print("Provide at least one of --pmcid, --doi, --pdf-url, --xml-url, or --file.")
         return 1
+
+    if not args.local_only and (pmcid or doi):
+        norm_d = normalize_doi(doi) if doi else ""
+        done_ids = _completed_ids()
+        active_map = _active_checkouts_map()
+        login = _gh_login()
+        for w in _load_works():
+            w_pmc = str(w.get("pmcid") or "").strip().upper()
+            w_doi = normalize_doi(str(w.get("doi") or "")) if w.get("doi") else ""
+            if (pmcid and w_pmc == pmcid) or (norm_d and w_doi == norm_d):
+                cat_wid = w["id"]
+                if cat_wid in done_ids:
+                    print(f"Paper is already audited as {cat_wid}: {PAGES_BASE_URL}/audits/{cat_wid}/")
+                    return 1
+                if cat_wid in active_map:
+                    existing = active_map[cat_wid]
+                    if existing.get("status") == "pr_open" or (
+                        not login or existing.get("claimed_by", "").lower() != login.lower()
+                    ):
+                        print(format_lease_conflict_message(cat_wid, existing))
+                        return 1
+                break
 
     tmp_cache = STATE_DIR / "cache" / "_custom_lookup"
     resolved_meta: dict[str, Any] = {}
@@ -1846,6 +1960,20 @@ def main(argv: list[str] | None = None) -> int:
     p_next.add_argument("--random", action="store_true")
     p_next.set_defaults(func=cmd_next)
 
+    p_co = sub.add_parser("checkout")
+    p_co.add_argument("pos_work_id", metavar="work_id")
+    p_co.add_argument("--model", default="local-agent")
+    p_co.add_argument("--local-only", action="store_true")
+    p_co.set_defaults(func=cmd_checkout)
+
+    p_cl = sub.add_parser("claims")
+    p_cl.add_argument("--json", action="store_true")
+    p_cl.set_defaults(func=cmd_claims)
+
+    p_rn = sub.add_parser("renew")
+    p_rn.add_argument("work_id")
+    p_rn.set_defaults(func=cmd_renew)
+
     p_cus = sub.add_parser("custom")
     p_cus.add_argument("--pmcid", default="")
     p_cus.add_argument("--doi", default="")
@@ -1930,7 +2058,19 @@ def main(argv: list[str] | None = None) -> int:
 
     p_rel = sub.add_parser("release")
     p_rel.add_argument("work_id")
-    p_rel.add_argument("reason", choices=["paywalled_supplement", "ambiguous_methods", "needs_domain_specialist", "out_of_time", "submitted"])
+    p_rel.add_argument(
+        "reason",
+        nargs="?",
+        default="released_by_user",
+        choices=[
+            "released_by_user",
+            "paywalled_supplement",
+            "ambiguous_methods",
+            "needs_domain_specialist",
+            "out_of_time",
+            "submitted",
+        ],
+    )
     p_rel.set_defaults(func=cmd_release)
 
     args = parser.parse_args(argv)

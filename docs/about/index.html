@@ -110,6 +110,21 @@ a.entry-title:hover { color: var(--link); text-decoration: underline; }
 .entry-meta { font: 11.5px/1.35 var(--mono); color: var(--muted); margin-top: 3px; word-break: break-word; }
 .entry-assoc { font-size: 13px; line-height: 1.4; color: var(--crimson); margin-top: 4px; }
 .entry-assoc a { color: var(--link); font-family: var(--mono); font-size: 12px; }
+.checkout-banner { margin: 8px 0 10px; padding: 8px 11px; border: 1px solid var(--rule); background: var(--paper-tint); font: 12px/1.45 var(--mono); color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+.checkout-banner.has-active { border-left: 3px solid var(--amber); }
+.checkout-banner-list { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.checkout-banner a { color: var(--link); text-decoration: none; }
+.checkout-banner a:hover { text-decoration: underline; }
+.co-refresh { font: 11.5px/1.2 var(--mono); padding: 3px 7px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; }
+.co-refresh:hover { border-color: var(--ink); }
+.co-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 6px; font: 11.5px/1.25 var(--mono); }
+.co-pill { display: inline-block; padding: 2px 6px; border: 1px solid var(--rule); font: 11px/1.2 var(--mono); }
+.co-pill.is-open { color: var(--forest); border-color: #b7d7c3; background: #f3faf5; }
+.co-pill.is-locked { color: var(--amber); border-color: #e4c08d; background: #fff9ee; font-weight: 700; }
+.co-pill.is-pr { color: var(--link); border-color: #b8cae0; background: #f2f6fb; font-weight: 700; }
+.co-act { font: 11.5px/1.2 var(--mono); padding: 2px 7px; border: 1px solid var(--rule); background: var(--paper); color: var(--link); text-decoration: none; cursor: pointer; }
+.co-act:hover { border-color: var(--ink); color: var(--ink); }
+tr.is-checked-out td { opacity: 0.72; background: #faf5ea; }
 .score-col { text-align: right; padding-right: 12px !important; white-space: nowrap; }
 .score-val { font: 400 15.5px/1.15 var(--mono); color: var(--ink); }
 .score-rank { font: 11px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }
@@ -233,6 +248,9 @@ footer a { color: var(--link); }
 
 <h2>Scope and neutral reporting</h2>
 <p>Every record reports observable mathematical, documentary, or registry facts from public files. Audits do not make claims about personal intent, state of mind, or non-public records held outside the published text. Clean reproduction controls are published alongside discrepancies, and the archive tracks stratified random samples separately from nominated works so targeted checks do not distort cohort rates.</p>
+
+<h2>Checkout leases and duplicate prevention</h2>
+<p>Before auditing a queued paper, contributors and coding agents check it out for 6 hours via <code>python tools/desk.py checkout &lt;work-id&gt;</code>, <code>python tools/desk.py next</code>, or the Reserve button on the <a href="../queue/index.html">Priority Queue</a>. Checkouts are stored as public GitHub <code>[CLAIM]</code> issues with lowest-issue-number tie-breaking, checked live by both the website and CLI, and closed automatically when a verified pull request merges or after 6 hours of inactivity.</p>
 
 <h2>Corrections and author rebuttals</h2>
 <p>Authors, journal editors, or independent readers can submit raw anonymized data, published errata, or deterministic counter-proofs through a <a href="https://github.com/ambientchiefbridge-cmd/academic-audit/issues/new?template=rebuttal.yml" rel="noopener noreferrer">rebuttal issue</a> or pull request verified by <code>tools/verify_rebuttal.py</code>. Verified rebuttals are published directly at the top of the corresponding audit page without altering the original timestamped record. When a counter-proof resolves a discrepancy mathematically (for example, clarifying a multi-item composite scale), the effective verdict updates to clean reproduction while preserving full provenance.</p>

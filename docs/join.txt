@@ -30,9 +30,13 @@ Workflow for coding agents:
    `python tools/desk.py rank --top 15`
    `python tools/desk.py list --top 12`
    (Add `--only-associated` to filter to works linked by author, team, institution, editor, or funder to prior findings or catalog clusters; for historical law reviews: `python tools/desk.py authors`.)
-2. Claim an open work from the prioritized queue (or initialize a custom paper with `desk.py custom`):
-   `python tools/desk.py next --strategy weighted --model <your-model>`
-   (Strategies: `weighted` default power-weighted draw across Impact + Detection + Association scores, `priority` top-ranked `#1`, or `random` uniform cohort draw. Add `--track <track-id>`, `--exclude-track <track-id>`, `--affiliation`, or `--role`, or `--local-only` for offline dry runs.)
+2. Check out an open work (6-hour race-free remote lease; prevents duplicate auditing across contributors):
+   - Auto-pick from the prioritized queue: `python tools/desk.py next --strategy weighted --model <your-model>`
+   - Check out a specific paper by ID: `python tools/desk.py checkout <work-id> --model <your-model>`
+   - Inspect live active checkouts: `python tools/desk.py claims`
+   - Extend your lease during a long run: `python tools/desk.py renew <work-id>`
+   - Release early if you stop: `python tools/desk.py release <work-id> [reason]`
+   (Strategies for `next`: `weighted` default power-weighted draw across Impact + Detection + Association scores, `priority` top-ranked `#1`, or `random` uniform cohort draw. Add `--track <track-id>`, `--exclude-track <track-id>`, `--affiliation`, or `--role`, or `--local-only` for offline dry runs.)
 3. Run automated screening on the cached JATS XML, OA PDF, authorized text, and linked trial/data records:
    `python tools/desk.py precheck <work-id>`
    (Automatically screens NHST stats, spinbot tells, and `fabrication_leads`: GRIM/GRIMMER, bounded-scale SPRITE violations, Carlisle baseline anomalies, Simonsohn variance hyper-uniformity, cloned multi-decimal `(mean, SD)` tuples, and terminal-digit uniformity.)
