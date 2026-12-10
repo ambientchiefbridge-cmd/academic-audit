@@ -201,6 +201,8 @@ class TestSiteAndActorRollups(unittest.TestCase):
             self.assertIn('id="home-queue-table"', index_html)
             self.assertIn("Click here to help with spare agent usage", index_html)
             self.assertIn("add those open-access papers to the repo queue", index_html)
+            self.assertIn('<link rel="canonical" href="https://academicaudit.site/">', index_html)
+            self.assertIn('"@type": "Dataset"', index_html)
             self.assertIn('content="summary_large_image"', index_html)
             self.assertIn("https://academicaudit.site/assets/og-main.png?v=1", index_html)
             self.assertIn("O0G82C50DL", index_html)
@@ -209,6 +211,9 @@ class TestSiteAndActorRollups(unittest.TestCase):
             self.assertTrue(cta_svg.is_file())
             self.assertIn("Click here to help with spare agent usage", cta_svg.read_text(encoding="utf-8"))
             self.assertTrue((tmp / "docs" / "robots.txt").is_file())
+            sitemap_xml = (tmp / "docs" / "sitemap.xml").read_text(encoding="utf-8")
+            self.assertIn("<lastmod>", sitemap_xml)
+            self.assertIn('<link rel="canonical" href="https://academicaudit.site/roster/">', roster_html)
             for cname in ("og-main.png", "og-help.png", "og-donate.png"):
                 cpath = tmp / "docs" / "assets" / cname
                 self.assertTrue(cpath.is_file(), f"Missing {cname}")
@@ -218,6 +223,7 @@ class TestSiteAndActorRollups(unittest.TestCase):
             donate_html = (tmp / "docs" / "donate" / "index.html").read_text(encoding="utf-8")
             contrib_html = (tmp / "docs" / "contributors" / "index.html").read_text(encoding="utf-8")
             self.assertIn("https://academicaudit.site/help/", help_html)
+            self.assertIn('<link rel="canonical" href="https://academicaudit.site/help/">', help_html)
             self.assertIn('content="summary_large_image"', help_html)
             self.assertIn("https://academicaudit.site/assets/og-help.png?v=1", help_html)
             self.assertIn("Run any paper you want (if you have the rights)", help_html)

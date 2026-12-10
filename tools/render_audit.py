@@ -142,7 +142,15 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
     track = str(proof.get("track") or "")
     verdict = str(proof.get("overall_verdict") or "")
     codes = sorted({str(c.get("claimed_verdict") or "") for c in (proof.get("checks") or []) if c.get("claimed_verdict")})
+    mf_path = bundle_dir / "manifest.json"
     pub_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if mf_path.is_file():
+        try:
+            mf_pub = str(json.loads(mf_path.read_text(encoding="utf-8")).get("published_at_utc") or "")
+            if len(mf_pub) >= 10:
+                pub_date = mf_pub[:10]
+        except (OSError, json.JSONDecodeError):
+            pass
 
     editors = work_meta.get("editors") or []
     editor_str = ", ".join(str(e.get("name") or "") for e in editors if e.get("name")) or "Not listed in JATS XML"
@@ -202,15 +210,53 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
     social_img_url = f"{PAGES_BASE_URL}/assets/audits/{work_id}.png?v=1"
     social_img_alt = f"Academic Audit {verdict_label} card for {work_id}: {title}"
 
+    canonical_url = f"{PAGES_BASE_URL}/audits/{work_id}/"
+    about_work: dict[str, Any] = {
+        "@type": "ScholarlyArticle",
+        "name": title,
+    }
+    if doi:
+        about_work["identifier"] = f"https://doi.org/{doi}"
+        about_work["sameAs"] = f"https://doi.org/{doi}"
+    if journal:
+        about_work["isPartOf"] = {"@type": "Periodical", "name": journal}
+
     json_ld = json.dumps(
         {
             "@context": "https://schema.org",
-            "@type": "TechArticle",
-            "headline": f"Computational audit: {title}",
-            "identifier": work_id,
-            "datePublished": pub_date,
-            "url": f"{PAGES_BASE_URL}/audits/{work_id}/",
-            "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "@graph": [
+                {
+                    "@type": "TechArticle",
+                    "headline": f"Computational audit: {title}",
+                    "description": social_desc,
+                    "identifier": work_id,
+                    "datePublished": pub_date,
+                    "url": canonical_url,
+                    "mainEntityOfPage": canonical_url,
+                    "image": social_img_url,
+                    "isAccessibleForFree": True,
+                    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+                    "author": {"@type": "Organization", "name": "Academic Audit", "url": f"{PAGES_BASE_URL}/"},
+                    "about": about_work,
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {
+                            "@type": "ListItem",
+                            "position": 1,
+                            "name": "Academic Audit",
+                            "item": f"{PAGES_BASE_URL}/",
+                        },
+                        {
+                            "@type": "ListItem",
+                            "position": 2,
+                            "name": f"Audit {work_id}",
+                            "item": canonical_url,
+                        },
+                    ],
+                },
+            ],
         },
         ensure_ascii=False,
     )
@@ -221,9 +267,14 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Audit {html.escape(work_id)} | Academic Audit</title>
+<link rel="canonical" href="{html.escape(canonical_url, quote=True)}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="{PAGES_BASE_URL}/sitemap.xml">
+<link rel="alternate" type="application/atom+xml" title="Academic Audit Feed" href="{PAGES_BASE_URL}/feed.xml">
 <meta name="citation_title" content="Computational audit: {html.escape(title)}">
+<meta name="citation_author" content="Academic Audit">
 <meta name="citation_publication_date" content="{pub_date}">
-<meta name="citation_public_url" content="{PAGES_BASE_URL}/audits/{html.escape(work_id)}/">
+<meta name="citation_public_url" content="{html.escape(canonical_url, quote=True)}">
 <meta name="description" content="{html.escape(social_desc, quote=True)}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Academic Audit">

@@ -18,6 +18,7 @@ from typing import Any
 PAGES_BASE_URL = "https://academicaudit.site"
 REPO_URL = "https://github.com/ambientchiefbridge-cmd/academic-audit"
 SOCIAL_CARD_VER = "1"
+INDEXNOW_KEY = "8f4c2a9e7b1d6c3f5a0e8d2b4c6f9a1e"
 
 TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
@@ -188,6 +189,8 @@ def _social_meta_html(
     eot = html.escape(og_type, quote=True)
     return "\n".join(
         [
+            f'<link rel="canonical" href="{eu}">',
+            '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">',
             f'<meta name="description" content="{ed}">',
             f'<meta property="og:type" content="{eot}">',
             '<meta property="og:site_name" content="Academic Audit">',
@@ -214,17 +217,25 @@ def _base_html(
     body: str,
     depth: int = 0,
     extra_head: str = "",
+    canonical_path: str = "",
 ) -> str:
     prefix = "../" * depth
+    clean_cpath = canonical_path.lstrip("/")
+    page_url = f"{PAGES_BASE_URL}/{clean_cpath}" if clean_cpath else f"{PAGES_BASE_URL}/"
     if "twitter:card" not in extra_head:
         default_social = _social_meta_html(
             title=f"{title} | Academic Audit",
             description="Crowdsourced, machine-verified computational forensics across seven open-access research tracks with RFC 3161 timestamps.",
-            page_url=f"{PAGES_BASE_URL}/",
+            page_url=page_url,
             image_url=f"{PAGES_BASE_URL}/assets/og-main.png?v={SOCIAL_CARD_VER}",
             image_alt="Academic Audit open computational forensics preview card",
         )
         extra_head = f"{extra_head}\n{default_social}".strip() if extra_head else default_social
+    discovery_links = (
+        f'<link rel="sitemap" type="application/xml" title="Sitemap" href="{PAGES_BASE_URL}/sitemap.xml">\n'
+        f'<link rel="alternate" type="application/atom+xml" title="Academic Audit Feed" href="{PAGES_BASE_URL}/feed.xml">'
+    )
+    extra_head = f"{extra_head}\n{discovery_links}".strip()
     nav_links = [
         ("index.html", "Overview"),
         ("queue/index.html", "Priority Queue"),
@@ -837,6 +848,63 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     finding_pct = 100.0 * (finding_n / total_n) if total_n else 0.0
     clean_pct = 100.0 * (clean_n / total_n) if total_n else 0.0
 
+    site_json_ld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "WebSite",
+                    "@id": f"{PAGES_BASE_URL}/#website",
+                    "url": f"{PAGES_BASE_URL}/",
+                    "name": "Academic Audit",
+                    "description": "Crowdsourced, machine-verified computational forensics for open-access scientific papers and historical law reviews.",
+                    "inLanguage": "en",
+                },
+                {
+                    "@type": "Dataset",
+                    "@id": f"{PAGES_BASE_URL}/#dataset",
+                    "name": "Academic Audit Open Computational Forensics Dataset",
+                    "description": "Machine-verified computational audits, statistical consistency checks, trial registry comparisons, and Wilson 95% confidence interval rollups across seven open-access research tracks.",
+                    "url": f"{PAGES_BASE_URL}/",
+                    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+                    "isAccessibleForFree": True,
+                    "keywords": [
+                        "computational forensics",
+                        "reproducibility",
+                        "open science",
+                        "statistical consistency",
+                        "clinical trials",
+                        "meta-science",
+                    ],
+                    "creator": {
+                        "@type": "Organization",
+                        "name": "Academic Audit",
+                        "url": f"{PAGES_BASE_URL}/",
+                        "sameAs": [REPO_URL],
+                    },
+                    "distribution": [
+                        {
+                            "@type": "DataDownload",
+                            "encodingFormat": "application/x-ndjson",
+                            "contentUrl": f"{PAGES_BASE_URL}/data/audits.jsonl",
+                        },
+                        {
+                            "@type": "DataDownload",
+                            "encodingFormat": "text/csv",
+                            "contentUrl": f"{PAGES_BASE_URL}/data/by_journal.csv",
+                        },
+                        {
+                            "@type": "DataDownload",
+                            "encodingFormat": "text/csv",
+                            "contentUrl": f"{PAGES_BASE_URL}/data/priority_queue.csv",
+                        },
+                    ],
+                },
+            ],
+        },
+        ensure_ascii=False,
+    )
+
     index_extra_head = (
         '<link rel="alternate" type="text/plain" href="join.txt" title="Agent operational runbook">\n'
         + _social_meta_html(
@@ -846,6 +914,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             image_url=f"{PAGES_BASE_URL}/assets/og-main.png?v={SOCIAL_CARD_VER}",
             image_alt="Academic Audit live verified audit statistics and spare coding-agent call to action",
         )
+        + f'\n<script type="application/ld+json">{site_json_ld}</script>'
     )
 
     index_body = f"""<section class="hero-split">
@@ -1197,7 +1266,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 """
     (docs_dir / "contributors").mkdir(parents=True, exist_ok=True)
     (docs_dir / "contributors" / "index.html").write_text(
-        _base_html("Contributors", "Contributors", contributors_body, depth=1),
+        _base_html("Contributors", "Contributors", contributors_body, depth=1, canonical_path="contributors/"),
         encoding="utf-8",
         newline="\n",
     )
@@ -1239,7 +1308,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     for slug, nav_name, body in subpages:
         pdir = docs_dir / slug
         pdir.mkdir(parents=True, exist_ok=True)
-        (pdir / "index.html").write_text(_base_html(nav_name, nav_name, body, depth=1), encoding="utf-8", newline="\n")
+        (pdir / "index.html").write_text(_base_html(nav_name, nav_name, body, depth=1, canonical_path=f"{slug}/"), encoding="utf-8", newline="\n")
 
     # Methods / taxonomy page
     tax_trs = "".join(f"<tr><td><code>{html.escape(r['verdict_code'])}</code></td><td>{r['paper_count']}</td></tr>" for r in taxonomy_rows)
@@ -1248,7 +1317,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         f"<table><thead><tr><th>Verdict code</th><th>Audited papers</th></tr></thead><tbody>{tax_trs or '<tr><td colspan=\"2\">No records yet.</td></tr>'}</tbody></table>"
     )
     (docs_dir / "methods").mkdir(parents=True, exist_ok=True)
-    (docs_dir / "methods" / "index.html").write_text(_base_html("Taxonomy", "Taxonomy", methods_body, depth=1), encoding="utf-8", newline="\n")
+    (docs_dir / "methods" / "index.html").write_text(_base_html("Taxonomy", "Taxonomy", methods_body, depth=1, canonical_path="methods/"), encoding="utf-8", newline="\n")
 
     # Law Review Roster & >10-Year Historical Catalog page
     role_labels = {
@@ -1381,7 +1450,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 </script>
 """
     (docs_dir / "roster").mkdir(parents=True, exist_ok=True)
-    (docs_dir / "roster" / "index.html").write_text(_base_html("Law Review Roster", "Law Review Roster", roster_body, depth=1), encoding="utf-8", newline="\n")
+    (docs_dir / "roster" / "index.html").write_text(_base_html("Law Review Roster", "Law Review Roster", roster_body, depth=1, canonical_path="roster/"), encoding="utf-8", newline="\n")
 
     # Priority Queue & Association Graph page
     queue_tracks = sorted({x["track"] for x in ranked_open_ft if x["track"]})
@@ -1471,7 +1540,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 </script>
 """
     (docs_dir / "queue").mkdir(parents=True, exist_ok=True)
-    (docs_dir / "queue" / "index.html").write_text(_base_html("Priority Queue", "Priority Queue", queue_body, depth=1), encoding="utf-8", newline="\n")
+    (docs_dir / "queue" / "index.html").write_text(_base_html("Priority Queue", "Priority Queue", queue_body, depth=1, canonical_path="queue/"), encoding="utf-8", newline="\n")
 
     assets_dir = docs_dir / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
@@ -1503,31 +1572,43 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         encoding="utf-8",
         newline="\n",
     )
+    (docs_dir / f"{INDEXNOW_KEY}.txt").write_text(f"{INDEXNOW_KEY}\n", encoding="utf-8", newline="\n")
 
-    # 5. Sitemap and Atom feed
-    urls = [
-        f"{PAGES_BASE_URL}/",
-        f"{PAGES_BASE_URL}/queue/",
-        f"{PAGES_BASE_URL}/help/",
-        f"{PAGES_BASE_URL}/donate/",
-        f"{PAGES_BASE_URL}/contributors/",
-        f"{PAGES_BASE_URL}/journals/",
-        f"{PAGES_BASE_URL}/subfields/",
-        f"{PAGES_BASE_URL}/institutions/",
-        f"{PAGES_BASE_URL}/methods/",
-        f"{PAGES_BASE_URL}/authors/",
-        f"{PAGES_BASE_URL}/editors/",
-        f"{PAGES_BASE_URL}/roster/",
-    ] + [f"{PAGES_BASE_URL}/audits/{r['work_id']}/" for r in records]
+    # 5. Sitemap (with accurate ISO-8601 <lastmod>) and Atom feed
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    today_ymd = now_iso[:10]
+    audit_dates = [str(r.get("published_at_utc") or "")[:10] for r in records if len(str(r.get("published_at_utc") or "")) >= 10]
+    latest_ymd = max(audit_dates) if audit_dates else today_ymd
+    url_entries: list[tuple[str, str]] = [
+        (f"{PAGES_BASE_URL}/", latest_ymd),
+        (f"{PAGES_BASE_URL}/queue/", latest_ymd),
+        (f"{PAGES_BASE_URL}/help/", latest_ymd),
+        (f"{PAGES_BASE_URL}/donate/", latest_ymd),
+        (f"{PAGES_BASE_URL}/contributors/", latest_ymd),
+        (f"{PAGES_BASE_URL}/journals/", latest_ymd),
+        (f"{PAGES_BASE_URL}/subfields/", latest_ymd),
+        (f"{PAGES_BASE_URL}/institutions/", latest_ymd),
+        (f"{PAGES_BASE_URL}/methods/", latest_ymd),
+        (f"{PAGES_BASE_URL}/authors/", latest_ymd),
+        (f"{PAGES_BASE_URL}/editors/", latest_ymd),
+        (f"{PAGES_BASE_URL}/roster/", latest_ymd),
+    ] + [
+        (
+            f"{PAGES_BASE_URL}/audits/{r['work_id']}/",
+            str(r.get("published_at_utc") or "")[:10] or today_ymd,
+        )
+        for r in records
+    ]
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{html.escape(u)}</loc></url>\n" for u in urls)
+        + "".join(
+            f"  <url><loc>{html.escape(u)}</loc><lastmod>{html.escape(lm)}</lastmod></url>\n"
+            for u, lm in url_entries
+        )
         + "</urlset>\n"
     )
     (docs_dir / "sitemap.xml").write_text(sitemap, encoding="utf-8", newline="\n")
-
-    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     feed_entries = []
     for r in records[:30]:
         wid = html.escape(r["work_id"])
