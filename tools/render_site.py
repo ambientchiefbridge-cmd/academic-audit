@@ -36,6 +36,14 @@ VERDICT_CODE_LABELS: dict[str, str] = {
     "SYNTHETIC_DATA_DISPERSION_ANOMALY": "synthetic dispersion, cloned summary tuples, or terminal-digit anomaly",
     "PHANTOM_OR_MISMATCHED_CITATION": "cited DOI resolves to unrelated work and authors",
     "EVIDENTIAL_FRAGILITY_ANOMALY": "p-curve fragility below 0.05 or outcome fragility index exceeded by attrition",
+    "SPREADSHEET_OR_MICRODATA_TAMPER_ANOMALY": "deposited spreadsheet XML or participant microdata tamper anomaly",
+    "CORRELATION_MATRIX_OR_OLS_IMPOSSIBILITY": "non-PSD correlation matrix or closed-form OLS reconstruction mismatch",
+    "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY": "supplemental denominator mismatch or covariate suppression contradiction",
+    "PORTFOLIO_DATA_OR_FIGURE_REUSE_ANOMALY": "cross-paper summary reuse, portfolio Carlisle anomaly, or figure reuse",
+    "PLOT_GEOMETRY_STAT_MISMATCH": "calibrated plot dot count, SD/SEM bar geometry, or starred p-value mismatch",
+    "UNDISCLOSED_RETRACTED_CITATION_DEPENDENCY": "bibliography cites a pre-publication retracted work without disclosure",
+    "CITATION_SEQUENCE_PARAPHRASE_OVERLAP": "ordered citation-sequence isomorphism with an earlier uncited work",
+    "TABLE_SKELETON_TEMPLATE_CLONE": "non-standard table skeleton and cell-ratio match across disjoint cohorts",
     "DUPLICATE_IMAGE_REGION_DETECTED": "duplicated image region detected",
     "PRIMARY_DATA_REANALYSIS_MISMATCH": "open dataset reanalysis disagrees with text",
     "REPRODUCED_CLEAN": "reproduced clean against source checks",
@@ -2905,9 +2913,39 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 
     # Methods / taxonomy page
     tax_trs = "".join(f"<tr><td><code>{html.escape(r['verdict_code'])}</code></td><td>{r['paper_count']}</td></tr>" for r in taxonomy_rows)
+    retro_html = ""
+    retro_json_path = data_dir / "concealment_retro_scan.json"
+    if retro_json_path.is_file():
+        try:
+            retro = json.loads(retro_json_path.read_text(encoding="utf-8"))
+            det_rows = retro.get("detectors") or []
+            det_trs = "".join(
+                f"<tr><td>{html.escape(str(d.get('name') or ''))}</td>"
+                f"<td>{int(d.get('audits_scanned') or 0)}</td>"
+                f"<td>{int(d.get('audits_with_surface') or 0)}</td>"
+                f"<td>{int(d.get('confirmed_anomalies') or 0)}</td>"
+                f"<td>{int(d.get('leads_or_warnings') or 0)}</td></tr>"
+                for d in det_rows
+            )
+            n_tot = int(retro.get("audits_scanned") or 0)
+            n_up = int(retro.get("audits_upgraded_or_confirmed") or 0)
+            scanned_utc = html.escape(str(retro.get("generated_at_utc") or ""))
+            retro_html = (
+                f"<h2>Adversarial concealment retro-scan ({n_tot} completed audits)</h2>"
+                f"<p>Deterministic eight-detector sweep across all {n_tot} completed audits "
+                f"(updated {scanned_utc}; {n_up} audit(s) with confirmed concealment discrepancies). "
+                f"<a href=\"../data/concealment_retro_scan.csv\">Download CSV</a> | "
+                f"<a href=\"../data/concealment_retro_scan.json\">Download JSON</a>.</p>"
+                f"<table><thead><tr><th>Detector</th><th>Audits scanned</th><th>Audits with surface</th>"
+                f"<th>Confirmed anomalies</th><th>Leads / warnings</th></tr></thead>"
+                f"<tbody>{det_trs}</tbody></table>"
+            )
+        except (OSError, json.JSONDecodeError):
+            retro_html = ""
     methods_body = (
         f"<h1>Verdict taxonomy counts</h1><p>Distribution of deterministic kernel verdict codes across all verified audits. <a href=\"../data/by_taxonomy.csv\">Download CSV</a>.</p>"
         f"<table><thead><tr><th>Verdict code</th><th>Audited papers</th></tr></thead><tbody>{tax_trs or '<tr><td colspan=\"2\">No records yet.</td></tr>'}</tbody></table>"
+        f"{retro_html}"
     )
     (docs_dir / "methods").mkdir(parents=True, exist_ok=True)
     (docs_dir / "methods" / "index.html").write_text(_base_html("Taxonomy", "Taxonomy", methods_body, depth=1, canonical_path="methods/"), encoding="utf-8", newline="\n")

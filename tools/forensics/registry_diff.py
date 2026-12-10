@@ -1,9 +1,19 @@
 #!/usr/bin/env python3
-"""Deterministic ClinicalTrials.gov APIv2 registry vs. published paper alignment verifier."""
+"""Deterministic ClinicalTrials.gov APIv2, historical Wayback/OSF snapshot, and timeline alignment verifier."""
 from __future__ import annotations
 
+from datetime import date
+import json
+from pathlib import Path
 import re
 from typing import Any
+import urllib.parse
+
+from lxml import html as lxml_html
+
+from forensics.source_anchor import _http_get_browser_ua, fetch_public_url_blob
+
+DATE_RE = re.compile(r"^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?")
 
 
 def _token_set(text: str) -> set[str]:
@@ -24,11 +34,291 @@ def _jaccard(a: set[str], b: set[str]) -> float:
     return len(a & b) / len(a | b)
 
 
+def _parse_iso_date(val: Any) -> date | None:
+    s = str(val or "").strip()
+    m = DATE_RE.match(s)
+    if not m:
+        return None
+    y = int(m.group(1))
+    mo = int(m.group(2)) if m.group(2) else 1
+    d = int(m.group(3)) if m.group(3) else 1
+    try:
+        return date(y, max(1, min(12, mo)), max(1, min(28, d)))
+    except ValueError:
+        return None
+
+
+def parse_historical_registry_snapshot(raw_bytes: bytes) -> dict[str, Any]:
+    """Parse primary outcome measures, timeframes, and planned enrollment from Wayback CT.gov HTML or OSF/CT.gov JSON."""
+    stripped = raw_bytes.lstrip()
+    if stripped.startswith(b"{"):
+        try:
+            obj = json.loads(stripped.decode("utf-8", errors="replace"))
+        except json.JSONDecodeError:
+            obj = {}
+        # ClinicalTrials.gov v2 JSON format
+        if "protocolSection" in obj:
+            proto = obj.get("protocolSection") or {}
+            primaries = (proto.get("outcomesModule") or {}).get("primaryOutcomes") or []
+            measures = [str(o.get("measure") or "").strip() for o in primaries if o.get("measure")]
+            timeframes = [str(o.get("timeFrame") or "").strip() for o in primaries if o.get("timeFrame")]
+            enroll = ((proto.get("designModule") or {}).get("enrollmentInfo") or {}).get("count")
+            enroll_int = int(enroll) if isinstance(enroll, (int, float)) and enroll > 0 else None
+            return {
+                "format": "ctgov_v2_json",
+                "primary_outcomes": measures,
+                "timeframes": timeframes,
+                "enrollment": enroll_int,
+            }
+        # OSF Registration JSON API v2 format
+        data = obj.get("data") if isinstance(obj.get("data"), dict) else obj
+        attrs = data.get("attributes") if isinstance(data.get("attributes"), dict) else {}
+        reg_meta = attrs.get("registration_responses") or attrs.get("registered_meta") or {}
+        blob_texts: list[str] = []
+        if isinstance(reg_meta, dict):
+            for k, v in reg_meta.items():
+                if any(tok in k.lower() for tok in ("outcome", "dependent", "hypothes", "primary", "sample", "size")):
+                    if isinstance(v, dict):
+                        val_s = str(v.get("value") or "")
+                    else:
+                        val_s = str(v or "")
+                    if val_s.strip():
+                        blob_texts.append(f"{k}: {val_s.strip()}")
+        title = str(attrs.get("title") or "").strip()
+        desc = str(attrs.get("description") or "").strip()
+        outcomes = blob_texts or ([desc] if desc else ([title] if title else []))
+        enroll_int = None
+        for txt in outcomes:
+            m_n = re.search(r"\b(?:n|sample\s+size|participants?|enrollment)\s*[=:]\s*(\d{2,6})\b", txt, re.IGNORECASE)
+            if m_n:
+                enroll_int = int(m_n.group(1))
+                break
+        return {
+            "format": "osf_registration_json",
+            "primary_outcomes": outcomes[:10],
+            "timeframes": [],
+            "enrollment": enroll_int,
+            "date_registered": str(attrs.get("date_registered") or ""),
+        }
+
+    # Archived ClinicalTrials.gov HTML (ct2/show/NCT... or study/NCT...)
+    text_html = raw_bytes.decode("utf-8", errors="replace")
+    measures: list[str] = []
+    timeframes: list[str] = []
+    enroll_int = None
+    try:
+        doc = lxml_html.fromstring(text_html)
+        full_text = " ".join(doc.itertext())
+        # Legacy ct2/show markup places primary outcomes in <div id="tab-body"> / <table class="ct-data_table">
+        # or list items under a "Primary Outcome Measures" heading
+        for heading in doc.xpath(
+            ".//*[self::h2 or self::h3 or self::h4 or self::div or self::th or self::span]"
+            "[contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'primary outcome measure')]"
+        ):
+            parent = heading.getparent()
+            if parent is None:
+                continue
+            block_nodes = parent.xpath(".//li | .//tr/td[1] | .//p")
+            for node in block_nodes[:12]:
+                txt = " ".join(node.itertext()).strip()
+                if len(txt) < 8 or "primary outcome measure" in txt.lower():
+                    continue
+                m_tf = re.search(r"\[\s*Time\s*Frame\s*:\s*([^\]]+)\]", txt, re.IGNORECASE)
+                if m_tf:
+                    timeframes.append(m_tf.group(1).strip())
+                    clean_m = txt[: m_tf.start()].strip(" -;:")
+                else:
+                    clean_m = txt
+                if clean_m and clean_m not in measures and len(clean_m) <= 400:
+                    measures.append(clean_m)
+            if measures:
+                break
+        # Fallback regex over flattened text
+        if not measures:
+            m_sec = re.search(
+                r"Primary Outcome Measures?\s*:?\s*(.{15,1500}?)(?:Secondary Outcome Measures?|Eligibility Criteria|Contacts and Locations|$)",
+                full_text,
+                re.IGNORECASE,
+            )
+            if m_sec:
+                chunk = " ".join(m_sec.group(1).split())
+                for m_tf in re.finditer(r"\[\s*Time\s*Frame\s*:\s*([^\]]+)\]", chunk, re.IGNORECASE):
+                    timeframes.append(m_tf.group(1).strip())
+                cleaned = re.sub(r"\[\s*Time\s*Frame\s*:[^\]]+\]", "", chunk, flags=re.IGNORECASE).strip()
+                if cleaned:
+                    measures.append(cleaned[:400])
+        m_enr = re.search(
+            r"(?:Estimated|Actual)?\s*Enrollment\s*:?\s*([0-9,]{2,8})\s*(?:participants|subjects|patients)?",
+            full_text,
+            re.IGNORECASE,
+        )
+        if m_enr:
+            val = int(m_enr.group(1).replace(",", ""))
+            if 1 <= val <= 5_000_000:
+                enroll_int = val
+    except Exception:
+        pass
+
+    return {
+        "format": "wayback_ctgov_html",
+        "primary_outcomes": measures,
+        "timeframes": timeframes,
+        "enrollment": enroll_int,
+    }
+
+
+def fetch_wayback_ctgov_precompletion(
+    nct_id: str,
+    cutoff_ymd: str,
+    cache_dir: Path,
+    force_refresh: bool = False,
+) -> dict[str, Any]:
+    """Query Wayback Machine CDX for the earliest/pre-completion archived snapshot of a ClinicalTrials.gov study."""
+    clean_nct = nct_id.strip().upper()
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    meta_dest = cache_dir / f"wayback_cdx_{clean_nct}.json"
+    if meta_dest.is_file() and not force_refresh:
+        try:
+            return json.loads(meta_dest.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            pass
+
+    cutoff_digits = re.sub(r"\D+", "", cutoff_ymd or "")[:8]
+    rows: list[list[str]] = []
+    for base_path in (f"clinicaltrials.gov/ct2/show/{clean_nct}", f"clinicaltrials.gov/study/{clean_nct}"):
+        qs = urllib.parse.urlencode(
+            {
+                "url": base_path,
+                "output": "json",
+                "fl": "timestamp,original,statuscode",
+                "filter": "statuscode:200",
+                "limit": "40",
+            }
+        )
+        try:
+            raw = _http_get_browser_ua(f"https://web.archive.org/cdx/search/cdx?{qs}", timeout=20, retries=1)
+            parsed = json.loads(raw.decode("utf-8"))
+            if isinstance(parsed, list) and len(parsed) > 1:
+                rows.extend(parsed[1:])
+        except Exception:
+            continue
+
+    rows.sort(key=lambda r: str(r[0]))
+    chosen = None
+    if rows:
+        if cutoff_digits:
+            pre_rows = [r for r in rows if str(r[0])[:8] <= cutoff_digits]
+            chosen = pre_rows[0] if pre_rows else rows[0]
+        else:
+            chosen = rows[0]
+
+    result: dict[str, Any] = {
+        "nct_id": clean_nct,
+        "cutoff_ymd": cutoff_ymd,
+        "snapshot_count": len(rows),
+        "chosen_timestamp": None,
+        "wayback_url": None,
+        "snapshot_sha256": None,
+        "parsed": None,
+    }
+    if chosen:
+        ts, orig = str(chosen[0]), str(chosen[1])
+        wb_url = f"https://web.archive.org/web/{ts}id_/{orig}"
+        result["chosen_timestamp"] = ts
+        result["wayback_url"] = wb_url
+        try:
+            raw_snap, _, snap_sha = fetch_public_url_blob(
+                wb_url,
+                cache_dir=cache_dir,
+                source_id=f"wb_{clean_nct}_{ts}",
+                force_refresh=force_refresh,
+            )
+            result["snapshot_sha256"] = snap_sha
+            result["parsed"] = parse_historical_registry_snapshot(raw_snap)
+        except Exception as exc:
+            result["fetch_error"] = str(exc)
+
+    meta_dest.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    return result
+
+
+def fetch_osf_registration_metadata(
+    osf_id: str,
+    cache_dir: Path,
+    force_refresh: bool = False,
+) -> dict[str, Any]:
+    """Fetch public OSF registration metadata via https://api.osf.io/v2/registrations/{osf_id}/."""
+    clean_id = re.sub(r"[^A-Za-z0-9]+", "", osf_id.strip())
+    if not clean_id:
+        raise ValueError("Empty OSF registration ID")
+    url = f"https://api.osf.io/v2/registrations/{clean_id}/"
+    raw, _, sha = fetch_public_url_blob(url, cache_dir=cache_dir, source_id=f"osf_reg_{clean_id}", force_refresh=force_refresh)
+    parsed = parse_historical_registry_snapshot(raw)
+    return {
+        "osf_id": clean_id,
+        "url": url,
+        "sha256": sha,
+        "parsed": parsed,
+    }
+
+
+def analyze_registry_timeline(
+    nct_study_json: dict[str, Any],
+    paper_received_date: str = "",
+) -> dict[str, Any]:
+    """Inspect ClinicalTrials.gov statusModule dates for retrospective registration and post-completion updates."""
+    proto = nct_study_json.get("protocolSection") or {}
+    status = proto.get("statusModule") or {}
+
+    start_str = str((status.get("startDateStruct") or {}).get("date") or "")
+    primary_comp_str = str((status.get("primaryCompletionDateStruct") or {}).get("date") or "")
+    comp_str = str((status.get("completionDateStruct") or {}).get("date") or "")
+    first_submit_str = str(status.get("studyFirstSubmitDate") or "")
+    first_post_str = str((status.get("studyFirstPostDateStruct") or {}).get("date") or "")
+    last_update_str = str((status.get("lastUpdatePostDateStruct") or {}).get("date") or "")
+
+    d_start = _parse_iso_date(start_str)
+    d_primary = _parse_iso_date(primary_comp_str)
+    d_submit = _parse_iso_date(first_submit_str) or _parse_iso_date(first_post_str)
+    d_update = _parse_iso_date(last_update_str)
+    d_received = _parse_iso_date(paper_received_date)
+
+    retrospective_days: int | None = None
+    retrospective_registration = False
+    if d_start and d_submit:
+        retrospective_days = (d_submit - d_start).days
+        retrospective_registration = retrospective_days > 90
+
+    post_completion_update_days: int | None = None
+    post_completion_update = False
+    if d_primary and d_update:
+        post_completion_update_days = (d_update - d_primary).days
+        post_completion_update = post_completion_update_days > 30
+
+    post_received_update = bool(d_received and d_update and (d_update - d_received).days > 0)
+
+    return {
+        "start_date": start_str or None,
+        "primary_completion_date": primary_comp_str or None,
+        "completion_date": comp_str or None,
+        "study_first_submit_date": first_submit_str or None,
+        "study_first_post_date": first_post_str or None,
+        "last_update_post_date": last_update_str or None,
+        "retrospective_days": retrospective_days,
+        "retrospective_registration_gt90d": retrospective_registration,
+        "post_completion_update_days": post_completion_update_days,
+        "post_completion_update_gt30d": post_completion_update,
+        "post_received_update": post_received_update,
+    }
+
+
 def verify_trial_registry_alignment(
     nct_study_json: dict[str, Any],
     paper_claims: dict[str, Any],
+    historical_snapshot_bytes: bytes | None = None,
+    paper_received_date: str = "",
 ) -> dict[str, Any]:
-    """Compare ClinicalTrials.gov APIv2 primary outcomes, timeframes, and planned enrollment against paper claims."""
+    """Compare ClinicalTrials.gov APIv2 and optional pre-completion historical snapshot against paper claims."""
     proto = nct_study_json.get("protocolSection") or {}
     id_mod = proto.get("identificationModule") or {}
     nct_id = str(id_mod.get("nctId") or paper_claims.get("nct_id") or "")
@@ -43,15 +333,21 @@ def verify_trial_registry_alignment(
     reg_n = enroll_info.get("count")
     reg_n = int(reg_n) if isinstance(reg_n, (int, float)) and reg_n > 0 else None
 
+    timeline = analyze_registry_timeline(
+        nct_study_json,
+        paper_received_date=paper_received_date or str(paper_claims.get("paper_received_date") or ""),
+    )
+
     pub_outcomes = [str(x).strip() for x in (paper_claims.get("published_primary_outcomes") or []) if str(x).strip()]
     pub_timeframe = str(paper_claims.get("published_timeframe") or "").strip()
     analyzed_n = paper_claims.get("analyzed_n")
     analyzed_n = int(analyzed_n) if isinstance(analyzed_n, (int, float)) and analyzed_n > 0 else None
     disclosed = bool(paper_claims.get("disclosed_in_paper", False))
+    check_retrospective = bool(paper_claims.get("retrospective_registration_checked", False))
 
     divergences: list[dict[str, Any]] = []
 
-    # 1. Primary outcome measure lexical overlap check
+    # 1. Current registry primary outcome measure lexical overlap check
     best_overlap = 1.0
     if reg_measures and pub_outcomes:
         reg_sets = [_token_set(m) for m in reg_measures]
@@ -68,10 +364,9 @@ def verify_trial_registry_alignment(
                 }
             )
 
-    # 2. Timeframe divergence check (if both provided)
+    # 2. Timeframe divergence check
     if reg_timeframes and pub_timeframe:
         tf_overlap = max(_jaccard(_token_set(pub_timeframe), _token_set(rt)) for rt in reg_timeframes)
-        # Also compare numeric time windows (e.g., "12 weeks" vs "4 weeks")
         reg_nums = {tuple(re.findall(r"\d+", rt)) for rt in reg_timeframes if re.findall(r"\d+", rt)}
         pub_nums = tuple(re.findall(r"\d+", pub_timeframe))
         if tf_overlap < 0.20 and pub_nums and reg_nums and pub_nums not in reg_nums:
@@ -98,6 +393,50 @@ def verify_trial_registry_alignment(
                 }
             )
 
+    # 4. Retrospective registration check (>90 days after study start without disclosure)
+    if check_retrospective and timeline["retrospective_registration_gt90d"]:
+        divergences.append(
+            {
+                "kind": "retrospective_registration",
+                "start_date": timeline["start_date"],
+                "study_first_submit_date": timeline["study_first_submit_date"],
+                "retrospective_days": timeline["retrospective_days"],
+            }
+        )
+
+    # 5. Historical pre-completion snapshot comparison (catches post-completion registry edits)
+    historical_parsed: dict[str, Any] | None = None
+    if historical_snapshot_bytes:
+        historical_parsed = parse_historical_registry_snapshot(historical_snapshot_bytes)
+        hist_measures = historical_parsed.get("primary_outcomes") or []
+        hist_enroll = historical_parsed.get("enrollment")
+        if hist_measures and pub_outcomes:
+            h_sets = [_token_set(m) for m in hist_measures]
+            p_sets = [_token_set(m) for m in pub_outcomes]
+            h_overlap = min(max(_jaccard(ps, hs) for hs in h_sets) for ps in p_sets)
+            if h_overlap < 0.25:
+                divergences.append(
+                    {
+                        "kind": "post_completion_outcome_or_enrollment_amendment",
+                        "subkind": "historical_primary_outcome_switch",
+                        "historical_primary_outcomes": hist_measures,
+                        "published_primary_outcomes": pub_outcomes,
+                        "min_token_jaccard": round(h_overlap, 4),
+                    }
+                )
+        if hist_enroll and analyzed_n:
+            h_ratio = analyzed_n / hist_enroll
+            if abs(1.0 - h_ratio) > 0.25:
+                divergences.append(
+                    {
+                        "kind": "post_completion_outcome_or_enrollment_amendment",
+                        "subkind": "historical_enrollment_change",
+                        "historical_enrollment": hist_enroll,
+                        "published_analyzed_n": analyzed_n,
+                        "ratio_analyzed_to_historical": round(h_ratio, 4),
+                    }
+                )
+
     confirmed_divergence = bool(divergences) and (not disclosed)
     return {
         "check_type": "registry_diff",
@@ -109,6 +448,8 @@ def verify_trial_registry_alignment(
         "published_timeframe": pub_timeframe,
         "published_analyzed_n": analyzed_n,
         "disclosed_in_paper": disclosed,
+        "timeline": timeline,
+        "historical_snapshot": historical_parsed,
         "outcome_token_overlap": round(best_overlap, 4),
         "enrollment_ratio": round(enrollment_ratio, 4) if enrollment_ratio is not None else None,
         "divergences": divergences,

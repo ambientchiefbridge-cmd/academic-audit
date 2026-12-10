@@ -24,6 +24,7 @@ from forensics.baseline_and_figures import (  # noqa: E402
     verify_baseline_table_carlisle,
     verify_subpanel_duplication,
 )
+from forensics.correlation_and_matrix import verify_correlation_matrix_and_regression  # noqa: E402
 from forensics.fabrication_indicators import (  # noqa: E402
     verify_citation_forensics,
     verify_synthetic_data_forensics,
@@ -31,18 +32,24 @@ from forensics.fabrication_indicators import (  # noqa: E402
 from forensics.funding_and_coi import verify_undisclosed_coi  # noqa: E402
 from forensics.law_review_overlap import verify_law_review_overlap  # noqa: E402
 from forensics.plagiarism_and_mills import verify_spinbot_plagiarism  # noqa: E402
+from forensics.plot_digitizer import verify_plot_geometry  # noqa: E402
+from forensics.portfolio_and_figures import verify_portfolio_reuse  # noqa: E402
 from forensics.reexecution_sandbox import run_reexecution_witness  # noqa: E402
 from forensics.regression_consistency import verify_regression_parameter  # noqa: E402
 from forensics.registry_diff import verify_trial_registry_alignment  # noqa: E402
 from forensics.reproducibility_crisis import verify_evidential_fragility  # noqa: E402
 from forensics.source_anchor import (  # noqa: E402
+    fetch_canonical_cms_open_payments_snapshot,
+    fetch_canonical_openalex_retraction_snapshot,
     fetch_canonical_openalex_snapshot,
     fetch_clinicaltrials_study,
     fetch_jats_xml,
     fetch_oa_pdf,
+    fetch_public_url_blob,
     sha256_bytes,
     verify_quote_anchor,
 )
+from forensics.spreadsheet_forensics import verify_spreadsheet_forensics  # noqa: E402
 from forensics.sprite_feasibility import check_bounded_moment_feasibility  # noqa: E402
 from forensics.stat_consistency import (  # noqa: E402
     verify_contingency,
@@ -50,6 +57,8 @@ from forensics.stat_consistency import (  # noqa: E402
     verify_grimmer,
     verify_nhst,
 )
+from forensics.structural_isomorphism import verify_structural_isomorphism  # noqa: E402
+from forensics.supplement_conservation import verify_supplement_conservation  # noqa: E402
 from plain_summary import validate_plain_summary  # noqa: E402
 from safety_and_redact import scan_directory  # noqa: E402
 from timestamp_proof import compute_bundle_payload_sha256, sha256_file, verify_tsr  # noqa: E402
@@ -150,6 +159,44 @@ def _load_canonical_source(
                 raw, _, _ = fetch_canonical_openalex_snapshot(doi_or_id, cache_dir, force_refresh=live_fetch)
             except Exception as exc:
                 errors.append(f"Gate A: failed fetching OpenAlex canonical snapshot for {doi_or_id}: {exc}")
+                continue
+        elif kind == "openalex_retraction_json":
+            doi_or_id = str(entry.get("doi") or entry.get("openalex_id") or "").strip()
+            if not doi_or_id:
+                errors.append(f"Gate A: openalex_retraction_json source {sid!r} missing doi or openalex_id")
+                continue
+            try:
+                raw, _, _ = fetch_canonical_openalex_retraction_snapshot(doi_or_id, cache_dir, force_refresh=live_fetch)
+            except Exception as exc:
+                errors.append(f"Gate A: failed fetching OpenAlex retraction snapshot for {doi_or_id}: {exc}")
+                continue
+        elif kind in ("wayback_snapshot", "public_url_blob"):
+            blob_url = str(entry.get("url") or "").strip()
+            if not blob_url:
+                errors.append(f"Gate A: {kind} source {sid!r} missing url")
+                continue
+            try:
+                raw, _, _ = fetch_public_url_blob(blob_url, cache_dir=cache_dir, source_id=sid, force_refresh=live_fetch)
+            except Exception as exc:
+                errors.append(f"Gate A: failed fetching {kind} source {sid!r}: {exc}")
+                continue
+        elif kind == "cms_open_payments_json":
+            npi = str(entry.get("npi") or "").strip()
+            dataset_id = str(entry.get("dataset_id") or "").strip()
+            mfr_filter = str(entry.get("manufacturer_filter") or "").strip()
+            if not npi or not dataset_id:
+                errors.append(f"Gate A: cms_open_payments_json source {sid!r} missing npi or dataset_id")
+                continue
+            try:
+                raw, _, _ = fetch_canonical_cms_open_payments_snapshot(
+                    npi=npi,
+                    dataset_id=dataset_id,
+                    manufacturer_filter=mfr_filter,
+                    cache_dir=cache_dir,
+                    force_refresh=live_fetch,
+                )
+            except Exception as exc:
+                errors.append(f"Gate A: failed fetching CMS Open Payments snapshot for {sid!r}: {exc}")
                 continue
         elif kind == "oa_pdf":
             pdf_url = str(entry.get("url") or "").strip()
@@ -305,7 +352,53 @@ def _run_kernel_check(
             if sid not in sources:
                 return {}, errors + [f"Gate A: registry_diff missing nct_source_id {sid!r} in sources"]
             nct_json = json.loads(sources[sid].decode("utf-8"))
-            res = verify_trial_registry_alignment(nct_json, params.get("paper_claims") or {})
+            hist_sid = str(params.get("historical_source_id") or "")
+            hist_bytes = sources.get(hist_sid) if hist_sid else None
+            if hist_sid and hist_bytes is None:
+                return {}, errors + [f"Gate A: registry_diff missing historical_source_id {hist_sid!r} in sources"]
+            res = verify_trial_registry_alignment(
+                nct_json,
+                params.get("paper_claims") or {},
+                historical_snapshot_bytes=hist_bytes,
+                paper_received_date=str(params.get("paper_received_date") or ""),
+            )
+        elif ctype == "spreadsheet_forensics":
+            ds_sid = str(params.get("dataset_source_id") or "")
+            if ds_sid not in sources:
+                return {}, errors + [f"Gate A: spreadsheet_forensics missing dataset_source_id {ds_sid!r} in sources"]
+            res = verify_spreadsheet_forensics(
+                raw_bytes=sources[ds_sid],
+                filename=str(params.get("filename") or "dataset.xlsx"),
+                group_col=params.get("group_col"),
+                has_header=bool(params.get("has_header", True)),
+            )
+        elif ctype == "correlation_matrix_forensics":
+            res = verify_correlation_matrix_and_regression(**params)
+        elif ctype == "supplement_conservation":
+            res = verify_supplement_conservation(**params)
+        elif ctype == "portfolio_reuse":
+            res = verify_portfolio_reuse(**params)
+        elif ctype == "plot_geometry":
+            res = verify_plot_geometry(**params)
+        elif ctype == "structural_isomorphism":
+            si_mode = str(params.get("mode") or "retracted_citation_dependency").strip().lower()
+            if si_mode == "retracted_citation_dependency":
+                canon_sid = str(params.get("canonical_source_id") or "")
+                if canon_sid not in sources:
+                    return {}, errors + [f"Gate A: structural_isomorphism missing canonical_source_id {canon_sid!r} in sources"]
+                canon_obj = json.loads(sources[canon_sid].decode("utf-8"))
+                res = verify_structural_isomorphism(
+                    mode=si_mode,
+                    cited_entry_quote=str((locator or {}).get("verbatim_quote") or params.get("cited_entry_quote") or ""),
+                    cited_doi=str(params.get("cited_doi") or ""),
+                    canonical_retraction_obj=canon_obj,
+                    target_pub_year=int(params.get("target_pub_year") or 0),
+                    retraction_notice_year=params.get("retraction_notice_year"),
+                    citation_context_quote=str(params.get("citation_context_quote") or ""),
+                    meta_analysis_flip_confirmed=bool(params.get("meta_analysis_flip_confirmed", False)),
+                )
+            else:
+                res = verify_structural_isomorphism(**params)
         elif ctype == "baseline_carlisle":
             res = verify_baseline_table_carlisle(**params)
         elif ctype == "subpanel_duplication":
@@ -455,6 +548,14 @@ def _run_kernel_check(
             comp_bytes = sources.get(comp_sid) if comp_sid else None
             if comp_sid and comp_bytes is None:
                 return {}, errors + [f"Gate A: funding_coi missing comparator_source_id {comp_sid!r}"]
+            cms_sid = str(params.get("cms_source_id") or "")
+            cms_bytes = sources.get(cms_sid) if cms_sid else None
+            if cms_sid and cms_bytes is None:
+                return {}, errors + [f"Gate A: funding_coi missing cms_source_id {cms_sid!r}"]
+            pat_sid = str(params.get("patent_source_id") or "")
+            pat_bytes = sources.get(pat_sid) if pat_sid else None
+            if pat_sid and pat_bytes is None:
+                return {}, errors + [f"Gate A: funding_coi missing patent_source_id {pat_sid!r}"]
             res = verify_undisclosed_coi(
                 target_xml_bytes=sources[target_sid],
                 claimed_no_coi_quote=str((locator or {}).get("verbatim_quote") or params.get("claimed_no_coi_quote") or ""),
@@ -466,6 +567,14 @@ def _run_kernel_check(
                 comparator_coi_quote=str(params.get("comparator_coi_quote") or ""),
                 undisclosed_entity_terms=params.get("undisclosed_entity_terms"),
                 shared_author_surname=str(params.get("shared_author_surname") or ""),
+                cms_payments_json_bytes=cms_bytes,
+                author_npi=str(params.get("author_npi") or ""),
+                manufacturer_terms=params.get("manufacturer_terms"),
+                intervention_terms=params.get("intervention_terms"),
+                min_payment_usd=float(params.get("min_payment_usd", 5000.0)),
+                paper_pub_year=params.get("paper_pub_year"),
+                patent_record_json_bytes=pat_bytes,
+                paper_submission_or_pub_date=str(params.get("paper_submission_or_pub_date") or ""),
             )
         elif ctype == "reexecution_sandbox":
             if trusted_kernel_only:

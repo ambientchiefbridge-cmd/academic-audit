@@ -19,6 +19,29 @@ from lxml import etree
 from pypdf import PdfReader
 
 USER_AGENT = "academic-audit/1.0 (+https://github.com/ambientchiefbridge-cmd/academic-audit; mailto:academic-audit@users.noreply.github.com)"
+BROWSER_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) academic-audit/1.0"
+ALLOWED_PUBLIC_BLOB_HOSTS: set[str] = {
+    "web.archive.org",
+    "cdn.ncbi.nlm.nih.gov",
+    "pmc.ncbi.nlm.nih.gov",
+    "zenodo.org",
+    "api.osf.io",
+    "files.osf.io",
+    "osf.io",
+    "ndownloader.figshare.com",
+    "api.figshare.com",
+    "figshare.com",
+    "datadryad.org",
+    "raw.githubusercontent.com",
+    "api.crossref.org",
+    "openpaymentsdata.cms.gov",
+    "npiregistry.cms.hhs.gov",
+    "patents.google.com",
+}
+PMC_BLOB_URL_RE = re.compile(r"https://cdn\.ncbi\.nlm\.nih\.gov/pmc/blobs/[^\s\"'<>)]+", re.IGNORECASE)
+PMC_REL_BIN_RE = re.compile(r"/articles/instance/\d+/bin/[^\s\"'<>)]+", re.IGNORECASE)
+IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".tif", ".tiff"}
+SUPPLEMENT_EXTS = {".xlsx", ".xls", ".csv", ".tsv", ".pdf", ".docx", ".doc", ".zip", ".txt", ".sav", ".dta", ".rds"}
 NCT_RE = re.compile(r"\bNCT\d{8}\b")
 DATA_DEPOSIT_RE = re.compile(
     r"https?://(?:doi\.org/10\.(?:5281/zenodo|17605/osf\.io|6084/m9\.figshare|5061/dryad)[^\s<>\"')]+|"
@@ -506,7 +529,7 @@ def verify_quote_anchor(canonical_bytes: bytes, locator: dict[str, Any]) -> tupl
     source_kind = str(locator.get("source_kind") or "jats_xml").lower()
     xpath_expr = str(locator.get("xpath") or "").strip()
     is_pdf_kind = source_kind == "oa_pdf" or (
-        source_kind == "local_private_file"
+        source_kind in ("local_private_file", "public_url_blob")
         and (str(locator.get("file_format") or "").lower() == "pdf" or canonical_bytes[:5] == b"%PDF-")
     )
     if source_kind == "jats_xml" or (
@@ -569,3 +592,230 @@ def verify_quote_anchor(canonical_bytes: bytes, locator: dict[str, Any]) -> tupl
             return False, f"Anchored numeric token {tok!r} not present inside verbatim_quote"
 
     return True, "OK"
+
+
+def _http_get_browser_ua(url: str, timeout: int = 25, retries: int = 2) -> bytes:
+    """HTTP GET with a standard browser-prefixed User-Agent for PMC CDN, CMS Open Payments, and Patents XHR."""
+    last_err: Exception | None = None
+    for attempt in range(retries + 1):
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": BROWSER_USER_AGENT,
+                "Accept": "application/json,text/html,*/*",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_err = exc
+            if attempt < retries:
+                time.sleep(1.5 * (attempt + 1))
+    raise RuntimeError(f"HTTP GET failed for {url}: {last_err}")
+
+
+def fetch_pmc_media_manifest(
+    pmcid: str,
+    cache_dir: Path,
+    force_refresh: bool = False,
+) -> dict[str, Any]:
+    """Fetch PMC article HTML and enumerate cdn.ncbi.nlm.nih.gov/pmc/blobs figure and supplement URLs."""
+    clean_id = pmcid.strip().upper()
+    if not clean_id.startswith("PMC"):
+        clean_id = f"PMC{clean_id}"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    dest = cache_dir / f"{clean_id}_media_manifest.json"
+    if dest.is_file() and not force_refresh:
+        try:
+            return json.loads(dest.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            pass
+
+    article_url = f"https://pmc.ncbi.nlm.nih.gov/articles/{clean_id}/"
+    html_bytes = _http_get_browser_ua(article_url, timeout=25, retries=2)
+    html_text = html_bytes.decode("utf-8", errors="replace")
+
+    seen: set[str] = set()
+    urls: list[str] = []
+    for m in PMC_BLOB_URL_RE.finditer(html_text):
+        u = m.group(0).rstrip(".,;:")
+        if u not in seen:
+            seen.add(u)
+            urls.append(u)
+    for m in PMC_REL_BIN_RE.finditer(html_text):
+        u = "https://pmc.ncbi.nlm.nih.gov" + m.group(0).rstrip(".,;:")
+        if u not in seen:
+            seen.add(u)
+            urls.append(u)
+
+    figures: list[dict[str, str]] = []
+    supplements: list[dict[str, str]] = []
+    other: list[str] = []
+    for u in urls:
+        parsed_path = urllib.parse.urlparse(u).path
+        fname = Path(parsed_path).name
+        ext = Path(fname).suffix.lower()
+        if ext in IMAGE_EXTS:
+            figures.append({"url": u, "filename": fname, "ext": ext})
+        elif ext in SUPPLEMENT_EXTS:
+            supplements.append({"url": u, "filename": fname, "ext": ext})
+        else:
+            other.append(u)
+
+    manifest = {
+        "schema": "pmc-media-manifest.v1",
+        "pmcid": clean_id,
+        "article_url": article_url,
+        "figures": figures,
+        "supplements": supplements,
+        "other_blobs": other,
+    }
+    dest.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    return manifest
+
+
+def fetch_public_url_blob(
+    url: str,
+    cache_dir: Path,
+    source_id: str,
+    force_refresh: bool = False,
+    max_bytes: int = 25_000_000,
+) -> tuple[bytes, Path, str]:
+    """Fetch an immutable public archival/scientific blob from an allowlisted host and cache locally."""
+    parsed = urllib.parse.urlparse(url.strip())
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme not in ("http", "https") or host not in ALLOWED_PUBLIC_BLOB_HOSTS:
+        raise ValueError(f"Disallowed public blob host {host!r} for url {url!r}")
+
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    safe_id = re.sub(r"[^A-Za-z0-9._-]+", "_", source_id.strip() or "blob")
+    ext = Path(parsed.path).suffix.lower()
+    if not ext or len(ext) > 8 or not re.fullmatch(r"\.[a-z0-9]+", ext):
+        ext = ".bin"
+    dest = cache_dir / f"blob_{safe_id}{ext}"
+    if dest.is_file() and not force_refresh:
+        raw = dest.read_bytes()
+        return raw, dest, sha256_bytes(raw)
+
+    raw = _http_get_browser_ua(url.strip(), timeout=35, retries=2)
+    if len(raw) > max_bytes:
+        raise ValueError(f"Blob {url!r} exceeds max_bytes ({len(raw)} > {max_bytes})")
+    dest.write_bytes(raw)
+    return raw, dest, sha256_bytes(raw)
+
+
+def fetch_canonical_openalex_retraction_snapshot(
+    doi_or_id: str,
+    cache_dir: Path,
+    force_refresh: bool = False,
+) -> tuple[bytes, Path, str]:
+    """Build an immutable OpenAlex retraction & reference-graph snapshot for stable CI SHA-256 verification."""
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    safe = re.sub(r"[^A-Za-z0-9._-]+", "_", doi_or_id.strip())
+    dest = cache_dir / f"openalex_retraction_{safe}.json"
+    if dest.is_file() and not force_refresh:
+        raw = dest.read_bytes()
+        return raw, dest, sha256_bytes(raw)
+
+    oa = fetch_openalex_work(doi_or_id, cache_dir, force_refresh=force_refresh)
+    authors = [
+        {
+            "name": str((a.get("author") or {}).get("display_name") or "").strip(),
+            "orcid": str((a.get("author") or {}).get("orcid") or "").removeprefix("https://orcid.org/").strip() or None,
+        }
+        for a in (oa.get("authorships") or [])
+    ]
+    refs = sorted({str(r).strip() for r in (oa.get("referenced_works") or []) if str(r).strip()})
+    immutable = {
+        "schema": "openalex-retraction-immutable.v1",
+        "id": str(oa.get("id") or ""),
+        "doi": str(oa.get("doi") or ""),
+        "title": str(oa.get("title") or ""),
+        "publication_year": oa.get("publication_year"),
+        "publication_date": str(oa.get("publication_date") or ""),
+        "is_retracted": bool(oa.get("is_retracted", False)),
+        "authors": authors,
+        "referenced_works": refs,
+    }
+    raw = (json.dumps(immutable, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
+    dest.write_bytes(raw)
+    return raw, dest, sha256_bytes(raw)
+
+
+def fetch_canonical_cms_open_payments_snapshot(
+    npi: str,
+    dataset_id: str,
+    manufacturer_filter: str = "",
+    cache_dir: Path | None = None,
+    force_refresh: bool = False,
+) -> tuple[bytes, Path, str]:
+    """Fetch and canonicalize CMS Open Payments General Payment rows (supporting comma-separated multi-year dataset UUIDs)."""
+    clean_npi = re.sub(r"\D+", "", str(npi or ""))
+    if len(clean_npi) != 10:
+        raise ValueError(f"Invalid 10-digit NPI: {npi!r}")
+    clean_ds_list = [
+        re.sub(r"[^A-Za-z0-9-]+", "", part.strip())
+        for part in str(dataset_id or "").split(",")
+        if re.sub(r"[^A-Za-z0-9-]+", "", part.strip())
+    ]
+    if not clean_ds_list:
+        raise ValueError("dataset_id is required for CMS Open Payments snapshot")
+    joined_ds = ",".join(clean_ds_list)
+    ds_slug = hashlib.sha256(joined_ds.encode("utf-8")).hexdigest()[:12] if len(clean_ds_list) > 1 else clean_ds_list[0]
+    mf_clean = re.sub(r"[^A-Za-z0-9._-]+", "_", manufacturer_filter.strip().lower()) or "all"
+    target_dir = cache_dir or Path(".")
+    target_dir.mkdir(parents=True, exist_ok=True)
+    dest = target_dir / f"cms_open_payments_{clean_npi}_{ds_slug}_{mf_clean}.json"
+    if dest.is_file() and not force_refresh:
+        raw = dest.read_bytes()
+        return raw, dest, sha256_bytes(raw)
+
+    qs = urllib.parse.urlencode(
+        {
+            "conditions[0][property]": "covered_recipient_npi",
+            "conditions[0][value]": clean_npi,
+            "limit": "200",
+        }
+    )
+    mf_low = manufacturer_filter.strip().lower()
+    canonical_rows: list[dict[str, Any]] = []
+    for idx_ds, ds_item in enumerate(clean_ds_list):
+        if idx_ds > 0:
+            time.sleep(0.35)
+        url = f"https://openpaymentsdata.cms.gov/api/1/datastore/query/{ds_item}/0?{qs}"
+        payload = json.loads(_http_get_browser_ua(url, timeout=30, retries=2).decode("utf-8"))
+        for row in payload.get("results") or []:
+            if not isinstance(row, dict):
+                continue
+            mfr = str(row.get("applicable_manufacturer_or_applicable_gpo_making_payment_name") or "").strip()
+            if mf_low and mf_low not in mfr.lower():
+                continue
+            canonical_rows.append(
+                {
+                    "record_id": str(row.get("record_id") or "").strip(),
+                    "program_year": str(row.get("program_year") or "").strip(),
+                    "date_of_payment": str(row.get("date_of_payment") or "").strip(),
+                    "covered_recipient_npi": str(row.get("covered_recipient_npi") or clean_npi).strip(),
+                    "covered_recipient_first_name": str(row.get("covered_recipient_first_name") or "").strip(),
+                    "covered_recipient_last_name": str(row.get("covered_recipient_last_name") or "").strip(),
+                    "applicable_manufacturer_or_applicable_gpo_making_payment_name": mfr,
+                    "total_amount_of_payment_usdollars": str(row.get("total_amount_of_payment_usdollars") or "0").strip(),
+                    "nature_of_payment_or_transfer_of_value": str(row.get("nature_of_payment_or_transfer_of_value") or "").strip(),
+                    "name_of_drug_or_biological_or_device_or_medical_supply_1": str(
+                        row.get("name_of_drug_or_biological_or_device_or_medical_supply_1") or ""
+                    ).strip(),
+                }
+            )
+    canonical_rows.sort(key=lambda r: (r["record_id"], r["date_of_payment"], r["total_amount_of_payment_usdollars"]))
+    immutable = {
+        "schema": "cms-open-payments-immutable.v1",
+        "npi": clean_npi,
+        "dataset_id": joined_ds,
+        "manufacturer_filter": manufacturer_filter.strip(),
+        "record_count": len(canonical_rows),
+        "records": canonical_rows,
+    }
+    raw = (json.dumps(immutable, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
+    dest.write_bytes(raw)
+    return raw, dest, sha256_bytes(raw)

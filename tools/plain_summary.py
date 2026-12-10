@@ -30,6 +30,14 @@ PLAIN_VERDICT_EXPLANATIONS: dict[str, str] = {
     "SYNTHETIC_DATA_DISPERSION_ANOMALY": "summary tables show cloned multi-decimal values, overly uniform spreads, or non-uniform trailing digits",
     "PHANTOM_OR_MISMATCHED_CITATION": "a cited DOI resolves to an unrelated article and different authors",
     "EVIDENTIAL_FRAGILITY_ANOMALY": "headline significant findings rest on p-values clustered just below 0.05 that fail p-curve power tests, or on 1 to 2 participant outcomes outnumbered by dropouts",
+    "SPREADSHEET_OR_MICRODATA_TAMPER_ANOMALY": "deposited spreadsheet XML or raw participant rows show overridden formula cells, cloned or constant-offset rows, arm-specific digit heaping, or single-arm covariate correlation collapse",
+    "CORRELATION_MATRIX_OR_OLS_IMPOSSIBILITY": "a published correlation matrix cannot arise from any real dataset within rounding bounds, or reported regression estimates contradict the paper's own correlation matrix",
+    "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY": "supplemental subgroup counts do not sum to the main-text sample size, or a bivariate-to-adjusted covariate sign reversal contradicts correlation bounds without disclosure",
+    "PORTFOLIO_DATA_OR_FIGURE_REUSE_ANOMALY": "distinct papers or cohorts share reused multi-decimal summary rows, extreme multi-trial baseline patterns, or duplicated figure panels",
+    "PLOT_GEOMETRY_STAT_MISMATCH": "calibrated bar or dot-plot geometry contradicts the stated sample size, plots standard error as standard deviation, or disagrees with a starred significance claim",
+    "UNDISCLOSED_RETRACTED_CITATION_DEPENDENCY": "the bibliography cites a paper that was already retracted before publication without noting its retraction status",
+    "CITATION_SEQUENCE_PARAPHRASE_OVERLAP": "the ordered sequence of cited references mirrors an earlier uncited work by different authors across seven or more densely aligned citations",
+    "TABLE_SKELETON_TEMPLATE_CLONE": "a non-standard multi-section table layout and cell-ratio profile match an unrelated paper from purportedly different cohorts",
     "REPRODUCED_CLEAN": "all checked numbers, tables, or attributions matched canonical public records with zero discrepancies",
 }
 

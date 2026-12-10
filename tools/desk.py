@@ -42,11 +42,16 @@ from checkout_leases import (  # noqa: E402
     fetch_active_checkouts,
     format_lease_conflict_message,
 )
+from forensics.correlation_and_matrix import (  # noqa: E402
+    extract_jats_correlation_matrices,
+    verify_correlation_matrix_psd,
+)
 from forensics.fabrication_indicators import (  # noqa: E402
     MEAN_SD_PM_RE,
     extract_jats_table_forensic_leads,
     verify_synthetic_data_forensics,
 )
+from forensics.registry_diff import analyze_registry_timeline  # noqa: E402
 from forensics.reproducibility_crisis import extract_evidential_fragility_leads  # noqa: E402
 from forensics.source_anchor import (  # noqa: E402
     _http_get,
@@ -56,10 +61,15 @@ from forensics.source_anchor import (  # noqa: E402
     fetch_jats_xml,
     fetch_oa_pdf,
     fetch_openalex_work,
+    fetch_pmc_media_manifest,
     resolve_doi_open_access,
     sha256_bytes,
 )
 from forensics.stat_consistency import verify_nhst  # noqa: E402
+from forensics.structural_isomorphism import (  # noqa: E402
+    extract_jats_reference_dois,
+    extract_jats_table_skeletons,
+)
 from plain_summary import resolve_plain_summary  # noqa: E402
 from priority_scorer import score_catalog_works, summarize_adaptive_priors  # noqa: E402
 from render_audit import PAGES_BASE_URL, render_audit  # noqa: E402
@@ -1221,6 +1231,47 @@ def cmd_precheck(args: argparse.Namespace) -> int:
     fab_leads = extract_jats_table_forensic_leads(raw)
     frag_leads = extract_evidential_fragility_leads(raw)
 
+    # Adversarial concealment local precheck leads (correlation-matrix PSD, table skeletons, refs, NCT timelines)
+    corr_mats = extract_jats_correlation_matrices(raw)
+    corr_flagged: list[dict[str, Any]] = []
+    for cm in corr_mats:
+        try:
+            psd_res = verify_correlation_matrix_psd(cm["corr_matrix"], decimals=cm["decimals"], labels=cm["variables"])
+            if psd_res["verdict_code"] != "REPRODUCED_CLEAN":
+                corr_flagged.append({"table_id": cm["table_id"], "label": cm["label"], **psd_res})
+        except Exception:
+            continue
+    ref_dois = extract_jats_reference_dois(raw)
+    table_skels = extract_jats_table_skeletons(raw)
+    retro_reg_flags: list[dict[str, Any]] = []
+    for nct_id in (jats_meta.get("nct_ids") or [])[:3]:
+        try:
+            ct_json = fetch_clinicaltrials_study(nct_id, cache_dir)
+            tl = analyze_registry_timeline(ct_json, paper_received_date=str(jats_meta.get("received_date") or ""))
+            if tl.get("retrospective_registration_gt90d") or tl.get("post_completion_update_gt30d"):
+                retro_reg_flags.append({"nct_id": nct_id, **tl})
+        except Exception:
+            continue
+    supp_count = 0
+    fig_blob_count = 0
+    pmcid_match = re.match(r"^(PMC\d+)_fullText\.xml$", xml_files[0].name, re.IGNORECASE)
+    if pmcid_match:
+        try:
+            mm = fetch_pmc_media_manifest(pmcid_match.group(1), cache_dir)
+            supp_count = len(mm.get("supplements") or [])
+            fig_blob_count = len(mm.get("figures") or [])
+        except Exception:
+            pass
+    concealment_leads = {
+        "correlation_matrices_scanned": len(corr_mats),
+        "correlation_matrices_flagged": corr_flagged,
+        "reference_dois_extracted": len(ref_dois),
+        "table_skeletons_extracted": len(table_skels),
+        "retrospective_registration_flagged": retro_reg_flags,
+        "supplement_files_found": supp_count,
+        "figure_blobs_found": fig_blob_count,
+    }
+
     leads = {
         "work_id": wid,
         "editorial_metadata": jats_meta,
@@ -1232,6 +1283,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
         "nhst_clean_sample": [x for x in nhst_leads if x["verdict_code"] == "REPRODUCED_CLEAN"][:10],
         "fabrication_leads": fab_leads,
         "fragility_leads": frag_leads,
+        "concealment_leads": concealment_leads,
     }
     out_path = cache_dir / "precheck_leads.json"
     out_path.write_text(json.dumps(leads, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -1240,7 +1292,8 @@ def cmd_precheck(args: argparse.Namespace) -> int:
         f"editors={len(jats_meta['editors'])}, ncts={len(jats_meta['nct_ids'])}, "
         f"spinbot_tells={len(spinbot_tells_found)}, funding_groups={len(funding_groups)}, "
         f"nhst_scanned={len(nhst_leads)}, nhst_flagged={len(leads['nhst_flagged'])}, "
-        f"fab_flagged={fab_leads['total_flagged']}, frag_flagged={frag_leads['total_flagged']}"
+        f"fab_flagged={fab_leads['total_flagged']}, frag_flagged={frag_leads['total_flagged']}, "
+        f"corr_non_psd={len(corr_flagged)}, supplements={supp_count}"
     )
     print(f"Saved leads to {out_path}")
     return 0

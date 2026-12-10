@@ -224,12 +224,20 @@ HIGH_SEVERITY_VERDICTS: set[str] = {
     "UNATTRIBUTED_VERBATIM_OVERLAP",
     "UNDISCLOSED_FUNDING_OR_COI",
     "PHANTOM_OR_MISMATCHED_CITATION",
+    "SPREADSHEET_OR_MICRODATA_TAMPER_ANOMALY",
+    "CORRELATION_MATRIX_OR_OLS_IMPOSSIBILITY",
+    "PORTFOLIO_DATA_OR_FIGURE_REUSE_ANOMALY",
+    "PLOT_GEOMETRY_STAT_MISMATCH",
+    "CITATION_SEQUENCE_PARAPHRASE_OVERLAP",
+    "TABLE_SKELETON_TEMPLATE_CLONE",
 }
 STANDARD_VERDICTS: set[str] = {
     "ARITHMETIC_IMPOSSIBILITY",
     "DF_SAMPLE_SIZE_MISMATCH",
     "REGRESSION_CI_STAT_IMPOSSIBILITY",
     "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+    "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY",
+    "UNDISCLOSED_RETRACTED_CITATION_DEPENDENCY",
 }
 NON_EMPIRICAL_TRACKS: set[str] = {"humanities", "law-reviews"}
 INITIALS_TOKEN_RE = re.compile(r"^[A-Z]{1,3}$")
@@ -569,6 +577,19 @@ def _read_local_precheck_bonus(root: Path, wid: str) -> tuple[float, list[str]]:
     if frag_total > 0:
         pts += 4.5
         notes.append(f"precheck:evidential_fragility({frag_total})")
+    conc = data.get("concealment_leads") or {}
+    if conc.get("correlation_matrices_flagged"):
+        pts += 5.0
+        notes.append(f"precheck:corr_matrix_non_psd({len(conc['correlation_matrices_flagged'])})")
+    if conc.get("retracted_citations_flagged"):
+        pts += 4.0
+        notes.append(f"precheck:retracted_refs({len(conc['retracted_citations_flagged'])})")
+    if conc.get("retrospective_registration_flagged"):
+        pts += 3.0
+        notes.append("precheck:retrospective_registration")
+    if conc.get("supplement_files_found"):
+        pts += 1.5
+        notes.append(f"precheck:supplements({conc['supplement_files_found']})")
     ncts = (data.get("editorial_metadata") or {}).get("nct_ids") or []
     if ncts or data.get("funding_groups"):
         pts += 2.0

@@ -195,10 +195,99 @@
         "methods_quote"
       ]
     },
+    "SPREADSHEET_OR_MICRODATA_TAMPER_ANOMALY": {
+      "severity": "MATHEMATICAL_IMPOSSIBILITY",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["spreadsheet_forensics"],
+      "description": "Deposited .xlsx XML structure or tabular microdata exhibits interior formula-column literal overrides, one-sided floating-point precision mixtures, cloned or constant-offset multi-column participant rows, between-arm terminal-digit heaping divergence, or single-arm covariate correlation collapse.",
+      "required_falsification_fields": [
+        "raw_deposit_sha256_verified",
+        "instrument_export_or_coding_checked",
+        "methods_quote"
+      ]
+    },
+    "CORRELATION_MATRIX_OR_OLS_IMPOSSIBILITY": {
+      "severity": "MATHEMATICAL_IMPOSSIBILITY",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["correlation_matrix_forensics"],
+      "description": "Reported Pearson correlation matrix is not positive semi-definite within rounding bounds, or reported regression coefficients or R-squared contradict closed-form OLS reconstruction from the paper's own correlation matrix across all feasible rounding perturbations.",
+      "required_falsification_fields": [
+        "pairwise_missingness_checked",
+        "rounding_precision_verified",
+        "table_or_methods_quote"
+      ]
+    },
+    "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["supplement_conservation"],
+      "description": "Mutually exclusive supplemental subgroup counts violate sample-size conservation with main-text analyzed N, or a reported bivariate-to-adjusted covariate sign reversal violates 3-variable correlation algebra or omits suppression disclosure.",
+      "required_falsification_fields": [
+        "supplement_footnotes_checked",
+        "missing_data_or_covariate_rule_checked",
+        "methods_quote"
+      ]
+    },
+    "PORTFOLIO_DATA_OR_FIGURE_REUSE_ANOMALY": {
+      "severity": "MATHEMATICAL_IMPOSSIBILITY",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["portfolio_reuse"],
+      "description": "Distinct cohorts or papers exhibit exact or constant-offset summary-statistic tuple reuse (Poisson collision p < 1e-6), multi-trial Carlisle-Stouffer meta-baseline aggregation outside p < 0.0005, or verified cross-paper D4 sub-panel duplication.",
+      "required_falsification_fields": [
+        "overlapping_cohort_disclosure_searched",
+        "comparator_source_verified",
+        "methods_quote"
+      ]
+    },
+    "PLOT_GEOMETRY_STAT_MISMATCH": {
+      "severity": "DECISION_FLIPPING_ERROR",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["plot_geometry"],
+      "description": "Calibrated bar-chart or dot-plot geometry contradicts the stated sample size, plots SEM error bars under an SD caption, exceeds Bhatia-Davis scale bounds, or yields non-significant two-sample tests opposite to a starred significance claim.",
+      "required_falsification_fields": [
+        "axis_calibration_verified",
+        "caption_error_bar_definition_checked",
+        "figure_caption_quote"
+      ]
+    },
+    "UNDISCLOSED_RETRACTED_CITATION_DEPENDENCY": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["structural_isomorphism"],
+      "description": "Anchored bibliography cites a work whose canonical metadata confirms retraction prior to the target paper's publication without disclosing retraction status, or removing a retracted included study flips a meta-analytic conclusion.",
+      "required_falsification_fields": [
+        "retraction_predates_target_verified",
+        "retraction_disclosure_searched",
+        "reference_list_quote"
+      ]
+    },
+    "CITATION_SEQUENCE_PARAPHRASE_OVERLAP": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["structural_isomorphism"],
+      "description": "Ordered in-text citation sequence mirrors an earlier uncited paper by disjoint authors across >= 7 densely aligned references (order permutation bound p < 2e-4).",
+      "required_falsification_fields": [
+        "prior_work_temporal_priority_verified",
+        "disjoint_authors_verified",
+        "shared_review_template_excluded",
+        "methods_or_passage_quote"
+      ]
+    },
+    "TABLE_SKELETON_TEMPLATE_CLONE": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["structural_isomorphism"],
+      "description": "Non-standard multi-section table row-header skeleton and cell-ratio distribution match an unrelated disjoint-author work across purportedly distinct cohorts.",
+      "required_falsification_fields": [
+        "disjoint_cohorts_verified",
+        "standard_reporting_template_excluded",
+        "table_or_methods_quote"
+      ]
+    },
     "REPRODUCED_CLEAN": {
       "severity": "REPRODUCED_CLEAN",
       "category": "REPRODUCED_CLEAN",
-      "kernel_checks": ["grim", "grimmer", "sprite_milp", "nhst", "contingency", "registry_diff", "reexecution_sandbox", "baseline_carlisle", "law_review_overlap", "synthetic_data_forensics", "citation_forensics", "evidential_fragility"],
+      "kernel_checks": ["grim", "grimmer", "sprite_milp", "nhst", "contingency", "registry_diff", "reexecution_sandbox", "baseline_carlisle", "law_review_overlap", "synthetic_data_forensics", "citation_forensics", "evidential_fragility", "spreadsheet_forensics", "correlation_matrix_forensics", "supplement_conservation", "portfolio_reuse", "plot_geometry", "structural_isomorphism", "funding_coi"],
       "description": "All audited summary statistics, table margins, registry records, deposited dataset pipelines, or historical attribution checks reproduce within standard tolerances with zero confirmed anomalies.",
       "required_falsification_fields": [
         "methods_quote"
