@@ -1,0 +1,216 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc6890833",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "Three deterministic checks were run on the class-count table, the whole-dataset pooled metrics for the ASD-DiagNet row, and the AAL-atlas pooled metrics. The per-site counts sum to the stated 1,035 subjects, and the ASD-DiagNet accuracy, sensitivity, and specificity values agree with the stated class totals within their rounding intervals. The text's count of 10 sites where the method scores highest differs from the 9 sites in the printed table.",
+  "work_meta": {
+    "title": "ASD-DiagNet: A Hybrid Learning Approach for Detection of Autism Spectrum Disorder Using fMRI Data.",
+    "doi": "10.3389/fninf.2019.00070",
+    "pmcid": "PMC6890833",
+    "openalex_id": "",
+    "pub_year": 2019,
+    "journal_name": "Frontiers in neuroinformatics",
+    "journal_issn": "1662-5196",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Taban Eslami",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Vahid Mirjalili",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Alvis Fong",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Angela R Laird",
+        "orcid": "0000-0003-3379-8744",
+        "position": "middle"
+      },
+      {
+        "name": "Fahad Saeed",
+        "orcid": "0000-0002-3410-9552",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Western Michigan University",
+        "ror": null
+      },
+      {
+        "name": "Florida International University",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Institutes of Health",
+      "National Science Foundation",
+      "NIGMS NIH HHS",
+      "National Institute of General Medical Sciences"
+    ],
+    "editors": [
+      {
+        "name": "Pierre Bellec",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "//front"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6890833",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T1']",
+        "verbatim_quote": "SDSU Stanford Trinity UCLA UM USM Yale ASD 19 14 20 29 24 75 12 19 29 15 14 19 22 54 66 46 28 Healthy control 18 13 28 34 28 100 14 15 27 15 22 20 25 44 74 25 28 Male count 29 21 36 55 48 139 26 29 48"
+      },
+      "params": {
+        "table": [
+          [
+            19,
+            14,
+            20,
+            29,
+            24,
+            75,
+            12,
+            19,
+            29,
+            15,
+            14,
+            19,
+            22,
+            54,
+            66,
+            46,
+            28
+          ],
+          [
+            18,
+            13,
+            28,
+            34,
+            28,
+            100,
+            14,
+            15,
+            27,
+            15,
+            22,
+            20,
+            25,
+            44,
+            74,
+            25,
+            28
+          ]
+        ],
+        "reported_col_totals": [
+          37,
+          27,
+          48,
+          63,
+          52,
+          175,
+          26,
+          34,
+          56,
+          30,
+          36,
+          39,
+          47,
+          98,
+          140,
+          71,
+          56
+        ],
+        "stated_subject_n": 1035
+      },
+      "counterfactual_summary": "Summing the printed Table 1 counts gives 505 ASD and 530 healthy control subjects, and every one of the 17 site totals equals the printed male plus female count at that site. The grand total of 1,035 matches the stated sample size.",
+      "falsification_checks": {
+        "methods_quote": "This set consists of 505 subjects with ASD and 530 healthy control from all the 17 sites."
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6890833",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T2']",
+        "verbatim_quote": "highest accuracy among other methods. Method Accuracy Sensitivity Specificity ASD-DiagNet 70.3 68.3 72.2 ASD-DiagNet (no aug.) 69.4 69.6 69.2 SVM 68.3 64.4 72 Random forest 66.3 60.8 71.4 Heinsfeld",
+        "anchored_numbers": [
+          "70.3",
+          "68.3",
+          "72.2"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 70.3,
+        "reported_recall": 68.3,
+        "reported_specificity": 72.2,
+        "n_positive": 505,
+        "n_negative": 530,
+        "is_percent": true,
+        "decimals": 1
+      },
+      "counterfactual_summary": "With prevalence p = 505/1035 = 0.48792, the printed sensitivity 68.3 and specificity 72.2 imply an accuracy between 70.247 and 70.347 percent when the inputs vary across their rounding intervals. The printed 70.3 has a rounding interval of 70.25 to 70.35, so the two intervals overlap. The tool's own tolerance is wider (0.8 points), so this bound is the tighter statement.",
+      "falsification_checks": {
+        "methods_quote": "we performed 10-fold cross-validation on the whole 1, 035 subjects using CC-200 atlas. Table 2 compares accuracy, sensitivity, and specificity"
+      }
+    },
+    {
+      "id": "chk-3",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6890833",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T4']",
+        "verbatim_quote": "the whole dataset based on AAL atlas. Method Accuracy Sensitivity Specificity ASD-DiagNet 67.5 63.4 71.5 ASD-DiagNet (no aug.) 64.5 60.9 68 SVM 67.5 63.9 70.9 Random forest 65 56.8 72.7 Heinsfeld",
+        "anchored_numbers": [
+          "67.5",
+          "63.4",
+          "71.5"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 67.5,
+        "reported_recall": 63.4,
+        "reported_specificity": 71.5,
+        "n_positive": 505,
+        "n_negative": 530,
+        "is_percent": true,
+        "decimals": 1
+      },
+      "counterfactual_summary": "With the same prevalence, the printed AAL-atlas sensitivity 63.4 and specificity 71.5 imply an accuracy between 67.498 and 67.598 percent across their rounding intervals. The printed 67.5 has a rounding interval of 67.45 to 67.55, so the intervals overlap.",
+      "falsification_checks": {
+        "methods_quote": "Table 4 Classification accuracy using 10-fold cross-validation on the whole dataset based on AAL atlas."
+      }
+    }
+  ]
+}
