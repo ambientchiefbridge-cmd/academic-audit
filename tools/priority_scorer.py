@@ -755,6 +755,49 @@ def _load_community_requests(root: Path) -> dict[str, int]:
     return counts
 
 
+def _load_community_tips(root: Path) -> dict[str, dict[str, Any]]:
+    """Load anonymous tipline triage counts and categories from catalog/tips.json and .desk/live_tips.json."""
+    by_key: dict[str, dict[str, Any]] = {}
+    for rel in (root / "catalog" / "tips.json", root / ".desk" / "live_tips.json"):
+        if not rel.is_file():
+            continue
+        try:
+            data = json.loads(rel.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        for item in data.get("tips") or data.get("items") or []:
+            if not isinstance(item, dict):
+                continue
+            cnt = max(0, int(item.get("tip_count") or item.get("count") or 0))
+            if cnt <= 0:
+                continue
+            cats = [str(c).strip() for c in (item.get("categories") or []) if str(c).strip()]
+            keys: list[str] = []
+            raw_k = str(item.get("key") or "").strip().lower()
+            if raw_k:
+                keys.append(raw_k)
+            wid = str(item.get("work_id") or "").strip().lower()
+            if wid:
+                keys.append(f"work_id:{wid}")
+            doi = _clean_doi_key(str(item.get("doi") or ""))
+            if doi:
+                keys.append(f"doi:{doi}")
+            pmcid = str(item.get("pmcid") or "").strip().lower()
+            if pmcid:
+                keys.append(f"pmcid:{pmcid}")
+            pmid = re.sub(r"\D+", "", str(item.get("pmid") or "")).lstrip("0")
+            if pmid:
+                keys.append(f"pmid:{pmid}")
+            for k in keys:
+                cur = by_key.get(k)
+                if cur is None or cnt > int(cur.get("tip_count") or 0):
+                    by_key[k] = {"tip_count": cnt, "categories": cats}
+                elif cats:
+                    merged_cats = list(dict.fromkeys(list(cur.get("categories") or []) + cats))
+                    cur["categories"] = merged_cats[:8]
+    return by_key
+
+
 def _load_external_retraction_entities(
     root: Path,
     works: list[dict[str, Any]],
@@ -893,6 +936,7 @@ def score_catalog_works(
 
     # Pass 4: Score every catalog work
     req_counts = _load_community_requests(root)
+    tip_records = _load_community_tips(root)
     ext_retractions_by_entity = _load_external_retraction_entities(root, works, init_freq)
     p0 = 0.40
     alpha_tr = 3.0
@@ -1169,7 +1213,24 @@ def score_catalog_works(
         demand_boost = round(min(3.5, 1.5 * math.log2(1.0 + req_count)), 2) if req_count > 0 else 0.0
         if req_count > 0:
             assoc_tags.append("community_requested")
-        priority_score = round(min(100.0, base_priority + demand_boost), 2)
+
+        tip_match: dict[str, Any] = {}
+        for tk in (
+            f"work_id:{wid.lower()}",
+            f"doi:{w_doi_clean}" if w_doi_clean else "",
+            f"pmcid:{w_pmc_clean}" if w_pmc_clean else "",
+            f"pmid:{w_pmid_clean}" if w_pmid_clean else "",
+        ):
+            if tk and tk in tip_records:
+                if int(tip_records[tk].get("tip_count") or 0) > int(tip_match.get("tip_count") or 0):
+                    tip_match = tip_records[tk]
+        tip_count = int(tip_match.get("tip_count") or 0)
+        tip_cats = list(tip_match.get("categories") or [])
+        tipline_boost = round(min(12.0, 7.0 + 2.5 * math.log2(tip_count)), 2) if tip_count > 0 else 0.0
+        if tip_count > 0:
+            assoc_tags.append(f"tipline_flagged({tip_count})")
+
+        priority_score = round(min(100.0, base_priority + demand_boost + tipline_boost), 2)
 
         scored.append(
             {
@@ -1185,6 +1246,9 @@ def score_catalog_works(
                 "is_non_empirical": non_emp,
                 "request_count": req_count,
                 "demand_boost": demand_boost,
+                "tipline_count": tip_count,
+                "tipline_boost": tipline_boost,
+                "tipline_categories": tip_cats,
                 "priority_score": priority_score,
                 "impact_score": impact_score,
                 "detection_score": detection_score,
@@ -1206,6 +1270,7 @@ def score_catalog_works(
                     "external_retraction_cascade": round(ext_ret_pts, 2),
                     "catalog_cluster_leverage": round(cluster_pts, 2),
                     "community_demand": demand_boost,
+                    "community_tipline": tipline_boost,
                 },
                 "associations": {
                     "confirmed_links": confirmed_links[:10],

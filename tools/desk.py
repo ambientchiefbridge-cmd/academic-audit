@@ -88,6 +88,7 @@ from forensics.version_diff import resolve_work_versions  # noqa: E402
 from plain_summary import resolve_plain_summary  # noqa: E402
 from scope_metadata import get_verifier_git_commit, infer_examination_scope  # noqa: E402
 from sync_requests import sync_requests  # noqa: E402
+from sync_tips import sync_tips  # noqa: E402
 from priority_scorer import score_catalog_works, summarize_adaptive_priors  # noqa: E402
 from render_audit import PAGES_BASE_URL, render_audit  # noqa: E402
 from render_site import render_site  # noqa: E402
@@ -705,6 +706,10 @@ def cmd_sync(args: argparse.Namespace) -> int:
     if not os.environ.get("ACADEMIC_AUDIT_OFFLINE"):
         try:
             sync_requests(ROOT, local_cache=True, timeout=4)
+        except Exception:
+            pass
+        try:
+            sync_tips(ROOT, local_cache=True, timeout=4)
         except Exception:
             pass
     fetch_res = _run(["git", "fetch", UPSTREAM_GIT_URL, "main"], check=False)
@@ -3474,6 +3479,66 @@ def cmd_author_data_sweep(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_tips(args: argparse.Namespace) -> int:
+    """List anonymous tipline leads and indicate which papers are audited, queued, or ready for custom audit."""
+    offline_path = Path(args.offline_json) if getattr(args, "offline_json", "") else None
+    tips: list[dict[str, Any]] = []
+    if offline_path and offline_path.is_file():
+        res = sync_tips(ROOT, from_file=offline_path, local_cache=True)
+        tips = list(res.get("tips") or [])
+    elif getattr(args, "sync", False) and not os.environ.get("ACADEMIC_AUDIT_OFFLINE"):
+        try:
+            res = sync_tips(ROOT, local_cache=True, timeout=6)
+            tips = list(res.get("tips") or [])
+        except Exception as exc:
+            print(f"Warning: could not fetch live tipline ({exc}); falling back to cached tips.", file=sys.stderr)
+    if not tips:
+        merged_local: dict[str, dict[str, Any]] = {}
+        for p in (ROOT / "catalog" / "tips.json", ROOT / ".desk" / "live_tips.json"):
+            if p.is_file():
+                try:
+                    for item in json.loads(p.read_text(encoding="utf-8")).get("tips") or []:
+                        if isinstance(item, dict) and item.get("key"):
+                            k = str(item["key"]).lower()
+                            if k not in merged_local or int(item.get("tip_count") or 0) > int(merged_local[k].get("tip_count") or 0):
+                                merged_local[k] = item
+                except (OSError, json.JSONDecodeError):
+                    continue
+        tips = sorted(
+            merged_local.values(),
+            key=lambda r: (-int(r.get("tip_count") or 0), str(r.get("last_tipped_utc") or ""), str(r.get("key") or "")),
+        )
+
+    done = _completed_ids()
+    works = _load_works()
+    doi_to_wid = {
+        re.sub(r"^https?://(?:dx\.)?doi\.org/", "", str(w.get("doi") or "").strip(), flags=re.I).lower(): str(w.get("id") or "")
+        for w in works
+        if w.get("doi") and w.get("id")
+    }
+    top_n = max(1, int(getattr(args, "top", 25) or 25))
+    enriched: list[dict[str, Any]] = []
+    for t in tips[:top_n]:
+        wid = str(t.get("work_id") or "").strip().lower() or doi_to_wid.get(str(t.get("doi") or "").lower(), "")
+        status = "audited" if (wid and wid in done) else ("queued" if wid else "external")
+        enriched.append({**t, "resolved_work_id": wid, "status": status})
+
+    if getattr(args, "json", False):
+        print(json.dumps({"count": len(enriched), "tips": enriched}, indent=2, ensure_ascii=False))
+        return 0
+    if not enriched:
+        print("No anonymous tipline leads cached yet. Run `python tools/desk.py tips --sync` to pull live tips.")
+        return 0
+    for idx, t in enumerate(enriched, start=1):
+        cats = ", ".join((t.get("categories") or [])[:2])
+        locs = f" | locators={'; '.join((t.get('locators') or [])[:3])}" if t.get("locators") else ""
+        print(
+            f"#{idx:2d} [{t['tip_count']:>2} tip(s)] [{t['status']:8s}] {t.get('resolved_work_id') or t['key']} "
+            f"| {cats}{locs} | {str(t.get('title') or '')[:70]}"
+        )
+    return 0
+
+
 def cmd_release(args: argparse.Namespace) -> int:
     wid = args.work_id
     closed = _close_claim_issues(wid, f"Released lease: `{args.reason}`")
@@ -3691,6 +3756,13 @@ def main(argv: list[str] | None = None) -> int:
     p_ads.add_argument("--claimed-origin-year", type=int, default=0)
     p_ads.add_argument("--json", action="store_true")
     p_ads.set_defaults(func=cmd_author_data_sweep)
+
+    p_tips = sub.add_parser("tips")
+    p_tips.add_argument("--sync", action="store_true")
+    p_tips.add_argument("--offline-json", default="")
+    p_tips.add_argument("--top", type=int, default=25)
+    p_tips.add_argument("--json", action="store_true")
+    p_tips.set_defaults(func=cmd_tips)
 
     p_rel = sub.add_parser("release")
     p_rel.add_argument("work_id")

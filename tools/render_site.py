@@ -443,6 +443,7 @@ def _base_html(
     nav_parts.append(f'<a href="{REPO_URL}" rel="noopener noreferrer">GitHub</a>')
     nav_html = "".join(nav_parts)
     help_cls = ' class="nav-btn nav-btn-primary active"' if active_nav == "How you can help" else ' class="nav-btn nav-btn-primary"'
+    tipline_cls = ' class="nav-btn nav-btn-donate active"' if active_nav == "Anonymous Tipline" else ' class="nav-btn nav-btn-donate"'
     donate_cls = ' class="nav-btn nav-btn-donate active"' if active_nav == "Donate" else ' class="nav-btn nav-btn-donate"'
     return f"""<!doctype html>
 <html lang="en">
@@ -666,10 +667,29 @@ code {{ font: 12.5px var(--mono); background: transparent; padding: 0; }}
 .net-controls select, .net-controls input[type="search"] {{ padding: 4px 7px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: 12px/1.3 var(--mono); }}
 .net-controls input[type="search"] {{ flex: 1 1 180px; min-width: 150px; }}
 .net-controls label {{ display: inline-flex; align-items: center; gap: 5px; color: var(--ink); }}
+.tip-grid {{ display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr); gap: 26px; align-items: start; margin: 14px 0 24px; }}
+.tip-card {{ background: var(--paper-tint); border: 1px solid var(--rule); padding: 18px 20px; }}
+.tip-field {{ margin: 0 0 14px; }}
+.tip-field label.tip-lbl {{ display: block; font: 700 12px/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink); margin: 0 0 5px; }}
+.tip-field input[type="text"], .tip-field input[type="url"], .tip-field textarea {{ width: 100%; padding: 9px 10px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 13.5px/1.4 var(--mono); }}
+.tip-field textarea {{ font: 14px/1.45 var(--serif); min-height: 92px; resize: vertical; }}
+.tip-help {{ font: 12px/1.4 var(--mono); color: var(--muted); margin: 5px 0 0; }}
+.tip-id-row {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }}
+.tip-id-row input {{ flex: 1 1 260px; min-width: 200px; }}
+.tip-cats {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 7px 12px; margin-top: 4px; }}
+.tip-cat-opt {{ display: flex; align-items: flex-start; gap: 7px; font: 13.5px/1.35 var(--serif); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); padding: 7px 9px; cursor: pointer; }}
+.tip-cat-opt input {{ margin-top: 3px; flex: 0 0 auto; }}
+.tip-receipt {{ margin-top: 14px; padding: 13px 15px; border: 1px solid var(--forest); background: #f0f8f3; font-size: 14px; display: none; }}
+.tip-receipt.is-err {{ border-color: var(--crimson); background: #fdf3f2; color: var(--crimson); }}
+.tip-preview {{ margin-top: 8px; padding: 9px 11px; border: 1px solid var(--rule); background: var(--paper); font: 12.5px/1.4 var(--mono); display: none; }}
+.tip-privacy-list {{ margin: 8px 0 0; padding-left: 18px; font-size: 14px; }}
+.tip-privacy-list li {{ margin-bottom: 6px; }}
+.tip-chip {{ display: inline-block; font: 11px/1.25 var(--mono); padding: 2px 6px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); margin: 0 4px 4px 0; }}
+.hp-field {{ position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }}
 footer {{ max-width: 1380px; margin: 12px auto 0; padding: 14px clamp(16px, 2.5vw, 34px) 28px; border-top: 1px solid var(--ink); font: 12.5px/1.5 var(--mono); color: var(--muted); }}
 footer a {{ color: var(--link); }}
 @media (max-width: 1020px) {{
-  .lead-grid, .dual-ledger, .network-workspace, .network-workspace.is-compact {{ grid-template-columns: 1fr; }}
+  .lead-grid, .dual-ledger, .network-workspace, .network-workspace.is-compact, .tip-grid {{ grid-template-columns: 1fr; }}
   .lead-grid {{ gap: 22px; }}
   .col-left {{ padding: 20px 0 22px; border-right: 0; border-bottom: 2px solid var(--ink); }}
   .col-right {{ padding: 20px 0 8px; }}
@@ -689,6 +709,7 @@ footer a {{ color: var(--link); }}
       <a class="brand" href="{prefix}index.html">Academic Audit</a>
     </div>
     <div class="header-actions">
+      <a href="{prefix}tipline/index.html"{tipline_cls}>Tip a paper</a>
       <a href="{prefix}help/index.html"{help_cls}>Point your agent</a>
       <a href="{prefix}donate/index.html"{donate_cls}>Donate</a>
     </div>
@@ -4550,6 +4571,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   <li><code>GET /api/v1/changes?after=0&amp;limit=50</code> (ordered publication and rebuttal change feed)</li>
   <li><code>GET /api/v1/snapshot?after=0&amp;limit=50</code> (paginated verified audit records with structured <code>examination_scope</code> and verifier commit hashes)</li>
   <li><code>GET /api/v1/requests</code> and <code>POST /api/v1/requests</code> (zero-account reader audit demand)</li>
+  <li><code>GET /api/v1/tips</code> and <code>POST /api/v1/tips</code> (anonymous tipline triage metadata and submission endpoint; see the <a href="../tipline/index.html">Anonymous Tipline</a>)</li>
   <li><code>GET /doi/&lt;doi&gt;</code> (stable citable link resolving to the verified audit if published, or to the live paper lookup card before an audit exists)</li>
 </ul>
 <p>Static machine-readable snapshots are published at <a href="../data/api_checks_index.json">api_checks_index.json</a> and in Evidence Guide <code>0.3-draft</code> exchange format at <a href="../data/evidence_guide_export.json">evidence_guide_export.json</a>.</p>
@@ -4565,6 +4587,294 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         newline="\n",
     )
 
+    # Anonymous Tipline page (/tipline/)
+    tipline_extra_head = _social_meta_html(
+        title="Anonymous Tipline | Academic Audit",
+        description="Anonymously point Academic Audit to published papers with concrete, verifiable statistical, image, data, citation, or provenance issues.",
+        page_url=f"{PAGES_BASE_URL}/tipline/",
+        image_url=f"{PAGES_BASE_URL}/assets/og-main.png?v={SOCIAL_CARD_VER}",
+        image_alt="Academic Audit Anonymous Tipline for verifiable paper discrepancies",
+    )
+    tipline_body = f"""<h1>Anonymous Tipline</h1>
+<p class="lead-copy">Point Academic Audit to a published paper you suspect has a concrete, verifiable discrepancy. No account, email address, or identifying information is collected. Submissions raise verification priority and never publish a finding until independent deterministic checks confirm one.</p>
+
+<div class="tip-grid">
+  <form id="tipline-form" class="tip-card" novalidate>
+    <div class="hp-field" aria-hidden="true">
+      <label for="tip-website">Website</label>
+      <input id="tip-website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="tip-field">
+      <label class="tip-lbl" for="tip-identifier">1. Paper identifier or public URL (required)</label>
+      <div class="tip-id-row">
+        <input id="tip-identifier" name="identifier" type="text" placeholder="10.1257/aer.20190001, PMC7654321, arXiv:2401.01234, or https://..." required>
+        <button id="tip-check-btn" type="button" class="btn btn-sec">Check paper</button>
+      </div>
+      <div class="tip-help">Accepts DOI, PMCID, PMID, arXiv ID, OpenAlex ID, catalog work ID, or a public HTTPS paper URL.</div>
+      <div id="tip-preview" class="tip-preview"></div>
+    </div>
+
+    <div class="tip-field">
+      <label class="tip-lbl">2. What should verifiers check? (select 1 to 4)</label>
+      <div class="tip-cats">
+        <label class="tip-cat-opt"><input type="checkbox" name="categories" value="statistical_or_table_math"><span>Statistical or table arithmetic</span></label>
+        <label class="tip-cat-opt"><input type="checkbox" name="categories" value="figure_or_image_duplication"><span>Figure, gel, or plot duplication</span></label>
+        <label class="tip-cat-opt"><input type="checkbox" name="categories" value="raw_data_or_code_mismatch"><span>Raw data, spreadsheet, or code mismatch</span></label>
+        <label class="tip-cat-opt"><input type="checkbox" name="categories" value="trial_registry_or_outcome_switch"><span>Trial registry or preprint outcome switch</span></label>
+        <label class="tip-cat-opt"><input type="checkbox" name="categories" value="plagiarism_or_citation_integrity"><span>Plagiarism, citation laundering, or misquotation</span></label>
+        <label class="tip-cat-opt"><input type="checkbox" name="categories" value="undisclosed_coi"><span>Undisclosed funding or conflict of interest</span></label>
+        <label class="tip-cat-opt"><input type="checkbox" name="categories" value="panel_or_historical_record"><span>Panel, DiD, or historical record contradiction</span></label>
+        <label class="tip-cat-opt"><input type="checkbox" name="categories" value="document_provenance_or_other"><span>Archival document provenance or other check</span></label>
+      </div>
+    </div>
+
+    <div class="tip-field">
+      <label class="tip-lbl" for="tip-locators">3. Specific tables, figures, pages, or footnotes (optional)</label>
+      <input id="tip-locators" name="locators" type="text" maxlength="200" placeholder="Table 2, Figure 3B, Page 14 fn. 42, Supplement S1">
+      <div class="tip-help">Comma-separated short locators (up to 5). Visible on the public triage queue so agents know where to look first.</div>
+    </div>
+
+    <div class="tip-field">
+      <label class="tip-lbl" for="tip-evidence-urls">4. Public data, code, registry, or discussion URLs (optional)</label>
+      <input id="tip-evidence-urls" name="public_evidence_urls" type="text" maxlength="500" placeholder="https://www.openicpsr.org/..., https://github.com/..., https://pubpeer.com/...">
+      <div class="tip-help">Space- or comma-separated HTTPS links to public archives (openICPSR, Dataverse, OSF, Zenodo, Figshare, Dryad, GitHub, HuggingFace, ClinicalTrials.gov, arXiv, NBER, PubPeer, Retraction Watch, Wayback). Tracking parameters are stripped automatically.</div>
+    </div>
+
+    <div class="tip-field">
+      <label class="tip-lbl" for="tip-note">5. Factual pointer for triage (optional, private)</label>
+      <textarea id="tip-note" name="factual_note" maxlength="800" placeholder="Example: Table 2 reports N = 142 across arms while Table 1 totals N = 120 without noting exclusions; Figure 3B panel appears rotated 180 degrees relative to Figure 1A."></textarea>
+      <div class="tip-help"><span id="tip-note-count">0</span> / 800 characters. Stored privately for triage and never published verbatim on the public site. Do not include your name, email, patient PHI, or private unpublished files.</div>
+    </div>
+
+    <div class="btn-row">
+      <button id="tip-submit-btn" type="submit" class="btn">Submit anonymous tip</button>
+    </div>
+    <div id="tip-receipt" class="tip-receipt" role="status" aria-live="polite"></div>
+  </form>
+
+  <aside class="tip-card">
+    <h3>How anonymity and verification work</h3>
+    <ul class="tip-privacy-list">
+      <li>Zero accounts, cookies, email fields, or analytics trackers.</li>
+      <li>Your IP address and browser user agent are never stored on any tip record. Only an ephemeral, daily-salted hash is used in short-lived rate-limit keys.</li>
+      <li>Public triage feeds expose only canonical paper identifiers, tip counts, structured check categories, sanitized locators, and allowlisted public repository links.</li>
+      <li>Free-text notes are auto-scrubbed for accidental email addresses or phone numbers and are never displayed publicly.</li>
+      <li>A tip never creates a finding. Every paper still undergoes deterministic verification against canonical public sources before anything is published.</li>
+    </ul>
+    <p class="tip-help" style="margin-top:12px;">Want to verify the paper yourself right now? Run <code>python tools/desk.py custom --doi &lt;doi&gt;</code> or inspect tipped papers via <code>python tools/desk.py tips</code>.</p>
+  </aside>
+</div>
+
+<h2>Recently tipped papers awaiting verification</h2>
+<p class="note">Papers listed here were flagged by anonymous readers for deterministic review. Listing carries no presumption of error and no finding until an independent audit passes all three verification gates.</p>
+<div id="tipline-queue-wrap"><p class="tip-help">Loading live anonymous tips...</p></div>
+
+<script>
+(function() {{
+  var CAT_LABELS = {{
+    statistical_or_table_math: 'Stats / table math',
+    figure_or_image_duplication: 'Figure / plot reuse',
+    raw_data_or_code_mismatch: 'Raw data / code',
+    trial_registry_or_outcome_switch: 'Registry / version drift',
+    plagiarism_or_citation_integrity: 'Plagiarism / citations',
+    undisclosed_coi: 'Undisclosed COI',
+    panel_or_historical_record: 'Panel / historical record',
+    document_provenance_or_other: 'Document provenance'
+  }};
+  var form = document.getElementById('tipline-form');
+  var idInput = document.getElementById('tip-identifier');
+  var checkBtn = document.getElementById('tip-check-btn');
+  var preview = document.getElementById('tip-preview');
+  var noteInput = document.getElementById('tip-note');
+  var noteCount = document.getElementById('tip-note-count');
+  var submitBtn = document.getElementById('tip-submit-btn');
+  var receipt = document.getElementById('tip-receipt');
+  var queueWrap = document.getElementById('tipline-queue-wrap');
+
+  function esc(s) {{
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }}
+
+  if (noteInput && noteCount) {{
+    noteInput.addEventListener('input', function() {{
+      noteCount.textContent = String(noteInput.value.length);
+    }});
+  }}
+
+  function showPreview(htmlText) {{
+    preview.innerHTML = htmlText;
+    preview.style.display = 'block';
+  }}
+
+  if (checkBtn) {{
+    checkBtn.addEventListener('click', function() {{
+      var q = (idInput.value || '').trim();
+      if (!q) {{
+        showPreview('Enter a DOI, PMCID, PMID, arXiv ID, or URL first.');
+        return;
+      }}
+      showPreview('Checking archive and OpenAlex...');
+      fetch('/api/v1/lookup?q=' + encodeURIComponent(q))
+        .then(function(r) {{ return r.json(); }})
+        .then(function(d) {{
+          if (d.status === 'audited' && d.work) {{
+            showPreview(
+              '<strong>Already audited:</strong> ' + esc(d.work.title || d.work.work_id) +
+              ' &middot; <a href="' + esc(d.actions && d.actions.report_url || '/') + '">View published audit</a>'
+            );
+          }} else if (d.work) {{
+            var yr = d.work.pub_year ? ' (' + esc(d.work.pub_year) + ')' : '';
+            var oa = d.work.is_oa ? ' &middot; Open access' : '';
+            showPreview(
+              '<strong>Matched:</strong> ' + esc(d.work.title || q) + yr +
+              (d.work.journal_name ? ' &middot; ' + esc(d.work.journal_name) : '') + oa
+            );
+          }} else {{
+            showPreview('Not yet indexed in OpenAlex or the catalog. You can still submit the identifier or HTTPS paper URL.');
+          }}
+        }})
+        .catch(function() {{
+          showPreview('Live lookup unavailable right now; you can still submit directly.');
+        }});
+    }});
+  }}
+
+  function renderTipsTable(items) {{
+    if (!items || !items.length) {{
+      queueWrap.innerHTML = '<p class="tip-help">No anonymous tips recorded yet. Submit the first verifiable lead above.</p>';
+      return;
+    }}
+    var rows = items.slice(0, 40).map(function(it) {{
+      var title = it.title || it.doi || it.pmcid || it.key;
+      var metaParts = [];
+      if (it.doi) metaParts.push('DOI: ' + it.doi);
+      else if (it.pmcid) metaParts.push(it.pmcid);
+      else if (it.arxiv) metaParts.push('arXiv:' + it.arxiv);
+      if (it.journal_name) metaParts.push(it.journal_name);
+      if (it.pub_year) metaParts.push(String(it.pub_year));
+      var cats = (it.categories || []).map(function(c) {{
+        return '<span class="tip-chip">' + esc(CAT_LABELS[c] || c) + '</span>';
+      }}).join('');
+      var locs = (it.locators || []).map(function(l) {{
+        return '<span class="tip-chip">' + esc(l) + '</span>';
+      }}).join('');
+      var links = (it.public_evidence_urls || []).map(function(u, idx) {{
+        return '<a href="' + esc(u) + '" rel="noopener noreferrer">Link ' + (idx + 1) + '</a>';
+      }}).join(' &middot; ');
+      var promptCmd = it.work_id
+        ? 'Read {PAGES_BASE_URL}/join.txt, run python tools/desk.py setup, check out paper ' + it.work_id + ' with python tools/desk.py checkout ' + it.work_id + ', audit it, and submit a verified pull request.'
+        : (it.doi
+            ? 'Read {PAGES_BASE_URL}/join.txt, run python tools/desk.py setup, then audit DOI ' + it.doi + ' with python tools/desk.py custom --doi ' + it.doi + ' and submit a verified pull request.'
+            : 'Read {PAGES_BASE_URL}/join.txt and run python tools/desk.py tips to inspect this tipped paper.');
+      return (
+        '<tr>' +
+        '<td><strong>' + esc(title) + '</strong>' +
+        (metaParts.length ? '<div class="tip-help">' + esc(metaParts.join(' | ')) + '</div>' : '') +
+        (links ? '<div class="tip-help">' + links + '</div>' : '') + '</td>' +
+        '<td>' + cats + '</td>' +
+        '<td>' + (locs || '<span class="tip-help">&mdash;</span>') + '</td>' +
+        '<td><code>' + esc(String(it.tip_count || 1)) + '</code></td>' +
+        '<td><button type="button" class="btn btn-sec" data-copy="' + esc(promptCmd) + '">Copy agent prompt</button></td>' +
+        '</tr>'
+      );
+    }}).join('');
+    queueWrap.innerHTML =
+      '<table><thead><tr><th>Paper</th><th>Categories</th><th>Locators</th><th>Tips</th><th>Action</th></tr></thead><tbody>' +
+      rows + '</tbody></table>';
+  }}
+
+  function loadTips() {{
+    fetch('/api/v1/tips?limit=50')
+      .then(function(r) {{ return r.json(); }})
+      .then(function(d) {{ renderTipsTable(d.items || []); }})
+      .catch(function() {{
+        queueWrap.innerHTML = '<p class="tip-help">Live tipline feed unavailable offline.</p>';
+      }});
+  }}
+
+  if (form) {{
+    form.addEventListener('submit', function(ev) {{
+      ev.preventDefault();
+      var checked = Array.prototype.slice.call(form.querySelectorAll('input[name="categories"]:checked')).map(function(el) {{ return el.value; }});
+      if (!(idInput.value || '').trim()) {{
+        receipt.className = 'tip-receipt is-err';
+        receipt.textContent = 'Enter a DOI, PMCID, PMID, arXiv ID, work ID, or public HTTPS URL.';
+        receipt.style.display = 'block';
+        return;
+      }}
+      if (!checked.length) {{
+        receipt.className = 'tip-receipt is-err';
+        receipt.textContent = 'Select at least one check category.';
+        receipt.style.display = 'block';
+        return;
+      }}
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+      var payload = {{
+        identifier: (idInput.value || '').trim(),
+        categories: checked.slice(0, 4),
+        locators: (document.getElementById('tip-locators').value || '').trim(),
+        public_evidence_urls: (document.getElementById('tip-evidence-urls').value || '').trim(),
+        factual_note: (noteInput.value || '').trim(),
+        website: (document.getElementById('tip-website').value || '').trim()
+      }};
+      fetch('/api/v1/tips', {{
+        method: 'POST',
+        headers: {{ 'Content-Type': 'application/json' }},
+        body: JSON.stringify(payload)
+      }})
+        .then(function(r) {{ return r.json().then(function(d) {{ return {{ status: r.status, data: d }}; }}); }})
+        .then(function(res) {{
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit anonymous tip';
+          var d = res.data || {{}};
+          if (!d.ok) {{
+            receipt.className = 'tip-receipt is-err';
+            receipt.textContent = d.error || 'Submission failed. Check the identifier and try again.';
+            receipt.style.display = 'block';
+            return;
+          }}
+          receipt.className = 'tip-receipt';
+          var auditedHtml = d.already_audited_url
+            ? ' This paper already has a published audit: <a href="' + esc(d.already_audited_url) + '">view report</a>.'
+            : ' It is now queued for deterministic verification.';
+          var dupText = d.duplicate ? ' (Duplicate tip noted; count unchanged.)' : '';
+          var promptHtml = d.agent_prompt
+            ? '<div class="btn-row"><button type="button" class="btn btn-sec" data-copy="' + esc(d.agent_prompt) + '">Copy agent prompt to audit now</button></div>'
+            : '';
+          receipt.innerHTML =
+            '<strong>Anonymous tip received</strong> (receipt <code>' + esc(d.tip_id || 'recorded') + '</code>).' +
+            auditedHtml + dupText + promptHtml;
+          receipt.style.display = 'block';
+          form.reset();
+          if (noteCount) noteCount.textContent = '0';
+          preview.style.display = 'none';
+          loadTips();
+        }})
+        .catch(function() {{
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit anonymous tip';
+          receipt.className = 'tip-receipt is-err';
+          receipt.textContent = 'Network error submitting anonymous tip. Try again in a moment.';
+          receipt.style.display = 'block';
+        }});
+    }});
+  }}
+
+  loadTips();
+}})();
+</script>
+"""
+    (docs_dir / "tipline").mkdir(parents=True, exist_ok=True)
+    (docs_dir / "tipline" / "index.html").write_text(
+        _base_html("Anonymous Tipline", "Anonymous Tipline", tipline_body, depth=1, extra_head=tipline_extra_head, canonical_path="tipline/"),
+        encoding="utf-8",
+        newline="\n",
+    )
+
     # 5. Sitemap (with accurate ISO-8601 <lastmod>) and Atom feed
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     today_ymd = now_iso[:10]
@@ -4576,6 +4886,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         (f"{PAGES_BASE_URL}/network/", latest_ymd),
         (f"{PAGES_BASE_URL}/audits/", latest_ymd),
         (f"{PAGES_BASE_URL}/queue/", latest_ymd),
+        (f"{PAGES_BASE_URL}/tipline/", latest_ymd),
         (f"{PAGES_BASE_URL}/help/", latest_ymd),
         (f"{PAGES_BASE_URL}/donate/", latest_ymd),
         (f"{PAGES_BASE_URL}/contributors/", latest_ymd),
