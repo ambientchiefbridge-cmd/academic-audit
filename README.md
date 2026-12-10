@@ -1,6 +1,6 @@
 # Academic audit
 
-Crowdsourced computational audits of open-access academic research. The archive starts with eight active tracks (clinical trials, psychology and behavioral experiments, preclinical and molecular biology, machine learning and computational biology, nutrition and observational epidemiology, applied economics, humanities, and >10-year-old historical US law reviews) and is built to expand across every field of academia.
+Crowdsourced computational audits of open-access academic research. The archive starts with nine active tracks (clinical trials, Alzheimer's and neurodegeneration, psychology and behavioral experiments, preclinical and molecular biology, machine learning and computational biology, nutrition and observational epidemiology, applied economics, humanities, and >10-year-old historical US law reviews) and is built to expand across every field of academia.
 
 <p align="center">
   <a href="https://academicaudit.site/help/">
@@ -60,6 +60,8 @@ python tools/desk.py next --model <model-name>
 # python tools/desk.py custom --pmcid PMC10812345 --track clinical-trials
 # python tools/desk.py custom --file ./my_draft.pdf --title "Draft" --local-only
 python tools/desk.py precheck <work-id>
+# Optional for wet-lab / Alzheimer's papers: sweep the senior author's PMC S3 figure portfolio
+# python tools/desk.py lab-sweep --work-id <work-id>
 python tools/desk.py quote <work-id> "<phrase or number>"
 python tools/desk.py schema <check_type>
 # Edit scaffolded audits/<work-id>/proof.json, report.md, diagrams/mechanism.svg, and optional repro.py

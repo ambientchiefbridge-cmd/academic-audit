@@ -861,7 +861,7 @@ def score_catalog_works(
                 surface_pts += 6.5
             if track in ("psych-behavior", "nutrition-epi", "applied-econ") or STAT_TITLE_RE.search(title):
                 surface_pts += 6.5
-            if w.get("data_deposit_urls") or track in ("ml-compbio", "preclinical-bio") or ML_BIO_TITLE_RE.search(title):
+            if w.get("data_deposit_urls") or track in ("ml-compbio", "preclinical-bio", "alzheimers-neuro") or ML_BIO_TITLE_RE.search(title):
                 surface_pts += 4.5
             if COI_POLICY_TITLE_RE.search(title):
                 surface_pts += 4.5
@@ -881,7 +881,7 @@ def score_catalog_works(
 
         repro_crisis_pts = 0.0
         if not non_emp:
-            if track in ("psych-behavior", "preclinical-bio", "applied-econ") and 1998 <= pub_year <= 2019:
+            if track in ("psych-behavior", "preclinical-bio", "alzheimers-neuro", "applied-econ") and 1998 <= pub_year <= 2019:
                 repro_crisis_pts += 2.0
             if REPRO_CRISIS_SURFACE_RE.search(title) or bool(w.get("data_deposit_urls")):
                 repro_crisis_pts += 2.0

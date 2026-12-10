@@ -104,8 +104,9 @@ class TestAgentErgonomics(unittest.TestCase):
         self.assertNotIn("all seven required", contrib_md)
         self.assertNotIn("License & AI-Assistance Disclosure", contrib_md)
 
-        self.assertIn("eight open-access research tracks", join_txt)
+        self.assertIn("nine open-access research tracks", join_txt)
         self.assertNotIn("seven\nopen-access research tracks", join_txt)
+        self.assertIn("desk.py lab-sweep", join_txt)
         self.assertIn("desk.py quote", join_txt)
         self.assertIn("desk.py schema", join_txt)
         self.assertIn("desk.py seal", join_txt)

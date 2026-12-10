@@ -2530,6 +2530,46 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         newline="\n",
     )
 
+    # 2e. Downstream 1-hop and 2-hop citation exposure rollups (offline from catalog/citation_exposure.json)
+    cit_exp = net_graph.get("citation_exposure") or {}
+    (data_dir / "citation_exposure.json").write_text(
+        json.dumps(cit_exp, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    cit_csv_rows: list[dict[str, Any]] = []
+    for row in cit_exp.get("by_track") or []:
+        cit_csv_rows.append(
+            {
+                "scope": "track",
+                "name": row.get("track", ""),
+                "cohort_pmc_n": row.get("catalog_pmc_n", 0),
+                "marked_seed_n": row.get("marked_seed_n", 0),
+                "hop1_direct_n": row.get("hop1_direct_n", 0),
+                "hop1_direct_pct": row.get("hop1_direct_pct", 0.0),
+                "within_two_steps_n": row.get("within_two_steps_n", 0),
+                "within_two_steps_pct": row.get("within_two_steps_pct", 0.0),
+            }
+        )
+    for row in cit_exp.get("alzheimers_themes") or []:
+        cit_csv_rows.append(
+            {
+                "scope": "alzheimers_theme",
+                "name": row.get("theme", ""),
+                "cohort_pmc_n": row.get("theme_pmc_n", 0),
+                "marked_seed_n": "",
+                "hop1_direct_n": row.get("hop1_direct_n", 0),
+                "hop1_direct_pct": row.get("hop1_direct_pct", 0.0),
+                "within_two_steps_n": row.get("within_two_steps_n", 0),
+                "within_two_steps_pct": row.get("within_two_steps_pct", 0.0),
+            }
+        )
+    _write_csv(
+        data_dir / "citation_exposure.csv",
+        ["scope", "name", "cohort_pmc_n", "marked_seed_n", "hop1_direct_n", "hop1_direct_pct", "within_two_steps_n", "within_two_steps_pct"],
+        cit_csv_rows,
+    )
+
     # 3. CATALOG.md
     total_n = len(records)
     finding_n = sum(1 for r in records if r["effective_verdict"] == "FINDING_CONFIRMED")
@@ -4139,6 +4179,66 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         image_url=f"{PAGES_BASE_URL}/assets/og-network.png?v={SOCIAL_CARD_VER}",
         image_alt="Academic Audit interactive Audit Map of academic subjects, institutions, and researchers",
     )
+    track_name_map = {str(t.get("id") or ""): str(t.get("name") or t.get("id") or "") for t in tracks_list}
+    cit_sum = cit_exp.get("summary") or {}
+    cit_track_trs: list[str] = []
+    for row in cit_exp.get("by_track") or []:
+        tr_id = str(row.get("track") or "")
+        tr_lbl = track_name_map.get(tr_id, tr_id)
+        cit_track_trs.append(
+            f"<tr><td>{html.escape(tr_lbl)}</td><td>{int(row.get('catalog_pmc_n') or 0):,}</td>"
+            f"<td>{int(row.get('marked_seed_n') or 0)}</td>"
+            f"<td>{int(row.get('hop1_direct_n') or 0):,} ({float(row.get('hop1_direct_pct') or 0.0):.2f}%)</td>"
+            f"<td>{int(row.get('within_two_steps_n') or 0):,} ({float(row.get('within_two_steps_pct') or 0.0):.2f}%)</td></tr>"
+        )
+    cit_alz_trs: list[str] = []
+    for row in cit_exp.get("alzheimers_themes") or []:
+        cit_alz_trs.append(
+            f"<tr><td>{html.escape(str(row.get('theme') or ''))}</td><td>{int(row.get('theme_pmc_n') or 0):,}</td>"
+            f"<td>{int(row.get('hop1_direct_n') or 0):,} ({float(row.get('hop1_direct_pct') or 0.0):.2f}%)</td>"
+            f"<td>{int(row.get('within_two_steps_n') or 0):,} ({float(row.get('within_two_steps_pct') or 0.0):.2f}%)</td></tr>"
+        )
+    cit_seed_trs: list[str] = []
+    for row in (cit_exp.get("top_seeds") or [])[:15]:
+        wid_s = str(row.get("work_id") or "")
+        link_cell = (
+            f'<a href="../audits/{html.escape(wid_s)}/">{html.escape(wid_s)}</a>'
+            if row.get("is_audited")
+            else f'<code>{html.escape(wid_s)}</code>'
+        )
+        codes_s = ", ".join(str(c) for c in (row.get("verdict_codes") or [])[:3])
+        cit_seed_trs.append(
+            f"<tr><td>{link_cell}</td><td>{html.escape(str(row.get('track') or ''))}</td>"
+            f"<td>{html.escape(str(row.get('title') or '')[:95])}</td>"
+            f"<td><code>{html.escape(codes_s)}</code></td>"
+            f"<td>{int(row.get('hop1_pmc_count') or 0):,}</td>"
+            f"<td>{int(row.get('catalog_hop1_count') or 0):,}</td></tr>"
+        )
+    citation_exposure_section_html = f"""
+<h2>Downstream citation exposure (one-hop and two-hop)</h2>
+<p class="col-note">Tracks how far confirmed-finding audits and retracted catalog papers propagate through PubMed Central citations (direct 1-hop citations and cumulative papers within 2 citation steps). <a href="../data/citation_exposure.csv">Download CSV</a> · <a href="../data/citation_exposure.json">Download JSON</a></p>
+<div class="stat-strip" style="margin-bottom:1rem;">
+  <div><strong>{int(cit_sum.get('marked_seeds') or 0):,}</strong><span>Flagged or retracted seeds</span></div>
+  <div><strong>{int(cit_sum.get('pmc_hop1_unique') or 0):,}</strong><span>Direct 1-hop citing PMC papers</span></div>
+  <div><strong>{int(cit_sum.get('pmc_within_2_hops_unique') or 0):,}</strong><span>Within 2 citation steps in PMC</span></div>
+  <div><strong>{int(cit_sum.get('catalog_within_2_hops_count') or 0):,} ({float(cit_sum.get('catalog_within_2_hops_pct') or 0.0):.2f}%)</strong><span>Catalog PMC works within 2 steps</span></div>
+</div>
+<h3>Exposure by research track</h3>
+<table id="citation-exposure-track-table">
+  <thead><tr><th>Research track</th><th>Open-access PMC cohort</th><th>Marked seeds</th><th>Cite a flagged paper directly (1-hop)</th><th>Within two citation steps (&le;2-hop)</th></tr></thead>
+  <tbody>{''.join(cit_track_trs) if cit_track_trs else '<tr><td colspan="5">No citation exposure snapshot loaded.</td></tr>'}</tbody>
+</table>
+<h3>Alzheimer's and neurodegeneration themes</h3>
+<table id="citation-exposure-alz-table">
+  <thead><tr><th>Theme</th><th>Open-access PMC cohort</th><th>Cite a flagged paper directly (1-hop)</th><th>Within two citation steps (&le;2-hop)</th></tr></thead>
+  <tbody>{''.join(cit_alz_trs) if cit_alz_trs else '<tr><td colspan="4">No Alzheimer\'s theme cohort indexed yet.</td></tr>'}</tbody>
+</table>
+<h3>Top propagating flagged seeds</h3>
+<table id="citation-exposure-seeds-table">
+  <thead><tr><th>Work ID</th><th>Track</th><th>Title</th><th>Finding / Status</th><th>Direct 1-hop PMC citations</th><th>Catalog 1-hop hits</th></tr></thead>
+  <tbody>{''.join(cit_seed_trs) if cit_seed_trs else '<tr><td colspan="6">No marked seed citations indexed yet.</td></tr>'}</tbody>
+</table>
+"""
     network_body = f"""<h1>Audit Map</h1>
 <p class="lead-copy">Maps our {net_summary.get('active_subject_regions', net_summary['subject_regions'])} active audit tracks alongside open expansion frontiers across academia, nesting {net_summary['institution_nodes']} institutions inside their primary subjects and {net_summary['researcher_nodes']} researchers inside their institutions alongside {net_summary['finding_articles'] + net_summary['clean_articles']} verified audits and {net_summary['queued_articles']} linked open-access queue papers. We start with these active tracks and are expanding to audit every academic field. Crimson contours mark where confirmed discrepancies aggregate, emerald contours mark clean controls, and queued papers carry no verdict until audited.</p>
 <div class="kpi-grid">
@@ -4190,9 +4290,11 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     <div class="net-ins-actions">
       <a class="btn btn-sec" href="../data/network_clusters.csv">Download CSV</a>
       <a class="btn btn-sec" href="../data/network_graph.json">Download JSON</a>
+      <a class="btn btn-sec" href="../data/citation_exposure.csv">Citation Exposure CSV</a>
     </div>
   </aside>
 </div>
+{citation_exposure_section_html}
 <h2>Institution and researcher centers</h2>
 <p class="col-note">Every mapped institution and researcher appears below with archive-wide audited counts, clean controls, open-queue links, and Empirical Bayes concentration index. Name matching uses ORCID, ROR, law-review roster IDs, and homonym guards.</p>
 <div class="filter-bar">

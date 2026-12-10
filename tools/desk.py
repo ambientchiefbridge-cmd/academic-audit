@@ -199,11 +199,11 @@ KERNEL_CHECK_SCHEMAS: dict[str, dict[str, Any]] = {
         "example_params": {"variables": [{"name": "Age", "arms": [{"n": 50, "mean": 45.2, "sd": 8.1}, {"n": 50, "mean": 45.3, "sd": 8.2}]}]},
     },
     "subpanel_duplication": {
-        "summary": "Verify figure sub-panel duplication using D4 dihedral SSIM and Harris-RANSAC affine alignment.",
+        "summary": "Verify figure or plot-curve duplication using D4 dihedral SSIM, contrast inversion, multi-scale RootSIFT affine alignment, and high-pass NCC vs. shifted control.",
         "verdicts": ["SUBPANEL_DUPLICATION_MATCH", "REPRODUCED_CLEAN"],
-        "required_params": ["img_a", "box_a", "img_b", "box_b"],
-        "optional_params": ["ssim_threshold", "min_inliers"],
-        "example_params": {"img_a": "fig2.png", "box_a": [10, 10, 210, 210], "img_b": "fig2.png", "box_b": [250, 10, 450, 210]},
+        "required_params": [],
+        "optional_params": ["img_a_source_id", "img_b_source_id", "img_a", "img_b", "box_a", "box_b", "ssim_threshold", "min_inliers", "allow_inversion", "allow_scale_warp", "channel_mode", "hp_ncc_threshold"],
+        "example_params": {"img_a_source_id": "fig_a_s3", "box_a": [10, 10, 210, 210], "img_b_source_id": "fig_b_s3", "box_b": [250, 10, 450, 210], "channel_mode": "auto"},
     },
     "regression_consistency": {
         "summary": "Check regression/OR/HR/SEM point estimate, 95% CI containment, SE/t/F algebraic bounds, and bivariate R-squared.",
@@ -319,12 +319,21 @@ KERNEL_CHECK_SCHEMAS: dict[str, dict[str, Any]] = {
         "example_params": {"mode": "denominator_conservation", "main_n": 200, "subgroup_counts": [120, 95], "declared_missing": 0},
     },
     "portfolio_reuse": {
-        "summary": "Detect cross-paper summary-statistic tuple reuse (exact/constant-offset) or multi-trial Carlisle-Stouffer meta-baseline anomalies.",
+        "summary": "Detect cross-paper summary-statistic tuple reuse, multi-trial Carlisle-Stouffer meta-baseline anomalies, or cross-paper figure/plot reuse.",
         "verdicts": ["PORTFOLIO_DATA_OR_FIGURE_REUSE_ANOMALY", "REPRODUCED_CLEAN"],
-        "modes": ["cross_paper_summary_reuse", "portfolio_carlisle_meta"],
+        "modes": ["cross_paper_summary_reuse", "portfolio_carlisle_meta", "cross_paper_figure_duplication"],
         "required_params": ["mode"],
-        "optional_params": ["series_a", "series_b", "label_a", "label_b", "decimals", "discloses_overlapping_cohort", "trial_p_values", "alpha_tail"],
-        "example_params": {"mode": "portfolio_carlisle_meta", "trial_p_values": [0.992, 0.985, 0.991, 0.988], "alpha_tail": 0.0005},
+        "optional_params": ["paper_a_tuples", "paper_b_tuples", "paper_a_id", "paper_b_id", "disjoint_cohorts_verified", "trial_z_scores", "alpha_meta", "img_a_source_id", "img_b_source_id", "img_a", "img_b", "box_a", "box_b", "uncredited_or_contradictory_reuse", "allow_inversion", "allow_scale_warp", "channel_mode", "hp_ncc_threshold"],
+        "example_params": {
+            "mode": "cross_paper_figure_duplication",
+            "paper_a_id": "PMC1234567",
+            "paper_b_id": "PMC7654321",
+            "img_a_source_id": "s3_fig_a",
+            "img_b_source_id": "s3_fig_b",
+            "box_a": [20, 20, 260, 260],
+            "box_b": [30, 30, 270, 270],
+            "uncredited_or_contradictory_reuse": True,
+        },
     },
     "plot_geometry": {
         "summary": "Audit calibrated bar-chart/dot-plot geometry for SEM-labeled-as-SD, Bhatia-Davis bound violations, or starred p-value mismatches.",
@@ -2134,12 +2143,43 @@ def cmd_precheck(args: argparse.Namespace) -> int:
             continue
     supp_count = 0
     fig_blob_count = 0
+    s3_figure_scan: dict[str, Any] = {}
+    work_track = ""
+    try:
+        work_track = str(_work_by_id(wid).get("track") or "").lower()
+    except Exception:
+        pass
     pmcid_match = re.match(r"^(PMC\d+)_fullText\.xml$", xml_files[0].name, re.IGNORECASE)
     if pmcid_match:
         try:
             mm = fetch_pmc_media_manifest(pmcid_match.group(1), cache_dir)
             supp_count = len(mm.get("supplements") or [])
-            fig_blob_count = len(mm.get("figures") or [])
+            fig_blobs = list(mm.get("figures") or [])
+            fig_blob_count = len(fig_blobs)
+            if fig_blobs and (
+                getattr(args, "scan_figures", False)
+                or work_track in ("alzheimers-neuro", "preclinical-bio")
+            ):
+                from forensics.portfolio_and_figures import scan_pmc_figure_set
+
+                fig_dir = cache_dir / "figures"
+                fig_dir.mkdir(parents=True, exist_ok=True)
+                local_figs: list[Path] = []
+                for f_item in fig_blobs[:10]:
+                    furl = str(f_item.get("url") or "").strip()
+                    fname = re.sub(r"[^A-Za-z0-9._-]+", "_", str(f_item.get("filename") or "fig.jpg"))
+                    if not furl:
+                        continue
+                    fdest = fig_dir / fname
+                    try:
+                        if not fdest.is_file() or fdest.stat().st_size <= 256:
+                            fdest.write_bytes(_http_get(furl, timeout=20, retries=1))
+                        if fdest.stat().st_size > 256:
+                            local_figs.append(fdest)
+                    except Exception:
+                        continue
+                if local_figs:
+                    s3_figure_scan = scan_pmc_figure_set(local_figs, include_plots=True, max_verify_pairs=16)
         except Exception:
             pass
     concealment_leads = {
@@ -2150,6 +2190,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
         "retrospective_registration_flagged": retro_reg_flags,
         "supplement_files_found": supp_count,
         "figure_blobs_found": fig_blob_count,
+        "s3_figure_scan": s3_figure_scan,
     }
 
     target_work: dict[str, Any] = {}
@@ -2217,9 +2258,72 @@ def cmd_precheck(args: argparse.Namespace) -> int:
         f"nhst_scanned={len(nhst_leads)}, nhst_flagged={len(leads['nhst_flagged'])}, "
         f"fab_flagged={fab_leads['total_flagged']}, frag_flagged={frag_leads['total_flagged']}, "
         f"corr_non_psd={len(corr_flagged)}, supplements={supp_count}, "
-        f"retracted_refs={ret_refs}, external_checks={ext_hits}"
+        f"retracted_refs={ret_refs}, external_checks={ext_hits}, s3_figs={fig_blob_count}, "
+        f"fig_clones={len(s3_figure_scan.get('confirmed_duplications') or [])}"
     )
+    if work_track in ("alzheimers-neuro", "preclinical-bio") or fig_blob_count > 0:
+        print(f"Cross-paper lab sweep hint: python tools/desk.py lab-sweep --work-id {wid}")
     print(f"Saved leads to {out_path}")
+    return 0
+
+
+def cmd_lab_sweep(args: argparse.Namespace) -> int:
+    """Run a PMC S3 senior-author cross-paper figure and plot reuse sweep."""
+    from lab_sweep import run_senior_author_lab_sweep
+
+    rep = run_senior_author_lab_sweep(
+        root=ROOT,
+        author_name=str(args.author or ""),
+        openalex_author_id=str(args.openalex_author or ""),
+        orcid=str(args.orcid or ""),
+        work_id=str(args.work_id or ""),
+        topic_keyword=str(args.topic or ""),
+        max_papers=int(args.max_papers),
+        max_figures=int(args.max_figures),
+        output_dir=Path(args.output_dir) if args.output_dir else None,
+        include_intra_paper=bool(args.include_intra_paper),
+    )
+    if getattr(args, "json", False):
+        print(json.dumps(rep, indent=2, ensure_ascii=False))
+        return 0
+    auth = rep["author"]
+    print(
+        f"Lab Sweep: {auth['display_name']} ({auth['openalex_id']}) | "
+        f"PMC papers={rep['pmc_papers_checked']} (S3 figures in {rep['papers_with_s3_figures']}) | "
+        f"figures={rep['figures_downloaded']} | subpanels={rep['subpanels_segmented']} "
+        f"(plots={rep['plot_panels_segmented']}) | confirmed={rep['confirmed_matches_count']} "
+        f"(cross-paper={rep['cross_paper_matches_count']})"
+    )
+    for idx, m in enumerate(rep["matches"], start=1):
+        print(
+            f"  #{idx} [{m['channel']}] {m['paper_a_id']}/{m['img_a']} <-> {m['paper_b_id']}/{m['img_b']} | "
+            f"transform={m['verified_transform']} inv={m['is_contrast_inverted']} scale={m['estimated_scale_ratio']}x | "
+            f"HP-NCC={m['highpass_ncc']} (ctrl={m['shifted_control_ncc']}) | inliers={m['ransac_inliers']} | "
+            f"svg={m['overlay_svg_path']}"
+        )
+    print(f"Saved full report to {rep['report_path']}")
+    return 0
+
+
+def cmd_citation_exposure(args: argparse.Namespace) -> int:
+    """Compute or display 1-hop and 2-hop downstream citation exposure for flagged and retracted works."""
+    from citation_exposure import load_or_compute_offline_citation_exposure, refresh_citation_exposure
+
+    if getattr(args, "refresh", False):
+        data = refresh_citation_exposure(ROOT)
+    else:
+        data = load_or_compute_offline_citation_exposure(ROOT)
+    if getattr(args, "json", False):
+        print(json.dumps(data, indent=2, ensure_ascii=False))
+        return 0
+    summ = data.get("summary") or {}
+    print(
+        f"Citation Exposure ({data.get('generated_at_utc', '')}): "
+        f"marked_seeds={summ.get('marked_seeds', 0)} (PMC={summ.get('marked_pmc_seeds', 0)}) | "
+        f"PMC 1-hop={summ.get('pmc_hop1_unique', 0)} | PMC <=2-hop={summ.get('pmc_within_2_hops_unique', 0)} | "
+        f"Catalog 1-hop={summ.get('catalog_hop1_count', 0)} ({summ.get('catalog_hop1_pct', 0.0):.2f}%) | "
+        f"Catalog <=2-hop={summ.get('catalog_within_2_hops_count', 0)} ({summ.get('catalog_within_2_hops_pct', 0.0):.2f}%)"
+    )
     return 0
 
 
@@ -3034,7 +3138,26 @@ def main(argv: list[str] | None = None) -> int:
 
     p_pre = sub.add_parser("precheck")
     p_pre.add_argument("work_id")
+    p_pre.add_argument("--scan-figures", action="store_true")
     p_pre.set_defaults(func=cmd_precheck)
+
+    p_ls = sub.add_parser("lab-sweep")
+    p_ls.add_argument("--author", default="")
+    p_ls.add_argument("--openalex-author", default="")
+    p_ls.add_argument("--orcid", default="")
+    p_ls.add_argument("--work-id", default="")
+    p_ls.add_argument("--topic", default="")
+    p_ls.add_argument("--max-papers", type=int, default=35)
+    p_ls.add_argument("--max-figures", type=int, default=140)
+    p_ls.add_argument("--include-intra-paper", action="store_true")
+    p_ls.add_argument("--output-dir", default="")
+    p_ls.add_argument("--json", action="store_true")
+    p_ls.set_defaults(func=cmd_lab_sweep)
+
+    p_ce = sub.add_parser("citation-exposure")
+    p_ce.add_argument("--refresh", action="store_true")
+    p_ce.add_argument("--json", action="store_true")
+    p_ce.set_defaults(func=cmd_citation_exposure)
 
     p_sch = sub.add_parser("schema")
     p_sch.add_argument("query", nargs="?", default="")

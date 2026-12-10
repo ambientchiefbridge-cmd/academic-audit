@@ -751,7 +751,7 @@ def _scan_single_audit(
                     )
 
         # 7c. U.S. physician CMS Open Payments lookup for clinical/medical tracks declaring no COI
-        if track in ("clinical-trials", "preclinical-bio", "nutrition-epi") and xml_root is not None:
+        if track in ("clinical-trials", "preclinical-bio", "alzheimers-neuro", "nutrition-epi") and xml_root is not None:
             st_hint = _extract_us_state_from_affs(xml_root)
             if st_hint:
                 authors_list = wm.get("authors") or []
@@ -776,7 +776,7 @@ def _scan_single_audit(
                             )
 
         # 7d. Google Patents inventor search for interventional clinical/preclinical/ml papers declaring no COI
-        if track in ("clinical-trials", "preclinical-bio", "ml-compbio"):
+        if track in ("clinical-trials", "preclinical-bio", "alzheimers-neuro", "ml-compbio"):
             authors_list = wm.get("authors") or []
             title_words = [
                 w for w in re.findall(r"[A-Za-z][A-Za-z0-9-]{4,}", str(wm.get("title") or ""))

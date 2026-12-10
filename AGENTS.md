@@ -1,6 +1,6 @@
 # Agent Instructions for `academic-audit`
 
-This repository (`ambientchiefbridge-cmd/academic-audit`, published at `https://academicaudit.site/`) hosts crowdsourced, machine-verified computational audits of open-access academic papers across eight research tracks. Every audit pull request must pass the deterministic 3-stage verification gate in `tools/verify_audit.py`.
+This repository (`ambientchiefbridge-cmd/academic-audit`, published at `https://academicaudit.site/`) hosts crowdsourced, machine-verified computational audits of open-access academic papers across nine research tracks. Every audit pull request must pass the deterministic 3-stage verification gate in `tools/verify_audit.py`.
 
 ## Golden Workflow (Do Not Improvise Commands)
 
@@ -18,8 +18,10 @@ python tools/desk.py next --strategy weighted --model <your-model>
 # Or bring your own open-access paper or private draft (--local-only):
 # python tools/desk.py custom --pmcid PMC... --track <track> --model <your-model>
 
-# 2. Run automated forensic pre-screening on the cached canonical source
+# 2. Run automated forensic pre-screening on the cached canonical source (and optional PMC S3 senior-author lab sweep)
 python tools/desk.py precheck <work-id>
+# For wet-lab biology / Alzheimer's papers, sweep the senior author's PMC S3 figure portfolio across papers:
+# python tools/desk.py lab-sweep --work-id <work-id>
 
 # 3. Extract Gate-A-verified verbatim source_locator JSON snippets (handles JATS XML inline-tag spacing and PDF pages)
 python tools/desk.py quote <work-id> "<phrase or number>"

@@ -14,6 +14,7 @@ from typing import Any
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 
 from lxml import etree
 from pypdf import PdfReader
@@ -24,6 +25,7 @@ ALLOWED_PUBLIC_BLOB_HOSTS: set[str] = {
     "web.archive.org",
     "cdn.ncbi.nlm.nih.gov",
     "pmc.ncbi.nlm.nih.gov",
+    "pmc-oa-opendata.s3.amazonaws.com",
     "zenodo.org",
     "api.osf.io",
     "files.osf.io",
@@ -38,6 +40,8 @@ ALLOWED_PUBLIC_BLOB_HOSTS: set[str] = {
     "npiregistry.cms.hhs.gov",
     "patents.google.com",
 }
+PMC_S3_BUCKET_URL = "https://pmc-oa-opendata.s3.amazonaws.com"
+PMC_SUPP_NAME_RE = re.compile(r"(?:^|[._-])(?:esm|supp|mmc\d+|media-\d+|s\d+\.)", re.IGNORECASE)
 PMC_BLOB_URL_RE = re.compile(r"https://cdn\.ncbi\.nlm\.nih\.gov/pmc/blobs/[^\s\"'<>)]+", re.IGNORECASE)
 PMC_REL_BIN_RE = re.compile(r"/articles/instance/\d+/bin/[^\s\"'<>)]+", re.IGNORECASE)
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".tif", ".tiff"}
@@ -615,13 +619,116 @@ def _http_get_browser_ua(url: str, timeout: int = 25, retries: int = 2) -> bytes
     raise RuntimeError(f"HTTP GET failed for {url}: {last_err}")
 
 
+def normalize_pmcid(raw_pmcid: str) -> str:
+    """Normalize a PMCID or OpenAlex PMC URL to uppercase 'PMC<digits>' (or '' if invalid)."""
+    text = str(raw_pmcid or "").strip()
+    if not text:
+        return ""
+    tail = text.rstrip("/").rsplit("/", 1)[-1].strip().upper()
+    m = re.fullmatch(r"(?:PMC)?(\d+)", tail)
+    if not m:
+        return ""
+    return f"PMC{m.group(1)}"
+
+
+def fetch_pmc_s3_manifest(
+    pmcid: str,
+    cache_dir: Path,
+    force_refresh: bool = False,
+) -> dict[str, Any]:
+    """List canonical PMC Open Data S3 keys for a PMCID, choosing only the highest version directory."""
+    clean_id = normalize_pmcid(pmcid)
+    if not clean_id:
+        raise ValueError(f"Invalid PMCID for S3 manifest: {pmcid!r}")
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    dest = cache_dir / f"{clean_id}_s3_manifest.json"
+    if dest.is_file() and not force_refresh:
+        try:
+            return json.loads(dest.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            pass
+
+    list_url = f"{PMC_S3_BUCKET_URL}/?list-type=2&prefix={urllib.parse.quote(clean_id + '.', safe='.')}&max-keys=300"
+    xml_bytes = _http_get(list_url, timeout=20, retries=2)
+    root = ET.fromstring(xml_bytes.decode("utf-8", errors="replace"))
+    ver_re = re.compile(rf"^{re.escape(clean_id)}\.(\d+)/(.+)$")
+
+    by_ver: dict[int, list[tuple[str, str]]] = {}
+    for el in root.findall(".//{*}Key"):
+        key = str(el.text or "").strip()
+        m = ver_re.match(key)
+        if not m:
+            continue
+        ver_num = int(m.group(1))
+        fname = m.group(2)
+        by_ver.setdefault(ver_num, []).append((key, fname))
+
+    if not by_ver:
+        empty_manifest = {
+            "schema": "pmc-s3-manifest.v1",
+            "pmcid": clean_id,
+            "version": None,
+            "jats_xml_url": "",
+            "pdf_url": "",
+            "figures": [],
+            "supplements": [],
+            "other_blobs": [],
+        }
+        dest.write_text(json.dumps(empty_manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        return empty_manifest
+
+    best_ver = max(by_ver.keys())
+    prefix_base = f"{clean_id}.{best_ver}"
+    jats_xml_url = ""
+    pdf_url = ""
+    figures: list[dict[str, str]] = []
+    supplements: list[dict[str, str]] = []
+    other: list[str] = []
+
+    for key, fname in sorted(by_ver[best_ver], key=lambda kv: kv[0]):
+        full_url = f"{PMC_S3_BUCKET_URL}/{urllib.parse.quote(key, safe='/._-')}"
+        low_fname = fname.lower()
+        ext = Path(fname).suffix.lower()
+        if low_fname == f"{prefix_base.lower()}.xml":
+            jats_xml_url = full_url
+            continue
+        if low_fname == f"{prefix_base.lower()}.pdf":
+            pdf_url = full_url
+            continue
+        if low_fname in (f"{prefix_base.lower()}.txt", f"{prefix_base.lower()}.json"):
+            other.append(full_url)
+            continue
+        if ext in IMAGE_EXTS:
+            if PMC_SUPP_NAME_RE.search(fname):
+                supplements.append({"url": full_url, "filename": fname, "ext": ext, "source": "pmc_s3"})
+            else:
+                figures.append({"url": full_url, "filename": fname, "ext": ext, "source": "pmc_s3"})
+        elif ext in SUPPLEMENT_EXTS:
+            supplements.append({"url": full_url, "filename": fname, "ext": ext, "source": "pmc_s3"})
+        else:
+            other.append(full_url)
+
+    manifest = {
+        "schema": "pmc-s3-manifest.v1",
+        "pmcid": clean_id,
+        "version": best_ver,
+        "jats_xml_url": jats_xml_url,
+        "pdf_url": pdf_url,
+        "figures": figures,
+        "supplements": supplements,
+        "other_blobs": other,
+    }
+    dest.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    return manifest
+
+
 def fetch_pmc_media_manifest(
     pmcid: str,
     cache_dir: Path,
     force_refresh: bool = False,
 ) -> dict[str, Any]:
-    """Fetch PMC article HTML and enumerate cdn.ncbi.nlm.nih.gov/pmc/blobs figure and supplement URLs."""
-    clean_id = pmcid.strip().upper()
+    """Enumerate PMC figure and supplement URLs, trying PMC Open Data S3 first and falling back to PMC HTML."""
+    clean_id = normalize_pmcid(pmcid) or pmcid.strip().upper()
     if not clean_id.startswith("PMC"):
         clean_id = f"PMC{clean_id}"
     cache_dir.mkdir(parents=True, exist_ok=True)
@@ -633,6 +740,25 @@ def fetch_pmc_media_manifest(
             pass
 
     article_url = f"https://pmc.ncbi.nlm.nih.gov/articles/{clean_id}/"
+    try:
+        s3_mf = fetch_pmc_s3_manifest(clean_id, cache_dir, force_refresh=force_refresh)
+        if s3_mf.get("figures") or s3_mf.get("supplements"):
+            manifest = {
+                "schema": "pmc-media-manifest.v1",
+                "pmcid": clean_id,
+                "article_url": article_url,
+                "s3_backed": True,
+                "s3_version": s3_mf.get("version"),
+                "jats_xml_url": s3_mf.get("jats_xml_url", ""),
+                "figures": list(s3_mf.get("figures") or []),
+                "supplements": list(s3_mf.get("supplements") or []),
+                "other_blobs": list(s3_mf.get("other_blobs") or []),
+            }
+            dest.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+            return manifest
+    except Exception:
+        pass
+
     html_bytes = _http_get_browser_ua(article_url, timeout=25, retries=2)
     html_text = html_bytes.decode("utf-8", errors="replace")
 

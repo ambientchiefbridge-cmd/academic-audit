@@ -16,6 +16,7 @@ import math
 from pathlib import Path
 from typing import Any
 
+from citation_exposure import load_or_compute_offline_citation_exposure
 from priority_scorer import (
     COMMON_HOMONYM_SURNAMES,
     _clean_key,
@@ -31,9 +32,17 @@ SUBJECT_LATENT_LAYOUT: dict[str, dict[str, Any]] = {
         "label": "Clinical Trials & Medicine",
         "short_label": "CLINICAL TRIALS",
         "cx": -0.62,
-        "cy": -0.48,
-        "rx": 0.22,
-        "ry": 0.21,
+        "cy": -0.52,
+        "rx": 0.21,
+        "ry": 0.19,
+    },
+    "alzheimers-neuro": {
+        "label": "Alzheimer's & Neurodegeneration",
+        "short_label": "ALZHEIMER'S & NEURO",
+        "cx": -0.68,
+        "cy": -0.22,
+        "rx": 0.20,
+        "ry": 0.18,
     },
     "nutrition-epi": {
         "label": "Nutrition & Epidemiology",
@@ -55,9 +64,9 @@ SUBJECT_LATENT_LAYOUT: dict[str, dict[str, Any]] = {
         "label": "Preclinical & Molecular Bio",
         "short_label": "PRECLINICAL BIO",
         "cx": -0.72,
-        "cy": 0.02,
+        "cy": 0.10,
         "rx": 0.20,
-        "ry": 0.20,
+        "ry": 0.19,
     },
     "ml-compbio": {
         "label": "ML & Computational Biology",
@@ -1365,6 +1374,19 @@ def build_network_graph(
         r["institution_count"] = int(inst_by_reg.get(tid, 0))
         r["researcher_count"] = int(res_by_reg.get(tid, 0))
 
+    # Tag mapped article nodes with 0/1/2-hop downstream citation exposure (zero network calls)
+    cit_exp = load_or_compute_offline_citation_exposure(root, records=records, works=works)
+    cit_hits = dict(cit_exp.get("catalog_hits") or {})
+    for n in nodes:
+        if n.get("kind") == "article":
+            wid = str(n.get("work_id") or "")
+            if n.get("status") == "finding":
+                n["citation_hop"] = 0
+            elif wid in cit_hits:
+                n["citation_hop"] = int(cit_hits[wid])
+            else:
+                n["citation_hop"] = None
+
     nodes.sort(key=lambda n: (n["kind"], n["id"]))
     edges.sort(key=lambda e: (e["source"], e["target"], e["relation"]))
 
@@ -1394,6 +1416,14 @@ def build_network_graph(
             "institution_nodes": n_institutions,
             "cluster_count": len(clusters),
             "discrepancy_centers": n_discrepancy_centers,
+        },
+        "citation_exposure": {
+            "generated_at_utc": cit_exp.get("generated_at_utc", ""),
+            "source_mode": cit_exp.get("source_mode", ""),
+            "summary": cit_exp.get("summary") or {},
+            "by_track": cit_exp.get("by_track") or [],
+            "alzheimers_themes": cit_exp.get("alzheimers_themes") or [],
+            "top_seeds": cit_exp.get("top_seeds") or [],
         },
         "regions": regions,
         "bg_points": bg_points,

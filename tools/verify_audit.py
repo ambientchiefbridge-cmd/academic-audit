@@ -299,6 +299,32 @@ def _load_canonical_source(
     return sources, errors
 
 
+def _resolve_image_param(
+    sources: dict[str, bytes],
+    cache_dir: Path,
+    source_id: str,
+    filename_param: str,
+) -> tuple[Path | None, str]:
+    """Resolve an image parameter either from a SHA-256 verified source_snapshot blob or local cache_dir."""
+    sid = str(source_id or "").strip()
+    if sid:
+        if sid not in sources:
+            return None, f"missing canonical image source_id {sid!r} in source_snapshot.json"
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        safe = re.sub(r"[^A-Za-z0-9._-]+", "_", sid)
+        dest = cache_dir / f"_verified_{safe}.img"
+        if not dest.is_file() or dest.read_bytes() != sources[sid]:
+            dest.write_bytes(sources[sid])
+        return dest, ""
+    fname = str(filename_param or "").strip()
+    if fname:
+        cand = cache_dir / fname
+        if cand.is_file():
+            return cand, ""
+        return None, f"missing cached image file {fname!r}"
+    return None, "missing image parameter (provide img_a_source_id/img_b_source_id or img_a/img_b)"
+
+
 def _run_kernel_check(
     check: dict[str, Any],
     bundle_dir: Path,
@@ -380,7 +406,40 @@ def _run_kernel_check(
         elif ctype == "supplement_conservation":
             res = verify_supplement_conservation(**params)
         elif ctype == "portfolio_reuse":
-            res = verify_portfolio_reuse(**params)
+            pr_mode = str(params.get("mode") or "cross_paper_summary_reuse").strip().lower()
+            if pr_mode == "cross_paper_figure_duplication":
+                img_a, err_a = _resolve_image_param(
+                    sources,
+                    cache_dir,
+                    str(params.get("img_a_source_id") or ""),
+                    str(params.get("img_a") or ""),
+                )
+                img_b, err_b = _resolve_image_param(
+                    sources,
+                    cache_dir,
+                    str(params.get("img_b_source_id") or ""),
+                    str(params.get("img_b") or ""),
+                )
+                if img_a is None or img_b is None:
+                    return {}, errors + [f"Gate A: portfolio_reuse(cross_paper_figure_duplication) {err_a or err_b}"]
+                res = verify_portfolio_reuse(
+                    mode=pr_mode,
+                    img_a_path=img_a,
+                    img_b_path=img_b,
+                    paper_a_id=str(params.get("paper_a_id") or ""),
+                    paper_b_id=str(params.get("paper_b_id") or ""),
+                    box_a=tuple(params["box_a"]) if params.get("box_a") else None,
+                    box_b=tuple(params["box_b"]) if params.get("box_b") else None,
+                    uncredited_or_contradictory_reuse=bool(params.get("uncredited_or_contradictory_reuse", True)),
+                    ssim_threshold=float(params.get("ssim_threshold", 0.82)),
+                    min_inliers=int(params.get("min_inliers", 12)),
+                    allow_inversion=bool(params.get("allow_inversion", True)),
+                    allow_scale_warp=bool(params.get("allow_scale_warp", True)),
+                    channel_mode=str(params.get("channel_mode") or "auto"),
+                    hp_ncc_threshold=float(params.get("hp_ncc_threshold", 0.58)),
+                )
+            else:
+                res = verify_portfolio_reuse(**params)
         elif ctype == "plot_geometry":
             res = verify_plot_geometry(**params)
         elif ctype == "structural_isomorphism":
@@ -405,15 +464,31 @@ def _run_kernel_check(
         elif ctype == "baseline_carlisle":
             res = verify_baseline_table_carlisle(**params)
         elif ctype == "subpanel_duplication":
-            img_a = cache_dir / str(params["img_a"])
-            img_b = cache_dir / str(params["img_b"])
+            img_a, err_a = _resolve_image_param(
+                sources,
+                cache_dir,
+                str(params.get("img_a_source_id") or ""),
+                str(params.get("img_a") or ""),
+            )
+            img_b, err_b = _resolve_image_param(
+                sources,
+                cache_dir,
+                str(params.get("img_b_source_id") or ""),
+                str(params.get("img_b") or ""),
+            )
+            if img_a is None or img_b is None:
+                return {}, errors + [f"Gate A: subpanel_duplication {err_a or err_b}"]
             res = verify_subpanel_duplication(
                 img_a_path=img_a,
-                box_a=tuple(params["box_a"]),
+                box_a=tuple(params["box_a"]) if params.get("box_a") else None,
                 img_b_path=img_b,
-                box_b=tuple(params["box_b"]),
+                box_b=tuple(params["box_b"]) if params.get("box_b") else None,
                 ssim_threshold=float(params.get("ssim_threshold", 0.82)),
                 min_inliers=int(params.get("min_inliers", 12)),
+                allow_inversion=bool(params.get("allow_inversion", True)),
+                allow_scale_warp=bool(params.get("allow_scale_warp", True)),
+                channel_mode=str(params.get("channel_mode") or "auto"),
+                hp_ncc_threshold=float(params.get("hp_ncc_threshold", 0.58)),
             )
         elif ctype == "regression_consistency":
             res = verify_regression_parameter(**params)
