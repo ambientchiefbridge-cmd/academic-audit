@@ -1,6 +1,6 @@
 # Academic audit catalog
 
-Verified audits: 19 (14 confirmed findings, 5 clean controls) | Open cohort works in queue: 21031
+Verified audits: 19 (14 confirmed findings, 5 clean controls) | Open cohort works in queue: 21041
 
 ## Published machine-verified audits
 
@@ -32,7 +32,7 @@ Verified audits: 19 (14 confirmed findings, 5 clean controls) | Open cohort work
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `appl-pmc5062054` | `applied-econ` | 74.2 (27.6/16.7/29.9) | `PMC5062054` | finding:same_author(Julian P. T. Higgins->appl-pmc8546498), finding:same_institution(University of Bristol->appl-pmc8546498) | ROBINS-I: a tool for assessing risk of bias in non-randomised studies of interventions. |
 | 2 | `nutr-pmc2844943` | `nutrition-epi` | 73.1 (26.5/16.7/30.0) | `PMC2844943` | finding:same_author(Matthias Egger->appl-pmc8546498), finding:same_institution(University of Bern->appl-pmc8546498) | CONSORT 2010 explanation and elaboration: updated guidelines for reporting parallel group  |
-| 3 | `ml-pmc11019967` | `ml-compbio` | 69.3 (24.6/14.7/29.9) | `PMC11019967` | finding:same_author(Robert M Golub->appl-pmc8546498), finding:same_institution(Harvard University->appl-pmc8546498) | TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use re |
+| 3 | `ml-pmc11019967` | `ml-compbio` | 69.2 (24.6/14.7/29.9) | `PMC11019967` | finding:same_author(Robert M Golub->appl-pmc8546498), finding:same_institution(Harvard University->appl-pmc8546498) | TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use re |
 | 4 | `ml-pmc8005924` | `ml-compbio` | 67.1 (29.0/8.2/29.9) | `PMC8005924` | finding:same_author(Elizabeth Loder->appl-pmc8546498), finding:same_institution(Harvard University->appl-pmc8546498) | The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. |
 | 5 | `nutr-pmc2020496` | `nutrition-epi` | 63.4 (26.4/8.0/29.1) | `PMC2020496` | finding:same_author(Matthias Egger->appl-pmc8546498), finding:same_institution(University of Bern->appl-pmc8546498) | Strengthening the Reporting of Observational Studies in Epidemiology (STROBE): explanation |
 | 6 | `ml-pmc8005925` | `ml-compbio` | 63.4 (25.3/8.2/29.9) | `PMC8005925` | finding:same_author(Elizabeth Loder->appl-pmc8546498), finding:same_institution(Harvard University->appl-pmc8546498) | PRISMA 2020 explanation and elaboration: updated guidance and exemplars for reporting syst |
@@ -79,7 +79,7 @@ Verified audits: 19 (14 confirmed findings, 5 clean controls) | Open cohort work
 | 47 | `prec-pmc6656546` | `preclinical-bio` | 46.5 (13.7/6.0/26.8) | `PMC6656546` | finding:same_team(Jiao Liu & Minghua Yang->clin-pmc9491115), cluster:team(3) | Clockophagy is a novel selective autophagy process favoring ferroptosis. |
 | 48 | `psyc-pmc9894424` | `psych-behavior` | 46.5 (8.9/11.9/25.8) | `PMC9894424` | finding:same_author(Jeffrey Bingenheimer->clin-pmc5884496), finding:same_journal(PloS one->clin-pmc5884496) | The role of social norms on adolescent family planning in rural Kilifi county, Kenya. |
 | 49 | `appl-pmc6068800` | `applied-econ` | 46.5 (8.5/8.0/30.0) | `PMC6068800` | finding:same_team(Matthew H E M Browning &->psyc-pmc7790395), finding:same_author(Matthew H E M Browning->psyc-pmc7790395) | Do Income, Race and Ethnicity, and Sprawl Influence the Greenspace-Human Health Link in Ci |
-| 50 | `nutr-pmc6650278` | `nutrition-epi` | 46.5 (23.8/8.0/14.8) | `PMC6650278` | finding:same_institution(Harvard University->appl-pmc8546498), finding:same_institution(Harvard University->clin-pmc5884496) | Multi-omics of the gut microbial ecosystem in inflammatory bowel diseases. |
+| 50 | `nutr-pmc6650278` | `nutrition-epi` | 46.5 (23.8/8.0/14.7) | `PMC6650278` | finding:same_institution(Harvard University->appl-pmc8546498), finding:same_institution(Harvard University->clin-pmc5884496) | Multi-omics of the gut microbial ecosystem in inflammatory bowel diseases. |
 | 51 | `ml-pmc4636487` | `ml-compbio` | 46.5 (26.3/6.0/14.2) | `PMC4636487` | finding:same_institution(Oregon Health & Science ->psyc-pmc7790395), cluster:author(5) | The consensus molecular subtypes of colorectal cancer. |
 | 52 | `nutr-pmc2677729` | `nutrition-epi` | 46.3 (24.7/8.0/13.7) | `PMC2677729` | finding:same_institution(Washington University in->psyc-pmc12960516), cluster:author(18) | A core gut microbiome in obese and lean twins. |
 | 53 | `nutr-pmc5898760` | `nutrition-epi` | 46.2 (12.5/22.9/10.8) | `PMC5898760` | finding:same_journal(PloS one->clin-pmc5884496), finding:same_journal(PloS one->psyc-pmc13422854) | Immunogenicity and safety of three consecutive production lots of the non replicating smal |
