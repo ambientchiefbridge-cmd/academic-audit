@@ -447,6 +447,7 @@ code {{ font: 12.5px var(--mono); background: transparent; padding: 0; }}
 .net-focus-link:hover {{ color: var(--ink); }}
 .net-center-stat {{ font: 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }}
 .net-center-stat.is-finding {{ color: var(--crimson); }}
+.net-center-stat.is-clean {{ color: var(--forest); }}
 .net-chip-list {{ display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 8px; }}
 .net-chip {{ font: 11.5px/1.25 var(--mono); padding: 3px 6px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; text-decoration: none; }}
 .net-chip:hover {{ border-color: var(--ink); }}
@@ -596,9 +597,17 @@ def _network_canvas_js(
   function boot(graph) {
     var nodes = (graph && graph.nodes) ? graph.nodes : [];
     var edges = (graph && graph.edges) ? graph.edges : [];
+    var regions = (graph && graph.regions) ? graph.regions : [];
+    var bgPoints = (graph && graph.bg_points) ? graph.bg_points : [];
     var nodeMap = {};
+    var regionMap = {};
+    var regionByTrack = {};
     var adj = {};
     var incEdges = {};
+    for (var r0 = 0; r0 < regions.length; r0++) {
+      regionMap[regions[r0].id] = regions[r0];
+      regionByTrack[regions[r0].track_id] = regions[r0];
+    }
     for (var i = 0; i < nodes.length; i++) {
       var n = nodes[i];
       n._x = typeof n.x === 'number' ? n.x : 0;
@@ -617,11 +626,16 @@ def _network_canvas_js(
     }
 
     var state = {
-      zoom: CFG.compact ? 1.04 : 1.0,
+      zoom: CFG.compact ? 1.02 : 1.0,
       panX: 0,
       panY: 0,
+      targetZoom: null,
+      targetPanX: null,
+      targetPanY: null,
       hoverId: null,
+      hoverRegionId: null,
       selectedId: null,
+      selectedRegionId: null,
       dragNodeId: null,
       panning: false,
       moved: false,
@@ -657,10 +671,27 @@ def _network_canvas_js(
       var ed0 = edges[ei];
       var hCode = ((ei * 2654435761) >>> 0) % 1000;
       var sign = (hCode % 2 === 0) ? 1 : -1;
-      edgeCurves.push(sign * (0.06 + (hCode % 11) * 0.009));
+      edgeCurves.push(sign * (0.08 + (hCode % 9) * 0.01));
       var sn0 = nodeMap[ed0.source];
-      if (sn0 && sn0.status === 'finding' && sparks.length < 38) {
-        sparks.push({ edgeIdx: ei, offset: (hCode / 1000), speed: 0.11 + (hCode % 7) * 0.015 });
+      if (sn0 && sn0.status === 'finding' && sparks.length < 44) {
+        sparks.push({ edgeIdx: ei, offset: (hCode / 1000), speed: 0.12 + (hCode % 7) * 0.016 });
+      }
+    }
+
+    function flyTo(wx, wy, z) {
+      var sz = getSize();
+      var tx = -wx * sz.w * 0.47 * z;
+      var ty = -wy * sz.h * 0.45 * z;
+      if (prefersReducedMotion) {
+        state.zoom = z;
+        state.panX = tx;
+        state.panY = ty;
+        state.targetZoom = null;
+        draw();
+      } else {
+        state.targetZoom = z;
+        state.targetPanX = tx;
+        state.targetPanY = ty;
       }
     }
 
@@ -736,8 +767,8 @@ def _network_canvas_js(
     }
 
     function worldToScreen(wx, wy, w, h) {
-      var scaleX = w * 0.46;
-      var scaleY = h * 0.44;
+      var scaleX = w * 0.47;
+      var scaleY = h * 0.45;
       return {
         x: w * 0.5 + wx * scaleX * state.zoom + state.panX,
         y: h * 0.5 + wy * scaleY * state.zoom + state.panY
@@ -745,8 +776,8 @@ def _network_canvas_js(
     }
 
     function screenToWorld(sx, sy, w, h) {
-      var scaleX = w * 0.46;
-      var scaleY = h * 0.44;
+      var scaleX = w * 0.47;
+      var scaleY = h * 0.45;
       return {
         x: (sx - w * 0.5 - state.panX) / (scaleX * state.zoom),
         y: (sy - h * 0.5 - state.panY) / (scaleY * state.zoom)
@@ -754,14 +785,15 @@ def _network_canvas_js(
     }
 
     function nodeRadius(n) {
+      var zBoost = Math.min(1.35, Math.max(0.85, Math.sqrt(state.zoom)));
       if (n.kind === 'article') {
-        if (n.status === 'finding') return 7.6;
-        if (n.status === 'clean') return 6.4;
-        return 4.1;
+        if (n.status === 'finding') return 5.8 * zBoost;
+        if (n.status === 'clean') return 5.2 * zBoost;
+        return 3.1 * zBoost;
       }
       var deg = (n.audited_count || 0) + (n.mapped_queued_count || 0);
-      var boost = Math.min(5.6, Math.log(1 + deg) / Math.LN2 * 1.25);
-      return (n.kind === 'institution' ? 7.6 : 6.2) + boost;
+      var boost = Math.min(4.8, Math.log(1 + deg) / Math.LN2 * 1.05);
+      return ((n.kind === 'institution' ? 6.4 : 4.8) + boost) * Math.min(1.25, Math.max(0.9, Math.sqrt(state.zoom)));
     }
 
     function drawRoundedRect(x, y, r) {
@@ -806,6 +838,19 @@ def _network_canvas_js(
       ctx.closePath();
     }
 
+    function regionPalette(pol) {
+      if (pol >= 0.30) {
+        return { rgb: '239, 68, 68', stroke: 'rgba(248, 113, 113, 0.34)', badgeBg: 'rgba(153, 27, 27, 0.88)', badgeBorder: 'rgba(252, 165, 165, 0.72)', badgeText: '#fee2e2', star: 'rgba(252, 165, 165, 0.24)' };
+      }
+      if (pol > 0.05) {
+        return { rgb: '245, 158, 11', stroke: 'rgba(251, 191, 36, 0.30)', badgeBg: 'rgba(146, 64, 14, 0.86)', badgeBorder: 'rgba(253, 230, 138, 0.65)', badgeText: '#fef3c7', star: 'rgba(253, 224, 71, 0.22)' };
+      }
+      if (pol <= -0.30) {
+        return { rgb: '16, 185, 129', stroke: 'rgba(52, 211, 153, 0.34)', badgeBg: 'rgba(6, 95, 70, 0.88)', badgeBorder: 'rgba(110, 231, 183, 0.72)', badgeText: '#d1fae5', star: 'rgba(110, 231, 183, 0.24)' };
+      }
+      return { rgb: '96, 165, 250', stroke: 'rgba(148, 184, 230, 0.24)', badgeBg: 'rgba(15, 29, 54, 0.88)', badgeBorder: 'rgba(148, 163, 184, 0.45)', badgeText: '#cbd5e1', star: 'rgba(148, 184, 230, 0.22)' };
+    }
+
     function draw() {
       var sz = getSize();
       var dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -818,36 +863,94 @@ def _network_canvas_js(
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, sz.w, sz.h);
 
-      // Deep midnight observatory backdrop
-      var bg = ctx.createRadialGradient(sz.w * 0.48, sz.h * 0.46, 20, sz.w * 0.5, sz.h * 0.5, Math.max(sz.w, sz.h) * 0.78);
-      bg.addColorStop(0, '#101f38');
-      bg.addColorStop(0.58, '#0a1426');
-      bg.addColorStop(1, '#060c18');
+      // Layer 0: Deep midnight latent-space observatory backdrop
+      var bg = ctx.createRadialGradient(sz.w * 0.48, sz.h * 0.46, 20, sz.w * 0.5, sz.h * 0.5, Math.max(sz.w, sz.h) * 0.80);
+      bg.addColorStop(0, '#0f1d35');
+      bg.addColorStop(0.60, '#091224');
+      bg.addColorStop(1, '#050a15');
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, sz.w, sz.h);
 
-      // Subtle architectural coordinate rings and dot lattice
-      var cx0 = sz.w * 0.5 + state.panX * 0.35;
-      var cy0 = sz.h * 0.5 + state.panY * 0.35;
-      ctx.strokeStyle = 'rgba(148, 184, 230, 0.06)';
+      // Subtle latent-coordinate grid lines
+      ctx.strokeStyle = 'rgba(148, 184, 230, 0.045)';
       ctx.lineWidth = 1;
-      for (var crIdx = 1; crIdx <= 4; crIdx++) {
-        ctx.beginPath();
-        ctx.arc(cx0, cy0, crIdx * Math.min(sz.w, sz.h) * 0.19 * Math.sqrt(Math.max(0.7, state.zoom)), 0, Math.PI * 2);
-        ctx.stroke();
+      var gStep = 56;
+      var ox = (state.panX % gStep + gStep) % gStep;
+      var oy = (state.panY % gStep + gStep) % gStep;
+      for (var gx = ox; gx < sz.w; gx += gStep) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, sz.h); ctx.stroke();
       }
-      ctx.fillStyle = 'rgba(148, 184, 230, 0.10)';
-      var dStep = 42;
-      var ox = (state.panX % dStep + dStep) % dStep;
-      var oy = (state.panY % dStep + dStep) % dStep;
-      for (var gx = ox; gx < sz.w; gx += dStep) {
-        for (var gy = oy; gy < sz.h; gy += dStep) {
-          ctx.fillRect(gx - 0.6, gy - 0.6, 1.2, 1.2);
-        }
+      for (var gy = oy; gy < sz.h; gy += gStep) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(sz.w, gy); ctx.stroke();
       }
 
       var activeId = state.hoverId || state.selectedId;
       var activeNb = activeId ? (adj[activeId] || {}) : null;
+      var activeRegId = state.selectedRegionId || state.hoverRegionId;
+      var breathe = prefersReducedMotion ? 0 : Math.sin(animPhase * 1.35);
+
+      // Layer 1: Subject continents (organic topographic latent density contours + catalog starfield)
+      var scaleX = sz.w * 0.47 * state.zoom;
+      var scaleY = sz.h * 0.45 * state.zoom;
+      for (var rIdx = 0; rIdx < regions.length; rIdx++) {
+        var reg = regions[rIdx];
+        if (state.track && reg.track_id !== state.track) continue;
+        var rc = worldToScreen(reg.cx, reg.cy, sz.w, sz.h);
+        var erx = reg.rx * scaleX;
+        var ery = reg.ry * scaleY;
+        var pal = regionPalette(reg.heat_polarity || 0);
+        var isRegFocus = (activeRegId === reg.id);
+        var regDim = (activeRegId && !isRegFocus && !activeId) ? 0.35 : 1.0;
+        var pulse = (reg.heat_polarity > 0.25 && !activeId) ? (1.0 + breathe * 0.03) : 1.0;
+
+        // Soft outer thermal elevation nebula
+        ctx.save();
+        ctx.translate(rc.x, rc.y);
+        ctx.scale(erx * 1.18 * pulse, ery * 1.18 * pulse);
+        var rGrad = ctx.createRadialGradient(0, 0, 0.08, 0, 0, 1.0);
+        var baseA = (0.16 + Math.abs(reg.heat_polarity || 0) * 0.16) * regDim * (isRegFocus ? 1.25 : 1.0);
+        rGrad.addColorStop(0, 'rgba(' + pal.rgb + ', ' + baseA.toFixed(3) + ')');
+        rGrad.addColorStop(0.55, 'rgba(' + pal.rgb + ', ' + (baseA * 0.42).toFixed(3) + ')');
+        rGrad.addColorStop(1, 'rgba(' + pal.rgb + ', 0)');
+        ctx.fillStyle = rGrad;
+        ctx.beginPath();
+        ctx.arc(0, 0, 1.0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Two crisp concentric topographic contour rings
+        ctx.save();
+        ctx.globalAlpha = regDim * (isRegFocus ? 1.0 : 0.78);
+        ctx.strokeStyle = pal.stroke;
+        ctx.lineWidth = isRegFocus ? 1.5 : 1.0;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.ellipse(rc.x, rc.y, erx * 0.96, ery * 0.96, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.setLineDash([]);
+        ctx.globalAlpha = regDim * 0.38;
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.ellipse(rc.x, rc.y, erx * 0.62, ery * 0.62, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Subtle background catalog starfield showing the 38,000+ work academic corpus
+      for (var bp = 0; bp < bgPoints.length; bp++) {
+        var pt0 = bgPoints[bp];
+        var bReg = regions[pt0[2]];
+        if (!bReg || (state.track && bReg.track_id !== state.track)) continue;
+        var sp0 = worldToScreen(pt0[0], pt0[1], sz.w, sz.h);
+        if (sp0.x < -4 || sp0.x > sz.w + 4 || sp0.y < -4 || sp0.y > sz.h + 4) continue;
+        var bPal = regionPalette(bReg.heat_polarity || 0);
+        ctx.fillStyle = bPal.star;
+        ctx.beginPath();
+        ctx.arc(sp0.x, sp0.y, 1.25, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
       var screenPos = {};
       for (var i = 0; i < nodes.length; i++) {
         var nd = nodes[i];
@@ -855,30 +958,57 @@ def _network_canvas_js(
         screenPos[nd.id] = worldToScreen(nd._x, nd._y, sz.w, sz.h);
       }
 
-      var breathe = prefersReducedMotion ? 0 : Math.sin(animPhase * 1.45);
-
-      // Layer 1: Luminous crimson discrepancy heat nebulae
+      // Layer 2: Nested Institution enclosures inside Subjects + discrepancy heat cores
       for (var h = 0; h < nodes.length; h++) {
         var hn = nodes[h];
-        if (!state.visibleSet[hn.id] || hn.kind === 'article') continue;
-        var conc = hn.concentration_index || 0;
-        if ((hn.finding_count || 0) < 1 || conc < 35) continue;
+        if (!state.visibleSet[hn.id] || hn.kind !== 'institution') continue;
         var hp = screenPos[hn.id];
-        var pulse = 1.0 + breathe * (activeId ? 0.015 : 0.055);
-        var hRad = (34 + conc * 0.92) * Math.sqrt(Math.max(0.7, state.zoom)) * pulse;
-        var dim = activeId && activeId !== hn.id && !activeNb[hn.id];
-        var alpha = dim ? 0.04 : (0.17 + Math.min(0.18, (conc - 35) / 180));
-        var grad = ctx.createRadialGradient(hp.x, hp.y, 2, hp.x, hp.y, hRad);
-        grad.addColorStop(0, 'rgba(239, 68, 68, ' + alpha.toFixed(3) + ')');
-        grad.addColorStop(0.45, 'rgba(220, 38, 38, ' + (alpha * 0.45).toFixed(3) + ')');
-        grad.addColorStop(1, 'rgba(153, 27, 27, 0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(hp.x, hp.y, hRad, 0, Math.PI * 2);
-        ctx.fill();
+        var locR = (hn.local_r || 0.042) * Math.min(scaleX, scaleY);
+        var dimH = activeId && activeId !== hn.id && !activeNb[hn.id];
+
+        // Translucent institutional neighborhood ring (shows researchers nested inside each institution)
+        if (locR >= 10) {
+          ctx.save();
+          ctx.globalAlpha = dimH ? 0.06 : Math.min(0.65, 0.22 + (state.zoom - 1.0) * 0.25);
+          ctx.beginPath();
+          ctx.arc(hp.x, hp.y, locR, 0, Math.PI * 2);
+          if ((hn.finding_count || 0) >= 1 && (hn.clean_count || 0) === 0) {
+            ctx.fillStyle = 'rgba(220, 38, 38, 0.08)';
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.34)';
+          } else if ((hn.finding_count || 0) >= 1 && (hn.clean_count || 0) >= 1) {
+            ctx.fillStyle = 'rgba(217, 119, 6, 0.07)';
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.30)';
+          } else if ((hn.clean_count || 0) >= 1) {
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.07)';
+            ctx.strokeStyle = 'rgba(52, 211, 153, 0.30)';
+          } else {
+            ctx.fillStyle = 'rgba(59, 130, 246, 0.06)';
+            ctx.strokeStyle = 'rgba(148, 184, 230, 0.22)';
+          }
+          ctx.fill();
+          ctx.setLineDash([2, 3]);
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Local crimson thermal core on high-concentration institution hubs
+        var conc = hn.concentration_index || 0;
+        if ((hn.finding_count || 0) >= 1 && conc >= 35) {
+          var hRad = (20 + conc * 0.55) * Math.sqrt(Math.max(0.75, state.zoom)) * (1.0 + breathe * 0.04);
+          var alpha = dimH ? 0.03 : (0.14 + Math.min(0.16, (conc - 35) / 210));
+          var grad = ctx.createRadialGradient(hp.x, hp.y, 2, hp.x, hp.y, hRad);
+          grad.addColorStop(0, 'rgba(239, 68, 68, ' + alpha.toFixed(3) + ')');
+          grad.addColorStop(0.5, 'rgba(220, 38, 38, ' + (alpha * 0.42).toFixed(3) + ')');
+          grad.addColorStop(1, 'rgba(153, 27, 27, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(hp.x, hp.y, hRad, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
-      // Layer 2: Curved luminous Bezier edges
+      // Layer 3: Curved luminous Bezier edges
       var curveControls = {};
       for (var eIdx = 0; eIdx < edges.length; eIdx++) {
         var ed = edges[eIdx];
@@ -894,6 +1024,10 @@ def _network_canvas_js(
 
         var srcN = nodeMap[ed.source];
         var isLit = !activeId || ed.source === activeId || ed.target === activeId;
+        var distPx = Math.hypot(dx, dy);
+        // Gently soften long cross-subject edges at macro zoom so local subject->institution->researcher nesting stays crisp
+        var crossFade = (!activeId && distPx > sz.w * 0.34) ? 0.38 : 1.0;
+
         ctx.save();
         if (ed.relation === 'edited_by') {
           ctx.setLineDash([5, 3]);
@@ -903,18 +1037,19 @@ def _network_canvas_js(
           ctx.setLineDash([]);
         }
         if (activeId && !isLit) {
-          ctx.strokeStyle = 'rgba(148, 163, 184, 0.05)';
-          ctx.lineWidth = 0.7;
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.04)';
+          ctx.lineWidth = 0.65;
         } else if (activeId && isLit) {
           ctx.strokeStyle = srcN.status === 'finding'
-            ? 'rgba(248, 113, 113, 0.88)'
-            : (srcN.status === 'clean' ? 'rgba(52, 211, 153, 0.86)' : 'rgba(251, 191, 36, 0.78)');
-          ctx.lineWidth = 1.9;
+            ? 'rgba(248, 113, 113, 0.90)'
+            : (srcN.status === 'clean' ? 'rgba(52, 211, 153, 0.88)' : 'rgba(251, 191, 36, 0.80)');
+          ctx.lineWidth = 1.85;
         } else {
+          ctx.globalAlpha = crossFade;
           ctx.strokeStyle = srcN.status === 'finding'
-            ? 'rgba(248, 113, 113, 0.34)'
-            : (srcN.status === 'clean' ? 'rgba(52, 211, 153, 0.30)' : 'rgba(148, 184, 230, 0.16)');
-          ctx.lineWidth = srcN.status === 'finding' ? 1.25 : 0.85;
+            ? 'rgba(248, 113, 113, 0.32)'
+            : (srcN.status === 'clean' ? 'rgba(52, 211, 153, 0.28)' : 'rgba(148, 184, 230, 0.14)');
+          ctx.lineWidth = srcN.status === 'finding' ? 1.15 : 0.8;
         }
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y);
@@ -923,7 +1058,7 @@ def _network_canvas_js(
         ctx.restore();
       }
 
-      // Layer 2b: Subtle drifting signal sparks along finding edges
+      // Layer 3b: Subtle drifting signal sparks along finding edges
       if (!prefersReducedMotion && !activeId) {
         for (var sp = 0; sp < sparks.length; sp++) {
           var sObj = sparks[sp];
@@ -937,13 +1072,13 @@ def _network_canvas_js(
           var omt = 1.0 - t;
           var sx = omt * omt * sp1.x + 2 * omt * t * scp.x + t * t * sp2.x;
           var sy = omt * omt * sp1.y + 2 * omt * t * scp.y + t * t * sp2.y;
-          var sGrad = ctx.createRadialGradient(sx, sy, 0.2, sx, sy, 4.2);
-          sGrad.addColorStop(0, 'rgba(254, 202, 202, 0.92)');
-          sGrad.addColorStop(0.5, 'rgba(239, 68, 68, 0.45)');
+          var sGrad = ctx.createRadialGradient(sx, sy, 0.2, sx, sy, 3.8);
+          sGrad.addColorStop(0, 'rgba(254, 202, 202, 0.90)');
+          sGrad.addColorStop(0.5, 'rgba(239, 68, 68, 0.42)');
           sGrad.addColorStop(1, 'rgba(239, 68, 68, 0)');
           ctx.fillStyle = sGrad;
           ctx.beginPath();
-          ctx.arc(sx, sy, 4.2, 0, Math.PI * 2);
+          ctx.arc(sx, sy, 3.8, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -1047,35 +1182,69 @@ def _network_canvas_js(
         } else if (activeId && isNb) {
           showLbl = true;
         } else if (!activeId) {
-          if (n.kind !== 'article' && (n.concentration_index || 0) >= (CFG.compact ? 42.8 : 41.5)) {
+          // 3-tier semantic zoom: macro -> top institutions; meso (1.45+) -> all institutions; micro (2.1+) -> nested researchers & audited works
+          if (n.kind === 'institution' && (n.concentration_index || 0) >= (CFG.compact ? 45.0 : 42.0)) {
             showLbl = true;
-          } else if (state.zoom >= 1.55 && n.kind !== 'article') {
+          } else if (state.zoom >= 1.45 && n.kind === 'institution') {
             showLbl = true;
-          } else if (state.zoom >= 2.1 && n.kind === 'article' && n.status !== 'queued') {
+          } else if (state.zoom >= 2.05 && n.kind === 'researcher') {
+            showLbl = true;
+          } else if (state.zoom >= 2.45 && n.kind === 'article' && n.status !== 'queued') {
             showLbl = true;
           }
         }
         if (showLbl) {
-          labelQueue.push({ n: n, p: p, r: r, prio: isSelf ? 999 : (n.concentration_index || 0) });
+          labelQueue.push({ n: n, p: p, r: r, prio: isSelf ? 999 : ((n.kind === 'institution' ? 20 : 0) + (n.concentration_index || 0)) });
         }
       }
 
-      // Layer 4: Crisp frosted dark-pill hub labels (overlap-guarded)
-      labelQueue.sort(function(a, b) { return b.prio - a.prio; });
-      ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+      // Layer 4: Subject Continent Headers (Macro & Meso cartographic anchors)
+      var placedBoxes = [];
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      var placedBoxes = [];
+      for (var sr = 0; sr < regions.length; sr++) {
+        var sreg = regions[sr];
+        if (state.track && sreg.track_id !== state.track) continue;
+        var spc = worldToScreen(sreg.cx, sreg.cy, sz.w, sz.h);
+        var sry = sreg.ry * scaleY;
+        var sPal = regionPalette(sreg.heat_polarity || 0);
+        var statTag = sreg.audited_count > 0
+          ? (sreg.finding_count + 'F / ' + sreg.clean_count + 'C')
+          : (sreg.catalog_total.toLocaleString() + ' queued');
+        var headerTxt = sreg.short_label + '  ·  ' + statTag;
+        ctx.font = '10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+        var htw = ctx.measureText(headerTxt).width;
+        var hpw = htw + 14;
+        var hph = 19;
+        var hpx = spc.x - hpw * 0.5;
+        var hpy = Math.max(8, spc.y - sry * 0.88 - 8);
+        var isRHi = (activeRegId === sreg.id);
+        drawPill(hpx, hpy, hpw, hph, 9);
+        ctx.fillStyle = isRHi ? sPal.badgeBg : 'rgba(7, 13, 25, 0.86)';
+        ctx.fill();
+        ctx.lineWidth = isRHi ? 1.5 : 1.0;
+        ctx.strokeStyle = sPal.badgeBorder;
+        ctx.stroke();
+        ctx.fillStyle = sPal.badgeText;
+        ctx.fillText(headerTxt, spc.x, hpy + hph * 0.5 + 0.5);
+        placedBoxes.push({ x1: hpx, y1: hpy, x2: hpx + hpw, y2: hpy + hph });
+      }
+
+      // Layer 5: Crisp frosted dark-pill Institution / Researcher / Article labels (overlap-guarded)
+      labelQueue.sort(function(a, b) { return b.prio - a.prio; });
+      ctx.font = '10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
       var toDraw = [];
       for (var l = 0; l < labelQueue.length; l++) {
         var it = labelQueue[l];
         var txt = it.n.short_label || it.n.label || it.n.id;
         var tw = ctx.measureText(txt).width;
         var padX = 6;
-        var ph = 18;
+        var ph = 17;
         var pw = tw + padX * 2;
         var px = it.p.x - pw * 0.5;
-        var py = it.p.y + it.r + 5;
+        var py = it.p.y + it.r + 4;
         var isFocus = (it.n.id === state.selectedId || it.n.id === state.hoverId);
         if (!isFocus) {
           var collides = false;
@@ -1097,38 +1266,118 @@ def _network_canvas_js(
         ctx.fillStyle = item.isFocus ? 'rgba(15, 23, 42, 0.96)' : 'rgba(7, 13, 25, 0.84)';
         ctx.fill();
         ctx.lineWidth = 1;
-        ctx.strokeStyle = item.isFocus ? 'rgba(248, 113, 113, 0.85)' : 'rgba(148, 163, 184, 0.28)';
+        ctx.strokeStyle = item.isFocus ? 'rgba(248, 113, 113, 0.88)' : 'rgba(148, 163, 184, 0.28)';
         ctx.stroke();
         ctx.fillStyle = item.isFocus ? '#ffffff' : '#e2e8f0';
         ctx.fillText(item.txt, item.it.p.x, item.py + item.ph * 0.5 + 0.5);
       }
     }
 
-    function updateTooltip(nid, mx, my) {
+    function hitTestRegion(mx, my) {
+      var sz = getSize();
+      var scaleX = sz.w * 0.47 * state.zoom;
+      var scaleY = sz.h * 0.45 * state.zoom;
+      var bestReg = null;
+      var bestScore = 1e9;
+      for (var r = 0; r < regions.length; r++) {
+        var reg = regions[r];
+        if (state.track && reg.track_id !== state.track) continue;
+        var rc = worldToScreen(reg.cx, reg.cy, sz.w, sz.h);
+        var ex = (mx - rc.x) / Math.max(24, reg.rx * scaleX);
+        var ey = (my - rc.y) / Math.max(24, reg.ry * scaleY);
+        var d2 = ex * ex + ey * ey;
+        if (d2 <= 1.05 && d2 < bestScore) {
+          bestScore = d2;
+          bestReg = reg.id;
+        }
+      }
+      return bestReg;
+    }
+
+    function updateTooltip(nid, regId, mx, my) {
       if (!tooltipEl) return;
       var n = nid ? nodeMap[nid] : null;
-      if (!n) {
+      if (n) {
+        var sub = '';
+        var regObj = regionByTrack[n.primary_track || n.track || ''];
+        var subPrefix = regObj ? (regObj.label + ' · ') : '';
+        if (n.kind === 'article') {
+          sub = subPrefix + (n.status === 'finding'
+            ? ('Confirmed discrepancy · ' + (n.journal || n.track))
+            : (n.status === 'clean' ? ('Clean control · ' + (n.journal || n.track)) : ('Queued lead · priority ' + n.priority_score)));
+        } else if (n.kind === 'researcher') {
+          sub = (n.primary_institution_label ? (n.primary_institution_label + ' · ') : subPrefix)
+            + (n.finding_count || 0) + 'F / ' + (n.clean_count || 0) + 'C · ' + (n.queued_count || 0) + ' queued';
+        } else {
+          sub = subPrefix + (n.finding_count || 0) + 'F / ' + (n.clean_count || 0) + 'C · ' + (n.queued_count || 0) + ' queued';
+        }
+        tooltipEl.innerHTML = '<div class="net-tooltip-title">' + esc(n.label) + '</div><div class="net-tooltip-sub">' + esc(sub) + '</div>';
+      } else if (regId && regionMap[regId]) {
+        var rg = regionMap[regId];
+        var rSub = rg.audited_count > 0
+          ? (rg.finding_count + ' confirmed discrepancies, ' + rg.clean_count + ' clean controls · ' + rg.institution_count + ' institutions')
+          : (rg.catalog_total.toLocaleString() + ' open papers queued · click to inspect');
+        tooltipEl.innerHTML = '<div class="net-tooltip-title">' + esc(rg.label) + '</div><div class="net-tooltip-sub">' + esc(rSub) + '</div>';
+      } else {
         tooltipEl.style.display = 'none';
         return;
       }
-      var sub = '';
-      if (n.kind === 'article') {
-        sub = n.status === 'finding'
-          ? ('Confirmed discrepancy · ' + (n.journal || n.track))
-          : (n.status === 'clean' ? ('Clean control · ' + (n.journal || n.track)) : ('Queued lead · priority ' + n.priority_score));
-      } else {
-        sub = (n.kind === 'institution' ? 'Institution' : 'Researcher')
-          + ' · ' + (n.finding_count || 0) + 'F / ' + (n.clean_count || 0) + 'C · ' + (n.queued_count || 0) + ' queued';
-      }
-      tooltipEl.innerHTML = '<div class="net-tooltip-title">' + esc(n.label) + '</div><div class="net-tooltip-sub">' + esc(sub) + '</div>';
       tooltipEl.style.display = 'block';
       var sz = getSize();
-      var tw = tooltipEl.offsetWidth || 210;
+      var tw = tooltipEl.offsetWidth || 220;
       var th = tooltipEl.offsetHeight || 48;
       var left = Math.min(sz.w - tw - 10, Math.max(10, mx + 14));
       var top = (my - th - 12 > 10) ? (my - th - 12) : Math.min(sz.h - th - 10, my + 16);
       tooltipEl.style.left = left + 'px';
       tooltipEl.style.top = top + 'px';
+    }
+
+    function renderRegionInspector(regId) {
+      var rg = regionMap[regId];
+      if (!rg) {
+        inspector.innerHTML = defaultInspectorHtml;
+        bindInspectorFocusButtons();
+        return;
+      }
+      var insts = [];
+      for (var i = 0; i < nodes.length; i++) {
+        var nd = nodes[i];
+        if (nd.kind === 'institution' && nd.primary_track === rg.track_id) insts.push(nd);
+      }
+      insts.sort(function(a, b) {
+        return (b.concentration_index || 0) - (a.concentration_index || 0) || (b.finding_count || 0) - (a.finding_count || 0);
+      });
+      var eyCls = rg.heat_polarity > 0.15 ? 'is-finding' : (rg.heat_polarity < -0.15 ? 'is-clean' : '');
+      var html = '<div>';
+      html += '<div class="net-ins-eyebrow ' + eyCls + '">Academic subject</div>';
+      html += '<h3 class="net-ins-title">' + esc(rg.label) + '</h3>';
+      html += '<table class="net-stats-list"><tbody>';
+      html += '<tr><td>Verified audits</td><td class="num">' + esc(rg.audited_count) + '</td></tr>';
+      html += '<tr><td>Confirmed discrepancies</td><td class="num">' + esc(rg.finding_count) + '</td></tr>';
+      html += '<tr><td>Clean controls</td><td class="num">' + esc(rg.clean_count) + '</td></tr>';
+      html += '<tr><td>Cataloged papers</td><td class="num">' + esc(rg.catalog_total.toLocaleString()) + '</td></tr>';
+      html += '<tr><td>Institutions / researchers</td><td class="num">' + esc(rg.institution_count) + ' / ' + esc(rg.researcher_count) + '</td></tr>';
+      html += '</tbody></table>';
+      if (insts.length) {
+        html += '<div class="net-list-head">Institutions in this subject (' + insts.length + ')</div><div class="net-chip-list">';
+        var lim = CFG.compact ? 8 : 14;
+        for (var k = 0; k < Math.min(lim, insts.length); k++) {
+          var ins = insts[k];
+          var cls = (ins.finding_count || 0) >= 1 ? 'is-finding' : ((ins.clean_count || 0) >= 1 ? 'is-clean' : '');
+          html += '<button type="button" class="net-chip ' + cls + '" data-net-focus="' + esc(ins.id) + '">' + esc(ins.short_label || ins.label) + '</button>';
+        }
+        html += '</div>';
+      } else {
+        html += '<p class="net-ins-meta">No audits completed in this subject yet. Point a coding agent at track <code>' + esc(rg.track_id) + '</code> to map its first institutions.</p>';
+      }
+      html += '</div><div class="net-ins-actions">';
+      if (CFG.compact) {
+        html += '<a class="btn" href="' + esc(CFG.prefix) + 'network/index.html">Open full explorer</a>';
+      }
+      html += '<button type="button" class="btn btn-sec" data-net-clear="1">All subjects</button>';
+      html += '</div>';
+      inspector.innerHTML = html;
+      bindInspectorFocusButtons();
     }
 
     function renderInspector(nid) {
@@ -1150,6 +1399,15 @@ def _network_canvas_js(
       });
 
       var html = '<div>';
+      var parentReg = regionByTrack[n.primary_track || n.track || ''];
+      if (parentReg) {
+        html += '<div class="net-chip-list" style="margin-top:0;margin-bottom:6px;">'
+          + '<button type="button" class="net-chip" data-region-focus="' + esc(parentReg.id) + '">Subject: ' + esc(parentReg.short_label) + '</button>'
+          + (n.primary_institution_id && nodeMap[n.primary_institution_id]
+              ? '<button type="button" class="net-chip" data-net-focus="' + esc(n.primary_institution_id) + '">' + esc(nodeMap[n.primary_institution_id].short_label) + '</button>'
+              : '')
+          + '</div>';
+      }
       if (n.kind === 'article') {
         var eyCls = n.status === 'finding' ? 'is-finding' : (n.status === 'clean' ? 'is-clean' : 'is-queued');
         var eyTxt = n.status === 'finding' ? 'Confirmed discrepancy' : (n.status === 'clean' ? 'Clean reproduction control' : 'Queued open-access paper');
@@ -1211,21 +1469,32 @@ def _network_canvas_js(
       if (CFG.compact) {
         html += '<a class="btn btn-sec" href="' + esc(CFG.prefix) + 'network/index.html">Full explorer</a>';
       }
-      html += '<button type="button" class="btn btn-sec" data-net-clear="1">Top centers</button>';
+      html += '<button type="button" class="btn btn-sec" data-net-clear="1">All subjects</button>';
       html += '</div>';
       inspector.innerHTML = html;
       bindInspectorFocusButtons();
+    }
+
+    function focusRegion(regId) {
+      var rg = regionMap[regId];
+      if (!rg) return;
+      state.selectedId = null;
+      state.selectedRegionId = regId;
+      flyTo(rg.cx, rg.cy, CFG.compact ? 1.85 : 2.0);
+      renderRegionInspector(regId);
+      draw();
     }
 
     function focusNode(nid, updateZoom) {
       var n = nodeMap[nid];
       if (!n) return;
       state.selectedId = nid;
+      state.selectedRegionId = null;
       if (updateZoom !== false) {
-        var sz = getSize();
-        state.zoom = Math.max(state.zoom, CFG.compact ? 1.75 : 2.0);
-        state.panX = -n._x * sz.w * 0.46 * state.zoom;
-        state.panY = -n._y * sz.h * 0.44 * state.zoom;
+        var targetZ = n.kind === 'institution'
+          ? (CFG.compact ? 2.15 : 2.35)
+          : (CFG.compact ? 2.55 : 2.85);
+        flyTo(n._x, n._y, Math.max(state.zoom, targetZ));
       }
       renderInspector(nid);
       draw();
@@ -1239,10 +1508,19 @@ def _network_canvas_js(
           if (targetId) focusNode(targetId, true);
         });
       }
+      var rbtns = inspector.querySelectorAll('[data-region-focus]');
+      for (var j = 0; j < rbtns.length; j++) {
+        rbtns[j].addEventListener('click', function() {
+          var rid = this.getAttribute('data-region-focus');
+          if (rid) focusRegion(rid);
+        });
+      }
       var clr = inspector.querySelector('[data-net-clear]');
       if (clr) {
         clr.addEventListener('click', function() {
           state.selectedId = null;
+          state.selectedRegionId = null;
+          flyTo(0, 0, CFG.compact ? 1.02 : 1.0);
           renderInspector(null);
           draw();
         });
@@ -1305,6 +1583,7 @@ def _network_canvas_js(
       }
       if (state.panning) {
         if (Math.hypot(pt.x - state.downX, pt.y - state.downY) > 3) state.moved = true;
+        state.targetZoom = null;
         state.panX += pt.x - state.lastX;
         state.panY += pt.y - state.lastY;
         state.lastX = pt.x;
@@ -1313,20 +1592,23 @@ def _network_canvas_js(
         return;
       }
       var hit = hitTest(pt.x, pt.y);
-      updateTooltip(hit, pt.x, pt.y);
-      if (hit !== state.hoverId) {
+      var hitReg = hit ? null : hitTestRegion(pt.x, pt.y);
+      updateTooltip(hit, hitReg, pt.x, pt.y);
+      if (hit !== state.hoverId || hitReg !== state.hoverRegionId) {
         state.hoverId = hit;
-        canvas.style.cursor = hit ? 'pointer' : 'grab';
+        state.hoverRegionId = hitReg;
+        canvas.style.cursor = (hit || hitReg) ? 'pointer' : 'grab';
         draw();
       }
     });
 
     canvas.addEventListener('pointerleave', function() {
-      if (state.hoverId) {
+      if (state.hoverId || state.hoverRegionId) {
         state.hoverId = null;
+        state.hoverRegionId = null;
         draw();
       }
-      updateTooltip(null, 0, 0);
+      updateTooltip(null, null, 0, 0);
     });
 
     canvas.addEventListener('pointerup', function(ev) {
@@ -1335,10 +1617,17 @@ def _network_canvas_js(
         var hit = hitTest(pt.x, pt.y);
         if (hit) {
           state.selectedId = hit;
+          state.selectedRegionId = null;
           renderInspector(hit);
         } else {
-          state.selectedId = null;
-          renderInspector(null);
+          var hitReg = hitTestRegion(pt.x, pt.y);
+          if (hitReg) {
+            focusRegion(hitReg);
+          } else {
+            state.selectedId = null;
+            state.selectedRegionId = null;
+            renderInspector(null);
+          }
         }
         draw();
       }
@@ -1348,24 +1637,24 @@ def _network_canvas_js(
 
     canvas.addEventListener('wheel', function(ev) {
       ev.preventDefault();
+      state.targetZoom = null;
       var pt = localXY(ev);
       var sz = getSize();
       var factor = ev.deltaY < 0 ? 1.15 : 0.87;
-      var nextZoom = Math.max(0.55, Math.min(5.0, state.zoom * factor));
+      var nextZoom = Math.max(0.65, Math.min(5.5, state.zoom * factor));
       var wBefore = screenToWorld(pt.x, pt.y, sz.w, sz.h);
       state.zoom = nextZoom;
-      state.panX = pt.x - sz.w * 0.5 - wBefore.x * sz.w * 0.46 * state.zoom;
-      state.panY = pt.y - sz.h * 0.5 - wBefore.y * sz.h * 0.44 * state.zoom;
+      state.panX = pt.x - sz.w * 0.5 - wBefore.x * sz.w * 0.47 * state.zoom;
+      state.panY = pt.y - sz.h * 0.5 - wBefore.y * sz.h * 0.45 * state.zoom;
       draw();
     }, { passive: false });
 
-    if (zoomInBtn) zoomInBtn.addEventListener('click', function() { state.zoom = Math.min(5.0, state.zoom * 1.25); draw(); });
-    if (zoomOutBtn) zoomOutBtn.addEventListener('click', function() { state.zoom = Math.max(0.55, state.zoom * 0.8); draw(); });
+    if (zoomInBtn) zoomInBtn.addEventListener('click', function() { state.targetZoom = null; state.zoom = Math.min(5.5, state.zoom * 1.25); draw(); });
+    if (zoomOutBtn) zoomOutBtn.addEventListener('click', function() { state.targetZoom = null; state.zoom = Math.max(0.65, state.zoom * 0.8); draw(); });
     if (resetBtn) resetBtn.addEventListener('click', function() {
-      state.zoom = CFG.compact ? 1.04 : 1.0;
-      state.panX = 0;
-      state.panY = 0;
       state.selectedId = null;
+      state.selectedRegionId = null;
+      flyTo(0, 0, CFG.compact ? 1.02 : 1.0);
       renderInspector(null);
       draw();
     });
@@ -1375,10 +1664,16 @@ def _network_canvas_js(
     if (queuedChk) queuedChk.addEventListener('change', function() { state.showQueued = queuedChk.checked; rebuildVisible(); });
     if (searchInp) searchInp.addEventListener('input', function() { state.search = searchInp.value; rebuildVisible(); });
 
-    // External Focus-on-map buttons (e.g., from below-canvas table or server-rendered centers list)
+    // External Focus-on-map buttons (from subject list, hubs table, or server-rendered centers list)
     document.addEventListener('click', function(ev) {
       var btn = ev.target.closest('[data-map-focus="' + CFG.canvasId + '"]');
       if (!btn) return;
+      var regId = btn.getAttribute('data-region-id');
+      if (regId && regionMap[regId]) {
+        focusRegion(regId);
+        canvas.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
       var targetId = btn.getAttribute('data-node-id');
       if (targetId && nodeMap[targetId]) {
         focusNode(targetId, true);
@@ -1394,6 +1689,17 @@ def _network_canvas_js(
       function tick(now) {
         if (!document.hidden) {
           animPhase = ((now - animStart) * 0.001);
+          if (state.targetZoom !== null) {
+            state.zoom += (state.targetZoom - state.zoom) * 0.16;
+            state.panX += (state.targetPanX - state.panX) * 0.16;
+            state.panY += (state.targetPanY - state.panY) * 0.16;
+            if (Math.abs(state.targetZoom - state.zoom) < 0.004 && Math.abs(state.targetPanX - state.panX) < 0.8 && Math.abs(state.targetPanY - state.panY) < 0.8) {
+              state.zoom = state.targetZoom;
+              state.panX = state.targetPanX;
+              state.panY = state.targetPanY;
+              state.targetZoom = null;
+            }
+          }
           draw();
         }
         window.requestAnimationFrame(tick);
@@ -1673,6 +1979,8 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         "hub_id",
         "kind",
         "label",
+        "primary_track",
+        "primary_institution",
         "identifier",
         "roles",
         "audited_papers",
@@ -1920,16 +2228,21 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         + f'\n<script type="application/ld+json">{site_json_ld}</script>'
     )
 
-    home_top_hubs = [h for h in net_hub_rows if h["confirmed_finding_papers"] >= 1][:7]
-    if home_top_hubs:
+    net_regions = net_graph.get("regions") or []
+    if net_regions:
+        def _reg_stat_html(reg: dict[str, Any]) -> str:
+            if reg["audited_count"] > 0:
+                cls = "is-finding" if reg["heat_polarity"] > 0.15 else ("is-clean" if reg["heat_polarity"] < -0.15 else "")
+                return f'<span class="net-center-stat {cls}">{reg["finding_count"]}F / {reg["clean_count"]}C</span>'
+            return f'<span class="net-center-stat">{reg["catalog_total"]:,} queued</span>'
+
         home_centers_lis = "".join(
-            f'<li><button type="button" class="net-focus-link" data-map-focus="home-network-canvas" data-node-id="{html.escape(h["hub_id"], quote=True)}">'
-            f'{html.escape(h["label"])}</button>'
-            f'<span class="net-center-stat is-finding">{h["confirmed_finding_papers"]}F / {h["clean_reproduced_papers"]}C &middot; {h["mapped_queue_papers"]}Q</span></li>'
-            for h in home_top_hubs
+            f'<li><button type="button" class="net-focus-link" data-map-focus="home-network-canvas" data-region-id="{html.escape(reg["id"], quote=True)}">'
+            f'{html.escape(reg["label"])}</button>{_reg_stat_html(reg)}</li>'
+            for reg in net_regions[:8]
         )
     else:
-        home_centers_lis = '<li><span>No confirmed discrepancy hubs mapped yet.</span></li>'
+        home_centers_lis = '<li><span>No academic subjects mapped yet.</span></li>'
 
     home_net_js = _network_canvas_js(
         canvas_id="home-network-canvas",
@@ -1972,12 +2285,12 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 </section>
 <section class="network-home-band" aria-labelledby="network-home-heading">
   <div class="col-head">
-    <h2 id="network-home-heading">Discrepancy network map</h2>
+    <h2 id="network-home-heading">Latent-space map of academia</h2>
   </div>
-  <p class="col-note">Links {net_summary['article_nodes']} articles ({net_summary['finding_articles']} confirmed discrepancies, {net_summary['clean_articles']} clean controls, and {net_summary['queued_articles']} entity-linked queued papers) across {net_summary['researcher_nodes']} researchers and {net_summary['institution_nodes']} institutions. Clean controls dampen concentration scores, and queued papers carry no verdict until audited.</p>
+  <p class="col-note">Organizes {net_summary['subject_regions']} academic subjects in semantic space, with {net_summary['institution_nodes']} institutions nested inside their primary subjects and {net_summary['researcher_nodes']} researchers nested inside their institutions. Warm crimson regions show where confirmed discrepancies aggregate, emerald regions show clean controls, and queued papers carry no verdict until audited.</p>
   <div class="network-workspace is-compact">
     <div class="network-stage">
-      <canvas id="home-network-canvas" aria-label="Interactive network map of articles, researchers, and institutions"></canvas>
+      <canvas id="home-network-canvas" aria-label="Interactive latent-space map of academic subjects, institutions, and researchers"></canvas>
       <div id="home-network-canvas-tooltip" class="net-tooltip" role="tooltip"></div>
       <div class="net-toolbar">
         <button type="button" id="home-network-canvas-zin" title="Zoom in">+</button>
@@ -1988,15 +2301,15 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         <span class="net-leg-item"><span class="net-swatch circle-find"></span>Discrepancy</span>
         <span class="net-leg-item"><span class="net-swatch circle-clean"></span>Clean</span>
         <span class="net-leg-item"><span class="net-swatch circle-queue"></span>Queued lead</span>
-        <span class="net-leg-item"><span class="net-swatch diamond-res"></span>Researcher</span>
         <span class="net-leg-item"><span class="net-swatch sq-inst"></span>Institution</span>
+        <span class="net-leg-item"><span class="net-swatch diamond-res"></span>Researcher</span>
       </div>
     </div>
-    <aside id="home-network-inspector" class="network-inspector" aria-label="Network hub inspector">
+    <aside id="home-network-inspector" class="network-inspector" aria-label="Academic subject and hub inspector">
       <div>
-        <div class="net-ins-eyebrow is-finding">Top discrepancy centers</div>
-        <h3 class="net-ins-title">Click any node or center</h3>
-        <p class="net-ins-meta">Select a hub below or click any circle, diamond, or square on the map to inspect verified records and linked open-access papers.</p>
+        <div class="net-ins-eyebrow is-finding">Academic subjects</div>
+        <h3 class="net-ins-title">Zoom from subjects to researchers</h3>
+        <p class="net-ins-meta">Click any subject below or scroll to zoom into institutions and researchers inside each discipline.</p>
         <ul class="net-center-list">{home_centers_lis}</ul>
       </div>
       <div class="net-ins-actions">
@@ -2594,18 +2907,22 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     (docs_dir / "queue" / "index.html").write_text(_base_html("Priority Queue", "Priority Queue", queue_body, depth=1, canonical_path="queue/"), encoding="utf-8", newline="\n")
 
     # Dedicated Interactive Discrepancy Network Map page (/network/)
-    net_tracks = sorted({str(n.get("track") or "") for n in net_graph["nodes"] if n.get("kind") == "article" and n.get("track")})
+    net_tracks = sorted({str(r.get("track_id") or "") for r in net_regions if r.get("track_id")})
     net_track_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in net_tracks)
-    net_top_hubs = [h for h in net_hub_rows if h["confirmed_finding_papers"] >= 1][:10]
-    if net_top_hubs:
+    if net_regions:
         net_centers_lis = "".join(
-            f'<li><button type="button" class="net-focus-link" data-map-focus="full-network-canvas" data-node-id="{html.escape(h["hub_id"], quote=True)}">'
-            f'{html.escape(h["label"])}</button>'
-            f'<span class="net-center-stat is-finding">{h["confirmed_finding_papers"]}F / {h["clean_reproduced_papers"]}C &middot; {h["concentration_index"]:.1f}</span></li>'
-            for h in net_top_hubs
+            f'<li><button type="button" class="net-focus-link" data-map-focus="full-network-canvas" data-region-id="{html.escape(reg["id"], quote=True)}">'
+            f'{html.escape(reg["label"])}</button>'
+            + (
+                f'<span class="net-center-stat {"is-finding" if reg["heat_polarity"] > 0.15 else ("is-clean" if reg["heat_polarity"] < -0.15 else "")}">{reg["finding_count"]}F / {reg["clean_count"]}C</span>'
+                if reg["audited_count"] > 0
+                else f'<span class="net-center-stat">{reg["catalog_total"]:,} queued</span>'
+            )
+            + "</li>"
+            for reg in net_regions
         )
     else:
-        net_centers_lis = '<li><span>No confirmed discrepancy hubs mapped yet.</span></li>'
+        net_centers_lis = '<li><span>No academic subjects mapped yet.</span></li>'
 
     net_hub_trs: list[str] = []
     for h in net_hub_rows:
@@ -2657,10 +2974,10 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         image_url=f"{PAGES_BASE_URL}/assets/og-network.png?v={SOCIAL_CARD_VER}",
         image_alt="Academic Audit interactive discrepancy network map of articles, researchers, and institutions",
     )
-    network_body = f"""<h1>Article, researcher, and institution network map</h1>
-<p class="lead-copy">This map connects all {net_summary['finding_articles'] + net_summary['clean_articles']} verified audits and {net_summary['queued_articles']} high-priority open-access queue papers through disambiguated researchers, JATS handling editors, and ROR institutions. Radial crimson halos mark hubs where confirmed discrepancies and linked open-access papers cluster. Clean reproduction controls dampen concentration scores, and queued papers carry no verdict until audited.</p>
+    network_body = f"""<h1>Latent-space map of academia</h1>
+<p class="lead-copy">Maps {net_summary['subject_regions']} academic subjects in semantic space, nesting {net_summary['institution_nodes']} institutions inside their primary subjects and {net_summary['researcher_nodes']} researchers inside their institutions alongside {net_summary['finding_articles'] + net_summary['clean_articles']} verified audits and {net_summary['queued_articles']} linked open-access queue papers. Crimson contours mark where confirmed discrepancies aggregate, emerald contours mark clean controls, and queued papers carry no verdict until audited.</p>
 <div class="kpi-grid">
-  <div class="kpi"><div class="val">{net_summary['total_nodes']}</div><div class="lbl">Mapped nodes ({net_summary['article_nodes']} articles, {net_summary['researcher_nodes']} researchers, {net_summary['institution_nodes']} institutions)</div></div>
+  <div class="kpi"><div class="val">{net_summary['subject_regions']}</div><div class="lbl">Academic subjects mapped ({net_summary['institution_nodes']} institutions, {net_summary['researcher_nodes']} researchers)</div></div>
   <div class="kpi"><div class="val">{net_summary['finding_articles']}</div><div class="lbl">Confirmed discrepancy articles</div></div>
   <div class="kpi"><div class="val">{net_summary['clean_articles']}</div><div class="lbl">Clean reproduction controls</div></div>
   <div class="kpi"><div class="val">{net_summary['queued_articles']}</div><div class="lbl">Entity-linked queued candidates</div></div>
@@ -2700,9 +3017,9 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   </div>
   <aside id="full-network-inspector" class="network-inspector" aria-label="Selected network node details">
     <div>
-      <div class="net-ins-eyebrow is-finding">Top discrepancy centers</div>
-      <h3 class="net-ins-title">Select a hub or node</h3>
-      <p class="net-ins-meta">Click any center below or click any node on the canvas to inspect audited counts, open verified reports, or copy an agent audit prompt for a linked queued paper. Drag nodes to rearrange, drag empty canvas to pan, or scroll to zoom.</p>
+      <div class="net-ins-eyebrow is-finding">Academic subjects</div>
+      <h3 class="net-ins-title">Zoom from subjects to researchers</h3>
+      <p class="net-ins-meta">Click any subject below to fly into its institutions, then click an institution to inspect nested researchers and papers. Drag nodes to rearrange, drag empty space to pan, or scroll to zoom.</p>
       <ul class="net-center-list">{net_centers_lis}</ul>
     </div>
     <div class="net-ins-actions">

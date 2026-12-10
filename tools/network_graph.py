@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build a collision-safe article, researcher, and institution network graph for academic-audit.
+"""Build a hierarchical latent-space atlas of academia: Subjects -> Institutions -> Researchers -> Articles.
 
-Connects all published verified audits and top entity-linked open-access queued papers through
-disambiguated researchers (ORCID, law-review roster, collision-guarded names/initials, JATS
-handling editors) and institutions (ROR-unified and normalized affiliations). Computes factual
-archive-wide denominators, clean-control-dampened Empirical Bayes discrepancy concentration scores,
-connected hotspot clusters, and deterministic 2D layout coordinates without external graph packages.
+Maps academic disciplines into continuous 2D semantic space where related subjects border each other,
+nests ROR-disambiguated institutions inside their primary subject regions (with cross-disciplinary
+barycentric pull), nests disambiguated researchers (ORCID, roster, collision-guarded names/initials,
+JATS handling editors) around their institutions, and places verified audits and top entity-linked
+open-access queued papers around their researchers and institutions.
 """
 from __future__ import annotations
 
@@ -23,7 +23,75 @@ from priority_scorer import (
     score_catalog_works,
 )
 
-SCHEMA_VERSION = "academic-audit-network-graph.v1"
+SCHEMA_VERSION = "academic-audit-network-graph.v2"
+
+# Semantic 2D latent geography for the 8 academic subjects (neighboring fields share methodological kinship)
+SUBJECT_LATENT_LAYOUT: dict[str, dict[str, Any]] = {
+    "clinical-trials": {
+        "label": "Clinical Trials & Medicine",
+        "short_label": "CLINICAL TRIALS",
+        "cx": -0.60,
+        "cy": -0.42,
+        "rx": 0.25,
+        "ry": 0.25,
+    },
+    "nutrition-epi": {
+        "label": "Nutrition & Epidemiology",
+        "short_label": "NUTRITION & EPI",
+        "cx": -0.14,
+        "cy": -0.46,
+        "rx": 0.26,
+        "ry": 0.24,
+    },
+    "preclinical-bio": {
+        "label": "Preclinical & Molecular Bio",
+        "short_label": "PRECLINICAL BIO",
+        "cx": -0.66,
+        "cy": 0.28,
+        "rx": 0.23,
+        "ry": 0.26,
+    },
+    "ml-compbio": {
+        "label": "ML & Computational Biology",
+        "short_label": "ML & COMPBIO",
+        "cx": -0.22,
+        "cy": 0.34,
+        "rx": 0.25,
+        "ry": 0.25,
+    },
+    "psych-behavior": {
+        "label": "Psychology & Behavioral",
+        "short_label": "PSYCHOLOGY",
+        "cx": 0.28,
+        "cy": -0.24,
+        "rx": 0.28,
+        "ry": 0.27,
+    },
+    "applied-econ": {
+        "label": "Applied Economics & Social",
+        "short_label": "APPLIED ECON",
+        "cx": 0.25,
+        "cy": 0.38,
+        "rx": 0.25,
+        "ry": 0.24,
+    },
+    "humanities": {
+        "label": "Humanities & Cultural",
+        "short_label": "HUMANITIES",
+        "cx": 0.72,
+        "cy": -0.26,
+        "rx": 0.22,
+        "ry": 0.27,
+    },
+    "law-reviews": {
+        "label": "Law Reviews & Legal",
+        "short_label": "LAW REVIEWS",
+        "cx": 0.72,
+        "cy": 0.32,
+        "rx": 0.22,
+        "ry": 0.24,
+    },
+}
 
 
 def _stable_unit_float(seed_text: str, salt: str = "") -> float:
@@ -46,6 +114,23 @@ def _load_roster_institutions(root: Path) -> dict[str, str]:
         inst = str(row.get("institution") or "").strip()
         if aid and inst:
             out[aid] = inst
+    return out
+
+
+def _load_track_names(root: Path) -> dict[str, str]:
+    tracks_path = root / "catalog" / "tracks.json"
+    if not tracks_path.is_file():
+        return {}
+    try:
+        data = json.loads(tracks_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    out: dict[str, str] = {}
+    for t in data.get("tracks") or []:
+        tid = str(t.get("id") or "").strip()
+        name = str(t.get("name") or tid).strip()
+        if tid:
+            out[tid] = name
     return out
 
 
@@ -191,206 +276,307 @@ def _pick_display_label(counter: Counter[str], fallback: str) -> str:
     return best[0][0]
 
 
-def _layout_subgraph(
+def _layout_hierarchical_latent_space(
     nodes: list[dict[str, Any]],
     edges: list[dict[str, Any]],
+    regions: list[dict[str, Any]],
     clusters: list[dict[str, Any]],
-) -> None:
-    """Compute deterministic 2D coordinates (x, y) in [-0.92, 0.92] and cluster centroids in place."""
-    if not nodes:
-        return
+) -> list[list[Any]]:
+    """Compute deterministic 3-tier latent coordinates: Subjects -> Institutions -> Researchers -> Articles.
+
+    Returns a compact background catalog starfield [[x, y, region_idx], ...] across all subject continents.
+    """
+    if not nodes and not regions:
+        return []
+
+    region_by_track = {r["track_id"]: r for r in regions}
+    region_idx_by_track = {r["track_id"]: idx for idx, r in enumerate(regions)}
+    default_region = regions[0] if regions else {"track_id": "other", "cx": 0.0, "cy": 0.0, "rx": 0.3, "ry": 0.3}
 
     node_by_id = {n["id"]: n for n in nodes}
-    adj: dict[str, list[str]] = defaultdict(list)
+    art_insts: dict[str, list[str]] = defaultdict(list)
+    art_res: dict[str, list[str]] = defaultdict(list)
+    inst_arts: dict[str, list[str]] = defaultdict(list)
+    res_arts: dict[str, list[str]] = defaultdict(list)
+
     for e in edges:
-        s, t = e["source"], e["target"]
-        if s in node_by_id and t in node_by_id:
-            adj[s].append(t)
-            adj[t].append(s)
+        src, dst, rel = e["source"], e["target"], e["relation"]
+        if src not in node_by_id or dst not in node_by_id:
+            continue
+        if rel == "affiliated_with":
+            art_insts[src].append(dst)
+            inst_arts[dst].append(src)
+        else:
+            art_res[src].append(dst)
+            res_arts[dst].append(src)
 
-    by_cluster: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for n in nodes:
-        by_cluster[str(n.get("cluster_id") or "c0")].append(n)
+    # Track membership weights for every institution and researcher
+    inst_track_weights: dict[str, Counter[str]] = defaultdict(Counter)
+    for iid, aids in inst_arts.items():
+        for aid in aids:
+            an = node_by_id[aid]
+            trk = str(an.get("track") or "")
+            if trk:
+                w = 4 if an.get("status") == "finding" else (3 if an.get("status") == "clean" else 1)
+                inst_track_weights[iid][trk] += w
 
-    discrepancy_clusters = [cl for cl in clusters if cl["finding_articles"] > 0]
-    other_clusters = [cl for cl in clusters if cl["finding_articles"] == 0]
+    res_inst_weights: dict[str, Counter[str]] = defaultdict(Counter)
+    res_track_weights: dict[str, Counter[str]] = defaultdict(Counter)
+    for rid, aids in res_arts.items():
+        for aid in aids:
+            an = node_by_id[aid]
+            trk = str(an.get("track") or "")
+            w = 4 if an.get("status") == "finding" else (3 if an.get("status") == "clean" else 1)
+            if trk:
+                res_track_weights[rid][trk] += w
+            for iid in art_insts.get(aid) or []:
+                res_inst_weights[rid][iid] += w
 
-    cluster_centers: dict[str, tuple[float, float, float]] = {}
-    golden_angle = 2.399963229728653
-    placed_circles: list[tuple[float, float, float]] = []
-
-    def _place_circle(radius: float, start_r: float, angle_hint: float) -> tuple[float, float]:
-        if not placed_circles and start_r == 0.0:
-            placed_circles.append((0.0, 0.0, radius))
-            return 0.0, 0.0
-        r = max(start_r, 0.25)
-        theta = angle_hint
-        for step in range(420):
-            cx = r * math.cos(theta)
-            cy = r * math.sin(theta) * 0.64
-            ok = True
-            for px, py, pr in placed_circles:
-                dx = cx - px
-                dy = cy - py
-                min_d = radius + pr + 0.22
-                if dx * dx + dy * dy < min_d * min_d:
-                    ok = False
-                    break
-            if ok:
-                placed_circles.append((cx, cy, radius))
-                return cx, cy
-            theta += 0.31
-            r += 0.022 + 0.002 * (step % 5)
-        cx = r * math.cos(theta)
-        cy = r * math.sin(theta) * 0.64
-        placed_circles.append((cx, cy, radius))
-        return cx, cy
-
-    for idx, cl in enumerate(discrepancy_clusters):
-        cid = cl["cluster_id"]
-        n_mem = max(1, len(by_cluster.get(cid) or []))
-        rad = min(1.35, 0.24 + 0.13 * math.sqrt(n_mem))
-        cx, cy = _place_circle(rad, 0.0 if idx == 0 else 0.45, idx * golden_angle)
-        cluster_centers[cid] = (cx, cy, rad)
-
-    outer_start = max((math.hypot(px, py) + pr for px, py, pr in placed_circles), default=0.8) + 0.35
-    for idx, cl in enumerate(other_clusters):
-        cid = cl["cluster_id"]
-        n_mem = max(1, len(by_cluster.get(cid) or []))
-        rad = min(0.65, 0.20 + 0.10 * math.sqrt(n_mem))
-        cx, cy = _place_circle(rad, outer_start, (idx + len(discrepancy_clusters)) * golden_angle + 0.5)
-        cluster_centers[cid] = (cx, cy, rad)
+    # --- Tier 2: Place Institutions nested inside their Subject regions (with mild cross-subject pull) ---
+    inst_nodes = [n for n in nodes if n["kind"] == "institution"]
+    insts_by_track: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for n in inst_nodes:
+        tw = inst_track_weights.get(n["id"])
+        if tw:
+            primary_trk = sorted(tw.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+        else:
+            primary_trk = (n.get("tracks") or [default_region["track_id"]])[0]
+        n["primary_track"] = primary_trk
+        insts_by_track[primary_trk].append(n)
 
     pos_x: dict[str, float] = {}
     pos_y: dict[str, float] = {}
-    for cid, members in by_cluster.items():
-        cx, cy, rad = cluster_centers.get(cid, (0.0, 0.0, 0.4))
+    golden_angle = 2.399963229728653
+
+    for trk, members in insts_by_track.items():
+        reg = region_by_track.get(trk, default_region)
+        cx, cy, rx, ry = float(reg["cx"]), float(reg["cy"]), float(reg["rx"]), float(reg["ry"])
+        # Higher discrepancy concentration gravitates toward inner thermal core of the subject
         ranked = sorted(
             members,
             key=lambda n: (
-                0 if n["kind"] in ("institution", "researcher") and n.get("concentration_index", 0.0) > 0 else 1,
                 -float(n.get("concentration_index") or 0.0),
-                -len(adj.get(n["id"]) or []),
+                -int(n.get("finding_count") or 0),
+                -int(n.get("mapped_queued_count") or 0),
                 n["id"],
             ),
         )
-        total_m = len(ranked)
+        m_cnt = len(ranked)
         for idx, n in enumerate(ranked):
             nid = n["id"]
-            if idx == 0 and total_m > 1:
-                jitter_a = _stable_unit_float(nid, "a0") * 2.0 * math.pi
-                pos_x[nid] = cx + 0.03 * math.cos(jitter_a)
-                pos_y[nid] = cy + 0.03 * math.sin(jitter_a)
+            if m_cnt == 1:
+                ix, iy = cx, cy
             else:
-                ring_frac = math.sqrt((idx + 0.5) / max(1, total_m))
-                angle = idx * golden_angle + _stable_unit_float(nid, "ang") * 0.45
-                dist = rad * (0.28 + 0.72 * ring_frac)
-                pos_x[nid] = cx + dist * math.cos(angle)
-                pos_y[nid] = cy + dist * math.sin(angle)
+                frac = math.sqrt((idx + 0.35) / float(m_cnt + 0.35))
+                ang = idx * golden_angle + _stable_unit_float(nid, "iang") * 0.42
+                # Clean-only institutions stay calmly toward outer contour band
+                if int(n.get("finding_count") or 0) == 0 and int(n.get("clean_count") or 0) >= 1:
+                    rad_scale = 0.42 + 0.36 * frac
+                else:
+                    rad_scale = 0.14 + 0.62 * frac
+                ix = cx + rx * rad_scale * math.cos(ang)
+                iy = cy + ry * rad_scale * math.sin(ang)
 
-    for cid, members in by_cluster.items():
-        if len(members) <= 1:
-            continue
-        cx, cy, rad = cluster_centers.get(cid, (0.0, 0.0, 0.4))
-        m_ids = [m["id"] for m in members]
-        m_set = set(m_ids)
-        local_edges = [(e["source"], e["target"]) for e in edges if e["source"] in m_set and e["target"] in m_set]
-        n_cnt = len(m_ids)
-        ideal_k = max(0.11, min(0.32, (rad * 1.45) / math.sqrt(max(1, n_cnt))))
-        k2 = ideal_k * ideal_k
-        iterations = 65 if n_cnt > 90 else 100
-        temp = rad * 0.22
-        idx_map = {nid: idx for idx, nid in enumerate(m_ids)}
-        px_arr = [pos_x[nid] for nid in m_ids]
-        py_arr = [pos_y[nid] for nid in m_ids]
-        edge_idx = [(idx_map[u], idx_map[v]) for u, v in local_edges]
-        half_k = ideal_k * 0.55
+            # Mild cross-disciplinary semantic pull (22%) if institution bridges multiple subjects
+            tw = inst_track_weights.get(nid)
+            if tw and len(tw) >= 2:
+                tot_w = float(sum(tw.values()))
+                bx = sum(float(region_by_track.get(t, reg)["cx"]) * (w / tot_w) for t, w in tw.items())
+                by = sum(float(region_by_track.get(t, reg)["cy"]) * (w / tot_w) for t, w in tw.items())
+                ix = ix * 0.78 + bx * 0.22
+                iy = iy * 0.78 + by * 0.22
 
-        for it in range(iterations):
-            dx_arr = [0.0] * n_cnt
-            dy_arr = [0.0] * n_cnt
+            pos_x[nid] = max(-0.93, min(0.93, ix))
+            pos_y[nid] = max(-0.85, min(0.85, iy))
 
-            for i in range(n_cnt):
-                ux = px_arr[i]
-                uy = py_arr[i]
-                for j in range(i + 1, n_cnt):
-                    dx = ux - px_arr[j]
-                    dy = uy - py_arr[j]
-                    dist2 = dx * dx + dy * dy
-                    if dist2 < 1e-8:
-                        dx = 0.01
-                        dy = 0.007
-                        dist2 = 1.49e-4
-                    dist = math.sqrt(dist2)
-                    rep = (k2 / dist) * 0.65
-                    if dist < half_k:
-                        rep *= 1.8
-                    inv = rep / dist
-                    fx = dx * inv
-                    fy = dy * inv
-                    dx_arr[i] += fx
-                    dy_arr[i] += fy
-                    dx_arr[j] -= fx
-                    dy_arr[j] -= fy
+        # Short bounded repulsion inside each subject so institutions sit cleanly apart
+        if m_cnt >= 2:
+            m_ids = [n["id"] for n in ranked]
+            min_sep = max(0.055, min(0.115, (min(rx, ry) * 1.15) / math.sqrt(m_cnt)))
+            for _ in range(36):
+                for i in range(m_cnt):
+                    u = m_ids[i]
+                    for j in range(i + 1, m_cnt):
+                        v = m_ids[j]
+                        dx = pos_x[u] - pos_x[v]
+                        dy = pos_y[u] - pos_y[v]
+                        d = math.hypot(dx, dy)
+                        if d < min_sep:
+                            if d < 1e-5:
+                                ang = _stable_unit_float(u, v) * 2.0 * math.pi
+                                dx, dy, d = math.cos(ang), math.sin(ang), 1.0
+                            push = (min_sep - d) * 0.36
+                            ux_p = (dx / d) * push
+                            uy_p = (dy / d) * push
+                            pos_x[u] += ux_p
+                            pos_y[u] += uy_p
+                            pos_x[v] -= ux_p
+                            pos_y[v] -= uy_p
+                # Keep institutions softly inside their subject ellipse
+                for u in m_ids:
+                    ex = (pos_x[u] - cx) / max(0.08, rx * 0.92)
+                    ey = (pos_y[u] - cy) / max(0.08, ry * 0.92)
+                    er = math.hypot(ex, ey)
+                    if er > 1.08:
+                        scale = 1.08 / er
+                        pos_x[u] = cx + (pos_x[u] - cx) * scale
+                        pos_y[u] = cy + (pos_y[u] - cy) * scale
 
-            for ui, vi in edge_idx:
-                dx = px_arr[ui] - px_arr[vi]
-                dy = py_arr[ui] - py_arr[vi]
-                dist = math.sqrt(dx * dx + dy * dy) + 1e-6
-                inv = ((dist * dist / ideal_k) * 0.85) / dist
-                fx = dx * inv
-                fy = dy * inv
-                dx_arr[ui] -= fx
-                dy_arr[ui] -= fy
-                dx_arr[vi] += fx
-                dy_arr[vi] += fy
+    # --- Tier 3: Place Researchers nested inside their primary Institution(s) ---
+    res_nodes = [n for n in nodes if n["kind"] == "researcher"]
+    res_by_inst: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    orphan_res: list[dict[str, Any]] = []
 
-            step_cap = temp * (1.0 - (it / float(iterations + 10)))
-            max_r = rad * 1.18
-            for i in range(n_cnt):
-                dx = dx_arr[i] + (cx - px_arr[i]) * 0.14
-                dy = dy_arr[i] + (cy - py_arr[i]) * 0.14
-                mag = math.sqrt(dx * dx + dy * dy)
-                if mag > 1e-9:
-                    scale = (step_cap if mag > step_cap else mag) / mag
-                    nx = px_arr[i] + dx * scale
-                    ny = py_arr[i] + dy * scale
-                    rx = nx - cx
-                    ry = ny - cy
-                    rr = math.hypot(rx, ry)
-                    if rr > max_r:
-                        nx = cx + (rx / rr) * max_r
-                        ny = cy + (ry / rr) * max_r
-                    px_arr[i] = nx
-                    py_arr[i] = ny
+    for n in res_nodes:
+        rid = n["id"]
+        iw = res_inst_weights.get(rid)
+        tw = res_track_weights.get(rid)
+        primary_trk = sorted(tw.items(), key=lambda kv: (-kv[1], kv[0]))[0][0] if tw else (n.get("tracks") or [default_region["track_id"]])[0]
+        n["primary_track"] = primary_trk
+        if iw:
+            # Prefer institution in the same primary subject if tied
+            best_inst = sorted(
+                iw.items(),
+                key=lambda kv: (
+                    -kv[1],
+                    0 if node_by_id.get(kv[0], {}).get("primary_track") == primary_trk else 1,
+                    kv[0],
+                ),
+            )[0][0]
+            n["primary_institution_id"] = best_inst
+            n["primary_institution_label"] = str(node_by_id.get(best_inst, {}).get("label") or "")
+            res_by_inst[best_inst].append(n)
+        else:
+            n["primary_institution_id"] = ""
+            n["primary_institution_label"] = ""
+            orphan_res.append(n)
 
-        for i, nid in enumerate(m_ids):
-            pos_x[nid] = px_arr[i]
-            pos_y[nid] = py_arr[i]
-
-    xs = [pos_x[n["id"]] for n in nodes]
-    ys = [pos_y[n["id"]] for n in nodes]
-    min_x, max_x = min(xs), max(xs)
-    min_y, max_y = min(ys), max(ys)
-    mid_x = 0.5 * (min_x + max_x)
-    mid_y = 0.5 * (min_y + max_y)
-    half_x = max(0.25, 0.5 * (max_x - min_x))
-    half_y = max(0.25, 0.5 * (max_y - min_y))
-
-    for n in nodes:
+    # Assign local nested halo radius to each institution based on nested researchers & articles
+    for n in inst_nodes:
         nid = n["id"]
-        n["x"] = round(max(-0.94, min(0.94, ((pos_x[nid] - mid_x) / half_x) * 0.92)), 4)
-        n["y"] = round(max(-0.88, min(0.88, ((pos_y[nid] - mid_y) / half_y) * 0.85)), 4)
+        n_nested = len(res_by_inst.get(nid) or []) + len(inst_arts.get(nid) or [])
+        n["local_r"] = round(min(0.082, 0.030 + 0.011 * math.sqrt(max(1, n_nested))), 4)
 
+    for iid, r_members in res_by_inst.items():
+        ix, iy = pos_x.get(iid, 0.0), pos_y.get(iid, 0.0)
+        inst_r = float(node_by_id.get(iid, {}).get("local_r") or 0.045)
+        r_sorted = sorted(r_members, key=lambda n: (-float(n.get("concentration_index") or 0.0), n["id"]))
+        rcnt = len(r_sorted)
+        for idx, rn in enumerate(r_sorted):
+            rid = rn["id"]
+            iw = res_inst_weights.get(rid) or {}
+            ang = (2.0 * math.pi * idx / max(1, rcnt)) + _stable_unit_float(rid, "rang") * 0.55
+            orbit = inst_r * (0.52 + 0.38 * ((idx % 2) * 0.65 + 0.35))
+            rx_p = ix + orbit * math.cos(ang)
+            ry_p = iy + orbit * math.sin(ang)
+            # If researcher bridges 2+ institutions, pull 30% toward weighted centroid of co-institutions
+            if len(iw) >= 2:
+                tot_w = float(sum(iw.values()))
+                mx = sum(pos_x.get(oid, ix) * (w / tot_w) for oid, w in iw.items())
+                my = sum(pos_y.get(oid, iy) * (w / tot_w) for oid, w in iw.items())
+                rx_p = rx_p * 0.70 + mx * 0.30
+                ry_p = ry_p * 0.70 + my * 0.30
+            pos_x[rid] = max(-0.94, min(0.94, rx_p))
+            pos_y[rid] = max(-0.86, min(0.86, ry_p))
+
+    for rn in orphan_res:
+        rid = rn["id"]
+        reg = region_by_track.get(rn["primary_track"], default_region)
+        ang = _stable_unit_float(rid, "oang") * 2.0 * math.pi
+        rad_f = 0.25 + 0.45 * _stable_unit_float(rid, "orad")
+        pos_x[rid] = max(-0.94, min(0.94, float(reg["cx"]) + float(reg["rx"]) * rad_f * math.cos(ang)))
+        pos_y[rid] = max(-0.86, min(0.86, float(reg["cy"]) + float(reg["ry"]) * rad_f * math.sin(ang)))
+
+    # --- Tier 4: Place Articles orbiting closely around their Researchers & Institutions ---
+    art_nodes = [n for n in nodes if n["kind"] == "article"]
+    for an in art_nodes:
+        aid = an["id"]
+        trk = str(an.get("track") or default_region["track_id"])
+        an["primary_track"] = trk
+        reg = region_by_track.get(trk, default_region)
+        r_list = [rid for rid in (art_res.get(aid) or []) if rid in pos_x]
+        i_list = [iid for iid in (art_insts.get(aid) or []) if iid in pos_x]
+
+        if r_list and i_list:
+            ax = 0.62 * (sum(pos_x[r] for r in r_list) / len(r_list)) + 0.38 * (sum(pos_x[i] for i in i_list) / len(i_list))
+            ay = 0.62 * (sum(pos_y[r] for r in r_list) / len(r_list)) + 0.38 * (sum(pos_y[i] for i in i_list) / len(i_list))
+        elif r_list:
+            ax = sum(pos_x[r] for r in r_list) / len(r_list)
+            ay = sum(pos_y[r] for r in r_list) / len(r_list)
+        elif i_list:
+            ax = sum(pos_x[i] for i in i_list) / len(i_list)
+            ay = sum(pos_y[i] for i in i_list) / len(i_list)
+        else:
+            ax, ay = float(reg["cx"]), float(reg["cy"])
+
+        ang = _stable_unit_float(aid, "aang") * 2.0 * math.pi
+        jitter = (0.018 if an.get("status") != "queued" else 0.026) * (0.65 + 0.7 * _stable_unit_float(aid, "arad"))
+        pos_x[aid] = max(-0.94, min(0.94, ax + jitter * math.cos(ang)))
+        pos_y[aid] = max(-0.86, min(0.86, ay + jitter * math.sin(ang)))
+
+    # Short global micro-repulsion pass so no two nearby nodes stack directly on top of each other
+    all_ids = [n["id"] for n in nodes]
+    n_all = len(all_ids)
+    px_arr = [pos_x[nid] for nid in all_ids]
+    py_arr = [pos_y[nid] for nid in all_ids]
+    is_inst_arr = [node_by_id[nid]["kind"] == "institution" for nid in all_ids]
+    for _ in range(18):
+        for i in range(n_all):
+            ux, uy = px_arr[i], py_arr[i]
+            for j in range(i + 1, n_all):
+                dx = ux - px_arr[j]
+                dy = uy - py_arr[j]
+                min_d = 0.036 if (is_inst_arr[i] and is_inst_arr[j]) else 0.022
+                if abs(dx) >= min_d or abs(dy) >= min_d:
+                    continue
+                d2 = dx * dx + dy * dy
+                if d2 < min_d * min_d:
+                    d = math.sqrt(d2) if d2 > 1e-10 else 1e-5
+                    push = (min_d - d) * 0.38
+                    fx = (dx / d) * push
+                    fy = (dy / d) * push
+                    if not is_inst_arr[i]:
+                        px_arr[i] = max(-0.94, min(0.94, px_arr[i] + fx))
+                        py_arr[i] = max(-0.86, min(0.86, py_arr[i] + fy))
+                    if not is_inst_arr[j]:
+                        px_arr[j] = max(-0.94, min(0.94, px_arr[j] - fx))
+                        py_arr[j] = max(-0.86, min(0.86, py_arr[j] - fy))
+
+    for i, nid in enumerate(all_ids):
+        node_by_id[nid]["x"] = round(px_arr[i], 4)
+        node_by_id[nid]["y"] = round(py_arr[i], 4)
+
+    # Update cluster centroids
+    by_cluster: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for n in nodes:
+        by_cluster[str(n.get("cluster_id") or "c0")].append(n)
     for cl in clusters:
-        cid = cl["cluster_id"]
-        mems = by_cluster.get(cid) or []
+        mems = by_cluster.get(cl["cluster_id"]) or []
         if mems:
             cl["center_x"] = round(sum(float(m["x"]) for m in mems) / len(mems), 4)
             cl["center_y"] = round(sum(float(m["y"]) for m in mems) / len(mems), 4)
         else:
             cl["center_x"] = 0.0
             cl["center_y"] = 0.0
+
+    # Generate deterministic background catalog starfield across every subject continent
+    bg_points: list[list[Any]] = []
+    for r in regions:
+        tid = r["track_id"]
+        ridx = region_idx_by_track[tid]
+        cat_n = int(r.get("catalog_total") or 0)
+        n_stars = max(18, min(64, int(14 + 10.5 * math.log10(max(10, cat_n)))))
+        cx, cy, rx, ry = float(r["cx"]), float(r["cy"]), float(r["rx"]), float(r["ry"])
+        for s_idx in range(n_stars):
+            u1 = max(1e-6, _stable_unit_float(tid, f"s1_{s_idx}"))
+            u2 = _stable_unit_float(tid, f"s2_{s_idx}")
+            # Soft radial density concentrated inside the ellipse, fading softly past boundary
+            rad_f = min(1.06, math.sqrt(-2.0 * math.log(u1)) * 0.38)
+            ang = u2 * 2.0 * math.pi
+            sx = round(max(-0.96, min(0.96, cx + rx * rad_f * math.cos(ang))), 3)
+            sy = round(max(-0.88, min(0.88, cy + ry * rad_f * math.sin(ang))), 3)
+            bg_points.append([sx, sy, ridx])
+    return bg_points
 
 
 def extract_network_hub_rows(graph: dict[str, Any]) -> list[dict[str, Any]]:
@@ -404,6 +590,8 @@ def extract_network_hub_rows(graph: dict[str, Any]) -> list[dict[str, Any]]:
                 "hub_id": n["id"],
                 "kind": n["kind"],
                 "label": n["label"],
+                "primary_track": str(n.get("primary_track") or ""),
+                "primary_institution": str(n.get("primary_institution_label") or ""),
                 "identifier": n.get("identifier") or "",
                 "external_url": n.get("external_url") or "",
                 "roles": ", ".join(n.get("roles") or []),
@@ -437,11 +625,12 @@ def build_network_graph(
     max_queued_articles: int = 75,
     max_per_institution: int = 10,
 ) -> dict[str, Any]:
-    """Build the article, researcher, and institution network graph payload."""
+    """Build the 3-tier hierarchical latent-space atlas payload (Subjects -> Institutions -> Researchers -> Articles)."""
     if scored_catalog is None:
         scored_catalog = score_catalog_works(root, works=works, audits=records, check_local_precheck=False)
 
     roster_inst_map = _load_roster_institutions(root)
+    track_names = _load_track_names(root)
     work_by_id: dict[str, dict[str, Any]] = {str(w.get("id") or ""): w for w in works if w.get("id")}
     score_by_id: dict[str, dict[str, Any]] = {str(s.get("work_id") or ""): s for s in scored_catalog if s.get("work_id")}
     audit_by_id: dict[str, dict[str, Any]] = {str(r.get("work_id") or ""): r for r in records if r.get("work_id")}
@@ -471,6 +660,7 @@ def build_network_graph(
     name_key_freq: dict[str, int] = defaultdict(int)
     name_to_anchors: dict[str, set[str]] = defaultdict(set)
     inst_cname_to_rors: dict[str, set[str]] = defaultdict(set)
+    catalog_by_track: Counter[str] = Counter()
 
     audit_authors_raw: list[list[dict[str, Any]]] = []
     audit_insts_raw: list[list[tuple[str, str, str]]] = []
@@ -514,6 +704,9 @@ def build_network_graph(
         audit_eds_raw.append(e_raw)
 
     for w in works:
+        trk_w = str(w.get("track") or "").strip()
+        if trk_w:
+            catalog_by_track[trk_w] += 1
         wid = str(w.get("id") or "")
         if not wid or wid in done_ids:
             continue
@@ -946,7 +1139,7 @@ def build_network_graph(
                 "kind": kind,
                 "status": status,
                 "label": lbl,
-                "short_label": lbl if len(lbl) <= 28 else (lbl[:26].rstrip() + "..."),
+                "short_label": lbl if len(lbl) <= 26 else (lbl[:24].rstrip() + "..."),
                 "identifier": ext_id or eid.split(":", 1)[-1],
                 "external_url": ext_url,
                 "roles": sorted(res_roles.get(eid) or set()) if not is_inst else ["institution"],
@@ -964,7 +1157,7 @@ def build_network_graph(
             }
         )
 
-    # --- Pass 6: Connected components / hotspot clusters ---
+    # --- Pass 6: Connected components ---
     node_by_id = {n["id"]: n for n in nodes}
     adj: dict[str, set[str]] = defaultdict(set)
     for e in edges:
@@ -1039,7 +1232,87 @@ def build_network_graph(
         for mid in comp:
             node_by_id[mid]["cluster_id"] = cid
 
-    _layout_subgraph(nodes, edges, clusters)
+    # --- Pass 7: Build Subject Latent Continents (all configured + observed tracks) ---
+    all_track_ids: list[str] = list(SUBJECT_LATENT_LAYOUT.keys())
+    for tid in sorted(set(track_names.keys()) | set(catalog_by_track.keys()) | {str(r.get("track") or "") for r in records}):
+        if tid and tid not in all_track_ids:
+            all_track_ids.append(tid)
+
+    # Keep only tracks that exist in tracks.json, catalog, or audits (keeps minimal synthetic test workspaces clean!)
+    active_tracks_pool = set(track_names.keys()) | set(catalog_by_track.keys()) | {str(r.get("track") or "") for r in records if r.get("track")}
+    if active_tracks_pool:
+        all_track_ids = [tid for tid in all_track_ids if tid in active_tracks_pool]
+
+    audit_track_findings: Counter[str] = Counter()
+    audit_track_cleans: Counter[str] = Counter()
+    for rec in records:
+        tid = str(rec.get("track") or "")
+        if not tid:
+            continue
+        if rec.get("effective_verdict") == "FINDING_CONFIRMED":
+            audit_track_findings[tid] += 1
+        elif rec.get("effective_verdict") == "REPRODUCED_CLEAN":
+            audit_track_cleans[tid] += 1
+
+    regions: list[dict[str, Any]] = []
+    extra_slot = 0
+    for tid in all_track_ids:
+        spec = SUBJECT_LATENT_LAYOUT.get(tid)
+        if spec:
+            cx, cy, rx, ry = float(spec["cx"]), float(spec["cy"]), float(spec["rx"]), float(spec["ry"])
+            lbl = str(spec["label"])
+            slbl = str(spec["short_label"])
+        else:
+            ang = extra_slot * 2.399963229728653
+            extra_slot += 1
+            cx = round(0.55 * math.cos(ang), 3)
+            cy = round(0.50 * math.sin(ang), 3)
+            rx, ry = 0.23, 0.23
+            lbl = track_names.get(tid, tid)
+            slbl = tid.upper()
+
+        f_n = int(audit_track_findings.get(tid, 0))
+        c_n = int(audit_track_cleans.get(tid, 0))
+        aud_n = f_n + c_n
+        cat_n = int(catalog_by_track.get(tid, 0))
+        polarity = round((f_n - c_n) / (aud_n + 1.5), 3) if aud_n > 0 else 0.0
+        mapped_arts = sum(1 for n in nodes if n["kind"] == "article" and n.get("track") == tid)
+        mapped_q = sum(1 for n in nodes if n["kind"] == "article" and n.get("status") == "queued" and n.get("track") == tid)
+
+        regions.append(
+            {
+                "id": f"sub:{tid}",
+                "track_id": tid,
+                "label": lbl,
+                "short_label": slbl,
+                "cx": cx,
+                "cy": cy,
+                "rx": rx,
+                "ry": ry,
+                "audited_count": aud_n,
+                "finding_count": f_n,
+                "clean_count": c_n,
+                "finding_rate": round(f_n / aud_n, 3) if aud_n > 0 else None,
+                "heat_polarity": polarity,
+                "catalog_total": cat_n,
+                "mapped_articles": mapped_arts,
+                "mapped_queued": mapped_q,
+            }
+        )
+
+    # Sort regions BEFORE building bg_points so bg_points[k][2] always matches regions[idx]
+    regions.sort(key=lambda r: (-float(r["heat_polarity"]), -int(r["finding_count"]), -int(r["audited_count"]), r["track_id"]))
+
+    # Compute 3-tier nested latent coordinates (Subjects -> Institutions -> Researchers -> Articles)
+    bg_points = _layout_hierarchical_latent_space(nodes, edges, regions, clusters)
+
+    # Backfill institution & researcher counts per subject region after primary_track assignment
+    inst_by_reg: Counter[str] = Counter(str(n.get("primary_track") or "") for n in nodes if n["kind"] == "institution")
+    res_by_reg: Counter[str] = Counter(str(n.get("primary_track") or "") for n in nodes if n["kind"] == "researcher")
+    for r in regions:
+        tid = r["track_id"]
+        r["institution_count"] = int(inst_by_reg.get(tid, 0))
+        r["researcher_count"] = int(res_by_reg.get(tid, 0))
 
     nodes.sort(key=lambda n: (n["kind"], n["id"]))
     edges.sort(key=lambda e: (e["source"], e["target"], e["relation"]))
@@ -1059,6 +1332,7 @@ def build_network_graph(
         "generated_summary": {
             "total_nodes": len(nodes),
             "total_edges": len(edges),
+            "subject_regions": len(regions),
             "article_nodes": n_articles,
             "finding_articles": n_findings,
             "clean_articles": n_clean,
@@ -1068,6 +1342,8 @@ def build_network_graph(
             "cluster_count": len(clusters),
             "discrepancy_centers": n_discrepancy_centers,
         },
+        "regions": regions,
+        "bg_points": bg_points,
         "nodes": nodes,
         "edges": edges,
         "clusters": clusters,

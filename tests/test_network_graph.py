@@ -155,6 +155,16 @@ class TestNetworkGraph(unittest.TestCase):
         g2 = build_network_graph(self.tmp, records=records, works=works)
 
         self.assertEqual(g1, g2)
+        self.assertTrue(len(g1["regions"]) >= 1)
+        self.assertTrue(len(g1["bg_points"]) >= 18)
+        nodes_by_id = {n["id"]: n for n in g1["nodes"]}
+        elena = nodes_by_id["res:orcid:0000-0001-0001-0001"]
+        alpha = nodes_by_id["inst:0alpha001"]
+        self.assertEqual(alpha["primary_track"], "psych-behavior")
+        self.assertEqual(elena["primary_institution_id"], "inst:0alpha001")
+        # Researcher nested closely around primary institution inside latent space
+        dist = ((elena["x"] - alpha["x"]) ** 2 + (elena["y"] - alpha["y"]) ** 2) ** 0.5
+        self.assertLess(dist, 0.25)
         for n in g1["nodes"]:
             self.assertGreaterEqual(n["x"], -1.0)
             self.assertLessEqual(n["x"], 1.0)
