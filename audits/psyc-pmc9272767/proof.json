@@ -1,0 +1,271 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "psyc-pmc9272767",
+  "track": "psych-behavior",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "work_meta": {
+    "title": "A comprehensive macaque fMRI pipeline and hierarchical atlas.",
+    "doi": "10.1016/j.neuroimage.2021.117997",
+    "pmcid": "PMC9272767",
+    "journal_name": "NeuroImage",
+    "journal_issn": "1053-8119",
+    "subfield": "Psychology",
+    "authors": [
+      {
+        "name": "Benjamin Jung",
+        "orcid": "0000-0002-8906-8452",
+        "position": "first"
+      },
+      {
+        "name": "Paul A. Taylor",
+        "orcid": "0000-0003-0488-6796",
+        "position": "middle"
+      },
+      {
+        "name": "Jakob Seidlitz",
+        "orcid": "0000-0002-8164-7476",
+        "position": "middle"
+      },
+      {
+        "name": "Caleb Sponheim",
+        "orcid": "0000-0002-6927-9279",
+        "position": "middle"
+      },
+      {
+        "name": "Pierce Perkins",
+        "orcid": "0000-0003-1564-4258",
+        "position": "middle"
+      },
+      {
+        "name": "Leslie G. Ungerleider",
+        "orcid": "0000-0003-3881-5224",
+        "position": "middle"
+      },
+      {
+        "name": "Daniel Glen",
+        "orcid": "0000-0001-8456-5647",
+        "position": "middle"
+      },
+      {
+        "name": "Adam Messinger",
+        "orcid": "0000-0002-8939-7897",
+        "position": "last"
+      }
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2021-03-28",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-charm-subset-table3",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "UNDECLARED_SUBSET_DEPENDENCE",
+      "source_locator": {
+        "source_id": "pmc_pmc9272767",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='T3']",
+        "verbatim_quote": "6 134 285",
+        "anchored_numbers": [
+          "6",
+          "134",
+          "285"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "data/CHARM_key_table.csv",
+            "sha256": "09b536187726d17ab8496d1744e31f695abdec5ec50dc4de8083ec291a80b85c"
+          }
+        ],
+        "target_metric_key": "level6_roi_count",
+        "published_target": 134.0,
+        "tolerance": 0.0,
+        "divergence_threshold": 1.0,
+        "mechanism_type": "undeclared_subset"
+      },
+      "falsification_checks": {
+        "dataset_sha256_verified": true,
+        "exclusions_searched": true,
+        "methods_quote": "until the finest scale (CHARM level 6), which has 139 regions. Across its 6 levels, CHARM has a total of 246 unique regions, with some regions appearing on multiple levels.",
+        "table3_footnote_quote": "The full table of CHARM values is provided as a CSV spreadsheet file in the NMT v2 distribution."
+      },
+      "counterfactual_summary": "The distributed NMT_v2.0_sym CHARM_key_table.csv lists 139 unique regions at Level 6 (and 4, 17, 37, 56, 92 across Levels 1 to 5; 246 unique total), matching section 3.2 and Figure 5. Removing the 8 hippocampal indices (140 to 147) omitted from NMT_v2.0_sym version 21 NIfTI volumes (2020-09-27) yields 4, 17, 36, 54, 88, and 134 active ROIs (238 unique), matching Table 3."
+    },
+    {
+      "id": "chk-table2-cerebellum-clean",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9272767",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='T2']",
+        "verbatim_quote": "cerebellum 7,371 - 620 CSF 99 1.3 % 391 scGM 4,527 61.4 % 555 WM 2,745 37.2 % 737",
+        "anchored_numbers": [
+          "7,371",
+          "99",
+          "1.3",
+          "4,527",
+          "61.4",
+          "2,745",
+          "37.2"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            99,
+            4527,
+            2745
+          ]
+        ],
+        "reported_row_totals": [
+          7371
+        ],
+        "reported_percentages": [
+          {
+            "count": 99,
+            "denominator": 7371,
+            "reported_pct": 1.3,
+            "decimals": 1
+          },
+          {
+            "count": 4527,
+            "denominator": 7371,
+            "reported_pct": 61.4,
+            "decimals": 1
+          },
+          {
+            "count": 2745,
+            "denominator": 7371,
+            "reported_pct": 37.2,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "The volumes and mean intensity of the various tissue classes are provided in Table 2 .",
+        "table_footnotes_checked": true
+      },
+      "counterfactual_summary": "Cerebellar tissue class volumes (99 + 4527 + 2745 = 7371 mm3) and percentages (1.3%, 61.4%, 37.2%) match exact arithmetic totals and 1-decimal rounding."
+    },
+    {
+      "id": "chk-table2-brainmask-pct-clean",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9272767",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='T2']",
+        "verbatim_quote": "brain mask 91,067 - 576 CSF 12,476 13.7 % 301 GM 38,225 42.0 % 537 scGM 15,732 17.3 % 601 WM 23,405 25.7 % 784 BV 158 0.2 % 784 other 1,072 1.2 % -",
+        "anchored_numbers": [
+          "91,067",
+          "12,476",
+          "13.7",
+          "38,225",
+          "42.0",
+          "15,732",
+          "17.3",
+          "23,405",
+          "25.7",
+          "158",
+          "0.2",
+          "1,072",
+          "1.2"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            12476,
+            38225,
+            15732,
+            23405,
+            158,
+            1072
+          ]
+        ],
+        "reported_row_totals": null,
+        "reported_percentages": [
+          {
+            "count": 12476,
+            "denominator": 91067,
+            "reported_pct": 13.7,
+            "decimals": 1
+          },
+          {
+            "count": 38225,
+            "denominator": 91067,
+            "reported_pct": 42.0,
+            "decimals": 1
+          },
+          {
+            "count": 15732,
+            "denominator": 91067,
+            "reported_pct": 17.3,
+            "decimals": 1
+          },
+          {
+            "count": 23405,
+            "denominator": 91067,
+            "reported_pct": 25.7,
+            "decimals": 1
+          },
+          {
+            "count": 158,
+            "denominator": 91067,
+            "reported_pct": 0.2,
+            "decimals": 1
+          },
+          {
+            "count": 1072,
+            "denominator": 91067,
+            "reported_pct": 1.2,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "The volumes and mean intensity of the various tissue classes are provided in Table 2 .",
+        "table_footnotes_checked": true
+      },
+      "counterfactual_summary": "All six brain mask tissue percentages in Table 2 match 91,067 mm3 denominators to 1 decimal place (the 1 mm3 difference between sum 91,068 and 91,067 reflects sub-voxel rounding)."
+    },
+    {
+      "id": "chk-glm-tstat-1406-clean",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9272767",
+        "source_kind": "jats_xml",
+        "xpath": "//p[@id='P67']",
+        "verbatim_quote": "display of the thresholded t -stat is not all or nothing: regions with | t | > 3.30 (DF=1406, two-sided p < 0.001",
+        "anchored_numbers": [
+          "3.30",
+          "1406",
+          "0.001"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 3.3,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 1406,
+        "tails": 2,
+        "p_decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "display of the thresholded t -stat is not all or nothing: regions with | t | > 3.30 (DF=1406, two-sided p < 0.001",
+        "tailedness_verified": true
+      },
+      "counterfactual_summary": "Two-sided t(1406) = 3.30 yields exact p = 0.00099106, consistent with reported p < 0.001."
+    }
+  ]
+}
