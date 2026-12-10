@@ -1,6 +1,6 @@
 # Academic audit catalog
 
-Verified audits: 103 (47 confirmed findings, 56 clean controls) | Open cohort works in queue: 38982
+Verified audits: 103 (47 confirmed findings, 56 clean controls) | Open cohort works in queue: 38992
 
 ## Published machine-verified audits
 
@@ -131,9 +131,9 @@ Verified audits: 103 (47 confirmed findings, 56 clean controls) | Open cohort wo
 | 15 | `ml-pmc7410828` | `ml-compbio` | 60.2 (23.5/6.7/30.1) | `PMC7410828` | finding:same_institution(Harvard University->clin-pmc5884496), finding:same_institution(Pennsylvania State Unive->psyc-pmc7790395) | Expanded encyclopaedias of DNA elements in the human and mouse genomes. |
 | 16 | `psyc-pmc6168033` | `psych-behavior` | 59.9 (13.2/14.4/32.3) | `PMC6168033` | finding:same_journal(Frontiers in Psychology->psyc-pmc10343435), finding:same_journal(Frontiers in Psychology->psyc-pmc9204207) | Might School Performance Grow on Trees? Examining the Link Between “Greenness” and Academi |
 | 17 | `clin-pmc7802287` | `clinical-trials` | 58.4 (10.1/16.6/31.7) | `PMC7802287` | finding:same_author(Vandana Sharma->appl-pmc7433859), finding:same_author(Vandana Sharma->clin-pmc5884496) | High-dose saccharin supplementation does not induce gut microbiota changes or glucose into |
-| 18 | `ml-pmc5776756` | `ml-compbio` | 58.0 (23.9/3.9/30.1) | `PMC5776756` | finding:same_institution(Harvard University->clin-pmc5884496), finding:same_institution(University of Utah->psyc-pmc7790395) | Genetic effects on gene expression across human tissues. |
-| 19 | `appl-pmc5940825` | `applied-econ` | 57.8 (17.9/8.8/31.1) | `PMC5940825` | finding:same_institution(Harvard University->clin-pmc5884496), finding:same_institution(University of Utah->psyc-pmc7790395) | Exploring the phenotypic consequences of tissue specific gene expression variation inferre |
-| 20 | `clin-pmc6112627` | `clinical-trials` | 57.7 (18.0/25.2/14.6) | `PMC6112627` | finding:same_institution(University of North Caro->appl-pmc4348538), finding:same_journal(PLoS medicine->appl-pmc7433859) | Crowdsourcing to expand HIV testing among men who have sex with men in China: A closed coh |
+| 18 | `ml-pmc5776756` | `ml-compbio` | 57.9 (23.9/3.9/30.1) | `PMC5776756` | finding:same_institution(Harvard University->clin-pmc5884496), finding:same_institution(University of Utah->psyc-pmc7790395) | Genetic effects on gene expression across human tissues. |
+| 19 | `clin-pmc6112627` | `clinical-trials` | 57.7 (18.0/25.2/14.6) | `PMC6112627` | finding:same_institution(University of North Caro->appl-pmc4348538), finding:same_journal(PLoS medicine->appl-pmc7433859) | Crowdsourcing to expand HIV testing among men who have sex with men in China: A closed coh |
+| 20 | `appl-pmc5940825` | `applied-econ` | 57.6 (17.9/8.8/30.9) | `PMC5940825` | finding:same_institution(Harvard University->clin-pmc5884496), finding:same_institution(University of Utah->psyc-pmc7790395) | Exploring the phenotypic consequences of tissue specific gene expression variation inferre |
 | 21 | `clin-pmc5883397` | `clinical-trials` | 57.6 (13.2/16.6/27.9) | `PMC5883397` | finding:same_author(John P A Ioannidis->clin-pmc13099396), finding:same_institution(Stanford University->clin-pmc13099396) | Real-world evidence: How pragmatic are randomized controlled trials labeled as pragmatic? |
 | 22 | `psyc-pmc8454400` | `psych-behavior` | 57.5 (13.2/12.0/32.4) | `PMC8454400` | finding:same_institution(Clemson University->psyc-pmc7790395), finding:same_author(Matthew H. E. M. Brownin->psyc-pmc7790395) | Does greenery experienced indoors and outdoors provide an escape and support mental health |
 | 23 | `ml-pmc7875770` | `ml-compbio` | 57.4 (23.4/3.9/30.1) | `PMC7875770` | finding:same_institution(Harvard University->clin-pmc5884496), finding:same_institution(University of Washington->psyc-pmc7790395) | Sequencing of 53,831 diverse genomes from the NHLBI TOPMed Program. |
