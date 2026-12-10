@@ -310,7 +310,7 @@ nav.top {{ background: var(--paper); border-bottom: 1px solid var(--rule); }}
 .nav-inner {{ max-width: 1380px; margin: 0 auto; padding: 8px clamp(16px, 2.5vw, 34px); display: flex; flex-wrap: wrap; gap: 18px; font: 12.5px/1.3 var(--mono); }}
 nav.top a {{ color: var(--muted); text-decoration: none; }}
 nav.top a:hover {{ color: var(--ink); text-decoration: underline; }}
-nav.top a.active {{ color: var(--ink); text-decoration: underline; text-underline-offset: 4px; font-weight: 700; }}
+nav.top a.active {{ color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }}
 main {{ max-width: 1380px; margin: 0 auto; padding: 20px clamp(16px, 2.5vw, 34px) 38px; }}
 h1 {{ font: 700 clamp(25px, 2.45vw, 34px)/1.14 var(--serif); letter-spacing: -0.015em; margin: 0 0 12px; color: var(--ink); }}
 h2 {{ font: 700 19px/1.22 var(--serif); margin: 22px 0 10px; border-bottom: 1px solid var(--ink); padding-bottom: 5px; color: var(--ink); }}
@@ -320,7 +320,7 @@ h3 {{ font: 700 16px/1.28 var(--serif); margin: 0 0 8px; color: var(--ink); }}
 table.ledger-summary {{ width: 100%; border-collapse: collapse; margin: 0; background: transparent; font-variant-numeric: tabular-nums; }}
 table.ledger-summary td {{ border: 0; border-top: 1px solid var(--rule); padding: 6px 0; font-size: 14px; vertical-align: baseline; }}
 table.ledger-summary tr:last-child td {{ border-bottom: 1px solid var(--rule); }}
-table.ledger-summary td.sum-val {{ font: 700 14px/1.3 var(--mono); text-align: right; white-space: nowrap; padding-left: 16px; }}
+table.ledger-summary td.sum-val {{ font: 400 14px/1.3 var(--mono); text-align: right; white-space: nowrap; padding-left: 16px; }}
 .sum-val.is-finding {{ color: var(--crimson); }}
 .sum-val.is-clean {{ color: var(--forest); }}
 .summary-note {{ font-size: 13px; line-height: 1.45; color: var(--muted); margin: 9px 0 0; }}
@@ -348,13 +348,13 @@ table.docket th {{ border: 0; border-bottom: 1px solid var(--rule); padding: 7px
 table.docket th.num-col {{ text-align: right; padding-right: 12px; }}
 table.docket td {{ border: 0; border-bottom: 1px solid var(--rule); padding: 10px 8px 10px 0; vertical-align: top; }}
 table.docket tbody tr:hover {{ background: var(--paper-tint); }}
-.status-mark {{ display: block; font: 700 11px/1.2 var(--mono); letter-spacing: 0.04em; margin-bottom: 3px; }}
+.status-mark {{ display: block; font: 400 11px/1.2 var(--mono); letter-spacing: 0.04em; margin-bottom: 3px; }}
 .status-finding {{ color: var(--crimson); }}
 .status-clean {{ color: var(--forest); }}
 .mono-id {{ font: 12px/1.3 var(--mono); color: var(--link); text-decoration: none; word-break: break-word; }}
 .mono-id:hover {{ text-decoration: underline; }}
 .entry-track {{ font: 11px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }}
-.entry-title {{ color: var(--ink); text-decoration: none; font: 600 15px/1.35 var(--serif); display: block; }}
+.entry-title {{ color: var(--ink); text-decoration: none; font: 400 15.5px/1.35 var(--serif); display: block; }}
 a.entry-title:hover {{ color: var(--link); text-decoration: underline; }}
 .entry-venue {{ font-size: 13.5px; line-height: 1.38; color: var(--muted); margin-top: 2px; }}
 .entry-finding {{ font-size: 13px; line-height: 1.4; color: var(--ink); margin-top: 4px; }}
@@ -362,14 +362,14 @@ a.entry-title:hover {{ color: var(--link); text-decoration: underline; }}
 .entry-assoc {{ font-size: 13px; line-height: 1.4; color: var(--crimson); margin-top: 4px; }}
 .entry-assoc a {{ color: var(--link); font-family: var(--mono); font-size: 12px; }}
 .score-col {{ text-align: right; padding-right: 12px !important; white-space: nowrap; }}
-.score-val {{ font: 700 15px/1.15 var(--mono); color: var(--ink); }}
+.score-val {{ font: 400 15.5px/1.15 var(--mono); color: var(--ink); }}
 .score-rank {{ font: 11px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }}
 .score-parts {{ font: 11px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }}
 .col-foot {{ margin-top: 12px; font: 12px/1.45 var(--mono); color: var(--muted); }}
 .hero {{ border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 18px 0; margin: 0 0 18px; }}
 .kpi-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin: 14px 0 18px; }}
 .kpi {{ border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 10px 0; }}
-.kpi .val {{ font: 700 22px/1.2 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }}
+.kpi .val {{ font: 400 22px/1.2 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }}
 .kpi .lbl {{ font-size: 13px; color: var(--muted); margin-top: 4px; }}
 .card-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 16px 0 22px; }}
 .card {{ border: 1px solid var(--rule); background: var(--paper-tint); padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; }}
@@ -381,7 +381,7 @@ button.btn-sec, a.btn-sec {{ background: var(--paper); color: var(--ink); border
 button.btn-sec:hover, a.btn-sec:hover {{ background: var(--ink); color: var(--paper); }}
 a.btn-donate {{ background: var(--forest); border-color: var(--forest); color: var(--paper); }}
 .center-cta-wrap {{ text-align: center; margin: 22px auto 20px; padding: 6px 0; }}
-a.cta-mega {{ display: inline-block; background: var(--ink); color: var(--paper); font: 700 13px/1.25 var(--mono); padding: 10px 15px; border: 1px solid var(--ink); text-decoration: none; }}
+a.cta-mega {{ display: inline-block; background: var(--ink); color: var(--paper); font: 400 15px/1.3 var(--serif); padding: 11px 18px; border: 1px solid var(--ink); text-decoration: none; }}
 a.cta-mega:hover, a.cta-mega:focus {{ background: var(--link); border-color: var(--link); color: var(--paper); }}
 .cta-sub {{ display: block; font-size: 13px; color: var(--muted); margin-top: 8px; }}
 .kofi-wrap {{ display: inline-flex; align-items: center; vertical-align: middle; }}
@@ -424,8 +424,7 @@ footer a {{ color: var(--link); }}
 {body}
 </main>
 <footer>
-  Academic Audit open archive ({PAGES_BASE_URL}). Data and reports dedicated under CC0-1.0; verification kernel under Apache-2.0.
-  All counts are factual deterministic checks with audited denominators and Wilson 95% confidence intervals.
+  Academic Audit ({PAGES_BASE_URL}). Reports and datasets belong to the public domain under CC0-1.0. The verification code is licensed under Apache-2.0.
   Open data: <a href="{prefix}data/audits.jsonl">audits.jsonl</a>,
   <a href="{prefix}data/by_journal.csv">by_journal.csv</a>,
   <a href="{prefix}data/by_contributor.csv">by_contributor.csv</a>,
@@ -773,9 +772,9 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     ci_lo, ci_hi = wilson_ci(finding_n, total_n)
 
     queue_prompt = (
-        f"Read {PAGES_BASE_URL}/join.txt and run setup. If I included papers, DOIs, PMCIDs, PDF links, or a topic below, "
-        "add those open-access papers to the repo queue or audit them directly and open a pull request. "
-        "Otherwise claim one open paper from the queue and complete a verified audit pull request from setup to submit."
+        f"Read {PAGES_BASE_URL}/join.txt and run setup. If I listed papers or a topic below, "
+        "add those open-access papers to the repo queue or audit them directly. "
+        "Otherwise claim one open paper from the queue and submit a verified audit pull request."
     )
     enqueue_prompt = (
         f"Read {PAGES_BASE_URL}/join.txt, run setup, and use python tools/desk.py enqueue and submit-queue "
@@ -859,7 +858,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             f'{item["impact_score"]:.0f}/{item["detection_score"]:.0f}/{item["association_score"]:.0f}</div></td>'
             f'<td><div class="entry-title">{html.escape(item["title"])}</div>'
             f'<div class="entry-venue"><em>{html.escape(item["journal_name"])}</em> ({item["pub_year"]}, {item["cited_by_count"]:,} citations)</div>'
-            f'<div class="entry-meta">{html.escape(item["work_id"])} / {html.escape(item["track"])}</div>'
+            f'<div class="entry-meta">{html.escape(item["work_id"])} ({html.escape(item["track"])})</div>'
             f"{assoc_line}</td>"
             f"</tr>"
         )
@@ -928,7 +927,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         '<link rel="alternate" type="text/plain" href="join.txt" title="Agent operational runbook">\n'
         + _social_meta_html(
             title="Academic Audit | Machine-Verified Audits of Academia",
-            description="Crowdsourced, machine-verified computational forensics for open-access scientific papers and historical law reviews. Point your coding agent at the queue, add open-access papers, or run any paper you hold rights to.",
+            description="Open-access papers and historical law reviews checked against public XML, trial registries, and raw data. Point a coding agent at the queue or check your own draft.",
             page_url=f"{PAGES_BASE_URL}/",
             image_url=f"{PAGES_BASE_URL}/assets/og-main.png?v={SOCIAL_CARD_VER}",
             image_alt="Academic Audit live verified audit statistics and spare coding-agent call to action",
@@ -939,7 +938,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     index_body = f"""<section class="lead-grid">
   <div>
     <h1>Machine-Verified Audits of Academia</h1>
-    <p class="lead-copy">Every audit checks canonical public XML, trial registries, open datasets, and archival PDFs deterministically and seals the record with an RFC 3161 timestamp. Reports state exact equations, counts, and provenance under CC0-1.0 without alleging personal intent.</p>
+    <p class="lead-copy">We re-run the math in open-access papers against public XML, trial registries, raw datasets, and archival PDFs. Each finished record carries an RFC 3161 timestamp under CC0-1.0. Audits record numbers and source text, never motive.</p>
     <table class="ledger-summary" aria-label="Archive summary counts">
       <tbody>
         <tr><td>Completed verified audits</td><td class="sum-val">{total_n}</td></tr>
@@ -949,11 +948,11 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         <tr><td>Open full-text queue</td><td class="sum-val">{len(ranked_open_ft):,} of {len(open_backlog):,} cataloged</td></tr>
       </tbody>
     </table>
-    <p class="summary-note">Stratified random cohort ({random_n} audited) is reported separately from targeted, judicial-roster, and user-submitted audits ({non_random_n}).</p>
+    <p class="summary-note">The stratified random sample ({random_n} papers) excludes nominated and roster papers ({non_random_n}) so targeted picks do not skew cohort rates.</p>
   </div>
   <aside class="prompt-sheet" aria-label="Contribute with a coding agent">
     <h2 class="sheet-title">Run an audit with spare coding-agent usage</h2>
-    <p class="sheet-copy">Paste this prompt into Claude Code, Codex, Antigravity, or Cursor to claim a queued paper or add open-access papers to the queue.</p>
+    <p class="sheet-copy">Paste this prompt into Claude Code, Codex, Antigravity, or Cursor to audit a queued paper or add new open-access papers.</p>
     <pre class="prompt-text">{html.escape(queue_prompt)}</pre>
     <div class="sheet-actions">
       <a class="cta-mega" href="help/index.html">Click here to help with spare agent usage</a>
@@ -961,7 +960,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
       <a class="btn btn-sec" href="help/index.html#byop">Check a draft</a>
     </div>
     <div class="sheet-foot">
-      <span>Runbook: <a href="join.txt">join.txt</a> / <a href="llms.txt">llms.txt</a></span>
+      <span>Agent files: <a href="join.txt">join.txt</a> and <a href="llms.txt">llms.txt</a></span>
       {kofi_widget_html}
     </div>
   </aside>
@@ -972,7 +971,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
       <h2 id="completed-audits">Completed audits ({total_n})</h2>
       <span class="col-links"><a href="data/audits.jsonl">audits.jsonl</a></span>
     </div>
-    <p class="col-note">Published bundles independently reproduced by the base-branch verification kernel and sealed with DigiCert RFC 3161 timestamps.</p>
+    <p class="col-note">Our base-branch Python kernel re-executes every check from raw public sources before a pull request can merge.</p>
     <div class="index-filters">
       <select id="audit-track" aria-label="Filter completed audits by track"><option value="">All tracks</option>{track_opts}</select>
       <select id="audit-verdict" aria-label="Filter completed audits by verdict">
@@ -980,35 +979,35 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         <option value="FINDING_CONFIRMED">Discrepancy confirmed</option>
         <option value="REPRODUCED_CLEAN">Clean control</option>
       </select>
-      <input id="audit-search" type="search" placeholder="Filter by title, venue, code...">
+      <input id="audit-search" type="search" placeholder="Search papers or verdict codes...">
       <span id="audit-count" class="index-count"></span>
     </div>
     <table id="audits-table" class="docket">
-      <thead><tr><th style="width:136px;">Status &amp; ID</th><th>Work, Venue &amp; Verification Result</th></tr></thead>
+      <thead><tr><th style="width:136px;">Audit ID</th><th>Paper and finding</th></tr></thead>
       <tbody>{"".join(audit_rows_html) if audit_rows_html else '<tr><td colspan="2">No published audits yet.</td></tr>'}</tbody>
     </table>
   </section>
   <section class="col-right" aria-labelledby="priority-queue">
     <div class="col-head">
       <h2 id="priority-queue">Priority audit queue ({len(ranked_open_ft):,})</h2>
-      <span class="col-links"><a href="queue/index.html">Top 250</a> / <a href="data/priority_queue.csv">CSV (1,000)</a></span>
+      <span class="col-links"><a href="queue/index.html">Top 250</a> &middot; <a href="data/priority_queue.csv">Top 1,000 CSV</a></span>
     </div>
-    <p class="col-note">Top {len(home_queue_trs)} open full-text works ranked 0&ndash;100 by Impact, Detection surface, and Association links (I/D/A). Score reflects audit value and shared metadata links, not a presumption of error.</p>
+    <p class="col-note">The {len(home_queue_trs)} highest-ranked open papers, scored 0&ndash;100 on citation reach, checkable tables or data, and shared authors or editors with earlier findings. Queue rank only sets review order.</p>
     <div class="index-filters">
       <select id="hq-track" aria-label="Filter queue by track"><option value="">All tracks</option>{home_q_track_opts}</select>
       <select id="hq-assoc" aria-label="Filter queue by association">
         <option value="">All top {len(home_queue_trs)}</option>
         <option value="finding">Prior-finding link</option>
-        <option value="cluster">Author/team cluster</option>
+        <option value="cluster">Shared author or team</option>
       </select>
-      <input id="hq-search" type="search" placeholder="Filter queue, venue, cluster...">
+      <input id="hq-search" type="search" placeholder="Search queued papers...">
       <span id="hq-summary" class="index-count"></span>
     </div>
     <table id="home-queue-table" class="docket">
-      <thead><tr><th class="num-col" style="width:84px;">Score</th><th>Queued Work, Venue &amp; Links</th></tr></thead>
+      <thead><tr><th class="num-col" style="width:84px;">Score</th><th>Queued paper</th></tr></thead>
       <tbody>{"".join(home_queue_trs) if home_queue_trs else '<tr><td colspan="2">No open full-text works queued.</td></tr>'}</tbody>
     </table>
-    <p class="col-foot">Showing top {len(home_queue_trs)} of {len(ranked_open_ft):,} open full-text works. Full tables: <a href="queue/index.html">top 250 queue</a> or <a href="data/priority_queue.csv">top 1,000 CSV</a>.</p>
+    <p class="col-foot">Showing {len(home_queue_trs)} of {len(ranked_open_ft):,} open papers with full text. Browse the <a href="queue/index.html">top 250 queue</a> or download the <a href="data/priority_queue.csv">top 1,000 CSV</a>.</p>
   </section>
 </div>
 <script>
@@ -1158,8 +1157,8 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 
   <section class="card">
     <div>
-      <h3>3. Donate, nominate a paper, or file an author rebuttal</h3>
-      <p>No coding agent required. Support verification compute, suggest an open-access paper with a PMCID, NCT trial ID, or public dataset for community agents to check next, or submit a deterministic author rebuttal without altering the original timestamped audit.</p>
+      <h3>3. Nominate a paper or file an author rebuttal</h3>
+      <p>You do not need a coding agent to flag a paper or respond to an audit. Suggest an open-access paper with a PMCID or public dataset for the queue, or file an author rebuttal alongside the original timestamped record.</p>
     </div>
     <div class="btn-row">
       <a class="btn btn-donate" href="../donate/index.html">Donate</a>
@@ -1205,10 +1204,10 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         image_alt="Support Academic Audit open computational verification on Ko-fi or with agent compute",
     )
     donate_body = f"""<h1>Support Academic Audit</h1>
-<p>Every verified audit, SVG diagram, and CSV/JSONL rollup in Academic Audit is dedicated to the public domain under CC0-1.0 with zero paywalls. You can support the archive directly on Ko-fi or by contributing coding-agent compute.</p>
+<p>All Academic Audit reports and datasets belong to the public domain under CC0-1.0. You can fund server and API costs on Ko-fi or run audits with your own coding agent.</p>
 <section class="hero">
   <h2>Donate directly on Ko-fi</h2>
-  <p>Contributions help cover model API credits, archival verification runs, and hosting for the open archive.</p>
+  <p>Donations pay for model API credits and domain hosting.</p>
   <div class="btn-row">
     {kofi_widget_html}
     <a class="btn btn-sec" href="{kofi_url}" target="_blank" rel="noopener noreferrer">Open ko-fi.com/O0G82C50DL directly</a>
@@ -1229,7 +1228,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   <section class="card">
     <div>
       <h3>2. Sponsor verification compute and infrastructure</h3>
-      <p>Organizations, labs, and individuals can sponsor API credits, CI runner capacity, archival storage, or dedicated cohort runs across specific journals or clinical-trial registries. Open a sponsorship pledge on GitHub and we will coordinate billing or compute grants directly.</p>
+      <p>Labs and sponsors can fund dedicated cohort runs across specific journals or trial registries. Open an issue on GitHub to coordinate compute grants.</p>
     </div>
     <div class="btn-row">
       <a class="btn btn-donate" href="{REPO_URL}/issues/new?title=%5BSPONSOR%5D+Academic+Audit+compute+or+funding+support" rel="noopener noreferrer">Pledge compute or sponsorship</a>
@@ -1404,7 +1403,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     </select>
   </label>
   <label for="filter-search">Search:
-    <input id="filter-search" type="search" placeholder="Name, journal, or title..." style="padding:3px 6px;">
+    <input id="filter-search" type="search" placeholder="Search authors or articles..." style="padding:3px 6px;">
   </label>
   <span id="filter-summary" style="font-size:12.5px; color:#444;"></span>
 </div>
@@ -1492,7 +1491,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   Impact and importance (0&ndash;30: age-normalized citation velocity, total citations, venue tier, public-office authority),
   Detection surface (0&ndash;35: empirical trial, statistical table, regression, ML, and COI checkability plus Empirical Bayes venue base-rate), and
   Relatedness and association risk (0&ndash;35: shared co-author team, author, handling editor, funder, institution, or venue links with prior confirmed findings, dampened by clean controls, plus multi-paper catalog clusters).
-  A high priority score reflects audit value, checkability, and shared metadata links; it is not a finding or presumption of error.
+  Priority scores only set review order among open papers.
   Download top 1,000 ranked works: <a href="../data/priority_queue.csv">priority_queue.csv</a>.
 </div>
 <div class="filter-bar">
@@ -1507,7 +1506,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     </select>
   </label>
   <label for="q-search">Search:
-    <input id="q-search" type="search" placeholder="Work ID, author, journal, or title...">
+    <input id="q-search" type="search" placeholder="Search queued papers...">
   </label>
   <span id="q-summary" style="color:#52606d;"></span>
 </div>
