@@ -302,7 +302,6 @@ header.site-header {{ background: var(--paper); border-bottom: 2px solid var(--i
 .header-inner {{ max-width: 1380px; margin: 0 auto; padding: 15px clamp(16px, 2.5vw, 34px) 12px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }}
 .brand-block {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; }}
 .brand {{ color: var(--ink); text-decoration: none; font: 700 23px/1.1 var(--serif); letter-spacing: -0.015em; }}
-.brand-sub {{ font: italic 14px/1.2 var(--serif); color: var(--muted); }}
 .header-actions {{ display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }}
 a.nav-btn {{ display: inline-block; padding: 6px 11px; text-decoration: none; font: 12px/1.2 var(--mono); border: 1px solid var(--ink); }}
 a.nav-btn-primary {{ background: var(--ink); color: var(--paper); }}
@@ -395,27 +394,30 @@ code {{ font: 12.5px var(--mono); background: transparent; padding: 0; }}
 .note {{ background: var(--paper-tint); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 11px 14px; font-size: 14px; margin: 12px 0; }}
 .filter-bar {{ display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0; padding: 8px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font: 12.5px/1.3 var(--mono); }}
 .filter-bar select, .filter-bar input {{ padding: 4px 7px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: 12.5px/1.3 var(--mono); }}
-.network-home-band {{ padding: 20px 0 22px; border-bottom: 2px solid var(--ink); }}
-.network-workspace {{ display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(290px, 1fr); gap: 18px; align-items: stretch; margin: 12px 0 18px; }}
-.network-workspace.is-compact {{ grid-template-columns: minmax(0, 1.85fr) minmax(270px, 1fr); margin: 10px 0 0; }}
-.network-stage {{ position: relative; border: 1px solid var(--rule); background: var(--paper); overflow: hidden; min-height: 540px; }}
-.network-workspace.is-compact .network-stage {{ min-height: 340px; height: 340px; }}
+.network-home-band {{ padding: 20px 0 24px; border-bottom: 2px solid var(--ink); }}
+.network-workspace {{ display: grid; grid-template-columns: minmax(0, 2.05fr) minmax(290px, 1fr); gap: 18px; align-items: stretch; margin: 12px 0 18px; }}
+.network-workspace.is-compact {{ grid-template-columns: minmax(0, 2.05fr) minmax(280px, 1fr); margin: 10px 0 0; }}
+.network-stage {{ position: relative; border: 1px solid #1b2a41; background: #070e1a; overflow: hidden; min-height: 560px; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.14); }}
+.network-workspace.is-compact .network-stage {{ min-height: 440px; height: 440px; }}
 .network-stage canvas {{ display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }}
 .network-stage canvas:active {{ cursor: grabbing; }}
-.net-toolbar {{ position: absolute; top: 10px; right: 10px; display: flex; gap: 4px; z-index: 2; }}
-.net-toolbar button {{ font: 11.5px/1.2 var(--mono); padding: 4px 8px; border: 1px solid var(--rule); background: rgba(250, 248, 243, 0.94); color: var(--ink); cursor: pointer; }}
-.net-toolbar button:hover {{ border-color: var(--ink); background: var(--paper-tint); }}
-.net-legend {{ position: absolute; left: 10px; bottom: 10px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 6px 10px; border: 1px solid var(--rule); background: rgba(250, 248, 243, 0.94); font: 11px/1.25 var(--mono); color: var(--muted); pointer-events: none; max-width: calc(100% - 20px); }}
-.net-leg-item {{ display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }}
+.net-toolbar {{ position: absolute; top: 12px; right: 12px; display: flex; gap: 5px; z-index: 3; }}
+.net-toolbar button {{ font: 11.5px/1.2 var(--mono); padding: 5px 9px; border: 1px solid rgba(148, 163, 184, 0.32); background: rgba(9, 17, 32, 0.84); color: #e2e8f0; cursor: pointer; backdrop-filter: blur(6px); }}
+.net-toolbar button:hover {{ border-color: #93c5fd; background: rgba(23, 37, 64, 0.94); color: #ffffff; }}
+.net-tooltip {{ position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; display: none; max-width: 260px; padding: 8px 10px; border: 1px solid rgba(148, 163, 184, 0.36); background: rgba(7, 13, 25, 0.92); color: #f1f5f9; font: 11.5px/1.38 var(--mono); backdrop-filter: blur(8px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }}
+.net-tooltip-title {{ font: 400 13px/1.3 var(--serif); color: #ffffff; margin: 0 0 3px; }}
+.net-tooltip-sub {{ color: #94a3b8; font-size: 11px; }}
+.net-legend {{ position: absolute; left: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 11px; align-items: center; padding: 7px 11px; border: 1px solid rgba(148, 163, 184, 0.26); background: rgba(9, 17, 32, 0.84); font: 11px/1.25 var(--mono); color: #cbd5e1; pointer-events: none; max-width: calc(100% - 24px); backdrop-filter: blur(6px); }}
+.net-leg-item {{ display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }}
 .net-swatch {{ display: inline-block; width: 9px; height: 9px; flex: 0 0 auto; }}
-.net-swatch.circle-find {{ border-radius: 50%; background: var(--crimson); }}
-.net-swatch.circle-clean {{ border-radius: 50%; background: var(--forest); }}
-.net-swatch.circle-queue {{ border-radius: 50%; background: #fffaf0; border: 1.5px solid var(--amber); }}
-.net-swatch.diamond-res {{ background: #fbeae8; border: 1.5px solid var(--crimson); transform: rotate(45deg); width: 8px; height: 8px; }}
-.net-swatch.sq-inst {{ border-radius: 2px; background: #f8dedb; border: 1.5px solid var(--crimson); }}
-.net-swatch.halo-dot {{ border-radius: 50%; background: rgba(150, 27, 20, 0.24); border: 1px solid rgba(150, 27, 20, 0.45); }}
-.network-inspector {{ border: 1px solid var(--rule); background: var(--paper-tint); padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; min-height: 340px; max-height: 540px; overflow-y: auto; }}
-.network-workspace.is-compact .network-inspector {{ max-height: 340px; }}
+.net-swatch.circle-find {{ border-radius: 50%; background: #ef4444; box-shadow: 0 0 7px rgba(239, 68, 68, 0.85); }}
+.net-swatch.circle-clean {{ border-radius: 50%; background: #10b981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.7); }}
+.net-swatch.circle-queue {{ border-radius: 50%; background: #fbbf24; box-shadow: 0 0 5px rgba(251, 191, 36, 0.65); }}
+.net-swatch.diamond-res {{ background: rgba(253, 164, 175, 0.24); border: 1.5px solid #fda4af; transform: rotate(45deg); width: 8px; height: 8px; }}
+.net-swatch.sq-inst {{ border-radius: 2px; background: rgba(248, 113, 113, 0.24); border: 1.5px solid #f87171; }}
+.net-swatch.halo-dot {{ border-radius: 50%; background: rgba(239, 68, 68, 0.34); border: 1px solid rgba(248, 113, 113, 0.72); }}
+.network-inspector {{ border: 1px solid var(--rule); background: var(--paper-tint); padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; min-height: 440px; max-height: 560px; overflow-y: auto; }}
+.network-workspace.is-compact .network-inspector {{ max-height: 440px; }}
 .net-ins-eyebrow {{ font: 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 4px; }}
 .net-ins-eyebrow.is-finding {{ color: var(--crimson); }}
 .net-ins-eyebrow.is-clean {{ color: var(--forest); }}
@@ -466,7 +468,6 @@ footer a {{ color: var(--link); }}
   <div class="header-inner">
     <div class="brand-block">
       <a class="brand" href="{prefix}index.html">Academic Audit</a>
-      <span class="brand-sub">Open archive of machine-verified research audits</span>
     </div>
     <div class="header-actions">
       <a href="{prefix}help/index.html"{help_cls}>Point your agent</a>
@@ -633,6 +634,24 @@ def _network_canvas_js(
     var zoomInBtn = document.getElementById(CFG.canvasId + '-zin');
     var zoomOutBtn = document.getElementById(CFG.canvasId + '-zout');
     var resetBtn = document.getElementById(CFG.canvasId + '-reset');
+    var tooltipEl = document.getElementById(CFG.canvasId + '-tooltip');
+    var prefersReducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var animStart = performance.now ? performance.now() : Date.now();
+    var animPhase = 0;
+
+    // Precompute deterministic subtle curve offsets and signal sparks for finding edges
+    var edgeCurves = [];
+    var sparks = [];
+    for (var ei = 0; ei < edges.length; ei++) {
+      var ed0 = edges[ei];
+      var hCode = ((ei * 2654435761) >>> 0) % 1000;
+      var sign = (hCode % 2 === 0) ? 1 : -1;
+      edgeCurves.push(sign * (0.06 + (hCode % 11) * 0.009));
+      var sn0 = nodeMap[ed0.source];
+      if (sn0 && sn0.status === 'finding' && sparks.length < 38) {
+        sparks.push({ edgeIdx: ei, offset: (hCode / 1000), speed: 0.11 + (hCode % 7) * 0.015 });
+      }
+    }
 
     function rebuildVisible() {
       var vis = {};
@@ -702,39 +721,41 @@ def _network_canvas_js(
 
     function getSize() {
       var rect = canvas.getBoundingClientRect();
-      return { w: Math.max(260, rect.width || 640), h: Math.max(240, rect.height || 340) };
+      return { w: Math.max(260, rect.width || 640), h: Math.max(240, rect.height || 440) };
     }
 
     function worldToScreen(wx, wy, w, h) {
-      var base = Math.min(w * 0.44, h * 0.43);
+      var scaleX = w * 0.46;
+      var scaleY = h * 0.44;
       return {
-        x: w * 0.5 + wx * base * state.zoom + state.panX,
-        y: h * 0.5 + wy * base * state.zoom + state.panY
+        x: w * 0.5 + wx * scaleX * state.zoom + state.panX,
+        y: h * 0.5 + wy * scaleY * state.zoom + state.panY
       };
     }
 
     function screenToWorld(sx, sy, w, h) {
-      var base = Math.min(w * 0.44, h * 0.43);
+      var scaleX = w * 0.46;
+      var scaleY = h * 0.44;
       return {
-        x: (sx - w * 0.5 - state.panX) / (base * state.zoom),
-        y: (sy - h * 0.5 - state.panY) / (base * state.zoom)
+        x: (sx - w * 0.5 - state.panX) / (scaleX * state.zoom),
+        y: (sy - h * 0.5 - state.panY) / (scaleY * state.zoom)
       };
     }
 
     function nodeRadius(n) {
       if (n.kind === 'article') {
-        if (n.status === 'finding') return 7.2;
+        if (n.status === 'finding') return 7.6;
         if (n.status === 'clean') return 6.4;
-        return 4.6;
+        return 4.1;
       }
       var deg = (n.audited_count || 0) + (n.mapped_queued_count || 0);
-      var boost = Math.min(5.2, Math.log(1 + deg) / Math.LN2 * 1.15);
-      return (n.kind === 'institution' ? 7.2 : 6.0) + boost;
+      var boost = Math.min(5.6, Math.log(1 + deg) / Math.LN2 * 1.25);
+      return (n.kind === 'institution' ? 7.6 : 6.2) + boost;
     }
 
     function drawRoundedRect(x, y, r) {
-      var s = r * 1.9;
-      var cr = 2.6;
+      var s = r * 1.92;
+      var cr = 3.0;
       var x0 = x - s * 0.5;
       var y0 = y - s * 0.5;
       ctx.beginPath();
@@ -750,8 +771,22 @@ def _network_canvas_js(
       ctx.closePath();
     }
 
+    function drawPill(x, y, w, h, cr) {
+      ctx.beginPath();
+      ctx.moveTo(x + cr, y);
+      ctx.lineTo(x + w - cr, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + cr);
+      ctx.lineTo(x + w, y + h - cr);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - cr, y + h);
+      ctx.lineTo(x + cr, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - cr);
+      ctx.lineTo(x, y + cr);
+      ctx.quadraticCurveTo(x, y, x + cr, y);
+      ctx.closePath();
+    }
+
     function drawDiamond(x, y, r) {
-      var d = r * 1.18;
+      var d = r * 1.2;
       ctx.beginPath();
       ctx.moveTo(x, y - d);
       ctx.lineTo(x + d, y);
@@ -772,17 +807,32 @@ def _network_canvas_js(
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, sz.w, sz.h);
 
-      // Background archival grid
-      ctx.fillStyle = '#faf8f3';
+      // Deep midnight observatory backdrop
+      var bg = ctx.createRadialGradient(sz.w * 0.48, sz.h * 0.46, 20, sz.w * 0.5, sz.h * 0.5, Math.max(sz.w, sz.h) * 0.78);
+      bg.addColorStop(0, '#101f38');
+      bg.addColorStop(0.58, '#0a1426');
+      bg.addColorStop(1, '#060c18');
+      ctx.fillStyle = bg;
       ctx.fillRect(0, 0, sz.w, sz.h);
-      ctx.strokeStyle = 'rgba(213, 208, 195, 0.35)';
+
+      // Subtle architectural coordinate rings and dot lattice
+      var cx0 = sz.w * 0.5 + state.panX * 0.35;
+      var cy0 = sz.h * 0.5 + state.panY * 0.35;
+      ctx.strokeStyle = 'rgba(148, 184, 230, 0.06)';
       ctx.lineWidth = 1;
-      var gStep = 44;
-      for (var gx = (state.panX % gStep + gStep) % gStep; gx < sz.w; gx += gStep) {
-        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, sz.h); ctx.stroke();
+      for (var crIdx = 1; crIdx <= 4; crIdx++) {
+        ctx.beginPath();
+        ctx.arc(cx0, cy0, crIdx * Math.min(sz.w, sz.h) * 0.19 * Math.sqrt(Math.max(0.7, state.zoom)), 0, Math.PI * 2);
+        ctx.stroke();
       }
-      for (var gy = (state.panY % gStep + gStep) % gStep; gy < sz.h; gy += gStep) {
-        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(sz.w, gy); ctx.stroke();
+      ctx.fillStyle = 'rgba(148, 184, 230, 0.10)';
+      var dStep = 42;
+      var ox = (state.panX % dStep + dStep) % dStep;
+      var oy = (state.panY % dStep + dStep) % dStep;
+      for (var gx = ox; gx < sz.w; gx += dStep) {
+        for (var gy = oy; gy < sz.h; gy += dStep) {
+          ctx.fillRect(gx - 0.6, gy - 0.6, 1.2, 1.2);
+        }
       }
 
       var activeId = state.hoverId || state.selectedId;
@@ -794,32 +844,43 @@ def _network_canvas_js(
         screenPos[nd.id] = worldToScreen(nd._x, nd._y, sz.w, sz.h);
       }
 
-      // Layer 1: Discrepancy concentration heat halos
+      var breathe = prefersReducedMotion ? 0 : Math.sin(animPhase * 1.45);
+
+      // Layer 1: Luminous crimson discrepancy heat nebulae
       for (var h = 0; h < nodes.length; h++) {
         var hn = nodes[h];
         if (!state.visibleSet[hn.id] || hn.kind === 'article') continue;
         var conc = hn.concentration_index || 0;
         if ((hn.finding_count || 0) < 1 || conc < 35) continue;
         var hp = screenPos[hn.id];
-        var hRad = (24 + conc * 0.68) * Math.sqrt(Math.max(0.7, state.zoom));
+        var pulse = 1.0 + breathe * (activeId ? 0.015 : 0.055);
+        var hRad = (34 + conc * 0.92) * Math.sqrt(Math.max(0.7, state.zoom)) * pulse;
         var dim = activeId && activeId !== hn.id && !activeNb[hn.id];
-        var alpha = (dim ? 0.05 : 0.14 + Math.min(0.14, (conc - 35) / 260));
-        var grad = ctx.createRadialGradient(hp.x, hp.y, 4, hp.x, hp.y, hRad);
-        grad.addColorStop(0, 'rgba(150, 27, 20, ' + alpha.toFixed(3) + ')');
-        grad.addColorStop(0.55, 'rgba(150, 27, 20, ' + (alpha * 0.42).toFixed(3) + ')');
-        grad.addColorStop(1, 'rgba(150, 27, 20, 0)');
+        var alpha = dim ? 0.04 : (0.17 + Math.min(0.18, (conc - 35) / 180));
+        var grad = ctx.createRadialGradient(hp.x, hp.y, 2, hp.x, hp.y, hRad);
+        grad.addColorStop(0, 'rgba(239, 68, 68, ' + alpha.toFixed(3) + ')');
+        grad.addColorStop(0.45, 'rgba(220, 38, 38, ' + (alpha * 0.45).toFixed(3) + ')');
+        grad.addColorStop(1, 'rgba(153, 27, 27, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.arc(hp.x, hp.y, hRad, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Layer 2: Edges
+      // Layer 2: Curved luminous Bezier edges
+      var curveControls = {};
       for (var eIdx = 0; eIdx < edges.length; eIdx++) {
         var ed = edges[eIdx];
         if (!state.visibleSet[ed.source] || !state.visibleSet[ed.target]) continue;
         var p1 = screenPos[ed.source];
         var p2 = screenPos[ed.target];
+        var dx = p2.x - p1.x;
+        var dy = p2.y - p1.y;
+        var curv = edgeCurves[eIdx] || 0.08;
+        var cpx = (p1.x + p2.x) * 0.5 - dy * curv;
+        var cpy = (p1.y + p2.y) * 0.5 + dx * curv;
+        curveControls[eIdx] = { x: cpx, y: cpy };
+
         var srcN = nodeMap[ed.source];
         var isLit = !activeId || ed.source === activeId || ed.target === activeId;
         ctx.save();
@@ -831,23 +892,52 @@ def _network_canvas_js(
           ctx.setLineDash([]);
         }
         if (activeId && !isLit) {
-          ctx.strokeStyle = 'rgba(87, 86, 79, 0.06)';
-          ctx.lineWidth = 0.8;
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.05)';
+          ctx.lineWidth = 0.7;
         } else if (activeId && isLit) {
-          ctx.strokeStyle = srcN.status === 'finding' ? 'rgba(150, 27, 20, 0.85)' : (srcN.status === 'clean' ? 'rgba(22, 91, 51, 0.85)' : 'rgba(180, 83, 9, 0.82)');
-          ctx.lineWidth = 1.8;
+          ctx.strokeStyle = srcN.status === 'finding'
+            ? 'rgba(248, 113, 113, 0.88)'
+            : (srcN.status === 'clean' ? 'rgba(52, 211, 153, 0.86)' : 'rgba(251, 191, 36, 0.78)');
+          ctx.lineWidth = 1.9;
         } else {
-          ctx.strokeStyle = srcN.status === 'finding' ? 'rgba(150, 27, 20, 0.34)' : (srcN.status === 'clean' ? 'rgba(22, 91, 51, 0.28)' : 'rgba(87, 86, 79, 0.22)');
-          ctx.lineWidth = srcN.status === 'finding' ? 1.25 : 0.95;
+          ctx.strokeStyle = srcN.status === 'finding'
+            ? 'rgba(248, 113, 113, 0.34)'
+            : (srcN.status === 'clean' ? 'rgba(52, 211, 153, 0.30)' : 'rgba(148, 184, 230, 0.16)');
+          ctx.lineWidth = srcN.status === 'finding' ? 1.25 : 0.85;
         }
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y);
-        ctx.lineTo(p2.x, p2.y);
+        ctx.quadraticCurveTo(cpx, cpy, p2.x, p2.y);
         ctx.stroke();
         ctx.restore();
       }
 
-      // Layer 3: Nodes
+      // Layer 2b: Subtle drifting signal sparks along finding edges
+      if (!prefersReducedMotion && !activeId) {
+        for (var sp = 0; sp < sparks.length; sp++) {
+          var sObj = sparks[sp];
+          var sed = edges[sObj.edgeIdx];
+          if (!sed || !state.visibleSet[sed.source] || !state.visibleSet[sed.target]) continue;
+          var sp1 = screenPos[sed.source];
+          var sp2 = screenPos[sed.target];
+          var scp = curveControls[sObj.edgeIdx];
+          if (!scp) continue;
+          var t = (sObj.offset + animPhase * sObj.speed) % 1.0;
+          var omt = 1.0 - t;
+          var sx = omt * omt * sp1.x + 2 * omt * t * scp.x + t * t * sp2.x;
+          var sy = omt * omt * sp1.y + 2 * omt * t * scp.y + t * t * sp2.y;
+          var sGrad = ctx.createRadialGradient(sx, sy, 0.2, sx, sy, 4.2);
+          sGrad.addColorStop(0, 'rgba(254, 202, 202, 0.92)');
+          sGrad.addColorStop(0.5, 'rgba(239, 68, 68, 0.45)');
+          sGrad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+          ctx.fillStyle = sGrad;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 4.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Layer 3: Glowing jewel-like nodes
       var labelQueue = [];
       for (var nIdx = 0; nIdx < nodes.length; nIdx++) {
         var n = nodes[nIdx];
@@ -856,69 +946,86 @@ def _network_canvas_js(
         var r = nodeRadius(n);
         var isSelf = (n.id === state.selectedId || n.id === state.hoverId);
         var isNb = activeId && (n.id === activeId || !!activeNb[n.id]);
-        var alphaN = (activeId && !isNb) ? 0.16 : 1.0;
+        var alphaN = (activeId && !isNb) ? 0.14 : 1.0;
 
         ctx.save();
         ctx.globalAlpha = alphaN;
         if (n.kind === 'article') {
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
           if (n.status === 'finding') {
-            ctx.fillStyle = '#961b14';
-            ctx.fill();
+            var fb = ctx.createRadialGradient(p.x, p.y, r * 0.2, p.x, p.y, r * 2.5);
+            fb.addColorStop(0, 'rgba(239, 68, 68, 0.55)');
+            fb.addColorStop(1, 'rgba(239, 68, 68, 0)');
+            ctx.fillStyle = fb;
+            ctx.beginPath(); ctx.arc(p.x, p.y, r * 2.5, 0, Math.PI * 2); ctx.fill();
+
+            ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+            ctx.fillStyle = '#dc2626'; ctx.fill();
             ctx.lineWidth = isSelf ? 2.4 : 1.3;
-            ctx.strokeStyle = isSelf ? '#141413' : '#5e100c';
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, Math.max(2, r - 2.6), 0, Math.PI * 2);
-            ctx.lineWidth = 1.1;
-            ctx.strokeStyle = 'rgba(250, 248, 243, 0.85)';
-            ctx.stroke();
+            ctx.strokeStyle = isSelf ? '#ffffff' : '#fca5a5'; ctx.stroke();
+
+            ctx.beginPath(); ctx.arc(p.x - r * 0.24, p.y - r * 0.24, r * 0.34, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(254, 226, 226, 0.92)'; ctx.fill();
           } else if (n.status === 'clean') {
-            ctx.fillStyle = '#165b33';
-            ctx.fill();
+            var cb = ctx.createRadialGradient(p.x, p.y, r * 0.2, p.x, p.y, r * 2.2);
+            cb.addColorStop(0, 'rgba(16, 185, 129, 0.42)');
+            cb.addColorStop(1, 'rgba(16, 185, 129, 0)');
+            ctx.fillStyle = cb;
+            ctx.beginPath(); ctx.arc(p.x, p.y, r * 2.2, 0, Math.PI * 2); ctx.fill();
+
+            ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+            ctx.fillStyle = '#059669'; ctx.fill();
             ctx.lineWidth = isSelf ? 2.4 : 1.2;
-            ctx.strokeStyle = isSelf ? '#141413' : '#0d3b21';
-            ctx.stroke();
+            ctx.strokeStyle = isSelf ? '#ffffff' : '#6ee7b7'; ctx.stroke();
+
+            ctx.beginPath(); ctx.arc(p.x - r * 0.22, p.y - r * 0.22, r * 0.3, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(209, 250, 229, 0.9)'; ctx.fill();
           } else {
-            ctx.fillStyle = '#fffaf0';
+            ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+            ctx.fillStyle = isSelf ? '#fde68a' : 'rgba(251, 191, 36, 0.88)';
             ctx.fill();
-            ctx.lineWidth = isSelf ? 2.4 : 1.6;
-            ctx.strokeStyle = isSelf ? '#141413' : '#b45309';
+            ctx.lineWidth = isSelf ? 2.2 : 1.0;
+            ctx.strokeStyle = isSelf ? '#ffffff' : 'rgba(254, 243, 199, 0.55)';
             ctx.stroke();
           }
         } else if (n.kind === 'researcher') {
           drawDiamond(p.x, p.y, r);
           if ((n.finding_count || 0) >= 1) {
-            ctx.fillStyle = (n.clean_count || 0) >= 1 ? '#f5ede0' : '#fbeae8';
-            ctx.strokeStyle = isSelf ? '#141413' : ((n.clean_count || 0) >= 1 ? '#b45309' : '#961b14');
+            ctx.fillStyle = (n.clean_count || 0) >= 1 ? 'rgba(245, 158, 11, 0.34)' : 'rgba(244, 63, 94, 0.30)';
+            ctx.strokeStyle = isSelf ? '#ffffff' : ((n.clean_count || 0) >= 1 ? '#fbbf24' : '#fda4af');
           } else if ((n.clean_count || 0) >= 1) {
-            ctx.fillStyle = '#eaf4ee';
-            ctx.strokeStyle = isSelf ? '#141413' : '#165b33';
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.28)';
+            ctx.strokeStyle = isSelf ? '#ffffff' : '#6ee7b7';
           } else {
-            ctx.fillStyle = '#f2efe6';
-            ctx.strokeStyle = isSelf ? '#141413' : '#57564f';
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.24)';
+            ctx.strokeStyle = isSelf ? '#ffffff' : '#7dd3fc';
           }
           ctx.fill();
           ctx.lineWidth = isSelf ? 2.4 : 1.5;
           ctx.stroke();
         } else {
+          if ((n.concentration_index || 0) >= 42) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, r * 1.65, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.34)';
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
           drawRoundedRect(p.x, p.y, r);
           if ((n.finding_count || 0) >= 1 && (n.clean_count || 0) === 0) {
-            ctx.fillStyle = '#f8dedb';
-            ctx.strokeStyle = isSelf ? '#141413' : '#961b14';
+            ctx.fillStyle = 'rgba(185, 28, 28, 0.42)';
+            ctx.strokeStyle = isSelf ? '#ffffff' : '#f87171';
           } else if ((n.finding_count || 0) >= 1 && (n.clean_count || 0) >= 1) {
-            ctx.fillStyle = '#f5ede0';
-            ctx.strokeStyle = isSelf ? '#141413' : '#b45309';
+            ctx.fillStyle = 'rgba(180, 83, 9, 0.42)';
+            ctx.strokeStyle = isSelf ? '#ffffff' : '#fbbf24';
           } else if ((n.clean_count || 0) >= 1) {
-            ctx.fillStyle = '#e6f2eb';
-            ctx.strokeStyle = isSelf ? '#141413' : '#165b33';
+            ctx.fillStyle = 'rgba(6, 95, 70, 0.42)';
+            ctx.strokeStyle = isSelf ? '#ffffff' : '#34d399';
           } else {
-            ctx.fillStyle = '#eef2f7';
-            ctx.strokeStyle = isSelf ? '#141413' : '#173b6c';
+            ctx.fillStyle = 'rgba(30, 58, 138, 0.44)';
+            ctx.strokeStyle = isSelf ? '#ffffff' : '#60a5fa';
           }
           ctx.fill();
-          ctx.lineWidth = isSelf ? 2.4 : 1.5;
+          ctx.lineWidth = isSelf ? 2.4 : 1.6;
           ctx.stroke();
         }
         ctx.restore();
@@ -929,34 +1036,70 @@ def _network_canvas_js(
         } else if (activeId && isNb) {
           showLbl = true;
         } else if (!activeId) {
-          if (n.kind !== 'article' && (n.concentration_index || 0) >= (CFG.compact ? 42.5 : 41.0)) {
+          if (n.kind !== 'article' && (n.concentration_index || 0) >= (CFG.compact ? 42.8 : 41.5)) {
             showLbl = true;
           } else if (state.zoom >= 1.55 && n.kind !== 'article') {
             showLbl = true;
-          } else if (state.zoom >= 2.05 && n.kind === 'article' && n.status !== 'queued') {
+          } else if (state.zoom >= 2.1 && n.kind === 'article' && n.status !== 'queued') {
             showLbl = true;
           }
         }
         if (showLbl) {
-          labelQueue.push({ n: n, p: p, r: r, prio: isSelf ? 3 : (n.concentration_index || 0) });
+          labelQueue.push({ n: n, p: p, r: r, prio: isSelf ? 999 : (n.concentration_index || 0) });
         }
       }
 
-      // Layer 4: Labels with subtle cream halo
+      // Layer 4: Crisp frosted dark-pill hub labels
       labelQueue.sort(function(a, b) { return a.prio - b.prio; });
       ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
       ctx.textAlign = 'center';
-      ctx.textBaseline = 'top';
+      ctx.textBaseline = 'middle';
       for (var l = 0; l < labelQueue.length; l++) {
         var it = labelQueue[l];
         var txt = it.n.short_label || it.n.label || it.n.id;
-        var ly = it.p.y + it.r + 4;
-        ctx.lineWidth = 3.2;
-        ctx.strokeStyle = 'rgba(250, 248, 243, 0.92)';
-        ctx.strokeText(txt, it.p.x, ly);
-        ctx.fillStyle = (it.n.id === state.selectedId || it.n.id === state.hoverId) ? '#141413' : '#2f2e2b';
-        ctx.fillText(txt, it.p.x, ly);
+        var tw = ctx.measureText(txt).width;
+        var padX = 6;
+        var ph = 18;
+        var pw = tw + padX * 2;
+        var px = it.p.x - pw * 0.5;
+        var py = it.p.y + it.r + 5;
+        var isFocus = (it.n.id === state.selectedId || it.n.id === state.hoverId);
+        drawPill(px, py, pw, ph, 4);
+        ctx.fillStyle = isFocus ? 'rgba(15, 23, 42, 0.96)' : 'rgba(7, 13, 25, 0.80)';
+        ctx.fill();
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = isFocus ? 'rgba(248, 113, 113, 0.85)' : 'rgba(148, 163, 184, 0.24)';
+        ctx.stroke();
+        ctx.fillStyle = isFocus ? '#ffffff' : '#e2e8f0';
+        ctx.fillText(txt, it.p.x, py + ph * 0.5 + 0.5);
       }
+    }
+
+    function updateTooltip(nid, mx, my) {
+      if (!tooltipEl) return;
+      var n = nid ? nodeMap[nid] : null;
+      if (!n) {
+        tooltipEl.style.display = 'none';
+        return;
+      }
+      var sub = '';
+      if (n.kind === 'article') {
+        sub = n.status === 'finding'
+          ? ('Confirmed discrepancy · ' + (n.journal || n.track))
+          : (n.status === 'clean' ? ('Clean control · ' + (n.journal || n.track)) : ('Queued lead · priority ' + n.priority_score));
+      } else {
+        sub = (n.kind === 'institution' ? 'Institution' : 'Researcher')
+          + ' · ' + (n.finding_count || 0) + 'F / ' + (n.clean_count || 0) + 'C · ' + (n.queued_count || 0) + ' queued';
+      }
+      tooltipEl.innerHTML = '<div class="net-tooltip-title">' + esc(n.label) + '</div><div class="net-tooltip-sub">' + esc(sub) + '</div>';
+      tooltipEl.style.display = 'block';
+      var sz = getSize();
+      var tw = tooltipEl.offsetWidth || 210;
+      var th = tooltipEl.offsetHeight || 48;
+      var left = Math.min(sz.w - tw - 10, Math.max(10, mx + 14));
+      var top = (my - th - 12 > 10) ? (my - th - 12) : Math.min(sz.h - th - 10, my + 16);
+      tooltipEl.style.left = left + 'px';
+      tooltipEl.style.top = top + 'px';
     }
 
     function renderInspector(nid) {
@@ -1051,10 +1194,9 @@ def _network_canvas_js(
       state.selectedId = nid;
       if (updateZoom !== false) {
         var sz = getSize();
-        var base = Math.min(sz.w * 0.44, sz.h * 0.43);
         state.zoom = Math.max(state.zoom, CFG.compact ? 1.75 : 2.0);
-        state.panX = -n._x * base * state.zoom;
-        state.panY = -n._y * base * state.zoom;
+        state.panX = -n._x * sz.w * 0.46 * state.zoom;
+        state.panY = -n._y * sz.h * 0.44 * state.zoom;
       }
       renderInspector(nid);
       draw();
@@ -1142,11 +1284,20 @@ def _network_canvas_js(
         return;
       }
       var hit = hitTest(pt.x, pt.y);
+      updateTooltip(hit, pt.x, pt.y);
       if (hit !== state.hoverId) {
         state.hoverId = hit;
         canvas.style.cursor = hit ? 'pointer' : 'grab';
         draw();
       }
+    });
+
+    canvas.addEventListener('pointerleave', function() {
+      if (state.hoverId) {
+        state.hoverId = null;
+        draw();
+      }
+      updateTooltip(null, 0, 0);
     });
 
     canvas.addEventListener('pointerup', function(ev) {
@@ -1174,9 +1325,8 @@ def _network_canvas_js(
       var nextZoom = Math.max(0.55, Math.min(5.0, state.zoom * factor));
       var wBefore = screenToWorld(pt.x, pt.y, sz.w, sz.h);
       state.zoom = nextZoom;
-      var base = Math.min(sz.w * 0.44, sz.h * 0.43);
-      state.panX = pt.x - sz.w * 0.5 - wBefore.x * base * state.zoom;
-      state.panY = pt.y - sz.h * 0.5 - wBefore.y * base * state.zoom;
+      state.panX = pt.x - sz.w * 0.5 - wBefore.x * sz.w * 0.46 * state.zoom;
+      state.panY = pt.y - sz.h * 0.5 - wBefore.y * sz.h * 0.44 * state.zoom;
       draw();
     }, { passive: false });
 
@@ -1210,6 +1360,17 @@ def _network_canvas_js(
     window.addEventListener('resize', draw);
     bindInspectorFocusButtons();
     rebuildVisible();
+
+    if (!prefersReducedMotion && window.requestAnimationFrame) {
+      function tick(now) {
+        if (!document.hidden) {
+          animPhase = ((now - animStart) * 0.001);
+          draw();
+        }
+        window.requestAnimationFrame(tick);
+      }
+      window.requestAnimationFrame(tick);
+    }
   }
 
   if (CFG.dataScriptId) {
@@ -1718,7 +1879,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         '<link rel="alternate" type="text/plain" href="join.txt" title="Agent operational runbook">\n'
         + _social_meta_html(
             title="Academic Audit | Machine-Verified Audits of Academia",
-            description="Open-access papers and historical law reviews checked against public XML, trial registries, and raw data. Point a coding agent at the queue or check your own draft.",
+            description="Auditing published academic research for statistical errors, plagiarism, undisclosed conflicts of interest, and trial registry mismatches, with formal author rebuttals published alongside every record.",
             page_url=f"{PAGES_BASE_URL}/",
             image_url=f"{PAGES_BASE_URL}/assets/og-main.png?v={SOCIAL_CARD_VER}",
             image_alt="Academic Audit live verified audit statistics and spare coding-agent call to action",
@@ -1742,13 +1903,14 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         inspector_id="home-network-inspector",
         prefix="",
         compact=True,
-        data_fetch_url="data/network_graph.json",
+        data_script_id="home-network-graph-data",
     )
+    net_embedded_json = net_graph_json_str.replace("</", "<\\/")
 
     index_body = f"""<section class="lead-grid">
   <div>
     <h1>Machine-Verified Audits of Academia</h1>
-    <p class="lead-copy">We re-run the math in open-access papers against public XML, trial registries, raw datasets, and archival PDFs. Each finished record carries an RFC 3161 timestamp under CC0-1.0. Audits record numbers and source text, never motive.</p>
+    <p class="lead-copy">We audit published academic research to bring honesty and transparency back to one of modern society's most important institutions using modern automated tools. Checks cover published statistics, raw data, trial registries, plagiarism, and undisclosed conflicts of interest against public source records. Every audit carries an RFC 3161 timestamp under CC0-1.0, and authors can submit a formal rebuttal published alongside the original record.</p>
     <table class="ledger-summary" aria-label="Archive summary counts">
       <tbody>
         <tr><td>Completed verified audits</td><td class="sum-val">{total_n}</td></tr>
@@ -1784,6 +1946,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   <div class="network-workspace is-compact">
     <div class="network-stage">
       <canvas id="home-network-canvas" aria-label="Interactive network map of articles, researchers, and institutions"></canvas>
+      <div id="home-network-canvas-tooltip" class="net-tooltip" role="tooltip"></div>
       <div class="net-toolbar">
         <button type="button" id="home-network-canvas-zin" title="Zoom in">+</button>
         <button type="button" id="home-network-canvas-zout" title="Zoom out">-</button>
@@ -1905,6 +2068,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   applyQueue();
 }})();
 </script>
+<script id="home-network-graph-data" type="application/json">{net_embedded_json}</script>
 {home_net_js}
 """
     (docs_dir / "index.html").write_text(
@@ -2441,7 +2605,6 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             f"</tr>"
         )
 
-    net_embedded_json = net_graph_json_str.replace("</", "<\\/")
     full_net_js = _network_canvas_js(
         canvas_id="full-network-canvas",
         inspector_id="full-network-inspector",
@@ -2483,6 +2646,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 <div class="network-workspace">
   <div class="network-stage">
     <canvas id="full-network-canvas" aria-label="Full interactive network map of articles, researchers, and institutions"></canvas>
+    <div id="full-network-canvas-tooltip" class="net-tooltip" role="tooltip"></div>
     <div class="net-toolbar">
       <button type="button" id="full-network-canvas-zin" title="Zoom in">Zoom in</button>
       <button type="button" id="full-network-canvas-zout" title="Zoom out">Zoom out</button>

@@ -227,7 +227,7 @@ def _layout_subgraph(
         theta = angle_hint
         for step in range(420):
             cx = r * math.cos(theta)
-            cy = r * math.sin(theta) * 0.78
+            cy = r * math.sin(theta) * 0.64
             ok = True
             for px, py, pr in placed_circles:
                 dx = cx - px
@@ -242,7 +242,7 @@ def _layout_subgraph(
             theta += 0.31
             r += 0.022 + 0.002 * (step % 5)
         cx = r * math.cos(theta)
-        cy = r * math.sin(theta) * 0.78
+        cy = r * math.sin(theta) * 0.64
         placed_circles.append((cx, cy, radius))
         return cx, cy
 
@@ -379,8 +379,8 @@ def _layout_subgraph(
 
     for n in nodes:
         nid = n["id"]
-        n["x"] = round(max(-0.92, min(0.92, ((pos_x[nid] - mid_x) / half_x) * 0.90)), 4)
-        n["y"] = round(max(-0.92, min(0.92, ((pos_y[nid] - mid_y) / half_y) * 0.90)), 4)
+        n["x"] = round(max(-0.94, min(0.94, ((pos_x[nid] - mid_x) / half_x) * 0.92)), 4)
+        n["y"] = round(max(-0.88, min(0.88, ((pos_y[nid] - mid_y) / half_y) * 0.85)), 4)
 
     for cl in clusters:
         cid = cl["cluster_id"]
