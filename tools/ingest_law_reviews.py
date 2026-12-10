@@ -441,12 +441,31 @@ def _build_work_record(
     }
 
 
+def _serialize_works_json(payload: dict[str, Any]) -> str:
+    """Serialize works catalog as valid JSON with one compact work object per line."""
+    header = (
+        "{\n"
+        f'  "schema": {json.dumps(payload.get("schema", "academic-audit-works.v1"), ensure_ascii=False)},\n'
+        f'  "generated_at_utc": {json.dumps(payload.get("generated_at_utc", ""), ensure_ascii=False)},\n'
+        '  "works": [\n'
+    )
+    works = list(payload.get("works") or [])
+    if not works:
+        return header + "  ]\n}\n"
+    lines = [
+        "    " + json.dumps(w, ensure_ascii=False, separators=(",", ":"))
+        for w in works
+    ]
+    return header + ",\n".join(lines) + "\n  ]\n}\n"
+
+
 def ingest_law_reviews(
     root: Path,
     affiliation: str = "all",
     role: str = "all",
     max_per_author: int = 2,
     dry_run: bool = False,
+    skip_backfill: bool = False,
 ) -> list[dict[str, Any]]:
     roster_path = root / "catalog" / "law_review_authors.json"
     roster_data = json.loads(roster_path.read_text(encoding="utf-8"))
@@ -623,7 +642,7 @@ def ingest_law_reviews(
         return author_works
 
     ingested: list[dict[str, Any]] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
         for batch in ex.map(_resolve_author, gathered):
             ingested.extend(batch)
 
@@ -696,9 +715,9 @@ def ingest_law_reviews(
             return w, "", ""
 
         backfilled = 0
-        if backfill_targets:
+        if backfill_targets and not skip_backfill:
             print(f"Probing archival OA PDF backfill for {len(backfill_targets)} unaudited law-reviews DOIs...", flush=True)
-            with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
                 for w, oa_u, orig_u in ex.map(_try_backfill, backfill_targets):
                     if oa_u:
                         w["oa_pdf_url"] = oa_u
@@ -716,7 +735,7 @@ def ingest_law_reviews(
             "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "works": merged_all,
         }
-        works_path.write_text(json.dumps(out_obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        works_path.write_text(_serialize_works_json(out_obj), encoding="utf-8", newline="\n")
         total_lawr = sum(1 for w in merged_all if w.get("track") == "law-reviews")
         total_lawr_pdf = sum(1 for w in merged_all if w.get("track") == "law-reviews" and w.get("oa_pdf_url"))
         print(
@@ -740,6 +759,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-per-author", type=int, default=2)
     parser.add_argument("--wayback-faculty-harvest", action="store_true", help="Harvest PDF-verified pre-2016 US law school faculty scholarship via Wayback CDX")
     parser.add_argument("--wayback-target", type=int, default=300, help="Target number of Wayback CDX US law faculty PDFs to append")
+    parser.add_argument("--skip-backfill", action="store_true", help="Skip re-probing existing unaudited law-reviews DOIs for archival PDFs")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
     if args.wayback_faculty_harvest:
@@ -756,6 +776,7 @@ def main(argv: list[str] | None = None) -> int:
         role=args.role,
         max_per_author=args.max_per_author,
         dry_run=args.dry_run,
+        skip_backfill=args.skip_backfill,
     )
     return 0
 

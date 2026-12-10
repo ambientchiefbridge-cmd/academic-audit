@@ -331,6 +331,24 @@ def _fetch_track_records(
     return track, records
 
 
+def _serialize_works_json(payload: dict[str, Any]) -> str:
+    """Serialize works catalog as valid JSON with one compact work object per line."""
+    header = (
+        "{\n"
+        f'  "schema": {json.dumps(payload.get("schema", "academic-audit-works.v1"), ensure_ascii=False)},\n'
+        f'  "generated_at_utc": {json.dumps(payload.get("generated_at_utc", ""), ensure_ascii=False)},\n'
+        '  "works": [\n'
+    )
+    works = list(payload.get("works") or [])
+    if not works:
+        return header + "  ]\n}\n"
+    lines = [
+        "    " + json.dumps(w, ensure_ascii=False, separators=(",", ":"))
+        for w in works
+    ]
+    return header + ",\n".join(lines) + "\n  ]\n}\n"
+
+
 def _trim_round_robin_to_budget(
     preserved_works: list[dict[str, Any]],
     new_works: list[dict[str, Any]],
@@ -343,7 +361,7 @@ def _trim_round_robin_to_budget(
             "generated_at_utc": "2026-01-01T00:00:00Z",
             "works": preserved_works + cand,
         }
-        return len((json.dumps(payload, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
+        return len(_serialize_works_json(payload).encode("utf-8"))
 
     if max_catalog_bytes <= 0 or _size_of(new_works) <= max_catalog_bytes:
         return new_works
@@ -558,7 +576,7 @@ def ingest_cohort(
             "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "works": works,
         }
-        works_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        works_path.write_text(_serialize_works_json(payload), encoding="utf-8", newline="\n")
 
     orcid_works = sum(1 for w in new_epmc_works if any(a.get("orcid") for a in (w.get("authors") or [])))
     funded_works = sum(1 for w in new_epmc_works if w.get("funders"))
