@@ -403,6 +403,8 @@ class TestEvidenceGuideCapabilities(unittest.TestCase):
             self.assertTrue(ok, f"Expected bundle to pass, got errors: {errs}")
             rendered_html = (tmp_root / "docs" / "audits" / "clin-pmc9999001" / "index.html").read_text(encoding="utf-8")
             self.assertIn('class="scope-strip"', rendered_html)
+            self.assertIn("Examined:", rendered_html)
+            self.assertNotIn("Not in scope:", rendered_html)
             self.assertIn('class="version-strip"', rendered_html)
             self.assertIn("Audit Map", rendered_html)
             self.assertIn(good_sha[:12], rendered_html)
