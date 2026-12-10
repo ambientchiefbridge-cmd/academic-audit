@@ -201,12 +201,14 @@ def _search_europe_pmc_paginated(
     max_results: int,
     sort: str = "",
     result_type: str = "core",
+    existing_pmcids: frozenset[str] = frozenset(),
 ) -> list[dict[str, Any]]:
     collected: list[dict[str, Any]] = []
+    local_seen: set[str] = set()
     cursor = "*"
     page_cap = 250 if result_type == "core" else 1000
     page_size = min(page_cap, max(50, max_results))
-    max_pages = max(1, (max_results + page_size - 1) // page_size + 2)
+    max_pages = min(10, max(2, (max_results + page_size - 1) // page_size + 4))
 
     for _ in range(max_pages):
         if len(collected) >= max_results:
@@ -226,7 +228,13 @@ def _search_europe_pmc_paginated(
         batch = list((data.get("resultList") or {}).get("result") or [])
         if not batch:
             break
-        collected.extend(batch)
+        for rec in batch:
+            pmc = str(rec.get("pmcid") or "").strip().upper()
+            if pmc and (pmc in existing_pmcids or pmc in local_seen):
+                continue
+            if pmc:
+                local_seen.add(pmc)
+            collected.append(rec)
         next_cursor = str(data.get("nextCursorMark") or "").strip()
         if not next_cursor or next_cursor == cursor:
             break
@@ -285,26 +293,84 @@ def _extract_openalex_enrichment(oa: dict[str, Any], max_authors: int = 25) -> d
     }
 
 
-def _fetch_track_records(track: dict[str, Any], limit_per_track: int) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+def _fetch_track_records(
+    track: dict[str, Any],
+    limit_per_track: int,
+    existing_pmcids: frozenset[str] = frozenset(),
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     tid = track["id"]
     subqueries = [str(q).strip() for q in (track.get("epmc_subqueries") or []) if str(q).strip()]
     if not subqueries:
         subqueries = [str(track["epmc_query"]).strip()]
 
-    n_sub = len(subqueries)
+    # Query newest orthogonal subqueries first so incremental waves hit fresh pages immediately.
+    ordered_subqueries = list(reversed(subqueries))
+    n_sub = len(ordered_subqueries)
     base_quota = max(50, (limit_per_track + n_sub - 1) // n_sub)
     records: list[dict[str, Any]] = []
-    for idx, sq in enumerate(subqueries):
-        sort_val = "CITED desc" if idx == 0 else ""
-        # Over-fetch ~1.9x per subquery so strict lead/senior US academic filtering + cross-track dedup still meets quota.
-        fetch_n = min(1500, max(150, int(base_quota * 1.9)))
+    track_seen = set(existing_pmcids)
+    for idx, sq in enumerate(ordered_subqueries):
+        sort_val = "CITED desc" if idx in (0, 1) else ""
+        fetch_n = min(1250, max(150, int(base_quota * 1.9)))
         try:
-            batch = _search_europe_pmc_paginated(sq, max_results=fetch_n, sort=sort_val, result_type="core")
-            print(f"  [{tid:16s}] subquery {idx + 1}/{n_sub} (sort={sort_val or 'default'}): fetched {len(batch)} core rows", flush=True)
+            batch = _search_europe_pmc_paginated(
+                sq,
+                max_results=fetch_n,
+                sort=sort_val,
+                result_type="core",
+                existing_pmcids=frozenset(track_seen),
+            )
+            for r in batch:
+                pmc = str(r.get("pmcid") or "").strip().upper()
+                if pmc:
+                    track_seen.add(pmc)
+            print(f"  [{tid:16s}] subquery {idx + 1}/{n_sub} (sort={sort_val or 'default'}): fetched {len(batch)} unseen core rows", flush=True)
             records.extend(batch)
         except Exception as exc:
             print(f"  [{tid:16s}] subquery {idx + 1}/{n_sub} failed: {exc}", flush=True)
     return track, records
+
+
+def _trim_round_robin_to_budget(
+    preserved_works: list[dict[str, Any]],
+    new_works: list[dict[str, Any]],
+    max_catalog_bytes: int,
+) -> list[dict[str, Any]]:
+    """Trim newly appended works evenly across tracks only if total serialized JSON exceeds max_catalog_bytes."""
+    def _size_of(cand: list[dict[str, Any]]) -> int:
+        payload = {
+            "schema": "academic-audit-works.v1",
+            "generated_at_utc": "2026-01-01T00:00:00Z",
+            "works": preserved_works + cand,
+        }
+        return len((json.dumps(payload, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
+
+    if max_catalog_bytes <= 0 or _size_of(new_works) <= max_catalog_bytes:
+        return new_works
+
+    by_track: dict[str, list[dict[str, Any]]] = {}
+    for w in new_works:
+        by_track.setdefault(str(w.get("track") or ""), []).append(w)
+    # Keep highest-scoring works first per track
+    for t in by_track:
+        by_track[t].sort(key=lambda w: (-int(w.get("score", 0)), w["id"]))
+
+    lo, hi = 0, max((len(v) for v in by_track.values()), default=0)
+    best_k = 0
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        cand = [w for t in sorted(by_track) for w in by_track[t][:mid]]
+        if _size_of(cand) <= max_catalog_bytes:
+            best_k = mid
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    trimmed = [w for t in sorted(by_track) for w in by_track[t][:best_k]]
+    print(
+        f"Trimmed newly appended works evenly to {best_k}/track ({len(trimmed)} total new works) to stay within {max_catalog_bytes:,} bytes.",
+        flush=True,
+    )
+    return trimmed
 
 
 def ingest_cohort(
@@ -314,6 +380,7 @@ def ingest_cohort(
     dry_run: bool = False,
     skip_openalex: bool = False,
     allow_global: bool = False,
+    max_catalog_bytes: int = 48_000_000,
 ) -> list[dict[str, Any]]:
     tracks_data = json.loads((root / "catalog" / "tracks.json").read_text(encoding="utf-8"))
     tracks = [t for t in (tracks_data.get("tracks") or []) if str(t.get("epmc_query") or "").strip()]
@@ -326,9 +393,12 @@ def ingest_cohort(
     seen_ids: set[str] = {str(w.get("id") or "") for w in preserved_works if w.get("id")}
     seen_pmcids: set[str] = {str(w.get("pmcid") or "").strip().upper() for w in preserved_works if w.get("pmcid")}
     seen_dois: set[str] = {normalize_doi(str(w.get("doi") or "")) for w in preserved_works if w.get("doi")}
+    frozen_existing_pmcids = frozenset(seen_pmcids)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=min(6, max(1, len(tracks)))) as ex:
-        track_batches = list(ex.map(lambda tr: _fetch_track_records(tr, limit_per_track), tracks))
+        track_batches = list(
+            ex.map(lambda tr: _fetch_track_records(tr, limit_per_track, frozen_existing_pmcids), tracks)
+        )
 
     raw_candidates: list[tuple[dict[str, Any], dict[str, Any], dict[str, Any]]] = []
     for track, results in track_batches:
@@ -478,6 +548,8 @@ def ingest_cohort(
             new_epmc_works = [w for w in ex.map(_enrich_one, raw_candidates) if w is not None]
 
     new_epmc_works.sort(key=lambda w: (w["track"], -int(w.get("score", 0)), w["id"]))
+    if max_catalog_bytes > 0:
+        new_epmc_works = _trim_round_robin_to_budget(preserved_works, new_epmc_works, max_catalog_bytes)
     works = preserved_works + new_epmc_works
 
     if not dry_run:
@@ -505,6 +577,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--enrich-jats", action="store_true", help="Also download JATS XML to extract editors/NCTs")
     parser.add_argument("--skip-openalex", action="store_true", help="Use fast Europe PMC core metadata without OpenAlex per-DOI lookups")
     parser.add_argument("--allow-global", action="store_true", help="Allow non-US lead/senior authors instead of enforcing US academic authorship")
+    parser.add_argument("--max-catalog-bytes", type=int, default=48_000_000, help="Hard byte ceiling for catalog/works.json (0 disables trimming)")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
 
@@ -515,6 +588,7 @@ def main(argv: list[str] | None = None) -> int:
         dry_run=args.dry_run,
         skip_openalex=args.skip_openalex,
         allow_global=args.allow_global,
+        max_catalog_bytes=args.max_catalog_bytes,
     )
     return 0
 

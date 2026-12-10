@@ -738,8 +738,18 @@ def main(argv: list[str] | None = None) -> int:
         choices=["all", "federal_district_judge", "state_lower_judge", "lower_judges", "all_judges", "sitting_judge", "politician", "professor"],
     )
     parser.add_argument("--max-per-author", type=int, default=2)
+    parser.add_argument("--wayback-faculty-harvest", action="store_true", help="Harvest PDF-verified pre-2016 US law school faculty scholarship via Wayback CDX")
+    parser.add_argument("--wayback-target", type=int, default=300, help="Target number of Wayback CDX US law faculty PDFs to append")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
+    if args.wayback_faculty_harvest:
+        from wayback_law_harvest import harvest_wayback_us_law_faculty  # noqa: E402
+        harvest_wayback_us_law_faculty(
+            root=Path(args.root),
+            target_count=args.wayback_target,
+            dry_run=args.dry_run,
+        )
+        return 0
     ingest_law_reviews(
         root=Path(args.root),
         affiliation=args.affiliation,
