@@ -1,0 +1,377 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc4921029",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This audit found five percentage and count arithmetic errors across the Abstract, Results text, and Table 1 of this 2016 Trials survey of 168 journals.\nIn Results, 27/106 journals referencing ICMJE trial registration is printed as 35% instead of 25%, and in Table 1 and Results, 46/62 journals linking to the CONSORT website in 2007 is printed as 58% instead of 74%.\nTable 1 also prints 9/36 as 17% (exact 25%) and 23/72 as 40% (exact 32%) for 2003, while the Abstract prints raw counts 38 and 39 as 38% and 39% instead of 36% and 37%.\nTwo control checks on the paper's relative risk contingency tables (RR 1.72 and RR 3.55) and all 24 DOI citations reproduced cleanly.",
+  "work_meta": {
+    "title": "Update on the endorsement of CONSORT by high impact factor journals: a survey of journal \"Instructions to Authors\" in 2014.",
+    "doi": "10.1186/s13063-016-1408-z",
+    "pmcid": "PMC4921029",
+    "pub_year": 2016,
+    "journal_name": "Trials",
+    "journal_issn": "1745-6215",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "authors": [
+      {
+        "name": "Larissa Shamseer",
+        "orcid": "0000-0003-3690-3378"
+      },
+      {
+        "name": "Sally Hopewell",
+        "orcid": "0000-0002-6881-6984"
+      },
+      {
+        "name": "Douglas G Altman",
+        "orcid": null
+      },
+      {
+        "name": "David Moher",
+        "orcid": "0000-0003-2434-4206"
+      },
+      {
+        "name": "Kenneth F Schulz",
+        "orcid": null
+      }
+    ],
+    "institutions": [
+      {
+        "name": "UNC School of Medicine",
+        "ror": null
+      }
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": "2016-02-26",
+      "accepted_date": "2016-05-04",
+      "published_date": "2016-06-24",
+      "turnaround_days": 68
+    }
+  },
+  "checks": [
+    {
+      "id": "c1_trial_reg_icmje_pct_impossibility",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc4921029",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[3]/p[2]",
+        "verbatim_quote": "Furthermore, 27/106 journals (35 %) referred only to the ICMJE statement about trial registration",
+        "anchored_numbers": [
+          "27",
+          "106",
+          "35"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            27,
+            79
+          ]
+        ],
+        "reported_row_totals": [
+          106
+        ],
+        "reported_percentages": [
+          {
+            "count": 27,
+            "denominator": 106,
+            "reported_pct": 35,
+            "decimals": 0
+          }
+        ]
+      },
+      "counterfactual_summary": "In Results (ICMJE and trial registration, paragraph 2), the explicit fraction 27/106 equals 25.47% (rounding to 25%, as printed in Table 1 row 26), not 35%. Dividing 27 by the 78 journals requiring registration from the preceding sentence yields 34.62% (35%), indicating a denominator substitution.",
+      "falsification_checks": {
+        "table_footnotes_checked": "Table 1 Footnote 1 states 'Bolded rows are the denominator for the numbers immediately following', and Table 1 row 26 prints 'ICMJE (only): 27 (25 %)' under Trial registration N = 106, with all six registry rows summing exactly to 106 (27 + 9 + 12 + 41 + 3 + 14 = 106).",
+        "missing_data_footnote_quote": "No missing-data footnote applies to the 2014 trial-registration breakdown; the sentence itself writes the explicit denominator '27/106 journals (35 %)'."
+      }
+    },
+    {
+      "id": "c2_tbl1_2007_web_address_pct_impossibility",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc4921029",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab1']//tbody/tr[7]",
+        "verbatim_quote": "Web address 84 (79 %) 46 b (58 %) 15 + 1 c (44 %)",
+        "anchored_numbers": [
+          "46",
+          "58"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            46,
+            16
+          ]
+        ],
+        "reported_row_totals": [
+          62
+        ],
+        "reported_percentages": [
+          {
+            "count": 46,
+            "denominator": 62,
+            "reported_pct": 58,
+            "decimals": 0
+          }
+        ]
+      },
+      "counterfactual_summary": "In Table 1 row 7 (2007 column, repeated verbatim in Results sec 3.1 paragraph 3), 46 of 62 CONSORT-endorsing journals equals 74.19% (rounding to 74%), not 58% (16.19 percentage points too low). Upstream PMC2359733 (Hopewell et al., Trials 2008) printed 'Web address 46 *' without a percentage, proving 58% was newly miscomputed in PMC4921029.",
+      "falsification_checks": {
+        "table_footnotes_checked": "Table 1 Footnote 1 defines the bolded CONSORT Statement row (2007 count 62) as the denominator; Footnote b states 'Web address was misspelled (n = 2)', and even excluding those 2 gives 44/62 = 70.97%, still incompatible with 58%.",
+        "missing_data_footnote_quote": "No missing-data denominator adjustment is stated in Table 1 or in upstream Hopewell et al. 2008 (PMC2359733 Table 1), which reports N = 165, CONSORT Statement 62 (38%), and Web address 46 * with no percentage."
+      }
+    },
+    {
+      "id": "c3_tbl1_2003_1996_stmt_pct_impossibility",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc4921029",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab1']//tbody/tr[14]",
+        "verbatim_quote": "1996 Statement 2 (2 %) 6 d (10 %) 9 d (17 %)",
+        "anchored_numbers": [
+          "9",
+          "17"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            9,
+            27
+          ]
+        ],
+        "reported_row_totals": [
+          36
+        ],
+        "reported_percentages": [
+          {
+            "count": 9,
+            "denominator": 36,
+            "reported_pct": 17,
+            "decimals": 0
+          }
+        ]
+      },
+      "counterfactual_summary": "In Table 1 row 14 (2003 column), 9 of 36 CONSORT-endorsing journals citing the 1996 Statement equals exactly 25.00% (25%), not 17% (8.00 percentage points too low). Using the adjacent 2007 count of 6 over 36 gives 6/36 = 16.67% (17%).",
+      "falsification_checks": {
+        "table_footnotes_checked": "Table 1 Footnote 1 specifies the bolded 2003 CONSORT Statement total (36) as denominator, verified by adjacent 2003 rows (16/36 = 44%, 16/36 = 44%, 3/36 = 8%).",
+        "missing_data_footnote_quote": "Footnote d states 'Reference to an article citing the 1996 CONSORT Statement (n = 1)'; even subtracting that single journal leaves 8/36 = 22.22%, not 17%."
+      }
+    },
+    {
+      "id": "c4_tbl1_2003_icmje_web_pct_impossibility",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc4921029",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab1']//tbody/tr[17]",
+        "verbatim_quote": "Web address 117 (90 %) 48 (70 %) 23 (40 %)",
+        "anchored_numbers": [
+          "23",
+          "40"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            23,
+            49
+          ]
+        ],
+        "reported_row_totals": [
+          72
+        ],
+        "reported_percentages": [
+          {
+            "count": 23,
+            "denominator": 72,
+            "reported_pct": 40,
+            "decimals": 0
+          }
+        ]
+      },
+      "counterfactual_summary": "In Table 1 row 17 (2003 ICMJE column), 23 of 72 ICMJE-mentioning journals equals 31.94% (rounding to 32%), not 40% (8.06 percentage points too high), while every other row in the same 2003 ICMJE block divides cleanly by 72 (27/72 = 38%, 41/72 = 57%, 4/72 = 6%).",
+      "falsification_checks": {
+        "table_footnotes_checked": "Table 1 Footnote 1 states bolded rows are denominators (ICMJE 2003 count = 72); the three subsequent 2003 ICMJE rows sum to 27 + 41 + 4 = 72 and compute percentages against 72.",
+        "missing_data_footnote_quote": "No footnote declares missingness or an alternate denominator for 2003 ICMJE Web address (23)."
+      }
+    },
+    {
+      "id": "c5_abstract_checklist_flow_pct_impossibility",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc4921029",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/front/article-meta/abstract/sec[3]/p",
+        "verbatim_quote": "Forty-four endorsers (42 %) explicitly stated that authors “must” use CONSORT to prepare their trial manuscript, 38 % required an accompanying completed CONSORT checklist as a condition of submission, and 39 % explicitly requested the inclusion of a flow diagram with the submission.",
+        "anchored_numbers": [
+          "42",
+          "38",
+          "39"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            38,
+            68
+          ],
+          [
+            39,
+            67
+          ]
+        ],
+        "reported_row_totals": [
+          106,
+          106
+        ],
+        "reported_percentages": [
+          {
+            "count": 38,
+            "denominator": 106,
+            "reported_pct": 38,
+            "decimals": 0
+          },
+          {
+            "count": 39,
+            "denominator": 106,
+            "reported_pct": 39,
+            "decimals": 0
+          }
+        ]
+      },
+      "counterfactual_summary": "In the Abstract Results, 38 and 39 journals requiring a checklist and flow diagram out of 106 CONSORT endorsers equal 35.85% (36%) and 36.79% (37%), as printed in Table 1 rows 5 and 6; the Abstract prints the raw journal counts (n = 38 and n = 39) with percent signs as 38 % and 39 %.",
+      "falsification_checks": {
+        "table_footnotes_checked": "Results sec 3.1 paragraph 2 confirms raw counts 'submission of a completed checklist (n = 38) or a flow diagram (n = 39)', and Table 1 rows 5-6 print '38 (36 %)' and '39 (37 %)' under the bolded denominator N = 106.",
+        "missing_data_footnote_quote": "No missing-data exclusion applies to the 106 CONSORT-endorsing journals; dividing by N = 168 (23% and 23%) or N = 44 (86% and 89%) also fails to yield 38% or 39%."
+      }
+    },
+    {
+      "id": "c6_rr_icmje_consort_clean",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc4921029",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[3]/p[1]",
+        "verbatim_quote": "Journals that referred to CONSORT were more likely to refer to ICMJE in the “Instructions to Authors” (97/106, 92 %) than those journals not referring to CONSORT (33/62, 53 %) (relative risk 1.72, 95 % confidence interval [CI] 1.35 to 2.19).",
+        "anchored_numbers": [
+          "97",
+          "106",
+          "92",
+          "33",
+          "62",
+          "53"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            97,
+            9
+          ],
+          [
+            33,
+            29
+          ]
+        ],
+        "reported_row_totals": [
+          106,
+          62
+        ],
+        "reported_col_totals": [
+          130,
+          38
+        ],
+        "reported_percentages": [
+          {
+            "count": 97,
+            "denominator": 106,
+            "reported_pct": 92,
+            "decimals": 0
+          },
+          {
+            "count": 33,
+            "denominator": 62,
+            "reported_pct": 53,
+            "decimals": 0
+          }
+        ]
+      },
+      "counterfactual_summary": "The 2x2 contingency table linking CONSORT endorsement to ICMJE mentions (97/106 = 91.51% -> 92% vs 33/62 = 53.23% -> 53%, total N = 168) reproduces cleanly, and its Wald relative risk (1.7193, 95% CI 1.3518 to 2.1866) matches the published RR 1.72 (95% CI 1.35 to 2.19) to two decimals.",
+      "falsification_checks": {
+        "methods_quote": "We examined whether any mention of ICMJE and trial registration was associated with CONSORT endorsement (relative risk and 95 % confidence interval)."
+      }
+    },
+    {
+      "id": "c7_rr_trial_reg_consort_clean",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc4921029",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[3]/p[2]",
+        "verbatim_quote": "Journals mentioning CONSORT were more likely to mention trial registration (91/106, 86 %) than those not mentioning CONSORT (15/62, 24 %) (relative risk 3.55; 95 % CI 2.27 to 5.55).",
+        "anchored_numbers": [
+          "91",
+          "106",
+          "86",
+          "15",
+          "62",
+          "24"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            91,
+            15
+          ],
+          [
+            15,
+            47
+          ]
+        ],
+        "reported_row_totals": [
+          106,
+          62
+        ],
+        "reported_col_totals": [
+          106,
+          62
+        ],
+        "reported_percentages": [
+          {
+            "count": 91,
+            "denominator": 106,
+            "reported_pct": 86,
+            "decimals": 0
+          },
+          {
+            "count": 15,
+            "denominator": 62,
+            "reported_pct": 24,
+            "decimals": 0
+          }
+        ]
+      },
+      "counterfactual_summary": "The 2x2 contingency table linking CONSORT endorsement to trial-registration mentions (91/106 = 85.85% -> 86% vs 15/62 = 24.19% -> 24%, total N = 168) reproduces cleanly, and its Wald relative risk (3.5484, 95% CI 2.2686 to 5.5503) matches the published RR 3.55 (95% CI 2.27 to 5.55) to two decimals.",
+      "falsification_checks": {
+        "methods_quote": "We examined whether any mention of ICMJE and trial registration was associated with CONSORT endorsement (relative risk and 95 % confidence interval)."
+      }
+    }
+  ]
+}

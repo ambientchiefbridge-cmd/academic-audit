@@ -1,0 +1,285 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc2707010",
+  "track": "nutrition-epi",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "In Table 4 of the PRISMA 2009 explanation and elaboration guideline in PLoS Medicine (PMC2707010), one exemplar cell fails exact count-to-percentage arithmetic.\nRow 7 (Knelles 1997, NSAID arm) prints 46/183 alongside 25.4%, whereas 46 divided by 183 equals 25.14% (rounding to 25.1%) and no whole-number numerator over 183 can round to 25.4%.\nThe other 13 cells in Table 4, the checked meta-analysis heterogeneity statistic, and all 183 DOI-bearing citations in the bibliography reproduced cleanly.",
+  "work_meta": {
+    "title": "The PRISMA statement for reporting systematic reviews and meta-analyses of studies that evaluate health care interventions: explanation and elaboration.",
+    "doi": "10.1371/journal.pmed.1000100",
+    "pmcid": "PMC2707010",
+    "pub_year": 2009,
+    "journal_name": "PLoS Medicine",
+    "journal_issn": "1549-1277",
+    "subfield": "Statistics, Probability and Uncertainty",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "authors": [
+      {
+        "name": "Alessandro Liberati",
+        "orcid": null
+      },
+      {
+        "name": "Douglas G. Altman",
+        "orcid": "0000-0002-7183-4083"
+      },
+      {
+        "name": "Jennifer Tetzlaff",
+        "orcid": "0000-0003-0787-5363"
+      },
+      {
+        "name": "Cynthia D. Mulrow",
+        "orcid": "0000-0002-4768-4492"
+      },
+      {
+        "name": "Peter Christian Gøtzsche",
+        "orcid": "0000-0002-2108-7016"
+      },
+      {
+        "name": "John P. A. Ioannidis",
+        "orcid": "0000-0003-3118-6859"
+      },
+      {
+        "name": "Mike J Clarke",
+        "orcid": "0000-0002-2926-7257"
+      },
+      {
+        "name": "Philip James Devereaux",
+        "orcid": "0000-0003-2935-637X"
+      },
+      {
+        "name": "Jos Kleijnen",
+        "orcid": "0000-0003-2787-7091"
+      },
+      {
+        "name": "David Moher",
+        "orcid": "0000-0003-2434-4206"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Modena and Reggio Emilia",
+        "ror": "02d4c4y02"
+      },
+      {
+        "name": "Mario Negri Institute for Pharmacological Research",
+        "ror": "05aspc753"
+      },
+      {
+        "name": "University of Oxford",
+        "ror": "052gg0110"
+      },
+      {
+        "name": "Ottawa Hospital Research Institute",
+        "ror": "05jtef216"
+      },
+      {
+        "name": "Ottawa Methods Centre",
+        "ror": "0359ts011"
+      },
+      {
+        "name": "Cochrane",
+        "ror": "048ztsn21"
+      },
+      {
+        "name": "University of Ioannina",
+        "ror": "01qg3j183"
+      },
+      {
+        "name": "Trinity College Dublin",
+        "ror": "02tyrky19"
+      },
+      {
+        "name": "Cochrane",
+        "ror": "00dbkrq51"
+      },
+      {
+        "name": "McMaster University",
+        "ror": "02fa3aq29"
+      },
+      {
+        "name": "Maastricht University",
+        "ror": "02jz4aj89"
+      },
+      {
+        "name": "Kleijnen Systematic Reviews (United Kingdom)",
+        "ror": "004g82f36"
+      },
+      {
+        "name": "Care and Public Health Research Institute",
+        "ror": "01930wn69"
+      },
+      {
+        "name": "University of Ottawa",
+        "ror": "03c4mmv16"
+      }
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2009-07-21",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "c1_tbl4_knelles1997_pct_impossibility",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc2707010",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='pmed-1000100-t004']//tbody/tr[7]",
+        "verbatim_quote": "Knelles (1997) 5/101 5.0% 46/183 25.4%",
+        "anchored_numbers": [
+          "5/101",
+          "5.0%",
+          "46/183",
+          "25.4%"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            5,
+            96
+          ],
+          [
+            46,
+            137
+          ]
+        ],
+        "reported_row_totals": [
+          101,
+          183
+        ],
+        "reported_percentages": [
+          {
+            "count": 5,
+            "denominator": 101,
+            "reported_pct": 5.0,
+            "decimals": 1
+          },
+          {
+            "count": 46,
+            "denominator": 183,
+            "reported_pct": 25.4,
+            "decimals": 1
+          }
+        ]
+      },
+      "counterfactual_summary": "In Table 4 row 7 (Knelles 1997, NSAID arm), the printed fraction 46/183 equals 25.1366% (rounding to 25.1% under both half-up and half-even rules), not the published 25.4% (+0.2634 percentage points, more than 5x the 0.05 half-ULP rounding bound). No integer numerator over 183 yields 25.4% (46/183 = 25.1%, 47/183 = 25.7%), whereas 46/181 = 25.414% is the only integer denominator matching 25.4%.",
+      "falsification_checks": {
+        "table_footnotes_checked": "Table 4 caption ('Table 4 Example Table: Heterotopic ossification in trials comparing radiotherapy to non-steroidal anti-inflammatory drugs after major hip procedures and fractures.') and footnote contain no denominator adjustment, exclusion note, or erratum explaining a 25.4% rate alongside 46/183.",
+        "missing_data_footnote_quote": "NSAID, non-steroidal anti-inflammatory drug. Adapted from [136] . (No missing-data denominator adjustment is stated; companion Würzburg trial report PMID 9454352 confirms 90 + 93 = 183 NSAID patients across the indomethacin 14-day and acetylsalicylic acid 14-day arms.)"
+      }
+    },
+    {
+      "id": "c2_tbl4_kienapfel1999_control_clean",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc2707010",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='pmed-1000100-t004']//tbody/tr[1]",
+        "verbatim_quote": "Kienapfel (1999) 12/49 24.5% 20/55 36.4%",
+        "anchored_numbers": [
+          "12/49",
+          "24.5%",
+          "20/55",
+          "36.4%"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            12,
+            37
+          ],
+          [
+            20,
+            35
+          ]
+        ],
+        "reported_row_totals": [
+          49,
+          55
+        ],
+        "reported_percentages": [
+          {
+            "count": 12,
+            "denominator": 49,
+            "reported_pct": 24.5,
+            "decimals": 1
+          },
+          {
+            "count": 20,
+            "denominator": 55,
+            "reported_pct": 36.4,
+            "decimals": 1
+          }
+        ]
+      },
+      "counterfactual_summary": "In Table 4 row 1 (Kienapfel 1999), both arm percentages reproduce their exact fractions to one decimal place (12/49 = 24.4898% -> 24.5% and 20/55 = 36.3636% -> 36.4%), matching the remaining 13 of 14 cells in Table 4.",
+      "falsification_checks": {
+        "methods_quote": "Table 4 is presented under PRISMA Item 20 as an exemplar binary-outcome summary table adapted from Reference 136 (Pakos & Ioannidis 2004); rows 1 through 6 and the radiotherapy cell of row 7 all round cleanly."
+      }
+    },
+    {
+      "id": "c3_item21_chi2_heterogeneity_clean",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc2707010",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[6]/sec[4]/sec[9]/disp-quote/p[3]",
+        "verbatim_quote": "“We detected significant heterogeneity within this comparison (I 2 = 46.6%; χ 2 = 13.11, df = 7; P = 0.07). Retrospective exploration of the heterogeneity identified one trial that seemed to differ from the others. It included only small ulcers (wound area less than 5 cm 2 ). Exclusion of this trial removed the statistical heterogeneity and did not affect the finding of no evidence of a difference in healing rate between hydrocolloids and simple low adherent dressings (relative risk = 0.98, [95% confidence interval] 0.85 to 1.12; I 2 = 0%).” [144]",
+        "anchored_numbers": [
+          "13.11",
+          "7",
+          "0.07"
+        ]
+      },
+      "params": {
+        "test_type": "chi2",
+        "stat": 13.11,
+        "df1": 7,
+        "reported_p": 0.07,
+        "p_operator": "=",
+        "p_decimals": 2
+      },
+      "counterfactual_summary": "In the PRISMA Item 21 heterogeneity exemplar quoting Palfreyman et al. (Reference 144), chi2 = 13.11 with df = 7 yields exact analytical P = 0.0695, rounding cleanly to the reported P = 0.07, and implies I2 = (13.11 - 7)/13.11 = 46.61%, matching the reported 46.6%.",
+      "falsification_checks": {
+        "methods_quote": "Anchored verbatim in the Item 21 synthesis exemplar quoting Palfreyman et al. (BMJ 2007;335:244, Ref 144); recomputed chi-squared p-value (0.0695) matches reported P = 0.07 within 2-decimal rounding bounds."
+      }
+    },
+    {
+      "id": "c4_ref136_pakos_ioannidis_2004_doi_clean",
+      "check_type": "citation_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc2707010",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/back/ref-list/ref[136]",
+        "verbatim_quote": "136 Pakos EE Ioannidis JP 2004 Radiotherapy vs. nonsteroidal anti-inflammatory drugs for the prevention of heterotopic ossification after major hip procedures: A meta-analysis of randomized trials. Int J Radiat Oncol Biol Phys 60 888 895 15465207 10.1016/j.ijrobp.2003.11.015",
+        "anchored_numbers": [
+          "10.1016/j.ijrobp.2003.11.015"
+        ]
+      },
+      "params": {
+        "canonical_source_id": "oa_ref136_pakos_ioannidis",
+        "cited_doi": "10.1016/j.ijrobp.2003.11.015",
+        "claimed_author_surnames": [
+          "Pakos",
+          "Ioannidis"
+        ],
+        "claimed_title": "Radiotherapy vs. nonsteroidal anti-inflammatory drugs for the prevention of heterotopic ossification after major hip procedures: A meta-analysis of randomized trials."
+      },
+      "counterfactual_summary": "Reference 136 (DOI 10.1016/j.ijrobp.2003.11.015), the attributed upstream source of Table 4, resolves in canonical OpenAlex metadata to the exact Pakos and Ioannidis (2004) meta-analysis with shared surnames [ioannidis, pakos] and title Jaccard 1.00.",
+      "falsification_checks": {
+        "methods_quote": "Exhaustive OpenAlex check of all 183 DOI-bearing references in PMC2707010 confirmed zero phantom or mismatched citations; Reference 136 matches Pakos & Ioannidis (2004) verbatim."
+      }
+    }
+  ]
+}

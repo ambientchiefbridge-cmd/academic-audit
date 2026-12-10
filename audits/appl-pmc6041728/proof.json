@@ -1,0 +1,239 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc6041728",
+  "track": "applied-econ",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "We ran six deterministic checks on this BMJ clinical guide to Mendelian randomisation.\nThe cited ALDH2 subgroup counts, the Ference LDL-cholesterol odds ratio and 95% interval (0.46, 0.41 to 0.51), and four pinned OpenAlex DOI references all matched canonical records.\nAll 82 DOI-bearing references, all three descriptive tables, and the funding and competing-interest disclosures showed zero confirmed numerical or bibliographic anomalies.",
+  "work_meta": {
+    "title": "Reading Mendelian randomisation studies: a guide, glossary, and checklist for clinicians.",
+    "doi": "10.1136/bmj.k601",
+    "pmcid": "PMC6041728",
+    "pub_year": 2018,
+    "journal_name": "BMJ",
+    "journal_issn": "1756-1833",
+    "subfield": "Genetics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "authors": [
+      {
+        "name": "Neil M Davies",
+        "orcid": "0000-0002-2460-0508"
+      },
+      {
+        "name": "Michael Vaclav Holmes",
+        "orcid": "0000-0001-6617-0879"
+      },
+      {
+        "name": "George Davey Smith",
+        "orcid": "0000-0002-1407-8314"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Bristol",
+        "ror": "0524sp257"
+      },
+      {
+        "name": "MRC Integrative Epidemiology Unit",
+        "ror": "030qtrs05"
+      },
+      {
+        "name": "University of Oxford",
+        "ror": "052gg0110"
+      },
+      {
+        "name": "NIHR Oxford Biomedical Research Centre",
+        "ror": "00aps1a34"
+      },
+      {
+        "name": "MRC Population Health Research Unit",
+        "ror": "01p4s0142"
+      },
+      {
+        "name": "NIHR Bristol Biomedical Research Centre",
+        "ror": "02mtt1z51"
+      }
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": "2017-12-04",
+      "published_date": "2018-07-12",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "c1_aldh2_cohort_margin_clean",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6041728",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[1]/p[3]",
+        "verbatim_quote": "In a study of 4057 people selected from the general population, 170 of 1919 men carried two copies of the A allele and drank an average of 1.1 g of alcohol a day, whereas those with no copies drank 23.7 g.",
+        "anchored_numbers": [
+          "4057",
+          "170",
+          "1919",
+          "1.1",
+          "23.7"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            170,
+            1749
+          ]
+        ],
+        "reported_row_totals": [
+          1919
+        ]
+      },
+      "counterfactual_summary": "In the ALDH2 rs671 clinical example (sec 1, paragraph 3), the subgroup count of 170 homozygous A-allele carriers fits cleanly inside the 1,919 men subsample (170 + 1,749 = 1,919 <= 4,057 total participants), and the reported 1-decimal mean of 1.1 g/day is GRIM-feasible at n = 170.",
+      "falsification_checks": {
+        "methods_quote": "In a study of 4057 people selected from the general population, 170 of 1919 men carried two copies of the A allele and drank an average of 1.1 g of alcohol a day, whereas those with no copies drank 23.7 g. (citing References 10 and 11)."
+      }
+    },
+    {
+      "id": "c2_ldl_chd_or_ci_clean",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6041728",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[5]/p",
+        "verbatim_quote": "odds ratio 0.46, 95% confidence ratio 0.41 to 0.51 per 1mmol/L lower LDL cholesterol",
+        "anchored_numbers": [
+          "0.46",
+          "0.41",
+          "0.51"
+        ]
+      },
+      "params": {
+        "beta": 0.46,
+        "ci_low": 0.41,
+        "ci_high": 0.51
+      },
+      "counterfactual_summary": "The cited causal effect of LDL cholesterol on coronary heart disease from Ference et al. (Reference 64) satisfies point-estimate containment (0.41 <= 0.46 <= 0.51) and near-symmetric log-scale half-widths (ln(0.46/0.41) = 0.1151 versus ln(0.51/0.46) = 0.1032, consistent with 2-decimal rounding).",
+      "falsification_checks": {
+        "methods_quote": "These SNPs can also be used to provide an overall causal effect of LDL cholesterol on the risk of coronary heart disease (odds ratio 0.46, 95% confidence ratio 0.41 to 0.51 per 1mmol/L lower LDL cholesterol), citing Reference 64; only the word 'ratio' in '95% confidence ratio' is a minor phrasing typo."
+      }
+    },
+    {
+      "id": "c3_ref1_davey_smith_hemani_clean",
+      "check_type": "citation_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6041728",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/back/ref-list/ref[1]",
+        "verbatim_quote": "1 Davey Smith G Hemani G Mendelian randomization: genetic anchors for causal inference in epidemiological studies . Hum Mol Genet 2014 ; 23 ( R1 ): R89 - 98 . 10.1093/hmg/ddu328 25064373 PMC4170722",
+        "anchored_numbers": [
+          "10.1093/hmg/ddu328"
+        ]
+      },
+      "params": {
+        "canonical_source_id": "oa_ref1_ddu328",
+        "cited_doi": "10.1093/hmg/ddu328",
+        "claimed_author_surnames": [
+          "Davey Smith",
+          "Hemani"
+        ],
+        "claimed_title": "Mendelian randomization: genetic anchors for causal inference in epidemiological studies"
+      },
+      "counterfactual_summary": "Reference 1 (Davey Smith & Hemani 2014) cites DOI 10.1093/hmg/ddu328, which resolves in canonical OpenAlex metadata to the exact matching title (Jaccard = 1.0) and overlapping author surnames (hemani).",
+      "falsification_checks": {
+        "methods_quote": "Reference entry at /pmc-articleset/article/back/ref-list/ref[1] contains DOI 10.1093/hmg/ddu328 verbatim, matches canonical OpenAlex DOI https://doi.org/10.1093/hmg/ddu328, and matches both author surnames and full article title."
+      }
+    },
+    {
+      "id": "c4_ref2_burgess_iv_clean",
+      "check_type": "citation_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6041728",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/back/ref-list/ref[2]",
+        "verbatim_quote": "2 Burgess S Small DS Thompson SG A review of instrumental variable estimators for Mendelian randomization . Stat Methods Med Res Published Online First 2015 ; 17 . 10.1177/0962280215597579 . 26282889 PMC5642006",
+        "anchored_numbers": [
+          "10.1177/0962280215597579"
+        ]
+      },
+      "params": {
+        "canonical_source_id": "oa_ref2_smmr2015",
+        "cited_doi": "10.1177/0962280215597579",
+        "claimed_author_surnames": [
+          "Burgess",
+          "Small",
+          "Thompson"
+        ],
+        "claimed_title": "A review of instrumental variable estimators for Mendelian randomization"
+      },
+      "counterfactual_summary": "Reference 2 (Burgess, Small, Thompson 2015) cites DOI 10.1177/0962280215597579, which resolves in canonical OpenAlex metadata to the exact matching title (Jaccard = 1.0) and overlapping author surnames (burgess, small, thompson).",
+      "falsification_checks": {
+        "methods_quote": "Reference entry at /pmc-articleset/article/back/ref-list/ref[2] contains DOI 10.1177/0962280215597579 verbatim, matches canonical OpenAlex DOI https://doi.org/10.1177/0962280215597579, and matches both author surnames and full article title."
+      }
+    },
+    {
+      "id": "c5_ref3_haycock_best_practices_clean",
+      "check_type": "citation_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6041728",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/back/ref-list/ref[3]",
+        "verbatim_quote": "3 Haycock PC Burgess S Wade KH Bowden J Relton C Davey Smith G Best (but oft-forgotten) practices: the design, analysis, and interpretation of Mendelian randomization studies . Am J Clin Nutr 2016 ; 103 : 965 - 78 . 10.3945/ajcn.115.118216 26961927 PMC4807699",
+        "anchored_numbers": [
+          "10.3945/ajcn.115.118216"
+        ]
+      },
+      "params": {
+        "canonical_source_id": "oa_ref3_ajcn2016",
+        "cited_doi": "10.3945/ajcn.115.118216",
+        "claimed_author_surnames": [
+          "Haycock",
+          "Burgess",
+          "Wade",
+          "Bowden",
+          "Relton",
+          "Davey Smith"
+        ],
+        "claimed_title": "Best (but oft-forgotten) practices: the design, analysis, and interpretation of Mendelian randomization studies"
+      },
+      "counterfactual_summary": "Reference 3 (Haycock et al. 2016) cites DOI 10.3945/ajcn.115.118216, which resolves in canonical OpenAlex metadata to the exact matching title (Jaccard = 1.0) and overlapping author surnames (bowden, burgess, haycock, relton, wade).",
+      "falsification_checks": {
+        "methods_quote": "Reference entry at /pmc-articleset/article/back/ref-list/ref[3] contains DOI 10.3945/ajcn.115.118216 verbatim, matches canonical OpenAlex DOI https://doi.org/10.3945/ajcn.115.118216, and matches both author surnames and full article title."
+      }
+    },
+    {
+      "id": "c6_ref64_ference_ldl_clean",
+      "check_type": "citation_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6041728",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/back/ref-list/ref[64]",
+        "verbatim_quote": "64 Ference BA Yoo W Alesh I Effect of long-term exposure to lower low-density lipoprotein cholesterol beginning early in life on the risk of coronary heart disease: a Mendelian randomization analysis . J Am Coll Cardiol 2012 ; 60 : 2631 - 9 . 10.1016/j.jacc.2012.09.017 23083789",
+        "anchored_numbers": [
+          "10.1016/j.jacc.2012.09.017"
+        ]
+      },
+      "params": {
+        "canonical_source_id": "oa_ref64_jacc2012",
+        "cited_doi": "10.1016/j.jacc.2012.09.017",
+        "claimed_author_surnames": [
+          "Ference",
+          "Yoo",
+          "Alesh"
+        ],
+        "claimed_title": "Effect of long-term exposure to lower low-density lipoprotein cholesterol beginning early in life on the risk of coronary heart disease: a Mendelian randomization analysis"
+      },
+      "counterfactual_summary": "Reference 64 (Ference et al. 2012) cites DOI 10.1016/j.jacc.2012.09.017, which resolves in canonical OpenAlex metadata to the exact matching title (Jaccard = 1.0) and overlapping author surnames (alesh, ference, yoo).",
+      "falsification_checks": {
+        "methods_quote": "Reference entry at /pmc-articleset/article/back/ref-list/ref[64] contains DOI 10.1016/j.jacc.2012.09.017 verbatim, matches canonical OpenAlex DOI https://doi.org/10.1016/j.jacc.2012.09.017, and matches both author surnames and full article title."
+      }
+    }
+  ]
+}

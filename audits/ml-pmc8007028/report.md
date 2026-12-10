@@ -1,0 +1,50 @@
+# Computational Audit: Page et al. (2021), PLOS Medicine
+
+## Target Work & Canonical Source Anchors
+
+This audit examines Matthew James Page, Joanne E. McKenzie, Patrick M. Bossuyt, Isabelle Boutron, Tammy Hoffmann, Cynthia D. Mulrow, Larissa Shamseer, Jennifer Tetzlaff, Elie A. Akl, Sue Brennan, Roger Chou, Julie Glanville, Jeremy Grimshaw, Asbjørn Hróbjartsson, Manoj Mathew Lalu, Tianjing Li, Elizabeth Loder, Evan Mayo-Wilson, Steve J McDonald, Luke Aidan McGuinness, Lesley A. Stewart, James Thomas, Andrea C. Tricco, Vivian Andrea Welch, Penny F. Whiting, and David Moher, "The PRISMA 2020 statement: An updated guideline for reporting systematic reviews," published in PLOS Medicine (2021; DOI 10.1371/journal.pmed.1003583; OpenAlex W3148962211; PMCID PMC8007028). The canonical source record is the PubMed Central JATS XML file retrieved from NCBI E-utilities (SHA-256: `9fff4e20914025820a8e47cdf9503a9350b15facd3fc089cee59e4ec697f3d51`), paired with three immutable OpenAlex metadata snapshots pinning cited references 1, 4, and 5 (`f9a946e32f0f223e1540e0df07a6980c572c90efec0c58f4482d7f5f40a65c3e`, `b2a73e9f9d63772c8dd81cd2c9df16ee82d04c29635be25768f34992bb88387f`, and `1300017a5792624d4f9d447e9c41c36231d026814f794c3719e78dd4fe37d242`). The JATS XML records an electronic publication date of 2021-03-29 and lists no receipt date, acceptance date, or handling editor.
+
+Cross-audit catalog linkages from the repository priority profile connect co-authors and institutions of this 26-author guideline statement to previously audited articles. Shared-author links with prior confirmed findings appear for Elizabeth Loder (`appl-pmc8546498`), Cynthia D. Mulrow (`nutr-pmc2020496`, also in PLOS Medicine), and David Moher (`nutr-pmc2844943`), alongside shared-institution links involving University of Bristol (`appl-pmc8159796`), Harvard University (`appl-pmc8546498`, `clin-pmc5884496`), The University of Texas at San Antonio Health Science Center (`nutr-pmc2020496`), McMaster University (`nutr-pmc2844943`), and Oregon Health & Science University (`psyc-pmc7790395`). Clean cross-audit links appear for Matthew James Page (`ml-pmc8005925`, the PRISMA 2020 Explanation and Elaboration companion paper), Elizabeth Loder (`ml-pmc11019967`), University of Bristol (`appl-pmc4995441`), Harvard University (`huma-pmc3279742`), and University College London (`huma-pmc4727787`). These catalog links govern queue prioritization only and do not affect the verification outcome for PMC8007028.
+
+## Audited Claims & Verbatim Quotes
+
+Because PMC8007028 is a reporting guideline statement rather than an empirical regression or trial report, its auditable numerical and structural claims consist of checklist item partitions, development survey response counts, bibliographic DOI resolutions, and funding and competing-interest disclosures. In Section 1 (`/pmc-articleset/article/body/sec[1]/p`), the authors report the two survey response totals used to revise PRISMA 2009:
+
+```text
+Systematic review methodologists and journal editors were invited to complete the online survey (110 of 220 invited responded). ... In April 2020, we invited 22 systematic reviewers who had expressed interest in providing feedback on the PRISMA 2020 checklist to share their views (via an online survey) on the layout and terminology used in a preliminary version of the checklist. Feedback was received from 15 individuals and considered by the first author, and any revisions deemed necessary were incorporated before the final version was approved and endorsed by all co-authors.
+```
+
+In Section 2.2 (`/pmc-articleset/article/body/sec[2]/sec[2]/p[1]`), the authors specify the structure of the main checklist and the updated abstracts checklist:
+
+```text
+The PRISMA 2020 checklist includes seven sections with 27 items, some of which include sub-items ( Table 1 ). A checklist for journal and conference abstracts for systematic reviews is included in PRISMA 2020. This abstract checklist is an update of the 2013 PRISMA for Abstracts statement,[ 54 ] reflecting new and modified content in PRISMA 2020 ( Table 2 ).
+```
+
+In the reference list, 67 of the 72 entries carry explicit DOIs, including reference 1 (Gurevitch et al. 2018, DOI 10.1038/nature25753), reference 4 (Moher et al. 2009 in Annals of Internal Medicine, DOI 10.7326/0003-4819-151-4-200908180-00135), and reference 5 (Moher et al. 2009 in BMJ, DOI 10.1136/bmj.b2535).
+
+## Deterministic Forensic Verification
+
+Six deterministic kernel checks were executed against the canonical JATS XML and SHA-256-pinned OpenAlex snapshots, supplemented by an exhaustive automated screen of all 67 DOIs, Box 1 through Box 2 cross-references, and the funding and competing-interest blocks. Every check reproduced cleanly.
+
+1. Table 1 checklist item partition (`chk_table1_27item_partition`, `contingency`): Enumerating every numbered item in Table 1 (`id="pmed.1003583.t001"`) yields seven sections containing 1 (Title), 1 (Abstract), 2 (Introduction: items 3-4), 11 (Methods: items 5-15), 7 (Results: items 16-22), 1 (Discussion: item 23), and 4 (Other information: items 24-27) items. These counts sum exactly to 27 numbered items spanning 42 sub-item rows (`1 + 1 + 2 + 17 + 11 + 4 + 6 = 42`).
+2. Development survey response counts (`chk_survey_response_counts`, `contingency`): The initial methodologist and editor survey (`110 responded + 110 non-responded = 220 invited`, 50.0% response rate) and the April 2020 checklist feedback survey (`15 responded + 7 non-responded = 22 invited`, 68.2% response rate) conserve their stated totals with zero arithmetic inconsistency.
+3. Table 2 abstracts checklist partition (`chk_table2_abstract_12items`, `contingency`): Enumerating Table 2 (`id="pmed.1003583.t002"`) yields six sections containing 1 (Title), 1 (Background), 4 (Methods: items 3-6), 2 (Results: items 7-8), 2 (Discussion: items 9-10), and 2 (Other: items 11-12) items, summing exactly to 12 items, with item 6 matching the footnote describing the newly added synthesis-methods item.
+4. Pinned DOI verification (`chk_ref1_doi_gurevitch2018`, `chk_ref4_doi_prisma2009_aim`, and `chk_ref5_doi_prisma2009_bmj`, `citation_forensics`): All three pinned DOIs resolve in OpenAlex to the exact cited works with full claimed-surname overlap (`4/4`, `3/3`, and `3/3`) and title Jaccard similarities of `1.0`, `0.8182`, and `0.8182` (the two 2009 PRISMA references differ only because JATS folded "Altman DG; PRISMA Group." into the title text).
+
+![Mechanism diagram](diagrams/mechanism.svg)
+
+## Counterfactual Mechanism & Sensitivity Analysis
+
+Beyond the six pinned kernel checks, full-document programmatic inspection tested all remaining verifiable claims in PMC8007028. Every item cross-reference inside Box 2 (`item #2`, `item #7`, `item #8`, `item #10a`, `item #13a-13f`, `item #15`, `item #16b`, `item #20a-20d`, `item #22`, `item #24a-24c`, `item #26`, and `item #27`) corresponds one-to-one with the labels in Table 1. Across all 67 bibliography entries containing DOIs, 65 passed automated OpenAlex surname-and-title matching directly, and the remaining two entries reflected benign metadata conventions rather than citation errors: reference 25 (`10.1002/9781119536604.ch12`) is a Cochrane Handbook chapter tagged without `<article-title>` in JATS XML, and reference 58 (`10.5281/zenodo.3994319`) is the version-specific Zenodo DOI for Luke McGuinness's PRISMA-Checklist v1.0.0 repository, which OpenAlex normalizes to its Zenodo concept DOI (`10.5281/zenodo.3994318`). One further JATS XML markup quirk appeared in reference 55 (`10.1136/heartjnl-2017-311581`), where PLOS typesetting placed the title word "Graphics" inside `<surname>` before "Boers M.", yet OpenAlex resolves the DOI directly to Maarten Boers's 2018 Heart article with title Jaccard similarity `0.875`.
+
+## Falsification Checks & Alternative Explanations
+
+Three potential false-positive traps were explicitly checked and ruled out. First, PRISMA 2020 was simultaneously co-published by the same author group across multiple journals (including BMJ, PLOS Medicine, Journal of Clinical Epidemiology, and Systematic Reviews) to maximize adoption; shared text between PMC8007028 (PLOS Medicine) and simultaneous co-publications such as BMJ is authorized simultaneous publication rather than unattributed overlap. Second, Box 1 glossary definitions and Box 2 summaries explicitly cite their methodological sources (including references 25 and 43). Third, the `<author-notes>` competing-interest block and `<funding-group>` block were cross-checked against one another: the paper does not make a blanket "no competing interests" claim, and instead transparently discloses editorial board roles at PLOS Medicine, BMJ, Journal of Clinical Epidemiology, and Systematic Reviews, personal consulting fees, and Jennifer Tetzlaff's salary support from Evidence Partners Inc. (creator of DistillerSR), which matches the funding statement verbatim.
+
+## Limitations & Scope of Verdict
+
+This audit verifies internal structural counts, checklist cross-references, funding and competing-interest consistency, and bibliography DOI resolution from the canonical PMC8007028 JATS XML record and OpenAlex metadata. Because the statement summarizes a consensus reporting guideline and refers readers to companion publications (including references 35, 38, and 41) for primary survey item distributions and literature-review coding sheets, this audit does not re-analyze raw survey spreadsheets or evaluate the empirical effectiveness of PRISMA 2020 adoption in downstream systematic reviews.
+
+## License & AI-Assistance Disclosure
+
+The narrative prose and SVG diagram in this audit bundle are dedicated to the public domain under CC0-1.0, and the verification tooling and structured proof metadata are licensed under Apache-2.0. This audit was drafted and verified using AI-assisted forensic tooling (`antigravity-top10`) executing deterministic base-branch verification kernels against SHA-256-pinned public sources.

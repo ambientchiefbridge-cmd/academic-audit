@@ -1,0 +1,309 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc6734942",
+  "track": "applied-econ",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "In Table 3 of this UK Biobank multivariable Mendelian randomization application, the multivariable MR estimate for standardized cognitive ability on log(BMI) reports a positive effect of 0.048 (SE 0.025) alongside an inverted, all-negative 95% confidence interval of [-0.001, -0.098].\nBecause 0.048 +/- 1.96 x 0.025 gives [-0.001, 0.097], the printed upper bound of -0.098 places the point estimate outside its own interval and turns a null-crossing interval into an all-negative range.\nFive control checks in the same article (other Table 3 regressions, the two-sample Q_A pleiotropy test, and cited DOIs) reproduced cleanly, and the journal's June 2020 corrigendum addressed only Figure 1.",
+  "work_meta": {
+    "title": "An examination of multivariable Mendelian randomization in the single-sample and two-sample summary data settings.",
+    "doi": "10.1093/ije/dyy262",
+    "pmcid": "PMC6734942",
+    "openalex_id": "W2949275660",
+    "pub_year": 2019,
+    "journal_name": "International Journal of Epidemiology",
+    "journal_issn": "0300-5771",
+    "subfield": "Genetics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "authors": [
+      {
+        "name": "Eleanor C. M. Sanderson",
+        "orcid": "0000-0001-5188-5775",
+        "position": "first",
+        "is_corresponding": true,
+        "institutions": [
+          {
+            "name": "University of Bristol",
+            "ror": "0524sp257"
+          },
+          {
+            "name": "MRC Integrative Epidemiology Unit",
+            "ror": "030qtrs05"
+          }
+        ]
+      },
+      {
+        "name": "George Davey Smith",
+        "orcid": "0000-0002-1407-8314",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Bristol",
+            "ror": "0524sp257"
+          },
+          {
+            "name": "MRC Integrative Epidemiology Unit",
+            "ror": "030qtrs05"
+          }
+        ]
+      },
+      {
+        "name": "Frank A. G. Windmeijer",
+        "orcid": "0000-0002-4232-2783",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Bristol",
+            "ror": "0524sp257"
+          },
+          {
+            "name": "MRC Integrative Epidemiology Unit",
+            "ror": "030qtrs05"
+          }
+        ]
+      },
+      {
+        "name": "Jack Bowden",
+        "orcid": "0000-0003-2628-3304",
+        "position": "last",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Bristol",
+            "ror": "0524sp257"
+          },
+          {
+            "name": "MRC Integrative Epidemiology Unit",
+            "ror": "030qtrs05"
+          }
+        ]
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Bristol",
+        "ror": "0524sp257"
+      },
+      {
+        "name": "MRC Integrative Epidemiology Unit",
+        "ror": "030qtrs05"
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": "2018-11-13",
+      "published_date": "2018-12-10",
+      "turnaround_days": null
+    },
+    "nct_ids": [],
+    "data_deposit_urls": []
+  },
+  "checks": [
+    {
+      "id": "chk_t3_cog_mvmr_ci",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REGRESSION_CI_STAT_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6734942",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[5]/sec[2]/table-wrap",
+        "verbatim_quote": "Standardized cognitive ability score Effect –0.006 0.0001 0.048 Std. error (0.0007) (0.0007) 0.008 0.025 95% CI [–0.0078, –0.0051] [–0.0013, 0.0014] [–0.0380, –0.0082] [–0.001, –0.098]",
+        "anchored_numbers": [
+          "0.048",
+          "0.025",
+          "-0.001",
+          "-0.098"
+        ]
+      },
+      "params": {
+        "beta": 0.048,
+        "se": 0.025,
+        "ci_low": -0.001,
+        "ci_high": -0.098,
+        "df_resid": 74293
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "methods_quote": "Dependent variable is log(BMI). Estimates of the effect of education and cognitive ability on BMI from OLS, single-variable MR and multivariable MR analysis of individual-level data. All regressions also include a full set of control variables: age, gender, income and 10 genetic principal components. Total sample size included in all regressions: 74 309.",
+        "sorted_bounds_also_fail": true,
+        "erratum_checked": "Corrigendum 10.1093/ije/dyaa101 (PMC7394940, June 2020) corrected only the Figure 1 caption and left Table 3 unchanged."
+      },
+      "counterfactual_summary": "Table 3 reports beta = 0.048 and SE = 0.025 with 95% CI [-0.001, -0.098]; Wald algebra (0.048 +/- 1.9600 * 0.025) yields [-0.0010, +0.0970], indicating a sign inversion on the upper bound (+0.098 printed as -0.098) that excludes the point estimate and flips zero-crossing from true to false."
+    },
+    {
+      "id": "chk_t3_edu_mvmr_ci",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6734942",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[5]/sec[2]/table-wrap",
+        "verbatim_quote": "Age completed education Effect –0.008 –0.008 –0.028 –0.044 Std. error (0.0003) (0.0003) 0.005 0.013 95% CI [–0.0095, –0.0074] [–0.0085, –0.0074] [–0.0391, –0.0179] [–0.0704, –0.0187]",
+        "anchored_numbers": [
+          "-0.044",
+          "0.013",
+          "-0.0704",
+          "-0.0187"
+        ]
+      },
+      "params": {
+        "beta": -0.044,
+        "se": 0.013,
+        "ci_low": -0.0704,
+        "ci_high": -0.0187,
+        "df_resid": 74293
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "methods_quote": "Dependent variable is log(BMI). Estimates of the effect of education and cognitive ability on BMI from OLS, single-variable MR and multivariable MR analysis of individual-level data. All regressions also include a full set of control variables: age, gender, income and 10 genetic principal components. Total sample size included in all regressions: 74 309."
+      },
+      "counterfactual_summary": "Table 3 multivariable MR for age completed education (beta = -0.044, SE = 0.013, 95% CI [-0.0704, -0.0187]) matches the expected Wald interval [-0.0695, -0.0185] within rounding tolerances."
+    },
+    {
+      "id": "chk_t3_edu_ols_multi_ci",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6734942",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[5]/sec[2]/table-wrap",
+        "verbatim_quote": "Age completed education Effect –0.008 –0.008 –0.028 –0.044 Std. error (0.0003) (0.0003) 0.005 0.013 95% CI [–0.0095, –0.0074] [–0.0085, –0.0074] [–0.0391, –0.0179] [–0.0704, –0.0187]",
+        "anchored_numbers": [
+          "-0.008",
+          "0.0003",
+          "-0.0085",
+          "-0.0074"
+        ]
+      },
+      "params": {
+        "beta": -0.008,
+        "se": 0.0003,
+        "ci_low": -0.0085,
+        "ci_high": -0.0074,
+        "df_resid": 74293
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "methods_quote": "Dependent variable is log(BMI). Estimates of the effect of education and cognitive ability on BMI from OLS, single-variable MR and multivariable MR analysis of individual-level data. All regressions also include a full set of control variables: age, gender, income and 10 genetic principal components. Total sample size included in all regressions: 74 309."
+      },
+      "counterfactual_summary": "Table 3 multivariable OLS for age completed education (beta = -0.008, SE = 0.0003, 95% CI [-0.0085, -0.0074]) matches the expected Wald interval [-0.0086, -0.0074]."
+    },
+    {
+      "id": "chk_t3_cog_ols_multi_ci",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6734942",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[5]/sec[2]/table-wrap",
+        "verbatim_quote": "Standardized cognitive ability score Effect –0.006 0.0001 0.048 Std. error (0.0007) (0.0007) 0.008 0.025 95% CI [–0.0078, –0.0051] [–0.0013, 0.0014] [–0.0380, –0.0082] [–0.001, –0.098]",
+        "anchored_numbers": [
+          "0.0001",
+          "0.0007",
+          "-0.0013",
+          "0.0014"
+        ]
+      },
+      "params": {
+        "beta": 0.0001,
+        "se": 0.0007,
+        "ci_low": -0.0013,
+        "ci_high": 0.0014,
+        "df_resid": 74293
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "methods_quote": "Dependent variable is log(BMI). Estimates of the effect of education and cognitive ability on BMI from OLS, single-variable MR and multivariable MR analysis of individual-level data. All regressions also include a full set of control variables: age, gender, income and 10 genetic principal components. Total sample size included in all regressions: 74 309."
+      },
+      "counterfactual_summary": "Table 3 multivariable OLS for standardized cognitive ability (beta = 0.0001, SE = 0.0007, 95% CI [-0.0013, 0.0014]) matches the expected Wald interval [-0.0013, 0.0015]."
+    },
+    {
+      "id": "chk_sec5_qa_chi2",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6734942",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[5]/sec[6]/p",
+        "verbatim_quote": "The value of Q A for this regression is 129.5. The critical value for a χ 2 distribution with 87 degrees of freedom is 109.77. Therefore, the null hypothesis that there is no heterogeneity is rejected for this value of Q A .",
+        "anchored_numbers": [
+          "129.5",
+          "87",
+          "109.77"
+        ]
+      },
+      "params": {
+        "test_type": "chi2",
+        "stat": 129.5,
+        "reported_p": 0.05,
+        "p_operator": "<",
+        "df1": 87,
+        "p_decimals": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "Under the null hypothesis that the genetic instruments do not have pleiotropic effects on the outcome, Q A is asymptotically chi2 distributed with (L - 2) degrees of freedom."
+      },
+      "counterfactual_summary": "Section 5.6 reports Q_A = 129.5 against the 5% chi-square(87) critical value of 109.77 (exact 109.7733); exact upper-tail p = 0.002129 confirms rejection of the no-heterogeneity null at alpha = 0.05."
+    },
+    {
+      "id": "chk_ref1_doi_bowden2015",
+      "check_type": "citation_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6734942",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/back/ref-list/ref[1]",
+        "verbatim_quote": "1 Bowden J , Smith GD , Burgess S. Mendelian randomization with invalid instruments: effect estimation and bias detection through Egger regression . Int J Epidemiol 2015 ; 44 : 512 – 25 . 26050253 10.1093/ije/dyv080 PMC4469799",
+        "anchored_numbers": [
+          "10.1093/ije/dyv080"
+        ]
+      },
+      "params": {
+        "canonical_source_id": "oa_ref1_dyv080",
+        "cited_doi": "10.1093/ije/dyv080",
+        "claimed_author_surnames": [
+          "Bowden",
+          "Smith",
+          "Burgess"
+        ],
+        "claimed_title": "Mendelian randomization with invalid instruments: effect estimation and bias detection through Egger regression"
+      },
+      "falsification_checks": {
+        "methods_quote": "Canonical OpenAlex DOI resolution verified against PMC6734942 reference 1 (Bowden, Smith, Burgess 2015)."
+      },
+      "counterfactual_summary": "Reference 1 DOI 10.1093/ije/dyv080 resolves in OpenAlex to Bowden, Smith, and Burgess (2015) with 3/3 shared author surnames and title Jaccard overlap 1.0."
+    },
+    {
+      "id": "chk_ref2_doi_burgess2015",
+      "check_type": "citation_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6734942",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/back/ref-list/ref[2]",
+        "verbatim_quote": "2 Burgess S , Dudbridge F , Thompson SG. Re: ‘Multivariable Mendelian randomization: the use of pleiotropic genetic variants to estimate causal effects’ . Am J Epidemiol 2015 ; 181 : 290 – 91 . 25660081 10.1093/aje/kwv017",
+        "anchored_numbers": [
+          "10.1093/aje/kwv017"
+        ]
+      },
+      "params": {
+        "canonical_source_id": "oa_ref2_kwv017",
+        "cited_doi": "10.1093/aje/kwv017",
+        "claimed_author_surnames": [
+          "Burgess",
+          "Dudbridge",
+          "Thompson"
+        ],
+        "claimed_title": "Re: ‘Multivariable Mendelian randomization: the use of pleiotropic genetic variants to estimate causal effects’"
+      },
+      "falsification_checks": {
+        "methods_quote": "Canonical OpenAlex DOI resolution verified against PMC6734942 reference 2 (Burgess, Dudbridge, Thompson 2015)."
+      },
+      "counterfactual_summary": "Reference 2 DOI 10.1093/aje/kwv017 resolves in OpenAlex to Burgess, Dudbridge, and Thompson (2015) with 3/3 shared author surnames and title Jaccard overlap 1.0."
+    }
+  ]
+}
