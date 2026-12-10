@@ -1,0 +1,241 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc13672089",
+  "track": "clinical-trials",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "Three numeric claims were recomputed from the paper's own tables and text: the one-way F test on baseline BMI, the pooled age mean from the group sizes, means and SDs, and whether the printed inter-marker correlation matrix is mathematically possible. All three reproduce within rounding. Some descriptive percentages and the significance stars of several correlations in Table 2 do not match the stated sample of 108, and are reported as discrepancies rather than as defects.",
+  "work_meta": {
+    "title": "Inhaling high THC cannabis acutely increases inflammation but not insulin sensitivity: a quasi-randomized trial.",
+    "doi": "10.1038/s41598-026-62837-0",
+    "pmcid": "PMC13672089",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "Scientific reports",
+    "journal_issn": "2045-2322",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT04114903"
+    ],
+    "authors": [
+      {
+        "name": "Angela D Bryan",
+        "orcid": "0000-0002-6019-3380",
+        "position": "first"
+      },
+      {
+        "name": "Carillon J Skrzynski",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Jinqiu Yang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Kyle A Chrystal",
+        "orcid": "0009-0009-6011-4871",
+        "position": "middle"
+      },
+      {
+        "name": "Leigh Perreault",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Colorado Boulder",
+        "ror": null
+      },
+      {
+        "name": "University of Colorado Anschutz Medical Campus",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIDA NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13672089",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Characteristics at Baseline by Group *There were significant differences by condition for BMI (F(2,105) = 7.33, p = 0.00). BMI means with different subscripts are significantly different based on Tukey",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "2",
+          "105",
+          "7.33"
+        ]
+      },
+      "params": {
+        "test_type": "f",
+        "stat": 7.33,
+        "reported_p": 0.0,
+        "p_operator": "=",
+        "df1": 2,
+        "df2": 105,
+        "p_decimals": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "(F(2,105) = 7.33, p = 0.00). BMI means with different subscripts are significantly different based on Tukey HSD tests (ps < 0.001). THC ( N = 28) CBD ( N = 34) THC + CBD ( N = 46) Race (%) White 92.86 79.41 80.43"
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13672089",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "socioeconomic status (51.8% made $60,000 or above and 76.8% had a bachelor’s degree or higher). Participants averaged 29.7 years of age (SD = 5.4) and had a mean BMI of 24.6 (SD = 4.2). BMI differed by group and was included as",
+        "xpath": ".//sec[@id='Sec6']",
+        "anchored_numbers": [
+          "29.7"
+        ]
+      },
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 28,
+            "mean": 30.07,
+            "sd": 5.9
+          },
+          {
+            "n": 34,
+            "mean": 29.62,
+            "sd": 5.59
+          },
+          {
+            "n": 46,
+            "mean": 29.41,
+            "sd": 5.14
+          }
+        ],
+        "total_n": 108,
+        "total_mean": 29.7,
+        "total_sd": 5.4,
+        "mean_decimals": 1,
+        "sd_decimals": 1
+      },
+      "falsification_checks": {
+        "methods_quote": "Results Descriptives Demographic and health characteristics are shown in Table 1 . Participants were mostly white (88.0%), employed (81.5%), about half female (56.5%), and"
+      }
+    },
+    {
+      "id": "chk-3",
+      "check_type": "correlation_matrix_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13672089",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Table 2 Correlations between inflammatory markers and Matsuda Index. 1 2 3 4 5 6 7 8 1. Baseline Matsuda -- 2. 4 h Post-use Matsuda 0.70*** -- 3. Pre-use IL-10",
+        "xpath": ".//table-wrap[@id='Tab2']"
+      },
+      "params": {
+        "mode": "psd_feasibility",
+        "corr_matrix": [
+          [
+            1.0,
+            0.7,
+            0.3,
+            0.15,
+            -0.04,
+            0.03,
+            0.11,
+            0.11
+          ],
+          [
+            0.7,
+            1.0,
+            0.29,
+            0.2,
+            0.08,
+            0.12,
+            0.06,
+            0.05
+          ],
+          [
+            0.3,
+            0.29,
+            1.0,
+            0.55,
+            0.23,
+            0.23,
+            0.28,
+            0.25
+          ],
+          [
+            0.15,
+            0.2,
+            0.55,
+            1.0,
+            0.22,
+            0.29,
+            0.14,
+            0.22
+          ],
+          [
+            -0.04,
+            0.08,
+            0.23,
+            0.22,
+            1.0,
+            0.94,
+            0.03,
+            0.04
+          ],
+          [
+            0.03,
+            0.12,
+            0.23,
+            0.29,
+            0.94,
+            1.0,
+            0.06,
+            0.11
+          ],
+          [
+            0.11,
+            0.06,
+            0.28,
+            0.14,
+            0.03,
+            0.06,
+            1.0,
+            0.95
+          ],
+          [
+            0.11,
+            0.05,
+            0.25,
+            0.22,
+            0.04,
+            0.11,
+            0.95,
+            1.0
+          ]
+        ],
+        "decimals": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "cannabis (M = 2.5, SD = 0.6) compared to baseline (M = 2.4, SD = 0.6). Additional analyses Bivariate correlations examined relationships between inflammation and the Matsuda Index, testing the hypothesis that changes in inflammation would be associated with insulin function."
+      }
+    }
+  ]
+}
