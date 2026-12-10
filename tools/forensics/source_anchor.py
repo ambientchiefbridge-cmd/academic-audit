@@ -53,13 +53,43 @@ ALLOWED_PUBLIC_BLOB_HOSTS: set[str] = {
     "assets.aeaweb.org",
     "www.govinfo.gov",
     "api.census.gov",
+    "eutils.ncbi.nlm.nih.gov",
+    "rest.ensembl.org",
+    "web.expasy.org",
+    "www.ebi.ac.uk",
+    "files.rcsb.org",
+    "trialsearch.who.int",
+    "www.isrctn.com",
+    "www.crd.york.ac.uk",
+    "api.fda.gov",
+    "www.ema.europa.eu",
+    "aspredicted.org",
+    "www.socialscienceregistry.org",
+    "socialscienceregistry.org",
+    "huggingface.co",
+    "arxiv.org",
+    "export.arxiv.org",
+    "api2.openreview.net",
+    "openreview.net",
+    "www.crystallography.net",
+    "crystallography.net",
+    "pubchem.ncbi.nlm.nih.gov",
+    "www.ncei.noaa.gov",
+    "earthquake.usgs.gov",
+    "chroniclingamerica.loc.gov",
+    "archive.org",
+    "babel.hathitrust.org",
+    "gallica.bnf.fr",
 }
 PMC_S3_BUCKET_URL = "https://pmc-oa-opendata.s3.amazonaws.com"
 PMC_SUPP_NAME_RE = re.compile(r"(?:^|[._-])(?:esm|supp|mmc\d+|media-\d+|s\d+\.)", re.IGNORECASE)
 PMC_BLOB_URL_RE = re.compile(r"https://cdn\.ncbi\.nlm\.nih\.gov/pmc/blobs/[^\s\"'<>)]+", re.IGNORECASE)
 PMC_REL_BIN_RE = re.compile(r"/articles/instance/\d+/bin/[^\s\"'<>)]+", re.IGNORECASE)
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".tif", ".tiff"}
-SUPPLEMENT_EXTS = {".xlsx", ".xls", ".csv", ".tsv", ".pdf", ".docx", ".doc", ".zip", ".txt", ".sav", ".dta", ".rds"}
+SUPPLEMENT_EXTS = {
+    ".xlsx", ".xls", ".csv", ".tsv", ".pdf", ".docx", ".doc", ".zip", ".txt",
+    ".sav", ".dta", ".rds", ".ipynb", ".cif", ".jdx", ".dx", ".jsonl", ".npz",
+}
 NCT_RE = re.compile(r"\bNCT\d{8}\b")
 DATA_DEPOSIT_RE = re.compile(
     r"https?://(?:doi\.org/10\.(?:5281/zenodo|17605/osf\.io|6084/m9\.figshare|5061/dryad)[^\s<>\"')]+|"

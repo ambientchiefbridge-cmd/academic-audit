@@ -20,7 +20,7 @@
         "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND AFF:(\"USA\" OR \"United States\") AND (\"surgery\" OR \"surgical\" OR \"pediatric\" OR \"pregnancy\" OR \"rehabilitation\" OR \"intensive care\") AND (\"randomized\" OR \"clinical trial\") AND \"ClinicalTrials.gov\" AND PUB_YEAR:[2015 TO 2026] NOT PUB_TYPE:\"Review\""
       ],
       "openalex_topic_hints": ["Medicine", "Clinical Trials"],
-      "primary_checks": ["registry_diff", "baseline_carlisle", "stat_consistency", "contingency"],
+      "primary_checks": ["registry_diff", "baseline_carlisle", "clinical_psych_algebra", "stat_consistency", "contingency"],
       "required_proof": "Canonical Europe PMC JATS XML quote anchor plus deterministic ClinicalTrials.gov APIv2 diff, Carlisle-Stouffer baseline table check, or NHST/contingency verification.",
       "exclusions": ["non-public patient PHI", "identifiable clinical charts", "paywalled full text without open XML"]
     },
@@ -43,7 +43,7 @@
         "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND AFF:(\"USA\" OR \"United States\") AND (\"sleep quality\" OR \"alcohol\" OR \"binge eating\" OR \"emotion regulation\" OR \"impulsivity\") AND (\"questionnaire\" OR \"scale\" OR \"inventory\") AND (\"mean\" AND \"SD\") AND PUB_YEAR:[2017 TO 2026] NOT PUB_TYPE:\"Review\""
       ],
       "openalex_topic_hints": ["Psychology", "Cognitive Science", "Social Sciences"],
-      "primary_checks": ["grim", "grimmer", "sprite_milp", "nhst", "contingency", "reexecution_sandbox"],
+      "primary_checks": ["grim", "grimmer", "sprite_milp", "nhst", "contingency", "clinical_psych_algebra", "spreadsheet_forensics", "registry_diff", "reexecution_sandbox"],
       "required_proof": "Exact JATS XML anchor with instrument item count L verification, GRIM/GRIMMER/SPRITE MILP feasibility check, NHST/df consistency check, or sandboxed public dataset re-analysis.",
       "exclusions": ["non-public subject identifiers", "subjective interpretation without quantitative witness"]
     },
@@ -66,7 +66,7 @@
         "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND AFF:(\"USA\" OR \"United States\") AND (\"tumor microenvironment\" OR \"chemoresistance\" OR \"angiogenesis\" OR \"PD-L1\" OR \"kinase\") AND (\"Western blot\" OR \"immunofluorescence\" OR \"flow cytometry\") AND PUB_YEAR:[2017 TO 2026] NOT PUB_TYPE:\"Review\""
       ],
       "openalex_topic_hints": ["Molecular Biology", "Cell Biology", "Biochemistry"],
-      "primary_checks": ["subpanel_duplication", "grim", "nhst", "contingency"],
+      "primary_checks": ["subpanel_duplication", "pdf_vector_forensics", "bio_reagent_forensics", "grim", "nhst", "contingency"],
       "required_proof": "Canonical PMC Open Access image sub-panel D4/RANSAC alignment proof with SVG overlay or deterministic summary-statistic/table consistency proof.",
       "exclusions": ["dual-use pathogen enhancement protocols", "paywalled figures"]
     },
@@ -89,7 +89,7 @@
         "OPEN_ACCESS:Y AND IN_EPMC:Y AND HAS_FT:Y AND AFF:(\"USA\" OR \"United States\") AND (\"EEG\" OR \"ECG\" OR \"wearable\" OR \"accelerometer\" OR \"time-series\") AND (\"machine learning\" OR \"deep learning\" OR \"classification\") AND (\"github.com\" OR \"physionet\" OR \"zenodo\" OR \"osf.io\") AND PUB_YEAR:[2017 TO 2026] NOT PUB_TYPE:\"Review\""
       ],
       "openalex_topic_hints": ["Computer Science", "Bioinformatics", "Machine Learning"],
-      "primary_checks": ["reexecution_sandbox", "contingency", "nhst"],
+      "primary_checks": ["reexecution_sandbox", "paper_code_drift", "stem_metrics_forensics", "pdf_vector_forensics", "contingency", "nhst"],
       "required_proof": "SHA-256-pinned public dataset or repository re-execution inside network-isolated sandbox demonstrating train-test leakage, split overlap, or clean headline reproduction.",
       "exclusions": ["offensive cyber datasets", "proprietary closed weights or private data"]
     },
@@ -193,7 +193,7 @@
         "Visual Arts and Performing Arts",
         "Cultural Studies"
       ],
-      "primary_checks": ["law_review_overlap", "spinbot_plagiarism"],
+      "primary_checks": ["law_review_overlap", "spinbot_plagiarism", "archival_humanities_forensics", "document_provenance"],
       "required_proof": "SHA-256-pinned canonical open-access PDF or JATS XML quote anchor (2000 <= pub_year <= 2022) with deterministic verbatim/near-verbatim lexical-overlap, synonym-substitution alignment, and local/full-document attribution verification.",
       "exclusions": [
         "copyrighted PDF binaries committed to git",

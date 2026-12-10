@@ -49,6 +49,15 @@ PLAIN_VERDICT_EXPLANATIONS: dict[str, str] = {
     "PANEL_OR_DID_DATA_ANOMALY": "panel or difference-in-differences pre-trend estimates are impossibly close to zero, raw entity series follow exact constant-growth or cloned trajectories, or sample counts shift across tables without disclosure",
     "HISTORICAL_OR_ADMINISTRATIVE_CONTRADICTION": "claimed sample counts, program start dates, or geographic eligibility boundaries contradict an official historical, statutory, or census record",
     "DOCUMENT_PROVENANCE_ANACHRONISM": "a purported archival PDF or image contains visible post-dated digital fonts, modern word-processor metadata, or raster editor traces incompatible with its claimed origin date",
+    "VECTOR_CURVE_OR_MASKING_ANOMALY": "vector figure curves or spectral traces are cloned or mirrored, embedded raster images are duplicated or covered with opaque white masking boxes, or spectra exhibit zero-noise flatlines",
+    "NUCLEOTIDE_REAGENT_MISMATCH": "reported PCR primer, siRNA, shRNA, or sgRNA sequences fail to bind the claimed target gene or match a real coding gene while labeled as a non-targeting control",
+    "MISIDENTIFIED_CELL_LINE_OR_ACCESSION": "the study relies on a known misidentified or cross-contaminated cell line under its debunked tissue origin without disclosure, or cited GEO/SRA accessions contradict claimed samples",
+    "META_ANALYSIS_OR_SURVIVAL_IMPOSSIBILITY": "recomputed meta-analysis pooled estimates contradict reported values or flip when retracted trials are removed, CONSORT flows fail arithmetic conservation, or Kaplan-Meier risk counts contradict survival monotonicity",
+    "PSYCHOMETRIC_OR_SURVEY_IMPOSSIBILITY": "reported SEM fit indices or Cronbach's alpha contradict closed-form mathematical bounds, or raw survey data shows impossible completion speeds or single-column independent sorting",
+    "ML_METRIC_OR_NOTEBOOK_IMPOSSIBILITY": "reported classification metrics violate exact confusion-matrix or F1 algebra, deposited notebooks or train-test splits show execution or row leakage anomalies, or copied baseline scores contradict the cited paper",
+    "PHYSICAL_OR_CHEMICAL_CONSERVATION_VIOLATION": "reported elemental analysis, exact mass spectroscopy, crystal structure coordinates, solar-cell efficiency, Faradaic efficiency, or battery capacity violate physical or stoichiometric laws",
+    "CROSS_LANGUAGE_OVERLAP_ANOMALY": "ordered proper nouns, dates, numbers, and citations mirror an earlier uncited foreign-language work across seven or more aligned anchors",
+    "PRIMARY_SOURCE_MISQUOTATION": "a claimed verbatim quotation or date attributed to a digitized historical primary source is absent from, negation-reversed relative to, or date-contradicted by the archival record",
     "REPRODUCED_CLEAN": "all checked numbers, tables, or attributions matched canonical public records with zero discrepancies",
 }
 

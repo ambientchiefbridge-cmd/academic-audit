@@ -73,6 +73,11 @@ CHECK_TYPE_TO_LAYER: dict[str, str] = {
     "subpanel_duplication": "figures_and_plots",
     "plot_geometry": "figures_and_plots",
     "document_provenance": "figures_and_plots",
+    "pdf_vector_forensics": "figures_and_plots",
+    "bio_reagent_forensics": "supplementary_files",
+    "clinical_psych_algebra": "statistical_tables",
+    "stem_metrics_forensics": "statistical_tables",
+    "archival_humanities_forensics": "plagiarism_and_overlap",
 }
 
 GIT_SHA40_RE = re.compile(r"^[0-9a-f]{40}$")

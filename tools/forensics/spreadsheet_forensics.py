@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 import csv
+import gzip
 import io
 import math
 import re
@@ -588,11 +589,271 @@ def parse_stata_dta_bytes(dta_bytes: bytes, max_rows: int = 50000) -> list[list[
     return rows
 
 
+def parse_spss_sav_bytes(sav_bytes: bytes) -> list[list[str]]:
+    """Pure-Python parser for standard SPSS .sav ($FL2/$FL3) binary files (uncompressed & bytecode-compressed)."""
+    if len(sav_bytes) < 176 or sav_bytes[:4] not in (b"$FL2", b"$FL3"):
+        raise ValueError("Not a valid SPSS .sav ($FL2/$FL3) binary file")
+
+    layout_le = struct.unpack_from("<i", sav_bytes, 64)[0]
+    layout_be = struct.unpack_from(">i", sav_bytes, 64)[0]
+    if layout_le in (2, 3):
+        endian = "<"
+    elif layout_be in (2, 3):
+        endian = ">"
+    else:
+        raise ValueError(f"Unrecognized SPSS .sav layout code ({layout_le}/{layout_be})")
+
+    ncases = struct.unpack_from(endian + "i", sav_bytes, 80)[0]
+    compression = struct.unpack_from(endian + "i", sav_bytes, 72)[0]
+    bias = struct.unpack_from(endian + "d", sav_bytes, 88)[0]
+
+    pos = 176
+    variables: list[tuple[str, int]] = []  # (name, var_type: 0=numeric, >0=string width)
+    slot_specs: list[tuple[int, int]] = []  # (var_idx, slot_kind: 0=num, >0=str_chunk)
+
+    while pos + 4 <= len(sav_bytes):
+        rec_type = struct.unpack_from(endian + "i", sav_bytes, pos)[0]
+        pos += 4
+        if rec_type == 2:
+            if pos + 28 > len(sav_bytes):
+                break
+            vtype, has_label, n_missing, _print_fmt, _write_fmt = struct.unpack_from(endian + "iiiii", sav_bytes, pos)
+            raw_name = sav_bytes[pos + 20 : pos + 28]
+            pos += 28
+            if has_label:
+                lbl_len = struct.unpack_from(endian + "i", sav_bytes, pos)[0]
+                pos += 4 + ((lbl_len + 3) // 4) * 4
+            if n_missing != 0:
+                pos += 8 * abs(n_missing)
+            if vtype >= 0:
+                vname = raw_name.decode("latin-1", errors="replace").strip() or f"var_{len(variables) + 1}"
+                v_idx = len(variables)
+                variables.append((vname, vtype))
+                slot_specs.append((v_idx, vtype))
+            else:
+                # Continuation 8-byte string slot
+                slot_specs.append((len(variables) - 1, -1))
+        elif rec_type == 3:
+            count = struct.unpack_from(endian + "i", sav_bytes, pos)[0]
+            pos += 4
+            for _ in range(max(0, count)):
+                pos += 8
+                slen = sav_bytes[pos]
+                pos += 1 + ((slen + 7) // 8) * 8 - 1 if (slen + 1) % 8 != 0 else 1 + slen
+        elif rec_type == 4:
+            count = struct.unpack_from(endian + "i", sav_bytes, pos)[0]
+            pos += 4 + 4 * max(0, count)
+        elif rec_type == 6:
+            n_lines = struct.unpack_from(endian + "i", sav_bytes, pos)[0]
+            pos += 4 + 80 * max(0, n_lines)
+        elif rec_type == 7:
+            subtype, size, count = struct.unpack_from(endian + "iii", sav_bytes, pos)
+            pos += 12
+            payload = sav_bytes[pos : pos + max(0, size * count)]
+            pos += max(0, size * count)
+            if subtype == 13:
+                # Long variable names map: SHORT=Long\t...
+                long_map = {}
+                for pair in payload.decode("utf-8", errors="replace").split("\t"):
+                    if "=" in pair:
+                        k, v = pair.split("=", 1)
+                        long_map[k.strip().upper()] = v.strip()
+                variables = [(long_map.get(nm.upper(), nm), vt) for nm, vt in variables]
+        elif rec_type == 999:
+            pos += 4  # filler 0
+            break
+        else:
+            break
+
+    if not variables:
+        raise ValueError("SPSS .sav dictionary contained zero variables")
+
+    rows: list[list[str]] = [[nm for nm, _ in variables]]
+    n_slots = len(slot_specs)
+    sysmis_thresh = -1e307
+
+    if compression == 0:
+        row_bytes = 8 * n_slots
+        max_rows = ncases if ncases > 0 else (len(sav_bytes) - pos) // max(1, row_bytes)
+        for _ in range(min(max_rows, 50000)):
+            if pos + row_bytes > len(sav_bytes):
+                break
+            vals: list[str] = [""] * len(variables)
+            for s_idx, (v_idx, skind) in enumerate(slot_specs):
+                chunk = sav_bytes[pos + 8 * s_idx : pos + 8 * (s_idx + 1)]
+                if skind == 0:
+                    dval = struct.unpack(endian + "d", chunk)[0]
+                    vals[v_idx] = "" if (math.isnan(dval) or math.isinf(dval) or dval <= sysmis_thresh) else f"{dval:.12g}"
+                else:
+                    vals[v_idx] += chunk.decode("latin-1", errors="replace")
+            pos += row_bytes
+            rows.append([v.strip() for v in vals])
+    elif compression == 1:
+        # Bytecode compression: 8 command bytes followed by payload 8-byte blocks
+        cmd_queue: list[int] = []
+        eof_hit = False
+
+        def _next_code() -> int | None:
+            nonlocal pos, eof_hit
+            if not cmd_queue:
+                if pos + 8 > len(sav_bytes):
+                    eof_hit = True
+                    return None
+                cmd_queue.extend(sav_bytes[pos : pos + 8])
+                pos += 8
+            return cmd_queue.pop(0)
+
+        while not eof_hit and len(rows) - 1 < (ncases if ncases > 0 else 50000):
+            vals = [""] * len(variables)
+            slot_i = 0
+            while slot_i < n_slots:
+                code = _next_code()
+                if code is None or code == 252:
+                    eof_hit = True
+                    break
+                if code == 0:
+                    continue
+                v_idx, skind = slot_specs[slot_i]
+                if code == 253:
+                    if pos + 8 > len(sav_bytes):
+                        eof_hit = True
+                        break
+                    chunk = sav_bytes[pos : pos + 8]
+                    pos += 8
+                    if skind == 0:
+                        dval = struct.unpack(endian + "d", chunk)[0]
+                        vals[v_idx] = "" if (math.isnan(dval) or math.isinf(dval) or dval <= sysmis_thresh) else f"{dval:.12g}"
+                    else:
+                        vals[v_idx] += chunk.decode("latin-1", errors="replace")
+                elif code == 254:
+                    if skind != 0:
+                        vals[v_idx] += "        "
+                elif code == 255:
+                    if skind == 0:
+                        vals[v_idx] = ""
+                else:
+                    if skind == 0:
+                        vals[v_idx] = f"{(float(code) - bias):.12g}"
+                slot_i += 1
+            if slot_i == n_slots:
+                rows.append([v.strip() for v in vals])
+    else:
+        raise ValueError(f"Unsupported SPSS .sav compression mode: {compression}")
+    return rows
+
+
+def parse_r_rds_bytes(rds_bytes: bytes) -> list[list[str]]:
+    """Pure-Python parser for R .rds XDR v2/v3 serialized data.frame files (raw or gzip-compressed)."""
+    raw = gzip.decompress(rds_bytes) if rds_bytes[:2] == b"\x1f\x8b" else rds_bytes
+    if len(raw) < 16 or raw[:2] != b"X\n":
+        raise ValueError("Not a valid R XDR .rds file (expected 'X\\n' header)")
+
+    pos = 2
+    fmt_ver, _r_ver, _r_min = struct.unpack_from(">iii", raw, pos)
+    pos += 12
+    if fmt_ver == 3:
+        enc_len = struct.unpack_from(">i", raw, pos)[0]
+        pos += 4 + max(0, enc_len)
+    elif fmt_ver != 2:
+        raise ValueError(f"Unsupported R .rds format version: {fmt_ver}")
+
+    ref_table: list[Any] = []
+
+    def _read_i32() -> int:
+        nonlocal pos
+        v = struct.unpack_from(">i", raw, pos)[0]
+        pos += 4
+        return v
+
+    def _read_sexp() -> tuple[Any, dict[str, Any]]:
+        nonlocal pos
+        flags = _read_i32()
+        stype = flags & 0xFF
+        has_attr = bool(flags & (1 << 9))
+        has_tag = bool(flags & (1 << 10))
+
+        if stype == 254:  # NILVALUE_SXP
+            return None, {}
+        if stype == 255:  # REFSXP
+            ref_idx = (flags >> 8) if (flags >> 8) > 0 else _read_i32()
+            val = ref_table[ref_idx - 1] if 1 <= ref_idx <= len(ref_table) else None
+            return val, {}
+        if stype == 1:  # SYMSXP
+            pname, _ = _read_sexp()
+            ref_table.append(pname)
+            return pname, {}
+        if stype == 9:  # CHARSXP
+            length = _read_i32()
+            if length < 0:
+                return "", {}
+            s = raw[pos : pos + length].decode("utf-8", errors="replace")
+            pos += length
+            return s, {}
+
+        attrs: dict[str, Any] = {}
+        if stype == 2:  # LISTSXP (attribute pairlist)
+            tag_name = None
+            if has_attr:
+                _read_sexp()
+            if has_tag:
+                tag_name, _ = _read_sexp()
+            car, _ = _read_sexp()
+            cdr, cdr_attrs = _read_sexp()
+            out_dict: dict[str, Any] = {}
+            if isinstance(cdr, dict):
+                out_dict.update(cdr)
+            elif cdr_attrs:
+                out_dict.update(cdr_attrs)
+            if tag_name is not None:
+                out_dict[str(tag_name)] = car
+            return out_dict, out_dict
+
+        val: Any = None
+        if stype == 14:  # REALSXP
+            n = _read_i32()
+            arr = struct.unpack_from(f">{n}d", raw, pos)
+            pos += 8 * n
+            val = ["" if (math.isnan(x) or math.isinf(x)) else f"{x:.12g}" for x in arr]
+        elif stype in (10, 13):  # LGLSXP / INTSXP
+            n = _read_i32()
+            arr = struct.unpack_from(f">{n}i", raw, pos)
+            pos += 4 * n
+            val = ["" if x == -2147483648 else str(x) for x in arr]
+        elif stype == 16:  # STRSXP
+            n = _read_i32()
+            val = [str(_read_sexp()[0] or "") for _ in range(n)]
+        elif stype == 19:  # VECSXP (list / data.frame)
+            n = _read_i32()
+            val = [_read_sexp()[0] for _ in range(n)]
+        else:
+            raise ValueError(f"Unsupported R .rds SEXP type: {stype}")
+
+        if has_attr:
+            a_val, _ = _read_sexp()
+            if isinstance(a_val, dict):
+                attrs = a_val
+        return val, attrs
+
+    obj, attrs = _read_sexp()
+    if not isinstance(obj, list) or not obj or not all(isinstance(col, list) for col in obj):
+        raise ValueError("R .rds object is not a tabular data.frame (VECSXP of equal-length columns)")
+    col_names = attrs.get("names") if isinstance(attrs.get("names"), list) else [f"col_{i + 1}" for i in range(len(obj))]
+    n_rows = min(len(col) for col in obj)
+    rows: list[list[str]] = [[str(nm) for nm in col_names[: len(obj)]]]
+    for r_idx in range(n_rows):
+        rows.append([str(col[r_idx]) for col in obj])
+    return rows
+
+
 def extract_tabular_rows(raw_bytes: bytes, filename: str = "dataset.csv") -> list[list[str]]:
-    """Extract tabular string rows from .dta, .xlsx, .tsv, or .csv bytes."""
+    """Extract tabular string rows from .dta, .sav, .rds, .xlsx, .tsv, or .csv bytes."""
     ext = ("." + filename.rsplit(".", 1)[-1].lower()) if "." in filename else ""
     if ext == ".dta" or raw_bytes.lstrip().startswith(b"<stata_dta>") or (len(raw_bytes) >= 109 and raw_bytes[0] in (113, 114, 115) and raw_bytes[1] in (1, 2)):
         return parse_stata_dta_bytes(raw_bytes)
+    if ext == ".sav" or raw_bytes[:4] in (b"$FL2", b"$FL3"):
+        return parse_spss_sav_bytes(raw_bytes)
+    if ext == ".rds" or raw_bytes[:2] == b"X\n":
+        return parse_r_rds_bytes(raw_bytes)
     if ext == ".xlsx" or raw_bytes[:2] == b"PK":
         sheets = parse_xlsx_sheets(raw_bytes)
         for sname in sorted(sheets):
@@ -610,7 +871,7 @@ def verify_spreadsheet_forensics(
     group_col: int | None = None,
     has_header: bool = True,
 ) -> dict[str, Any]:
-    """Deterministic verifier for deposited .xlsx XML tamper signals and .xlsx/.csv/.dta microdata anomalies."""
+    """Deterministic verifier for deposited .xlsx XML tamper signals and .xlsx/.csv/.dta/.sav/.rds microdata anomalies."""
     ext = ("." + filename.rsplit(".", 1)[-1].lower()) if "." in filename else ""
     xml_report: dict[str, Any] | None = None
     micro_reports: list[dict[str, Any]] = []
@@ -621,6 +882,18 @@ def verify_spreadsheet_forensics(
         rows = parse_stata_dta_bytes(raw_bytes)
         rep = inspect_tabular_microdata(rows, group_col=group_col, has_header=True)
         rep["sheet"] = "stata_dta"
+        micro_reports.append(rep)
+    elif ext == ".sav" or raw_bytes[:4] in (b"$FL2", b"$FL3"):
+        detected_format = "spss_sav"
+        rows = parse_spss_sav_bytes(raw_bytes)
+        rep = inspect_tabular_microdata(rows, group_col=group_col, has_header=True)
+        rep["sheet"] = "spss_sav"
+        micro_reports.append(rep)
+    elif ext == ".rds" or raw_bytes[:2] == b"X\n":
+        detected_format = "r_rds"
+        rows = parse_r_rds_bytes(raw_bytes)
+        rep = inspect_tabular_microdata(rows, group_col=group_col, has_header=True)
+        rep["sheet"] = "r_rds"
         micro_reports.append(rep)
     elif ext == ".xlsx" or raw_bytes[:2] == b"PK":
         detected_format = "xlsx"

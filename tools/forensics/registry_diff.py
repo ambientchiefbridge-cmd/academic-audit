@@ -312,31 +312,102 @@ def analyze_registry_timeline(
     }
 
 
+def _normalize_generic_registry_record(reg_obj: dict[str, Any]) -> dict[str, Any]:
+    """Normalize ClinicalTrials.gov v2, PROSPERO, ISRCTN, WHO ICTRP, OSF, AsPredicted, or AEA RCT JSON."""
+    if "protocolSection" in reg_obj:
+        proto = reg_obj.get("protocolSection") or {}
+        id_mod = proto.get("identificationModule") or {}
+        outcomes_mod = proto.get("outcomesModule") or {}
+        reg_primaries = outcomes_mod.get("primaryOutcomes") or []
+        design_mod = proto.get("designModule") or {}
+        enroll_info = design_mod.get("enrollmentInfo") or {}
+        reg_n = enroll_info.get("count")
+        return {
+            "registry_type": "clinicaltrials_gov",
+            "registration_id": str(id_mod.get("nctId") or ""),
+            "primary_outcomes": [str(o.get("measure") or "").strip() for o in reg_primaries if o.get("measure")],
+            "timeframes": [str(o.get("timeFrame") or "").strip() for o in reg_primaries if o.get("timeFrame")],
+            "enrollment": int(reg_n) if isinstance(reg_n, (int, float)) and reg_n > 0 else None,
+            "is_ctgov": True,
+        }
+    # OSF Registrations JSON API v2
+    if isinstance(reg_obj.get("data"), dict) and isinstance((reg_obj["data"].get("attributes")), dict):
+        parsed_osf = parse_historical_registry_snapshot(json.dumps(reg_obj).encode("utf-8"))
+        return {
+            "registry_type": "osf_registration",
+            "registration_id": str(reg_obj["data"].get("id") or ""),
+            "primary_outcomes": list(parsed_osf.get("primary_outcomes") or []),
+            "timeframes": list(parsed_osf.get("timeframes") or []),
+            "enrollment": parsed_osf.get("enrollment"),
+            "start_date": str(reg_obj.get("start_date") or ""),
+            "registration_date": str(parsed_osf.get("date_registered") or ""),
+            "is_ctgov": False,
+        }
+    # Generalized registry schema: PROSPERO (CRD), ISRCTN, WHO ICTRP, AsPredicted, AEA RCT Registry
+    reg_type = str(reg_obj.get("registry_type") or "generic_preregistration").strip().lower()
+    reg_id = str(
+        reg_obj.get("registration_id")
+        or reg_obj.get("prospero_id")
+        or reg_obj.get("isrctn_id")
+        or reg_obj.get("aea_id")
+        or reg_obj.get("aspredicted_id")
+        or reg_obj.get("nct_id")
+        or ""
+    ).strip()
+    raw_outcomes = reg_obj.get("primary_outcomes") or reg_obj.get("hypotheses") or []
+    if isinstance(raw_outcomes, str):
+        raw_outcomes = [raw_outcomes]
+    raw_tfs = reg_obj.get("timeframes") or []
+    if isinstance(raw_tfs, str):
+        raw_tfs = [raw_tfs]
+    enr = reg_obj.get("enrollment") or reg_obj.get("planned_n") or reg_obj.get("sample_size")
+    return {
+        "registry_type": reg_type,
+        "registration_id": reg_id,
+        "primary_outcomes": [str(x).strip() for x in raw_outcomes if str(x).strip()],
+        "timeframes": [str(x).strip() for x in raw_tfs if str(x).strip()],
+        "enrollment": int(enr) if isinstance(enr, (int, float)) and enr > 0 else None,
+        "start_date": str(reg_obj.get("start_date") or ""),
+        "registration_date": str(reg_obj.get("registration_date") or reg_obj.get("date_registered") or ""),
+        "is_ctgov": False,
+    }
+
+
 def verify_trial_registry_alignment(
     nct_study_json: dict[str, Any],
     paper_claims: dict[str, Any],
     historical_snapshot_bytes: bytes | None = None,
     paper_received_date: str = "",
 ) -> dict[str, Any]:
-    """Compare ClinicalTrials.gov APIv2 and optional pre-completion historical snapshot against paper claims."""
-    proto = nct_study_json.get("protocolSection") or {}
-    id_mod = proto.get("identificationModule") or {}
-    nct_id = str(id_mod.get("nctId") or paper_claims.get("nct_id") or "")
+    """Compare ClinicalTrials.gov, PROSPERO, ISRCTN, WHO ICTRP, OSF, AsPredicted, or AEA RCT records against paper claims."""
+    norm = _normalize_generic_registry_record(nct_study_json)
+    nct_id = norm["registration_id"] or str(paper_claims.get("nct_id") or paper_claims.get("registration_id") or "")
+    reg_measures = norm["primary_outcomes"]
+    reg_timeframes = norm["timeframes"]
+    reg_n = norm["enrollment"]
 
-    outcomes_mod = proto.get("outcomesModule") or {}
-    reg_primaries = outcomes_mod.get("primaryOutcomes") or []
-    reg_measures = [str(o.get("measure") or "").strip() for o in reg_primaries if o.get("measure")]
-    reg_timeframes = [str(o.get("timeFrame") or "").strip() for o in reg_primaries if o.get("timeFrame")]
-
-    design_mod = proto.get("designModule") or {}
-    enroll_info = design_mod.get("enrollmentInfo") or {}
-    reg_n = enroll_info.get("count")
-    reg_n = int(reg_n) if isinstance(reg_n, (int, float)) and reg_n > 0 else None
-
-    timeline = analyze_registry_timeline(
-        nct_study_json,
-        paper_received_date=paper_received_date or str(paper_claims.get("paper_received_date") or ""),
-    )
+    if norm["is_ctgov"]:
+        timeline = analyze_registry_timeline(
+            nct_study_json,
+            paper_received_date=paper_received_date or str(paper_claims.get("paper_received_date") or ""),
+        )
+    else:
+        d_start = _parse_iso_date(norm.get("start_date") or "")
+        d_reg = _parse_iso_date(norm.get("registration_date") or "")
+        retro_days = (d_reg - d_start).days if (d_start and d_reg) else None
+        timeline = {
+            "start_date": norm.get("start_date") or None,
+            "primary_completion_date": None,
+            "completion_date": None,
+            "study_first_submit_date": norm.get("registration_date") or None,
+            "study_first_post_date": norm.get("registration_date") or None,
+            "last_update_post_date": None,
+            "retrospective_days": retro_days,
+            "retrospective_registration_gt90d": bool(retro_days is not None and retro_days > 90),
+            "post_completion_update_days": None,
+            "post_completion_update_gt30d": False,
+            "post_received_update": False,
+        }
 
     pub_outcomes = [str(x).strip() for x in (paper_claims.get("published_primary_outcomes") or []) if str(x).strip()]
     pub_timeframe = str(paper_claims.get("published_timeframe") or "").strip()

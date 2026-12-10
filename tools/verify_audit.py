@@ -20,14 +20,19 @@ TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
+from forensics.archival_humanities_forensics import verify_archival_humanities_forensics  # noqa: E402
 from forensics.baseline_and_figures import (  # noqa: E402
     verify_baseline_table_carlisle,
     verify_subpanel_duplication,
 )
+from forensics.bio_reagent_forensics import verify_bio_reagent_forensics  # noqa: E402
 from forensics.citation_integrity import verify_citation_claim_integrity  # noqa: E402
+from forensics.clinical_psych_algebra import verify_clinical_psych_algebra  # noqa: E402
 from forensics.correlation_and_matrix import verify_correlation_matrix_and_regression  # noqa: E402
 from forensics.document_provenance import verify_document_provenance  # noqa: E402
 from forensics.economics_forensics import verify_economics_forensics  # noqa: E402
+from forensics.pdf_vector_forensics import verify_pdf_vector_forensics  # noqa: E402
+from forensics.stem_metrics_forensics import verify_stem_metrics_forensics  # noqa: E402
 from forensics.fabrication_indicators import (  # noqa: E402
     verify_citation_forensics,
     verify_synthetic_data_forensics,
@@ -874,6 +879,229 @@ def _run_kernel_check(
                 claimed_origin_year=params.get("claimed_origin_year"),
                 claimed_raw_archival_scan=bool(params.get("claimed_raw_archival_scan", False)),
             )
+        elif ctype == "pdf_vector_forensics":
+            pv_mode = str(params.get("mode") or "").strip().lower()
+            if pv_mode == "vector_curve_cloning":
+                pdf_sid = str(params.get("pdf_source_id") or "")
+                if pdf_sid and pdf_sid not in sources:
+                    return {}, errors + [f"Gate A: pdf_vector_forensics missing pdf_source_id {pdf_sid!r}"]
+                res = verify_pdf_vector_forensics(
+                    mode=pv_mode,
+                    pdf_bytes=sources.get(pdf_sid) if pdf_sid else None,
+                    curves=params.get("curves"),
+                    min_vertices=int(params.get("min_vertices", 25)),
+                    min_abs_r=float(params.get("min_abs_r", 0.999)),
+                    window_size=int(params.get("window_size", 24)),
+                )
+            elif pv_mode == "pdf_xobject_or_mask_tamper":
+                pdf_sid = str(params.get("pdf_source_id") or (locator or {}).get("source_id") or "")
+                if pdf_sid not in sources:
+                    return {}, errors + [f"Gate A: pdf_vector_forensics missing pdf_source_id {pdf_sid!r}"]
+                res = verify_pdf_vector_forensics(
+                    mode=pv_mode,
+                    pdf_bytes=sources[pdf_sid],
+                    min_xobject_bytes=int(params.get("min_xobject_bytes", 2048)),
+                )
+            elif pv_mode == "jcamp_spectral_cloning":
+                sp_sid = str(params.get("spectrum_source_id") or "")
+                if sp_sid not in sources:
+                    return {}, errors + [f"Gate A: pdf_vector_forensics missing spectrum_source_id {sp_sid!r}"]
+                res = verify_pdf_vector_forensics(
+                    mode=pv_mode,
+                    raw_bytes=sources[sp_sid],
+                    window_size=int(params.get("window_size", 30)),
+                    min_flatline_run=int(params.get("min_flatline_run", 40)),
+                )
+            else:
+                return {}, errors + [f"Gate A: unsupported pdf_vector_forensics mode {pv_mode!r}"]
+        elif ctype == "bio_reagent_forensics":
+            br_mode = str(params.get("mode") or "").strip().lower()
+            if br_mode == "nucleotide_reagent_mismatch":
+                t_seq_sid = str(params.get("target_sequence_source_id") or "")
+                a_seq_sid = str(params.get("actual_hit_sequence_source_id") or "")
+                t_seq = sources[t_seq_sid].decode("utf-8", errors="replace") if (t_seq_sid and t_seq_sid in sources) else str(params.get("canonical_target_sequence") or "")
+                a_seq = sources[a_seq_sid].decode("utf-8", errors="replace") if (a_seq_sid and a_seq_sid in sources) else str(params.get("canonical_actual_hit_sequence") or "")
+                res = verify_bio_reagent_forensics(
+                    mode=br_mode,
+                    reagent_kind=str(params.get("reagent_kind") or "primer_pair"),
+                    claimed_gene=str(params.get("claimed_gene") or ""),
+                    claimed_species=str(params.get("claimed_species") or "Homo sapiens"),
+                    forward_seq=str(params.get("forward_seq") or ""),
+                    reverse_seq=str(params.get("reverse_seq") or ""),
+                    reagent_seq=str(params.get("reagent_seq") or ""),
+                    canonical_target_sequence=t_seq,
+                    canonical_actual_hit_sequence=a_seq,
+                    actual_hit_gene=str(params.get("actual_hit_gene") or ""),
+                    claimed_amplicon_bp=params.get("claimed_amplicon_bp"),
+                    claimed_non_targeting_control=bool(params.get("claimed_non_targeting_control", False)),
+                    min_match_nt=int(params.get("min_match_nt", 18)),
+                )
+            elif br_mode == "misidentified_cell_line":
+                t_sid = str((locator or {}).get("source_id") or params.get("target_source_id") or "")
+                t_full = ""
+                if t_sid and t_sid in sources:
+                    raw_t = sources[t_sid]
+                    if raw_t[:5] == b"%PDF-":
+                        t_full = " ".join(extract_pdf_pages_text(raw_t))
+                    elif raw_t.lstrip().startswith(b"<"):
+                        t_full = " ".join(etree.fromstring(raw_t, parser=etree.XMLParser(recover=True)).itertext())
+                    else:
+                        t_full = raw_t.decode("utf-8", errors="replace")
+                cs_sid = str(params.get("cellosaurus_source_id") or "")
+                cs_obj = json.loads(sources[cs_sid].decode("utf-8")) if (cs_sid and cs_sid in sources) else None
+                res = verify_bio_reagent_forensics(
+                    mode=br_mode,
+                    cell_line_name=str(params.get("cell_line_name") or ""),
+                    claimed_tissue_or_cancer=str(params.get("claimed_tissue_or_cancer") or ""),
+                    paper_full_text=t_full,
+                    discloses_misidentification=bool(params.get("discloses_misidentification", False)),
+                    cellosaurus_record_obj=cs_obj,
+                )
+            elif br_mode == "geo_sra_accession_mismatch":
+                acc_sid = str(params.get("accession_source_id") or "")
+                if acc_sid not in sources:
+                    return {}, errors + [f"Gate A: bio_reagent_forensics missing accession_source_id {acc_sid!r}"]
+                acc_obj = json.loads(sources[acc_sid].decode("utf-8"))
+                res = verify_bio_reagent_forensics(
+                    mode=br_mode,
+                    accession=str(params.get("accession") or acc_obj.get("accession") or ""),
+                    canonical_record_obj=acc_obj,
+                    claimed_sample_n=params.get("claimed_sample_n"),
+                    claimed_organism=str(params.get("claimed_organism") or ""),
+                    claimed_tissue_or_disease=str(params.get("claimed_tissue_or_disease") or ""),
+                    discloses_subset=bool(params.get("discloses_subset", False)),
+                )
+            else:
+                return {}, errors + [f"Gate A: unsupported bio_reagent_forensics mode {br_mode!r}"]
+        elif ctype == "clinical_psych_algebra":
+            cp_mode = str(params.get("mode") or "").strip().lower()
+            if cp_mode == "survey_sort_and_timestamp_tamper":
+                ds_sid = str(params.get("dataset_source_id") or "")
+                if ds_sid not in sources:
+                    return {}, errors + [f"Gate A: clinical_psych_algebra missing dataset_source_id {ds_sid!r}"]
+                res = verify_clinical_psych_algebra(
+                    mode=cp_mode,
+                    raw_bytes=sources[ds_sid],
+                    filename=str(params.get("filename") or "survey.csv"),
+                    id_col=params.get("id_col"),
+                    start_col=params.get("start_col"),
+                    end_col=params.get("end_col"),
+                    duration_col=params.get("duration_col"),
+                    item_count=int(params.get("item_count") or 0),
+                    check_independent_column_sort=bool(params.get("check_independent_column_sort", True)),
+                )
+            else:
+                res = verify_clinical_psych_algebra(**params)
+        elif ctype == "stem_metrics_forensics":
+            sm_mode = str(params.get("mode") or "").strip().lower()
+            if sm_mode == "notebook_and_split_integrity":
+                nb_sid = str(params.get("notebook_source_id") or "")
+                tr_sid = str(params.get("train_source_id") or "")
+                te_sid = str(params.get("test_source_id") or "")
+                if nb_sid and nb_sid not in sources:
+                    return {}, errors + [f"Gate A: stem_metrics_forensics missing notebook_source_id {nb_sid!r}"]
+                if tr_sid and tr_sid not in sources:
+                    return {}, errors + [f"Gate A: stem_metrics_forensics missing train_source_id {tr_sid!r}"]
+                if te_sid and te_sid not in sources:
+                    return {}, errors + [f"Gate A: stem_metrics_forensics missing test_source_id {te_sid!r}"]
+                res = verify_stem_metrics_forensics(
+                    mode=sm_mode,
+                    ipynb_bytes=sources.get(nb_sid) if nb_sid else None,
+                    train_bytes=sources.get(tr_sid) if tr_sid else None,
+                    test_bytes=sources.get(te_sid) if te_sid else None,
+                    train_filename=str(params.get("train_filename") or "train.csv"),
+                    test_filename=str(params.get("test_filename") or "test.csv"),
+                    min_overlap_rows=int(params.get("min_overlap_rows", 5)),
+                    min_overlap_fraction=float(params.get("min_overlap_fraction", 0.01)),
+                )
+            elif sm_mode == "copied_baseline_table_drift":
+                pr_sid = str(params.get("prior_source_id") or "")
+                if pr_sid not in sources:
+                    return {}, errors + [f"Gate A: stem_metrics_forensics missing prior_source_id {pr_sid!r}"]
+                raw_p = sources[pr_sid]
+                if raw_p[:5] == b"%PDF-":
+                    pr_text = " ".join(extract_pdf_pages_text(raw_p))
+                elif raw_p.lstrip().startswith(b"<"):
+                    pr_text = " ".join(etree.fromstring(raw_p, parser=etree.XMLParser(recover=True)).itertext())
+                else:
+                    pr_text = raw_p.decode("utf-8", errors="replace")
+                res = verify_stem_metrics_forensics(
+                    mode=sm_mode,
+                    prior_paper_text=pr_text,
+                    comparisons=list(params.get("comparisons") or []),
+                    score_tol=float(params.get("score_tol", 0.5)),
+                    discloses_reimplementation=bool(params.get("discloses_reimplementation", False)),
+                )
+            elif sm_mode == "chemical_stoichiometry_and_hrms":
+                cif_sid = str(params.get("cif_source_id") or "")
+                if cif_sid and cif_sid not in sources:
+                    return {}, errors + [f"Gate A: stem_metrics_forensics missing cif_source_id {cif_sid!r}"]
+                res = verify_stem_metrics_forensics(
+                    mode=sm_mode,
+                    formula=str(params.get("formula") or ""),
+                    reported_elemental_pct=params.get("reported_elemental_pct"),
+                    elemental_tol_pct=float(params.get("elemental_tol_pct", 0.45)),
+                    hrms_ion=str(params.get("hrms_ion") or "[M+H]+"),
+                    reported_hrms_mz=params.get("reported_hrms_mz"),
+                    hrms_tol_ppm=float(params.get("hrms_tol_ppm", 10.0)),
+                    cif_bytes=sources.get(cif_sid) if cif_sid else None,
+                    reported_cif_r_factor=params.get("reported_cif_r_factor"),
+                )
+            else:
+                res = verify_stem_metrics_forensics(**params)
+        elif ctype == "archival_humanities_forensics":
+            ah_mode = str(params.get("mode") or "").strip().lower()
+            if ah_mode == "cross_language_citation_and_entity_overlap":
+                pr_sid = str(params.get("prior_source_id") or "")
+                if pr_sid not in sources:
+                    return {}, errors + [f"Gate A: archival_humanities_forensics missing prior_source_id {pr_sid!r}"]
+                raw_pr = sources[pr_sid]
+                if raw_pr[:5] == b"%PDF-":
+                    pr_text = " ".join(extract_pdf_pages_text(raw_pr))
+                elif raw_pr.lstrip().startswith(b"<"):
+                    pr_text = " ".join(etree.fromstring(raw_pr, parser=etree.XMLParser(recover=True)).itertext())
+                else:
+                    pr_text = raw_pr.decode("utf-8", errors="replace")
+                t_sid = str((locator or {}).get("source_id") or params.get("target_source_id") or "")
+                t_full = ""
+                if t_sid and t_sid in sources:
+                    raw_t = sources[t_sid]
+                    t_full = " ".join(extract_pdf_pages_text(raw_t)) if raw_t[:5] == b"%PDF-" else raw_t.decode("utf-8", errors="replace")
+                res = verify_archival_humanities_forensics(
+                    mode=ah_mode,
+                    target_passage=str((locator or {}).get("verbatim_quote") or params.get("target_passage") or ""),
+                    prior_foreign_passage=str(params.get("prior_foreign_passage") or pr_text),
+                    target_pub_year=int(params["target_pub_year"]),
+                    prior_pub_year=int(params["prior_pub_year"]),
+                    prior_author_surnames=list(params.get("prior_author_surnames") or []),
+                    shared_authors=params.get("shared_authors"),
+                    target_full_text=t_full,
+                    prior_work_title_anchor=str(params.get("prior_work_title_anchor") or ""),
+                    explicit_target_sequence=params.get("explicit_target_sequence"),
+                    explicit_prior_sequence=params.get("explicit_prior_sequence"),
+                    min_lcs=int(params.get("min_lcs", 7)),
+                )
+            elif ah_mode == "primary_source_quote_verification":
+                canon_sid = str(params.get("canonical_source_id") or "")
+                if canon_sid not in sources:
+                    return {}, errors + [f"Gate A: archival_humanities_forensics missing canonical_source_id {canon_sid!r}"]
+                raw_c = sources[canon_sid]
+                if raw_c[:5] == b"%PDF-":
+                    c_text = " ".join(extract_pdf_pages_text(raw_c))
+                elif raw_c.lstrip().startswith(b"<"):
+                    c_text = " ".join(etree.fromstring(raw_c, parser=etree.XMLParser(recover=True)).itertext())
+                else:
+                    c_text = raw_c.decode("utf-8", errors="replace")
+                res = verify_archival_humanities_forensics(
+                    mode=ah_mode,
+                    claimed_quote=str(params.get("claimed_quote") or (locator or {}).get("verbatim_quote") or ""),
+                    canonical_primary_source_text=c_text,
+                    claimed_source_year=params.get("claimed_source_year"),
+                    canonical_source_year=params.get("canonical_source_year"),
+                    min_quote_tokens=int(params.get("min_quote_tokens", 8)),
+                )
+            else:
+                return {}, errors + [f"Gate A: unsupported archival_humanities_forensics mode {ah_mode!r}"]
         elif ctype == "spinbot_plagiarism":
             prior_sid = str(params.get("prior_source_id") or "")
             if prior_sid not in sources:

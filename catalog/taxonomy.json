@@ -409,11 +409,110 @@
         "document_provenance_quote"
       ]
     },
+    "VECTOR_CURVE_OR_MASKING_ANOMALY": {
+      "severity": "MATHEMATICAL_IMPOSSIBILITY",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["pdf_vector_forensics"],
+      "description": "PDF vector content streams or JCAMP-DX spectral data exhibit cloned, affine-rescaled, or mirrored 1D curves, repeated baseline noise segments, duplicated XObject image binaries, opaque white masking rectangles over embedded raster images, or zero-variance spectral flatlines.",
+      "required_falsification_fields": [
+        "distinct_experimental_conditions_verified",
+        "figure_caption_and_source_verified",
+        "figure_caption_quote"
+      ]
+    },
+    "NUCLEOTIDE_REAGENT_MISMATCH": {
+      "severity": "MATHEMATICAL_IMPOSSIBILITY",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["bio_reagent_forensics"],
+      "description": "Reported PCR primers, siRNA, shRNA, or sgRNA sequences fail to bind the claimed canonical target gene or species, produce an incompatible amplicon length, or match a real coding gene while labeled as a non-targeting control.",
+      "required_falsification_fields": [
+        "canonical_transcript_sequence_verified",
+        "strand_and_isoform_checked",
+        "methods_or_table_quote"
+      ]
+    },
+    "MISIDENTIFIED_CELL_LINE_OR_ACCESSION": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["bio_reagent_forensics"],
+      "description": "Methods use a canonical ICLAC/Cellosaurus misidentified or cross-contaminated cell line under its debunked tissue origin without disclosure, or cited GEO/SRA accessions contradict claimed organism, tissue, or sample count.",
+      "required_falsification_fields": [
+        "canonical_registry_or_accession_verified",
+        "misidentification_or_subset_disclosure_searched",
+        "methods_quote"
+      ]
+    },
+    "META_ANALYSIS_OR_SURVIVAL_IMPOSSIBILITY": {
+      "severity": "MATHEMATICAL_IMPOSSIBILITY",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["clinical_psych_algebra"],
+      "description": "Recomputed fixed- and random-effects meta-analysis pooled estimates or CIs contradict reported results (or flip upon removing retracted included studies), CONSORT participant flows fail arithmetic conservation, Kaplan-Meier numbers-at-risk increase or contradict events, or enrollment predates IRB approval.",
+      "required_falsification_fields": [
+        "study_table_or_flow_values_verified",
+        "effect_scale_and_model_checked",
+        "table_or_methods_quote"
+      ]
+    },
+    "PSYCHOMETRIC_OR_SURVEY_IMPOSSIBILITY": {
+      "severity": "MATHEMATICAL_IMPOSSIBILITY",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["clinical_psych_algebra"],
+      "description": "Reported SEM/CFA RMSEA contradicts closed-form chi2/df/N algebra, Cronbach's alpha violates mathematical bounds, or deposited survey microdata (.csv/.xlsx/.sav/.rds) exhibits impossible sub-second completion durations or single-column independent sorting relative to participant IDs.",
+      "required_falsification_fields": [
+        "model_fit_or_raw_survey_verified",
+        "scale_or_sorting_disclosure_checked",
+        "table_or_methods_quote"
+      ]
+    },
+    "ML_METRIC_OR_NOTEBOOK_IMPOSSIBILITY": {
+      "severity": "MATHEMATICAL_IMPOSSIBILITY",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["stem_metrics_forensics"],
+      "description": "Reported classification metrics violate exact confusion-matrix, F1 harmonic-mean, or prevalence-accuracy algebra, Jupyter notebooks contain unexecuted output cells or non-monotonic execution regressions, deposited train/test splits contain exact row leakage, or copied prior-paper baseline scores contradict the cited paper.",
+      "required_falsification_fields": [
+        "metric_scale_and_averaging_checked",
+        "reimplementation_or_split_disclosure_searched",
+        "table_or_methods_quote"
+      ]
+    },
+    "PHYSICAL_OR_CHEMICAL_CONSERVATION_VIOLATION": {
+      "severity": "MATHEMATICAL_IMPOSSIBILITY",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["stem_metrics_forensics"],
+      "description": "Reported elemental analysis percentages, HRMS exact mass (ppm), crystallographic .cif interatomic distances/R-factor, solar-cell PCE identity, Faradaic efficiency (<=100%), or battery specific capacity violate exact stoichiometric or physical conservation laws.",
+      "required_falsification_fields": [
+        "formula_adduct_or_units_verified",
+        "measurement_conditions_checked",
+        "methods_or_table_quote"
+      ]
+    },
+    "CROSS_LANGUAGE_OVERLAP_ANOMALY": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["archival_humanities_forensics"],
+      "description": "Ordered language-invariant anchor sequences (proper nouns, historical dates, numeric quantities, and citations) align across >=7 steps with an earlier uncited foreign-language work by disjoint authors (order permutation bound p < 2e-4).",
+      "required_falsification_fields": [
+        "prior_foreign_work_priority_verified",
+        "disjoint_authors_verified",
+        "target_and_prior_passage_quotes"
+      ]
+    },
+    "PRIMARY_SOURCE_MISQUOTATION": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["archival_humanities_forensics"],
+      "description": "A claimed verbatim quotation or document date attributed to a digitized historical primary source is absent from, negation-reversed relative to, or date-contradicted by the canonical archival record.",
+      "required_falsification_fields": [
+        "canonical_archival_edition_verified",
+        "ocr_variant_or_translation_checked",
+        "claimed_and_canonical_quotes"
+      ]
+    },
     "REPRODUCED_CLEAN": {
       "severity": "REPRODUCED_CLEAN",
       "category": "REPRODUCED_CLEAN",
-      "kernel_checks": ["grim", "grimmer", "sprite_milp", "nhst", "contingency", "registry_diff", "reexecution_sandbox", "baseline_carlisle", "law_review_overlap", "bluebook_footnote_laundering", "legal_authority_misquotation", "legal_coi_and_recycling", "synthetic_data_forensics", "citation_forensics", "citation_claim_integrity", "evidential_fragility", "spreadsheet_forensics", "correlation_matrix_forensics", "supplement_conservation", "portfolio_reuse", "plot_geometry", "structural_isomorphism", "funding_coi", "version_diff", "paper_code_drift", "economics_forensics", "document_provenance"],
-      "description": "All audited summary statistics, table margins, registry records, deposited dataset pipelines, panel/historical records, archival document provenance checks, pinned code repositories, or historical attribution checks reproduce within standard tolerances with zero confirmed anomalies.",
+      "kernel_checks": ["grim", "grimmer", "sprite_milp", "nhst", "contingency", "registry_diff", "reexecution_sandbox", "baseline_carlisle", "law_review_overlap", "bluebook_footnote_laundering", "legal_authority_misquotation", "legal_coi_and_recycling", "synthetic_data_forensics", "citation_forensics", "citation_claim_integrity", "evidential_fragility", "spreadsheet_forensics", "correlation_matrix_forensics", "supplement_conservation", "portfolio_reuse", "plot_geometry", "structural_isomorphism", "funding_coi", "version_diff", "paper_code_drift", "economics_forensics", "document_provenance", "pdf_vector_forensics", "bio_reagent_forensics", "clinical_psych_algebra", "stem_metrics_forensics", "archival_humanities_forensics"],
+      "description": "All audited summary statistics, table margins, registry records, deposited dataset pipelines, biological reagents, spectral/vector figures, physical/chemical bounds, panel/historical records, archival document provenance checks, pinned code repositories, or historical attribution checks reproduce within standard tolerances with zero confirmed anomalies.",
       "required_falsification_fields": [
         "methods_quote"
       ]
