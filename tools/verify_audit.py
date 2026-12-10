@@ -34,6 +34,7 @@ from forensics.plagiarism_and_mills import verify_spinbot_plagiarism  # noqa: E4
 from forensics.reexecution_sandbox import run_reexecution_witness  # noqa: E402
 from forensics.regression_consistency import verify_regression_parameter  # noqa: E402
 from forensics.registry_diff import verify_trial_registry_alignment  # noqa: E402
+from forensics.reproducibility_crisis import verify_evidential_fragility  # noqa: E402
 from forensics.source_anchor import (  # noqa: E402
     fetch_canonical_openalex_snapshot,
     fetch_clinicaltrials_study,
@@ -262,6 +263,7 @@ def _run_kernel_check(
 
     # 1. Verify verbatim quote anchor if check references a canonical source
     locator = check.get("source_locator")
+    anchored_quotes: list[str] = []
     if isinstance(locator, dict):
         sid = str(locator.get("source_id") or "")
         if sid not in sources:
@@ -270,6 +272,21 @@ def _run_kernel_check(
             ok, msg = verify_quote_anchor(sources[sid], locator)
             if not ok:
                 errors.append(f"Gate A: quote anchor failed for check {check.get('id')}: {msg}")
+            else:
+                anchored_quotes.append(str(locator.get("verbatim_quote") or ""))
+    for idx_extra, extra_loc in enumerate(check.get("additional_locators") or []):
+        if not isinstance(extra_loc, dict):
+            errors.append(f"Gate A: check {check.get('id')} additional_locators[{idx_extra}] is not an object")
+            continue
+        esid = str(extra_loc.get("source_id") or "")
+        if esid not in sources:
+            errors.append(f"Gate A: check {check.get('id')} additional_locators[{idx_extra}] references unknown source_id {esid!r}")
+        else:
+            ok, msg = verify_quote_anchor(sources[esid], extra_loc)
+            if not ok:
+                errors.append(f"Gate A: additional quote anchor [{idx_extra}] failed for check {check.get('id')}: {msg}")
+            else:
+                anchored_quotes.append(str(extra_loc.get("verbatim_quote") or ""))
 
     # 2. Execute deterministic base-branch kernel verifier
     try:
@@ -306,6 +323,39 @@ def _run_kernel_check(
             res = verify_regression_parameter(**params)
         elif ctype == "synthetic_data_forensics":
             res = verify_synthetic_data_forensics(**params)
+        elif ctype == "evidential_fragility":
+            combined_quotes = " ".join(anchored_quotes).replace("\u2212", "-")
+            ef_mode = str(params.get("mode") or "p_curve").strip().lower()
+            if ef_mode == "p_curve":
+                for ft in params.get("focal_tests") or []:
+                    sv_abs = abs(float(ft.get("stat_value", 0.0)))
+                    sv_tokens = {
+                        f"{sv_abs:g}",
+                        f"{sv_abs:.2f}",
+                        f"{sv_abs:.3f}",
+                        f"{sv_abs:.1f}",
+                        str(ft.get("stat_value")).lstrip("-"),
+                    }
+                    if combined_quotes and not any(tok in combined_quotes for tok in sv_tokens if tok):
+                        errors.append(
+                            f"Gate A: evidential_fragility stat_value {ft.get('stat_value')} ({ft.get('label')}) not found in anchored verbatim quotes"
+                        )
+            elif ef_mode == "fragility_index":
+                tbl = params.get("table_2x2") or []
+                if len(tbl) == 2 and len(tbl[0]) == 2 and len(tbl[1]) == 2 and combined_quotes:
+                    e1, ne1 = int(tbl[0][0]), int(tbl[0][1])
+                    e2, ne2 = int(tbl[1][0]), int(tbl[1][1])
+                    for tok in (str(e1), str(e2)):
+                        if tok not in combined_quotes:
+                            errors.append(
+                                f"Gate A: evidential_fragility event count {tok} not found in anchored verbatim quotes"
+                            )
+                    for row_tot, non_ev in ((e1 + ne1, ne1), (e2 + ne2, ne2)):
+                        if str(row_tot) not in combined_quotes and str(non_ev) not in combined_quotes:
+                            errors.append(
+                                f"Gate A: evidential_fragility arm total/non-event ({row_tot}/{non_ev}) not found in anchored verbatim quotes"
+                            )
+            res = verify_evidential_fragility(**params)
         elif ctype == "citation_forensics":
             canon_sid = str(params.get("canonical_source_id") or "")
             if canon_sid not in sources:

@@ -14,7 +14,13 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 import desk  # noqa: E402
-from priority_scorer import normalize_journal_key, score_catalog_works  # noqa: E402
+from priority_scorer import (  # noqa: E402
+    compute_audit_finding_weight,
+    is_non_empirical_work,
+    normalize_journal_key,
+    score_catalog_works,
+    summarize_adaptive_priors,
+)
 
 
 class TestPriorityScorer(unittest.TestCase):
@@ -258,6 +264,138 @@ class TestPriorityScorer(unittest.TestCase):
                 self.assertFalse((tmp / "audits" / "psyc-pmc111").exists())
                 # Verify catalog/works.json remained untouched byte-for-byte
                 self.assertEqual(cat_path.read_text(encoding="utf-8"), catalog_raw)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_non_empirical_demotion_copub_dedup_severity_and_adaptive_eb(self) -> None:
+        tmp = Path(tempfile.mkdtemp(prefix="prio_adaptive_"))
+        try:
+            self.assertTrue(is_non_empirical_work("The PRISMA 2020 statement: an updated guideline for reporting systematic reviews"))
+            self.assertTrue(is_non_empirical_work("LOTUS: Protocol for a double-blind placebo controlled randomized trial"))
+            self.assertFalse(is_non_empirical_work("Experiment 1 and Experiment 2 on social framing and decision bias"))
+
+            # Build 6 completed audits (>= 5 activates adaptive Empirical Bayes + UCB exploration):
+            # - 2 simultaneous duplicate co-publications of PRISMA 2009 (non-empirical, deduplicated + low weight 0.12)
+            # - 2 empirical psych-behavior high-severity findings (DECISION_P_MISMATCH + EVIDENTIAL_FRAGILITY_ANOMALY)
+            # - 2 clean humanities audits (0% yield -> dampened below empirical tracks)
+            audits = [
+                {
+                    "work_id": "nutr-prisma-plos",
+                    "track": "nutrition-epi",
+                    "title": "The PRISMA statement for reporting systematic reviews and meta-analyses of studies",
+                    "effective_verdict": "FINDING_CONFIRMED",
+                    "verdict_codes": ["CONTINGENCY_MARGIN_IMPOSSIBILITY"],
+                    "journal_name": "PLoS Medicine",
+                    "authors": [{"name": "David Moher", "orcid": "0000-0003-2434-4206"}],
+                },
+                {
+                    "work_id": "nutr-prisma-bmj",
+                    "track": "nutrition-epi",
+                    "title": "The PRISMA statement for reporting systematic reviews and meta-analyses of studies",
+                    "effective_verdict": "FINDING_CONFIRMED",
+                    "verdict_codes": ["CONTINGENCY_MARGIN_IMPOSSIBILITY"],
+                    "journal_name": "BMJ",
+                    "authors": [{"name": "David Moher", "orcid": "0000-0003-2434-4206"}],
+                },
+                {
+                    "work_id": "psyc-substantive-1",
+                    "track": "psych-behavior",
+                    "title": "Three experiments on moral framing",
+                    "effective_verdict": "FINDING_CONFIRMED",
+                    "verdict_codes": ["EVIDENTIAL_FRAGILITY_ANOMALY"],
+                    "journal_name": "Psychological Science",
+                    "authors": [{"name": "Elena Vasquez", "orcid": "0000-0002-1111-2222"}],
+                },
+                {
+                    "work_id": "psyc-substantive-2",
+                    "track": "psych-behavior",
+                    "title": "Decision bias in group bargaining",
+                    "effective_verdict": "FINDING_CONFIRMED",
+                    "verdict_codes": ["DECISION_P_MISMATCH"],
+                    "journal_name": "Psychological Science",
+                    "authors": [{"name": "Marcus Klein", "orcid": "0000-0002-3333-4444"}],
+                },
+                {
+                    "work_id": "huma-clean-1",
+                    "track": "humanities",
+                    "title": "Discourse markers in translation",
+                    "effective_verdict": "REPRODUCED_CLEAN",
+                    "verdict_codes": ["REPRODUCED_CLEAN"],
+                    "journal_name": "Language Teaching",
+                    "authors": [{"name": "Hannah Author", "orcid": None}],
+                },
+                {
+                    "work_id": "huma-clean-2",
+                    "track": "humanities",
+                    "title": "Semantics of historical narrative",
+                    "effective_verdict": "REPRODUCED_CLEAN",
+                    "verdict_codes": ["REPRODUCED_CLEAN"],
+                    "journal_name": "Mind & Language",
+                    "authors": [{"name": "Owen Author", "orcid": None}],
+                },
+            ]
+            self.assertAlmostEqual(compute_audit_finding_weight(audits[0]), 0.12)
+            self.assertAlmostEqual(compute_audit_finding_weight(audits[2]), 1.25)
+
+            works = [
+                {
+                    "id": "nutr-moher-guideline",
+                    "track": "nutrition-epi",
+                    "pmcid": "PMC30001",
+                    "title": "SPIRIT 2013 explanation and elaboration: guidance for protocols of clinical trials",
+                    "journal_name": "BMJ",
+                    "pub_year": 2013,
+                    "cited_by_count": 20000,
+                    "authors": [{"name": "David Moher", "orcid": "0000-0003-2434-4206"}],
+                },
+                {
+                    "id": "psyc-vasquez-sib",
+                    "track": "psych-behavior",
+                    "pmcid": "PMC30002",
+                    "title": "Experiment 1 and Experiment 2 on priming and social framing",
+                    "journal_name": "Psychological Science",
+                    "pub_year": 2014,
+                    "cited_by_count": 120,
+                    "authors": [{"name": "Elena Vasquez", "orcid": "0000-0002-1111-2222"}],
+                },
+                {
+                    "id": "prec-unexplored",
+                    "track": "preclinical-bio",
+                    "pmcid": "PMC30003",
+                    "title": "Western blot analysis of tumor apoptosis in xenografts",
+                    "journal_name": "Cancer Research",
+                    "pub_year": 2015,
+                    "cited_by_count": 180,
+                    "authors": [{"name": "Dana Biologist", "orcid": None}],
+                },
+                {
+                    "id": "huma-zero-yield",
+                    "track": "humanities",
+                    "pmcid": "PMC30004",
+                    "title": "Historical theory of literary discourse",
+                    "journal_name": "Critical Inquiry",
+                    "pub_year": 2015,
+                    "cited_by_count": 180,
+                    "authors": [{"name": "Terry Critic", "orcid": None}],
+                },
+            ]
+            scored = {x["work_id"]: x for x in score_catalog_works(tmp, works=works, audits=audits)}
+
+            # Substantive empirical author sibling outranks mega-cited reporting guideline
+            self.assertTrue(scored["nutr-moher-guideline"]["is_non_empirical"])
+            self.assertGreater(scored["psyc-vasquez-sib"]["priority_score"], scored["nutr-moher-guideline"]["priority_score"])
+            # Duplicate PRISMA co-publications only produce 1 author link (not double-counted)
+            moher_links = [c for c in scored["nutr-moher-guideline"]["associations"]["confirmed_links"] if c["relation"] == "same_author"]
+            self.assertEqual(len(moher_links), 1)
+            # Unexplored empirical track (preclinical-bio) receives UCB exploration bonus and outranks 0-yield humanities
+            self.assertGreater(scored["prec-unexplored"]["score_components"]["exploration_ucb"], 2.0)
+            self.assertLess(scored["huma-zero-yield"]["score_components"]["adaptive_track_eb"], 0.0)
+            self.assertGreater(scored["prec-unexplored"]["priority_score"], scored["huma-zero-yield"]["priority_score"])
+
+            priors = summarize_adaptive_priors(tmp, works=works, audits=audits)
+            self.assertTrue(priors["adaptive_active"])
+            self.assertEqual(priors["dedup_audits"], 5)  # 6 raw audits minus 1 duplicate PRISMA title
+            self.assertEqual(priors["catalog_non_empirical_demoted"], 1)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 

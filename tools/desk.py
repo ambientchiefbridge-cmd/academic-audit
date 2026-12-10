@@ -47,6 +47,7 @@ from forensics.fabrication_indicators import (  # noqa: E402
     extract_jats_table_forensic_leads,
     verify_synthetic_data_forensics,
 )
+from forensics.reproducibility_crisis import extract_evidential_fragility_leads  # noqa: E402
 from forensics.source_anchor import (  # noqa: E402
     _http_get,
     extract_jats_editorial_metadata,
@@ -60,7 +61,7 @@ from forensics.source_anchor import (  # noqa: E402
 )
 from forensics.stat_consistency import verify_nhst  # noqa: E402
 from plain_summary import resolve_plain_summary  # noqa: E402
-from priority_scorer import score_catalog_works  # noqa: E402
+from priority_scorer import score_catalog_works, summarize_adaptive_priors  # noqa: E402
 from render_audit import PAGES_BASE_URL, render_audit  # noqa: E402
 from render_site import render_site  # noqa: E402
 from timestamp_proof import compute_bundle_payload_sha256, request_timestamp  # noqa: E402
@@ -437,6 +438,23 @@ def cmd_list(args: argparse.Namespace) -> int:
 
 def cmd_rank(args: argparse.Namespace) -> int:
     works = _load_works()
+    if getattr(args, "priors", False):
+        priors = summarize_adaptive_priors(ROOT, works=works)
+        if getattr(args, "json", False):
+            print(json.dumps(priors, indent=2, ensure_ascii=False))
+            return 0
+        print(
+            f"Adaptive priors (active={priors['adaptive_active']} | dedup_audits={priors['dedup_audits']} "
+            f"| substantive_findings={priors['substantive_confirmed_audits']} "
+            f"| demoted_non_empirical_catalog={priors['catalog_non_empirical_demoted']})"
+        )
+        for tr in priors["tracks"]:
+            print(
+                f"  {tr['track']:16s} | audits={tr['audits_n']:2d} | w_find={tr['weighted_findings']:4.1f} "
+                f"| EB={tr['eb_yield_pct']:4.1f}% | delta={tr['eb_delta']:+5.2f} | UCB={tr['explore_ucb']:+4.2f} "
+                f"| net={tr['net_priority_shift']:+5.2f}"
+            )
+        return 0
     scored_list = score_catalog_works(ROOT, works=works)
     scored_by_id = {x["work_id"]: x for x in scored_list}
     if getattr(args, "work_id", ""):
@@ -1141,6 +1159,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
                     pdf_td_leads.append(td_res)
             except Exception:
                 pass
+        pdf_frag_leads = extract_evidential_fragility_leads("\n".join(pages))
         leads = {
             "work_id": wid,
             "source_kind": "oa_pdf",
@@ -1155,6 +1174,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
                 "terminal_digit_leads": pdf_td_leads,
                 "total_flagged": len(pdf_td_leads),
             },
+            "fragility_leads": pdf_frag_leads,
         }
         out_path = cache_dir / "precheck_leads.json"
         out_path.write_text(json.dumps(leads, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -1199,6 +1219,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
     ][:5]
 
     fab_leads = extract_jats_table_forensic_leads(raw)
+    frag_leads = extract_evidential_fragility_leads(raw)
 
     leads = {
         "work_id": wid,
@@ -1210,6 +1231,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
         "nhst_flagged": [x for x in nhst_leads if x["verdict_code"] != "REPRODUCED_CLEAN"],
         "nhst_clean_sample": [x for x in nhst_leads if x["verdict_code"] == "REPRODUCED_CLEAN"][:10],
         "fabrication_leads": fab_leads,
+        "fragility_leads": frag_leads,
     }
     out_path = cache_dir / "precheck_leads.json"
     out_path.write_text(json.dumps(leads, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -1218,7 +1240,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
         f"editors={len(jats_meta['editors'])}, ncts={len(jats_meta['nct_ids'])}, "
         f"spinbot_tells={len(spinbot_tells_found)}, funding_groups={len(funding_groups)}, "
         f"nhst_scanned={len(nhst_leads)}, nhst_flagged={len(leads['nhst_flagged'])}, "
-        f"fab_flagged={fab_leads['total_flagged']}"
+        f"fab_flagged={fab_leads['total_flagged']}, frag_flagged={frag_leads['total_flagged']}"
     )
     print(f"Saved leads to {out_path}")
     return 0
@@ -1942,6 +1964,7 @@ def main(argv: list[str] | None = None) -> int:
     p_rank.add_argument("--affiliation", default="")
     p_rank.add_argument("--role", default="")
     p_rank.add_argument("--only-associated", action="store_true")
+    p_rank.add_argument("--priors", action="store_true")
     p_rank.add_argument("--top", type=int, default=20)
     p_rank.add_argument("--json", action="store_true")
     p_rank.add_argument("--local-only", action="store_true")

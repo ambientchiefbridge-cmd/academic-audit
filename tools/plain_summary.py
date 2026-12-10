@@ -29,6 +29,7 @@ PLAIN_VERDICT_EXPLANATIONS: dict[str, str] = {
     "UNATTRIBUTED_VERBATIM_OVERLAP": "unquoted analytical text matches an earlier work by different authors without attribution",
     "SYNTHETIC_DATA_DISPERSION_ANOMALY": "summary tables show cloned multi-decimal values, overly uniform spreads, or non-uniform trailing digits",
     "PHANTOM_OR_MISMATCHED_CITATION": "a cited DOI resolves to an unrelated article and different authors",
+    "EVIDENTIAL_FRAGILITY_ANOMALY": "headline significant findings rest on p-values clustered just below 0.05 that fail p-curve power tests, or on 1 to 2 participant outcomes outnumbered by dropouts",
     "REPRODUCED_CLEAN": "all checked numbers, tables, or attributions matched canonical public records with zero discrepancies",
 }
 

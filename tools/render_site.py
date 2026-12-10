@@ -35,6 +35,7 @@ VERDICT_CODE_LABELS: dict[str, str] = {
     "UNDISCLOSED_FUNDING_OR_COI": "undisclosed funding or conflict of interest",
     "SYNTHETIC_DATA_DISPERSION_ANOMALY": "synthetic dispersion, cloned summary tuples, or terminal-digit anomaly",
     "PHANTOM_OR_MISMATCHED_CITATION": "cited DOI resolves to unrelated work and authors",
+    "EVIDENTIAL_FRAGILITY_ANOMALY": "p-curve fragility below 0.05 or outcome fragility index exceeded by attrition",
     "DUPLICATE_IMAGE_REGION_DETECTED": "duplicated image region detected",
     "PRIMARY_DATA_REANALYSIS_MISMATCH": "open dataset reanalysis disagrees with text",
     "REPRODUCED_CLEAN": "reproduced clean against source checks",
@@ -46,7 +47,7 @@ if str(TOOLS_DIR) not in sys.path:
 
 from network_graph import build_network_graph, extract_network_hub_rows  # noqa: E402
 from plain_summary import resolve_plain_summary  # noqa: E402
-from priority_scorer import score_catalog_works  # noqa: E402
+from priority_scorer import score_catalog_works, summarize_adaptive_priors  # noqa: E402
 from render_social_cards import render_audit_social_card, render_site_social_cards  # noqa: E402
 
 
@@ -2109,6 +2110,19 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 
     # 2b. Dynamic priority queue & association graph (top 1,000 open full-text works)
     scored_catalog = score_catalog_works(root, works=works, audits=records, check_local_precheck=False)
+    adaptive_priors = summarize_adaptive_priors(root, works=works, audits=records)
+    top_boosted_tracks = [
+        f"{tr['track']} ({tr['net_priority_shift']:+.1f})"
+        for tr in adaptive_priors["tracks"]
+        if tr["net_priority_shift"] > 0
+    ][:3]
+    home_adaptive_line = (
+        f"Scores adapt after every merged audit across {adaptive_priors['dedup_audits']} deduplicated audits "
+        f"({adaptive_priors['substantive_confirmed_audits']} substantive findings; "
+        f"{adaptive_priors['catalog_non_empirical_demoted']:,} non-empirical guidelines and protocols demoted; "
+        f"top empirical boosts: {', '.join(top_boosted_tracks) if top_boosted_tracks else 'warming up'}). "
+        f'<a href="queue/index.html#adaptive-feedback">View adaptive weights</a>.'
+    )
     ranked_open_ft = [x for x in scored_catalog if x["work_id"] not in done_ids and x["has_full_text"]]
     prio_csv_rows: list[dict[str, Any]] = []
     for rnk, item in enumerate(ranked_open_ft[:1000], start=1):
@@ -2551,7 +2565,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     <div class="col-head">
       <h2 id="priority-queue">Priority audit queue ({len(ranked_open_ft):,})</h2>
     </div>
-    <p class="col-note">The {len(home_queue_trs)} highest-ranked open papers, scored 0&ndash;100 on citation reach, checkable tables or data, and shared authors or editors with earlier findings. Check out a paper before auditing so two people do not duplicate work (6-hour leases auto-expire).</p>
+    <p class="col-note">The {len(home_queue_trs)} highest-ranked open papers, scored 0&ndash;100 on citation reach, checkable tables or data, and severity-weighted links to earlier findings. {home_adaptive_line} Check out a paper before auditing so two people do not duplicate work (6-hour leases auto-expire).</p>
     <div id="live-checkouts-banner" class="checkout-banner" aria-live="polite">
       <div class="checkout-banner-list">Checking live GitHub checkout leases...</div>
       <button type="button" class="co-refresh" id="live-checkouts-refresh">Refresh</button>
@@ -3077,15 +3091,36 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             f'<td>{html.escape(item["title"])}{co_cell}</td>'
             f"</tr>"
         )
+    adaptive_track_trs = "".join(
+        f"<tr>"
+        f"<td><code>{html.escape(tr['track'])}</code></td>"
+        f"<td>{tr['audits_n']}</td>"
+        f"<td>{tr['weighted_findings']:.1f}</td>"
+        f"<td>{tr['eb_yield_pct']:.1f}%</td>"
+        f"<td>{tr['eb_delta']:+.2f}</td>"
+        f"<td>{tr['explore_ucb']:+.2f}</td>"
+        f"<td><code>{tr['net_priority_shift']:+.2f}</code></td>"
+        f"</tr>"
+        for tr in adaptive_priors["tracks"]
+    )
+    adaptive_feedback_html = f"""<details id="adaptive-feedback" class="note" style="margin-bottom:14px;" open>
+  <summary style="cursor:pointer;font-weight:600;color:#111;">Adaptive priority feedback from {adaptive_priors['dedup_audits']} deduplicated audits ({adaptive_priors['substantive_confirmed_audits']} substantive findings; {adaptive_priors['catalog_non_empirical_demoted']:,} non-empirical guidelines/protocols demoted)</summary>
+  <p style="margin:8px 0 10px;font-size:13.5px;color:#334155;">Each merged audit updates track and subfield Empirical Bayes yields, decays the exploration bonus on newly sampled empirical tracks, pulls unseen open-access sibling works by flagged substantive-finding authors, and dampens clerical typos on non-empirical checklists.</p>
+  <table style="margin-top:6px;">
+    <thead><tr><th>Track</th><th>Audits</th><th>Weighted findings</th><th>EB yield</th><th>Track EB shift</th><th>Explore UCB</th><th>Net shift</th></tr></thead>
+    <tbody>{adaptive_track_trs}</tbody>
+  </table>
+</details>"""
     queue_body = f"""<h1>Audit priority queue and entity association graph</h1>
 <div class="note">
   Every open full-text work in the {len(ranked_open_ft):,}-paper queue is dynamically scored from 0 to 100 across three factual pillars without altering <code>catalog/works.json</code>:
   Impact and importance (0&ndash;30: age-normalized citation velocity, total citations, venue tier, public-office authority),
-  Detection surface (0&ndash;35: empirical trial, statistical table, regression, ML, and COI checkability plus Empirical Bayes venue base-rate), and
-  Relatedness and association risk (0&ndash;35: shared co-author team, author, handling editor, funder, institution, or venue links with prior confirmed findings, dampened by clean controls, plus multi-paper catalog clusters).
+  Detection surface (0&ndash;35: empirical trial, statistical table, regression, reproducibility-crisis surface, ML, and COI checkability plus adaptive track/subfield/venue Empirical Bayes priors and exploration bonus), and
+  Relatedness and association risk (0&ndash;35: severity-weighted co-author team, author, handling editor, funder, institution, or venue links with prior confirmed findings, dampened by clean controls and consortium dilution, plus multi-paper catalog clusters).
   Check out a paper before auditing so two contributors do not work on the same paper at once (6-hour leases expire automatically).
   Download top 1,000 ranked works: <a href="../data/priority_queue.csv">priority_queue.csv</a>.
 </div>
+{adaptive_feedback_html}
 <div id="live-checkouts-banner" class="checkout-banner" aria-live="polite">
   <div class="checkout-banner-list">Checking live GitHub checkout leases...</div>
   <button type="button" class="co-refresh" id="live-checkouts-refresh">Refresh</button>

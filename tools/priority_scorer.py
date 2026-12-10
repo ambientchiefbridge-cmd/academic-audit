@@ -166,10 +166,72 @@ LAW_COI_TITLE_RE = re.compile(
     r"pharmaceutical|energy|environmental|class action|tort|regulation|shareholder|fiduciary)\b",
     re.IGNORECASE,
 )
-GUIDELINE_TITLE_RE = re.compile(
-    r"\b(?:guideline|consensus|systematic review|meta-analysis|randomized|randomised|clinical trial|strobe|consort)\b",
+META_ANALYSIS_TITLE_RE = re.compile(
+    r"\b(?:systematic review|meta-analysis|randomized|randomised|clinical trial)\b",
     re.IGNORECASE,
 )
+NON_EMPIRICAL_TITLE_RE = re.compile(
+    r"(?:\b(?:prisma(?:\s+20\d\d|\s*-\s*[a-z]+)?|strobe(?:\s*-\s*[a-z]+)?|consort(?:\s+20\d\d)?|"
+    r"spirit\s+20\d\d|tripod(?:\+ai)?|robins-[ie]|equator\s+network|reporting\s+guideline[s]?|"
+    r"guideline[s]?\s+for\s+(?:reporting|performing|conducting)|explanation\s+and\s+elaboration|"
+    r"a\s+guide,\s+glossary,\s+and\s+checklist)\b|"
+    r"\bstudy\s+protocol\b|\bprotocol\s+for\s+a\s+(?:randomized|randomised|double-blind|clinical|"
+    r"cluster|pilot|multicenter|multi-center|phase)\b|:\s*a?\s*protocol\s+for\b|"
+    r"\bcurrent\s+methods\s+and\s+challenges\b|\brecent\s+developments\s+in\s+mendelian\s+randomi[sz]ation\b|"
+    r":\s*a\s+review\.?$|\ba\s+tutorial\s+on\b|\ba\s+blueprint\s+for\s+efficient\b|"
+    r"\bprinciples\s+of\s+confounder\s+selection\b|"
+    r"\ban\s+examination\s+of\s+multivariable\s+mendelian\s+randomi[sz]ation\b)",
+    re.IGNORECASE,
+)
+REPRO_CRISIS_SURFACE_RE = re.compile(
+    r"\b(?:experiment[s]?\s+[1-9]|study\s+[1-9]|multi-study|priming|ego\s+depletion|social\s+exclusion|"
+    r"moral\s+judgment|framing|nudge|stereotype\s+threat|western\s+blot|immunoblot|xenograft|"
+    r"apoptosis|cell\s+viability|mtt\s+assay|proliferation|replication|reproducib\w*)\b",
+    re.IGNORECASE,
+)
+REPRO_CRISIS_VENUES: set[str] = {
+    "psychological science",
+    "journal of personality and social psychology",
+    "journal of experimental social psychology",
+    "journal of experimental psychology general",
+    "cognition",
+    "emotion",
+    "personality and social psychology bulletin",
+    "journal of consumer research",
+    "organizational behavior and human decision processes",
+    "management science",
+    "judgment and decision making",
+    "pnas",
+    "elife",
+    "cancer research",
+    "oncogene",
+    "oncotarget",
+    "cell reports",
+    "journal of biological chemistry",
+    "plos biology",
+}
+HIGH_SEVERITY_VERDICTS: set[str] = {
+    "SYNTHETIC_DATA_DISPERSION_ANOMALY",
+    "SUBPANEL_DUPLICATION_MATCH",
+    "BASELINE_DISTRIBUTION_ANOMALY",
+    "REGISTERED_ENDPOINT_DIVERGENCE",
+    "UNDECLARED_SUBSET_DEPENDENCE",
+    "PREPROCESSING_DATA_LEAKAGE",
+    "EVIDENTIAL_FRAGILITY_ANOMALY",
+    "DECISION_P_MISMATCH",
+    "BOUNDED_DISTRIBUTION_INFEASIBLE",
+    "DISGUISED_PLAGIARISM_SPINBOT",
+    "UNATTRIBUTED_VERBATIM_OVERLAP",
+    "UNDISCLOSED_FUNDING_OR_COI",
+    "PHANTOM_OR_MISMATCHED_CITATION",
+}
+STANDARD_VERDICTS: set[str] = {
+    "ARITHMETIC_IMPOSSIBILITY",
+    "DF_SAMPLE_SIZE_MISMATCH",
+    "REGRESSION_CI_STAT_IMPOSSIBILITY",
+    "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+}
+NON_EMPIRICAL_TRACKS: set[str] = {"humanities", "law-reviews"}
 INITIALS_TOKEN_RE = re.compile(r"^[A-Z]{1,3}$")
 NON_ALNUM_RE = re.compile(r"[^a-z0-9\s]+")
 SPACE_RE = re.compile(r"\s+")
@@ -403,6 +465,33 @@ def extract_work_entities(work: dict[str, Any], init_freq: dict[str, int] | None
     }
 
 
+def is_non_empirical_work(title: str, journal_name: str = "") -> bool:
+    """Return True for reporting guidelines, checklists, study protocols without results, and methodological tutorials."""
+    t = str(title or "").strip()
+    j = str(journal_name or "").strip().lower()
+    if t and NON_EMPIRICAL_TITLE_RE.search(t):
+        return True
+    if "research protocols" in j and ("protocol" in t.lower() or "design" in t.lower()):
+        return True
+    return False
+
+
+def compute_audit_finding_weight(aud: dict[str, Any]) -> float:
+    """Severity- and empirical-scope-weighted contagion factor for a completed FINDING_CONFIRMED audit."""
+    if str(aud.get("effective_verdict") or "") != "FINDING_CONFIRMED":
+        return 0.0
+    if is_non_empirical_work(str(aud.get("title") or ""), str(aud.get("journal_name") or "")):
+        return 0.12
+    codes = [str(c) for c in (aud.get("verdict_codes") or []) if c and c != "REPRODUCED_CLEAN"]
+    if any(c in HIGH_SEVERITY_VERDICTS for c in codes):
+        return 1.25
+    if any(c in STANDARD_VERDICTS for c in codes):
+        return 1.0
+    if codes:
+        return 0.45
+    return 1.0
+
+
 def _load_audits_from_disk(root: Path) -> list[dict[str, Any]]:
     audits_dir = root / "audits"
     out: list[dict[str, Any]] = []
@@ -438,6 +527,9 @@ def _load_audits_from_disk(root: Path) -> list[dict[str, Any]]:
             {
                 "work_id": d.name,
                 "track": str(proof.get("track") or manifest.get("track") or ""),
+                "title": str(wm.get("title") or ""),
+                "subfield": str(wm.get("subfield") or ""),
+                "pub_year": wm.get("pub_year"),
                 "effective_verdict": effective,
                 "verdict_codes": codes,
                 "authors": wm.get("authors") or [],
@@ -473,6 +565,10 @@ def _read_local_precheck_bonus(root: Path, wid: str) -> tuple[float, list[str]]:
     if fab_total > 0:
         pts += 5.0
         notes.append(f"precheck:fabrication_lead({fab_total})")
+    frag_total = int((data.get("fragility_leads") or {}).get("total_flagged") or 0)
+    if frag_total > 0:
+        pts += 4.5
+        notes.append(f"precheck:evidential_fragility({frag_total})")
     ncts = (data.get("editorial_metadata") or {}).get("nct_ids") or []
     if ncts or data.get("funding_groups"):
         pts += 2.0
@@ -480,7 +576,95 @@ def _read_local_precheck_bonus(root: Path, wid: str) -> tuple[float, list[str]]:
             notes.append(f"precheck:nct({len(ncts)})")
         if data.get("funding_groups"):
             notes.append("precheck:funding_group")
-    return min(7.0, pts), notes
+    return min(9.0, pts), notes
+
+
+def _build_audit_feedback_state(
+    audits: list[dict[str, Any]],
+    raw_audits: list[dict[str, Any]],
+    init_freq: dict[str, int],
+) -> dict[str, Any]:
+    """Aggregate deduplicated, severity-weighted entity, venue, track, and subfield feedback from completed audits."""
+    confirmed_by_entity: dict[str, list[tuple[str, str, list[str], float]]] = defaultdict(list)
+    clean_by_entity: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    journal_counts: dict[str, list[float]] = defaultdict(lambda: [0.0, 0.0])  # [weighted_confirmed, total]
+    track_stats: dict[str, list[float]] = defaultdict(lambda: [0.0, 0.0])
+    subfield_stats: dict[str, list[float]] = defaultdict(lambda: [0.0, 0.0])
+
+    seen_audit_titles: set[tuple[str, str]] = set()
+    dedup_audits_count = 0
+    substantive_confirmed_count = 0
+    non_emp_audits_count = 0
+
+    for aud, ra in zip(audits, raw_audits):
+        awid = str(aud.get("work_id") or "")
+        verdict = str(aud.get("effective_verdict") or "")
+        codes = list(aud.get("verdict_codes") or [])
+        aud_title = str(aud.get("title") or "")
+        aud_jname = str(aud.get("journal_name") or "")
+        tkey = _clean_key(aud_title)[:90]
+        if len(tkey) >= 25:
+            if (tkey, verdict) in seen_audit_titles:
+                continue
+            seen_audit_titles.add((tkey, verdict))
+
+        dedup_audits_count += 1
+        non_emp = is_non_empirical_work(aud_title, aud_jname)
+        if non_emp:
+            non_emp_audits_count += 1
+        base_weight = compute_audit_finding_weight(aud)
+        if verdict == "FINDING_CONFIRMED" and not non_emp:
+            substantive_confirmed_count += 1
+
+        n_auth = len(aud.get("authors") or [])
+        author_dilution = math.sqrt(6.0 / min(50, n_auth)) if n_auth > 6 else 1.0
+        actor_weight = base_weight * author_dilution
+
+        aud_track = str(aud.get("track") or "")
+        if aud_track:
+            track_stats[aud_track][1] += 1.0
+            if verdict == "FINDING_CONFIRMED":
+                track_stats[aud_track][0] += min(1.0, base_weight)
+
+        sub_key = _clean_key(str(aud.get("subfield") or ""))
+        if sub_key:
+            subfield_stats[sub_key][1] += 1.0
+            if verdict == "FINDING_CONFIRMED":
+                subfield_stats[sub_key][0] += min(1.0, base_weight)
+
+        akeys = _finalize_author_keys(ra["author_entries"], init_freq)
+        actor_pairs: list[tuple[str, str]] = akeys + ra["team_keys"]
+        context_pairs: list[tuple[str, str]] = ra["inst_keys"] + ra["editor_keys"] + ra["funder_keys"]
+
+        jkey = ra["journal_key"]
+        if jkey:
+            journal_counts[jkey][1] += 1.0
+            if verdict == "FINDING_CONFIRMED":
+                journal_counts[jkey][0] += min(1.0, base_weight)
+            context_pairs.append((f"journal:{jkey}", ra["journal_label"]))
+
+        for ek, elbl in actor_pairs:
+            if verdict == "FINDING_CONFIRMED":
+                confirmed_by_entity[ek].append((awid, elbl, codes, actor_weight))
+            elif verdict == "REPRODUCED_CLEAN":
+                clean_by_entity[ek].append((awid, elbl))
+
+        for ek, elbl in context_pairs:
+            if verdict == "FINDING_CONFIRMED":
+                confirmed_by_entity[ek].append((awid, elbl, codes, base_weight))
+            elif verdict == "REPRODUCED_CLEAN":
+                clean_by_entity[ek].append((awid, elbl))
+
+    return {
+        "confirmed_by_entity": confirmed_by_entity,
+        "clean_by_entity": clean_by_entity,
+        "journal_counts": journal_counts,
+        "track_stats": track_stats,
+        "subfield_stats": subfield_stats,
+        "dedup_audits_count": dedup_audits_count,
+        "substantive_confirmed_count": substantive_confirmed_count,
+        "non_emp_audits_count": non_emp_audits_count,
+    }
 
 
 def score_catalog_works(
@@ -490,7 +674,7 @@ def score_catalog_works(
     reference_year: int = 2026,
     check_local_precheck: bool = True,
 ) -> list[dict[str, Any]]:
-    """Compute dynamic 3-pillar priority scores and association links for all catalog works."""
+    """Compute dynamic 3-pillar adaptive priority scores and association links for all catalog works."""
     if works is None:
         wpath = root / "catalog" / "works.json"
         works = list(json.loads(wpath.read_text(encoding="utf-8")).get("works") or []) if wpath.is_file() else []
@@ -521,35 +705,15 @@ def score_catalog_works(
                 seen_in_aud.add(ik)
                 init_freq[ik] += 1
 
-    # Pass 2: Build audited entity indexes (FINDING_CONFIRMED vs REPRODUCED_CLEAN)
-    confirmed_by_entity: dict[str, list[tuple[str, str, list[str]]]] = defaultdict(list)
-    clean_by_entity: dict[str, list[tuple[str, str]]] = defaultdict(list)
-    journal_counts: dict[str, list[int]] = defaultdict(lambda: [0, 0])  # [confirmed, total]
-
-    for aud, ra in zip(audits, raw_audits):
-        awid = str(aud.get("work_id") or "")
-        verdict = str(aud.get("effective_verdict") or "")
-        codes = list(aud.get("verdict_codes") or [])
-        akeys = _finalize_author_keys(ra["author_entries"], init_freq)
-        all_typed: list[tuple[str, str]] = (
-            akeys
-            + ra["team_keys"]
-            + ra["inst_keys"]
-            + ra["editor_keys"]
-            + ra["funder_keys"]
-        )
-        jkey = ra["journal_key"]
-        if jkey:
-            journal_counts[jkey][1] += 1
-            if verdict == "FINDING_CONFIRMED":
-                journal_counts[jkey][0] += 1
-            all_typed.append((f"journal:{jkey}", ra["journal_label"]))
-
-        for ek, elbl in all_typed:
-            if verdict == "FINDING_CONFIRMED":
-                confirmed_by_entity[ek].append((awid, elbl, codes))
-            elif verdict == "REPRODUCED_CLEAN":
-                clean_by_entity[ek].append((awid, elbl))
+    # Pass 2: Build deduplicated, severity-weighted entity, venue, track, and subfield feedback
+    fb = _build_audit_feedback_state(audits, raw_audits, init_freq)
+    confirmed_by_entity = fb["confirmed_by_entity"]
+    clean_by_entity = fb["clean_by_entity"]
+    journal_counts = fb["journal_counts"]
+    track_stats = fb["track_stats"]
+    subfield_stats = fb["subfield_stats"]
+    adaptive_active = len(audits) >= 5
+    dedup_n = max(1, int(fb["dedup_audits_count"]))
 
     # Pass 3: Build catalog inverted indexes for sibling cluster detection (O(N))
     works_by_author: dict[str, list[str]] = defaultdict(list)
@@ -578,15 +742,19 @@ def score_catalog_works(
             works_by_inst[ik].append(wid)
 
     # Pass 4: Score every catalog work
+    p0 = 0.40
+    alpha_tr = 3.0
     scored: list[dict[str, Any]] = []
     for w, ent in zip(works, final_entities):
         wid = str(w.get("id") or "")
         track = str(w.get("track") or "")
         title = str(w.get("title") or "")
+        journal_raw = str(w.get("journal_name") or "")
         pub_year = int(w.get("pub_year") or reference_year)
         cites = max(0, int(w.get("cited_by_count") or 0))
         age = max(1.0, float(reference_year - pub_year) + 0.5)
         cites_per_year = cites / age
+        non_emp = is_non_empirical_work(title, journal_raw)
 
         # --- Pillar 1: Impact & Importance (0..30) ---
         cite_stock_pts = min(11.0, 2.2 * math.log10(1.0 + cites))
@@ -610,7 +778,7 @@ def score_catalog_works(
             authority_pts += 3.5
         elif role == "professor":
             authority_pts += 1.5
-        if GUIDELINE_TITLE_RE.search(title):
+        if (not non_emp) and META_ANALYSIS_TITLE_RE.search(title):
             authority_pts += 2.0
         venue_auth_pts = min(10.0, venue_tier_pts + authority_pts)
         impact_score = round(min(30.0, cite_stock_pts + cite_vel_pts + venue_auth_pts), 2)
@@ -632,7 +800,7 @@ def score_catalog_works(
                 surface_pts += 4.5
         surface_pts = min(18.0, surface_pts)
 
-        k_j, n_j = journal_counts.get(jkey, [0, 0])
+        k_j, n_j = journal_counts.get(jkey, [0.0, 0.0])
         eb_rate = (k_j + 2.0 * 0.35) / (n_j + 2.0)
         venue_risk_pts = max(0.0, min(7.0, (eb_rate - 0.20) * 10.0))
 
@@ -644,8 +812,49 @@ def score_catalog_works(
             elif turnaround <= 60:
                 turnaround_pts = 1.5
 
+        repro_crisis_pts = 0.0
+        if not non_emp:
+            if track in ("psych-behavior", "preclinical-bio", "applied-econ") and 1998 <= pub_year <= 2019:
+                repro_crisis_pts += 2.0
+            if REPRO_CRISIS_SURFACE_RE.search(title) or bool(w.get("data_deposit_urls")):
+                repro_crisis_pts += 2.0
+            if jkey in REPRO_CRISIS_VENUES:
+                repro_crisis_pts += 2.0
+        repro_crisis_pts = min(6.0, repro_crisis_pts)
+
+        track_eb_delta = 0.0
+        sub_eb_delta = 0.0
+        explore_ucb = 0.0
+        if adaptive_active:
+            k_tr, n_tr = track_stats.get(track, [0.0, 0.0])
+            eb_tr = (k_tr + alpha_tr * p0) / (n_tr + alpha_tr)
+            track_eb_delta = max(-5.5, min(5.5, (eb_tr - p0) * 12.0))
+            if track and track not in NON_EMPIRICAL_TRACKS:
+                explore_ucb = min(4.0, 2.2 * math.sqrt(math.log(1.0 + dedup_n) / (1.0 + n_tr)))
+            sub_key = _clean_key(str(w.get("subfield") or ""))
+            if sub_key and subfield_stats.get(sub_key, [0.0, 0.0])[1] >= 1.0:
+                k_sb, n_sb = subfield_stats[sub_key]
+                eb_sb = (k_sb + 2.0 * p0) / (n_sb + 2.0)
+                sub_eb_delta = max(-2.5, min(3.5, (eb_sb - p0) * 8.0))
+
         precheck_pts, precheck_tags = _read_local_precheck_bonus(root, wid) if check_local_precheck else (0.0, [])
-        detection_score = round(min(35.0, surface_pts + venue_risk_pts + turnaround_pts + precheck_pts), 2)
+        detection_score = round(
+            max(
+                0.0,
+                min(
+                    35.0,
+                    surface_pts
+                    + venue_risk_pts
+                    + turnaround_pts
+                    + precheck_pts
+                    + repro_crisis_pts
+                    + track_eb_delta
+                    + sub_eb_delta
+                    + explore_ucb,
+                ),
+            ),
+            2,
+        )
 
         # --- Pillar 3: Relatedness & Association Risk (0..35) ---
         confirmed_links: list[dict[str, Any]] = []
@@ -656,8 +865,8 @@ def score_catalog_works(
         assoc_tags: list[str] = list(precheck_tags)
 
         def _damp(ek: str) -> float:
-            kc = len(confirmed_by_entity.get(ek) or [])
-            kl = len(clean_by_entity.get(ek) or [])
+            kc = sum(h[3] for h in (confirmed_by_entity.get(ek) or []))
+            kl = float(len(clean_by_entity.get(ek) or []))
             return (kc + 0.5) / (kc + kl + 0.5)
 
         def _collect_relation(rel_name: str, pairs: list[tuple[str, str]], base_w: float, extra_w: float, cap_w: float) -> None:
@@ -667,17 +876,18 @@ def score_catalog_works(
                 lhits = [h for h in (clean_by_entity.get(ek) or []) if h[0] != wid]
                 if chits:
                     d = _damp(ek)
+                    w_sum = sum(h[3] for h in chits)
                     if rel_name == "same_institution":
                         inst_n = len(works_by_inst.get(ek) or [])
                         spec = 1.0 / math.log10(9.0 + max(1, inst_n))
-                        b = min(cap_w, (base_w * spec + extra_w * (len(chits) - 1)) * d)
+                        b = min(cap_w, (base_w * min(1.25, w_sum) * spec + extra_w * max(0.0, w_sum - 1.0)) * d)
                     elif rel_name == "same_journal":
-                        b = min(cap_w, base_w * len(chits) * d)
+                        b = min(cap_w, base_w * w_sum * d)
                     else:
-                        b = min(cap_w, (base_w + extra_w * (len(chits) - 1)) * d)
+                        b = min(cap_w, (base_w * min(1.25, w_sum) + extra_w * max(0.0, w_sum - 1.0)) * d)
                     if b > best_rel_boost:
                         best_rel_boost = b
-                    for awid, albl, acodes in chits:
+                    for awid, albl, acodes, aw in chits:
                         dedup_k = (rel_name, awid)
                         if dedup_k not in seen_cl:
                             seen_cl.add(dedup_k)
@@ -687,6 +897,7 @@ def score_catalog_works(
                                     "entity": elbl or albl,
                                     "audited_work_id": awid,
                                     "verdict_codes": acodes,
+                                    "weight": round(aw, 2),
                                 }
                             )
                 for awid, albl in lhits:
@@ -705,7 +916,7 @@ def score_catalog_works(
         if jkey:
             _collect_relation("same_journal", [(f"journal:{jkey}", ent["journal_label"])], base_w=2.0, extra_w=0.0, cap_w=5.0)
 
-        confirmed_links.sort(key=lambda x: (RELATION_PRIORITY.get(x["relation"], 9), x["audited_work_id"]))
+        confirmed_links.sort(key=lambda x: (-float(x.get("weight") or 0.0), RELATION_PRIORITY.get(x["relation"], 9), x["audited_work_id"]))
         clean_links.sort(key=lambda x: (RELATION_PRIORITY.get(x["relation"], 9), x["audited_work_id"]))
 
         if relation_boosts:
@@ -745,6 +956,8 @@ def score_catalog_works(
         association_score = round(min(35.0, prior_finding_pts + cluster_pts), 2)
 
         # Build concise association tags & ordered related work IDs
+        if non_emp:
+            assoc_tags.append("demoted:non_empirical")
         for cl in confirmed_links[:3]:
             assoc_tags.append(f"finding:{cl['relation']}({cl['entity'][:24]}->{cl['audited_work_id']})")
         if n_team_sibs:
@@ -768,17 +981,22 @@ def score_catalog_works(
 
         has_full_text = bool(w.get("pmcid") or w.get("oa_pdf_url"))
         raw_total = min(100.0, impact_score + detection_score + association_score)
-        priority_score = round(raw_total if has_full_text else raw_total * 0.15, 2)
+        non_emp_mult = 0.28 if non_emp else 1.0
+        if not has_full_text:
+            priority_score = round(raw_total * 0.15, 2)
+        else:
+            priority_score = round(raw_total * non_emp_mult, 2)
 
         scored.append(
             {
                 "work_id": wid,
                 "track": track,
                 "title": title,
-                "journal_name": str(w.get("journal_name") or ""),
+                "journal_name": journal_raw,
                 "pub_year": pub_year,
                 "cited_by_count": cites,
                 "has_full_text": has_full_text,
+                "is_non_empirical": non_emp,
                 "priority_score": priority_score,
                 "impact_score": impact_score,
                 "detection_score": detection_score,
@@ -791,6 +1009,11 @@ def score_catalog_works(
                     "venue_eb_prior": round(venue_risk_pts, 2),
                     "turnaround_speed": round(turnaround_pts, 2),
                     "local_precheck": round(precheck_pts, 2),
+                    "repro_crisis_signal": round(repro_crisis_pts, 2),
+                    "adaptive_track_eb": round(track_eb_delta, 2),
+                    "adaptive_subfield_eb": round(sub_eb_delta, 2),
+                    "exploration_ucb": round(explore_ucb, 2),
+                    "non_empirical_multiplier": non_emp_mult,
                     "prior_finding_contagion": round(prior_finding_pts, 2),
                     "catalog_cluster_leverage": round(cluster_pts, 2),
                 },
@@ -812,6 +1035,93 @@ def score_catalog_works(
     return scored
 
 
+def summarize_adaptive_priors(
+    root: Path,
+    works: list[dict[str, Any]] | None = None,
+    audits: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Return structured adaptive feedback metrics learned from completed audits for CLI and web display."""
+    if works is None:
+        wpath = root / "catalog" / "works.json"
+        works = list(json.loads(wpath.read_text(encoding="utf-8")).get("works") or []) if wpath.is_file() else []
+    if audits is None:
+        audits = _load_audits_from_disk(root)
+
+    init_freq: dict[str, int] = defaultdict(int)
+    for w in works:
+        rw = _extract_raw_entities(w)
+        for ae in rw["author_entries"]:
+            if ae["init_key"]:
+                init_freq[ae["init_key"]] += 1
+    raw_audits: list[dict[str, Any]] = []
+    for aud in audits:
+        ra = _extract_raw_entities(aud)
+        raw_audits.append(ra)
+        for ae in ra["author_entries"]:
+            if ae["init_key"]:
+                init_freq[ae["init_key"]] += 1
+
+    fb = _build_audit_feedback_state(audits, raw_audits, init_freq)
+    dedup_n = max(1, int(fb["dedup_audits_count"]))
+    adaptive_active = len(audits) >= 5
+    p0 = 0.40
+    alpha_tr = 3.0
+
+    all_tracks = sorted({str(w.get("track") or "") for w in works if w.get("track")} | set(fb["track_stats"].keys()))
+    track_rows: list[dict[str, Any]] = []
+    for tr in all_tracks:
+        k_tr, n_tr = fb["track_stats"].get(tr, [0.0, 0.0])
+        eb_tr = (k_tr + alpha_tr * p0) / (n_tr + alpha_tr)
+        eb_delta = max(-5.5, min(5.5, (eb_tr - p0) * 12.0)) if adaptive_active else 0.0
+        ucb = min(4.0, 2.2 * math.sqrt(math.log(1.0 + dedup_n) / (1.0 + n_tr))) if (adaptive_active and tr not in NON_EMPIRICAL_TRACKS) else 0.0
+        track_rows.append(
+            {
+                "track": tr,
+                "audits_n": int(round(n_tr)),
+                "weighted_findings": round(k_tr, 2),
+                "eb_yield_pct": round(100.0 * eb_tr, 1),
+                "eb_delta": round(eb_delta, 2),
+                "explore_ucb": round(ucb, 2),
+                "net_priority_shift": round(eb_delta + ucb, 2),
+            }
+        )
+    track_rows.sort(key=lambda r: (-r["net_priority_shift"], r["track"]))
+
+    demoted_non_empirical = sum(
+        1 for w in works if is_non_empirical_work(str(w.get("title") or ""), str(w.get("journal_name") or ""))
+    )
+
+    actor_rows: list[dict[str, Any]] = []
+    for ek, hits in fb["confirmed_by_entity"].items():
+        if not (ek.startswith("orcid:") or ek.startswith("name:") or ek.startswith("team:")):
+            continue
+        w_sum = sum(h[3] for h in hits)
+        if w_sum < 0.75:
+            continue
+        clean_n = len(fb["clean_by_entity"].get(ek) or [])
+        actor_rows.append(
+            {
+                "entity_key": ek,
+                "label": hits[0][1],
+                "weighted_hits": round(w_sum, 2),
+                "clean_controls": clean_n,
+                "audit_ids": sorted({h[0] for h in hits}),
+            }
+        )
+    actor_rows.sort(key=lambda r: (-r["weighted_hits"], r["clean_controls"], r["label"]))
+
+    return {
+        "adaptive_active": adaptive_active,
+        "total_audits": len(audits),
+        "dedup_audits": fb["dedup_audits_count"],
+        "substantive_confirmed_audits": fb["substantive_confirmed_count"],
+        "non_empirical_audits_dampened": fb["non_emp_audits_count"],
+        "catalog_non_empirical_demoted": demoted_non_empirical,
+        "tracks": track_rows,
+        "top_substantive_actors": actor_rows[:12],
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Score and rank academic-audit catalog works.")
     parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent))
@@ -819,11 +1129,30 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--exclude-track", default="")
     parser.add_argument("--work-id", default="")
     parser.add_argument("--only-associated", action="store_true")
+    parser.add_argument("--priors", action="store_true", help="Print adaptive Empirical Bayes track/actor feedback priors")
     parser.add_argument("--top", type=int, default=20)
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
 
     root = Path(args.root)
+    if args.priors:
+        priors = summarize_adaptive_priors(root)
+        if args.json:
+            print(json.dumps(priors, indent=2, ensure_ascii=False))
+            return 0
+        print(
+            f"Adaptive priors (active={priors['adaptive_active']} | dedup_audits={priors['dedup_audits']} "
+            f"| substantive_findings={priors['substantive_confirmed_audits']} "
+            f"| demoted_non_empirical_catalog={priors['catalog_non_empirical_demoted']})"
+        )
+        for tr in priors["tracks"]:
+            print(
+                f"  {tr['track']:16s} | audits={tr['audits_n']:2d} | w_find={tr['weighted_findings']:4.1f} "
+                f"| EB={tr['eb_yield_pct']:4.1f}% | delta={tr['eb_delta']:+5.2f} | UCB={tr['explore_ucb']:+4.2f} "
+                f"| net={tr['net_priority_shift']:+5.2f}"
+            )
+        return 0
+
     scored = score_catalog_works(root)
     if args.work_id:
         match = next((x for x in scored if x["work_id"] == args.work_id), None)

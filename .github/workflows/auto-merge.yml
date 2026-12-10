@@ -9,6 +9,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  pages: write
 
 jobs:
   merge-and-publish:
@@ -106,8 +107,9 @@ jobs:
                   subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
                   subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
                   subprocess.run(["git", "add", "CATALOG.md", "docs/"], check=True)
-                  subprocess.run(["git", "commit", "-m", "Rebuild catalog and Pages rollups for queue addition [skip ci]"], check=True)
+                  subprocess.run(["git", "commit", "-m", "Rebuild adaptive priority queue and Pages rollups for queue addition"], check=True)
                   subprocess.run(["git", "push", "origin", "main"], check=True)
+                  subprocess.run(["gh", "api", "-X", "POST", f"repos/{repo}/pages/builds"], check=False)
               sys.exit(0)
 
           audit_ids = set()
@@ -211,12 +213,18 @@ jobs:
           subprocess.run(["git", "checkout", "--", "."], check=False)
           subprocess.run(["git", "clean", "-fd", "audits/", "docs/"], check=False)
           subprocess.run(["git", "pull", "--ff-only", "origin", "main"], check=True)
+          if not rebuttal_pairs and mf_data.get("overall_verdict") == "FINDING_CONFIRMED":
+              subprocess.run(
+                  ["python3", "tools/ingest_repro_crisis.py", "--expand-only", "--audit-id", wid, "--max-total", "6"],
+                  check=False,
+              )
           subprocess.run(["python3", "tools/render_site.py"], check=True)
-          diff = subprocess.check_output(["git", "status", "--porcelain", "CATALOG.md", "docs/"], text=True).strip()
+          diff = subprocess.check_output(["git", "status", "--porcelain", "CATALOG.md", "catalog/works.json", "docs/"], text=True).strip()
           if diff:
               subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
               subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
-              subprocess.run(["git", "add", "CATALOG.md", "docs/"], check=True)
-              subprocess.run(["git", "commit", "-m", f"Rebuild catalog and Pages rollups for {wid} [skip ci]"], check=True)
+              subprocess.run(["git", "add", "CATALOG.md", "catalog/works.json", "docs/"], check=True)
+              subprocess.run(["git", "commit", "-m", f"Rebuild adaptive priority queue and Pages rollups for {wid}"], check=True)
               subprocess.run(["git", "push", "origin", "main"], check=True)
+              subprocess.run(["gh", "api", "-X", "POST", f"repos/{repo}/pages/builds"], check=False)
           PY
