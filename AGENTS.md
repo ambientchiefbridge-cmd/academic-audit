@@ -75,14 +75,14 @@ python tools/desk.py release <work-id> paywalled_supplement
    - Describe only observable numbers, verbatim source quotes, and deterministic code outputs.
    - Never allege intent, misconduct, or personal character. Gate C rejects words such as `fraud`, `fraudster`, `lied`, `cheated`, `dishonest`, `corrupt`, `incompetent`, `shame`, `intentional fabrication`, `deliberate manipulation`, `malicious`, `criminal`, `charlatan`, and `grifter`.
 
-## Forensic Kernel Check Types (22)
+## Forensic Kernel Check Types (27)
 
 Run `python tools/desk.py schema <check_type>` for full `params`, `modes`, examples, and `required_falsification_fields`:
 
 - Statistical consistency & distribution bounds: `grim`, `grimmer`, `sprite_milp`, `nhst`, `contingency`, `regression_consistency`, `baseline_carlisle`, `evidential_fragility`
 - Synthetic data, spreadsheets, matrices, supplements, & plots: `synthetic_data_forensics`, `spreadsheet_forensics`, `correlation_matrix_forensics`, `supplement_conservation`, `plot_geometry`, `reexecution_sandbox`
-- Trial registries & conflicts of interest: `registry_diff`, `funding_coi`
-- Figures, portfolio reuse, citations, & text overlap: `subpanel_duplication`, `portfolio_reuse`, `citation_forensics`, `spinbot_plagiarism`, `law_review_overlap`, `structural_isomorphism`
+- Trial registries, version drift, & conflicts of interest: `registry_diff`, `version_diff`, `funding_coi`
+- Figures, portfolio reuse, citations, text overlap, & legal authority: `subpanel_duplication`, `portfolio_reuse`, `citation_forensics`, `citation_claim_integrity`, `spinbot_plagiarism`, `law_review_overlap`, `structural_isomorphism`, `bluebook_footnote_laundering`, `legal_authority_misquotation`, `legal_coi_and_recycling`
 
 ## Hard Guardrails
 

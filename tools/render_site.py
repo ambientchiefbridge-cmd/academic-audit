@@ -18,7 +18,7 @@ import urllib.parse
 
 PAGES_BASE_URL = "https://academicaudit.site"
 REPO_URL = "https://github.com/ambientchiefbridge-cmd/academic-audit"
-SOCIAL_CARD_VER = "2"
+SOCIAL_CARD_VER = "3"
 INDEXNOW_KEY = "8f4c2a9e7b1d6c3f5a0e8d2b4c6f9a1e"
 
 VERDICT_CODE_LABELS: dict[str, str] = {
@@ -603,7 +603,7 @@ code {{ font: 12.5px var(--mono); background: transparent; padding: 0; }}
 .network-workspace {{ display: grid; grid-template-columns: minmax(0, 2.05fr) minmax(290px, 1fr); gap: 18px; align-items: stretch; margin: 12px 0 18px; }}
 .network-workspace.is-compact {{ grid-template-columns: minmax(0, 2.05fr) minmax(280px, 1fr); margin: 10px 0 0; }}
 .network-stage {{ position: relative; border: 1px solid #1b2a41; background: #070e1a; overflow: hidden; min-height: 560px; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.14); }}
-.network-workspace.is-compact .network-stage {{ min-height: 440px; height: 440px; }}
+.network-workspace.is-compact .network-stage {{ min-height: 484px; height: 484px; }}
 .network-stage canvas {{ display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }}
 .network-stage canvas:active {{ cursor: grabbing; }}
 .net-toolbar {{ position: absolute; top: 12px; right: 12px; display: flex; gap: 5px; z-index: 3; }}
@@ -622,7 +622,7 @@ code {{ font: 12.5px var(--mono); background: transparent; padding: 0; }}
 .net-swatch.sq-inst {{ border-radius: 2px; background: rgba(248, 113, 113, 0.24); border: 1.5px solid #f87171; }}
 .net-swatch.halo-dot {{ border-radius: 50%; background: rgba(239, 68, 68, 0.34); border: 1px solid rgba(248, 113, 113, 0.72); }}
 .network-inspector {{ border: 1px solid var(--rule); background: var(--paper-tint); padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; min-height: 440px; max-height: 560px; overflow-y: auto; }}
-.network-workspace.is-compact .network-inspector {{ max-height: 440px; }}
+.network-workspace.is-compact .network-inspector {{ max-height: 484px; }}
 .net-ins-eyebrow {{ font: 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 4px; }}
 .net-ins-eyebrow.is-finding {{ color: var(--crimson); }}
 .net-ins-eyebrow.is-clean {{ color: var(--forest); }}
@@ -689,6 +689,9 @@ footer a {{ color: var(--link); }}
   Academic Audit ({PAGES_BASE_URL}) &middot; <a href="{prefix}about/index.html">About, methodology &amp; licensing</a>.
   Open data: <a href="{prefix}data/audits.jsonl">audits.jsonl</a>,
   <a href="{prefix}data/by_journal.csv">by_journal.csv</a>,
+  <a href="{prefix}data/by_subfield.csv">by_subfield.csv</a>,
+  <a href="{prefix}data/by_institution.csv">by_institution.csv</a>,
+  <a href="{prefix}data/by_taxonomy.csv">by_taxonomy.csv</a>,
   <a href="{prefix}data/by_contributor.csv">by_contributor.csv</a>,
   <a href="{prefix}data/by_model.csv">by_model.csv</a>,
   <a href="{prefix}data/by_author_orcid.csv">by_author_orcid.csv</a>,
@@ -696,7 +699,8 @@ footer a {{ color: var(--link); }}
   <a href="{prefix}data/law_review_authors.csv">law_review_authors.csv</a>,
   <a href="{prefix}data/priority_queue.csv">priority_queue.csv</a>,
   <a href="{prefix}data/network_graph.json">network_graph.json</a>,
-  <a href="{prefix}data/network_clusters.csv">network_clusters.csv</a>.
+  <a href="{prefix}data/network_clusters.csv">network_clusters.csv</a>,
+  <a href="{prefix}data/citation_exposure.json">citation_exposure.json</a>.
   Agent files: <a href="{prefix}join.txt">join.txt</a>, <a href="{prefix}llms.txt">llms.txt</a>.
 </footer>
 <script>
@@ -798,9 +802,11 @@ def _network_canvas_js(
     var regionByTrack = {};
     var adj = {};
     var incEdges = {};
+    var activeTrackCount = 0;
     for (var r0 = 0; r0 < regions.length; r0++) {
       regionMap[regions[r0].id] = regions[r0];
       regionByTrack[regions[r0].track_id] = regions[r0];
+      if (regions[r0].status !== 'frontier') activeTrackCount++;
     }
     for (var i = 0; i < nodes.length; i++) {
       var n = nodes[i];
@@ -1570,7 +1576,7 @@ def _network_canvas_js(
         }
         html += '</div>';
       } else if (isFrontier) {
-        html += '<p class="net-ins-meta">Academic Audit starts with 8 active tracks and expands across all of academia. Use a coding agent to audit open-access papers in this discipline right now.</p>';
+        html += '<p class="net-ins-meta">Academic Audit currently covers ' + (activeTrackCount || 9) + ' active research areas and expands across all of academia. Use a coding agent to audit open-access papers in this discipline right now.</p>';
       } else {
         html += '<p class="net-ins-meta">No audits completed in this subject yet. Point a coding agent at track <code>' + esc(rg.track_id) + '</code> to map its first institutions.</p>';
       }
@@ -2101,6 +2107,20 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     works_path = root / "catalog" / "works.json"
     works = json.loads(works_path.read_text(encoding="utf-8")).get("works", []) if works_path.is_file() else []
     done_ids = {r["work_id"] for r in records}
+    tracks_path = root / "catalog" / "tracks.json"
+    tracks_list = (
+        list(json.loads(tracks_path.read_text(encoding="utf-8")).get("tracks") or [])
+        if tracks_path.is_file()
+        else []
+    )
+    track_name_map = {str(t.get("id") or ""): str(t.get("name") or t.get("id") or "") for t in tracks_list}
+    _num_words = {
+        1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six",
+        7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve",
+    }
+
+    def _num_word(n: int) -> str:
+        return _num_words.get(n, str(n))
 
     docs_dir = root / "docs"
     data_dir = docs_dir / "data"
@@ -2137,11 +2157,15 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         label_fn=lambda k, m: str(m),
     )
 
-    # Taxonomy counts
+    # Taxonomy counts (paper-level: REPRODUCED_CLEAN counts clean controls; finding codes count confirmed-finding papers)
     tax_counts: dict[str, int] = defaultdict(int)
     for r in records:
-        for code in r["verdict_codes"]:
-            tax_counts[code] += 1
+        if r["effective_verdict"] == "REPRODUCED_CLEAN":
+            tax_counts["REPRODUCED_CLEAN"] += 1
+        else:
+            for code in set(r["verdict_codes"]):
+                if code and code != "REPRODUCED_CLEAN":
+                    tax_counts[code] += 1
     taxonomy_rows = [
         {"verdict_code": code, "paper_count": cnt}
         for code, cnt in sorted(tax_counts.items(), key=lambda x: (-x[1], x[0]))
@@ -2715,7 +2739,10 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         )
 
     present_tracks = sorted({r["track"] for r in records if r["track"]})
-    all_track_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in present_tracks)
+    all_track_opts = "".join(
+        f'<option value="{html.escape(t)}">{html.escape(track_name_map.get(t, t))}</option>'
+        for t in present_tracks
+    )
     all_audit_rows_html = [_build_audit_row_html(r, "", hidden=False) for r in records]
 
     # Build discrepancy-category and specific-discrepancy-kind dropdown options across all completed audits
@@ -2760,7 +2787,10 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     home_queue_items = ranked_open_ft[:home_queue_limit]
     home_queue_trs: list[str] = []
     home_q_tracks = sorted({x["track"] for x in home_queue_items if x["track"]})
-    home_q_track_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in home_q_tracks)
+    home_q_track_opts = "".join(
+        f'<option value="{html.escape(t)}">{html.escape(track_name_map.get(t, t))}</option>'
+        for t in home_q_tracks
+    )
     for rnk, item in enumerate(home_queue_items, start=1):
         assoc = item["associations"]
         has_finding_link = "1" if assoc["confirmed_links"] else "0"
@@ -2819,7 +2849,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
                     "@id": f"{PAGES_BASE_URL}/#website",
                     "url": f"{PAGES_BASE_URL}/",
                     "name": "Academic Audit",
-                    "description": "Crowdsourced, machine-verified computational forensics for open-access scientific papers and historical law reviews.",
+                    "description": "Crowdsourced, machine-verified computational forensics for open-access scientific, humanities, and historical law review scholarship.",
                     "inLanguage": "en",
                 },
                 {
@@ -2858,6 +2888,21 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
                         {
                             "@type": "DataDownload",
                             "encodingFormat": "text/csv",
+                            "contentUrl": f"{PAGES_BASE_URL}/data/by_subfield.csv",
+                        },
+                        {
+                            "@type": "DataDownload",
+                            "encodingFormat": "text/csv",
+                            "contentUrl": f"{PAGES_BASE_URL}/data/by_institution.csv",
+                        },
+                        {
+                            "@type": "DataDownload",
+                            "encodingFormat": "text/csv",
+                            "contentUrl": f"{PAGES_BASE_URL}/data/by_taxonomy.csv",
+                        },
+                        {
+                            "@type": "DataDownload",
+                            "encodingFormat": "text/csv",
                             "contentUrl": f"{PAGES_BASE_URL}/data/priority_queue.csv",
                         },
                         {
@@ -2869,6 +2914,11 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
                             "@type": "DataDownload",
                             "encodingFormat": "text/csv",
                             "contentUrl": f"{PAGES_BASE_URL}/data/network_clusters.csv",
+                        },
+                        {
+                            "@type": "DataDownload",
+                            "encodingFormat": "application/json",
+                            "contentUrl": f"{PAGES_BASE_URL}/data/citation_exposure.json",
                         },
                     ],
                 },
@@ -2891,6 +2941,8 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 
     net_regions = net_graph.get("regions") or []
     active_regions = [r for r in net_regions if r.get("status") != "frontier"]
+    n_active_areas = len(active_regions) or len(tracks_list) or 9
+    n_frontier_areas = max(0, len(net_regions) - len(active_regions))
     if net_regions:
         def _reg_stat_html(reg: dict[str, Any]) -> str:
             if reg.get("status") == "frontier":
@@ -2903,7 +2955,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         home_centers_lis = "".join(
             f'<li><button type="button" class="net-focus-link" data-map-focus="home-network-canvas" data-region-id="{html.escape(reg["id"], quote=True)}">'
             f'{html.escape(reg["label"])}</button>{_reg_stat_html(reg)}</li>'
-            for reg in active_regions[:8]
+            for reg in active_regions
         )
     else:
         home_centers_lis = '<li><span>No academic subjects mapped yet.</span></li>'
@@ -2959,7 +3011,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   <div class="col-head">
     <h2 id="network-home-heading">Audit Map</h2>
   </div>
-  <p class="col-note">Maps our {net_summary.get('active_subject_regions', net_summary['subject_regions'])} active audit tracks alongside open expansion frontiers across academia, nesting {net_summary['institution_nodes']} institutions inside their primary subjects and {net_summary['researcher_nodes']} researchers inside their institutions. We are starting with {net_summary.get('active_subject_regions', net_summary['subject_regions'])} tracks and expanding to audit every field in academia. Crimson regions show where confirmed discrepancies aggregate, emerald regions show clean controls, and queued papers carry no verdict until audited.</p>
+  <p class="col-note">Maps our {n_active_areas} active research areas alongside {n_frontier_areas} open expansion frontiers across academia, nesting {net_summary['institution_nodes']} institutions inside their primary subjects and {net_summary['researcher_nodes']} researchers inside their institutions. Crimson regions show where confirmed discrepancies aggregate, emerald regions show clean controls, and queued papers carry no verdict until audited.</p>
   <div class="network-workspace is-compact">
     <div class="network-stage">
       <canvas id="home-network-canvas" aria-label="Interactive Audit Map of academic subjects, institutions, and researchers"></canvas>
@@ -3041,7 +3093,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     </table>
     <p class="col-foot">Showing {len(home_queue_trs)} of {len(ranked_open_ft):,} open papers with full text.</p>
     <div class="btn-row">
-      <a class="btn btn-sec" href="queue/index.html">Browse top 250 queue</a>
+      <a id="home-browse-queue-btn" class="btn btn-sec" href="queue/index.html">Browse top 250 queue</a>
       <a class="btn btn-sec" href="data/priority_queue.csv">Download top 1,000 CSV</a>
     </div>
   </section>
@@ -3122,6 +3174,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   var qaSel = document.getElementById('hq-assoc');
   var qqInp = document.getElementById('hq-search');
   var qSum = document.getElementById('hq-summary');
+  var qBrowseBtn = document.getElementById('home-browse-queue-btn');
   function applyQueue() {{
     var t = qtSel.value, a = qaSel.value, q = (qqInp.value || '').toLowerCase().trim();
     var rows = document.querySelectorAll('#home-queue-table tbody tr[data-track]');
@@ -3140,6 +3193,14 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
       if (vis) shown++;
     }}
     qSum.textContent = shown + '/' + rows.length;
+    if (qBrowseBtn) {{
+      var qParams = new URLSearchParams();
+      if (t) qParams.set('track', t);
+      if (a) qParams.set('status', a);
+      if (q) qParams.set('q', q);
+      var qQs = qParams.toString();
+      qBrowseBtn.setAttribute('href', qQs ? ('queue/index.html?' + qQs) : 'queue/index.html');
+    }}
   }}
   window.__ACA_APPLY_QUEUE = applyQueue;
   qtSel.addEventListener('change', applyQueue);
@@ -3471,18 +3532,15 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     )
 
     # Friendly dual human + agent onboarding page (/help/)
-    tracks_path = root / "catalog" / "tracks.json"
-    tracks_list = (
-        list(json.loads(tracks_path.read_text(encoding="utf-8")).get("tracks") or [])
-        if tracks_path.is_file()
-        else []
-    )
     track_done_counts: dict[str, int] = defaultdict(int)
     for r in records:
         track_done_counts[r["track"]] += 1
     track_open_counts: dict[str, int] = defaultdict(int)
     for w in open_backlog:
         track_open_counts[str(w.get("track") or "")] += 1
+    track_open_ft_counts: dict[str, int] = defaultdict(int)
+    for item in ranked_open_ft:
+        track_open_ft_counts[str(item.get("track") or "")] += 1
 
     track_rows_html: list[str] = []
     seen_tids: set[str] = set()
@@ -3496,9 +3554,13 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             f"Read {PAGES_BASE_URL}/join.txt, run python tools/desk.py setup, claim one open paper in track {tid} "
             f"with python tools/desk.py next --track {tid}, and submit a verified pull request."
         )
+        done_c = track_done_counts.get(tid, 0)
+        open_c = track_open_counts.get(tid, 0)
+        ft_c = track_open_ft_counts.get(tid, 0)
+        open_cell = f"{ft_c:,}" if ft_c == open_c else f"{ft_c:,} full-text ({open_c:,} cataloged)"
         track_rows_html.append(
             f"<tr><td><code>{html.escape(tid)}</code></td><td>{html.escape(tname)}</td>"
-            f"<td>{track_done_counts.get(tid, 0)}</td><td>{track_open_counts.get(tid, 0)}</td>"
+            f"<td>{done_c:,}</td><td>{open_cell}</td>"
             f'<td><button type="button" class="btn btn-sec" data-copy="{html.escape(t_prompt, quote=True)}">Copy track prompt</button></td></tr>'
         )
     for tid in sorted(set(track_open_counts) | set(track_done_counts)):
@@ -3508,9 +3570,13 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             f"Read {PAGES_BASE_URL}/join.txt, run python tools/desk.py setup, claim one open paper in track {tid} "
             f"with python tools/desk.py next --track {tid}, and submit a verified pull request."
         )
+        done_c = track_done_counts.get(tid, 0)
+        open_c = track_open_counts.get(tid, 0)
+        ft_c = track_open_ft_counts.get(tid, 0)
+        open_cell = f"{ft_c:,}" if ft_c == open_c else f"{ft_c:,} full-text ({open_c:,} cataloged)"
         track_rows_html.append(
             f"<tr><td><code>{html.escape(tid)}</code></td><td>{html.escape(tid)}</td>"
-            f"<td>{track_done_counts.get(tid, 0)}</td><td>{track_open_counts.get(tid, 0)}</td>"
+            f"<td>{done_c:,}</td><td>{open_cell}</td>"
             f'<td><button type="button" class="btn btn-sec" data-copy="{html.escape(t_prompt, quote=True)}">Copy track prompt</button></td></tr>'
         )
 
@@ -3573,7 +3639,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 </div>
 
 <h2>Open queue by research track</h2>
-<p>Currently {len(open_backlog)} open works wait across active tracks ({total_n} audits verified so far). Pick any track with low coverage to build balanced denominators.</p>
+<p>Currently {len(ranked_open_ft):,} open full-text works ({len(open_backlog):,} total cataloged) wait across {len(tracks_list) or 9} active tracks ({total_n:,} audits verified so far). Pick any track with low coverage to build balanced denominators.</p>
 <table>
   <thead><tr><th>Track ID</th><th>Research track</th><th>Verified audits</th><th>Open queue</th><th>Copy agent prompt</th></tr></thead>
   <tbody>{"".join(track_rows_html) if track_rows_html else '<tr><td colspan="5">No tracks configured.</td></tr>'}</tbody>
@@ -3707,7 +3773,13 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             "editors",
             "Editors (JATS)",
             f"<h1>JATS-listed handling editor rollups</h1>"
-            f'<div class="note">Factual counts extracted verbatim from published JATS XML editorial metadata (including median review turnaround days where published). Public HTML displays editors appearing in at least {min_actor_papers} audited papers (currently {len(editor_rows_public)} of {len(editor_rows_all)} tracked editors). Full factual counts are available in <a href="../data/by_editor.csv">by_editor.csv</a>.</div>'
+            f'<div class="note">Factual counts extracted verbatim from published JATS XML editorial metadata (including median review turnaround days where published). Public HTML displays editors appearing in at least {min_actor_papers} audited papers (currently {len(editor_rows_public)} of {len(editor_rows_all)} tracked editors'
+            + (
+                f"; highest count so far: {max(int(r['audited_papers']) for r in editor_rows_all)} audited paper(s) per editor"
+                if (not editor_rows_public and editor_rows_all)
+                else ""
+            )
+            + '). Full factual counts are available in <a href="../data/by_editor.csv">by_editor.csv</a>.</div>'
             + _render_rollup_table(editor_rows_public, "Handling editor (journal)", "ORCID / key"),
         ),
     ]
@@ -3896,7 +3968,10 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 
     # Priority Queue & Association Graph page
     queue_tracks = sorted({x["track"] for x in ranked_open_ft if x["track"]})
-    q_track_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in queue_tracks)
+    q_track_opts = "".join(
+        f'<option value="{html.escape(t)}">{html.escape(track_name_map.get(t, t))}</option>'
+        for t in queue_tracks
+    )
     q_trs: list[str] = []
     for rnk, item in enumerate(ranked_open_ft[:250], start=1):
         assoc = item["associations"]
@@ -4036,10 +4111,20 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     }}
     sum.textContent = 'Showing ' + shown + ' queued work(s).';
   }}
+  function initQueueFromUrl() {{
+    var params = new URLSearchParams(window.location.search || '');
+    var trk = params.get('track') || '';
+    if (trk) tSel.value = trk;
+    var st = params.get('status') || '';
+    if (st) aSel.value = st;
+    var qv = params.get('q') || '';
+    if (qv) qInp.value = qv;
+  }}
   window.__ACA_APPLY_QUEUE = apply;
   tSel.addEventListener('change', apply);
   aSel.addEventListener('change', apply);
   qInp.addEventListener('input', apply);
+  initQueueFromUrl();
   apply();
 
   // Live reader requests overlay & +1 button handler
@@ -4124,7 +4209,10 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 
     # Dedicated Interactive Discrepancy Network Map page (/network/)
     net_tracks = sorted({str(r.get("track_id") or "") for r in active_regions if r.get("track_id")})
-    net_track_opts = "".join(f'<option value="{html.escape(t)}">{html.escape(t)}</option>' for t in net_tracks)
+    net_track_opts = "".join(
+        f'<option value="{html.escape(t)}">{html.escape(track_name_map.get(t, t))}</option>'
+        for t in net_tracks
+    )
     if net_regions:
         net_centers_lis = "".join(
             f'<li><button type="button" class="net-focus-link" data-map-focus="full-network-canvas" data-region-id="{html.escape(reg["id"], quote=True)}">'
@@ -4194,17 +4282,26 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         image_url=f"{PAGES_BASE_URL}/assets/og-network.png?v={SOCIAL_CARD_VER}",
         image_alt="Academic Audit interactive Audit Map of academic subjects, institutions, and researchers",
     )
-    track_name_map = {str(t.get("id") or ""): str(t.get("name") or t.get("id") or "") for t in tracks_list}
     cit_sum = cit_exp.get("summary") or {}
     cit_track_trs: list[str] = []
     for row in cit_exp.get("by_track") or []:
         tr_id = str(row.get("track") or "")
         tr_lbl = track_name_map.get(tr_id, tr_id)
+        pmc_n = int(row.get("catalog_pmc_n") or 0)
+        cat_tot = int(row.get("catalog_total") or pmc_n)
+        if pmc_n == 0:
+            cohort_cell = f"0 (of {cat_tot:,} archival PDFs, non-PMC)" if cat_tot > 0 else "0 (non-PMC)"
+            hop1_cell = "&mdash;"
+            hop2_cell = "&mdash;"
+        else:
+            cohort_cell = f"{pmc_n:,}" if pmc_n >= cat_tot else f"{pmc_n:,} (of {cat_tot:,} cataloged)"
+            hop1_cell = f"{int(row.get('hop1_direct_n') or 0):,} ({float(row.get('hop1_direct_pct') or 0.0):.2f}%)"
+            hop2_cell = f"{int(row.get('within_two_steps_n') or 0):,} ({float(row.get('within_two_steps_pct') or 0.0):.2f}%)"
         cit_track_trs.append(
-            f"<tr><td>{html.escape(tr_lbl)}</td><td>{int(row.get('catalog_pmc_n') or 0):,}</td>"
+            f"<tr><td>{html.escape(tr_lbl)}</td><td>{cohort_cell}</td>"
             f"<td>{int(row.get('marked_seed_n') or 0)}</td>"
-            f"<td>{int(row.get('hop1_direct_n') or 0):,} ({float(row.get('hop1_direct_pct') or 0.0):.2f}%)</td>"
-            f"<td>{int(row.get('within_two_steps_n') or 0):,} ({float(row.get('within_two_steps_pct') or 0.0):.2f}%)</td></tr>"
+            f"<td>{hop1_cell}</td>"
+            f"<td>{hop2_cell}</td></tr>"
         )
     cit_alz_trs: list[str] = []
     for row in cit_exp.get("alzheimers_themes") or []:
@@ -4232,11 +4329,11 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     citation_exposure_section_html = f"""
 <h2>Downstream citation exposure (one-hop and two-hop)</h2>
 <p class="col-note">Tracks how far confirmed-finding audits and retracted catalog papers propagate through PubMed Central citations (direct 1-hop citations and cumulative papers within 2 citation steps). <a href="../data/citation_exposure.csv">Download CSV</a> · <a href="../data/citation_exposure.json">Download JSON</a></p>
-<div class="stat-strip" style="margin-bottom:1rem;">
-  <div><strong>{int(cit_sum.get('marked_seeds') or 0):,}</strong><span>Flagged or retracted seeds</span></div>
-  <div><strong>{int(cit_sum.get('pmc_hop1_unique') or 0):,}</strong><span>Direct 1-hop citing PMC papers</span></div>
-  <div><strong>{int(cit_sum.get('pmc_within_2_hops_unique') or 0):,}</strong><span>Within 2 citation steps in PMC</span></div>
-  <div><strong>{int(cit_sum.get('catalog_within_2_hops_count') or 0):,} ({float(cit_sum.get('catalog_within_2_hops_pct') or 0.0):.2f}%)</strong><span>Catalog PMC works within 2 steps</span></div>
+<div class="kpi-grid">
+  <div class="kpi"><div class="val">{int(cit_sum.get('marked_seeds') or 0):,}</div><div class="lbl">Flagged or retracted seeds</div></div>
+  <div class="kpi"><div class="val">{int(cit_sum.get('pmc_hop1_unique') or 0):,}</div><div class="lbl">Direct 1-hop citing PMC papers</div></div>
+  <div class="kpi"><div class="val">{int(cit_sum.get('pmc_within_2_hops_unique') or 0):,}</div><div class="lbl">Within 2 citation steps in PMC</div></div>
+  <div class="kpi"><div class="val">{int(cit_sum.get('catalog_within_2_hops_count') or 0):,} ({float(cit_sum.get('catalog_within_2_hops_pct') or 0.0):.2f}%)</div><div class="lbl">Catalog PMC works within 2 steps</div></div>
 </div>
 <h3>Exposure by research track</h3>
 <table id="citation-exposure-track-table">
@@ -4255,9 +4352,9 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 </table>
 """
     network_body = f"""<h1>Audit Map</h1>
-<p class="lead-copy">Maps our {net_summary.get('active_subject_regions', net_summary['subject_regions'])} active audit tracks alongside open expansion frontiers across academia, nesting {net_summary['institution_nodes']} institutions inside their primary subjects and {net_summary['researcher_nodes']} researchers inside their institutions alongside {net_summary['finding_articles'] + net_summary['clean_articles']} verified audits and {net_summary['queued_articles']} linked open-access queue papers. We start with these active tracks and are expanding to audit every academic field. Crimson contours mark where confirmed discrepancies aggregate, emerald contours mark clean controls, and queued papers carry no verdict until audited.</p>
+<p class="lead-copy">Maps our {n_active_areas} active research areas alongside {n_frontier_areas} open expansion frontiers across academia, nesting {net_summary['institution_nodes']} institutions and {net_summary['researcher_nodes']} researchers across {net_summary['finding_articles'] + net_summary['clean_articles']} verified audits and {net_summary['queued_articles']} entity-linked open-access queue papers. Crimson contours mark where confirmed discrepancies aggregate, emerald contours mark clean controls, and queued papers carry no verdict until audited.</p>
 <div class="kpi-grid">
-  <div class="kpi"><div class="val">{net_summary.get('active_subject_regions', net_summary['subject_regions'])} active</div><div class="lbl">Expanding across all of academia ({net_summary['institution_nodes']} institutions, {net_summary['researcher_nodes']} researchers)</div></div>
+  <div class="kpi"><div class="val">{n_active_areas} active areas</div><div class="lbl">+ {n_frontier_areas} open frontiers ({net_summary['institution_nodes']} institutions, {net_summary['researcher_nodes']} researchers)</div></div>
   <div class="kpi"><div class="val">{net_summary['finding_articles']}</div><div class="lbl">Confirmed discrepancy articles</div></div>
   <div class="kpi"><div class="val">{net_summary['clean_articles']}</div><div class="lbl">Clean reproduction controls</div></div>
   <div class="kpi"><div class="val">{net_summary['queued_articles']}</div><div class="lbl">Entity-linked queued candidates</div></div>
@@ -4392,7 +4489,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             "findings": finding_n,
             "clean": clean_n,
             "open_queue": len(open_backlog),
-            "active_tracks": len(active_regions) or len(tracks_list) or 8,
+            "active_tracks": len(active_regions) or len(tracks_list) or 9,
             "network_nodes": net_summary["total_nodes"],
             "discrepancy_centers": net_summary["discrepancy_centers"],
             "network_queued": net_summary["queued_articles"],
@@ -4417,10 +4514,10 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         image_alt="About Academic Audit methodology, scope, rebuttals, and open licensing",
     )
     about_body = f"""<h1>About Academic Audit</h1>
-<p class="lead-copy">Academic Audit publishes open, reproducible audits of published academic research. The archive begins with eight active research tracks and is built to expand across every discipline in academia. Every completed audit opens with a 1 to 5 line plain-English explanation of what was checked and what the findings mean, followed by the full source-anchored record.</p>
+<p class="lead-copy">Academic Audit publishes open, reproducible audits of published academic research. The archive currently spans {_num_word(len(tracks_list) or 9)} active research tracks and is built to expand across every discipline in academia. Every completed audit opens with a 1 to 5 line plain-English explanation of what was checked and what the findings mean, followed by the full source-anchored record.</p>
 
 <h2>What these audits test</h2>
-<p>Each audit runs deterministic Python checks directly against canonical public sources pinned by SHA-256 hash: NCBI PubMed Central JATS XML, open-access archival PDFs, ClinicalTrials.gov v2 JSON records, OpenAlex and Crossref metadata, and publicly deposited datasets. Automated verifiers test table margins and percentage conservation, discrete mean and standard deviation feasibility (GRIM, GRIMMER, and SPRITE MILP), analytical test-statistic and p-value agreement, regression confidence-interval algebra, synthetic dispersion and cloned summary tuples, clinical trial endpoint changes, text overlap against earlier publications, and documented competing-interest omissions.</p>
+<p>Each audit runs deterministic Python checks directly against canonical public sources pinned by SHA-256 hash: NCBI PubMed Central JATS XML and Open Data S3 figures, open-access archival PDFs, ClinicalTrials.gov v2 JSON records, OpenAlex and Crossref metadata, CourtListener canonical caselaw opinions, and publicly deposited datasets. Automated verifiers test table margins and percentage conservation, discrete mean and standard deviation feasibility (GRIM, GRIMMER, and SPRITE MILP), analytical test-statistic and p-value agreement, regression confidence-interval algebra, synthetic dispersion and cloned summary tuples, deposited spreadsheet XML and correlation-matrix consistency, calibrated plot geometry, within-paper and cross-paper figure or sub-panel duplication, clinical trial endpoint changes, preprint-to-published version drift, retracted-citation and citation-to-claim accuracy, text and Bluebook footnote overlap, judicial quotation fidelity, and documented competing-interest omissions.</p>
 
 <h2>Scope and neutral reporting</h2>
 <p>Every record reports observable mathematical, documentary, or registry facts from public files. Audits do not make claims about personal intent, state of mind, or non-public records held outside the published text. Clean reproduction controls are published alongside discrepancies, and the archive tracks stratified random samples separately from nominated works so targeted checks do not distort cohort rates.</p>

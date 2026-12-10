@@ -222,7 +222,7 @@ class TestSiteAndActorRollups(unittest.TestCase):
             self.assertIn('"@type": "Dataset"', index_html)
             self.assertIn('content="summary_large_image"', index_html)
             self.assertIn("<h1>Machine-Verified Audits of Academia</h1>", index_html)
-            self.assertIn("https://academicaudit.site/assets/og-main.png?v=2", index_html)
+            self.assertIn("https://academicaudit.site/assets/og-main.png?v=3", index_html)
             self.assertIn("O0G82C50DL", index_html)
             self.assertIn("Widget_2.js", index_html)
             cta_svg = tmp / "docs" / "assets" / "help-cta.svg"
@@ -242,7 +242,7 @@ class TestSiteAndActorRollups(unittest.TestCase):
             self.assertIn('<link rel="canonical" href="https://academicaudit.site/network/">', network_html)
             self.assertIn('id="full-network-canvas"', network_html)
             self.assertIn('id="network-graph-data"', network_html)
-            self.assertIn("https://academicaudit.site/assets/og-network.png?v=2", network_html)
+            self.assertIn("https://academicaudit.site/assets/og-network.png?v=3", network_html)
             net_json_path = tmp / "docs" / "data" / "network_graph.json"
             net_csv_path = tmp / "docs" / "data" / "network_clusters.csv"
             self.assertTrue(net_json_path.is_file())
@@ -256,7 +256,7 @@ class TestSiteAndActorRollups(unittest.TestCase):
             self.assertIn("https://academicaudit.site/help/", help_html)
             self.assertIn('<link rel="canonical" href="https://academicaudit.site/help/">', help_html)
             self.assertIn('content="summary_large_image"', help_html)
-            self.assertIn("https://academicaudit.site/assets/og-help.png?v=2", help_html)
+            self.assertIn("https://academicaudit.site/assets/og-help.png?v=3", help_html)
             self.assertIn("Run any paper you want (if you have the rights)", help_html)
             self.assertIn("add those open-access papers to the repo queue", help_html)
             self.assertIn("desk.py enqueue", help_html)
@@ -435,6 +435,107 @@ class TestSiteAndActorRollups(unittest.TestCase):
                 self.assertIn('data-finding-codes="UNDISCLOSED_FUNDING_OR_COI"', page_html)
             self.assertIn("URLSearchParams", audits_page)
             self.assertIn("../audits/index.html?kind=DECISION_P_MISMATCH", methods_page)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_site_consistency_invariants(self) -> None:
+        import re
+        from network_graph import FRONTIER_SUBJECT_LAYOUT, SUBJECT_LATENT_LAYOUT
+
+        # 1. Zero pairwise ellipse overlap across all active + frontier Audit Map regions
+        all_regs = list(SUBJECT_LATENT_LAYOUT.items()) + list(FRONTIER_SUBJECT_LAYOUT.items())
+        for i in range(len(all_regs)):
+            for j in range(i + 1, len(all_regs)):
+                id_a, a = all_regs[i]
+                id_b, b = all_regs[j]
+                dx = abs(a["cx"] - b["cx"]) / (a["rx"] + b["rx"])
+                dy = abs(a["cy"] - b["cy"]) / (a["ry"] + b["ry"])
+                dist = (dx * dx + dy * dy) ** 0.5
+                self.assertGreaterEqual(dist, 0.98, f"Audit Map regions overlap: {id_a} vs {id_b} (dist={dist:.2f})")
+
+        # 2. Build a synthetic site with real catalog/tracks.json + mixed-verdict paper (finding + clean sub-check)
+        tmp = Path(tempfile.mkdtemp(prefix="aca-consistency-test-"))
+        try:
+            (tmp / "catalog").mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / "catalog" / "tracks.json", tmp / "catalog" / "tracks.json")
+            tracks = json.loads((tmp / "catalog" / "tracks.json").read_text(encoding="utf-8")).get("tracks") or []
+            (tmp / "catalog" / "works.json").write_text(json.dumps({"works": []}) + "\n", encoding="utf-8", newline="\n")
+
+            # Finding paper with BOTH a confirmed discrepancy check AND a clean control sub-check
+            for wid, verdict, checks in (
+                (
+                    "clin-pmc90001",
+                    "FINDING_CONFIRMED",
+                    [
+                        {"id": "c1", "claimed_verdict": "DECISION_P_MISMATCH"},
+                        {"id": "c2", "claimed_verdict": "REPRODUCED_CLEAN"},
+                    ],
+                ),
+                (
+                    "alzh-pmc90002",
+                    "REPRODUCED_CLEAN",
+                    [
+                        {"id": "c1", "claimed_verdict": "REPRODUCED_CLEAN"},
+                        {"id": "c2", "claimed_verdict": "REPRODUCED_CLEAN"},
+                    ],
+                ),
+            ):
+                ad = tmp / "audits" / wid
+                ad.mkdir(parents=True, exist_ok=True)
+                track = "clinical-trials" if wid.startswith("clin") else "alzheimers-neuro"
+                wm = {
+                    "title": f"Synthetic work {wid}",
+                    "journal_name": "Test Journal",
+                    "pub_year": 2024,
+                    "subfield": "Neuroscience",
+                    "authors": [{"name": "Test Author", "orcid": "0000-0001-0000-0001"}],
+                    "institutions": [{"name": "Test University", "ror": "000000001"}],
+                    "editors": [],
+                }
+                (ad / "proof.json").write_text(
+                    json.dumps({"work_id": wid, "track": track, "overall_verdict": verdict, "work_meta": wm, "checks": checks}) + "\n",
+                    encoding="utf-8",
+                    newline="\n",
+                )
+                (ad / "manifest.json").write_text(
+                    json.dumps({"work_id": wid, "track": track, "overall_verdict": verdict, "published_at_utc": "2026-12-10T00:00:00Z", "work_meta": wm}) + "\n",
+                    encoding="utf-8",
+                    newline="\n",
+                )
+
+            stats = render_site(tmp, min_actor_papers=5)
+            self.assertEqual(stats["clean"], 1)
+            self.assertEqual(stats["findings"], 1)
+
+            # Paper-level taxonomy REPRODUCED_CLEAN count must equal stats["clean"] (1, not 2!)
+            with (tmp / "docs" / "data" / "by_taxonomy.csv").open("r", encoding="utf-8") as fh:
+                tax_rows = {r["verdict_code"]: int(r["paper_count"]) for r in csv.DictReader(fh)}
+            self.assertEqual(tax_rows.get("REPRODUCED_CLEAN"), 1)
+            self.assertEqual(tax_rows.get("DECISION_P_MISMATCH"), 1)
+
+            # Homepage Audit Map sidebar lists ALL active tracks (not sliced to 8)
+            home_html = (tmp / "docs" / "index.html").read_text(encoding="utf-8")
+            m_ins = re.search(r'<aside id="home-network-inspector".*?</aside>', home_html, re.S)
+            self.assertIsNotNone(m_ins)
+            for t in tracks:
+                tid = t["id"]
+                self.assertIn(f'data-region-id="sub:{tid}"', m_ins.group(0), f"Missing track {tid} in homepage Audit Map sidebar")
+
+            # About page dynamically states nine active tracks
+            about_html = (tmp / "docs" / "about" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("nine active research tracks", about_html)
+
+            # Zero stale "8 active tracks" / "eight active research tracks" and zero undefined CSS classes
+            for html_path in (tmp / "docs").rglob("*.html"):
+                raw = html_path.read_text(encoding="utf-8")
+                self.assertNotIn("8 active tracks", raw, f"Stale '8 active tracks' in {html_path}")
+                self.assertNotIn("eight active research tracks", raw, f"Stale 'eight active research tracks' in {html_path}")
+                styles = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", raw, re.S))
+                defined = set(re.findall(r"\.([a-zA-Z_][a-zA-Z0-9_-]*)", styles))
+                no_script = re.sub(r"<script\b[^>]*>.*?</script>", "", raw, flags=re.S | re.I)
+                no_svg = re.sub(r"<svg\b[^>]*>.*?</svg>", "", no_script, flags=re.S | re.I)
+                used = {c.strip() for m in re.finditer(r'\bclass="([^"]+)"', no_svg) for c in m.group(1).split()}
+                self.assertEqual(sorted(used - defined), [], f"Undefined CSS classes in {html_path}")
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 

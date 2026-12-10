@@ -111,6 +111,19 @@ class TestAgentErgonomics(unittest.TestCase):
         self.assertIn("desk.py schema", join_txt)
         self.assertIn("desk.py seal", join_txt)
 
+        n_kernels = len(desk.KERNEL_CHECK_SCHEMAS)
+        llms_txt = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn(f"## Forensic Kernel Check Types ({n_kernels})", agents_md)
+        self.assertIn(f"all {n_kernels} kernel checks", join_txt)
+        self.assertIn(f"{n_kernels}-check-type index", llms_txt)
+        self.assertIn("currently nine", llms_txt)
+        self.assertNotIn("currently eight", llms_txt)
+
+        nominate_yml = (ROOT / ".github" / "ISSUE_TEMPLATE" / "nominate.yml").read_text(encoding="utf-8")
+        tracks_data = json.loads((ROOT / "catalog" / "tracks.json").read_text(encoding="utf-8")).get("tracks") or []
+        for tr in tracks_data:
+            self.assertIn(f"- {tr['id']}", nominate_yml)
+
     def test_kernel_check_schemas_cover_all_verify_audit_branches(self) -> None:
         va_src = (ROOT / "tools" / "verify_audit.py").read_text(encoding="utf-8")
         m_fn = re.search(r"def _run_kernel_check\(.*?def _run_gate_a\(", va_src, flags=re.S)

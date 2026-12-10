@@ -862,7 +862,13 @@ def _scan_single_audit(
     return rec
 
 
-def run_retro_scan(root: Path, workers: int = 4, from_cache: bool = False, scan_figures: bool = True) -> dict[str, Any]:
+def run_retro_scan(
+    root: Path,
+    workers: int = 4,
+    from_cache: bool = False,
+    scan_figures: bool = True,
+    incremental: bool = False,
+) -> dict[str, Any]:
     audits = _load_completed_audits(root)
     cache_root = root / ".desk" / "cache" / "_retro_scan"
     cache_root.mkdir(parents=True, exist_ok=True)
@@ -870,24 +876,53 @@ def run_retro_scan(root: Path, workers: int = 4, from_cache: bool = False, scan_
     main_checkout = root.parent / "academic-audit" / ".desk" / "cache"
     fallback_cache = main_checkout if (main_checkout.is_dir() and main_checkout.resolve() != (root / ".desk" / "cache").resolve()) else None
 
-    print(f"Starting 8-detector concealment retro-scan across {len(audits)} completed audits (workers={workers}, from_cache={from_cache})...")
-    records: list[dict[str, Any]] = []
-    with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
-        futs = {
-            ex.submit(_scan_single_audit, aud, cache_root, fallback_cache, from_cache, scan_figures): aud["work_id"]
-            for aud in audits
-        }
-        done = 0
-        for fut in as_completed(futs):
-            wid = futs[fut]
+    prev_summary: dict[str, Any] = {}
+    reused_records: list[dict[str, Any]] = []
+    audits_to_scan = audits
+    if incremental:
+        prev_json_path = root / "docs" / "data" / "concealment_retro_scan.json"
+        if prev_json_path.is_file():
             try:
-                rec = fut.result()
-                records.append(rec)
-            except Exception as exc:
-                print(f"  [WARN] {wid} failed per-paper scan: {exc}")
-            done += 1
-            if done % 20 == 0 or done == len(audits):
-                print(f"  Per-paper pass: {done}/{len(audits)} audits scanned")
+                prev_summary = json.loads(prev_json_path.read_text(encoding="utf-8"))
+                prev_by_id = {
+                    str(r.get("work_id") or ""): r
+                    for r in (prev_summary.get("audits") or [])
+                    if isinstance(r, dict) and r.get("work_id")
+                }
+                audits_to_scan = []
+                for aud in audits:
+                    wid = aud["work_id"]
+                    if wid in prev_by_id:
+                        reused_records.append(prev_by_id[wid])
+                    else:
+                        audits_to_scan.append(aud)
+            except (OSError, json.JSONDecodeError):
+                prev_summary = {}
+                reused_records = []
+                audits_to_scan = audits
+
+    print(
+        f"Starting 8-detector concealment retro-scan across {len(audits)} completed audits "
+        f"(scanning={len(audits_to_scan)}, reused={len(reused_records)}, workers={workers}, from_cache={from_cache})..."
+    )
+    records: list[dict[str, Any]] = []
+    if audits_to_scan:
+        with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
+            futs = {
+                ex.submit(_scan_single_audit, aud, cache_root, fallback_cache, from_cache, scan_figures): aud["work_id"]
+                for aud in audits_to_scan
+            }
+            done = 0
+            for fut in as_completed(futs):
+                wid = futs[fut]
+                try:
+                    rec = fut.result()
+                    records.append(rec)
+                except Exception as exc:
+                    print(f"  [WARN] {wid} failed per-paper scan: {exc}")
+                done += 1
+                if done % 20 == 0 or done == len(audits_to_scan):
+                    print(f"  Per-paper pass: {done}/{len(audits_to_scan)} audits scanned")
 
     records.sort(key=lambda r: r["work_id"])
 
@@ -1046,6 +1081,9 @@ def run_retro_scan(root: Path, workers: int = 4, from_cache: bool = False, scan_
                                 }
                             )
 
+    if reused_records:
+        records = sorted(records + reused_records, key=lambda r: r["work_id"])
+
     # Strip internal scratch fields before serializing
     detector_meta = [
         ("D1_registry_history", "1. Historical registry & timeline diffing"),
@@ -1078,14 +1116,24 @@ def run_retro_scan(root: Path, workers: int = 4, from_cache: bool = False, scan_
         r_clean = {k: v for k, v in r.items() if not k.startswith("_")}
         clean_records.append(r_clean)
 
+    prev_dois_checked = int(prev_summary.get("unique_bibliography_dois_checked") or 0) if reused_records else 0
+    prev_ret_dois = int(prev_summary.get("retracted_bibliography_dois_found") or 0) if reused_records else 0
+    all_ret_dois_merged: set[str] = set(retracted_dois_global)
+    for r in clean_records:
+        d8_art = (r.get("artifacts") or {}).get("D8_structural_isomorphism") or {}
+        for item in (d8_art.get("retracted_citations_pre_pub") or []) + (d8_art.get("retracted_citations_post_or_disclosed") or []):
+            cd = str(item.get("cited_doi") or "").strip().lower()
+            if cd:
+                all_ret_dois_merged.add(cd)
+
     summary = {
         "schema": "academic-audit-concealment-retro-scan.v1",
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "audits_scanned": len(clean_records),
         "audits_upgraded_or_confirmed": sum(1 for r in clean_records if r["confirmed_anomalies"]),
         "audits_with_leads_or_warnings": sum(1 for r in clean_records if r["warnings_or_leads"]),
-        "unique_bibliography_dois_checked": len(set(all_cited_dois)),
-        "retracted_bibliography_dois_found": len(retracted_dois_global),
+        "unique_bibliography_dois_checked": prev_dois_checked + len(set(all_cited_dois)) if reused_records else len(set(all_cited_dois)),
+        "retracted_bibliography_dois_found": max(prev_ret_dois, len(all_ret_dois_merged)),
         "detectors": det_rollup,
         "audits": clean_records,
     }
@@ -1146,8 +1194,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--workers", type=int, default=4, help="Concurrent worker threads")
     parser.add_argument("--from-cache", action="store_true", help="Reuse cached downloads only (no network)")
     parser.add_argument("--skip-figures", action="store_true", help="Skip figure blob downloads/scans")
+    parser.add_argument("--incremental", action="store_true", help="Reuse prior records in concealment_retro_scan.json and scan only new audits")
     args = parser.parse_args(argv)
-    run_retro_scan(Path(args.root), workers=args.workers, from_cache=args.from_cache, scan_figures=not args.skip_figures)
+    run_retro_scan(
+        Path(args.root),
+        workers=args.workers,
+        from_cache=args.from_cache,
+        scan_figures=not args.skip_figures,
+        incremental=args.incremental,
+    )
     return 0
 
 

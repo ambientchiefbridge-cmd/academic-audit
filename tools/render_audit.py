@@ -769,9 +769,13 @@ footer {{ max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 2
   <a href="../../audits/index.html">Completed Audits</a>
   <a href="../../queue/index.html">Priority Queue</a>
   <a href="../../journals/index.html">Journals</a>
+  <a href="../../subfields/index.html">Subfields</a>
+  <a href="../../institutions/index.html">Institutions</a>
+  <a href="../../methods/index.html">Taxonomy</a>
   <a href="../../authors/index.html">Authors (ORCID)</a>
   <a href="../../editors/index.html">Editors (JATS)</a>
-  <a href="../../methods/index.html">Taxonomy</a>
+  <a href="../../roster/index.html">Law Review Roster</a>
+  <a href="../../contributors/index.html">Contributors</a>
   <a href="{REPO_URL}" rel="noopener noreferrer">GitHub</a>
 </div></nav>
 <main>
