@@ -66,6 +66,7 @@ from forensics.source_anchor import (  # noqa: E402
     _http_get,
     _normalize_ws,
     extract_jats_editorial_metadata,
+    extract_linked_github_repos,
     extract_pdf_pages_text,
     fetch_canonical_caselaw_snapshot,
     fetch_clinicaltrials_study,
@@ -387,17 +388,35 @@ KERNEL_CHECK_SCHEMAS: dict[str, dict[str, Any]] = {
         },
     },
     "plot_geometry": {
-        "summary": "Audit calibrated bar-chart/dot-plot geometry for SEM-labeled-as-SD, Bhatia-Davis bound violations, or starred p-value mismatches.",
+        "summary": "Audit calibrated bar-chart/dot-plot geometry for SEM-labeled-as-SD, Bhatia-Davis bound violations, starred p-value mismatches, or bar-length-vs-printed-label ratios.",
         "verdicts": ["PLOT_GEOMETRY_STAT_MISMATCH", "REPRODUCED_CLEAN"],
-        "required_params": ["groups"],
-        "optional_params": ["claimed_error_bar_type", "claimed_p_threshold", "calibration", "scale_min", "scale_max", "sem_sd_rel_tol", "p_mismatch_floor"],
+        "modes": ["dot_and_error_bars", "bar_label_pixel_ratio"],
+        "required_params": [],
+        "optional_params": ["mode", "groups", "claimed_error_bar_type", "claimed_p_threshold", "calibration", "scale_min", "scale_max", "sem_sd_rel_tol", "p_mismatch_floor", "bars", "axis_zero_px", "axis_max_px", "axis_max_value", "axis_zero_value", "pixel_tol_px"],
         "example_params": {
-            "groups": [
-                {"name": "Control", "n": 20, "mean": 10.0, "bar_err": 1.2, "reported_sd": 5.36},
-                {"name": "Treatment", "n": 20, "mean": 11.1, "bar_err": 1.1, "reported_sd": 4.92},
-            ],
-            "claimed_error_bar_type": "SD",
-            "claimed_p_threshold": 0.05,
+            "mode": "bar_label_pixel_ratio",
+            "axis_zero_px": 800,
+            "axis_max_px": 3558,
+            "axis_max_value": 1.0,
+            "bars": [{"label": "Model A", "bar_end_px": 2743, "printed_value": 0.73, "reported_decimals": 2}],
+        },
+    },
+    "paper_code_drift": {
+        "summary": "Verify paper-vs-code discrepancies against a SHA-256-pinned GitHub commit file or git tree (model/config set mismatches, parameter or classifier logic contradictions, or missing release artifacts).",
+        "verdicts": ["PAPER_CODE_IMPLEMENTATION_DRIFT", "REPRODUCED_CLEAN"],
+        "modes": ["config_set_mismatch", "parameter_or_logic_contradiction", "missing_release_artifact"],
+        "required_params": ["mode", "repo", "commit_sha"],
+        "optional_params": ["code_source_id", "tree_source_id", "file_path", "line_start", "line_end", "paper_claimed_items", "paper_excluded_items", "case_insensitive", "min_discrepancy_count", "paper_value", "code_numeric_pattern", "rel_tol", "abs_tol", "required_code_substrings", "forbidden_override_substrings", "paper_claim_contradicted", "script_path", "expected_artifact_globs"],
+        "example_params": {
+            "mode": "config_set_mismatch",
+            "repo": "org/project-code",
+            "commit_sha": "0123456789abcdef0123456789abcdef01234567",
+            "code_source_id": "gh_config_yaml",
+            "file_path": "configs/experiment.yaml",
+            "line_start": 10,
+            "line_end": 42,
+            "paper_claimed_items": ["claude-3-5-sonnet"],
+            "paper_excluded_items": ["o3"],
         },
     },
     "structural_isomorphism": {
@@ -2174,6 +2193,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
             except Exception:
                 continue
 
+        linked_code_repos = extract_linked_github_repos(full_text)
         leads = {
             "work_id": wid,
             "source_kind": "oa_pdf",
@@ -2190,6 +2210,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
             "on_file_with_author_mentions": on_file_mentions,
             "on_file_with_author_note": "Scope availability metadata only; never a standalone defect.",
             "caselaw_spotcheck_leads": caselaw_spotcheck_leads,
+            "linked_code_repos": linked_code_repos,
             "fabrication_leads": {
                 "summary_decimal_tokens_count": len(pdf_num_tokens),
                 "terminal_digit_leads": pdf_td_leads,
@@ -2203,7 +2224,8 @@ def cmd_precheck(args: argparse.Namespace) -> int:
             f"Precheck {wid} (oa_pdf): pages={len(pages)}, words={len(words)}, "
             f"quoted_spans={len(quoted_spans)}, disclosure_lines={len(star_footnote_disclosure_lines)}, "
             f"unquoted_candidates={len(candidates)}, bluebook_cites={len(bb_cites)}, "
-            f"nhst_flagged={len(leads['nhst_flagged'])}, caselaw_leads={len(caselaw_spotcheck_leads)}"
+            f"nhst_flagged={len(leads['nhst_flagged'])}, caselaw_leads={len(caselaw_spotcheck_leads)}, "
+            f"github_repos={len(linked_code_repos)}"
         )
         print(f"Saved leads to {out_path}")
         return 0
@@ -2354,6 +2376,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
                     f"({version_links_pre.get('published_doi')}). Audit the published DOI or run version_diff."
                 )
 
+    linked_code_repos = extract_linked_github_repos(full_text)
     leads = {
         "work_id": wid,
         "editorial_metadata": jats_meta,
@@ -2369,6 +2392,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
         "citation_integrity_leads": citation_integrity_leads,
         "external_registry_checks": external_registry_checks,
         "version_links": version_links_pre,
+        "linked_code_repos": linked_code_repos,
     }
     out_path = cache_dir / "precheck_leads.json"
     out_path.write_text(json.dumps(leads, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -2382,7 +2406,8 @@ def cmd_precheck(args: argparse.Namespace) -> int:
         f"fab_flagged={fab_leads['total_flagged']}, frag_flagged={frag_leads['total_flagged']}, "
         f"corr_non_psd={len(corr_flagged)}, supplements={supp_count}, "
         f"retracted_refs={ret_refs}, external_checks={ext_hits}, s3_figs={fig_blob_count}, "
-        f"fig_clones={len(s3_figure_scan.get('confirmed_duplications') or [])}"
+        f"fig_clones={len(s3_figure_scan.get('confirmed_duplications') or [])}, "
+        f"github_repos={len(linked_code_repos)}"
     )
     if work_track in ("alzheimers-neuro", "preclinical-bio") or fig_blob_count > 0:
         print(f"Cross-paper lab sweep hint: python tools/desk.py lab-sweep --work-id {wid}")

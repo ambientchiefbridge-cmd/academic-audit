@@ -203,6 +203,72 @@ def verify_plot_geometry(
     }
 
 
+def verify_bar_label_geometry(
+    bars: list[dict[str, Any]],
+    axis_zero_px: float,
+    axis_max_px: float,
+    axis_max_value: float,
+    axis_zero_value: float = 0.0,
+    pixel_tol_px: float = 4.0,
+) -> dict[str, Any]:
+    """Verify whether plotted bar lengths (pixel coordinates) agree with printed numeric bar labels."""
+    if not bars:
+        raise ValueError("bars must be a non-empty list of bar specifications")
+    span_px = float(axis_max_px) - float(axis_zero_px)
+    if abs(span_px) < 1e-6:
+        raise ValueError("axis_zero_px and axis_max_px must be distinct")
+    span_val = float(axis_max_value) - float(axis_zero_value)
+    if abs(span_val) < 1e-9:
+        raise ValueError("axis_zero_value and axis_max_value must be distinct")
+
+    px_val_tol = abs(float(pixel_tol_px) / span_px) * abs(span_val)
+    findings: list[dict[str, Any]] = []
+    bar_summaries: list[dict[str, Any]] = []
+
+    for idx, b in enumerate(bars):
+        label = str(b.get("label") or f"bar_{idx + 1}")
+        bar_end_px = float(b["bar_end_px"])
+        printed_value = float(b["printed_value"])
+        dec = int(b.get("reported_decimals", 2))
+        implied_value = float(axis_zero_value) + ((bar_end_px - float(axis_zero_px)) / span_px) * span_val
+        round_tol = 0.5 * (10.0 ** (-max(0, dec)))
+        combined_tol = round_tol + px_val_tol
+        abs_delta = abs(implied_value - printed_value)
+        mismatch = abs_delta > combined_tol
+        rec = {
+            "label": label,
+            "bar_end_px": round(bar_end_px, 3),
+            "printed_value": printed_value,
+            "implied_value": round(implied_value, 6),
+            "abs_delta": round(abs_delta, 6),
+            "combined_tol": round(combined_tol, 6),
+            "mismatch": mismatch,
+        }
+        bar_summaries.append(rec)
+        if mismatch:
+            findings.append(
+                {
+                    "kind": "bar_length_label_mismatch",
+                    **rec,
+                }
+            )
+
+    confirmed = bool(findings)
+    return {
+        "check_type": "plot_geometry",
+        "mode": "bar_label_pixel_ratio",
+        "axis_zero_px": float(axis_zero_px),
+        "axis_max_px": float(axis_max_px),
+        "axis_zero_value": float(axis_zero_value),
+        "axis_max_value": float(axis_max_value),
+        "pixel_tol_px": float(pixel_tol_px),
+        "bars": bar_summaries,
+        "findings": findings,
+        "feasible": not confirmed,
+        "verdict_code": "PLOT_GEOMETRY_STAT_MISMATCH" if confirmed else "REPRODUCED_CLEAN",
+    }
+
+
 def extract_pdf_or_svg_vector_bars(raw_bytes: bytes) -> dict[str, Any]:
     """Extract basic vector rectangles and circle markers from SVG files or PDF vector content streams."""
     head = raw_bytes.lstrip()

@@ -45,6 +45,7 @@ CHECK_TYPE_TO_EG_FAMILY: dict[str, str] = {
     "legal_authority_misquotation": "citation_integrity",
     "structural_isomorphism": "citation_integrity",
     "reexecution_sandbox": "computational_reproducibility",
+    "paper_code_drift": "computational_reproducibility",
     "subpanel_duplication": "image_integrity",
     "plot_geometry": "image_integrity",
     "registry_diff": "reporting_completeness",

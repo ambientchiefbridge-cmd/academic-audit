@@ -45,6 +45,7 @@ PLAIN_VERDICT_EXPLANATIONS: dict[str, str] = {
     "UNDISCLOSED_PREPRINT_PUBLICATION_DRIFT": "the published article switches primary outcomes, drops sample size or arms, or flips significance relative to its earlier preprint without disclosure",
     "CITATION_SEQUENCE_PARAPHRASE_OVERLAP": "the ordered sequence of cited references mirrors an earlier uncited work by different authors across seven or more densely aligned citations",
     "TABLE_SKELETON_TEMPLATE_CLONE": "a non-standard multi-section table layout and cell-ratio profile match an unrelated paper from purportedly different cohorts",
+    "PAPER_CODE_IMPLEMENTATION_DRIFT": "published experimental claims, model lists, parameters, or scoring logic contradict the authors' linked code repository at its pinned commit",
     "REPRODUCED_CLEAN": "all checked numbers, tables, or attributions matched canonical public records with zero discrepancies",
 }
 

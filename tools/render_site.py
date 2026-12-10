@@ -52,6 +52,7 @@ VERDICT_CODE_LABELS: dict[str, str] = {
     "UNDISCLOSED_PREPRINT_PUBLICATION_DRIFT": "undisclosed outcome, sample, or significance shift from preprint to journal",
     "CITATION_SEQUENCE_PARAPHRASE_OVERLAP": "ordered citation-sequence isomorphism with an earlier uncited work",
     "TABLE_SKELETON_TEMPLATE_CLONE": "non-standard table skeleton and cell-ratio match across disjoint cohorts",
+    "PAPER_CODE_IMPLEMENTATION_DRIFT": "published claims, model configs, or scoring logic contradict pinned repository code",
     "DUPLICATE_IMAGE_REGION_DETECTED": "duplicated image region detected",
     "PRIMARY_DATA_REANALYSIS_MISMATCH": "open dataset reanalysis disagrees with text",
     "REPRODUCED_CLEAN": "reproduced clean against source checks",
@@ -84,6 +85,7 @@ VERDICT_CODE_FAMILY: dict[str, str] = {
     "PREPROCESSING_DATA_LEAKAGE": "design",
     "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY": "design",
     "PRIMARY_DATA_REANALYSIS_MISMATCH": "design",
+    "PAPER_CODE_IMPLEMENTATION_DRIFT": "design",
     "SYNTHETIC_DATA_DISPERSION_ANOMALY": "fabrication",
     "SUBPANEL_DUPLICATION_MATCH": "fabrication",
     "DUPLICATE_IMAGE_REGION_DETECTED": "fabrication",
@@ -143,6 +145,7 @@ VERDICT_FILTER_LABELS: dict[str, str] = {
     "CITATION_CLAIM_CONTRADICTION": "Citation-to-claim contradiction",
     "CITATION_SEQUENCE_PARAPHRASE_OVERLAP": "Citation-sequence paraphrase overlap",
     "TABLE_SKELETON_TEMPLATE_CLONE": "Table-skeleton template clone",
+    "PAPER_CODE_IMPLEMENTATION_DRIFT": "Paper-vs-code implementation drift",
 }
 
 TOOLS_DIR = Path(__file__).resolve().parent
@@ -249,6 +252,7 @@ def load_published_audits(root: Path) -> list[dict[str, Any]]:
                 "verdict_codes": codes,
                 "plain_summary": resolve_plain_summary(proof, manifest),
                 "examination_scope": exam_scope,
+                "corroborations": list(manifest.get("corroborations") or proof.get("corroborations") or []),
                 "verifier_git_commit": str(manifest.get("verifier_git_commit") or ""),
                 "payload_sha256": str(manifest.get("payload_sha256") or ""),
                 "published_at_utc": str(manifest.get("published_at_utc") or ""),
@@ -2437,6 +2441,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             "verdict_codes": rec["verdict_codes"],
             "plain_summary": rec["plain_summary"],
             "examination_scope": rec["examination_scope"],
+            "corroboration_count": len(rec.get("corroborations") or []),
             "verifier_git_commit": rec["verifier_git_commit"],
             "payload_sha256": rec["payload_sha256"],
             "published_at_utc": rec["published_at_utc"],
@@ -4517,7 +4522,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 <p class="lead-copy">Academic Audit publishes open, reproducible audits of published academic research. The archive currently spans {_num_word(len(tracks_list) or 9)} active research tracks and is built to expand across every discipline in academia. Every completed audit opens with a 1 to 5 line plain-English explanation of what was checked and what the findings mean, followed by the full source-anchored record.</p>
 
 <h2>What these audits test</h2>
-<p>Each audit runs deterministic Python checks directly against canonical public sources pinned by SHA-256 hash: NCBI PubMed Central JATS XML and Open Data S3 figures, open-access archival PDFs, ClinicalTrials.gov v2 JSON records, OpenAlex and Crossref metadata, CourtListener canonical caselaw opinions, and publicly deposited datasets. Automated verifiers test table margins and percentage conservation, discrete mean and standard deviation feasibility (GRIM, GRIMMER, and SPRITE MILP), analytical test-statistic and p-value agreement, regression confidence-interval algebra, synthetic dispersion and cloned summary tuples, deposited spreadsheet XML and correlation-matrix consistency, calibrated plot geometry, within-paper and cross-paper figure or sub-panel duplication, clinical trial endpoint changes, preprint-to-published version drift, retracted-citation and citation-to-claim accuracy, text and Bluebook footnote overlap, judicial quotation fidelity, and documented competing-interest omissions.</p>
+<p>Each audit runs deterministic Python checks directly against canonical public sources pinned by SHA-256 hash: NCBI PubMed Central JATS XML and Open Data S3 figures, open-access archival PDFs, ClinicalTrials.gov v2 JSON records, OpenAlex and Crossref metadata, CourtListener canonical caselaw opinions, pinned GitHub repository commits, and publicly deposited datasets. Automated verifiers test table margins and percentage conservation, discrete mean and standard deviation feasibility (GRIM, GRIMMER, and SPRITE MILP), analytical test-statistic and p-value agreement, regression confidence-interval algebra, synthetic dispersion and cloned summary tuples, deposited spreadsheet XML and correlation-matrix consistency, calibrated plot geometry and bar-length ratios, within-paper and cross-paper figure or sub-panel duplication, paper-versus-code configuration and logic mismatches, clinical trial endpoint changes, preprint-to-published version drift, retracted-citation and citation-to-claim accuracy, text and Bluebook footnote overlap, judicial quotation fidelity, and documented competing-interest omissions.</p>
 
 <h2>Scope and neutral reporting</h2>
 <p>Every record reports observable mathematical, documentary, or registry facts from public files. Audits do not make claims about personal intent, state of mind, or non-public records held outside the published text. Clean reproduction controls are published alongside discrepancies, and the archive tracks stratified random samples separately from nominated works so targeted checks do not distort cohort rates.</p>

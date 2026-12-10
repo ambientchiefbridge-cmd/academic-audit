@@ -37,8 +37,9 @@ from forensics.law_review_forensics import (  # noqa: E402
     verify_legal_coi_and_recycling,
 )
 from forensics.law_review_overlap import verify_law_review_overlap  # noqa: E402
+from forensics.paper_code_drift import verify_paper_code_drift  # noqa: E402
 from forensics.plagiarism_and_mills import verify_spinbot_plagiarism  # noqa: E402
-from forensics.plot_digitizer import verify_plot_geometry  # noqa: E402
+from forensics.plot_digitizer import verify_bar_label_geometry, verify_plot_geometry  # noqa: E402
 from forensics.portfolio_and_figures import verify_portfolio_reuse  # noqa: E402
 from forensics.reexecution_sandbox import run_reexecution_witness  # noqa: E402
 from forensics.regression_consistency import verify_regression_parameter  # noqa: E402
@@ -51,6 +52,7 @@ from forensics.source_anchor import (  # noqa: E402
     fetch_canonical_openalex_retraction_snapshot,
     fetch_canonical_openalex_snapshot,
     fetch_clinicaltrials_study,
+    fetch_github_pinned_file,
     fetch_jats_xml,
     fetch_oa_pdf,
     fetch_public_url_blob,
@@ -180,6 +182,57 @@ def _load_canonical_source(
             except Exception as exc:
                 errors.append(f"Gate A: failed fetching OpenAlex retraction snapshot for {doi_or_id}: {exc}")
                 continue
+        elif kind == "repo_code_file":
+            repo_slug = str(entry.get("repo") or "").strip()
+            commit_sha = str(entry.get("commit_sha") or "").strip().lower()
+            file_path = str(entry.get("file_path") or "").strip().lstrip("/")
+            rel = str(entry.get("local_file") or "").strip()
+            local_p = cache_dir / rel if rel else None
+            if not live_fetch and local_p and local_p.is_file():
+                raw = local_p.read_bytes()
+            elif repo_slug and commit_sha and file_path:
+                try:
+                    raw, _, _, _ = fetch_github_pinned_file(
+                        repo_slug,
+                        commit_sha,
+                        file_path,
+                        cache_dir=cache_dir,
+                        source_id=sid,
+                        force_refresh=live_fetch,
+                    )
+                except Exception as exc:
+                    errors.append(f"Gate A: failed fetching repo_code_file {sid!r} ({repo_slug}@{commit_sha[:10]}:{file_path}): {exc}")
+                    continue
+            else:
+                blob_url = str(entry.get("url") or "").strip()
+                if blob_url:
+                    try:
+                        raw, _, _ = fetch_public_url_blob(blob_url, cache_dir=cache_dir, source_id=sid, force_refresh=live_fetch)
+                    except Exception as exc:
+                        errors.append(f"Gate A: failed fetching repo_code_file URL {sid!r}: {exc}")
+                        continue
+                else:
+                    errors.append(f"Gate A: repo_code_file source {sid!r} missing repo/commit_sha/file_path or url")
+                    continue
+        elif kind == "repo_tree_json":
+            repo_slug = str(entry.get("repo") or "").strip()
+            commit_sha = str(entry.get("commit_sha") or "").strip().lower()
+            rel = str(entry.get("local_file") or "").strip()
+            local_p = cache_dir / rel if rel else None
+            if not live_fetch and local_p and local_p.is_file():
+                raw = local_p.read_bytes()
+            else:
+                tree_url = str(entry.get("url") or "").strip()
+                if not tree_url and repo_slug and commit_sha:
+                    tree_url = f"https://api.github.com/repos/{repo_slug}/git/trees/{commit_sha}?recursive=1"
+                if not tree_url:
+                    errors.append(f"Gate A: repo_tree_json source {sid!r} missing repo/commit_sha or url")
+                    continue
+                try:
+                    raw, _, _ = fetch_public_url_blob(tree_url, cache_dir=cache_dir, source_id=sid, force_refresh=live_fetch)
+                except Exception as exc:
+                    errors.append(f"Gate A: failed fetching repo_tree_json source {sid!r}: {exc}")
+                    continue
         elif kind in ("wayback_snapshot", "public_url_blob"):
             blob_url = str(entry.get("url") or "").strip()
             if not blob_url:
@@ -467,7 +520,57 @@ def _run_kernel_check(
             else:
                 res = verify_portfolio_reuse(**params)
         elif ctype == "plot_geometry":
-            res = verify_plot_geometry(**params)
+            pg_mode = str(params.get("mode") or "dot_and_error_bars").strip().lower()
+            if pg_mode == "bar_label_pixel_ratio":
+                res = verify_bar_label_geometry(
+                    bars=list(params.get("bars") or []),
+                    axis_zero_px=float(params["axis_zero_px"]),
+                    axis_max_px=float(params["axis_max_px"]),
+                    axis_max_value=float(params["axis_max_value"]),
+                    axis_zero_value=float(params.get("axis_zero_value", 0.0)),
+                    pixel_tol_px=float(params.get("pixel_tol_px", 4.0)),
+                )
+            else:
+                pg_params = {k: v for k, v in params.items() if k != "mode"}
+                res = verify_plot_geometry(**pg_params)
+        elif ctype == "paper_code_drift":
+            pcd_mode = str(params.get("mode") or "config_set_mismatch").strip().lower()
+            code_sid = str(params.get("code_source_id") or "")
+            tree_sid = str(params.get("tree_source_id") or "")
+            code_text = ""
+            tree_obj: dict[str, Any] | None = None
+            if pcd_mode in ("config_set_mismatch", "parameter_or_logic_contradiction"):
+                if code_sid not in sources:
+                    return {}, errors + [f"Gate A: paper_code_drift ({pcd_mode}) missing code_source_id {code_sid!r} in sources"]
+                code_text = sources[code_sid].decode("utf-8", errors="replace")
+            elif pcd_mode == "missing_release_artifact":
+                if tree_sid not in sources:
+                    return {}, errors + [f"Gate A: paper_code_drift (missing_release_artifact) missing tree_source_id {tree_sid!r} in sources"]
+                tree_obj = json.loads(sources[tree_sid].decode("utf-8"))
+            res = verify_paper_code_drift(
+                mode=pcd_mode,
+                repo=str(params.get("repo") or ""),
+                commit_sha=str(params.get("commit_sha") or ""),
+                file_path=str(params.get("file_path") or ""),
+                code_file_text=code_text,
+                line_start=params.get("line_start"),
+                line_end=params.get("line_end"),
+                paper_quote=str((locator or {}).get("verbatim_quote") or params.get("paper_quote") or ""),
+                paper_claimed_items=params.get("paper_claimed_items"),
+                paper_excluded_items=params.get("paper_excluded_items"),
+                case_insensitive=bool(params.get("case_insensitive", True)),
+                min_discrepancy_count=int(params.get("min_discrepancy_count", 1)),
+                paper_value=params.get("paper_value"),
+                code_numeric_pattern=str(params.get("code_numeric_pattern") or ""),
+                rel_tol=float(params.get("rel_tol", 0.01)),
+                abs_tol=float(params.get("abs_tol", 1e-6)),
+                required_code_substrings=params.get("required_code_substrings"),
+                forbidden_override_substrings=params.get("forbidden_override_substrings"),
+                paper_claim_contradicted=bool(params.get("paper_claim_contradicted", True)),
+                repo_tree_obj=tree_obj,
+                script_path=str(params.get("script_path") or ""),
+                expected_artifact_globs=params.get("expected_artifact_globs"),
+            )
         elif ctype == "structural_isomorphism":
             si_mode = str(params.get("mode") or "retracted_citation_dependency").strip().lower()
             if si_mode == "retracted_citation_dependency":

@@ -36,6 +36,7 @@ ALLOWED_PUBLIC_BLOB_HOSTS: set[str] = {
     "figshare.com",
     "datadryad.org",
     "raw.githubusercontent.com",
+    "api.github.com",
     "api.crossref.org",
     "openpaymentsdata.cms.gov",
     "npiregistry.cms.hhs.gov",
@@ -55,6 +56,71 @@ DATA_DEPOSIT_RE = re.compile(
     re.IGNORECASE,
 )
 ORCID_RE = re.compile(r"\b\d{4}-\d{4}-\d{4}-\d{3}[0-9X]\b")
+GITHUB_REPO_URL_RE = re.compile(
+    r"https?://(?:www\.)?github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\.git)?(?:/(?:tree|blob)/([A-Za-z0-9._/-]+))?(?=[/\s<>\"'(),;]|$)",
+    re.IGNORECASE,
+)
+_GITHUB_NON_REPO_OWNERS = {
+    "about", "apps", "collections", "contact", "customer-stories", "enterprise", "events",
+    "explore", "features", "issues", "login", "marketplace", "new", "notifications",
+    "orgs", "pricing", "pulls", "search", "security", "settings", "site", "sponsors", "topics",
+}
+GIT_SHA40_RE = re.compile(r"^[0-9a-f]{40}$")
+
+
+def extract_linked_github_repos(text: str) -> list[dict[str, str]]:
+    """Extract unique linked GitHub repositories (owner/repo + optional pinned ref/path) from paper text."""
+    seen: set[str] = set()
+    out: list[dict[str, str]] = []
+    for m in GITHUB_REPO_URL_RE.finditer(text or ""):
+        owner = m.group(1).strip()
+        repo = m.group(2).strip().rstrip(".,;:")
+        ref_tail = (m.group(3) or "").strip().rstrip(".,;:")
+        if not owner or not repo or owner.lower() in _GITHUB_NON_REPO_OWNERS:
+            continue
+        if repo.lower() in {"issues", "pulls", "releases", "wiki", "actions", "projects"}:
+            continue
+        slug = f"{owner}/{repo}"
+        key = slug.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(
+            {
+                "repo": slug,
+                "url": f"https://github.com/{slug}",
+                "ref_hint": ref_tail.split("/", 1)[0] if ref_tail else "",
+            }
+        )
+    return out
+
+
+def fetch_github_pinned_file(
+    repo: str,
+    commit_sha: str,
+    file_path: str,
+    cache_dir: Path,
+    source_id: str = "",
+    force_refresh: bool = False,
+) -> tuple[bytes, Path, str, str]:
+    """Fetch a raw file from a pinned 40-char GitHub commit SHA and return (bytes, path, sha256, raw_url)."""
+    repo_clean = str(repo or "").strip().strip("/")
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo_clean):
+        raise ValueError(f"Invalid GitHub repo slug: {repo!r}")
+    sha_clean = str(commit_sha or "").strip().lower()
+    if not GIT_SHA40_RE.fullmatch(sha_clean):
+        raise ValueError(f"GitHub code anchoring requires a 40-char hex commit_sha, got {commit_sha!r}")
+    rel_clean = str(file_path or "").strip().lstrip("/")
+    if not rel_clean or ".." in rel_clean.split("/") or "\\" in rel_clean:
+        raise ValueError(f"Invalid repository file_path: {file_path!r}")
+    raw_url = f"https://raw.githubusercontent.com/{repo_clean}/{sha_clean}/{rel_clean}"
+    raw_bytes, cache_path, digest = fetch_public_url_blob(
+        raw_url,
+        cache_dir=cache_dir,
+        source_id=source_id or f"gh_{sha_clean[:10]}_{Path(rel_clean).name}",
+        force_refresh=force_refresh,
+    )
+    return raw_bytes, cache_path, digest, raw_url
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -584,6 +650,24 @@ def verify_quote_anchor(canonical_bytes: bytes, locator: dict[str, Any]) -> tupl
             else:
                 loc_desc = f"pages {p_start}-{p_end}" if p_start is not None else "document"
                 return False, f"Verbatim quote not found in canonical {source_kind} at {loc_desc}"
+    elif source_kind == "repo_code_file":
+        raw_text = canonical_bytes.decode("utf-8", errors="replace")
+        all_lines = raw_text.splitlines()
+        l_start = locator.get("line_start")
+        l_end = locator.get("line_end")
+        if l_start is not None or l_end is not None:
+            try:
+                ls = int(l_start if l_start is not None else l_end)
+                le = int(l_end if l_end is not None else l_start)
+            except (TypeError, ValueError):
+                return False, f"Invalid line_start/line_end: {l_start!r}, {l_end!r}"
+            if ls < 1 or le < ls or le > len(all_lines):
+                return False, f"Line range [{ls}, {le}] out of bounds for {len(all_lines)}-line file"
+            haystack = "\n".join(all_lines[ls - 1 : le])
+        else:
+            haystack = raw_text
+        norm_haystack = _normalize_ws(haystack)
+        norm_quote = _normalize_ws(quote)
     else:
         haystack = canonical_bytes.decode("utf-8", errors="replace")
         norm_haystack = _normalize_ws(haystack)

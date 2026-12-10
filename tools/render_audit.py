@@ -310,8 +310,98 @@ def _highlight_shared_runs(left_text: str, right_text: str, min_run: int = 4) ->
     return _render_marked(l_tokens, l_marks), _render_marked(r_tokens, r_marks)
 
 
-def _build_side_by_side_exhibits(proof: dict[str, Any]) -> str:
-    """Build deterministic two-column side-by-side comparison exhibits for textual/legal/citation checks."""
+_ELEM_MENTION_RE = re.compile(
+    r"\b(?:(?P<pre_s>S\d+[a-z]?)\s+(?P<pre_kind>Table|Figure|Fig\.?)\b|"
+    r"(?P<supp>Supplementary\s+)?(?P<kind>Table|Figure|Fig\.?)\s+(?P<num>S?\d{1,2}[a-z]?)\b)",
+    re.IGNORECASE,
+)
+
+
+def _extract_affected_elements(proof: dict[str, Any], plain_summary: str = "") -> list[str]:
+    """Return deduplicated affected figures/tables (e.g. 'Figure 1f', 'Table 1') for confirmed discrepancies."""
+    if str(proof.get("overall_verdict") or "") == "REPRODUCED_CLEAN":
+        return []
+    seen: set[str] = set()
+    ordered: list[str] = []
+
+    def _add(raw: str) -> None:
+        lbl = " ".join(str(raw or "").split()).strip()
+        if not lbl:
+            return
+        key = lbl.lower()
+        if key not in seen:
+            seen.add(key)
+            ordered.append(lbl)
+
+    def _scan_text(blob: str) -> None:
+        for m in _ELEM_MENTION_RE.finditer(blob or ""):
+            if m.group("pre_s"):
+                kind = "Table" if "table" in m.group("pre_kind").lower() else "Figure"
+                _add(f"{kind} {m.group('pre_s').upper()}")
+                continue
+            num_part = m.group("num") or ""
+            digits = re.match(r"S?(\d+)", num_part, re.IGNORECASE)
+            if digits and int(digits.group(1)) > 30:
+                continue
+            is_supp = bool(m.group("supp"))
+            kind = "Table" if "table" in (m.group("kind") or "").lower() else "Figure"
+            norm = f"{'Supplementary ' if is_supp else ''}{kind} {num_part}"
+            _add(norm)
+
+    for el in proof.get("affected_elements") or []:
+        _add(str(el))
+
+    for chk in proof.get("checks") or []:
+        if not isinstance(chk, dict):
+            continue
+        if str(chk.get("claimed_verdict") or "") in ("", "REPRODUCED_CLEAN"):
+            continue
+        for el in chk.get("affected_elements") or []:
+            _add(str(el))
+        loc = chk.get("source_locator") or {}
+        _scan_text(str(loc.get("verbatim_quote") or ""))
+        _scan_text(str(chk.get("counterfactual_summary") or ""))
+        xp = str(loc.get("xpath") or "")
+        m_tw = re.search(r"table-wrap\[@id=['\"](?:tbl|table|t)[-_]?(\d{1,2}[a-z]?)['\"]\]", xp, flags=re.IGNORECASE)
+        if m_tw:
+            _add(f"Table {m_tw.group(1)}")
+        m_fg = re.search(r"fig\[@id=['\"](?:fig|f)[-_]?(\d{1,2}[a-z]?)['\"]\]", xp, flags=re.IGNORECASE)
+        if m_fg:
+            _add(f"Figure {m_fg.group(1)}")
+
+    if not ordered and plain_summary:
+        _scan_text(plain_summary)
+
+    return ordered[:10]
+
+
+def _render_numbered_code_html(code_text: str, line_start: int | None, highlight_terms: list[str] | None = None) -> str:
+    """Render monospace line-numbered repository code snippet with optional matched-term highlighting."""
+    lines = str(code_text or "").replace("\r\n", "\n").splitlines()
+    start_n = int(line_start) if line_start is not None else 1
+    terms = [str(t).strip() for t in (highlight_terms or []) if str(t).strip()]
+    rendered_lines: list[str] = []
+    for idx, ln in enumerate(lines, start=start_n):
+        esc_ln = html.escape(ln)
+        for term in terms:
+            esc_term = html.escape(term)
+            if esc_term and esc_term in esc_ln:
+                esc_ln = esc_ln.replace(esc_term, f'<mark class="overlap-hl">{esc_term}</mark>')
+        rendered_lines.append(f'<span class="sbs-ln">{idx:>4}</span> {esc_ln}')
+    return "\n".join(rendered_lines)
+
+
+def _build_side_by_side_exhibits(
+    proof: dict[str, Any],
+    snapshot: dict[str, Any] | None = None,
+    cache_dir: Path | None = None,
+) -> str:
+    """Build deterministic two-column side-by-side comparison exhibits for textual/legal/citation/code checks."""
+    snap_by_id = {
+        str(s.get("id") or ""): s
+        for s in ((snapshot or {}).get("sources") or [])
+        if isinstance(s, dict) and s.get("id")
+    }
     cards: list[str] = []
     for idx, chk in enumerate(proof.get("checks") or [], start=1):
         if not isinstance(chk, dict):
@@ -324,6 +414,7 @@ def _build_side_by_side_exhibits(proof: dict[str, Any]) -> str:
             "spinbot_plagiarism",
             "citation_claim_integrity",
             "legal_coi_and_recycling",
+            "paper_code_drift",
         }:
             continue
         loc = chk.get("source_locator") or {}
@@ -331,6 +422,65 @@ def _build_side_by_side_exhibits(proof: dict[str, Any]) -> str:
         falsif = chk.get("falsification_checks") or {}
         cid = str(chk.get("id") or f"check_{idx}")
         verdict_code = str(chk.get("claimed_verdict") or "")
+
+        if ctype == "paper_code_drift":
+            left_text = str(loc.get("verbatim_quote") or params.get("paper_quote") or "").strip()
+            repo = str(params.get("repo") or "").strip()
+            sha = str(params.get("commit_sha") or "").strip().lower()
+            fpath = str(params.get("file_path") or params.get("script_path") or "").strip().lstrip("/")
+            ls = params.get("line_start")
+            le = params.get("line_end")
+            code_snip = str(params.get("code_snippet") or falsif.get("code_snippet") or "").strip()
+            if not code_snip and cache_dir is not None:
+                csid = str(params.get("code_source_id") or "")
+                s_entry = snap_by_id.get(csid) or {}
+                lfile = str(s_entry.get("local_file") or "")
+                if lfile and (cache_dir / lfile).is_file():
+                    raw_lines = (cache_dir / lfile).read_text(encoding="utf-8", errors="replace").splitlines()
+                    l0 = max(1, int(ls)) if ls is not None else 1
+                    l1 = min(len(raw_lines), int(le)) if le is not None else min(len(raw_lines), l0 + 25)
+                    code_snip = "\n".join(raw_lines[l0 - 1 : l1])
+            if not code_snip and str(params.get("mode") or "").lower() == "missing_release_artifact":
+                globs = ", ".join(str(g) for g in (params.get("expected_artifact_globs") or []))
+                code_snip = f"Script present: {fpath}\nExpected artifact globs absent at commit {sha[:10]}: {globs}"
+            if len(left_text) < 10 or not code_snip:
+                continue
+            permalink = ""
+            if repo and len(sha) == 40 and fpath:
+                base_url = f"https://github.com/{repo}/blob/{sha}/{fpath}"
+                if ls is not None:
+                    l_frag = f"#L{int(ls)}" if (le is None or int(le) == int(ls)) else f"#L{int(ls)}-L{int(le)}"
+                    permalink = base_url + l_frag
+                else:
+                    permalink = base_url
+            hl_terms = list(params.get("present_excluded_items") or params.get("paper_excluded_items") or []) + list(
+                params.get("required_code_substrings") or []
+            )
+            code_html = _render_numbered_code_html(code_snip, ls, highlight_terms=hl_terms)
+            line_tag = f":L{int(ls)}-L{int(le)}" if (ls is not None and le is not None) else (f":L{int(ls)}" if ls is not None else "")
+            right_head_lbl = f"{fpath}{line_tag}" if fpath else "Pinned repository code"
+            if permalink:
+                right_head_html = (
+                    f'{html.escape(right_head_lbl)} &middot; '
+                    f'<a href="{html.escape(permalink, quote=True)}" rel="noopener noreferrer">'
+                    f'{html.escape(repo)}@{html.escape(sha[:10])}</a>'
+                )
+            else:
+                right_head_html = html.escape(right_head_lbl)
+            summary_note = str(chk.get("counterfactual_summary") or "").strip()
+            note_html = f'<p class="sbs-note">{html.escape(summary_note)}</p>' if summary_note else ""
+            cards.append(
+                '<div class="sbs-card">'
+                f'<div class="sbs-card-head"><span>Exhibit {len(cards) + 1} &middot; <code>{html.escape(cid)}</code></span>'
+                f'<code>{html.escape(verdict_code or ctype)}</code></div>'
+                '<div class="sbs-grid">'
+                f'<div class="sbs-col"><div class="sbs-col-head">Audited paper claim</div><div class="sbs-text">{html.escape(left_text)}</div></div>'
+                f'<div class="sbs-col"><div class="sbs-col-head">{right_head_html}</div><pre class="sbs-code">{code_html}</pre></div>'
+                "</div>"
+                f"{note_html}"
+                "</div>"
+            )
+            continue
 
         left_label = "Audited work passage"
         right_label = "Comparator source passage"
@@ -403,7 +553,7 @@ def _build_side_by_side_exhibits(proof: dict[str, Any]) -> str:
     return (
         '<section class="side-by-side-exhibit" aria-label="Side-by-side source comparison">'
         '<h2>Side-by-side source exhibits</h2>'
-        '<p class="sbs-intro">Highlighted spans mark contiguous matching word runs between the audited work and the anchored canonical comparator.</p>'
+        '<p class="sbs-intro">Anchored side-by-side comparison of audited paper passages against canonical comparator sources or pinned repository code.</p>'
         + "".join(cards)
         + "</section>"
     )
@@ -452,10 +602,21 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
         verifier_commit_html = "<code>base-branch deterministic kernel</code>"
 
     exam_chips = "".join(f'<span class="scope-chip is-examined">{html.escape(lbl)}</span>' for lbl in examined_labels)
+    corroborations = [c for c in (manifest.get("corroborations") or proof.get("corroborations") or []) if isinstance(c, dict)]
+    if corroborations:
+        distinct_models = {str(c.get("model") or "").strip() for c in corroborations if str(c.get("model") or "").strip()}
+        primary_model = str(manifest.get("contributor_model") or "").strip()
+        if primary_model:
+            distinct_models.add(primary_model)
+        corr_n = max(len(corroborations) + 1, len(distinct_models))
+        exam_chips += f'<span class="scope-chip is-examined">Independently corroborated ({corr_n} runs)</span>'
+    affected_elems = _extract_affected_elements(proof, plain_summary=plain_summary)
+    affected_chips = "".join(f'<span class="scope-chip is-affected">{html.escape(el)}</span>' for el in affected_elems)
     scope_strip_html = (
         '<div class="scope-strip" aria-label="Scope of examination">'
         f'<div class="scope-row"><span class="scope-key">Examined:</span> {exam_chips or "<span>none recorded</span>"}</div>'
-        "</div>"
+        + (f'<div class="scope-row"><span class="scope-key">Affects:</span> {affected_chips}</div>' if affected_chips else "")
+        + "</div>"
     )
 
     version_strip_html = ""
@@ -535,7 +696,7 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
 
     cleaned_md = _clean_report_markdown_for_reading(report_md)
     body_html = _markdown_to_html(cleaned_md, bundle_dir)
-    exhibits_html = _build_side_by_side_exhibits(proof)
+    exhibits_html = _build_side_by_side_exhibits(proof, snapshot=snapshot, cache_dir=root / ".desk" / "cache" / work_id)
 
     is_clean = verdict == "REPRODUCED_CLEAN" or superseded
     badge_class = "badge-clean" if is_clean else "badge-finding"
@@ -712,6 +873,7 @@ main {{ max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 4
 .scope-key {{ font-weight: 700; color: var(--ink); margin-right: 3px; }}
 .scope-chip {{ display: inline-block; padding: 1px 6px; border: 1px solid var(--rule); font-size: 11.5px; line-height: 1.35; }}
 .scope-chip.is-examined {{ color: var(--forest); background: #f0f8f3; border-color: #b7d8c4; }}
+.scope-chip.is-affected {{ color: var(--crimson); background: #fdf3f2; border-color: #e6b8b5; }}
 article.audit-body h2 {{ font: 700 20px/1.25 var(--serif); color: var(--ink); margin: 28px 0 10px; padding-bottom: 5px; border-bottom: 1px solid var(--rule); }}
 article.audit-body h3 {{ font: 700 17px/1.3 var(--serif); color: var(--ink); margin: 20px 0 8px; }}
 article.audit-body p {{ margin: 0 0 14px; }}
@@ -734,6 +896,8 @@ figure.diagram figcaption {{ font: 13px/1.45 var(--mono); color: var(--muted); m
 .sbs-col:last-child {{ border-right: none; }}
 .sbs-col-head {{ font: 700 11.5px/1.25 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 8px; }}
 .sbs-text {{ font: 14.5px/1.58 var(--serif); color: var(--ink); white-space: pre-wrap; word-break: break-word; }}
+pre.sbs-code {{ margin: 0; padding: 8px 10px; background: var(--paper-tint); border: 1px solid var(--rule); font: 12px/1.5 var(--mono); color: var(--ink); overflow-x: auto; white-space: pre; }}
+.sbs-ln {{ color: var(--muted); user-select: none; margin-right: 6px; }}
 mark.overlap-hl {{ background: #fde68a; color: var(--ink); padding: 0 2px; border-radius: 2px; }}
 .sbs-note {{ margin: 0; padding: 8px 12px; border-top: 1px solid var(--rule); background: var(--paper); font: 12.5px/1.45 var(--mono); color: var(--muted); }}
 @media (max-width: 680px) {{ .sbs-grid {{ grid-template-columns: 1fr; }} .sbs-col {{ border-right: none; border-bottom: 1px solid var(--rule); }} .sbs-col:last-child {{ border-bottom: none; }} }}

@@ -19,6 +19,7 @@ CANONICAL_LAYERS: dict[str, str] = {
     "plagiarism_and_overlap": "textual overlap and paraphrasing",
     "supplementary_files": "supplementary spreadsheets and files",
     "raw_dataset_reexecution": "deposited raw data and code rerun",
+    "linked_code_repository": "linked code repository",
     "figures_and_plots": "figure panels and plot geometry",
 }
 
@@ -40,6 +41,8 @@ SOURCE_KIND_TO_LAYER: dict[str, str] = {
     "authorized_text": "authorized_text",
     "clinicaltrials_json": "trial_registry",
     "caselaw_opinion_json": "citation_and_references",
+    "repo_code_file": "linked_code_repository",
+    "repo_tree_json": "linked_code_repository",
 }
 
 CHECK_TYPE_TO_LAYER: dict[str, str] = {
@@ -66,6 +69,7 @@ CHECK_TYPE_TO_LAYER: dict[str, str] = {
     "spreadsheet_forensics": "supplementary_files",
     "supplement_conservation": "supplementary_files",
     "reexecution_sandbox": "raw_dataset_reexecution",
+    "paper_code_drift": "linked_code_repository",
     "subpanel_duplication": "figures_and_plots",
     "plot_geometry": "figures_and_plots",
 }
