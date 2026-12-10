@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render an academic-audit report.md + proof.json + SVG diagrams + rebuttals to static GitHub Pages HTML."""
+"""Render an academic-audit report.md + proof.json + SVG diagrams + rebuttals to readable static HTML."""
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -7,8 +7,15 @@ import html
 import json
 from pathlib import Path
 import re
+import sys
 from typing import Any
 import urllib.parse
+
+TOOLS_DIR = Path(__file__).resolve().parent
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+
+from plain_summary import resolve_plain_summary  # noqa: E402
 
 PAGES_BASE_URL = "https://academicaudit.site"
 REPO_URL = "https://github.com/ambientchiefbridge-cmd/academic-audit"
@@ -17,6 +24,25 @@ _HEAD = re.compile(r"^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$")
 _FENCE = re.compile(r"^\s{0,3}(```+|~~~+)(.*)$")
 _SVG_IMG = re.compile(r"^!\[([^\]]*)\]\((diagrams/[A-Za-z0-9._-]+\.svg)\)\s*$")
 _ITEM = re.compile(r"^(\s*)([-*]|\d+[.)])\s+(.*)$")
+
+_DROP_SECTION_RE = re.compile(
+    r"^\s*license\s*(?:&|and)\s*ai[- ]assistance\s+disclosure\s*$",
+    re.IGNORECASE,
+)
+_BOILERPLATE_SENTENCE_RE = re.compile(
+    r"(?:verify_rebuttal\.py|\[REBUTTAL\]|counter-proof under the repository|"
+    r"^(?:This\s+finding\s+documents.*?;\s*)?it\s+(?:makes\s+no\s+(?:claim|assertion)|does\s+not\s+(?:assert|allege|infer)\s+(?:author\s+|personal\s+)?intent)\b|"
+    r"^\s*(?:Authors|Editors|Journal\s+editors|If\s+(?:the\s+authors|a\s+contributor)|Any\s+contributor)\b.*?(?:rebuttal|counter-?proof|corrigendum|erratum))",
+    re.IGNORECASE,
+)
+_TRAILING_INTENT_CLAUSE_RE = re.compile(
+    r"(?:,\s*and\s+(?:it\s+)?(?:makes\s+no\s+(?:claim|assertion)\s+(?:about|of|regarding)\s+(?:author|personal)\s+intent|"
+    r"alleges\s+no\s+(?:author|personal)\s+intent|does\s+not\s+(?:assert|infer|allege)\s+(?:author\s+|personal\s+)?intent)|"
+    r"\s+without\s+inferring\s+(?:author\s+|personal\s+|how\s+the\s+table\s+assembly\s+error\s+occurred|intent)[^.]*|"
+    r"\s+or\s+(?:allege|infer)\s+(?:author\s+|personal\s+)?intent|"
+    r";\s*it\s+does\s+not\s+assert\s+intent)",
+    re.IGNORECASE,
+)
 
 
 def sanitize_svg(svg_text: str) -> str:
@@ -27,6 +53,93 @@ def sanitize_svg(svg_text: str) -> str:
     cleaned = re.sub(r"\b(?:xlink:)?href\s*=\s*\"https?://[^\"]*\"", "", cleaned, flags=re.I)
     cleaned = re.sub(r"\b(?:xlink:)?href\s*=\s*'https?://[^']*'", "", cleaned, flags=re.I)
     return cleaned.strip()
+
+
+def _strip_boilerplate_sentences(paragraph: str) -> str:
+    """Remove repetitive per-audit legal/intent/rebuttal disclaimer sentences while keeping real scope notes."""
+    sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'`(])", paragraph.strip())
+    kept: list[str] = []
+    for sent in sentences:
+        s = sent.strip()
+        if not s:
+            continue
+        if _BOILERPLATE_SENTENCE_RE.search(s):
+            continue
+        s = _TRAILING_INTENT_CLAUSE_RE.sub("", s).strip()
+        s = re.sub(r"\s+([.,;:])", r"\1", s)
+        s = re.sub(r",\s*\.", ".", s)
+        if s and s[-1] not in ".!?":
+            s += "."
+        if s and len(s) > 3:
+            kept.append(s)
+    return " ".join(kept).strip()
+
+
+def _clean_report_markdown_for_reading(md_text: str) -> str:
+    """Drop per-audit License & AI-Assistance sections and repetitive disclaimer sentences for clean reading."""
+    lines = md_text.splitlines()
+    out: list[str] = []
+    in_code = False
+    skip_section = False
+    section_heading_idx: int | None = None
+    section_has_body = False
+
+    def flush_empty_heading() -> None:
+        nonlocal section_heading_idx, section_has_body
+        if section_heading_idx is not None and not section_has_body:
+            del out[section_heading_idx:]
+        section_heading_idx = None
+        section_has_body = False
+
+    for line in lines:
+        if _FENCE.match(line):
+            if not skip_section:
+                in_code = not in_code
+                out.append(line)
+                section_has_body = True
+            continue
+        if in_code:
+            out.append(line)
+            continue
+
+        m_head = _HEAD.match(line)
+        if m_head:
+            lvl = len(m_head.group(1))
+            htitle = m_head.group(2).strip()
+            if lvl <= 2:
+                flush_empty_heading()
+                if _DROP_SECTION_RE.match(htitle):
+                    skip_section = True
+                    continue
+                skip_section = False
+                section_heading_idx = len(out)
+                section_has_body = False
+                out.append(line)
+                continue
+            if not skip_section:
+                out.append(line)
+                section_has_body = True
+            continue
+
+        if skip_section:
+            continue
+
+        stripped = line.strip()
+        if not stripped:
+            out.append("")
+            continue
+        if _SVG_IMG.match(stripped) or _ITEM.match(line):
+            out.append(line)
+            section_has_body = True
+            continue
+
+        cleaned_para = _strip_boilerplate_sentences(stripped)
+        if cleaned_para:
+            out.append(cleaned_para)
+            section_has_body = True
+
+    flush_empty_heading()
+    return "\n".join(out).strip() + "\n"
 
 
 def _inline_md(text: str) -> str:
@@ -89,7 +202,7 @@ def _markdown_to_html(md_text: str, bundle_dir: Path) -> str:
             close_list()
             lvl = min(6, len(m_head.group(1)))
             if lvl == 1:
-                continue  # Title rendered in header card
+                continue  # Title rendered in article header
             out.append(f"<h{lvl}>{_inline_md(m_head.group(2))}</h{lvl}>")
             continue
 
@@ -128,6 +241,15 @@ def _load_rebuttals(bundle_dir: Path) -> list[dict[str, Any]]:
     return items
 
 
+def _format_authors_line(authors: list[dict[str, Any]]) -> str:
+    names = [str(a.get("name") or "").strip() for a in authors if str(a.get("name") or "").strip()]
+    if not names:
+        return ""
+    if len(names) <= 6:
+        return ", ".join(names)
+    return ", ".join(names[:6]) + ", et al."
+
+
 def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
     bundle_dir = root / "audits" / work_id
     proof = json.loads((bundle_dir / "proof.json").read_text(encoding="utf-8"))
@@ -136,21 +258,28 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
     work_meta = proof.get("work_meta") or {}
 
     title = str(work_meta.get("title") or work_id)
-    doi = str(work_meta.get("doi") or "")
-    pmcid = str(work_meta.get("pmcid") or "")
-    journal = str(work_meta.get("journal_name") or "")
+    doi = str(work_meta.get("doi") or "").strip()
+    pmcid = str(work_meta.get("pmcid") or "").strip()
+    journal = str(work_meta.get("journal_name") or "").strip()
+    pub_year = work_meta.get("pub_year")
     track = str(proof.get("track") or "")
     verdict = str(proof.get("overall_verdict") or "")
     codes = sorted({str(c.get("claimed_verdict") or "") for c in (proof.get("checks") or []) if c.get("claimed_verdict")})
+
     mf_path = bundle_dir / "manifest.json"
+    manifest: dict[str, Any] = {}
     pub_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     if mf_path.is_file():
         try:
-            mf_pub = str(json.loads(mf_path.read_text(encoding="utf-8")).get("published_at_utc") or "")
+            manifest = json.loads(mf_path.read_text(encoding="utf-8"))
+            mf_pub = str(manifest.get("published_at_utc") or "")
             if len(mf_pub) >= 10:
                 pub_date = mf_pub[:10]
         except (OSError, json.JSONDecodeError):
-            pass
+            manifest = {}
+
+    plain_summary = resolve_plain_summary(proof, manifest)
+    summary_lines = [ln.strip() for ln in plain_summary.splitlines() if ln.strip()]
 
     editors = work_meta.get("editors") or []
     editor_str = ", ".join(str(e.get("name") or "") for e in editors if e.get("name")) or "Not listed in JATS XML"
@@ -161,10 +290,13 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
     tproof_path = bundle_dir / "timestamp_proof.json"
     ts_sha = ""
     if tproof_path.is_file():
-        tproof = json.loads(tproof_path.read_text(encoding="utf-8"))
-        ts_sha = str(tproof.get("payload_sha256") or "")
+        try:
+            tproof = json.loads(tproof_path.read_text(encoding="utf-8"))
+            ts_sha = str(tproof.get("payload_sha256") or "")
+        except (OSError, json.JSONDecodeError):
+            ts_sha = ""
 
-    # Build checks summary table
+    # Build checks summary table (rendered cleanly in bottom technical appendix)
     check_rows: list[str] = []
     for chk in proof.get("checks") or []:
         cid = html.escape(str(chk.get("id") or ""))
@@ -179,6 +311,7 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
         )
 
     rebuttals = _load_rebuttals(bundle_dir)
+    superseded = any(r.get("claimed_outcome") == "AUDIT_SUPERSEDED_BY_COUNTERPROOF" for r in rebuttals)
     rebuttal_html = ""
     if rebuttals:
         cards = []
@@ -197,16 +330,50 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
         + urllib.parse.quote(f"[REBUTTAL] {work_id}")
     )
 
-    body_html = _markdown_to_html(report_md, bundle_dir)
-    badge_class = "badge-clean" if verdict == "REPRODUCED_CLEAN" else "badge-finding"
-    verdict_label = "Reproduced Clean" if verdict == "REPRODUCED_CLEAN" else "Finding Confirmed"
+    cleaned_md = _clean_report_markdown_for_reading(report_md)
+    body_html = _markdown_to_html(cleaned_md, bundle_dir)
+
+    is_clean = verdict == "REPRODUCED_CLEAN" or superseded
+    badge_class = "badge-clean" if is_clean else "badge-finding"
+    if superseded:
+        verdict_eyebrow = "Superseded by counter-proof"
+        summary_heading = "What this audit verified"
+    elif is_clean:
+        verdict_eyebrow = "Reproduced clean"
+        summary_heading = "What this audit verified"
+    else:
+        verdict_eyebrow = "Confirmed discrepancy"
+        summary_heading = "What this finding means"
+
+    summary_paras = "".join(f"<p>{html.escape(ln)}</p>" for ln in summary_lines)
+    plain_box_cls = "plain-summary is-clean" if is_clean else "plain-summary"
+
+    # Build readable paper citation line
+    authors_str = _format_authors_line(work_meta.get("authors") or [])
+    cite_parts: list[str] = []
+    if authors_str:
+        cite_parts.append(html.escape(authors_str))
+    if journal:
+        yr_s = f" ({html.escape(str(pub_year))})" if pub_year else ""
+        cite_parts.append(f"<em>{html.escape(journal)}</em>{yr_s}")
+    elif pub_year:
+        cite_parts.append(html.escape(str(pub_year)))
+    if doi:
+        clean_doi = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", doi, flags=re.I).strip()
+        cite_parts.append(
+            f'<a href="https://doi.org/{html.escape(clean_doi, quote=True)}" rel="noopener noreferrer">DOI: {html.escape(clean_doi)}</a>'
+        )
+    if pmcid:
+        clean_pmc = pmcid.upper()
+        cite_parts.append(
+            f'<a href="https://pmc.ncbi.nlm.nih.gov/articles/{html.escape(clean_pmc, quote=True)}/" rel="noopener noreferrer">{html.escape(clean_pmc)}</a>'
+        )
+    citation_html = " &middot; ".join(cite_parts)
+
+    verdict_label = "Reproduced Clean" if is_clean else "Finding Confirmed"
     social_title = f"{verdict_label}: {title}"
-    codes_join = ", ".join(codes) if codes else verdict
-    social_desc = (
-        f"Machine-verified computational audit ({work_id}, {track})"
-        + (f" in {journal}" if journal else "")
-        + f". Verdict codes: {codes_join}. Checked against canonical public sources under CC0-1.0."
-    )
+    flat_summary = " ".join(summary_lines)
+    social_desc = flat_summary if len(flat_summary) <= 240 else flat_summary[:237].rsplit(" ", 1)[0] + "..."
     social_img_url = f"{PAGES_BASE_URL}/assets/audits/{work_id}.png?v=1"
     social_img_alt = f"Academic Audit {verdict_label} card for {work_id}: {title}"
 
@@ -266,7 +433,7 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Audit {html.escape(work_id)} | Academic Audit</title>
+<title>{html.escape(title)} | Academic Audit</title>
 <link rel="canonical" href="{html.escape(canonical_url, quote=True)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="{PAGES_BASE_URL}/sitemap.xml">
@@ -293,69 +460,129 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
 <meta name="twitter:image:alt" content="{html.escape(social_img_alt, quote=True)}">
 <script type="application/ld+json">{json_ld}</script>
 <style>
-body {{ font: 15px/1.55 Georgia, 'Times New Roman', serif; color: #16181a; max-width: 920px; margin: 0 auto; padding: 24px 18px; background: #fcfcfd; }}
-nav.crumb {{ font: 13px/1.6 'Segoe UI', Arial, sans-serif; margin-bottom: 14px; color: #555; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid #d0d7de; }}
-nav.crumb a {{ color: #0b4a8f; text-decoration: none; }}
-nav.crumb .nav-actions {{ display: flex; gap: 8px; flex-wrap: wrap; }}
-nav.crumb a.pill {{ background: #0f2744; color: #fff; padding: 4px 10px; border-radius: 4px; font-size: 12.5px; }}
-nav.crumb a.pill-donate {{ background: #fff; color: #0f2744; border: 1px solid #0f2744; }}
-header.cover {{ border: 1px solid #cfd8dc; background: #f4f7f9; padding: 16px 18px; border-radius: 4px; margin-bottom: 20px; }}
-header.cover h1 {{ font: 22px/1.28 'Segoe UI', Arial, sans-serif; margin: 0 0 10px; }}
-.center-cta-wrap {{ text-align: center; margin: 18px auto 22px; padding: 4px 0; font-family: 'Segoe UI', Arial, sans-serif; }}
-a.cta-mega {{ display: inline-block; background: #0b4a8f; color: #ffffff; font: 18px/1.3 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; padding: 14px 28px; border-radius: 7px; border: 2px solid #08376b; text-decoration: none; box-shadow: 0 3px 10px rgba(15, 39, 68, 0.16); }}
-a.cta-mega:hover, a.cta-mega:focus {{ background: #0f2744; border-color: #0f2744; }}
-.cta-sub {{ display: block; font-size: 12.5px; color: #52606d; margin-top: 7px; }}
-.badge {{ display: inline-block; font: 12px/1 'Segoe UI', Arial, sans-serif; padding: 4px 8px; border-radius: 3px; letter-spacing: 0.03em; }}
-.badge-finding {{ background: #fdecea; color: #8c1d18; border: 1px solid #f5c2c0; }}
-.badge-clean {{ background: #e6f4ea; color: #137333; border: 1px solid #b7e1cd; }}
-table.meta, table.checks {{ border-collapse: collapse; width: 100%; font: 13px/1.4 'Segoe UI', Arial, sans-serif; margin: 12px 0; }}
-table.meta th, table.meta td, table.checks th, table.checks td {{ border: 1px solid #d0d7de; padding: 6px 8px; text-align: left; vertical-align: top; }}
-table.meta th, table.checks th {{ background: #eef2f5; }}
-h2, h3 {{ font-family: 'Segoe UI', Arial, sans-serif; color: #111; margin-top: 22px; }}
-h2 {{ font-size: 18px; border-bottom: 1px solid #d0d7de; padding-bottom: 4px; }}
-code {{ font: 13px Consolas, 'Courier New', monospace; background: #f0f2f4; padding: 1px 4px; border-radius: 2px; }}
-pre {{ background: #f6f8fa; border: 1px solid #d0d7de; padding: 10px 12px; overflow-x: auto; font-size: 12.5px; }}
-figure.diagram {{ margin: 16px 0; padding: 12px; border: 1px solid #d0d7de; background: #fff; text-align: center; }}
+:root {{
+  --paper: #faf8f3;
+  --paper-tint: #f2efe6;
+  --ink: #141413;
+  --muted: #57564f;
+  --rule: #d5d0c3;
+  --link: #173b6c;
+  --crimson: #961b14;
+  --forest: #165b33;
+  --serif: Georgia, 'Iowan Old Style', 'Charter', 'Palatino Linotype', 'Book Antiqua', serif;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+}}
+* {{ box-sizing: border-box; }}
+body {{ font: 16.5px/1.64 var(--serif); color: var(--ink); margin: 0; background: var(--paper); }}
+a {{ color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2px; }}
+a:hover {{ color: var(--ink); }}
+header.site-header {{ background: var(--paper); border-bottom: 2px solid var(--ink); }}
+.header-inner {{ max-width: 1120px; margin: 0 auto; padding: 14px clamp(16px, 2.5vw, 32px) 11px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }}
+.brand {{ color: var(--ink); text-decoration: none; font: 700 22px/1.1 var(--serif); letter-spacing: -0.015em; }}
+.header-actions {{ display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }}
+a.nav-btn {{ display: inline-block; padding: 6px 11px; text-decoration: none; font: 12px/1.2 var(--mono); border: 1px solid var(--ink); }}
+a.nav-btn-primary {{ background: var(--ink); color: var(--paper); }}
+a.nav-btn-primary:hover {{ background: var(--link); border-color: var(--link); color: var(--paper); }}
+a.nav-btn-donate {{ background: var(--paper); color: var(--ink); border-color: var(--rule); }}
+a.nav-btn-donate:hover {{ border-color: var(--ink); }}
+nav.top {{ background: var(--paper); border-bottom: 1px solid var(--rule); }}
+.nav-inner {{ max-width: 1120px; margin: 0 auto; padding: 8px clamp(16px, 2.5vw, 32px); display: flex; flex-wrap: wrap; gap: 18px; font: 12.5px/1.3 var(--mono); }}
+nav.top a {{ color: var(--muted); text-decoration: none; }}
+nav.top a:hover {{ color: var(--ink); text-decoration: underline; }}
+main {{ max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 44px; }}
+.audit-head {{ margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); }}
+.badge {{ display: inline-block; font: 700 11.5px/1.2 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 8px; border: 1px solid currentColor; margin-bottom: 10px; }}
+.badge-finding {{ color: var(--crimson); background: #fdf3f2; }}
+.badge-clean {{ color: var(--forest); background: #f0f8f3; }}
+.audit-head h1 {{ font: 700 clamp(24px, 3vw, 32px)/1.2 var(--serif); letter-spacing: -0.015em; margin: 0 0 10px; color: var(--ink); }}
+.citation-line {{ font: 14.5px/1.5 var(--serif); color: var(--muted); margin: 0 0 18px; }}
+.plain-summary {{ margin: 0; padding: 15px 18px; background: var(--paper-tint); border: 1px solid var(--rule); border-left: 4px solid var(--crimson); }}
+.plain-summary.is-clean {{ border-left-color: var(--forest); }}
+.plain-summary-label {{ font: 700 11.5px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--crimson); margin: 0 0 8px; }}
+.plain-summary.is-clean .plain-summary-label {{ color: var(--forest); }}
+.plain-summary p {{ margin: 0 0 8px; font: 16.5px/1.58 var(--serif); color: var(--ink); }}
+.plain-summary p:last-child {{ margin-bottom: 0; }}
+article.audit-body h2 {{ font: 700 20px/1.25 var(--serif); color: var(--ink); margin: 28px 0 10px; padding-bottom: 5px; border-bottom: 1px solid var(--rule); }}
+article.audit-body h3 {{ font: 700 17px/1.3 var(--serif); color: var(--ink); margin: 20px 0 8px; }}
+article.audit-body p {{ margin: 0 0 14px; }}
+article.audit-body ul {{ margin: 0 0 16px; padding-left: 22px; }}
+article.audit-body li {{ margin: 0 0 8px; }}
+code {{ font: 13.5px/1.4 var(--mono); background: var(--paper-tint); padding: 1px 4px; border-radius: 2px; word-break: break-word; }}
+pre {{ background: var(--paper-tint); border: 1px solid var(--rule); padding: 12px 14px; overflow-x: auto; font: 12.5px/1.5 var(--mono); }}
+figure.diagram {{ margin: 20px 0; padding: 14px; border: 1px solid var(--rule); background: #fff; text-align: center; }}
 figure.diagram svg {{ max-width: 100%; height: auto; }}
-figure.diagram figcaption {{ font: 12.5px/1.4 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 8px; }}
-.rebuttals-banner {{ border: 1px solid #90caf9; background: #e3f2fd; padding: 12px 16px; border-radius: 4px; margin: 16px 0; }}
-.rebuttal-card {{ background: #fff; border: 1px solid #bbdefb; padding: 10px 14px; margin-top: 10px; }}
-footer {{ margin-top: 28px; padding-top: 12px; border-top: 1px solid #d0d7de; font: 12.5px/1.5 'Segoe UI', Arial, sans-serif; color: #444; }}
+figure.diagram figcaption {{ font: 13px/1.45 var(--mono); color: var(--muted); margin-top: 10px; }}
+.rebuttals-banner {{ border: 1px solid var(--rule); border-left: 4px solid var(--link); background: var(--paper-tint); padding: 14px 16px; margin: 18px 0; }}
+.rebuttal-card {{ background: var(--paper); border: 1px solid var(--rule); padding: 12px 14px; margin-top: 10px; }}
+details.tech-appendix {{ margin-top: 32px; border-top: 1px solid var(--ink); padding-top: 14px; }}
+details.tech-appendix summary {{ cursor: pointer; font: 700 14px/1.4 var(--mono); color: var(--ink); padding: 4px 0; }}
+details.tech-appendix summary:hover {{ color: var(--link); }}
+.tech-content {{ margin-top: 14px; }}
+table.meta, table.checks {{ border-collapse: collapse; width: 100%; font: 13px/1.45 var(--mono); margin: 12px 0 18px; background: #fff; }}
+table.meta th, table.meta td, table.checks th, table.checks td {{ border: 1px solid var(--rule); padding: 7px 9px; text-align: left; vertical-align: top; word-break: break-word; }}
+table.meta th, table.checks th {{ background: var(--paper-tint); color: var(--ink); font-weight: 700; }}
+.checks-wrap {{ overflow-x: auto; }}
+footer {{ max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28px) 32px; border-top: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }}
 </style>
 </head>
 <body>
-<nav class="crumb">
-  <div><a href="../../index.html">Academic Audit</a> / <a href="../../journals/index.html">Journals</a> / <a href="../../authors/index.html">Authors</a> / <a href="../../editors/index.html">Editors</a> / <a href="../../roster/index.html">Law Review Roster</a> / <a href="../../contributors/index.html">Contributors</a> / <code>{html.escape(work_id)}</code></div>
-  <div class="nav-actions"><a class="pill" href="../../help/index.html">Point your agent</a><a class="pill pill-donate" href="../../donate/index.html">Donate</a></div>
-</nav>
-<header class="cover">
-  <span class="badge {badge_class}">{html.escape(verdict)}</span>
-  <h1>{html.escape(title)}</h1>
-  <table class="meta">
-    <tr><th>Work ID</th><td><code>{html.escape(work_id)}</code></td><th>Track</th><td><code>{html.escape(track)}</code></td></tr>
-    <tr><th>DOI / PMCID</th><td><code>{html.escape(doi)}</code> / <code>{html.escape(pmcid)}</code></td><th>Journal</th><td>{html.escape(journal)}</td></tr>
-    <tr><th>Verdict codes</th><td><code>{html.escape(", ".join(codes))}</code></td><th>JATS handling editor</th><td>{html.escape(editor_str)}</td></tr>
-    <tr><th>Review turnaround</th><td>{html.escape(turnaround_str)}</td><th>RFC 3161 bundle SHA-256</th><td><code>{html.escape(ts_sha or "pending timestamp")}</code></td></tr>
-  </table>
-  <p style="font: 12.5px/1.4 'Segoe UI', Arial, sans-serif; margin: 8px 0 0;">
-    This record reports deterministic computational checks against canonical public sources and alleges no personal intent.
-    <a href="{rebuttal_issue_url}" rel="noopener noreferrer">Submit an author rebuttal, raw data, or erratum notice</a>.
-  </p>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../../index.html">Academic Audit</a>
+    <div class="header-actions">
+      <a href="../../help/index.html" class="nav-btn nav-btn-primary">Point your agent</a>
+      <a href="../../donate/index.html" class="nav-btn nav-btn-donate">Donate</a>
+    </div>
+  </div>
 </header>
-<div class="center-cta-wrap">
-  <a class="cta-mega" href="../../help/index.html">Click here to help with spare agent usage</a>
-  <span class="cta-sub">Point Claude Code, Codex, Antigravity, or Cursor at the open queue, add open-access papers to the repo, or check any paper you hold rights to.</span>
-</div>
+<nav class="top"><div class="nav-inner">
+  <a href="../../index.html">Overview</a>
+  <a href="../../about/index.html">About</a>
+  <a href="../../network/index.html">Network Map</a>
+  <a href="../../queue/index.html">Priority Queue</a>
+  <a href="../../journals/index.html">Journals</a>
+  <a href="../../authors/index.html">Authors (ORCID)</a>
+  <a href="../../editors/index.html">Editors (JATS)</a>
+  <a href="../../methods/index.html">Taxonomy</a>
+  <a href="{REPO_URL}" rel="noopener noreferrer">GitHub</a>
+</div></nav>
+<main>
+<header class="audit-head">
+  <span class="badge {badge_class}">{html.escape(verdict_eyebrow)}</span>
+  <h1>{html.escape(title)}</h1>
+  <p class="citation-line">{citation_html}</p>
+  <section class="{plain_box_cls}" aria-label="{html.escape(summary_heading)}">
+    <div class="plain-summary-label">{html.escape(summary_heading)}</div>
+    {summary_paras}
+  </section>
+</header>
 {rebuttal_html}
-<h2>Machine-verified check summary</h2>
-<table class="checks">
-  <thead><tr><th>Check ID</th><th>Kernel engine</th><th>Verdict</th><th>Canonical quote anchor</th><th>Counterfactual / summary</th></tr></thead>
-  <tbody>{"".join(check_rows)}</tbody>
-</table>
+<article class="audit-body">
 {body_html}
+</article>
+<details class="tech-appendix">
+  <summary>Technical verification table &amp; cryptographic provenance ({len(check_rows)} check{'s' if len(check_rows) != 1 else ''})</summary>
+  <div class="tech-content">
+    <table class="meta">
+      <tr><th>Work ID</th><td><code>{html.escape(work_id)}</code></td><th>Track</th><td><code>{html.escape(track)}</code></td></tr>
+      <tr><th>Verdict codes</th><td><code>{html.escape(", ".join(codes))}</code></td><th>Handling editor</th><td>{html.escape(editor_str)}</td></tr>
+      <tr><th>Review turnaround</th><td>{html.escape(turnaround_str)}</td><th>Canonical sources</th><td>{len(snapshot.get("sources") or [])}</td></tr>
+      <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>{html.escape(ts_sha or "pending timestamp")}</code></td></tr>
+    </table>
+    <div class="checks-wrap">
+      <table class="checks">
+        <thead><tr><th>Check ID</th><th>Kernel engine</th><th>Verdict</th><th>Canonical quote anchor</th><th>Counterfactual / summary</th></tr></thead>
+        <tbody>{"".join(check_rows)}</tbody>
+      </table>
+    </div>
+  </div>
+</details>
+</main>
 <footer>
-  Generated by <code>academic-audit</code> ({html.escape(model_name or "local")}). Audit record and diagrams dedicated under CC0-1.0; verification kernel and scripts licensed under Apache-2.0.
-  Canonical sources captured: {len(snapshot.get("sources") or [])}.
+  Academic Audit &middot;
+  <a href="../../about/index.html">About &amp; methodology</a> &middot;
+  <a href="{rebuttal_issue_url}" rel="noopener noreferrer">Submit a correction or rebuttal</a> &middot;
+  <a href="{REPO_URL}/tree/main/audits/{html.escape(work_id)}" rel="noopener noreferrer">Source bundle</a>
 </footer>
 </body>
 </html>

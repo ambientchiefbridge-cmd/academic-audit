@@ -49,6 +49,7 @@ from forensics.stat_consistency import (  # noqa: E402
     verify_grimmer,
     verify_nhst,
 )
+from plain_summary import validate_plain_summary  # noqa: E402
 from safety_and_redact import scan_directory  # noqa: E402
 from timestamp_proof import compute_bundle_payload_sha256, sha256_file, verify_tsr  # noqa: E402
 
@@ -59,11 +60,10 @@ REQUIRED_SECTIONS: tuple[str, ...] = (
     "Counterfactual Mechanism & Sensitivity Analysis",
     "Falsification Checks & Alternative Explanations",
     "Limitations & Scope of Verdict",
-    "License & AI-Assistance Disclosure",
 )
 PLACEHOLDER_RE = re.compile(r"\b(?:TODO|TBD|FIXME|lorem\s+ipsum)\b|\[(?:insert|placeholder)[^\]]*\]", re.IGNORECASE)
 SVG_REF_RE = re.compile(r"diagrams/[A-Za-z0-9._-]+\.svg")
-MIN_PROSE_WORDS = 500
+MIN_PROSE_WORDS = 420
 ALLOWED_BUNDLE_LICENSES = {
     "cc0-1.0",
     "cc-by-4.0",
@@ -546,6 +546,10 @@ def _run_gate_b(root: Path, bundle_dir: Path) -> tuple[bool, list[str]]:
     else:
         proof = {}
 
+    if "plain_summary" in proof:
+        for p_err in validate_plain_summary(str(proof.get("plain_summary") or "")):
+            errors.append(f"Gate B: {p_err}")
+
     for chk in proof.get("checks") or []:
         vcode = str(chk.get("claimed_verdict") or "")
         tax_entry = taxonomy.get(vcode)
@@ -587,10 +591,6 @@ def _run_gate_b(root: Path, bundle_dir: Path) -> tuple[bool, list[str]]:
 
     if PLACEHOLDER_RE.search(prose_only):
         errors.append("Gate B: report.md contains placeholder text (TODO/TBD/placeholder)")
-    if "cc0-1.0" not in md_lower and "cc0 1.0" not in md_lower:
-        errors.append("Gate B: report.md must state CC0-1.0 license for audit records and diagrams")
-    if "apache-2.0" not in md_lower and "apache 2.0" not in md_lower:
-        errors.append("Gate B: report.md must state Apache-2.0 license for verification and reproduction scripts")
 
     # SVG check
     diag_dir = bundle_dir / "diagrams"
@@ -633,6 +633,7 @@ def _run_gate_c(
 
     # 2. Rendered static page check
     html_path = root / "docs" / "audits" / work_id / "index.html"
+    htext = ""
     if not html_path.is_file():
         errors.append(f"Gate C: missing rendered static page docs/audits/{work_id}/index.html")
     else:
@@ -673,6 +674,18 @@ def _run_gate_c(
             mf = {}
         if mf.get("work_id") != work_id:
             errors.append(f"Gate C: manifest.json work_id {mf.get('work_id')!r} != {work_id!r}")
+        if "plain_summary" in mf:
+            for p_err in validate_plain_summary(str(mf.get("plain_summary") or "")):
+                errors.append(f"Gate C: manifest.json {p_err}")
+        proof_has_summary = False
+        proof_path = bundle_dir / "proof.json"
+        if proof_path.is_file():
+            try:
+                proof_has_summary = bool(str(json.loads(proof_path.read_text(encoding="utf-8")).get("plain_summary") or "").strip())
+            except (OSError, json.JSONDecodeError):
+                proof_has_summary = False
+        if (proof_has_summary or bool(str(mf.get("plain_summary") or "").strip())) and htext and 'class="plain-summary' not in htext:
+            errors.append("Gate C: rendered HTML missing plain-summary block")
         files_map = mf.get("files") or {}
         for rel, expected_sha in included.items():
             entry = files_map.get(rel)

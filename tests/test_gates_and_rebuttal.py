@@ -392,6 +392,36 @@ class TestGatesAndRebuttal(unittest.TestCase):
         self.assertFalse(ok_phi)
         self.assertTrue(any("personal_financial_tax" in e for e in errs_phi))
 
+    def test_plain_summary_validation_and_rendered_callout(self) -> None:
+        valid_summary = (
+            "The paper reports an average score of 3.47 across 18 people on a 1-to-5 whole-number scale.\n"
+            "No 18 whole numbers can average to 3.47 (the closest possible averages are 3.44 and 3.50), so the printed average contains an arithmetic error."
+        )
+        self._write_proof_and_report({"plain_summary": valid_summary})
+        ok, errs, _ = verify_audit(self.tmp, self.work_id, skip_timestamp=True, cache_dir=self.cdir)
+        self.assertTrue(ok, errs)
+        htext = (self.tmp / "docs" / "audits" / self.work_id / "index.html").read_text(encoding="utf-8")
+        self.assertIn('class="plain-summary"', htext)
+        self.assertIn("What this finding means", htext)
+        self.assertNotIn("License &amp; AI-Assistance Disclosure", htext)
+        self.assertNotIn("alleges no personal intent", htext)
+
+        # Reject >5-line plain_summary
+        too_many_lines = "\n".join(f"Line {i} explains one detail about the sample average." for i in range(1, 7))
+        self._write_proof_and_report({"plain_summary": too_many_lines})
+        ok_lines, errs_lines, _ = verify_audit(self.tmp, self.work_id, skip_timestamp=True, cache_dir=self.cdir)
+        self.assertFalse(ok_lines)
+        self.assertTrue(any("maximum is 5 lines" in e for e in errs_lines))
+
+        # Reject raw taxonomy enum code inside plain_summary
+        raw_enum_summary = (
+            "This paper failed ARITHMETIC_IMPOSSIBILITY on Table 1 because 18 whole numbers cannot average to 3.47."
+        )
+        self._write_proof_and_report({"plain_summary": raw_enum_summary})
+        ok_enum, errs_enum, _ = verify_audit(self.tmp, self.work_id, skip_timestamp=True, cache_dir=self.cdir)
+        self.assertFalse(ok_enum)
+        self.assertTrue(any("raw taxonomy code" in e for e in errs_enum))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -45,6 +45,7 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 from network_graph import build_network_graph, extract_network_hub_rows  # noqa: E402
+from plain_summary import resolve_plain_summary  # noqa: E402
 from priority_scorer import score_catalog_works  # noqa: E402
 from render_social_cards import render_audit_social_card, render_site_social_cards  # noqa: E402
 
@@ -104,6 +105,7 @@ def load_published_audits(root: Path) -> list[dict[str, Any]]:
                 "superseded_by_rebuttal": superseded,
                 "rebuttal_count": len(rebuttals),
                 "verdict_codes": codes,
+                "plain_summary": resolve_plain_summary(proof, manifest),
                 "published_at_utc": str(manifest.get("published_at_utc") or ""),
                 "contributor_github": str(manifest.get("contributor_github") or ""),
                 "contributor_x": str(manifest.get("contributor_x") or ""),
@@ -259,6 +261,7 @@ def _base_html(
     extra_head = f"{extra_head}\n{discovery_links}".strip()
     nav_links = [
         ("index.html", "Overview"),
+        ("about/index.html", "About"),
         ("network/index.html", "Network Map"),
         ("queue/index.html", "Priority Queue"),
         ("journals/index.html", "Journals"),
@@ -364,7 +367,10 @@ table.docket tbody tr:hover {{ background: var(--paper-tint); }}
 .entry-title {{ color: var(--ink); text-decoration: none; font: 400 15.5px/1.35 var(--serif); display: block; }}
 a.entry-title:hover {{ color: var(--link); text-decoration: underline; }}
 .entry-venue {{ font-size: 13.5px; line-height: 1.38; color: var(--muted); margin-top: 2px; }}
-.entry-finding {{ font-size: 13px; line-height: 1.4; color: var(--ink); margin-top: 4px; }}
+.entry-summary {{ font: 400 13.8px/1.48 var(--serif); color: var(--ink); margin-top: 5px; }}
+.entry-summary p {{ margin: 0 0 4px; }}
+.entry-summary p:last-child {{ margin-bottom: 0; }}
+.entry-finding {{ font: 11.5px/1.35 var(--mono); color: var(--muted); margin-top: 4px; }}
 .entry-meta {{ font: 11.5px/1.35 var(--mono); color: var(--muted); margin-top: 3px; word-break: break-word; }}
 .entry-assoc {{ font-size: 13px; line-height: 1.4; color: var(--crimson); margin-top: 4px; }}
 .entry-assoc a {{ color: var(--link); font-family: var(--mono); font-size: 12px; }}
@@ -485,7 +491,7 @@ footer a {{ color: var(--link); }}
 {body}
 </main>
 <footer>
-  Academic Audit ({PAGES_BASE_URL}). Reports and datasets belong to the public domain under CC0-1.0. The verification code is licensed under Apache-2.0.
+  Academic Audit ({PAGES_BASE_URL}) &middot; <a href="{prefix}about/index.html">About, methodology &amp; licensing</a>.
   Open data: <a href="{prefix}data/audits.jsonl">audits.jsonl</a>,
   <a href="{prefix}data/by_journal.csv">by_journal.csv</a>,
   <a href="{prefix}data/by_contributor.csv">by_contributor.csv</a>,
@@ -1696,14 +1702,15 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         "",
     ]
     if records:
-        cat_lines.append("| Work ID | Track | Verdict | Codes | Journal | Title | Page |")
-        cat_lines.append("| --- | --- | --- | --- | --- | --- | --- |")
+        cat_lines.append("| Work ID | Track | Verdict | Codes | Journal | Title | Plain-English Summary | Page |")
+        cat_lines.append("| --- | --- | --- | --- | --- | --- | --- | --- |")
         for r in records:
             codes_s = ", ".join(r["verdict_codes"])
             title_s = r["title"].replace("|", "\\|")[:100]
             j_s = r["journal_name"].replace("|", "\\|")
+            sum_s = " ".join(str(r.get("plain_summary") or "").split()).replace("|", "\\|")
             cat_lines.append(
-                f"| `{r['work_id']}` | `{r['track']}` | `{r['effective_verdict']}` | `{codes_s}` | {j_s} | {title_s} | [Audit]({PAGES_BASE_URL}/audits/{r['work_id']}/) |"
+                f"| `{r['work_id']}` | `{r['track']}` | `{r['effective_verdict']}` | `{codes_s}` | {j_s} | {title_s} | {sum_s} | [Audit]({PAGES_BASE_URL}/audits/{r['work_id']}/) |"
             )
     else:
         cat_lines.append("No published audits yet.")
@@ -1780,6 +1787,8 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         finding_text = "; ".join(
             VERDICT_CODE_LABELS.get(c, c.lower().replace("_", " ")) for c in display_codes
         )
+        summary_lines = [ln.strip() for ln in str(r.get("plain_summary") or "").splitlines() if ln.strip()]
+        summary_html = "".join(f"<p>{html.escape(ln)}</p>" for ln in summary_lines)
         codes_attr = html.escape(" ".join(raw_codes).lower())
         audit_rows_html.append(
             f'<tr data-track="{trk}" data-verdict="{verd}" data-codes="{codes_attr}">'
@@ -1788,6 +1797,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             f'<div class="entry-track">{trk}</div></td>'
             f'<td><a class="entry-title" href="audits/{wid}/index.html">{html.escape(r["title"])}</a>'
             f'<div class="entry-venue"><em>{html.escape(r["journal_name"])}</em>{yr_s}</div>'
+            f'<div class="entry-summary">{summary_html}</div>'
             f'<div class="entry-finding">{html.escape(finding_text)}</div></td>'
             f"</tr>"
         )
@@ -1933,7 +1943,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     index_body = f"""<section class="lead-grid">
   <div>
     <h1>Machine-Verified Audits of Academia</h1>
-    <p class="lead-copy">We audit published academic research to bring honesty and transparency back to one of modern society's most important institutions using modern automated tools. Checks cover published statistics, raw data, trial registries, plagiarism, and undisclosed conflicts of interest against public source records. Every audit carries an RFC 3161 timestamp under CC0-1.0, and authors can submit a formal rebuttal published alongside the original record.</p>
+    <p class="lead-copy">We audit published academic research to bring honesty and transparency back to one of modern society's most important institutions using automated tools. Checks cover published statistics, raw data, trial registries, plagiarism, and undisclosed conflicts of interest against public source records. Read <a href="about/index.html">how verification, rebuttals, and licensing work</a>.</p>
     <table class="ledger-summary" aria-label="Archive summary counts">
       <tbody>
         <tr><td>Completed verified audits</td><td class="sum-val">{total_n}</td></tr>
@@ -2797,6 +2807,37 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     )
     (docs_dir / f"{INDEXNOW_KEY}.txt").write_text(f"{INDEXNOW_KEY}\n", encoding="utf-8", newline="\n")
 
+    # About page (/about/) — central home for project scope, neutral-reporting policy, rebuttals, timestamps, and licensing
+    about_extra_head = _social_meta_html(
+        title="About | Academic Audit",
+        description="How Academic Audit runs deterministic computational checks on public research records, handles author rebuttals, timestamps evidence, and licenses open data.",
+        page_url=f"{PAGES_BASE_URL}/about/",
+        image_url=f"{PAGES_BASE_URL}/assets/og-main.png?v={SOCIAL_CARD_VER}",
+        image_alt="About Academic Audit methodology, scope, rebuttals, and open licensing",
+    )
+    about_body = f"""<h1>About Academic Audit</h1>
+<p class="lead-copy">Academic Audit publishes open, reproducible computational audits of scholarly papers across eight research tracks. Every completed audit opens with a 1 to 5 line plain-English explanation of what was checked and what the findings mean, followed by the full source-anchored record.</p>
+
+<h2>What these audits test</h2>
+<p>Each audit runs deterministic Python checks directly against canonical public sources pinned by SHA-256 hash: NCBI PubMed Central JATS XML, open-access archival PDFs, ClinicalTrials.gov v2 JSON records, OpenAlex and Crossref metadata, and publicly deposited datasets. Automated verifiers test table margins and percentage conservation, discrete mean and standard deviation feasibility (GRIM, GRIMMER, and SPRITE MILP), analytical test-statistic and p-value agreement, regression confidence-interval algebra, synthetic dispersion and cloned summary tuples, clinical trial endpoint changes, text overlap against earlier publications, and documented competing-interest omissions.</p>
+
+<h2>Scope and neutral reporting</h2>
+<p>Every record reports observable mathematical, documentary, or registry facts from public files. Audits do not make claims about personal intent, state of mind, or non-public records held outside the published text. Clean reproduction controls are published alongside discrepancies, and the archive tracks stratified random samples separately from nominated works so targeted checks do not distort cohort rates.</p>
+
+<h2>Corrections and author rebuttals</h2>
+<p>Authors, journal editors, or independent readers can submit raw anonymized data, published errata, or deterministic counter-proofs through a <a href="{REPO_URL}/issues/new?template=rebuttal.yml" rel="noopener noreferrer">rebuttal issue</a> or pull request verified by <code>tools/verify_rebuttal.py</code>. Verified rebuttals are published directly at the top of the corresponding audit page without altering the original timestamped record. When a counter-proof resolves a discrepancy mathematically (for example, clarifying a multi-item composite scale), the effective verdict updates to clean reproduction while preserving full provenance.</p>
+
+<h2>Verification, timestamps, and licensing</h2>
+<p>Audit drafts may be prepared with AI assistance, and every published bundle must pass three deterministic verification gates in GitHub Actions against the base-branch Python kernel before merging. Each accepted audit is sealed with an external RFC 3161 Time-Stamp Authority proof binding its payload SHA-256 hash to a verifiable publication time.</p>
+<p>All audit reports, structured proof files, datasets, and diagrams are dedicated to the public domain under <code>CC0-1.0</code>. The verification kernel and CLI scripts in the <a href="{REPO_URL}" rel="noopener noreferrer">GitHub repository</a> are licensed under <code>Apache-2.0</code>.</p>
+"""
+    (docs_dir / "about").mkdir(parents=True, exist_ok=True)
+    (docs_dir / "about" / "index.html").write_text(
+        _base_html("About", "About", about_body, depth=1, extra_head=about_extra_head, canonical_path="about/"),
+        encoding="utf-8",
+        newline="\n",
+    )
+
     # 5. Sitemap (with accurate ISO-8601 <lastmod>) and Atom feed
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     today_ymd = now_iso[:10]
@@ -2804,6 +2845,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     latest_ymd = max(audit_dates) if audit_dates else today_ymd
     url_entries: list[tuple[str, str]] = [
         (f"{PAGES_BASE_URL}/", latest_ymd),
+        (f"{PAGES_BASE_URL}/about/", latest_ymd),
         (f"{PAGES_BASE_URL}/network/", latest_ymd),
         (f"{PAGES_BASE_URL}/queue/", latest_ymd),
         (f"{PAGES_BASE_URL}/help/", latest_ymd),
@@ -2836,10 +2878,12 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     feed_entries = []
     for r in records[:30]:
         wid = html.escape(r["work_id"])
+        sum_flat = html.escape(" ".join(str(r.get("plain_summary") or "").split()))
         feed_entries.append(
             f"  <entry><id>{PAGES_BASE_URL}/audits/{wid}/</id>"
             f"<title>{html.escape(r['effective_verdict'])}: {html.escape(r['title'])}</title>"
             f"<updated>{html.escape(r['published_at_utc'] or now_iso)}</updated>"
+            f"<summary>{sum_flat}</summary>"
             f"<link href=\"{PAGES_BASE_URL}/audits/{wid}/\"/></entry>\n"
         )
     feed = (

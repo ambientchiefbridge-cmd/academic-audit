@@ -109,6 +109,16 @@ class TestSiteAndActorRollups(unittest.TestCase):
             self.assertIn("Alex Handling", editors_html)
             self.assertIn("32.5", editors_html)  # median of 30..35
 
+            home_html = (tmp / "docs" / "index.html").read_text(encoding="utf-8")
+            self.assertIn('class="entry-summary"', home_html)
+            audits_jsonl_lines = [
+                json.loads(ln)
+                for ln in (tmp / "docs" / "data" / "audits.jsonl").read_text(encoding="utf-8").splitlines()
+                if ln.strip()
+            ]
+            self.assertEqual(len(audits_jsonl_lines), 6)
+            self.assertTrue(all(str(rec.get("plain_summary") or "").strip() for rec in audits_jsonl_lines))
+
             audit_card = tmp / "docs" / "assets" / "audits" / "clin-pmc100000.png"
             self.assertTrue(audit_card.is_file())
             with Image.open(audit_card) as im:
@@ -260,6 +270,11 @@ class TestSiteAndActorRollups(unittest.TestCase):
             self.assertTrue((tmp / "docs" / "llms.txt").is_file())
             self.assertTrue((tmp / "docs" / "data" / "by_contributor.csv").is_file())
             self.assertTrue((tmp / "docs" / "data" / "by_model.csv").is_file())
+            about_html = (tmp / "docs" / "about" / "index.html").read_text(encoding="utf-8")
+            self.assertIn("About Academic Audit", about_html)
+            self.assertIn("CC0-1.0", about_html)
+            self.assertIn("Apache-2.0", about_html)
+            self.assertIn("https://academicaudit.site/about/", sitemap_xml)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 

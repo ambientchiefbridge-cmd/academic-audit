@@ -53,6 +53,7 @@ from forensics.source_anchor import (  # noqa: E402
     sha256_bytes,
 )
 from forensics.stat_consistency import verify_nhst  # noqa: E402
+from plain_summary import resolve_plain_summary  # noqa: E402
 from priority_scorer import score_catalog_works  # noqa: E402
 from render_audit import PAGES_BASE_URL, render_audit  # noqa: E402
 from render_site import render_site  # noqa: E402
@@ -1183,6 +1184,14 @@ def cmd_manifest(args: argparse.Namespace) -> int:
     contrib_x = _sanitize_x_handle(getattr(args, "x_handle", "") or os.environ.get("ACADEMIC_AUDIT_X", ""))
     work_meta = proof.get("work_meta") or {}
     stratum = str(work_meta.get("stratum") or snap.get("stratum") or "stratified_random")
+    existing_mf: dict[str, Any] = {}
+    existing_mf_path = bdir / "manifest.json"
+    if existing_mf_path.is_file():
+        try:
+            existing_mf = json.loads(existing_mf_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            existing_mf = {}
+    plain_summary = resolve_plain_summary(proof, existing_mf)
     mf = {
         "schema": "academic-audit-manifest.v1",
         "work_id": args.work_id,
@@ -1190,6 +1199,7 @@ def cmd_manifest(args: argparse.Namespace) -> int:
         "stratum": stratum,
         "overall_verdict": proof.get("overall_verdict"),
         "verdict_codes": sorted({str(c.get("claimed_verdict") or "") for c in (proof.get("checks") or []) if c.get("claimed_verdict")}),
+        "plain_summary": plain_summary,
         "contributor_model": args.model or "",
         "contributor_github": contrib_gh,
         "contributor_x": contrib_x,

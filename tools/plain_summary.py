@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Plain-English 1-5 line summary resolver and validator for academic-audit bundles."""
+from __future__ import annotations
+
+import re
+from typing import Any
+
+RAW_ENUM_RE = re.compile(r"\b[A-Z]{3,}(?:_[A-Z0-9]{2,})+\b")
+PLACEHOLDER_RE = re.compile(
+    r"\b(?:TODO|TBD|FIXME|lorem\s+ipsum)\b|\[(?:insert|placeholder)[^\]]*\]",
+    re.IGNORECASE,
+)
+
+PLAIN_VERDICT_EXPLANATIONS: dict[str, str] = {
+    "ARITHMETIC_IMPOSSIBILITY": "one or more reported averages or standard deviations cannot arise from any valid whole-number sample of the stated size",
+    "BOUNDED_DISTRIBUTION_INFEASIBLE": "reported spread exceeds the mathematical maximum possible for scores inside the stated scale range",
+    "DECISION_P_MISMATCH": "a reported p-value crosses the statistical significance threshold opposite to what the paper's own test statistic gives",
+    "MINOR_NHST_DRIFT": "a reported p-value differs from the exact value implied by the paper's test statistic without changing statistical significance",
+    "DF_SAMPLE_SIZE_MISMATCH": "reported degrees of freedom do not match the paper's stated sample size and model structure",
+    "CONTINGENCY_MARGIN_IMPOSSIBILITY": "table counts, totals, or percentages fail basic arithmetic conservation",
+    "REGISTERED_ENDPOINT_DIVERGENCE": "published primary outcomes or enrollment diverge from the study's ClinicalTrials.gov registration without disclosure",
+    "UNDECLARED_SUBSET_DEPENDENCE": "re-running the stated methods on the deposited dataset fails to reproduce the headline statistic without undocumented exclusions",
+    "PREPROCESSING_DATA_LEAKAGE": "preprocessing or feature selection leaks test-set information into training",
+    "BASELINE_DISTRIBUTION_ANOMALY": "baseline group differences across randomized arms are incompatible with random assignment",
+    "SUBPANEL_DUPLICATION_MATCH": "distinct experimental figure panels show duplicated image regions",
+    "REGRESSION_CI_STAT_IMPOSSIBILITY": "published regression estimates, standard errors, or confidence intervals contradict one another",
+    "DISGUISED_PLAGIARISM_SPINBOT": "an unattributed passage matches an earlier paper sentence-for-sentence after automated synonym replacement",
+    "UNDISCLOSED_FUNDING_OR_COI": "a declaration of no competing interests is contradicted by public funding or author disclosure records",
+    "UNATTRIBUTED_VERBATIM_OVERLAP": "unquoted analytical text matches an earlier work by different authors without attribution",
+    "SYNTHETIC_DATA_DISPERSION_ANOMALY": "summary tables show cloned multi-decimal values, overly uniform spreads, or non-uniform trailing digits",
+    "PHANTOM_OR_MISMATCHED_CITATION": "a cited DOI resolves to an unrelated article and different authors",
+    "REPRODUCED_CLEAN": "all checked numbers, tables, or attributions matched canonical public records with zero discrepancies",
+}
+
+
+def _strip_raw_enums(text: str) -> str:
+    def _repl(match: re.Match[str]) -> str:
+        tok = match.group(0)
+        return PLAIN_VERDICT_EXPLANATIONS.get(tok, tok.lower().replace("_", " "))
+
+    cleaned = RAW_ENUM_RE.sub(_repl, text)
+    return " ".join(cleaned.split()).strip()
+
+
+def _truncate_sentence(text: str, max_chars: int = 220) -> str:
+    s = " ".join(text.split()).strip()
+    if len(s) <= max_chars:
+        return s
+    cut = s[:max_chars]
+    last_dot = cut.rfind(". ")
+    if last_dot >= max_chars // 2:
+        return cut[: last_dot + 1].strip()
+    last_space = cut.rfind(" ")
+    if last_space > 40:
+        cut = cut[:last_space]
+    return cut.rstrip(" ,;:") + "."
+
+
+def synthesize_plain_summary(proof: dict[str, Any]) -> str:
+    """Deterministically build a readable 2-4 line plain-English summary from proof.json."""
+    verdict = str(proof.get("overall_verdict") or "").strip().upper()
+    checks = proof.get("checks") or []
+    work_meta = proof.get("work_meta") or {}
+    journal = str(work_meta.get("journal_name") or "").strip()
+
+    if verdict == "REPRODUCED_CLEAN":
+        n_chk = len(checks)
+        line1 = (
+            f"We ran {n_chk} deterministic verification check{'s' if n_chk != 1 else ''} "
+            f"against the published source record"
+            + (f" in {journal}" if journal else "")
+            + "."
+        )
+        details: list[str] = []
+        for chk in checks[:2]:
+            cf = _strip_raw_enums(str(chk.get("counterfactual_summary") or ""))
+            if cf:
+                details.append(_truncate_sentence(cf, 190))
+        if details:
+            line2 = details[0]
+            line3 = "All checked numbers and source records matched with zero discrepancies."
+            return "\n".join([line1, line2, line3])
+        return "\n".join(
+            [
+                line1,
+                "All checked numbers, tables, or source attributions matched canonical public records with zero discrepancies.",
+            ]
+        )
+
+    finding_checks = [c for c in checks if str(c.get("claimed_verdict") or "") not in ("", "REPRODUCED_CLEAN")]
+    clean_checks = [c for c in checks if str(c.get("claimed_verdict") or "") == "REPRODUCED_CLEAN"]
+    codes = sorted({str(c.get("claimed_verdict") or "") for c in finding_checks if c.get("claimed_verdict")})
+
+    lines: list[str] = []
+    if codes:
+        reasons = [PLAIN_VERDICT_EXPLANATIONS.get(c, c.lower().replace("_", " ")) for c in codes[:2]]
+        joined = " and ".join(reasons)
+        lines.append(f"This audit found that {joined}.")
+
+    for chk in finding_checks[:2]:
+        cf = _strip_raw_enums(str(chk.get("counterfactual_summary") or ""))
+        if cf:
+            lines.append(_truncate_sentence(cf, 210))
+
+    if clean_checks and len(lines) < 4:
+        lines.append(
+            f"{len(clean_checks)} other check{'s' if len(clean_checks) != 1 else ''} in the same paper reproduced cleanly."
+        )
+
+    if not lines:
+        lines.append("Deterministic checks against the published source record identified a verifiable discrepancy.")
+
+    return "\n".join(lines[:5])
+
+
+def resolve_plain_summary(proof: dict[str, Any], manifest: dict[str, Any] | None = None) -> str:
+    """Return explicit plain_summary from proof.json or manifest.json, falling back to synthesis."""
+    for src in (proof, manifest or {}):
+        val = src.get("plain_summary")
+        if isinstance(val, str) and val.strip():
+            lines = [ln.strip() for ln in val.replace("\r\n", "\n").splitlines() if ln.strip()]
+            if lines:
+                return "\n".join(lines)
+    return synthesize_plain_summary(proof)
+
+
+def validate_plain_summary(text: str) -> list[str]:
+    """Validate an explicit 1-5 line plain-English summary."""
+    errors: list[str] = []
+    if "\r" in text:
+        errors.append("plain_summary contains CR (\\r) line endings; LF required")
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    if not lines:
+        return ["plain_summary must be a non-empty 1-5 line plain-English explanation"]
+    if len(lines) > 5:
+        errors.append(f"plain_summary has {len(lines)} lines; maximum is 5 lines")
+    words = re.findall(r"[A-Za-z0-9'-]+", " ".join(lines))
+    if len(words) < 12:
+        errors.append(f"plain_summary has {len(words)} words; minimum is 12 words")
+    if len(words) > 160:
+        errors.append(f"plain_summary has {len(words)} words; maximum is 160 words")
+    m_enum = RAW_ENUM_RE.search(text)
+    if m_enum:
+        errors.append(
+            f"plain_summary contains raw taxonomy code {m_enum.group(0)!r}; explain the finding in plain everyday English"
+        )
+    if PLACEHOLDER_RE.search(text):
+        errors.append("plain_summary contains placeholder text")
+    return errors
