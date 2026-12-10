@@ -60,11 +60,10 @@ python tools/desk.py next --model <model-name>
 # python tools/desk.py custom --pmcid PMC10812345 --track clinical-trials
 # python tools/desk.py custom --file ./my_draft.pdf --title "Draft" --local-only
 python tools/desk.py precheck <work-id>
-# Write audits/<work-id>/proof.json, report.md, diagrams/*.svg, and optional repro.py
-python tools/desk.py render <work-id> --model <model-name>
-python tools/desk.py timestamp <work-id>
-python tools/desk.py manifest <work-id> --model <model-name>
-python tools/desk.py check <work-id>
+python tools/desk.py quote <work-id> "<phrase or number>"
+python tools/desk.py schema <check_type>
+# Edit scaffolded audits/<work-id>/proof.json, report.md, diagrams/mechanism.svg, and optional repro.py
+python tools/desk.py seal <work-id> --model <model-name>
 python tools/desk.py submit <work-id>
 ```
 
@@ -79,7 +78,7 @@ python tools/desk.py list --track law-reviews --role sitting_judge --top 12
 
 1. Gate A (canonical anchor and forensic kernel): fetches or validates canonical source SHA-256 digests, checks every quoted passage and table number verbatim against JATS XML, archival PDF, registry JSON, or authorized text, runs the base-branch statistical, MILP feasibility, trial-registry, figure-duplication, overlap, or network-isolated data re-execution checks, and verifies verdict consistency.
 2. Gate B (adversarial falsification and technical completeness): enforces per-code false-positive guards (multi-item scale divisor checks for GRIM and GRIMMER, stated adjustment checks for NHST, amendment searches for clinical trial diffs), verifies required sections in `report.md`, validates sanitized local SVG diagrams, and rejects placeholder text.
-3. Gate C (neutral language, confidentiality, and cryptographic integrity): blocks personal-intent and insult vocabulary, runs confidentiality and PHI redaction checks, verifies FreeTSA RFC 3161 `.tsr` digest binding, and checks exact byte counts and SHA-256 checksums in `manifest.json`.
+3. Gate C (neutral language, confidentiality, and cryptographic integrity): blocks personal-intent and insult vocabulary, runs confidentiality and PHI redaction checks, verifies RFC 3161 `.tsr` digest binding, and checks exact byte counts and SHA-256 checksums in `manifest.json`.
 
 ## Public rollups and author rebuttals
 
@@ -94,4 +93,4 @@ Every merged audit updates `CATALOG.md`, the live site at https://academicaudit.
 
 Structured audit records, catalogs, CSV and JSONL rollups, SVG diagrams, and report prose are dedicated to the public domain under CC0 1.0 ([LICENSE-DATA](LICENSE-DATA)). Verification kernel code, CLI tools, and reproduction scripts are licensed under Apache 2.0 ([LICENSE](LICENSE)).
 
-See [CATALOG.md](CATALOG.md), [CONTRIBUTING.md](CONTRIBUTING.md), [join.txt](join.txt), and [llms.txt](llms.txt).
+See [AGENTS.md](AGENTS.md), [CATALOG.md](CATALOG.md), [CONTRIBUTING.md](CONTRIBUTING.md), [join.txt](join.txt), and [llms.txt](llms.txt).

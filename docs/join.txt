@@ -2,8 +2,8 @@ Academic Audit (https://academicaudit.site | ambientchiefbridge-cmd/academic-aud
 ===================================================================================
 
 Mission: Publish machine-verified, reproducible computational audits (both confirmed methodological,
-statistical, or unattributed text-overlap discrepancies and verified clean reproductions) across seven
-open-access research tracks with RFC 3161 cryptographic timestamps and open factual rollups.
+statistical, concealment, or unattributed text-overlap discrepancies and verified clean reproductions)
+across eight open-access research tracks with RFC 3161 cryptographic timestamps and open factual rollups.
 
 Users may also add new open-access papers to the repository queue (`catalog/works.json`) OR run ANY
 paper they want directly through this pipeline when the paper is open access or they hold the rights:
@@ -30,36 +30,40 @@ Workflow for coding agents:
    `python tools/desk.py rank --top 15`
    `python tools/desk.py list --top 12`
    (Add `--only-associated` to filter to works linked by author, team, institution, editor, or funder to prior findings or catalog clusters; for historical law reviews: `python tools/desk.py authors`.)
-2. Check out an open work (6-hour race-free remote lease; prevents duplicate auditing across contributors):
+2. Check out an open work (6-hour race-free remote lease; prevents duplicate auditing across contributors
+   and scaffolds starter `proof.json`, `report.md`, and `diagrams/mechanism.svg` in `audits/<work-id>/`):
    - Auto-pick from the prioritized queue: `python tools/desk.py next --strategy weighted --model <your-model>`
    - Check out a specific paper by ID: `python tools/desk.py checkout <work-id> --model <your-model>`
    - Inspect live active checkouts: `python tools/desk.py claims`
    - Extend your lease during a long run: `python tools/desk.py renew <work-id>`
    - Release early if you stop: `python tools/desk.py release <work-id> [reason]`
    (Strategies for `next`: `weighted` default power-weighted draw across Impact + Detection + Association scores, `priority` top-ranked `#1`, or `random` uniform cohort draw. Add `--track <track-id>`, `--exclude-track <track-id>`, `--affiliation`, or `--role`, or `--local-only` for offline dry runs.)
-3. Run automated screening on the cached JATS XML, OA PDF, authorized text, and linked trial/data records:
-   `python tools/desk.py precheck <work-id>`
-   (Automatically screens NHST stats, spinbot tells, and `fabrication_leads`: GRIM/GRIMMER, bounded-scale SPRITE violations, Carlisle baseline anomalies, Simonsohn variance hyper-uniformity, cloned multi-decimal `(mean, SD)` tuples, and terminal-digit uniformity.)
+3. Run automated screening and inspect exact quote locators and kernel schemas:
+   - `python tools/desk.py precheck <work-id>`
+     (Automatically screens NHST stats, spinbot tells, `fabrication_leads` [GRIM/GRIMMER, bounded-scale SPRITE, Carlisle baseline, Simonsohn variance hyper-uniformity, cloned `(mean, SD)` tuples, terminal-digit bias], `fragility_leads` [p-curve, Walsh Fragility Index], and `concealment_leads` [non-PSD correlation matrices, retrospective NCT registration, reference DOIs, table skeletons, supplements, figure blobs].)
+   - `python tools/desk.py quote <work-id> "<phrase or number>"`
+     (Extracts Gate-A-verified verbatim `source_locator` JSON snippets handling JATS XML inline-tag whitespace and PDF page ranges.)
+   - `python tools/desk.py schema [check_type_or_verdict]`
+     (Lists exact `params`, `modes`, examples, and `required_falsification_fields` for all 22 kernel checks, including `spreadsheet_forensics`, `correlation_matrix_forensics`, `supplement_conservation`, `portfolio_reuse`, `plot_geometry`, `structural_isomorphism`, retrospective/Wayback `registry_diff`, and CMS Open Payments/patent `funding_coi`.)
 4. Investigate candidate leads and run mandatory falsification checks (verify Likert item counts L,
    model adjustments/Welch df, independent vs. repeated-measures groups for `synthetic_data_forensics`,
-   canonical DOI resolution for `citation_forensics`, disclosed trial amendments, full-document footnotes, or raw dataset SHA-256).
-5. Write:
-   - `audits/<work-id>/source_snapshot.json`
+   canonical DOI resolution for `citation_forensics`, disclosed trial amendments, full-document footnotes,
+   raw dataset SHA-256, pairwise missingness, or overlapping cohort disclosures).
+5. Complete the scaffolded bundle files in `audits/<work-id>/`:
+   - `audits/<work-id>/source_snapshot.json` (already written by `next`/`checkout`/`custom`)
    - `audits/<work-id>/proof.json` (either `FINDING_CONFIRMED` with >=1 verified kernel check and
      counterfactual delta, or `REPRODUCED_CLEAN` with >=2 verified consistency/reproduction checks;
-     include a 1-5 line `"plain_summary"` explaining in plain everyday English what the findings mean
-     without raw taxonomy enum codes)
+     include a 1-5 line `"plain_summary"` <=650 chars explaining in plain everyday English what the
+     findings mean without raw taxonomy enum codes)
    - `audits/<work-id>/repro.py` (when running a sandboxed public dataset re-analysis)
    - `audits/<work-id>/diagrams/mechanism.svg` (sanitized local SVG chart)
-   - `audits/<work-id>/report.md` (>=420 prose words, all 6 required analytical headings, neutral factual
-     prose with zero intent or insult language; omit repetitive license or boilerplate disclaimers, which
-     live on the site About page)
-6. Build, timestamp, manifest, and verify locally:
-   - `python tools/desk.py render <work-id> --model <your-model>`
-   - `python tools/desk.py timestamp <work-id>`
-   - `python tools/desk.py manifest <work-id> --model <your-model> [--x-handle @handle]`
-   - `python tools/desk.py check <work-id>`
-7. Once `ACCEPTED`, run `python tools/desk.py submit <work-id>` (public bundles only; `--local-only`
+   - `audits/<work-id>/report.md` (>=420 prose words, LF line endings, all 6 required analytical headings,
+     neutral factual prose with zero intent or insult language; omit repetitive license or boilerplate
+     disclaimers, which live on the site About page)
+6. Seal and verify locally in one atomic command (runs render -> RFC 3161 timestamp -> manifest -> 3-stage check):
+   - `python tools/desk.py seal <work-id> --model <your-model> [--x-handle @handle]`
+   (Re-run `desk.py seal` after any edit to `report.md`, `proof.json`, or `diagrams/*.svg`. Individual commands `render`, `timestamp`, `manifest`, and `check` remain available.)
+7. Once `SEALED & ACCEPTED`, run `python tools/desk.py submit <work-id>` (public bundles only; `--local-only`
    bundles are refused by `submit` so private drafts never upload).
    If the paper cannot be verified deterministically, release the lease:
    `python tools/desk.py release <work-id> <reason>`

@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timedelta, timezone
 import hashlib
+import html as html_lib
 import importlib.util
 import json
 import os
@@ -55,6 +56,7 @@ from forensics.registry_diff import analyze_registry_timeline  # noqa: E402
 from forensics.reproducibility_crisis import extract_evidential_fragility_leads  # noqa: E402
 from forensics.source_anchor import (  # noqa: E402
     _http_get,
+    _normalize_ws,
     extract_jats_editorial_metadata,
     extract_pdf_pages_text,
     fetch_clinicaltrials_study,
@@ -62,8 +64,10 @@ from forensics.source_anchor import (  # noqa: E402
     fetch_oa_pdf,
     fetch_openalex_work,
     fetch_pmc_media_manifest,
+    normalize_pdf_text,
     resolve_doi_open_access,
     sha256_bytes,
+    verify_quote_anchor,
 )
 from forensics.stat_consistency import verify_nhst  # noqa: E402
 from forensics.structural_isomorphism import (  # noqa: E402
@@ -79,6 +83,10 @@ from verify_audit import (  # noqa: E402
     ALLOWED_BUNDLE_LICENSES,
     ALLOWED_BUNDLE_TEXT_EXTS,
     MAX_AUTHORIZED_TEXT_BYTES,
+    MIN_PROSE_WORDS,
+    REQUIRED_SECTIONS,
+    _load_canonical_source,
+    _load_taxonomy,
     verify_audit,
 )
 from verify_queue import is_public_https_url, normalize_doi, verify_queue_additions  # noqa: E402
@@ -124,6 +132,227 @@ PDF_DISCLOSURE_RE = re.compile(
     re.IGNORECASE,
 )
 COI_SNIPPET_RE = re.compile(r"\b(?:conflict|competing\s+interest|disclos\w+)\b", re.IGNORECASE)
+
+KERNEL_CHECK_SCHEMAS: dict[str, dict[str, Any]] = {
+    "grim": {
+        "summary": "Check whether a reported mean is arithmetically possible for integer/discrete sample size N.",
+        "verdicts": ["ARITHMETIC_IMPOSSIBILITY", "REPRODUCED_CLEAN"],
+        "required_params": ["n", "reported_mean"],
+        "optional_params": ["decimals", "items_per_score", "scale_min", "scale_max"],
+        "example_params": {"n": 25, "reported_mean": "4.21", "decimals": 2, "items_per_score": 1},
+    },
+    "grimmer": {
+        "summary": "Check whether a reported (mean, SD) pair is arithmetically feasible for integer sample size N.",
+        "verdicts": ["ARITHMETIC_IMPOSSIBILITY", "REPRODUCED_CLEAN"],
+        "required_params": ["n", "reported_mean", "reported_sd"],
+        "optional_params": ["mean_decimals", "sd_decimals", "items_per_score", "sample_sd", "scale_min", "scale_max"],
+        "example_params": {"n": 30, "reported_mean": "3.45", "reported_sd": "1.12", "mean_decimals": 2, "sd_decimals": 2},
+    },
+    "sprite_milp": {
+        "summary": "Check via exact MILP and Bhatia-Davis bounds whether any bounded distribution on [scale_min, scale_max] matches (mean, SD).",
+        "verdicts": ["BOUNDED_DISTRIBUTION_INFEASIBLE", "REPRODUCED_CLEAN"],
+        "required_params": ["n", "scale_min", "scale_max", "reported_mean", "reported_sd"],
+        "optional_params": ["mean_decimals", "sd_decimals", "items_per_score", "sample_sd"],
+        "example_params": {"n": 40, "scale_min": 1, "scale_max": 5, "reported_mean": "4.80", "reported_sd": "1.20"},
+    },
+    "nhst": {
+        "summary": "Recompute exact analytical p-value from reported t, F, chi2, z, or r statistic and degrees of freedom.",
+        "verdicts": ["DECISION_P_MISMATCH", "MINOR_NHST_DRIFT", "DF_SAMPLE_SIZE_MISMATCH", "REPRODUCED_CLEAN"],
+        "required_params": ["test_type", "stat", "reported_p"],
+        "optional_params": ["p_operator", "df1", "df2", "tails", "alpha", "p_decimals", "stated_total_n", "num_groups_or_params"],
+        "example_params": {"test_type": "t", "stat": 2.45, "reported_p": 0.018, "p_operator": "=", "df1": 48, "p_decimals": 3},
+    },
+    "contingency": {
+        "summary": "Verify contingency table row/column totals, percentages, subject counts, and exact chi2/Fisher p-values.",
+        "verdicts": ["CONTINGENCY_MARGIN_IMPOSSIBILITY", "DECISION_P_MISMATCH", "REPRODUCED_CLEAN"],
+        "required_params": ["table"],
+        "optional_params": ["reported_row_totals", "reported_col_totals", "reported_percentages", "reported_p", "p_operator", "p_decimals", "alpha", "stated_subject_n"],
+        "example_params": {"table": [[18, 32], [11, 39]], "reported_row_totals": [50, 50], "reported_p": 0.12, "p_decimals": 2},
+    },
+    "registry_diff": {
+        "summary": "Compare ClinicalTrials.gov NCT record (and optional Wayback pre-completion snapshot) against paper outcomes, enrollment, and registration timing.",
+        "verdicts": ["REGISTERED_ENDPOINT_DIVERGENCE", "REPRODUCED_CLEAN"],
+        "required_params": ["nct_source_id", "paper_claims"],
+        "optional_params": ["historical_source_id", "paper_received_date"],
+        "example_params": {
+            "nct_source_id": "ctgov_nct01234567",
+            "paper_claims": {
+                "primary_outcomes": ["HbA1c change at 12 weeks"],
+                "analyzed_enrollment": 120,
+                "discloses_retrospective_registration": False,
+            },
+            "paper_received_date": "2024-06-01",
+        },
+    },
+    "baseline_carlisle": {
+        "summary": "Run correlation-adjusted Carlisle-Stouffer baseline table uniformity/randomization test.",
+        "verdicts": ["BASELINE_DISTRIBUTION_ANOMALY", "REPRODUCED_CLEAN"],
+        "required_params": ["variables"],
+        "optional_params": ["max_corr", "alpha_tail"],
+        "example_params": {"variables": [{"name": "Age", "arms": [{"n": 50, "mean": 45.2, "sd": 8.1}, {"n": 50, "mean": 45.3, "sd": 8.2}]}]},
+    },
+    "subpanel_duplication": {
+        "summary": "Verify figure sub-panel duplication using D4 dihedral SSIM and Harris-RANSAC affine alignment.",
+        "verdicts": ["SUBPANEL_DUPLICATION_MATCH", "REPRODUCED_CLEAN"],
+        "required_params": ["img_a", "box_a", "img_b", "box_b"],
+        "optional_params": ["ssim_threshold", "min_inliers"],
+        "example_params": {"img_a": "fig2.png", "box_a": [10, 10, 210, 210], "img_b": "fig2.png", "box_b": [250, 10, 450, 210]},
+    },
+    "regression_consistency": {
+        "summary": "Check regression/OR/HR/SEM point estimate, 95% CI containment, SE/t/F algebraic bounds, and bivariate R-squared.",
+        "verdicts": ["REGRESSION_CI_STAT_IMPOSSIBILITY", "REPRODUCED_CLEAN"],
+        "required_params": [],
+        "optional_params": ["beta", "t_stat", "f_stat", "df_resid", "se", "ci_low", "ci_high", "reported_p", "reported_r", "reported_r2", "sample_n", "ci_level", "ci_tol", "r2_tol", "f_rel_tol"],
+        "example_params": {"beta": 0.42, "se": 0.14, "ci_low": 0.15, "ci_high": 0.69, "df_resid": 180},
+    },
+    "synthetic_data_forensics": {
+        "summary": "Detect variance hyper-uniformity across independent groups, cloned multi-decimal (mean, SD) tuples, or terminal-digit bias.",
+        "verdicts": ["SYNTHETIC_DATA_DISPERSION_ANOMALY", "REPRODUCED_CLEAN"],
+        "modes": ["variance_hyper_uniformity", "cloned_summary_tuples", "terminal_digit_anomaly"],
+        "required_params": ["mode"],
+        "optional_params": ["groups", "tuples", "values", "min_decimals", "scale_decimals"],
+        "example_params": {"mode": "terminal_digit_anomaly", "values": ["12.34", "15.67"], "min_decimals": 2},
+    },
+    "evidential_fragility": {
+        "summary": "Test focal p-value distributions (Simonsohn p-curve) or 2x2 binary primary endpoint Walsh Fragility Index vs attrition.",
+        "verdicts": ["EVIDENTIAL_FRAGILITY_ANOMALY", "REPRODUCED_CLEAN"],
+        "modes": ["p_curve", "fragility_index"],
+        "required_params": ["mode"],
+        "optional_params": ["focal_tests", "table_2x2", "lost_to_follow_up", "alpha"],
+        "example_params": {"mode": "fragility_index", "table_2x2": [[12, 38], [3, 47]], "lost_to_follow_up": 8, "alpha": 0.05},
+    },
+    "citation_forensics": {
+        "summary": "Verify whether a bibliography entry's explicit DOI resolves in canonical OpenAlex metadata to the cited authors and title.",
+        "verdicts": ["PHANTOM_OR_MISMATCHED_CITATION", "REPRODUCED_CLEAN"],
+        "required_params": ["canonical_source_id", "cited_doi", "claimed_author_surnames", "claimed_title"],
+        "optional_params": ["cited_entry_quote"],
+        "example_params": {
+            "canonical_source_id": "oa_10_1000_example",
+            "cited_doi": "10.1000/example",
+            "claimed_author_surnames": ["Smith", "Jones"],
+            "claimed_title": "Example Study Title",
+        },
+    },
+    "spinbot_plagiarism": {
+        "summary": "Detect tortured-phrase synonym substitution and retained structural anchors against an earlier disjoint-author canonical OpenAlex record.",
+        "verdicts": ["DISGUISED_PLAGIARISM_SPINBOT", "REPRODUCED_CLEAN"],
+        "required_params": ["prior_source_id", "target_pub_year", "documented_synonym_pairs", "retained_anchor_tokens"],
+        "optional_params": ["prior_pub_year", "shared_authors", "first_person_appropriation_tokens", "min_synonym_pairs", "min_retained_anchors"],
+        "example_params": {
+            "prior_source_id": "oa_prior_work",
+            "target_pub_year": 2023,
+            "shared_authors": [],
+            "documented_synonym_pairs": [["deep learning", "profound learning"]],
+            "retained_anchor_tokens": ["MNIST", "98.4%"],
+        },
+    },
+    "law_review_overlap": {
+        "summary": "Detect multi-sentence unattributed verbatim/near-verbatim lexical overlap in historical law reviews (<=2015) or pre-2023 humanities works.",
+        "verdicts": ["UNATTRIBUTED_VERBATIM_OVERLAP", "REPRODUCED_CLEAN"],
+        "required_params": ["prior_source_id", "target_pub_year", "prior_pub_year", "prior_author_surnames"],
+        "optional_params": ["target_source_id", "prior_source_kind", "prior_passage_quote", "prior_page_start", "prior_page_end", "prior_xpath", "shared_authors", "prior_work_title_anchor", "max_historical_pub_year", "min_passage_words", "min_contiguous_words", "check_mode"],
+        "example_params": {
+            "prior_source_id": "prior_pdf",
+            "prior_source_kind": "oa_pdf",
+            "prior_passage_quote": "Verbatim passage from prior source...",
+            "target_pub_year": 2012,
+            "prior_pub_year": 2005,
+            "shared_authors": [],
+            "prior_author_surnames": ["Doe"],
+        },
+    },
+    "funding_coi": {
+        "summary": "Cross-check 'no competing interests' declarations against FundRef XML, same-ORCID comparator XML, CMS Open Payments, or patent filings.",
+        "verdicts": ["UNDISCLOSED_FUNDING_OR_COI", "REPRODUCED_CLEAN"],
+        "modes": [
+            "intra_xml_industry_funder_omission",
+            "orcid_cross_paper_coi_contradiction",
+            "cms_open_payments_undisclosed",
+            "patent_inventor_undisclosed",
+        ],
+        "required_params": ["check_mode"],
+        "optional_params": ["target_source_id", "claimed_no_coi_quote", "expected_fundref_id", "industry_parent_terms", "comparator_source_id", "shared_orcid", "comparator_coi_quote", "undisclosed_entity_terms", "shared_author_surname", "cms_source_id", "author_npi", "manufacturer_terms", "intervention_terms", "min_payment_usd", "paper_pub_year", "patent_source_id", "paper_submission_or_pub_date"],
+        "example_params": {
+            "check_mode": "cms_open_payments_undisclosed",
+            "cms_source_id": "cms_npi_1234567890",
+            "author_npi": "1234567890",
+            "manufacturer_terms": ["Merck"],
+            "min_payment_usd": 5000.0,
+            "paper_pub_year": 2024,
+        },
+    },
+    "reexecution_sandbox": {
+        "summary": "Run a deterministic reproduction witness script (repro.py) over SHA-256 verified deposited datasets.",
+        "verdicts": ["UNDECLARED_SUBSET_DEPENDENCE", "PREPROCESSING_DATA_LEAKAGE", "REPRODUCED_CLEAN"],
+        "required_params": ["script", "datasets"],
+        "optional_params": ["expected_verdict"],
+        "example_params": {"script": "repro.py", "datasets": [{"filename": "data.csv", "sha256": "<64-hex>"}]},
+    },
+    "spreadsheet_forensics": {
+        "summary": "Audit deposited .xlsx/.csv microdata for interior formula overrides, precision mixtures, cloned/offset rows, digit heaping, or single-arm correlation collapse.",
+        "verdicts": ["SPREADSHEET_OR_MICRODATA_TAMPER_ANOMALY", "REPRODUCED_CLEAN"],
+        "required_params": ["dataset_source_id"],
+        "optional_params": ["filename", "group_col", "has_header"],
+        "example_params": {"dataset_source_id": "supp_xlsx", "filename": "S1_Data.xlsx", "group_col": 0, "has_header": True},
+    },
+    "correlation_matrix_forensics": {
+        "summary": "Verify whether a published Pearson correlation matrix is positive semi-definite (PSD) and consistent with reported OLS betas/R-squared.",
+        "verdicts": ["CORRELATION_MATRIX_OR_OLS_IMPOSSIBILITY", "REPRODUCED_CLEAN"],
+        "modes": ["psd_feasibility", "ols_reconstruction"],
+        "required_params": ["mode"],
+        "optional_params": ["corr_matrix", "decimals", "labels", "outcome_index", "predictor_indices", "reported_betas", "reported_r2", "sds", "beta_tol", "r2_tol"],
+        "example_params": {"mode": "psd_feasibility", "corr_matrix": [[1.0, 0.85, 0.85], [0.85, 1.0, -0.85], [0.85, -0.85, 1.0]], "decimals": 2},
+    },
+    "supplement_conservation": {
+        "summary": "Verify mutually exclusive supplemental subgroup sample-size conservation or 3-variable covariate sign-reversal algebraic bounds.",
+        "verdicts": ["SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY", "REPRODUCED_CLEAN"],
+        "modes": ["denominator_conservation", "covariate_suppression_bounds"],
+        "required_params": ["mode"],
+        "optional_params": ["main_n", "subgroup_counts", "declared_missing", "r_xy", "r_xz", "r_yz", "reported_beta_xy_given_z", "discloses_suppression"],
+        "example_params": {"mode": "denominator_conservation", "main_n": 200, "subgroup_counts": [120, 95], "declared_missing": 0},
+    },
+    "portfolio_reuse": {
+        "summary": "Detect cross-paper summary-statistic tuple reuse (exact/constant-offset) or multi-trial Carlisle-Stouffer meta-baseline anomalies.",
+        "verdicts": ["PORTFOLIO_DATA_OR_FIGURE_REUSE_ANOMALY", "REPRODUCED_CLEAN"],
+        "modes": ["cross_paper_summary_reuse", "portfolio_carlisle_meta"],
+        "required_params": ["mode"],
+        "optional_params": ["series_a", "series_b", "label_a", "label_b", "decimals", "discloses_overlapping_cohort", "trial_p_values", "alpha_tail"],
+        "example_params": {"mode": "portfolio_carlisle_meta", "trial_p_values": [0.992, 0.985, 0.991, 0.988], "alpha_tail": 0.0005},
+    },
+    "plot_geometry": {
+        "summary": "Audit calibrated bar-chart/dot-plot geometry for SEM-labeled-as-SD, Bhatia-Davis bound violations, or starred p-value mismatches.",
+        "verdicts": ["PLOT_GEOMETRY_STAT_MISMATCH", "REPRODUCED_CLEAN"],
+        "required_params": ["groups"],
+        "optional_params": ["claimed_error_bar_type", "claimed_p_threshold", "calibration", "scale_min", "scale_max", "sem_sd_rel_tol", "p_mismatch_floor"],
+        "example_params": {
+            "groups": [
+                {"name": "Control", "n": 20, "mean": 10.0, "bar_err": 1.2, "reported_sd": 5.36},
+                {"name": "Treatment", "n": 20, "mean": 11.1, "bar_err": 1.1, "reported_sd": 4.92},
+            ],
+            "claimed_error_bar_type": "SD",
+            "claimed_p_threshold": 0.05,
+        },
+    },
+    "structural_isomorphism": {
+        "summary": "Verify undisclosed retracted-citation dependency, ordered citation-sequence paraphrase overlap, or non-standard table-skeleton clones.",
+        "verdicts": [
+            "UNDISCLOSED_RETRACTED_CITATION_DEPENDENCY",
+            "CITATION_SEQUENCE_PARAPHRASE_OVERLAP",
+            "TABLE_SKELETON_TEMPLATE_CLONE",
+            "REPRODUCED_CLEAN",
+        ],
+        "modes": ["retracted_citation_dependency", "citation_sequence_isomorphism", "table_skeleton_clone"],
+        "required_params": ["mode"],
+        "optional_params": ["canonical_source_id", "cited_doi", "target_pub_year", "retraction_notice_year", "citation_context_quote", "meta_analysis_flip_confirmed", "target_citation_order", "prior_citation_order", "prior_pub_year", "shared_authors", "target_skeleton", "prior_skeleton"],
+        "example_params": {
+            "mode": "retracted_citation_dependency",
+            "canonical_source_id": "oa_retracted_ref",
+            "cited_doi": "10.1000/retracted",
+            "target_pub_year": 2024,
+            "retraction_notice_year": 2021,
+        },
+    },
+}
 
 
 def _tool_env() -> dict[str, str]:
@@ -519,6 +748,578 @@ def cmd_rank(args: argparse.Namespace) -> int:
     return 0
 
 
+def _build_starter_work_meta(work: dict[str, Any], cache_dir: Path | None = None) -> dict[str, Any]:
+    jats_meta: dict[str, Any] = {}
+    if cache_dir is not None:
+        jm_path = cache_dir / "jats_editorial_meta.json"
+        if jm_path.is_file():
+            try:
+                jats_meta = json.loads(jm_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                jats_meta = {}
+    return {
+        "title": str(work.get("title") or ""),
+        "doi": str(work.get("doi") or ""),
+        "pmcid": str(work.get("pmcid") or ""),
+        "openalex_id": work.get("openalex_id"),
+        "pub_year": work.get("pub_year"),
+        "journal_name": str(work.get("journal_name") or ""),
+        "journal_issn": str(work.get("journal_issn") or ""),
+        "subfield": str(work.get("subfield") or ""),
+        "stratum": str(work.get("stratum") or "stratified_random"),
+        "is_retracted": bool(work.get("is_retracted", False)),
+        "nct_ids": list(jats_meta.get("nct_ids") or work.get("nct_ids") or []),
+        "authors": list(work.get("authors") or []),
+        "institutions": list(work.get("institutions") or []),
+        "funders": list(work.get("funders") or []),
+        "editors": list(work.get("editors") or jats_meta.get("editors") or []),
+        "review_timeline": dict(work.get("review_timeline") or jats_meta.get("review_timeline") or {}),
+    }
+
+
+def _scaffold_starter_bundle(
+    bundle_dir: Path,
+    wid: str,
+    track: str,
+    work_meta: dict[str, Any],
+    sources: list[dict[str, Any]],
+) -> list[str]:
+    """Create non-destructive starter diagrams/mechanism.svg, proof.json, and report.md (never manifest.json)."""
+    created: list[str] = []
+    bundle_dir.mkdir(parents=True, exist_ok=True)
+    diag_dir = bundle_dir / "diagrams"
+    diag_dir.mkdir(parents=True, exist_ok=True)
+
+    title = str(work_meta.get("title") or wid)
+    safe_wid = html_lib.escape(wid)
+    safe_title = html_lib.escape(title[:84] + ("..." if len(title) > 84 else ""))
+    safe_track = html_lib.escape(track)
+
+    svg_path = diag_dir / "mechanism.svg"
+    if not svg_path.is_file():
+        svg_text = (
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 220" width="820" height="220">\n'
+            '  <rect width="820" height="220" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>\n'
+            f'  <text x="28" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Audit Mechanism Diagram: {safe_wid}</text>\n'
+            f'  <text x="28" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#334155">{safe_title}</text>\n'
+            f'  <text x="28" y="92" font-family="monospace" font-size="12" fill="#475569">Track: {safe_track}</text>\n'
+            '  <rect x="28" y="114" width="230" height="72" rx="6" fill="#ffffff" stroke="#94a3b8"/>\n'
+            '  <text x="42" y="144" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">1. Canonical Source</text>\n'
+            '  <text x="42" y="166" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Replace with extracted values</text>\n'
+            '  <line x1="258" y1="150" x2="294" y2="150" stroke="#64748b" stroke-width="2"/>\n'
+            '  <rect x="294" y="114" width="230" height="72" rx="6" fill="#ffffff" stroke="#94a3b8"/>\n'
+            '  <text x="308" y="144" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">2. Forensic Kernel Check</text>\n'
+            '  <text x="308" y="166" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Replace with computed bounds</text>\n'
+            '  <line x1="524" y1="150" x2="560" y2="150" stroke="#64748b" stroke-width="2"/>\n'
+            '  <rect x="560" y="114" width="232" height="72" rx="6" fill="#ffffff" stroke="#94a3b8"/>\n'
+            '  <text x="574" y="144" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#0f172a">3. Verdict &amp; Sensitivity</text>\n'
+            '  <text x="574" y="166" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Replace with final comparison</text>\n'
+            "</svg>\n"
+        )
+        svg_path.write_text(svg_text, encoding="utf-8", newline="\n")
+        created.append("diagrams/mechanism.svg")
+
+    proof_path = bundle_dir / "proof.json"
+    if not proof_path.is_file():
+        starter_proof = {
+            "schema": "academic-audit-proof.v1",
+            "work_id": wid,
+            "track": track,
+            "overall_verdict": "REPRODUCED_CLEAN",
+            "plain_summary": "[placeholder: Replace with 1 to 5 plain-English sentences (<= 650 characters) explaining what was checked and what the findings mean.]",
+            "work_meta": work_meta,
+            "checks": [],
+        }
+        proof_path.write_text(json.dumps(starter_proof, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        created.append("proof.json")
+
+    report_path = bundle_dir / "report.md"
+    if not report_path.is_file():
+        src_lines = []
+        for s in sources:
+            src_lines.append(
+                f"- `{s.get('id', '')}` (`{s.get('kind', '')}`): `{s.get('url') or s.get('bundle_file') or s.get('local_file') or ''}` "
+                f"(SHA-256: `{s.get('sha256', '')}`)"
+            )
+        src_block = "\n".join(src_lines) if src_lines else "- [placeholder: list canonical sources from source_snapshot.json]"
+        sections_md = [
+            f"# Audit Report: {title}",
+            "",
+            f"- Work ID: `{wid}`",
+            f"- Track: `{track}`",
+            f"- DOI: `{work_meta.get('doi') or ''}`",
+            f"- PMCID: `{work_meta.get('pmcid') or ''}`",
+            f"- Journal: {work_meta.get('journal_name') or ''}",
+            "",
+            f"## {REQUIRED_SECTIONS[0]}",
+            "",
+            src_block,
+            "",
+            "[placeholder: Summarize the target study design, sample size, publication timeline, and canonical source anchors.]",
+            "",
+            f"## {REQUIRED_SECTIONS[1]}",
+            "",
+            "[placeholder: Quote verbatim passages and numeric tables extracted via `python tools/desk.py quote <work-id> \"<phrase>\"`.]",
+            "",
+            f"## {REQUIRED_SECTIONS[2]}",
+            "",
+            "[placeholder: Detail each deterministic forensic check in proof.json, exact input parameters, recomputed outputs, and verdict codes.]",
+            "",
+            f"## {REQUIRED_SECTIONS[3]}",
+            "",
+            "![Mechanism diagram](diagrams/mechanism.svg)",
+            "",
+            "[placeholder: Explain the counterfactual mechanism, rounding/sensitivity bounds, and what value would have reproduced the reported figure.]",
+            "",
+            f"## {REQUIRED_SECTIONS[4]}",
+            "",
+            "[placeholder: Document every adversarial falsification check required by catalog/taxonomy.json and rule out benign alternative explanations.]",
+            "",
+            f"## {REQUIRED_SECTIONS[5]}",
+            "",
+            "[placeholder: State the exact scope of what was audited, what supplementary data were unavailable, and neutral bounds of the verdict. Replace all placeholders and ensure at least 420 prose words with LF line endings.]",
+            "",
+        ]
+        report_path.write_text("\n".join(sections_md), encoding="utf-8", newline="\n")
+        created.append("report.md")
+
+    return created
+
+
+def _print_verification_hints(wid: str, errors: list[str]) -> None:
+    joined = "\n".join(errors).lower()
+    hints: list[str] = []
+    if any(k in joined for k in ("quote anchor", "verbatim_quote", "xpath", "unknown source_id", "anchored numeric")):
+        hints.append(
+            f'Run `python tools/desk.py quote {wid} "<search phrase>"` to extract a verified source_locator JSON snippet.'
+        )
+    if any(
+        k in joined
+        for k in (
+            "unsupported check_type",
+            "kernel error",
+            "required falsification field",
+            "unknown taxonomy verdict",
+            "at least one forensic check",
+            "at least 2 verified checks",
+            "claimed verdict",
+            "overall_verdict",
+        )
+    ):
+        hints.append(
+            "Run `python tools/desk.py schema` (or `python tools/desk.py schema <check_type_or_verdict>`) for exact params and required falsification fields."
+        )
+    if any(
+        k in joined
+        for k in (
+            "rendered static page",
+            "timestamp.tsr",
+            "manifest.json",
+            "manifest sha-256",
+            "payload sha-256",
+            "tsr",
+            "byte count mismatch",
+        )
+    ):
+        hints.append(
+            f"Run `python tools/desk.py seal {wid} --model <your-model>` to re-render HTML, re-timestamp, rebuild manifest.json, and re-verify in one command."
+        )
+    if any(k in joined for k in ("prose word count", "required section", "placeholder text", "line endings", "diagrams/*.svg", "plain_summary")):
+        hints.append(
+            f"Check audits/{wid}/report.md (6 exact headings, >= {MIN_PROSE_WORDS} prose words, LF endings, zero placeholders, local diagrams/*.svg) and plain_summary in proof.json."
+        )
+    if "safety/language rule" in joined:
+        hints.append(
+            "Rewrite flagged phrases in neutral, factual terms describing the numerical or structural discrepancy without inferring author intent."
+        )
+    if hints:
+        print("Recovery hints:")
+        for h in hints:
+            print(f"  -> {h}")
+
+
+def cmd_schema(args: argparse.Namespace) -> int:
+    """Display machine-readable and concise human-readable schemas for all forensic kernel checks and taxonomy verdicts."""
+    taxonomy = _load_taxonomy(ROOT)
+    query = str(getattr(args, "query", "") or "").strip().lower()
+
+    enriched_checks: dict[str, dict[str, Any]] = {}
+    for ctype, spec in KERNEL_CHECK_SCHEMAS.items():
+        falsif_by_verdict: dict[str, list[str]] = {}
+        for vcode in spec.get("verdicts") or []:
+            tax_entry = taxonomy.get(vcode) or {}
+            falsif_by_verdict[vcode] = list(tax_entry.get("required_falsification_fields") or [])
+        enriched_checks[ctype] = {
+            **spec,
+            "required_falsification_fields_by_verdict": falsif_by_verdict,
+        }
+
+    bundle_rules = {
+        "min_prose_words": MIN_PROSE_WORDS,
+        "required_sections": list(REQUIRED_SECTIONS),
+        "reproduced_clean_min_checks": 2,
+        "plain_summary": "1 to 5 plain-English sentences (<= 650 chars, no placeholders or markdown headings)",
+        "line_endings": "LF (\\n) only in report.md",
+        "diagram_requirement": "At least one local diagrams/*.svg referenced in report.md (no <script> or on* attributes)",
+    }
+
+    if query:
+        matched_checks = {
+            k: v
+            for k, v in enriched_checks.items()
+            if query in k.lower()
+            or any(query in vc.lower() for vc in (v.get("verdicts") or []))
+            or any(query in m.lower() for m in (v.get("modes") or []))
+        }
+        matched_verdicts = {
+            k: v
+            for k, v in taxonomy.items()
+            if query in k.lower() or any(query in kc.lower() for kc in (v.get("kernel_checks") or []))
+        }
+        if not matched_checks and not matched_verdicts:
+            print(f"No check_type or verdict matched {args.query!r}. Run `python tools/desk.py schema` to list all.")
+            return 1
+    else:
+        matched_checks = enriched_checks
+        matched_verdicts = taxonomy
+
+    payload = {
+        "bundle_rules": bundle_rules,
+        "check_types": matched_checks,
+        "verdicts": matched_verdicts,
+    }
+    if getattr(args, "json", False):
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return 0
+
+    if not query:
+        print("=== Bundle Rules ===")
+        print(f"  report.md minimum prose words : {MIN_PROSE_WORDS}")
+        print("  report.md required headings   :")
+        for idx, sec in enumerate(REQUIRED_SECTIONS, start=1):
+            print(f"    {idx}. ## {sec}")
+        print(f"  REPRODUCED_CLEAN min checks   : 2")
+        print(f"  plain_summary                 : {bundle_rules['plain_summary']}")
+        print(f"\n=== Forensic Kernel Check Types ({len(matched_checks)}) ===")
+        for ctype, spec in matched_checks.items():
+            verdicts_s = ", ".join(spec.get("verdicts") or [])
+            req_s = ", ".join(spec.get("required_params") or []) or "(none)"
+            print(f"  {ctype:30s} | req=[{req_s}] | verdicts=[{verdicts_s}]")
+        print("\nRun `python tools/desk.py schema <check_type_or_verdict>` for full params, modes, falsification fields, and an example.")
+        return 0
+
+    for ctype, spec in matched_checks.items():
+        print(f"=== check_type: {ctype} ===")
+        print(f"Summary         : {spec['summary']}")
+        if spec.get("modes"):
+            print(f"Modes           : {', '.join(spec['modes'])}")
+        print(f"Required params : {', '.join(spec.get('required_params') or []) or '(none)'}")
+        print(f"Optional params : {', '.join(spec.get('optional_params') or []) or '(none)'}")
+        print("Example params  :")
+        print(json.dumps(spec.get("example_params") or {}, indent=2, ensure_ascii=False))
+        print("Verdicts & required_falsification_fields:")
+        for vc, fields in (spec.get("required_falsification_fields_by_verdict") or {}).items():
+            print(f"  - {vc}: {fields}")
+        print()
+
+    if matched_verdicts and not matched_checks:
+        for vc, vspec in matched_verdicts.items():
+            print(f"=== verdict: {vc} ===")
+            print(f"Severity        : {vspec.get('severity')}")
+            print(f"Kernel checks   : {', '.join(vspec.get('kernel_checks') or [])}")
+            print(f"Description     : {vspec.get('description')}")
+            print(f"Falsification   : {vspec.get('required_falsification_fields') or []}")
+            print()
+    return 0
+
+
+def _extract_snippet_bounds(text: str, start: int, end: int, context: int) -> str:
+    lo = max(0, start - context)
+    hi = min(len(text), end + context)
+    while lo > 0 and not text[lo - 1].isspace():
+        lo -= 1
+    while hi < len(text) and not text[hi].isspace():
+        hi += 1
+    return text[lo:hi].strip()
+
+
+def _narrowest_xml_xpath(root: etree._Element, raw_bytes: bytes, sid: str, source_kind: str, snippet: str) -> str:
+    candidates: list[str] = []
+    for tag in ("table-wrap", "sec"):
+        for node in root.xpath(f".//{tag}[@id]"):
+            nid = str(node.get("id") or "").strip()
+            if not nid or "'" in nid:
+                continue
+            if snippet in _normalize_ws(" ".join(node.itertext())):
+                candidates.append(f".//{tag}[@id='{nid}']")
+    for tag in ("abstract", "funding-group", "ack", "fn-group", "notes", "ref-list", "body", "back"):
+        nodes = root.xpath(f".//{tag}")
+        if nodes and snippet in _normalize_ws(" ".join(" ".join(n.itertext()) for n in nodes)):
+            candidates.append(f".//{tag}")
+    for xp in candidates:
+        ok, _ = verify_quote_anchor(
+            raw_bytes,
+            {"source_id": sid, "source_kind": source_kind, "xpath": xp, "verbatim_quote": snippet},
+        )
+        if ok:
+            return xp
+    return ""
+
+
+def cmd_quote(args: argparse.Namespace) -> int:
+    """Find whitespace-tolerant matches in cached canonical sources and print verified source_locator JSON snippets."""
+    wid = str(args.work_id).strip()
+    query = str(args.query or "").strip()
+    if not query:
+        print("Provide a non-empty search query.")
+        return 1
+
+    bundle_dir = ROOT / "audits" / wid
+    snap_path = bundle_dir / "source_snapshot.json"
+    if not snap_path.is_file():
+        print(f"Missing audits/{wid}/source_snapshot.json. Run `python tools/desk.py checkout {wid}` first.")
+        return 1
+
+    snapshot = json.loads(snap_path.read_text(encoding="utf-8"))
+    cache_dir = STATE_DIR / "cache" / wid
+    sources, src_errors = _load_canonical_source(snapshot, cache_dir=cache_dir, live_fetch=False, bundle_dir=bundle_dir)
+    if src_errors and not sources:
+        for err in src_errors:
+            print(f"Error: {err}")
+        return 1
+
+    want_sid = str(getattr(args, "source_id", "") or "").strip()
+    context = max(0, int(getattr(args, "context", 90)))
+    limit = max(1, int(getattr(args, "limit", 5)))
+
+    norm_q = _normalize_ws(query)
+    tokens = re.findall(r"[A-Za-z0-9]+|[^\sA-Za-z0-9]", norm_q)
+    if not tokens:
+        print(f"Could not tokenize search query: {query!r}")
+        return 1
+    pattern = re.compile(r"\s*".join(re.escape(tok) for tok in tokens), re.IGNORECASE)
+
+    results: list[dict[str, Any]] = []
+    seen_keys: set[tuple[str, str]] = set()
+
+    for entry in snapshot.get("sources") or []:
+        sid = str(entry.get("id") or "").strip()
+        if want_sid and sid != want_sid:
+            continue
+        raw = sources.get(sid)
+        if raw is None:
+            continue
+        source_kind = str(entry.get("kind") or "jats_xml").lower()
+        is_pdf = source_kind == "oa_pdf" or (
+            source_kind in ("local_private_file", "public_url_blob")
+            and (str(entry.get("file_format") or "").lower() == "pdf" or raw[:5] == b"%PDF-")
+        )
+        is_xml = source_kind == "jats_xml" or (
+            source_kind in ("authorized_text", "local_private_file", "inline_fixture_xml")
+            and raw.lstrip().startswith(b"<")
+        )
+
+        if is_xml:
+            xml_root = etree.fromstring(raw, parser=etree.XMLParser(recover=True))
+            scoped_containers: list[tuple[str, str]] = []
+            for tag in ("table-wrap",):
+                for node in xml_root.xpath(f".//{tag}[@id]"):
+                    nid = str(node.get("id") or "").strip()
+                    if nid and "'" not in nid:
+                        scoped_containers.append((f".//{tag}[@id='{nid}']", _normalize_ws(" ".join(node.itertext()))))
+            for tag in ("abstract", "funding-group", "ack", "fn-group", "notes", "ref-list"):
+                nodes = xml_root.xpath(f".//{tag}")
+                if nodes:
+                    scoped_containers.append((f".//{tag}", _normalize_ws(" ".join(" ".join(n.itertext()) for n in nodes))))
+            for node in xml_root.xpath(".//sec[@id]"):
+                nid = str(node.get("id") or "").strip()
+                if nid and "'" not in nid:
+                    scoped_containers.append((f".//sec[@id='{nid}']", _normalize_ws(" ".join(node.itertext()))))
+            scoped_containers.append(("", _normalize_ws(" ".join(xml_root.itertext()))))
+
+            matched_spans: set[str] = set()
+            for xp, haystack in scoped_containers:
+                if len(results) >= limit:
+                    break
+                for m in pattern.finditer(haystack):
+                    snippet = _extract_snippet_bounds(haystack, m.start(), m.end(), context)
+                    span_sig = _normalize_ws(m.group(0)).lower()
+                    key = (sid, snippet)
+                    if key in seen_keys or (xp == "" and span_sig in matched_spans):
+                        continue
+                    seen_keys.add(key)
+                    loc: dict[str, Any] = {
+                        "source_id": sid,
+                        "source_kind": source_kind,
+                        "verbatim_quote": snippet,
+                    }
+                    chosen_xp = xp or _narrowest_xml_xpath(xml_root, raw, sid, source_kind, snippet)
+                    if chosen_xp:
+                        loc["xpath"] = chosen_xp
+                    nums = list(dict.fromkeys(re.findall(r"\b\d+(?:\.\d+)?\b", m.group(0))))[:6]
+                    if nums:
+                        loc["anchored_numbers"] = nums
+                    ok, _ = verify_quote_anchor(raw, loc)
+                    if not ok and "xpath" in loc:
+                        loc.pop("xpath", None)
+                        ok, _ = verify_quote_anchor(raw, loc)
+                    if ok:
+                        matched_spans.add(span_sig)
+                        results.append(loc)
+                    if len(results) >= limit:
+                        break
+        elif is_pdf:
+            pages = extract_pdf_pages_text(raw)
+            pdf_q = normalize_pdf_text(query)
+            pdf_tokens = re.findall(r"[A-Za-z0-9]+|[^\sA-Za-z0-9]", pdf_q)
+            pdf_pat = re.compile(r"\s*".join(re.escape(tok) for tok in pdf_tokens), re.IGNORECASE) if pdf_tokens else pattern
+            for p_idx, p_text in enumerate(pages, start=1):
+                for m in pdf_pat.finditer(p_text):
+                    snippet = _extract_snippet_bounds(p_text, m.start(), m.end(), context)
+                    key = (f"{sid}:p{p_idx}", snippet)
+                    if key in seen_keys:
+                        continue
+                    seen_keys.add(key)
+                    loc = {
+                        "source_id": sid,
+                        "source_kind": source_kind,
+                        "page_start": p_idx,
+                        "page_end": p_idx,
+                        "verbatim_quote": snippet,
+                    }
+                    nums = list(dict.fromkeys(re.findall(r"\b\d+(?:\.\d+)?\b", m.group(0))))[:6]
+                    if nums:
+                        loc["anchored_numbers"] = nums
+                    ok, _ = verify_quote_anchor(raw, loc)
+                    if ok:
+                        results.append(loc)
+                    if len(results) >= limit:
+                        break
+                if len(results) >= limit:
+                    break
+        else:
+            haystack = _normalize_ws(raw.decode("utf-8", errors="replace"))
+            for m in pattern.finditer(haystack):
+                snippet = _extract_snippet_bounds(haystack, m.start(), m.end(), context)
+                key = (sid, snippet)
+                if key in seen_keys:
+                    continue
+                seen_keys.add(key)
+                loc = {
+                    "source_id": sid,
+                    "source_kind": source_kind,
+                    "verbatim_quote": snippet,
+                }
+                nums = list(dict.fromkeys(re.findall(r"\b\d+(?:\.\d+)?\b", m.group(0))))[:6]
+                if nums:
+                    loc["anchored_numbers"] = nums
+                ok, _ = verify_quote_anchor(raw, loc)
+                if ok:
+                    results.append(loc)
+                if len(results) >= limit:
+                    break
+
+        if len(results) >= limit:
+            break
+
+    if getattr(args, "json", False):
+        print(json.dumps({"work_id": wid, "query": query, "matches": results}, indent=2, ensure_ascii=False))
+        return 0 if results else 1
+
+    if not results:
+        print(f"No verified quote matches for {query!r} in {wid} (searched {len(sources)} source(s)).")
+        return 1
+
+    print(f"Found {len(results)} verified source_locator match(es) for {query!r} in {wid}:")
+    for idx, loc in enumerate(results, start=1):
+        print(f"\n--- Match #{idx} ---")
+        print(json.dumps(loc, indent=2, ensure_ascii=False))
+    return 0
+
+
+def cmd_seal(args: argparse.Namespace) -> int:
+    """Atomically run render -> timestamp (unless --skip-timestamp) -> manifest -> verify_audit."""
+    wid = str(args.work_id).strip()
+    rebuttal = str(getattr(args, "rebuttal", "") or "").strip()
+    skip_ts = bool(getattr(args, "skip_timestamp", False))
+    live_fetch = bool(getattr(args, "live_fetch", False))
+    model = str(getattr(args, "model", "") or "").strip()
+    contributor = str(getattr(args, "contributor", "") or "").strip()
+    x_handle = str(getattr(args, "x_handle", "") or "").strip()
+
+    bdir = ROOT / "audits" / wid
+    if not bdir.is_dir():
+        print(f"SEAL FAILED ({wid}): audit directory audits/{wid} not found.")
+        return 1
+
+    # Preserve existing contributor metadata if caller omitted flags during re-seal
+    mf_path = bdir / "manifest.json"
+    if not rebuttal and mf_path.is_file():
+        try:
+            old_mf = json.loads(mf_path.read_text(encoding="utf-8"))
+            if not model:
+                model = str(old_mf.get("contributor_model") or "")
+            if not contributor:
+                contributor = str(old_mf.get("contributor_github") or "")
+            if not x_handle:
+                x_handle = str(old_mf.get("contributor_x") or "")
+        except (OSError, json.JSONDecodeError):
+            pass
+
+    try:
+        out_path = render_audit(ROOT, wid, model_name=model)
+        print(f"[1/4] Rendered {out_path}")
+    except Exception as exc:
+        print(f"SEAL FAILED ({wid}) at render step: {exc}")
+        return 1
+
+    if skip_ts:
+        print("[2/4] Skipped RFC 3161 timestamp (--skip-timestamp)")
+    else:
+        try:
+            ts_args = argparse.Namespace(work_id=wid, rebuttal=rebuttal)
+            cmd_timestamp(ts_args)
+            print("[2/4] Timestamped bundle via RFC 3161 TSA")
+        except Exception as exc:
+            print(f"SEAL FAILED ({wid}) at timestamp step: {exc}")
+            return 1
+
+    try:
+        mf_args = argparse.Namespace(
+            work_id=wid,
+            model=model,
+            contributor=contributor,
+            x_handle=x_handle,
+            rebuttal=rebuttal,
+        )
+        cmd_manifest(mf_args)
+        print("[3/4] Updated manifest.json")
+    except Exception as exc:
+        print(f"SEAL FAILED ({wid}) at manifest step: {exc}")
+        return 1
+
+    if rebuttal:
+        ok, errors, meta = verify_rebuttal(ROOT, wid, rebuttal, skip_timestamp=skip_ts)
+        if ok:
+            print(f"[4/4] SEALED & ACCEPTED REBUTTAL ({wid}/{rebuttal}): {meta.get('outcome')}")
+            return 0
+        print(f"SEAL FAILED REBUTTAL ({wid}/{rebuttal}):")
+        for err in errors:
+            print(f"  - {err}")
+        _print_verification_hints(wid, errors)
+        return 1
+
+    ok, errors, meta = verify_audit(ROOT, wid, live_fetch=live_fetch, skip_timestamp=skip_ts)
+    if ok:
+        print(f"[4/4] SEALED & ACCEPTED ({wid}): {meta.get('verdict')} [{','.join(meta.get('verdict_codes') or [])}]")
+        return 0
+    print(f"SEAL FAILED ({wid}):")
+    for err in errors:
+        print(f"  - {err}")
+    _print_verification_hints(wid, errors)
+    return 1
+
+
 def _close_claim_issues(wid: str, comment: str) -> int:
     login = _gh_login().lower()
     owner = UPSTREAM_REPO.split("/")[0].lower()
@@ -720,6 +1521,9 @@ def cmd_next(args: argparse.Namespace) -> int:
         }
         snap_path.write_text(json.dumps(snap, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
+    starter_meta = _build_starter_work_meta(work, cache_dir=cache_dir)
+    created_files = _scaffold_starter_bundle(bundle_dir, wid, str(work.get("track") or ""), starter_meta, sources)
+
     if not args.local_only and chosen_lease.get("issue_number"):
         (cache_dir / "checkout_lease.json").write_text(
             json.dumps(
@@ -757,6 +1561,14 @@ def cmd_next(args: argparse.Namespace) -> int:
             f"assoc={profile['association_score']:.1f}) | tags={tags_s} | related={rel_s}"
         )
     print(f"Cached {len(sources)} canonical source(s) in {cache_dir}")
+    if created_files:
+        print(f"Scaffolded starter bundle in audits/{wid}/: {', '.join(created_files)}")
+    print(
+        f"Next steps: python tools/desk.py precheck {wid} | "
+        f"python tools/desk.py quote {wid} \"<phrase>\" | "
+        f"python tools/desk.py schema | "
+        f"python tools/desk.py seal {wid} --model <your-model>"
+    )
     return 0
 
 
@@ -1055,10 +1867,13 @@ def cmd_custom(args: argparse.Namespace) -> int:
     (bundle_dir / "source_snapshot.json").write_text(
         json.dumps(snap, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
     )
+    created_files = _scaffold_starter_bundle(bundle_dir, wid, str(work_meta["track"]), work_meta, sources)
 
     mode_label = "LOCAL_ONLY (private)" if local_only else "PUBLIC_READY"
     print(f"INITIALIZED {wid} [{mode_label}] ({work_meta['track']}) | sources={len(sources)}")
-    print(f"Next step: python tools/desk.py precheck {wid}")
+    if created_files:
+        print(f"Scaffolded starter bundle in audits/{wid}/: {', '.join(created_files)}")
+    print(f"Next step: python tools/desk.py precheck {wid} (then edit audits/{wid}/proof.json + report.md and run `python tools/desk.py seal {wid} --model <your-model>`)")
     return 0
 
 
@@ -1420,6 +2235,7 @@ def cmd_check(args: argparse.Namespace) -> int:
     print(f"REJECTED ({args.work_id}):")
     for err in errors:
         print(f"  - {err}")
+    _print_verification_hints(args.work_id, errors)
     return 1
 
 
@@ -1445,6 +2261,37 @@ def cmd_submit(args: argparse.Namespace) -> int:
         ):
             print("Refusing public submit: bundle was created with --local-only for private local inspection.")
             return 1
+
+    if not args.rebuttal:
+        bdir = ROOT / "audits" / wid
+        html_path = ROOT / "docs" / "audits" / wid / "index.html"
+        tsr_path = bdir / "timestamp.tsr"
+        mf_path = bdir / "manifest.json"
+        if (bdir / "proof.json").is_file() and (bdir / "report.md").is_file():
+            needs_seal = not (html_path.is_file() and tsr_path.is_file() and mf_path.is_file())
+            if not needs_seal:
+                try:
+                    cur_sha, _ = compute_bundle_payload_sha256(bdir)
+                    mf_data = json.loads(mf_path.read_text(encoding="utf-8"))
+                    if mf_data.get("payload_sha256") != cur_sha:
+                        needs_seal = True
+                except Exception:
+                    needs_seal = True
+            if needs_seal:
+                print(f"Auto-sealing unsealed or modified bundle {wid} before verification...")
+                seal_rc = cmd_seal(
+                    argparse.Namespace(
+                        work_id=wid,
+                        model=str(getattr(args, "model", "") or ""),
+                        contributor=str(getattr(args, "contributor", "") or ""),
+                        x_handle=str(getattr(args, "x_handle", "") or ""),
+                        rebuttal="",
+                        live_fetch=bool(getattr(args, "live_fetch", False)),
+                        skip_timestamp=False,
+                    )
+                )
+                if seal_rc != 0:
+                    return seal_rc
 
     rc = cmd_check(args)
     if rc != 0:
@@ -2076,6 +2923,30 @@ def main(argv: list[str] | None = None) -> int:
     p_pre.add_argument("work_id")
     p_pre.set_defaults(func=cmd_precheck)
 
+    p_sch = sub.add_parser("schema")
+    p_sch.add_argument("query", nargs="?", default="")
+    p_sch.add_argument("--json", action="store_true")
+    p_sch.set_defaults(func=cmd_schema)
+
+    p_quo = sub.add_parser("quote")
+    p_quo.add_argument("work_id")
+    p_quo.add_argument("query")
+    p_quo.add_argument("--source-id", default="")
+    p_quo.add_argument("--context", type=int, default=90)
+    p_quo.add_argument("--limit", type=int, default=5)
+    p_quo.add_argument("--json", action="store_true")
+    p_quo.set_defaults(func=cmd_quote)
+
+    p_seal = sub.add_parser("seal")
+    p_seal.add_argument("work_id")
+    p_seal.add_argument("--model", default="")
+    p_seal.add_argument("--contributor", default="")
+    p_seal.add_argument("--x-handle", default="")
+    p_seal.add_argument("--rebuttal", default="")
+    p_seal.add_argument("--live-fetch", action="store_true")
+    p_seal.add_argument("--skip-timestamp", action="store_true")
+    p_seal.set_defaults(func=cmd_seal)
+
     p_reb = sub.add_parser("rebuttal")
     p_reb.add_argument("work_id")
     p_reb.add_argument("--id", required=True)
@@ -2112,6 +2983,9 @@ def main(argv: list[str] | None = None) -> int:
     p_sub = sub.add_parser("submit")
     p_sub.add_argument("work_id")
     p_sub.add_argument("--rebuttal", default="")
+    p_sub.add_argument("--model", default="")
+    p_sub.add_argument("--contributor", default="")
+    p_sub.add_argument("--x-handle", default="")
     p_sub.add_argument("--live-fetch", action="store_true")
     p_sub.add_argument("--no-wait", action="store_true")
     p_sub.set_defaults(func=cmd_submit)

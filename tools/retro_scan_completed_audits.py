@@ -105,7 +105,8 @@ def _load_completed_audits(root: Path) -> list[dict[str, Any]]:
             continue
         p_path = d / "proof.json"
         s_path = d / "source_snapshot.json"
-        if not p_path.is_file() or not s_path.is_file():
+        m_path = d / "manifest.json"
+        if not p_path.is_file() or not s_path.is_file() or not m_path.is_file():
             continue
         try:
             proof = json.loads(p_path.read_text(encoding="utf-8"))
