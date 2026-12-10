@@ -43,6 +43,10 @@ from checkout_leases import (  # noqa: E402
     fetch_active_checkouts,
     format_lease_conflict_message,
 )
+from forensics.citation_integrity import (  # noqa: E402
+    query_external_check_registries,
+    screen_reference_retractions,
+)
 from forensics.correlation_and_matrix import (  # noqa: E402
     extract_jats_correlation_matrices,
     verify_correlation_matrix_psd,
@@ -74,7 +78,10 @@ from forensics.structural_isomorphism import (  # noqa: E402
     extract_jats_reference_dois,
     extract_jats_table_skeletons,
 )
+from forensics.version_diff import resolve_work_versions  # noqa: E402
 from plain_summary import resolve_plain_summary  # noqa: E402
+from scope_metadata import get_verifier_git_commit, infer_examination_scope  # noqa: E402
+from sync_requests import sync_requests  # noqa: E402
 from priority_scorer import score_catalog_works, summarize_adaptive_priors  # noqa: E402
 from render_audit import PAGES_BASE_URL, render_audit  # noqa: E402
 from render_site import render_site  # noqa: E402
@@ -352,6 +359,36 @@ KERNEL_CHECK_SCHEMAS: dict[str, dict[str, Any]] = {
             "retraction_notice_year": 2021,
         },
     },
+    "citation_claim_integrity": {
+        "summary": "Verify substantive reliance on an undisclosed retracted reference or a direct citation-to-claim contradiction against a cited paper's canonical text.",
+        "verdicts": [
+            "CITATION_CLAIM_CONTRADICTION",
+            "UNDISCLOSED_RETRACTED_CITATION_DEPENDENCY",
+            "REPRODUCED_CLEAN",
+        ],
+        "modes": ["claim_contradiction", "retracted_source_substantive_reliance"],
+        "required_params": ["mode", "canonical_source_id", "cited_doi"],
+        "optional_params": ["cited_verbatim_quote", "contradiction_kind", "target_claimed_n", "cited_actual_n", "target_pub_year", "retraction_notice_year", "cited_entry_quote", "meta_analysis_flip_confirmed"],
+        "example_params": {
+            "mode": "claim_contradiction",
+            "canonical_source_id": "oa_cited_work",
+            "cited_doi": "10.1000/cited",
+            "contradiction_kind": "significance_reversal",
+            "cited_verbatim_quote": "There was no statistically significant difference between treatment and placebo (p = 0.48).",
+        },
+    },
+    "version_diff": {
+        "summary": "Compare anchored preprint and published journal versions of the same study for undisclosed primary-outcome switches, sample-size/arm drops, or significance flips.",
+        "verdicts": ["UNDISCLOSED_PREPRINT_PUBLICATION_DRIFT", "REPRODUCED_CLEAN"],
+        "required_params": ["preprint_source_id", "published_source_id", "preprint_claims", "published_claims"],
+        "optional_params": ["preprint_locator", "preprint_quote", "published_quote"],
+        "example_params": {
+            "preprint_source_id": "preprint_pdf",
+            "published_source_id": "published_xml",
+            "preprint_claims": {"primary_outcomes": ["All-cause mortality at 30 days"], "sample_n": 240, "focal_p": 0.14},
+            "published_claims": {"primary_outcomes": ["Self-reported fatigue score"], "sample_n": 170, "focal_p": 0.032, "discloses_version_change": False},
+        },
+    },
 }
 
 
@@ -525,6 +562,11 @@ def cmd_setup(args: argparse.Namespace) -> int:
 
 
 def cmd_sync(args: argparse.Namespace) -> int:
+    if not os.environ.get("ACADEMIC_AUDIT_OFFLINE"):
+        try:
+            sync_requests(ROOT, local_cache=True, timeout=4)
+        except Exception:
+            pass
     fetch_res = _run(["git", "fetch", UPSTREAM_GIT_URL, "main"], check=False)
     if fetch_res.returncode != 0:
         print("Local-only repo or upstream remote unreachable; skipped git sync.")
@@ -1831,6 +1873,28 @@ def cmd_custom(args: argparse.Namespace) -> int:
         )
         return 1
 
+    version_links: dict[str, Any] = {}
+    if doi and not os.environ.get("ACADEMIC_AUDIT_OFFLINE"):
+        try:
+            first_surname = ""
+            if resolved_meta.get("authors"):
+                dn = str((resolved_meta["authors"][0] or {}).get("name") or "").strip()
+                first_surname = dn.split()[-1] if dn else ""
+            version_links = resolve_work_versions(
+                doi=doi,
+                pmcid=pmcid,
+                title=title,
+                first_author_surname=first_surname,
+                timeout=6,
+            )
+            if version_links.get("has_newer_published_version"):
+                print(
+                    f"WARNING: Target is a preprint with a newer published journal version "
+                    f"({version_links.get('published_doi')}). Audit the published DOI or compare both versions via version_diff."
+                )
+        except Exception:
+            version_links = {}
+
     work_meta = {
         "id": wid,
         "track": str(args.track or "psych-behavior"),
@@ -1848,6 +1912,7 @@ def cmd_custom(args: argparse.Namespace) -> int:
         "funders": resolved_meta.get("funders") or [],
         "editors": jats_meta.get("editors") or [],
         "review_timeline": jats_meta.get("review_timeline") or {},
+        "version_links": version_links,
         "rights_basis": str(args.rights_basis or ("author_own_work" if file_arg else "open_access")),
         "rights_license": str(args.rights_license or ("private-local-only" if local_only else "open-access")),
         "local_only": local_only,
@@ -2087,6 +2152,44 @@ def cmd_precheck(args: argparse.Namespace) -> int:
         "figure_blobs_found": fig_blob_count,
     }
 
+    target_work: dict[str, Any] = {}
+    try:
+        target_work = _work_by_id(wid)
+    except KeyError:
+        target_work = {}
+    target_doi = str(target_work.get("doi") or "").strip()
+    target_pmid = str(target_work.get("pmid") or "").strip()
+    citation_integrity_leads: dict[str, Any] = {"references_checked": 0, "retracted_references": []}
+    external_registry_checks: dict[str, Any] = {}
+    version_links_pre: dict[str, Any] = {}
+    if not os.environ.get("ACADEMIC_AUDIT_OFFLINE"):
+        if ref_dois:
+            citation_integrity_leads = screen_reference_retractions(ref_dois, jats_xml_bytes=raw, timeout=8)
+        if target_doi or target_pmid or ref_dois:
+            external_registry_checks = query_external_check_registries(
+                target_doi=target_doi,
+                target_pmid=target_pmid,
+                ref_dois=ref_dois,
+                timeout=6,
+            )
+        if target_doi:
+            first_sn = ""
+            if target_work.get("authors"):
+                dn = str((target_work["authors"][0] or {}).get("name") or "").strip()
+                first_sn = dn.split()[-1] if dn else ""
+            version_links_pre = resolve_work_versions(
+                doi=target_doi,
+                pmcid=str(target_work.get("pmcid") or ""),
+                title=str(target_work.get("title") or ""),
+                first_author_surname=first_sn,
+                timeout=6,
+            )
+            if version_links_pre.get("has_newer_published_version"):
+                print(
+                    f"WARNING: {wid} is a preprint with a newer published journal version "
+                    f"({version_links_pre.get('published_doi')}). Audit the published DOI or run version_diff."
+                )
+
     leads = {
         "work_id": wid,
         "editorial_metadata": jats_meta,
@@ -2099,16 +2202,22 @@ def cmd_precheck(args: argparse.Namespace) -> int:
         "fabrication_leads": fab_leads,
         "fragility_leads": frag_leads,
         "concealment_leads": concealment_leads,
+        "citation_integrity_leads": citation_integrity_leads,
+        "external_registry_checks": external_registry_checks,
+        "version_links": version_links_pre,
     }
     out_path = cache_dir / "precheck_leads.json"
     out_path.write_text(json.dumps(leads, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    ext_hits = len(external_registry_checks.get("evidence_guide_target_checks") or [])
+    ret_refs = len(citation_integrity_leads.get("retracted_references") or [])
     print(
         f"Precheck {wid}: tables={jats_meta['table_count']}, figures={jats_meta['figure_count']}, "
         f"editors={len(jats_meta['editors'])}, ncts={len(jats_meta['nct_ids'])}, "
         f"spinbot_tells={len(spinbot_tells_found)}, funding_groups={len(funding_groups)}, "
         f"nhst_scanned={len(nhst_leads)}, nhst_flagged={len(leads['nhst_flagged'])}, "
         f"fab_flagged={fab_leads['total_flagged']}, frag_flagged={frag_leads['total_flagged']}, "
-        f"corr_non_psd={len(corr_flagged)}, supplements={supp_count}"
+        f"corr_non_psd={len(corr_flagged)}, supplements={supp_count}, "
+        f"retracted_refs={ret_refs}, external_checks={ext_hits}"
     )
     print(f"Saved leads to {out_path}")
     return 0
@@ -2196,6 +2305,8 @@ def cmd_manifest(args: argparse.Namespace) -> int:
         except (OSError, json.JSONDecodeError):
             existing_mf = {}
     plain_summary = resolve_plain_summary(proof, existing_mf)
+    exam_scope = infer_examination_scope(proof, snap)
+    verifier_commit = get_verifier_git_commit(ROOT) or str(existing_mf.get("verifier_git_commit") or "")
     mf = {
         "schema": "academic-audit-manifest.v1",
         "work_id": args.work_id,
@@ -2204,6 +2315,8 @@ def cmd_manifest(args: argparse.Namespace) -> int:
         "overall_verdict": proof.get("overall_verdict"),
         "verdict_codes": sorted({str(c.get("claimed_verdict") or "") for c in (proof.get("checks") or []) if c.get("claimed_verdict")}),
         "plain_summary": plain_summary,
+        "examination_scope": exam_scope,
+        "verifier_git_commit": verifier_commit,
         "contributor_model": args.model or "",
         "contributor_github": contrib_gh,
         "contributor_x": contrib_x,

@@ -24,6 +24,7 @@ from forensics.baseline_and_figures import (  # noqa: E402
     verify_baseline_table_carlisle,
     verify_subpanel_duplication,
 )
+from forensics.citation_integrity import verify_citation_claim_integrity  # noqa: E402
 from forensics.correlation_and_matrix import verify_correlation_matrix_and_regression  # noqa: E402
 from forensics.fabrication_indicators import (  # noqa: E402
     verify_citation_forensics,
@@ -59,8 +60,10 @@ from forensics.stat_consistency import (  # noqa: E402
 )
 from forensics.structural_isomorphism import verify_structural_isomorphism  # noqa: E402
 from forensics.supplement_conservation import verify_supplement_conservation  # noqa: E402
+from forensics.version_diff import verify_preprint_publication_drift  # noqa: E402
 from plain_summary import validate_plain_summary  # noqa: E402
 from safety_and_redact import scan_directory  # noqa: E402
+from scope_metadata import GIT_SHA40_RE, validate_examination_scope  # noqa: E402
 from timestamp_proof import compute_bundle_payload_sha256, sha256_file, verify_tsr  # noqa: E402
 
 REQUIRED_SECTIONS: tuple[str, ...] = (
@@ -461,6 +464,75 @@ def _run_kernel_check(
                 claimed_title=str(params.get("claimed_title") or ""),
                 canonical_openalex_obj=canon_obj,
             )
+        elif ctype == "citation_claim_integrity":
+            canon_sid = str(params.get("canonical_source_id") or "")
+            if canon_sid not in sources:
+                return {}, errors + [f"Gate A: citation_claim_integrity missing canonical_source_id {canon_sid!r} in sources"]
+            raw_canon = sources[canon_sid]
+            if raw_canon.lstrip().startswith(b"{"):
+                canon_obj = json.loads(raw_canon.decode("utf-8"))
+            elif raw_canon.lstrip().startswith(b"<"):
+                c_root = etree.fromstring(raw_canon, parser=etree.XMLParser(recover=True))
+                canon_obj = {
+                    "doi": str(params.get("cited_doi") or ""),
+                    "full_text": " ".join(c_root.itertext()),
+                    "is_retracted": bool(params.get("canonical_is_retracted", False)),
+                }
+            else:
+                canon_obj = {
+                    "doi": str(params.get("cited_doi") or ""),
+                    "full_text": raw_canon.decode("utf-8", errors="replace"),
+                    "is_retracted": bool(params.get("canonical_is_retracted", False)),
+                }
+            res = verify_citation_claim_integrity(
+                mode=str(params.get("mode") or "claim_contradiction"),
+                target_citation_quote=str((locator or {}).get("verbatim_quote") or params.get("target_citation_quote") or ""),
+                cited_doi=str(params.get("cited_doi") or ""),
+                canonical_cited_obj=canon_obj,
+                cited_verbatim_quote=str(params.get("cited_verbatim_quote") or ""),
+                contradiction_kind=str(params.get("contradiction_kind") or "significance_reversal"),
+                target_claimed_n=params.get("target_claimed_n"),
+                cited_actual_n=params.get("cited_actual_n"),
+                target_pub_year=int(params.get("target_pub_year") or 0),
+                retraction_notice_year=params.get("retraction_notice_year"),
+                cited_entry_quote=str(params.get("cited_entry_quote") or ""),
+                meta_analysis_flip_confirmed=bool(params.get("meta_analysis_flip_confirmed", False)),
+            )
+        elif ctype == "version_diff":
+            pre_sid = str(params.get("preprint_source_id") or "")
+            pub_sid = str(params.get("published_source_id") or (locator or {}).get("source_id") or "")
+            if pre_sid not in sources:
+                return {}, errors + [f"Gate A: version_diff missing preprint_source_id {pre_sid!r} in sources"]
+            if pub_sid not in sources:
+                return {}, errors + [f"Gate A: version_diff missing published_source_id {pub_sid!r} in sources"]
+            pre_loc = params.get("preprint_locator")
+            pre_quote = ""
+            if isinstance(pre_loc, dict):
+                ok_pre, msg_pre = verify_quote_anchor(sources[pre_sid], pre_loc)
+                if not ok_pre:
+                    errors.append(f"Gate A: preprint quote anchor failed for check {check.get('id')}: {msg_pre}")
+                pre_quote = str(pre_loc.get("verbatim_quote") or "")
+            elif len(anchored_quotes) >= 2:
+                pre_quote = anchored_quotes[1]
+            else:
+                pre_quote = str(params.get("preprint_quote") or "")
+            pub_quote = str((locator or {}).get("verbatim_quote") or params.get("published_quote") or "")
+            raw_pub = sources[pub_sid]
+            if raw_pub.lstrip().startswith(b"<"):
+                p_root = etree.fromstring(raw_pub, parser=etree.XMLParser(recover=True))
+                pub_full_text = " ".join(p_root.itertext())
+            elif raw_pub[:5] == b"%PDF-":
+                from forensics.source_anchor import extract_pdf_pages_text  # noqa: E402
+                pub_full_text = " ".join(extract_pdf_pages_text(raw_pub))
+            else:
+                pub_full_text = raw_pub.decode("utf-8", errors="replace")
+            res = verify_preprint_publication_drift(
+                preprint_claims=params.get("preprint_claims") or {},
+                published_claims=params.get("published_claims") or {},
+                preprint_quote=pre_quote,
+                published_quote=pub_quote,
+                published_full_text=pub_full_text,
+            )
         elif ctype == "spinbot_plagiarism":
             prior_sid = str(params.get("prior_source_id") or "")
             if prior_sid not in sources:
@@ -709,6 +781,17 @@ def _run_gate_b(root: Path, bundle_dir: Path) -> tuple[bool, list[str]]:
         for p_err in validate_plain_summary(str(proof.get("plain_summary") or "")):
             errors.append(f"Gate B: {p_err}")
 
+    if "examination_scope" in proof:
+        snap_b: dict[str, Any] = {}
+        snap_b_path = bundle_dir / "source_snapshot.json"
+        if snap_b_path.is_file():
+            try:
+                snap_b = json.loads(snap_b_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                snap_b = {}
+        for s_err in validate_examination_scope(proof.get("examination_scope"), proof, snap_b):
+            errors.append(f"Gate B: {s_err}")
+
     for chk in proof.get("checks") or []:
         vcode = str(chk.get("claimed_verdict") or "")
         tax_entry = taxonomy.get(vcode)
@@ -836,13 +919,29 @@ def _run_gate_c(
         if "plain_summary" in mf:
             for p_err in validate_plain_summary(str(mf.get("plain_summary") or "")):
                 errors.append(f"Gate C: manifest.json {p_err}")
+        if "verifier_git_commit" in mf and str(mf.get("verifier_git_commit") or "").strip():
+            v_sha = str(mf.get("verifier_git_commit") or "").strip()
+            if not GIT_SHA40_RE.fullmatch(v_sha):
+                errors.append(f"Gate C: manifest.json verifier_git_commit must be a 40-char lowercase hex SHA, got {v_sha!r}")
         proof_has_summary = False
+        proof_obj_c: dict[str, Any] = {}
         proof_path = bundle_dir / "proof.json"
         if proof_path.is_file():
             try:
-                proof_has_summary = bool(str(json.loads(proof_path.read_text(encoding="utf-8")).get("plain_summary") or "").strip())
+                proof_obj_c = json.loads(proof_path.read_text(encoding="utf-8"))
+                proof_has_summary = bool(str(proof_obj_c.get("plain_summary") or "").strip())
             except (OSError, json.JSONDecodeError):
                 proof_has_summary = False
+        if "examination_scope" in mf:
+            snap_c: dict[str, Any] = {}
+            snap_c_path = bundle_dir / "source_snapshot.json"
+            if snap_c_path.is_file():
+                try:
+                    snap_c = json.loads(snap_c_path.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError):
+                    snap_c = {}
+            for s_err in validate_examination_scope(mf.get("examination_scope"), proof_obj_c, snap_c):
+                errors.append(f"Gate C: manifest.json {s_err}")
         if (proof_has_summary or bool(str(mf.get("plain_summary") or "").strip())) and htext and 'class="plain-summary' not in htext:
             errors.append("Gate C: rendered HTML missing plain-summary block")
         files_map = mf.get("files") or {}

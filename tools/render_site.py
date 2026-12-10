@@ -43,6 +43,8 @@ VERDICT_CODE_LABELS: dict[str, str] = {
     "PORTFOLIO_DATA_OR_FIGURE_REUSE_ANOMALY": "cross-paper summary reuse, portfolio Carlisle anomaly, or figure reuse",
     "PLOT_GEOMETRY_STAT_MISMATCH": "calibrated plot dot count, SD/SEM bar geometry, or starred p-value mismatch",
     "UNDISCLOSED_RETRACTED_CITATION_DEPENDENCY": "bibliography cites a pre-publication retracted work without disclosure",
+    "CITATION_CLAIM_CONTRADICTION": "in-text citation contradicts cited work's canonical results",
+    "UNDISCLOSED_PREPRINT_PUBLICATION_DRIFT": "undisclosed outcome, sample, or significance shift from preprint to journal",
     "CITATION_SEQUENCE_PARAPHRASE_OVERLAP": "ordered citation-sequence isomorphism with an earlier uncited work",
     "TABLE_SKELETON_TEMPLATE_CLONE": "non-standard table skeleton and cell-ratio match across disjoint cohorts",
     "DUPLICATE_IMAGE_REGION_DETECTED": "duplicated image region detected",
@@ -71,6 +73,7 @@ VERDICT_CODE_FAMILY: dict[str, str] = {
     "SAMPLE_SIZE_ARITHMETIC_MISMATCH": "statistical",
     "SUMMARY_EFFECT_REPRODUCTION_MISMATCH": "statistical",
     "REGISTERED_ENDPOINT_DIVERGENCE": "design",
+    "UNDISCLOSED_PREPRINT_PUBLICATION_DRIFT": "design",
     "EVIDENTIAL_FRAGILITY_ANOMALY": "design",
     "UNDECLARED_SUBSET_DEPENDENCE": "design",
     "PREPROCESSING_DATA_LEAKAGE": "design",
@@ -87,6 +90,7 @@ VERDICT_CODE_FAMILY: dict[str, str] = {
     "UNATTRIBUTED_VERBATIM_OVERLAP": "attribution",
     "PHANTOM_OR_MISMATCHED_CITATION": "attribution",
     "UNDISCLOSED_RETRACTED_CITATION_DEPENDENCY": "attribution",
+    "CITATION_CLAIM_CONTRADICTION": "attribution",
     "CITATION_SEQUENCE_PARAPHRASE_OVERLAP": "attribution",
     "TABLE_SKELETON_TEMPLATE_CLONE": "attribution",
 }
@@ -102,6 +106,7 @@ VERDICT_FILTER_LABELS: dict[str, str] = {
     "SAMPLE_SIZE_ARITHMETIC_MISMATCH": "Sample-size internal arithmetic mismatch",
     "SUMMARY_EFFECT_REPRODUCTION_MISMATCH": "Meta-analysis pooled effect mismatch",
     "REGISTERED_ENDPOINT_DIVERGENCE": "Trial registry or timeline divergence",
+    "UNDISCLOSED_PREPRINT_PUBLICATION_DRIFT": "Preprint-to-published outcome or significance shift",
     "UNDISCLOSED_FUNDING_OR_COI": "Undisclosed funding or conflict of interest",
     "SYNTHETIC_DATA_DISPERSION_ANOMALY": "Cloned summary tuples or dispersion anomaly",
     "EVIDENTIAL_FRAGILITY_ANOMALY": "Evidential fragility or p-curve anomaly",
@@ -120,6 +125,7 @@ VERDICT_FILTER_LABELS: dict[str, str] = {
     "PORTFOLIO_DATA_OR_FIGURE_REUSE_ANOMALY": "Cross-paper data or figure reuse",
     "PLOT_GEOMETRY_STAT_MISMATCH": "Plot geometry or SD/SEM mismatch",
     "UNDISCLOSED_RETRACTED_CITATION_DEPENDENCY": "Undisclosed retracted citation dependency",
+    "CITATION_CLAIM_CONTRADICTION": "Citation-to-claim contradiction",
     "CITATION_SEQUENCE_PARAPHRASE_OVERLAP": "Citation-sequence paraphrase overlap",
     "TABLE_SKELETON_TEMPLATE_CLONE": "Table-skeleton template clone",
 }
@@ -132,6 +138,8 @@ from network_graph import build_network_graph, extract_network_hub_rows  # noqa:
 from plain_summary import resolve_plain_summary  # noqa: E402
 from priority_scorer import score_catalog_works, summarize_adaptive_priors  # noqa: E402
 from render_social_cards import render_audit_social_card, render_site_social_cards  # noqa: E402
+from scope_metadata import infer_examination_scope  # noqa: E402
+from syndicate_checks import build_evidence_guide_records  # noqa: E402
 
 
 def wilson_ci(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
@@ -163,21 +171,55 @@ def load_published_audits(root: Path) -> list[dict[str, Any]]:
             continue
 
         rebuttals: list[dict[str, Any]] = []
+        rebuttal_events: list[dict[str, Any]] = []
         reb_dir = d / "rebuttals"
         if reb_dir.is_dir():
             for rd in sorted(reb_dir.iterdir()):
                 rj = rd / "rebuttal.json"
+                rmf = rd / "manifest.json"
                 if rd.is_dir() and rj.is_file():
                     try:
-                        rebuttals.append(json.loads(rj.read_text(encoding="utf-8")))
+                        rdata = json.loads(rj.read_text(encoding="utf-8"))
+                        rebuttals.append(rdata)
+                        rmf_data: dict[str, Any] = {}
+                        if rmf.is_file():
+                            try:
+                                rmf_data = json.loads(rmf.read_text(encoding="utf-8"))
+                            except (OSError, json.JSONDecodeError):
+                                rmf_data = {}
+                        rebuttal_events.append(
+                            {
+                                "rebuttal_id": rd.name,
+                                "claimed_outcome": str(rdata.get("claimed_outcome") or ""),
+                                "occurred_at_utc": str(
+                                    rmf_data.get("published_at_utc")
+                                    or rdata.get("submitted_at_utc")
+                                    or manifest.get("published_at_utc")
+                                    or ""
+                                ),
+                            }
+                        )
                     except (OSError, json.JSONDecodeError):
                         continue
+
+        snap_path = d / "source_snapshot.json"
+        snapshot: dict[str, Any] = {}
+        if snap_path.is_file():
+            try:
+                snapshot = json.loads(snap_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                snapshot = {}
 
         superseded = any(r.get("claimed_outcome") == "AUDIT_SUPERSEDED_BY_COUNTERPROOF" for r in rebuttals)
         verdict = str(proof.get("overall_verdict") or manifest.get("overall_verdict") or "")
         effective_verdict = "REPRODUCED_CLEAN" if superseded else verdict
         work_meta = proof.get("work_meta") or manifest.get("work_meta") or {}
         codes = sorted({str(c.get("claimed_verdict") or "") for c in (proof.get("checks") or []) if c.get("claimed_verdict")})
+        exam_scope = (
+            manifest.get("examination_scope")
+            if isinstance(manifest.get("examination_scope"), dict)
+            else infer_examination_scope(proof, snapshot)
+        )
 
         records.append(
             {
@@ -188,14 +230,22 @@ def load_published_audits(root: Path) -> list[dict[str, Any]]:
                 "effective_verdict": effective_verdict,
                 "superseded_by_rebuttal": superseded,
                 "rebuttal_count": len(rebuttals),
+                "rebuttal_events": rebuttal_events,
                 "verdict_codes": codes,
                 "plain_summary": resolve_plain_summary(proof, manifest),
+                "examination_scope": exam_scope,
+                "verifier_git_commit": str(manifest.get("verifier_git_commit") or ""),
+                "payload_sha256": str(manifest.get("payload_sha256") or ""),
                 "published_at_utc": str(manifest.get("published_at_utc") or ""),
                 "contributor_github": str(manifest.get("contributor_github") or ""),
                 "contributor_x": str(manifest.get("contributor_x") or ""),
                 "contributor_model": str(manifest.get("contributor_model") or ""),
                 "doi": str(work_meta.get("doi") or ""),
                 "pmcid": str(work_meta.get("pmcid") or ""),
+                "pmid": str(work_meta.get("pmid") or ""),
+                "arxiv_id": str(work_meta.get("arxiv_id") or ""),
+                "openalex_id": str(work_meta.get("openalex_id") or ""),
+                "version_links": work_meta.get("version_links") if isinstance(work_meta.get("version_links"), dict) else {},
                 "title": str(work_meta.get("title") or d.name),
                 "pub_year": work_meta.get("pub_year"),
                 "journal_name": str(work_meta.get("journal_name") or "Unknown journal"),
@@ -506,6 +556,32 @@ th, td {{ border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule
 th {{ font: 700 11.5px/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); border-bottom: 1px solid var(--ink); }}
 code {{ font: 12.5px var(--mono); background: transparent; padding: 0; }}
 .note {{ background: var(--paper-tint); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 11px 14px; font-size: 14px; margin: 12px 0; }}
+.universal-lookup {{ margin: 0 0 18px; padding: 12px 16px; background: var(--paper-tint); border: 1px solid var(--rule); }}
+.lookup-bar {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }}
+.lookup-bar input[type="search"] {{ flex: 1 1 320px; min-width: 220px; padding: 9px 11px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 13.5px/1.3 var(--mono); }}
+.lookup-hint {{ margin: 6px 0 0; font: 12px/1.4 var(--mono); color: var(--muted); }}
+.lookup-result {{ margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); }}
+.lookup-card {{ background: var(--paper); border: 1px solid var(--rule); padding: 14px 16px; }}
+.lookup-card-head {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }}
+.lookup-badge {{ display: inline-block; font: 700 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 7px; border: 1px solid currentColor; }}
+.lookup-badge.is-finding {{ color: var(--crimson); background: #fdf3f2; }}
+.lookup-badge.is-clean {{ color: var(--forest); background: #f0f8f3; }}
+.lookup-badge.is-queued {{ color: var(--amber); background: #fffbeb; }}
+.lookup-badge.is-ext {{ color: var(--link); background: #f0f5fb; }}
+.lookup-title {{ font: 700 16px/1.3 var(--serif); margin: 4px 0; color: var(--ink); }}
+.lookup-meta {{ font: 12px/1.45 var(--mono); color: var(--muted); margin: 0 0 8px; word-break: break-word; }}
+.lookup-summary {{ font: 14px/1.5 var(--serif); margin: 0 0 8px; color: var(--ink); }}
+.lookup-scope {{ display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; font: 11px/1.3 var(--mono); }}
+.lookup-chip {{ padding: 1px 6px; border: 1px solid var(--rule); background: var(--paper-tint); color: var(--muted); }}
+.lookup-chip.is-examined {{ color: var(--forest); background: #f0f8f3; border-color: #b7d8c4; }}
+.lookup-actions {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }}
+.lookup-actions select {{ font: 12px/1.2 var(--mono); padding: 7px 8px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }}
+.lookup-list {{ list-style: none; margin: 0; padding: 0; }}
+.lookup-list li {{ border-top: 1px solid var(--rule); padding: 8px 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }}
+.lookup-list li:first-child {{ border-top: 0; }}
+.lookup-pick {{ background: none; border: 0; padding: 0; text-align: left; color: var(--link); font: 14.5px/1.35 var(--serif); cursor: pointer; text-decoration: underline; }}
+.lookup-pick:hover {{ color: var(--ink); }}
+.community-req-table {{ margin: 8px 0 4px; font-size: 13px; }}
 .filter-bar {{ display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0; padding: 8px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font: 12.5px/1.3 var(--mono); }}
 .filter-bar select, .filter-bar input {{ padding: 4px 7px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: 12.5px/1.3 var(--mono); }}
 .network-home-band {{ padding: 20px 0 24px; border-bottom: 2px solid var(--ink); }}
@@ -2279,6 +2355,181 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     ]
     _write_csv(data_dir / "network_clusters.csv", net_cluster_fields, net_hub_rows)
 
+    # 2d. Public O(1) lookup index, ordered change feed, and Evidence Guide 0.3-draft export
+    def _clean_doi_idx(raw: str) -> str:
+        val = str(raw or "").strip()
+        for pref in ("https://doi.org/", "http://doi.org/", "https://dx.doi.org/", "http://dx.doi.org/", "doi:"):
+            if val.lower().startswith(pref):
+                val = val[len(pref):].strip()
+        return val.rstrip(".,;:)").lower()
+
+    api_generated_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    audits_by_id: dict[str, dict[str, Any]] = {}
+    identifier_map: dict[str, list[dict[str, str]]] = {}
+
+    def _index_ident(id_key: str, wid_val: str, relation: str) -> None:
+        if not id_key:
+            return
+        bucket = identifier_map.setdefault(id_key, [])
+        if not any(x["work_id"] == wid_val for x in bucket):
+            bucket.append({"work_id": wid_val, "match_relation": relation})
+
+    change_events_raw: list[dict[str, Any]] = []
+    for rec in records:
+        wid_r = rec["work_id"]
+        c_doi = _clean_doi_idx(rec.get("doi") or "")
+        c_pmc = str(rec.get("pmcid") or "").strip().upper()
+        c_pmid = "".join(ch for ch in str(rec.get("pmid") or "") if ch.isdigit()).lstrip("0")
+        c_arxiv = str(rec.get("arxiv_id") or "").strip().lower()
+        c_oa = str(rec.get("openalex_id") or "").strip().upper()
+        if "/" in c_oa:
+            c_oa = c_oa.rsplit("/", 1)[-1]
+        rep_url = f"{PAGES_BASE_URL}/audits/{wid_r}/"
+        audits_by_id[wid_r] = {
+            "work_id": wid_r,
+            "report_url": rep_url,
+            "bundle_url": f"{REPO_URL}/tree/main/audits/{wid_r}",
+            "track": rec["track"],
+            "stratum": rec["stratum"],
+            "overall_verdict": rec["overall_verdict"],
+            "effective_verdict": rec["effective_verdict"],
+            "superseded_by_rebuttal": rec["superseded_by_rebuttal"],
+            "rebuttal_count": rec["rebuttal_count"],
+            "verdict_codes": rec["verdict_codes"],
+            "plain_summary": rec["plain_summary"],
+            "examination_scope": rec["examination_scope"],
+            "verifier_git_commit": rec["verifier_git_commit"],
+            "payload_sha256": rec["payload_sha256"],
+            "published_at_utc": rec["published_at_utc"],
+            "doi": c_doi,
+            "pmcid": c_pmc,
+            "pmid": c_pmid,
+            "arxiv_id": c_arxiv,
+            "openalex_id": c_oa,
+            "version_links": rec.get("version_links") or {},
+            "title": rec["title"],
+            "journal_name": rec["journal_name"],
+            "pub_year": rec["pub_year"],
+        }
+        _index_ident(f"work_id:{wid_r.lower()}", wid_r, "exact")
+        if c_doi:
+            _index_ident(f"doi:{c_doi}", wid_r, "exact")
+        if c_pmc:
+            _index_ident(f"pmcid:{c_pmc.lower()}", wid_r, "exact")
+        if c_pmid:
+            _index_ident(f"pmid:{c_pmid}", wid_r, "exact")
+        if c_arxiv:
+            _index_ident(f"arxiv:{c_arxiv}", wid_r, "exact")
+        if c_oa:
+            _index_ident(f"openalex:{c_oa.lower()}", wid_r, "exact")
+
+        vlinks = rec.get("version_links") or {}
+        if isinstance(vlinks, dict):
+            for lv in vlinks.get("linked_versions") or []:
+                if not isinstance(lv, dict):
+                    continue
+                lv_scheme = str(lv.get("scheme") or "").strip().lower()
+                lv_val = str(lv.get("value") or "").strip()
+                if lv_scheme == "doi" and lv_val:
+                    _index_ident(f"doi:{_clean_doi_idx(lv_val)}", wid_r, "linked_version")
+                elif lv_scheme == "arxiv" and lv_val:
+                    _index_ident(f"arxiv:{lv_val.lower()}", wid_r, "linked_version")
+
+        change_events_raw.append(
+            {
+                "action": "audit_published",
+                "work_id": wid_r,
+                "doi": c_doi,
+                "pmcid": c_pmc,
+                "effective_verdict": rec["overall_verdict"],
+                "verdict_codes": rec["verdict_codes"],
+                "occurred_at_utc": rec["published_at_utc"],
+                "payload_sha256": rec["payload_sha256"],
+                "report_url": rep_url,
+            }
+        )
+        for rev in rec.get("rebuttal_events") or []:
+            act = "audit_superseded" if rev.get("claimed_outcome") == "AUDIT_SUPERSEDED_BY_COUNTERPROOF" else "rebuttal_recorded"
+            change_events_raw.append(
+                {
+                    "action": act,
+                    "work_id": wid_r,
+                    "rebuttal_id": rev.get("rebuttal_id", ""),
+                    "doi": c_doi,
+                    "pmcid": c_pmc,
+                    "effective_verdict": "REPRODUCED_CLEAN" if act == "audit_superseded" else rec["effective_verdict"],
+                    "verdict_codes": rec["verdict_codes"],
+                    "occurred_at_utc": rev.get("occurred_at_utc") or rec["published_at_utc"],
+                    "payload_sha256": rec["payload_sha256"],
+                    "report_url": rep_url,
+                }
+            )
+
+    change_events_raw.sort(key=lambda e: (str(e.get("occurred_at_utc") or ""), str(e.get("work_id") or ""), str(e.get("action") or "")))
+    change_events: list[dict[str, Any]] = []
+    for seq_i, ev in enumerate(change_events_raw, start=1):
+        change_events.append({"sequence": seq_i, **ev})
+
+    queue_by_id: dict[str, dict[str, Any]] = {}
+    queue_id_map: dict[str, str] = {}
+    for q_rnk, q_item in enumerate(ranked_open_ft[:1500], start=1):
+        q_wid = q_item["work_id"]
+        q_doi = _clean_doi_idx(q_item.get("doi") or "")
+        q_pmc = str(q_item.get("pmcid") or "").strip().upper()
+        queue_by_id[q_wid] = {
+            "work_id": q_wid,
+            "rank": q_rnk,
+            "priority_score": q_item["priority_score"],
+            "track": q_item["track"],
+            "title": q_item["title"],
+            "journal_name": q_item["journal_name"],
+            "pub_year": q_item["pub_year"],
+            "doi": q_doi,
+            "pmcid": q_pmc,
+            "finding_links": len((q_item.get("associations") or {}).get("confirmed_links") or []),
+            "request_count": int(q_item.get("request_count") or 0),
+        }
+        queue_id_map[f"work_id:{q_wid.lower()}"] = q_wid
+        if q_doi and f"doi:{q_doi}" not in queue_id_map:
+            queue_id_map[f"doi:{q_doi}"] = q_wid
+        if q_pmc and f"pmcid:{q_pmc.lower()}" not in queue_id_map:
+            queue_id_map[f"pmcid:{q_pmc.lower()}"] = q_wid
+
+    api_checks_index = {
+        "schema_version": "academic-audit-public-checks/1",
+        "generated_at_utc": api_generated_utc,
+        "head_sequence": len(change_events),
+        "total_audits": len(records),
+        "finding_count": sum(1 for r in records if r["effective_verdict"] == "FINDING_CONFIRMED"),
+        "clean_count": sum(1 for r in records if r["effective_verdict"] == "REPRODUCED_CLEAN"),
+        "audits_by_id": audits_by_id,
+        "identifier_map": identifier_map,
+        "queue_by_id": queue_by_id,
+        "queue_id_map": queue_id_map,
+    }
+    (data_dir / "api_checks_index.json").write_text(
+        json.dumps(api_checks_index, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    api_changes_payload = {
+        "schema_version": "academic-audit-public-changes/1",
+        "generated_at_utc": api_generated_utc,
+        "head_sequence": len(change_events),
+        "items": change_events,
+    }
+    (data_dir / "api_changes.json").write_text(
+        json.dumps(api_changes_payload, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    eg_export = build_evidence_guide_records(root)
+    (data_dir / "evidence_guide_export.json").write_text(
+        json.dumps(eg_export, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+
     # 3. CATALOG.md
     total_n = len(records)
     finding_n = sum(1 for r in records if r["effective_verdict"] == "FINDING_CONFIRMED")
@@ -2611,7 +2862,15 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     )
     net_embedded_json = net_graph_json_str.replace("</", "<\\/")
 
-    index_body = f"""<section class="lead-grid">
+    index_body = f"""<section class="universal-lookup" aria-label="Look up any academic paper">
+  <form id="universal-lookup-form" class="lookup-bar" autocomplete="off">
+    <input id="universal-lookup-input" type="search" aria-label="Look up any paper by DOI, PMID, PMCID, arXiv ID, or title" placeholder="Look up any paper in academia by DOI, PMID, PMCID, arXiv ID, or title...">
+    <button type="submit" class="btn">Check paper</button>
+  </form>
+  <p class="lookup-hint">Checks our verified archive and queue first, then resolves any of 250M+ OpenAlex works so you can copy a ready agent prompt or request an audit.</p>
+  <div id="universal-lookup-result" class="lookup-result" hidden aria-live="polite"></div>
+</section>
+<section class="lead-grid">
   <div>
     <h1>Machine-Verified Audits of Academia</h1>
     <p class="lead-copy">We audit published academic research to bring honesty and transparency back to one of modern society's most important institutions using automated tools. Checks cover published statistics, raw data, trial registries, plagiarism, and undisclosed conflicts of interest against public source records. Read <a href="about/index.html">how verification, rebuttals, and licensing work</a>.</p>
@@ -2832,6 +3091,233 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   qaSel.addEventListener('change', applyQueue);
   qqInp.addEventListener('input', applyQueue);
   applyQueue();
+
+  // Universal paper lookup across verified audits, priority queue, and OpenAlex
+  var ulForm = document.getElementById('universal-lookup-form');
+  var ulInput = document.getElementById('universal-lookup-input');
+  var ulRes = document.getElementById('universal-lookup-result');
+  var cachedIndex = null;
+  function escH(s) {{
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }}
+  function cleanDoiStr(raw) {{
+    return String(raw || '').trim().replace(/^https?:\\/\\/(?:dx\\.)?doi\\.org\\//i, '').replace(/^doi:\\s*/i, '').replace(/[.,;:)]+$/, '').toLowerCase();
+  }}
+  function buildAgentPrompt(work, queueEntry) {{
+    if (queueEntry && queueEntry.work_id) {{
+      return 'Read {PAGES_BASE_URL}/join.txt, run python tools/desk.py setup, check out paper ' + queueEntry.work_id + ' with python tools/desk.py checkout ' + queueEntry.work_id + ', audit it, and submit a verified pull request.';
+    }}
+    var doi = work && work.doi ? cleanDoiStr(work.doi) : '';
+    if (doi) {{
+      var tail = (work && work.is_oa === false)
+        ? ' (if paywalled and you hold author or copy rights, add --local-only --file <path>)'
+        : '';
+      return 'Read {PAGES_BASE_URL}/join.txt, run python tools/desk.py setup, then audit DOI ' + doi + ' with python tools/desk.py custom --doi ' + doi + ' and submit a verified pull request' + tail + '.';
+    }}
+    return 'Read {PAGES_BASE_URL}/join.txt and run python tools/desk.py next to audit a queued paper.';
+  }}
+  function loadLocalIndex() {{
+    if (cachedIndex) return Promise.resolve(cachedIndex);
+    return fetch('data/api_checks_index.json').then(function(r) {{ return r.ok ? r.json() : null; }}).then(function(d) {{
+      cachedIndex = d;
+      return d;
+    }}).catch(function() {{ return null; }});
+  }}
+  function fallbackLookup(query) {{
+    var q = String(query || '').trim();
+    return loadLocalIndex().then(function(idx) {{
+      var key = '';
+      var doiMatch = q.match(/(10\\.\\d{{4,9}}\\/[-._;()\\/:A-Za-z0-9]+)/i);
+      var pmcMatch = q.match(/\\b(PMC\\d+)\\b/i);
+      var axMatch = q.match(/(?:arxiv[:\\/\\s]+)?(\\d{{4}}\\.\\d{{4,5}})(?:v\\d+)?/i);
+      var oaMatch = q.match(/\\b(W\\d{{6,}})\\b/i);
+      if (doiMatch) key = 'doi:' + cleanDoiStr(doiMatch[1]);
+      else if (pmcMatch) key = 'pmcid:' + pmcMatch[1].toLowerCase();
+      else if (/^\\d{{6,9}}$/.test(q)) key = 'pmid:' + q.replace(/^0+/, '');
+      else if (axMatch) key = 'arxiv:' + axMatch[1].toLowerCase();
+      else if (oaMatch) key = 'openalex:' + oaMatch[1].toLowerCase();
+      else if (/^[a-z]{{3,6}}-[a-z0-9-]+$/i.test(q)) key = 'work_id:' + q.toLowerCase();
+
+      if (idx && key) {{
+        var hits = (idx.identifier_map || {{}})[key];
+        if (hits && hits.length) {{
+          var audits = hits.map(function(h) {{
+            var a = (idx.audits_by_id || {{}})[h.work_id];
+            return a ? Object.assign({{}}, a, {{ match_relation: h.match_relation }}) : null;
+          }}).filter(Boolean);
+          if (audits.length) {{
+            return {{ status: 'audited', query: q, audits: audits, work: audits[0], request_count: 0 }};
+          }}
+        }}
+        var qwid = (idx.queue_id_map || {{}})[key];
+        if (qwid && idx.queue_by_id && idx.queue_by_id[qwid]) {{
+          var qe = idx.queue_by_id[qwid];
+          return {{ status: 'queued', query: q, audits: [], queue_entry: qe, work: qe, request_count: qe.request_count || 0 }};
+        }}
+      }}
+      var oaUrl = '';
+      if (doiMatch) oaUrl = 'https://api.openalex.org/works/' + encodeURIComponent('https://doi.org/' + cleanDoiStr(doiMatch[1]));
+      else if (pmcMatch) oaUrl = 'https://api.openalex.org/works?filter=ids.pmcid:' + encodeURIComponent('https://www.ncbi.nlm.nih.gov/pmc/articles/' + pmcMatch[1].toUpperCase()) + '&per-page=1';
+      else if (/^\\d{{6,9}}$/.test(q)) oaUrl = 'https://api.openalex.org/works/pmid:' + q;
+      else if (oaMatch) oaUrl = 'https://api.openalex.org/works/' + oaMatch[1].toUpperCase();
+      else oaUrl = 'https://api.openalex.org/works?search=' + encodeURIComponent(q) + '&per-page=6';
+
+      return fetch(oaUrl).then(function(r) {{ return r.ok ? r.json() : null; }}).then(function(oa) {{
+        if (!oa) return {{ status: 'not_found', query: q, audits: [] }};
+        function mapOa(w) {{
+          var d = cleanDoiStr(w.doi || '');
+          var src = (w.primary_location && w.primary_location.source) ? w.primary_location.source.display_name : '';
+          var auths = (w.authorships || []).slice(0, 5).map(function(a) {{ return (a.author && a.author.display_name) || ''; }}).filter(Boolean);
+          return {{
+            doi: d,
+            openalex_id: String(w.id || '').split('/').pop(),
+            title: w.title || d || 'Untitled work',
+            journal_name: src || 'Repository or journal',
+            pub_year: w.publication_year || '',
+            authors: auths,
+            is_oa: Boolean(w.open_access && w.open_access.is_oa),
+            oa_url: (w.open_access && w.open_access.oa_url) || '',
+            is_retracted: Boolean(w.is_retracted)
+          }};
+        }}
+        if (oa.results) {{
+          if (!oa.results.length) return {{ status: 'not_found', query: q, audits: [] }};
+          if (pmcMatch) return {{ status: 'unaudited_external', query: q, audits: [], work: mapOa(oa.results[0]), request_count: 0 }};
+          return {{ status: 'search_results', query: q, results: oa.results.map(mapOa) }};
+        }}
+        return {{ status: 'unaudited_external', query: q, audits: [], work: mapOa(oa), request_count: 0 }};
+      }}).catch(function() {{ return {{ status: 'not_found', query: q, audits: [] }}; }});
+    }});
+  }}
+  function doLookup(query) {{
+    var q = String(query || '').trim();
+    if (!q || !ulRes) return;
+    ulRes.hidden = false;
+    ulRes.innerHTML = '<div class="lookup-card"><p class="lookup-meta">Checking verified archive, queue, and OpenAlex for <code>' + escH(q) + '</code>...</p></div>';
+    fetch('/api/v1/lookup?q=' + encodeURIComponent(q), {{ headers: {{ 'Accept': 'application/json' }} }})
+      .then(function(r) {{ if (!r.ok) throw new Error('api_' + r.status); return r.json(); }})
+      .catch(function() {{ return fallbackLookup(q); }})
+      .then(function(data) {{ renderLookup(data); }});
+  }}
+  function renderLookup(data) {{
+    if (!ulRes) return;
+    ulRes.hidden = false;
+    if (!data || data.status === 'not_found') {{
+      ulRes.innerHTML = '<div class="lookup-card"><div class="lookup-card-head"><span class="lookup-badge is-ext">No match found</span><button type="button" class="co-act" data-close-lookup="1">Close</button></div><p class="lookup-summary">No paper matched <code>' + escH((data && data.query) || '') + '</code>. Try a full DOI (10.xxxx/...), PMCID, PMID, arXiv ID, or paper title.</p></div>';
+      return;
+    }}
+    if (data.status === 'search_results') {{
+      var items = (data.results || []).slice(0, 8);
+      var lis = items.map(function(it) {{
+        var tag = it.audit_status === 'audited'
+          ? '<span class="lookup-badge ' + (it.effective_verdict === 'REPRODUCED_CLEAN' ? 'is-clean' : 'is-finding') + '">' + (it.effective_verdict === 'REPRODUCED_CLEAN' ? 'Audited: clean' : 'Audited: discrepancy') + '</span>'
+          : (it.audit_status === 'queued' ? '<span class="lookup-badge is-queued">Queued</span>' : '<span class="lookup-badge is-ext">Unaudited</span>');
+        var pickVal = it.work_id || it.doi || it.openalex_id || it.title;
+        return '<li><div><button type="button" class="lookup-pick" data-pick-query="' + escH(pickVal) + '">' + escH(it.title) + '</button><div class="lookup-meta">' + escH(it.journal_name || '') + (it.pub_year ? ' (' + escH(it.pub_year) + ')' : '') + (it.doi ? ' &middot; DOI: ' + escH(it.doi) : '') + '</div></div>' + tag + '</li>';
+      }}).join('');
+      ulRes.innerHTML = '<div class="lookup-card"><div class="lookup-card-head"><span class="lookup-badge is-ext">' + items.length + ' matching papers</span><button type="button" class="co-act" data-close-lookup="1">Close</button></div><ul class="lookup-list">' + lis + '</ul></div>';
+      return;
+    }}
+    if (data.status === 'audited' && data.audits && data.audits.length) {{
+      var a = data.audits[0];
+      var isClean = a.effective_verdict === 'REPRODUCED_CLEAN';
+      var bCls = isClean ? 'is-clean' : 'is-finding';
+      var bTxt = isClean ? 'Reproduced clean' : 'Confirmed discrepancy';
+      var relNote = a.match_relation === 'linked_version' ? ' (matched via linked preprint or journal version)' : '';
+      var scope = a.examination_scope || {{}};
+      var scopeHtml = '';
+      if (scope.examined_labels && scope.examined_labels.length) {{
+        scopeHtml = '<div class="lookup-scope">' + scope.examined_labels.map(function(l) {{ return '<span class="lookup-chip is-examined">Examined: ' + escH(l) + '</span>'; }}).join('') + (scope.unexamined_labels || []).slice(0, 3).map(function(l) {{ return '<span class="lookup-chip">Not in scope: ' + escH(l) + '</span>'; }}).join('') + '</div>';
+      }}
+      ulRes.innerHTML = '<div class="lookup-card">' +
+        '<div class="lookup-card-head"><span class="lookup-badge ' + bCls + '">' + bTxt + escH(relNote) + '</span><button type="button" class="co-act" data-close-lookup="1">Close</button></div>' +
+        '<div class="lookup-title">' + escH(a.title) + '</div>' +
+        '<p class="lookup-meta">' + escH(a.journal_name || '') + (a.pub_year ? ' (' + escH(a.pub_year) + ')' : '') + (a.doi ? ' &middot; DOI: ' + escH(a.doi) : '') + ' &middot; Audit ID: <code>' + escH(a.work_id) + '</code></p>' +
+        '<p class="lookup-summary">' + escH(a.plain_summary || '') + '</p>' +
+        scopeHtml +
+        '<div class="lookup-actions"><a class="btn" href="audits/' + escH(a.work_id) + '/index.html">Open verified audit</a></div>' +
+        '</div>';
+      return;
+    }}
+    var work = data.work || data.queue_entry || {{}};
+    var qe = data.queue_entry || null;
+    var reqCount = Number(data.request_count || (qe && qe.request_count) || 0);
+    var promptTxt = (data.actions && data.actions.agent_prompt) ? data.actions.agent_prompt : buildAgentPrompt(work, qe);
+    var badgeHtml = qe
+      ? '<span class="lookup-badge is-queued">Queued #' + escH(qe.rank) + ' &middot; score ' + escH(qe.priority_score) + '</span>'
+      : '<span class="lookup-badge is-ext">Not yet audited</span>';
+    var retWarn = work.is_retracted ? ' &middot; <strong style="color:var(--crimson);">Marked retracted in OpenAlex</strong>' : '';
+    var oaNote = work.is_oa === true ? 'Open access' : (work.is_oa === false ? 'Closed access (authors or rightsholders can run locally)' : 'No audit record yet; absence of a record is not a pass');
+    var reqPayload = JSON.stringify({{
+      work_id: (qe && qe.work_id) || '',
+      doi: cleanDoiStr(work.doi || ''),
+      pmcid: work.pmcid || '',
+      pmid: work.pmid || '',
+      title: work.title || '',
+      journal_name: work.journal_name || '',
+      pub_year: work.pub_year || null,
+      is_oa: Boolean(work.is_oa || qe)
+    }});
+    ulRes.innerHTML = '<div class="lookup-card">' +
+      '<div class="lookup-card-head">' + badgeHtml + '<button type="button" class="co-act" data-close-lookup="1">Close</button></div>' +
+      '<div class="lookup-title">' + escH(work.title || data.query) + '</div>' +
+      '<p class="lookup-meta">' + escH(work.journal_name || '') + (work.pub_year ? ' (' + escH(work.pub_year) + ')' : '') + (work.doi ? ' &middot; DOI: ' + escH(work.doi) : '') + ' &middot; ' + escH(oaNote) + retWarn + '</p>' +
+      '<p class="lookup-meta" id="lookup-req-status">Community audit requests: <code>' + reqCount + '</code>. No audit record does not mean a paper passed verification.</p>' +
+      '<div class="lookup-actions">' +
+      '<button type="button" class="btn" data-copy="' + escH(promptTxt) + '">Copy agent prompt to audit this paper</button>' +
+      '<select id="lookup-check-family" aria-label="Requested check type"><option value="any">Any forensic check</option><option value="statistical_consistency">Statistical math</option><option value="citation_integrity">Citations and retractions</option><option value="registry_or_version_drift">Registry or preprint drift</option><option value="plagiarism_or_overlap">Plagiarism and overlap</option><option value="funding_or_coi">Funding and COI</option><option value="data_or_code">Data and code rerun</option></select>' +
+      '<button type="button" class="btn btn-sec" id="lookup-req-btn" data-req-payload="' + escH(reqPayload) + '">Request audit (+1)</button>' +
+      '</div></div>';
+  }}
+  if (ulForm && ulInput && ulRes) {{
+    ulForm.addEventListener('submit', function(ev) {{
+      ev.preventDefault();
+      doLookup(ulInput.value);
+    }});
+    ulRes.addEventListener('click', function(ev) {{
+      var closeBtn = ev.target && ev.target.closest ? ev.target.closest('[data-close-lookup]') : null;
+      if (closeBtn) {{ ulRes.hidden = true; return; }}
+      var pickBtn = ev.target && ev.target.closest ? ev.target.closest('[data-pick-query]') : null;
+      if (pickBtn) {{
+        var pq = pickBtn.getAttribute('data-pick-query') || '';
+        ulInput.value = pq;
+        doLookup(pq);
+        return;
+      }}
+      var reqBtn = ev.target && ev.target.closest ? ev.target.closest('#lookup-req-btn') : null;
+      if (reqBtn) {{
+        var rawP = reqBtn.getAttribute('data-req-payload') || '{{}}';
+        var famSel = document.getElementById('lookup-check-family');
+        var bodyObj = JSON.parse(rawP);
+        bodyObj.check_family = famSel ? famSel.value : 'any';
+        reqBtn.disabled = true;
+        reqBtn.textContent = 'Recording request...';
+        fetch('/api/v1/requests', {{
+          method: 'POST',
+          headers: {{ 'Content-Type': 'application/json', 'Accept': 'application/json' }},
+          body: JSON.stringify(bodyObj)
+        }}).then(function(r) {{ return r.json(); }}).then(function(out) {{
+          if (out && out.ok) {{
+            reqBtn.textContent = out.duplicate ? ('Already requested (' + out.count + ')') : ('Requested (' + out.count + ')');
+            var st = document.getElementById('lookup-req-status');
+            if (st) st.innerHTML = 'Community audit requests: <code>' + Number(out.count || 1) + '</code>. Visible immediately on the Priority Queue under Requested by readers.';
+          }} else {{
+            reqBtn.disabled = false;
+            reqBtn.textContent = 'Request audit (+1)';
+          }}
+        }}).catch(function() {{
+          reqBtn.disabled = false;
+          reqBtn.textContent = 'Request audit (+1)';
+        }});
+      }}
+    }});
+    var initParams = new URLSearchParams(window.location.search || '');
+    var initQ = initParams.get('lookup') || initParams.get('doi') || '';
+    if (initQ) {{
+      ulInput.value = initQ;
+      doLookup(initQ);
+    }}
+  }}
 }})();
 </script>
 {live_checkout_js}
@@ -3381,15 +3867,20 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         reserve_url = (
             f"{REPO_URL}/issues/new?template=checkout.yml&title=%5BCLAIM%5D+{wid_esc}&work_id={wid_esc}"
         )
+        req_n = int(item.get("request_count") or 0)
+        has_req = "1" if req_n > 0 else "0"
+        doi_q = str(item.get("doi") or "")
+        req_lbl = f"Request audit ({req_n})" if req_n > 0 else "Request audit (+1)"
         co_cell = (
             f'<div class="co-bar" data-checkout-slot="{wid_esc}">'
             f'<span class="co-pill is-open" data-checkout-badge="{wid_esc}">Available</span>'
             f'<button type="button" class="co-act" data-copy="{html.escape(co_prompt, quote=True)}">Copy checkout prompt</button>'
+            f'<button type="button" class="co-act" data-req-work="{wid_esc}" data-req-doi="{html.escape(doi_q, quote=True)}" data-req-title="{html.escape(item["title"], quote=True)}" data-req-journal="{html.escape(item["journal_name"], quote=True)}" data-req-year="{html.escape(str(item["pub_year"] or ""), quote=True)}">{req_lbl}</button>'
             f'<a class="co-act" href="{reserve_url}" target="_blank" rel="noopener noreferrer">Reserve on GitHub (6h)</a>'
             f"</div>"
         )
         q_trs.append(
-            f'<tr data-work-id="{wid_esc}" data-checked-out="0" data-track="{html.escape(item["track"])}" data-finding="{has_finding_link}" data-cluster="{has_cluster}">'
+            f'<tr data-work-id="{wid_esc}" data-doi="{html.escape(doi_q, quote=True)}" data-checked-out="0" data-track="{html.escape(item["track"])}" data-finding="{has_finding_link}" data-cluster="{has_cluster}" data-requested="{has_req}" data-req-count="{req_n}">'
             f"<td>{rnk}</td>"
             f'<td><code>{wid_esc}</code></td>'
             f'<td><code>{html.escape(item["track"])}</code></td>'
@@ -3433,6 +3924,14 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   <div class="checkout-banner-list">Checking live GitHub checkout leases...</div>
   <button type="button" class="co-refresh" id="live-checkouts-refresh">Refresh</button>
 </div>
+<section id="community-requests-box" class="note" hidden aria-live="polite">
+  <strong>Community-requested papers</strong>
+  <p style="margin:6px 0 8px;font-size:13px;color:var(--muted);">Unpaid reader requests signal which papers contributors and coding agents should audit next. A request is not a finding about the paper.</p>
+  <table class="community-req-table">
+    <thead><tr><th style="width:72px;">Requests</th><th>Paper and identifier</th><th style="width:150px;">Check focus</th><th style="width:170px;">Action</th></tr></thead>
+    <tbody id="community-requests-tbody"></tbody>
+  </table>
+</section>
 <div class="filter-bar">
   <label for="q-track">Track:
     <select id="q-track"><option value="">All tracks</option>{q_track_opts}</select>
@@ -3442,6 +3941,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
       <option value="">All top 250 works</option>
       <option value="available">Available (not checked out)</option>
       <option value="checked_out">Checked out right now</option>
+      <option value="requested">Requested by readers</option>
       <option value="finding">Linked to prior confirmed finding</option>
       <option value="cluster">Multi-paper author or team cluster</option>
     </select>
@@ -3471,6 +3971,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
       var okA = true;
       if (a === 'finding') okA = r.getAttribute('data-finding') === '1';
       else if (a === 'cluster') okA = r.getAttribute('data-cluster') === '1';
+      else if (a === 'requested') okA = r.getAttribute('data-requested') === '1';
       else if (a === 'available') okA = r.getAttribute('data-checked-out') !== '1';
       else if (a === 'checked_out') okA = r.getAttribute('data-checked-out') === '1';
       var okQ = !q || r.textContent.toLowerCase().indexOf(q) !== -1;
@@ -3485,6 +3986,80 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   aSel.addEventListener('change', apply);
   qInp.addEventListener('input', apply);
   apply();
+
+  // Live reader requests overlay & +1 button handler
+  function escQ(s) {{
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }}
+  function refreshCommunityRequests() {{
+    fetch('/api/v1/requests', {{ headers: {{ 'Accept': 'application/json' }} }})
+      .then(function(r) {{ return r.ok ? r.json() : null; }})
+      .then(function(data) {{
+        var items = (data && data.items) || [];
+        var box = document.getElementById('community-requests-box');
+        var tb = document.getElementById('community-requests-tbody');
+        var byWork = {{}}, byDoi = {{}};
+        items.forEach(function(it) {{
+          if (it.work_id) byWork[it.work_id.toLowerCase()] = Number(it.count || 0);
+          if (it.doi) byDoi[it.doi.toLowerCase()] = Number(it.count || 0);
+        }});
+        var rows = document.querySelectorAll('#queue-table tbody tr[data-work-id]');
+        for (var i = 0; i < rows.length; i++) {{
+          var r = rows[i];
+          var w = (r.getAttribute('data-work-id') || '').toLowerCase();
+          var d = (r.getAttribute('data-doi') || '').toLowerCase();
+          var cnt = Math.max(Number(r.getAttribute('data-req-count') || 0), byWork[w] || 0, byDoi[d] || 0);
+          if (cnt > 0) {{
+            r.setAttribute('data-requested', '1');
+            r.setAttribute('data-req-count', String(cnt));
+            var btn = r.querySelector('button[data-req-work]');
+            if (btn) btn.textContent = 'Request audit (' + cnt + ')';
+          }}
+        }}
+        if (box && tb && items.length) {{
+          tb.innerHTML = items.slice(0, 20).map(function(it) {{
+            var prompt = it.work_id
+              ? ('Read {PAGES_BASE_URL}/join.txt, run python tools/desk.py setup, check out paper ' + it.work_id + ' with python tools/desk.py checkout ' + it.work_id + ', audit it, and submit a verified pull request.')
+              : ('Read {PAGES_BASE_URL}/join.txt, run python tools/desk.py setup, then audit DOI ' + (it.doi || '') + ' with python tools/desk.py custom --doi ' + (it.doi || '') + ' and submit a verified pull request.');
+            var idTxt = it.work_id ? ('<code>' + escQ(it.work_id) + '</code>') : (it.doi ? ('<code>DOI:' + escQ(it.doi) + '</code>') : '<code>' + escQ(it.key) + '</code>');
+            return '<tr><td><code>' + Number(it.count || 1) + '</code></td><td>' + escQ(it.title || it.doi || it.key) + '<br><span style="font-size:12px;color:var(--muted);">' + idTxt + (it.journal_name ? ' &middot; ' + escQ(it.journal_name) : '') + (it.pub_year ? ' (' + escQ(it.pub_year) + ')' : '') + '</span></td><td><code>' + escQ(it.check_family || 'any') + '</code></td><td><button type="button" class="co-act" data-copy="' + escQ(prompt) + '">Copy agent prompt</button></td></tr>';
+          }}).join('');
+          box.hidden = false;
+        }}
+        apply();
+      }}).catch(function() {{}});
+  }}
+  var qTable = document.getElementById('queue-table');
+  if (qTable) {{
+    qTable.addEventListener('click', function(ev) {{
+      var btn = ev.target && ev.target.closest ? ev.target.closest('button[data-req-work]') : null;
+      if (!btn) return;
+      btn.disabled = true;
+      fetch('/api/v1/requests', {{
+        method: 'POST',
+        headers: {{ 'Content-Type': 'application/json', 'Accept': 'application/json' }},
+        body: JSON.stringify({{
+          work_id: btn.getAttribute('data-req-work') || '',
+          doi: btn.getAttribute('data-req-doi') || '',
+          title: btn.getAttribute('data-req-title') || '',
+          journal_name: btn.getAttribute('data-req-journal') || '',
+          pub_year: Number(btn.getAttribute('data-req-year') || 0) || null,
+          is_oa: true,
+          check_family: 'any'
+        }})
+      }}).then(function(r) {{ return r.json(); }}).then(function(out) {{
+        if (out && out.ok) {{
+          btn.textContent = 'Request audit (' + Number(out.count || 1) + ')';
+          var tr = btn.closest('tr');
+          if (tr) {{ tr.setAttribute('data-requested', '1'); tr.setAttribute('data-req-count', String(out.count || 1)); }}
+          refreshCommunityRequests();
+        }} else {{
+          btn.disabled = false;
+        }}
+      }}).catch(function() {{ btn.disabled = false; }});
+    }});
+  }}
+  refreshCommunityRequests();
 }})();
 </script>
 {live_checkout_js}
@@ -3738,6 +4313,18 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 
 <h2>Corrections and author rebuttals</h2>
 <p>Authors, journal editors, or independent readers can submit raw anonymized data, published errata, or deterministic counter-proofs through a <a href="{REPO_URL}/issues/new?template=rebuttal.yml" rel="noopener noreferrer">rebuttal issue</a> or pull request verified by <code>tools/verify_rebuttal.py</code>. Verified rebuttals are published directly at the top of the corresponding audit page without altering the original timestamped record. When a counter-proof resolves a discrepancy mathematically (for example, clarifying a multi-item composite scale), the effective verdict updates to clean reproduction while preserving full provenance.</p>
+
+<h2>Public lookup API and open exports</h2>
+<p>External tools, browser extensions, reference managers, and coding agents can query Academic Audit without authentication or API keys. Every public API endpoint returns CORS-open JSON:</p>
+<ul>
+  <li><code>GET /api/v1/lookup?doi=&lt;doi&gt;</code> (also accepts <code>pmid</code>, <code>pmcid</code>, <code>arxiv</code>, <code>openalex</code>, <code>work_id</code>, or free-text <code>q</code> across audited records, the priority queue, and OpenAlex)</li>
+  <li><code>GET /api/v1/counts?id=doi:...&amp;id=pmcid:...</code> (counts verified audits for up to 50 identifiers in one request)</li>
+  <li><code>GET /api/v1/changes?after=0&amp;limit=50</code> (ordered publication and rebuttal change feed)</li>
+  <li><code>GET /api/v1/snapshot?after=0&amp;limit=50</code> (paginated verified audit records with structured <code>examination_scope</code> and verifier commit hashes)</li>
+  <li><code>GET /api/v1/requests</code> and <code>POST /api/v1/requests</code> (zero-account reader audit demand)</li>
+  <li><code>GET /doi/&lt;doi&gt;</code> (stable citable link resolving to the verified audit if published, or to the live paper lookup card before an audit exists)</li>
+</ul>
+<p>Static machine-readable snapshots are published at <a href="../data/api_checks_index.json">api_checks_index.json</a> and in Evidence Guide <code>0.3-draft</code> exchange format at <a href="../data/evidence_guide_export.json">evidence_guide_export.json</a>.</p>
 
 <h2>Verification, timestamps, and licensing</h2>
 <p>Audit drafts may be prepared with AI assistance, and every published bundle must pass three deterministic verification gates in GitHub Actions against the base-branch Python kernel before merging. Each accepted audit is sealed with an external RFC 3161 Time-Stamp Authority proof binding its payload SHA-256 hash to a verifiable publication time.</p>

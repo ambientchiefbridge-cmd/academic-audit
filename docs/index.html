@@ -159,6 +159,32 @@ th, td { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule)
 th { font: 700 11.5px/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); border-bottom: 1px solid var(--ink); }
 code { font: 12.5px var(--mono); background: transparent; padding: 0; }
 .note { background: var(--paper-tint); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 11px 14px; font-size: 14px; margin: 12px 0; }
+.universal-lookup { margin: 0 0 18px; padding: 12px 16px; background: var(--paper-tint); border: 1px solid var(--rule); }
+.lookup-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lookup-bar input[type="search"] { flex: 1 1 320px; min-width: 220px; padding: 9px 11px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 13.5px/1.3 var(--mono); }
+.lookup-hint { margin: 6px 0 0; font: 12px/1.4 var(--mono); color: var(--muted); }
+.lookup-result { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.lookup-card { background: var(--paper); border: 1px solid var(--rule); padding: 14px 16px; }
+.lookup-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.lookup-badge { display: inline-block; font: 700 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 7px; border: 1px solid currentColor; }
+.lookup-badge.is-finding { color: var(--crimson); background: #fdf3f2; }
+.lookup-badge.is-clean { color: var(--forest); background: #f0f8f3; }
+.lookup-badge.is-queued { color: var(--amber); background: #fffbeb; }
+.lookup-badge.is-ext { color: var(--link); background: #f0f5fb; }
+.lookup-title { font: 700 16px/1.3 var(--serif); margin: 4px 0; color: var(--ink); }
+.lookup-meta { font: 12px/1.45 var(--mono); color: var(--muted); margin: 0 0 8px; word-break: break-word; }
+.lookup-summary { font: 14px/1.5 var(--serif); margin: 0 0 8px; color: var(--ink); }
+.lookup-scope { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; font: 11px/1.3 var(--mono); }
+.lookup-chip { padding: 1px 6px; border: 1px solid var(--rule); background: var(--paper-tint); color: var(--muted); }
+.lookup-chip.is-examined { color: var(--forest); background: #f0f8f3; border-color: #b7d8c4; }
+.lookup-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.lookup-actions select { font: 12px/1.2 var(--mono); padding: 7px 8px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
+.lookup-list { list-style: none; margin: 0; padding: 0; }
+.lookup-list li { border-top: 1px solid var(--rule); padding: 8px 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+.lookup-list li:first-child { border-top: 0; }
+.lookup-pick { background: none; border: 0; padding: 0; text-align: left; color: var(--link); font: 14.5px/1.35 var(--serif); cursor: pointer; text-decoration: underline; }
+.lookup-pick:hover { color: var(--ink); }
+.community-req-table { margin: 8px 0 4px; font-size: 13px; }
 .filter-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0; padding: 8px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font: 12.5px/1.3 var(--mono); }
 .filter-bar select, .filter-bar input { padding: 4px 7px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: 12.5px/1.3 var(--mono); }
 .network-home-band { padding: 20px 0 24px; border-bottom: 2px solid var(--ink); }
@@ -245,6 +271,14 @@ footer a { color: var(--link); }
 </header>
 <nav class="top"><div class="nav-inner"><a href="index.html" class="active">Overview</a><a href="about/index.html">About</a><a href="network/index.html">Audit Map</a><a href="audits/index.html">Completed Audits</a><a href="queue/index.html">Priority Queue</a><a href="journals/index.html">Journals</a><a href="subfields/index.html">Subfields</a><a href="institutions/index.html">Institutions</a><a href="methods/index.html">Taxonomy</a><a href="authors/index.html">Authors (ORCID)</a><a href="editors/index.html">Editors (JATS)</a><a href="roster/index.html">Law Review Roster</a><a href="contributors/index.html">Contributors</a><a href="https://github.com/ambientchiefbridge-cmd/academic-audit" rel="noopener noreferrer">GitHub</a></div></nav>
 <main>
+<section class="universal-lookup" aria-label="Look up any academic paper">
+  <form id="universal-lookup-form" class="lookup-bar" autocomplete="off">
+    <input id="universal-lookup-input" type="search" aria-label="Look up any paper by DOI, PMID, PMCID, arXiv ID, or title" placeholder="Look up any paper in academia by DOI, PMID, PMCID, arXiv ID, or title...">
+    <button type="submit" class="btn">Check paper</button>
+  </form>
+  <p class="lookup-hint">Checks our verified archive and queue first, then resolves any of 250M+ OpenAlex works so you can copy a ready agent prompt or request an audit.</p>
+  <div id="universal-lookup-result" class="lookup-result" hidden aria-live="polite"></div>
+</section>
 <section class="lead-grid">
   <div>
     <h1>Machine-Verified Audits of Academia</h1>
@@ -466,6 +500,233 @@ footer a { color: var(--link); }
   qaSel.addEventListener('change', applyQueue);
   qqInp.addEventListener('input', applyQueue);
   applyQueue();
+
+  // Universal paper lookup across verified audits, priority queue, and OpenAlex
+  var ulForm = document.getElementById('universal-lookup-form');
+  var ulInput = document.getElementById('universal-lookup-input');
+  var ulRes = document.getElementById('universal-lookup-result');
+  var cachedIndex = null;
+  function escH(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function cleanDoiStr(raw) {
+    return String(raw || '').trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '').replace(/^doi:\s*/i, '').replace(/[.,;:)]+$/, '').toLowerCase();
+  }
+  function buildAgentPrompt(work, queueEntry) {
+    if (queueEntry && queueEntry.work_id) {
+      return 'Read https://academicaudit.site/join.txt, run python tools/desk.py setup, check out paper ' + queueEntry.work_id + ' with python tools/desk.py checkout ' + queueEntry.work_id + ', audit it, and submit a verified pull request.';
+    }
+    var doi = work && work.doi ? cleanDoiStr(work.doi) : '';
+    if (doi) {
+      var tail = (work && work.is_oa === false)
+        ? ' (if paywalled and you hold author or copy rights, add --local-only --file <path>)'
+        : '';
+      return 'Read https://academicaudit.site/join.txt, run python tools/desk.py setup, then audit DOI ' + doi + ' with python tools/desk.py custom --doi ' + doi + ' and submit a verified pull request' + tail + '.';
+    }
+    return 'Read https://academicaudit.site/join.txt and run python tools/desk.py next to audit a queued paper.';
+  }
+  function loadLocalIndex() {
+    if (cachedIndex) return Promise.resolve(cachedIndex);
+    return fetch('data/api_checks_index.json').then(function(r) { return r.ok ? r.json() : null; }).then(function(d) {
+      cachedIndex = d;
+      return d;
+    }).catch(function() { return null; });
+  }
+  function fallbackLookup(query) {
+    var q = String(query || '').trim();
+    return loadLocalIndex().then(function(idx) {
+      var key = '';
+      var doiMatch = q.match(/(10\.\d{4,9}\/[-._;()\/:A-Za-z0-9]+)/i);
+      var pmcMatch = q.match(/\b(PMC\d+)\b/i);
+      var axMatch = q.match(/(?:arxiv[:\/\s]+)?(\d{4}\.\d{4,5})(?:v\d+)?/i);
+      var oaMatch = q.match(/\b(W\d{6,})\b/i);
+      if (doiMatch) key = 'doi:' + cleanDoiStr(doiMatch[1]);
+      else if (pmcMatch) key = 'pmcid:' + pmcMatch[1].toLowerCase();
+      else if (/^\d{6,9}$/.test(q)) key = 'pmid:' + q.replace(/^0+/, '');
+      else if (axMatch) key = 'arxiv:' + axMatch[1].toLowerCase();
+      else if (oaMatch) key = 'openalex:' + oaMatch[1].toLowerCase();
+      else if (/^[a-z]{3,6}-[a-z0-9-]+$/i.test(q)) key = 'work_id:' + q.toLowerCase();
+
+      if (idx && key) {
+        var hits = (idx.identifier_map || {})[key];
+        if (hits && hits.length) {
+          var audits = hits.map(function(h) {
+            var a = (idx.audits_by_id || {})[h.work_id];
+            return a ? Object.assign({}, a, { match_relation: h.match_relation }) : null;
+          }).filter(Boolean);
+          if (audits.length) {
+            return { status: 'audited', query: q, audits: audits, work: audits[0], request_count: 0 };
+          }
+        }
+        var qwid = (idx.queue_id_map || {})[key];
+        if (qwid && idx.queue_by_id && idx.queue_by_id[qwid]) {
+          var qe = idx.queue_by_id[qwid];
+          return { status: 'queued', query: q, audits: [], queue_entry: qe, work: qe, request_count: qe.request_count || 0 };
+        }
+      }
+      var oaUrl = '';
+      if (doiMatch) oaUrl = 'https://api.openalex.org/works/' + encodeURIComponent('https://doi.org/' + cleanDoiStr(doiMatch[1]));
+      else if (pmcMatch) oaUrl = 'https://api.openalex.org/works?filter=ids.pmcid:' + encodeURIComponent('https://www.ncbi.nlm.nih.gov/pmc/articles/' + pmcMatch[1].toUpperCase()) + '&per-page=1';
+      else if (/^\d{6,9}$/.test(q)) oaUrl = 'https://api.openalex.org/works/pmid:' + q;
+      else if (oaMatch) oaUrl = 'https://api.openalex.org/works/' + oaMatch[1].toUpperCase();
+      else oaUrl = 'https://api.openalex.org/works?search=' + encodeURIComponent(q) + '&per-page=6';
+
+      return fetch(oaUrl).then(function(r) { return r.ok ? r.json() : null; }).then(function(oa) {
+        if (!oa) return { status: 'not_found', query: q, audits: [] };
+        function mapOa(w) {
+          var d = cleanDoiStr(w.doi || '');
+          var src = (w.primary_location && w.primary_location.source) ? w.primary_location.source.display_name : '';
+          var auths = (w.authorships || []).slice(0, 5).map(function(a) { return (a.author && a.author.display_name) || ''; }).filter(Boolean);
+          return {
+            doi: d,
+            openalex_id: String(w.id || '').split('/').pop(),
+            title: w.title || d || 'Untitled work',
+            journal_name: src || 'Repository or journal',
+            pub_year: w.publication_year || '',
+            authors: auths,
+            is_oa: Boolean(w.open_access && w.open_access.is_oa),
+            oa_url: (w.open_access && w.open_access.oa_url) || '',
+            is_retracted: Boolean(w.is_retracted)
+          };
+        }
+        if (oa.results) {
+          if (!oa.results.length) return { status: 'not_found', query: q, audits: [] };
+          if (pmcMatch) return { status: 'unaudited_external', query: q, audits: [], work: mapOa(oa.results[0]), request_count: 0 };
+          return { status: 'search_results', query: q, results: oa.results.map(mapOa) };
+        }
+        return { status: 'unaudited_external', query: q, audits: [], work: mapOa(oa), request_count: 0 };
+      }).catch(function() { return { status: 'not_found', query: q, audits: [] }; });
+    });
+  }
+  function doLookup(query) {
+    var q = String(query || '').trim();
+    if (!q || !ulRes) return;
+    ulRes.hidden = false;
+    ulRes.innerHTML = '<div class="lookup-card"><p class="lookup-meta">Checking verified archive, queue, and OpenAlex for <code>' + escH(q) + '</code>...</p></div>';
+    fetch('/api/v1/lookup?q=' + encodeURIComponent(q), { headers: { 'Accept': 'application/json' } })
+      .then(function(r) { if (!r.ok) throw new Error('api_' + r.status); return r.json(); })
+      .catch(function() { return fallbackLookup(q); })
+      .then(function(data) { renderLookup(data); });
+  }
+  function renderLookup(data) {
+    if (!ulRes) return;
+    ulRes.hidden = false;
+    if (!data || data.status === 'not_found') {
+      ulRes.innerHTML = '<div class="lookup-card"><div class="lookup-card-head"><span class="lookup-badge is-ext">No match found</span><button type="button" class="co-act" data-close-lookup="1">Close</button></div><p class="lookup-summary">No paper matched <code>' + escH((data && data.query) || '') + '</code>. Try a full DOI (10.xxxx/...), PMCID, PMID, arXiv ID, or paper title.</p></div>';
+      return;
+    }
+    if (data.status === 'search_results') {
+      var items = (data.results || []).slice(0, 8);
+      var lis = items.map(function(it) {
+        var tag = it.audit_status === 'audited'
+          ? '<span class="lookup-badge ' + (it.effective_verdict === 'REPRODUCED_CLEAN' ? 'is-clean' : 'is-finding') + '">' + (it.effective_verdict === 'REPRODUCED_CLEAN' ? 'Audited: clean' : 'Audited: discrepancy') + '</span>'
+          : (it.audit_status === 'queued' ? '<span class="lookup-badge is-queued">Queued</span>' : '<span class="lookup-badge is-ext">Unaudited</span>');
+        var pickVal = it.work_id || it.doi || it.openalex_id || it.title;
+        return '<li><div><button type="button" class="lookup-pick" data-pick-query="' + escH(pickVal) + '">' + escH(it.title) + '</button><div class="lookup-meta">' + escH(it.journal_name || '') + (it.pub_year ? ' (' + escH(it.pub_year) + ')' : '') + (it.doi ? ' &middot; DOI: ' + escH(it.doi) : '') + '</div></div>' + tag + '</li>';
+      }).join('');
+      ulRes.innerHTML = '<div class="lookup-card"><div class="lookup-card-head"><span class="lookup-badge is-ext">' + items.length + ' matching papers</span><button type="button" class="co-act" data-close-lookup="1">Close</button></div><ul class="lookup-list">' + lis + '</ul></div>';
+      return;
+    }
+    if (data.status === 'audited' && data.audits && data.audits.length) {
+      var a = data.audits[0];
+      var isClean = a.effective_verdict === 'REPRODUCED_CLEAN';
+      var bCls = isClean ? 'is-clean' : 'is-finding';
+      var bTxt = isClean ? 'Reproduced clean' : 'Confirmed discrepancy';
+      var relNote = a.match_relation === 'linked_version' ? ' (matched via linked preprint or journal version)' : '';
+      var scope = a.examination_scope || {};
+      var scopeHtml = '';
+      if (scope.examined_labels && scope.examined_labels.length) {
+        scopeHtml = '<div class="lookup-scope">' + scope.examined_labels.map(function(l) { return '<span class="lookup-chip is-examined">Examined: ' + escH(l) + '</span>'; }).join('') + (scope.unexamined_labels || []).slice(0, 3).map(function(l) { return '<span class="lookup-chip">Not in scope: ' + escH(l) + '</span>'; }).join('') + '</div>';
+      }
+      ulRes.innerHTML = '<div class="lookup-card">' +
+        '<div class="lookup-card-head"><span class="lookup-badge ' + bCls + '">' + bTxt + escH(relNote) + '</span><button type="button" class="co-act" data-close-lookup="1">Close</button></div>' +
+        '<div class="lookup-title">' + escH(a.title) + '</div>' +
+        '<p class="lookup-meta">' + escH(a.journal_name || '') + (a.pub_year ? ' (' + escH(a.pub_year) + ')' : '') + (a.doi ? ' &middot; DOI: ' + escH(a.doi) : '') + ' &middot; Audit ID: <code>' + escH(a.work_id) + '</code></p>' +
+        '<p class="lookup-summary">' + escH(a.plain_summary || '') + '</p>' +
+        scopeHtml +
+        '<div class="lookup-actions"><a class="btn" href="audits/' + escH(a.work_id) + '/index.html">Open verified audit</a></div>' +
+        '</div>';
+      return;
+    }
+    var work = data.work || data.queue_entry || {};
+    var qe = data.queue_entry || null;
+    var reqCount = Number(data.request_count || (qe && qe.request_count) || 0);
+    var promptTxt = (data.actions && data.actions.agent_prompt) ? data.actions.agent_prompt : buildAgentPrompt(work, qe);
+    var badgeHtml = qe
+      ? '<span class="lookup-badge is-queued">Queued #' + escH(qe.rank) + ' &middot; score ' + escH(qe.priority_score) + '</span>'
+      : '<span class="lookup-badge is-ext">Not yet audited</span>';
+    var retWarn = work.is_retracted ? ' &middot; <strong style="color:var(--crimson);">Marked retracted in OpenAlex</strong>' : '';
+    var oaNote = work.is_oa === true ? 'Open access' : (work.is_oa === false ? 'Closed access (authors or rightsholders can run locally)' : 'No audit record yet; absence of a record is not a pass');
+    var reqPayload = JSON.stringify({
+      work_id: (qe && qe.work_id) || '',
+      doi: cleanDoiStr(work.doi || ''),
+      pmcid: work.pmcid || '',
+      pmid: work.pmid || '',
+      title: work.title || '',
+      journal_name: work.journal_name || '',
+      pub_year: work.pub_year || null,
+      is_oa: Boolean(work.is_oa || qe)
+    });
+    ulRes.innerHTML = '<div class="lookup-card">' +
+      '<div class="lookup-card-head">' + badgeHtml + '<button type="button" class="co-act" data-close-lookup="1">Close</button></div>' +
+      '<div class="lookup-title">' + escH(work.title || data.query) + '</div>' +
+      '<p class="lookup-meta">' + escH(work.journal_name || '') + (work.pub_year ? ' (' + escH(work.pub_year) + ')' : '') + (work.doi ? ' &middot; DOI: ' + escH(work.doi) : '') + ' &middot; ' + escH(oaNote) + retWarn + '</p>' +
+      '<p class="lookup-meta" id="lookup-req-status">Community audit requests: <code>' + reqCount + '</code>. No audit record does not mean a paper passed verification.</p>' +
+      '<div class="lookup-actions">' +
+      '<button type="button" class="btn" data-copy="' + escH(promptTxt) + '">Copy agent prompt to audit this paper</button>' +
+      '<select id="lookup-check-family" aria-label="Requested check type"><option value="any">Any forensic check</option><option value="statistical_consistency">Statistical math</option><option value="citation_integrity">Citations and retractions</option><option value="registry_or_version_drift">Registry or preprint drift</option><option value="plagiarism_or_overlap">Plagiarism and overlap</option><option value="funding_or_coi">Funding and COI</option><option value="data_or_code">Data and code rerun</option></select>' +
+      '<button type="button" class="btn btn-sec" id="lookup-req-btn" data-req-payload="' + escH(reqPayload) + '">Request audit (+1)</button>' +
+      '</div></div>';
+  }
+  if (ulForm && ulInput && ulRes) {
+    ulForm.addEventListener('submit', function(ev) {
+      ev.preventDefault();
+      doLookup(ulInput.value);
+    });
+    ulRes.addEventListener('click', function(ev) {
+      var closeBtn = ev.target && ev.target.closest ? ev.target.closest('[data-close-lookup]') : null;
+      if (closeBtn) { ulRes.hidden = true; return; }
+      var pickBtn = ev.target && ev.target.closest ? ev.target.closest('[data-pick-query]') : null;
+      if (pickBtn) {
+        var pq = pickBtn.getAttribute('data-pick-query') || '';
+        ulInput.value = pq;
+        doLookup(pq);
+        return;
+      }
+      var reqBtn = ev.target && ev.target.closest ? ev.target.closest('#lookup-req-btn') : null;
+      if (reqBtn) {
+        var rawP = reqBtn.getAttribute('data-req-payload') || '{}';
+        var famSel = document.getElementById('lookup-check-family');
+        var bodyObj = JSON.parse(rawP);
+        bodyObj.check_family = famSel ? famSel.value : 'any';
+        reqBtn.disabled = true;
+        reqBtn.textContent = 'Recording request...';
+        fetch('/api/v1/requests', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(bodyObj)
+        }).then(function(r) { return r.json(); }).then(function(out) {
+          if (out && out.ok) {
+            reqBtn.textContent = out.duplicate ? ('Already requested (' + out.count + ')') : ('Requested (' + out.count + ')');
+            var st = document.getElementById('lookup-req-status');
+            if (st) st.innerHTML = 'Community audit requests: <code>' + Number(out.count || 1) + '</code>. Visible immediately on the Priority Queue under Requested by readers.';
+          } else {
+            reqBtn.disabled = false;
+            reqBtn.textContent = 'Request audit (+1)';
+          }
+        }).catch(function() {
+          reqBtn.disabled = false;
+          reqBtn.textContent = 'Request audit (+1)';
+        });
+      }
+    });
+    var initParams = new URLSearchParams(window.location.search || '');
+    var initQ = initParams.get('lookup') || initParams.get('doi') || '';
+    if (initQ) {
+      ulInput.value = initQ;
+      doLookup(initQ);
+    }
+  }
 })();
 </script>
 <script>

@@ -16,6 +16,7 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 from plain_summary import resolve_plain_summary  # noqa: E402
+from scope_metadata import infer_examination_scope  # noqa: E402
 
 PAGES_BASE_URL = "https://academicaudit.site"
 REPO_URL = "https://github.com/ambientchiefbridge-cmd/academic-audit"
@@ -280,6 +281,53 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
 
     plain_summary = resolve_plain_summary(proof, manifest)
     summary_lines = [ln.strip() for ln in plain_summary.splitlines() if ln.strip()]
+    scope_info = manifest.get("examination_scope") if isinstance(manifest.get("examination_scope"), dict) else infer_examination_scope(proof, snapshot)
+    examined_labels = list(scope_info.get("examined_labels") or [])
+    unexamined_labels = list(scope_info.get("unexamined_labels") or [])
+    examined_layers = list(scope_info.get("examined_layers") or [])
+    verifier_commit = str(manifest.get("verifier_git_commit") or "").strip()
+    if len(verifier_commit) == 40:
+        verifier_commit_html = (
+            f'<code><a href="{REPO_URL}/commit/{html.escape(verifier_commit)}" '
+            f'rel="noopener noreferrer">{html.escape(verifier_commit[:12])}</a></code>'
+        )
+    else:
+        verifier_commit_html = "<code>base-branch deterministic kernel</code>"
+
+    exam_chips = "".join(f'<span class="scope-chip is-examined">{html.escape(lbl)}</span>' for lbl in examined_labels)
+    unexam_chips = "".join(f'<span class="scope-chip is-unexamined">{html.escape(lbl)}</span>' for lbl in unexamined_labels)
+    scope_strip_html = (
+        '<div class="scope-strip" aria-label="Scope of examination">'
+        f'<div class="scope-row"><span class="scope-key">Examined:</span> {exam_chips or "<span>none recorded</span>"}</div>'
+        + (f'<div class="scope-row"><span class="scope-key">Not in scope:</span> {unexam_chips}</div>' if unexam_chips else "")
+        + "</div>"
+    )
+
+    version_strip_html = ""
+    vlinks = work_meta.get("version_links")
+    if isinstance(vlinks, dict):
+        stage = str(vlinks.get("current_version_stage") or "").strip().lower()
+        linked_items = [v for v in (vlinks.get("linked_versions") or []) if isinstance(v, dict)]
+        if linked_items or stage in ("preprint", "published"):
+            stage_label = "Preprint" if stage == "preprint" else ("Published article" if stage == "published" else "Version record")
+            rel_bits: list[str] = []
+            for lv in linked_items[:3]:
+                lv_val = str(lv.get("value") or "").strip()
+                lv_url = str(lv.get("url") or "").strip()
+                lv_rel = str(lv.get("relation") or "linked_version").replace("_", " ")
+                lv_venue = str(lv.get("venue") or "").strip()
+                label_txt = f"{lv_rel}: {lv_val}" + (f" ({lv_venue})" if lv_venue else "")
+                if lv_url and lv_url.startswith("https://"):
+                    rel_bits.append(f'<a href="{html.escape(lv_url, quote=True)}" rel="noopener noreferrer">{html.escape(label_txt)}</a>')
+                elif lv_val:
+                    rel_bits.append(f"<code>{html.escape(label_txt)}</code>")
+            if rel_bits:
+                version_strip_html = (
+                    '<div class="version-strip" aria-label="Linked versions">'
+                    f'<span class="scope-key">Version audited:</span> {html.escape(stage_label)} &middot; '
+                    + " &middot; ".join(rel_bits)
+                    + "</div>"
+                )
 
     editors = work_meta.get("editors") or []
     editor_str = ", ".join(str(e.get("name") or "") for e in editors if e.get("name")) or "Not listed in JATS XML"
@@ -502,6 +550,13 @@ main {{ max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 4
 .plain-summary.is-clean .plain-summary-label {{ color: var(--forest); }}
 .plain-summary p {{ margin: 0 0 8px; font: 16.5px/1.58 var(--serif); color: var(--ink); }}
 .plain-summary p:last-child {{ margin-bottom: 0; }}
+.scope-strip, .version-strip {{ margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }}
+.scope-row {{ margin: 0 0 5px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }}
+.scope-row:last-child {{ margin-bottom: 0; }}
+.scope-key {{ font-weight: 700; color: var(--ink); margin-right: 3px; }}
+.scope-chip {{ display: inline-block; padding: 1px 6px; border: 1px solid var(--rule); font-size: 11.5px; line-height: 1.35; }}
+.scope-chip.is-examined {{ color: var(--forest); background: #f0f8f3; border-color: #b7d8c4; }}
+.scope-chip.is-unexamined {{ color: var(--muted); background: var(--paper-tint); }}
 article.audit-body h2 {{ font: 700 20px/1.25 var(--serif); color: var(--ink); margin: 28px 0 10px; padding-bottom: 5px; border-bottom: 1px solid var(--rule); }}
 article.audit-body h3 {{ font: 700 17px/1.3 var(--serif); color: var(--ink); margin: 20px 0 8px; }}
 article.audit-body p {{ margin: 0 0 14px; }}
@@ -538,7 +593,8 @@ footer {{ max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 2
 <nav class="top"><div class="nav-inner">
   <a href="../../index.html">Overview</a>
   <a href="../../about/index.html">About</a>
-  <a href="../../network/index.html">Network Map</a>
+  <a href="../../network/index.html">Audit Map</a>
+  <a href="../../audits/index.html">Completed Audits</a>
   <a href="../../queue/index.html">Priority Queue</a>
   <a href="../../journals/index.html">Journals</a>
   <a href="../../authors/index.html">Authors (ORCID)</a>
@@ -555,6 +611,8 @@ footer {{ max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 2
     <div class="plain-summary-label">{html.escape(summary_heading)}</div>
     {summary_paras}
   </section>
+  {scope_strip_html}
+  {version_strip_html}
 </header>
 {rebuttal_html}
 <article class="audit-body">
@@ -567,6 +625,7 @@ footer {{ max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 2
       <tr><th>Work ID</th><td><code>{html.escape(work_id)}</code></td><th>Track</th><td><code>{html.escape(track)}</code></td></tr>
       <tr><th>Verdict codes</th><td><code>{html.escape(", ".join(codes))}</code></td><th>Handling editor</th><td>{html.escape(editor_str)}</td></tr>
       <tr><th>Review turnaround</th><td>{html.escape(turnaround_str)}</td><th>Canonical sources</th><td>{len(snapshot.get("sources") or [])}</td></tr>
+      <tr><th>Verifier kernel</th><td>{verifier_commit_html}</td><th>Examined layers</th><td><code>{html.escape(", ".join(examined_layers) or "none")}</code></td></tr>
       <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>{html.escape(ts_sha or "pending timestamp")}</code></td></tr>
     </table>
     <div class="checks-wrap">

@@ -688,6 +688,51 @@ def _build_audit_feedback_state(
     }
 
 
+def _clean_doi_key(raw: str) -> str:
+    d = str(raw or "").strip()
+    d = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", d, flags=re.IGNORECASE)
+    d = re.sub(r"^doi:\s*", "", d, flags=re.IGNORECASE)
+    return d.rstrip(".,;:)").lower()
+
+
+def _load_community_requests(root: Path) -> dict[str, int]:
+    """Load community reader request counts from catalog/requests.json and optional .desk/live_requests.json."""
+    counts: dict[str, int] = {}
+    for rel in (root / "catalog" / "requests.json", root / ".desk" / "live_requests.json"):
+        if not rel.is_file():
+            continue
+        try:
+            data = json.loads(rel.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        for item in data.get("requests") or data.get("items") or []:
+            if not isinstance(item, dict):
+                continue
+            cnt = max(0, int(item.get("count") or 0))
+            if cnt <= 0:
+                continue
+            keys: list[str] = []
+            raw_k = str(item.get("key") or "").strip().lower()
+            if raw_k:
+                keys.append(raw_k)
+            wid = str(item.get("work_id") or "").strip().lower()
+            if wid:
+                keys.append(f"work_id:{wid}")
+            doi = _clean_doi_key(str(item.get("doi") or ""))
+            if doi:
+                keys.append(f"doi:{doi}")
+            pmcid = str(item.get("pmcid") or "").strip().lower()
+            if pmcid:
+                keys.append(f"pmcid:{pmcid}")
+            pmid = re.sub(r"\D+", "", str(item.get("pmid") or "")).lstrip("0")
+            if pmid:
+                keys.append(f"pmid:{pmid}")
+            for k in keys:
+                if cnt > counts.get(k, 0):
+                    counts[k] = cnt
+    return counts
+
+
 def score_catalog_works(
     root: Path,
     works: list[dict[str, Any]] | None = None,
@@ -763,6 +808,7 @@ def score_catalog_works(
             works_by_inst[ik].append(wid)
 
     # Pass 4: Score every catalog work
+    req_counts = _load_community_requests(root)
     p0 = 0.40
     alpha_tr = 3.0
     scored: list[dict[str, Any]] = []
@@ -1003,21 +1049,36 @@ def score_catalog_works(
         has_full_text = bool(w.get("pmcid") or w.get("oa_pdf_url"))
         raw_total = min(100.0, impact_score + detection_score + association_score)
         non_emp_mult = 0.28 if non_emp else 1.0
-        if not has_full_text:
-            priority_score = round(raw_total * 0.15, 2)
-        else:
-            priority_score = round(raw_total * non_emp_mult, 2)
+        base_priority = raw_total * 0.15 if not has_full_text else raw_total * non_emp_mult
+
+        w_doi_clean = _clean_doi_key(str(w.get("doi") or ""))
+        w_pmc_clean = str(w.get("pmcid") or "").strip().lower()
+        w_pmid_clean = re.sub(r"\D+", "", str(w.get("pmid") or "")).lstrip("0")
+        req_count = max(
+            req_counts.get(f"work_id:{wid.lower()}", 0),
+            req_counts.get(f"doi:{w_doi_clean}", 0) if w_doi_clean else 0,
+            req_counts.get(f"pmcid:{w_pmc_clean}", 0) if w_pmc_clean else 0,
+            req_counts.get(f"pmid:{w_pmid_clean}", 0) if w_pmid_clean else 0,
+        )
+        demand_boost = round(min(3.5, 1.5 * math.log2(1.0 + req_count)), 2) if req_count > 0 else 0.0
+        if req_count > 0:
+            assoc_tags.append("community_requested")
+        priority_score = round(min(100.0, base_priority + demand_boost), 2)
 
         scored.append(
             {
                 "work_id": wid,
                 "track": track,
                 "title": title,
+                "doi": w_doi_clean,
+                "pmcid": str(w.get("pmcid") or "").strip().upper(),
                 "journal_name": journal_raw,
                 "pub_year": pub_year,
                 "cited_by_count": cites,
                 "has_full_text": has_full_text,
                 "is_non_empirical": non_emp,
+                "request_count": req_count,
+                "demand_boost": demand_boost,
                 "priority_score": priority_score,
                 "impact_score": impact_score,
                 "detection_score": detection_score,
@@ -1037,6 +1098,7 @@ def score_catalog_works(
                     "non_empirical_multiplier": non_emp_mult,
                     "prior_finding_contagion": round(prior_finding_pts, 2),
                     "catalog_cluster_leverage": round(cluster_pts, 2),
+                    "community_demand": demand_boost,
                 },
                 "associations": {
                     "confirmed_links": confirmed_links[:10],

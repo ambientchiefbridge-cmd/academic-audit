@@ -253,12 +253,35 @@
     "UNDISCLOSED_RETRACTED_CITATION_DEPENDENCY": {
       "severity": "STRUCTURAL_VALIDITY_FAILURE",
       "category": "FINDING_CONFIRMED",
-      "kernel_checks": ["structural_isomorphism"],
+      "kernel_checks": ["structural_isomorphism", "citation_claim_integrity"],
       "description": "Anchored bibliography cites a work whose canonical metadata confirms retraction prior to the target paper's publication without disclosing retraction status, or removing a retracted included study flips a meta-analytic conclusion.",
       "required_falsification_fields": [
         "retraction_predates_target_verified",
         "retraction_disclosure_searched",
         "reference_list_quote"
+      ]
+    },
+    "CITATION_CLAIM_CONTRADICTION": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["citation_claim_integrity"],
+      "description": "Anchored in-text citation attributes statistical significance, sample size, or human clinical trial design to a cited reference that is directly contradicted by an anchored verbatim passage in the cited work's canonical record.",
+      "required_falsification_fields": [
+        "single_reference_attribution_verified",
+        "subgroup_or_secondary_outcome_checked",
+        "cited_work_quote"
+      ]
+    },
+    "UNDISCLOSED_PREPRINT_PUBLICATION_DRIFT": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["version_diff"],
+      "description": "Comparison of anchored canonical preprint and published journal versions of the same study reveals an undisclosed primary-outcome switch, >20% sample-size or arm change, or focal hypothesis significance flip.",
+      "required_falsification_fields": [
+        "same_study_cohort_verified",
+        "version_amendment_disclosure_searched",
+        "preprint_quote",
+        "published_methods_quote"
       ]
     },
     "CITATION_SEQUENCE_PARAPHRASE_OVERLAP": {
@@ -287,7 +310,7 @@
     "REPRODUCED_CLEAN": {
       "severity": "REPRODUCED_CLEAN",
       "category": "REPRODUCED_CLEAN",
-      "kernel_checks": ["grim", "grimmer", "sprite_milp", "nhst", "contingency", "registry_diff", "reexecution_sandbox", "baseline_carlisle", "law_review_overlap", "synthetic_data_forensics", "citation_forensics", "evidential_fragility", "spreadsheet_forensics", "correlation_matrix_forensics", "supplement_conservation", "portfolio_reuse", "plot_geometry", "structural_isomorphism", "funding_coi"],
+      "kernel_checks": ["grim", "grimmer", "sprite_milp", "nhst", "contingency", "registry_diff", "reexecution_sandbox", "baseline_carlisle", "law_review_overlap", "synthetic_data_forensics", "citation_forensics", "citation_claim_integrity", "evidential_fragility", "spreadsheet_forensics", "correlation_matrix_forensics", "supplement_conservation", "portfolio_reuse", "plot_geometry", "structural_isomorphism", "funding_coi", "version_diff"],
       "description": "All audited summary statistics, table margins, registry records, deposited dataset pipelines, or historical attribution checks reproduce within standard tolerances with zero confirmed anomalies.",
       "required_falsification_fields": [
         "methods_quote"
