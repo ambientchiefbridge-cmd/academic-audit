@@ -36,6 +36,11 @@ TOOLS_DIR = ROOT / "tools"
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
+from forensics.fabrication_indicators import (  # noqa: E402
+    MEAN_SD_PM_RE,
+    extract_jats_table_forensic_leads,
+    verify_synthetic_data_forensics,
+)
 from forensics.source_anchor import (  # noqa: E402
     _http_get,
     extract_jats_editorial_metadata,
@@ -1008,6 +1013,19 @@ def cmd_precheck(args: argparse.Namespace) -> int:
                         break
             if len(star_footnote_disclosure_lines) >= 12:
                 break
+        pdf_num_tokens: list[str] = []
+        for m_ms in MEAN_SD_PM_RE.finditer(full_text):
+            for tok in (m_ms.group(1), m_ms.group(2)):
+                if "." in tok and len(tok.split(".", 1)[1]) >= 2:
+                    pdf_num_tokens.append(tok)
+        pdf_td_leads: list[dict[str, Any]] = []
+        if len(pdf_num_tokens) >= 40:
+            try:
+                td_res = verify_synthetic_data_forensics(mode="terminal_digit_anomaly", values=pdf_num_tokens, min_decimals=2)
+                if td_res["verdict_code"] != "REPRODUCED_CLEAN":
+                    pdf_td_leads.append(td_res)
+            except Exception:
+                pass
         leads = {
             "work_id": wid,
             "source_kind": "oa_pdf",
@@ -1017,6 +1035,11 @@ def cmd_precheck(args: argparse.Namespace) -> int:
             "quoted_spans_detected": len(quoted_spans),
             "star_footnote_disclosure_lines": star_footnote_disclosure_lines,
             "unquoted_analytical_candidates": candidates,
+            "fabrication_leads": {
+                "summary_decimal_tokens_count": len(pdf_num_tokens),
+                "terminal_digit_leads": pdf_td_leads,
+                "total_flagged": len(pdf_td_leads),
+            },
         }
         out_path = cache_dir / "precheck_leads.json"
         out_path.write_text(json.dumps(leads, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -1060,6 +1083,8 @@ def cmd_precheck(args: argparse.Namespace) -> int:
         if COI_SNIPPET_RE.search(s)
     ][:5]
 
+    fab_leads = extract_jats_table_forensic_leads(raw)
+
     leads = {
         "work_id": wid,
         "editorial_metadata": jats_meta,
@@ -1069,6 +1094,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
         "nhst_candidates_scanned": len(nhst_leads),
         "nhst_flagged": [x for x in nhst_leads if x["verdict_code"] != "REPRODUCED_CLEAN"],
         "nhst_clean_sample": [x for x in nhst_leads if x["verdict_code"] == "REPRODUCED_CLEAN"][:10],
+        "fabrication_leads": fab_leads,
     }
     out_path = cache_dir / "precheck_leads.json"
     out_path.write_text(json.dumps(leads, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -1076,7 +1102,8 @@ def cmd_precheck(args: argparse.Namespace) -> int:
         f"Precheck {wid}: tables={jats_meta['table_count']}, figures={jats_meta['figure_count']}, "
         f"editors={len(jats_meta['editors'])}, ncts={len(jats_meta['nct_ids'])}, "
         f"spinbot_tells={len(spinbot_tells_found)}, funding_groups={len(funding_groups)}, "
-        f"nhst_scanned={len(nhst_leads)}, nhst_flagged={len(leads['nhst_flagged'])}"
+        f"nhst_scanned={len(nhst_leads)}, nhst_flagged={len(leads['nhst_flagged'])}, "
+        f"fab_flagged={fab_leads['total_flagged']}"
     )
     print(f"Saved leads to {out_path}")
     return 0

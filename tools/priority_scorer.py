@@ -469,6 +469,10 @@ def _read_local_precheck_bonus(root: Path, wid: str) -> tuple[float, list[str]]:
     if data.get("spinbot_tells_found"):
         pts += 4.0
         notes.append(f"precheck:spinbot({len(data['spinbot_tells_found'])})")
+    fab_total = int((data.get("fabrication_leads") or {}).get("total_flagged") or 0)
+    if fab_total > 0:
+        pts += 5.0
+        notes.append(f"precheck:fabrication_lead({fab_total})")
     ncts = (data.get("editorial_metadata") or {}).get("nct_ids") or []
     if ncts or data.get("funding_groups"):
         pts += 2.0

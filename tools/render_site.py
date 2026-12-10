@@ -21,6 +21,8 @@ SOCIAL_CARD_VER = "2"
 INDEXNOW_KEY = "8f4c2a9e7b1d6c3f5a0e8d2b4c6f9a1e"
 
 VERDICT_CODE_LABELS: dict[str, str] = {
+    "ARITHMETIC_IMPOSSIBILITY": "reported mean or SD impossible for discrete sample size",
+    "BASELINE_DISTRIBUTION_ANOMALY": "baseline table distribution incompatible with randomization",
     "DECISION_P_MISMATCH": "reported p-value disagrees with test statistic",
     "CONTINGENCY_MARGIN_IMPOSSIBILITY": "2x2 table counts fail margin or p-value check",
     "BOUNDED_DISTRIBUTION_INFEASIBLE": "reported mean or SD infeasible for integer N",
@@ -31,6 +33,8 @@ VERDICT_CODE_LABELS: dict[str, str] = {
     "DISGUISED_PLAGIARISM_SPINBOT": "unattributed textual overlap or paraphrasing",
     "UNATTRIBUTED_VERBATIM_OVERLAP": "unattributed verbatim or near-verbatim text overlap",
     "UNDISCLOSED_FUNDING_OR_COI": "undisclosed funding or conflict of interest",
+    "SYNTHETIC_DATA_DISPERSION_ANOMALY": "synthetic dispersion, cloned summary tuples, or terminal-digit anomaly",
+    "PHANTOM_OR_MISMATCHED_CITATION": "cited DOI resolves to unrelated work and authors",
     "DUPLICATE_IMAGE_REGION_DETECTED": "duplicated image region detected",
     "PRIMARY_DATA_REANALYSIS_MISMATCH": "open dataset reanalysis disagrees with text",
     "REPRODUCED_CLEAN": "reproduced clean against source checks",

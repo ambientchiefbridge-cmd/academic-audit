@@ -162,10 +162,32 @@
         "prior_passage_quote"
       ]
     },
+    "SYNTHETIC_DATA_DISPERSION_ANOMALY": {
+      "severity": "MATHEMATICAL_IMPOSSIBILITY",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["synthetic_data_forensics"],
+      "description": "Anchored tabular summary statistics exhibit rounding-guarded variance hyper-uniformity across independent groups (left-tail Bartlett p < 0.0005), cloned multi-decimal (mean, SD) tuples across distinct subgroups/variables (Poisson collision upper bound p < 0.0001), or non-uniform terminal digits across >= 40 multi-decimal values (Pearson chi-square and G-test p < 0.0005).",
+      "required_falsification_fields": [
+        "independent_subgroups_or_unrounded_noise_verified",
+        "rounding_precision_and_scale_checked",
+        "table_or_methods_quote"
+      ]
+    },
+    "PHANTOM_OR_MISMATCHED_CITATION": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["citation_forensics"],
+      "description": "Anchored bibliography entry cites an explicit DOI whose canonical OpenAlex metadata resolves to completely disjoint author surnames and an unrelated work title (Jaccard overlap < 0.10).",
+      "required_falsification_fields": [
+        "doi_verbatim_in_reference_verified",
+        "typo_or_adjacent_doi_checked",
+        "reference_list_quote"
+      ]
+    },
     "REPRODUCED_CLEAN": {
       "severity": "REPRODUCED_CLEAN",
       "category": "REPRODUCED_CLEAN",
-      "kernel_checks": ["grim", "grimmer", "sprite_milp", "nhst", "contingency", "registry_diff", "reexecution_sandbox", "baseline_carlisle", "law_review_overlap"],
+      "kernel_checks": ["grim", "grimmer", "sprite_milp", "nhst", "contingency", "registry_diff", "reexecution_sandbox", "baseline_carlisle", "law_review_overlap", "synthetic_data_forensics", "citation_forensics"],
       "description": "All audited summary statistics, table margins, registry records, deposited dataset pipelines, or historical attribution checks reproduce within standard tolerances with zero confirmed anomalies.",
       "required_falsification_fields": [
         "methods_quote"

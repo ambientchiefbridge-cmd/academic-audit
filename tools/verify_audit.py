@@ -24,6 +24,10 @@ from forensics.baseline_and_figures import (  # noqa: E402
     verify_baseline_table_carlisle,
     verify_subpanel_duplication,
 )
+from forensics.fabrication_indicators import (  # noqa: E402
+    verify_citation_forensics,
+    verify_synthetic_data_forensics,
+)
 from forensics.funding_and_coi import verify_undisclosed_coi  # noqa: E402
 from forensics.law_review_overlap import verify_law_review_overlap  # noqa: E402
 from forensics.plagiarism_and_mills import verify_spinbot_plagiarism  # noqa: E402
@@ -300,6 +304,20 @@ def _run_kernel_check(
             )
         elif ctype == "regression_consistency":
             res = verify_regression_parameter(**params)
+        elif ctype == "synthetic_data_forensics":
+            res = verify_synthetic_data_forensics(**params)
+        elif ctype == "citation_forensics":
+            canon_sid = str(params.get("canonical_source_id") or "")
+            if canon_sid not in sources:
+                return {}, errors + [f"Gate A: citation_forensics missing canonical_source_id {canon_sid!r} in sources"]
+            canon_obj = json.loads(sources[canon_sid].decode("utf-8"))
+            res = verify_citation_forensics(
+                cited_entry_quote=str((locator or {}).get("verbatim_quote") or params.get("cited_entry_quote") or ""),
+                cited_doi=str(params.get("cited_doi") or ""),
+                claimed_author_surnames=list(params.get("claimed_author_surnames") or []),
+                claimed_title=str(params.get("claimed_title") or ""),
+                canonical_openalex_obj=canon_obj,
+            )
         elif ctype == "spinbot_plagiarism":
             prior_sid = str(params.get("prior_source_id") or "")
             if prior_sid not in sources:

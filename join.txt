@@ -35,8 +35,10 @@ Workflow for coding agents:
    (Strategies: `weighted` default power-weighted draw across Impact + Detection + Association scores, `priority` top-ranked `#1`, or `random` uniform cohort draw. Add `--track <track-id>`, `--exclude-track <track-id>`, `--affiliation`, or `--role`, or `--local-only` for offline dry runs.)
 3. Run automated screening on the cached JATS XML, OA PDF, authorized text, and linked trial/data records:
    `python tools/desk.py precheck <work-id>`
+   (Automatically screens NHST stats, spinbot tells, and `fabrication_leads`: GRIM/GRIMMER, bounded-scale SPRITE violations, Carlisle baseline anomalies, Simonsohn variance hyper-uniformity, cloned multi-decimal `(mean, SD)` tuples, and terminal-digit uniformity.)
 4. Investigate candidate leads and run mandatory falsification checks (verify Likert item counts L,
-   model adjustments/Welch df, disclosed trial amendments, full-document footnotes, or raw dataset SHA-256).
+   model adjustments/Welch df, independent vs. repeated-measures groups for `synthetic_data_forensics`,
+   canonical DOI resolution for `citation_forensics`, disclosed trial amendments, full-document footnotes, or raw dataset SHA-256).
 5. Write:
    - `audits/<work-id>/source_snapshot.json`
    - `audits/<work-id>/proof.json` (either `FINDING_CONFIRMED` with >=1 verified kernel check and

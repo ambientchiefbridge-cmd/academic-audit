@@ -23,6 +23,11 @@ from forensics.baseline_and_figures import (  # noqa: E402
     verify_baseline_table_carlisle,
     verify_subpanel_duplication,
 )
+from forensics.fabrication_indicators import (  # noqa: E402
+    extract_jats_table_forensic_leads,
+    verify_citation_forensics,
+    verify_synthetic_data_forensics,
+)
 from forensics.funding_and_coi import verify_undisclosed_coi  # noqa: E402
 from forensics.law_review_overlap import verify_law_review_overlap  # noqa: E402
 from forensics.plagiarism_and_mills import verify_spinbot_plagiarism  # noqa: E402
@@ -617,6 +622,129 @@ class TestForensicsKernel(unittest.TestCase):
         )
         self.assertEqual(res_clean["verdict_code"], "REPRODUCED_CLEAN")
         self.assertLess(res_clean["max_contiguous_words"], 5)
+
+    def test_synthetic_data_variance_cloning_terminal_digits_and_citation_forensics(self) -> None:
+        # 1. Variance hyper-uniformity across 4 large independent groups (passes adversarial rounding guard)
+        res_var = verify_synthetic_data_forensics(
+            mode="variance_hyper_uniformity",
+            groups=[
+                {"label": "Arm A", "n": 60, "sd": "4.20"},
+                {"label": "Arm B", "n": 60, "sd": "4.20"},
+                {"label": "Arm C", "n": 60, "sd": "4.20"},
+                {"label": "Arm D", "n": 60, "sd": "4.20"},
+            ],
+            sd_decimals=2,
+            independent_groups=True,
+        )
+        self.assertEqual(res_var["verdict_code"], "SYNTHETIC_DATA_DISPERSION_ANOMALY")
+        self.assertLess(res_var["p_left_rounding_guarded"], 0.0005)
+
+        # Coarse 1-decimal rounding with small N must NOT false-positive under adversarial rounding guard
+        res_var_coarse = verify_synthetic_data_forensics(
+            mode="variance_hyper_uniformity",
+            groups=[
+                {"label": "G1", "n": 10, "sd": "1.2"},
+                {"label": "G2", "n": 10, "sd": "1.2"},
+                {"label": "G3", "n": 10, "sd": "1.2"},
+            ],
+            sd_decimals=1,
+            independent_groups=True,
+        )
+        self.assertEqual(res_var_coarse["verdict_code"], "REPRODUCED_CLEAN")
+
+        # 2. Cloned multi-decimal (mean, SD) tuples across distinct experimental arms
+        res_clone = verify_synthetic_data_forensics(
+            mode="cloned_summary_tuples",
+            cells=[
+                {"label": "Biomarker A / Arm 1", "n": 50, "mean": "14.37", "sd": "2.86"},
+                {"label": "Biomarker A / Arm 2", "n": 50, "mean": "14.37", "sd": "2.86"},
+                {"label": "Biomarker B / Arm 1", "n": 50, "mean": "19.42", "sd": "3.18"},
+                {"label": "Biomarker B / Arm 2", "n": 50, "mean": "19.42", "sd": "3.18"},
+                {"label": "Biomarker C / Arm 1", "n": 50, "mean": "11.05", "sd": "2.14"},
+                {"label": "Biomarker C / Arm 2", "n": 50, "mean": "12.91", "sd": "2.67"},
+            ],
+            mean_decimals=2,
+            sd_decimals=2,
+        )
+        self.assertEqual(res_clone["verdict_code"], "SYNTHETIC_DATA_DISPERSION_ANOMALY")
+        self.assertEqual(res_clone["excess_duplicates"], 2)
+
+        # Distinct cells stay clean
+        res_clone_clean = verify_synthetic_data_forensics(
+            mode="cloned_summary_tuples",
+            cells=[
+                {"label": "A1", "n": 40, "mean": "14.37", "sd": "2.86"},
+                {"label": "A2", "n": 40, "mean": "15.12", "sd": "3.04"},
+                {"label": "B1", "n": 40, "mean": "19.42", "sd": "3.18"},
+                {"label": "B2", "n": 40, "mean": "18.88", "sd": "2.95"},
+            ],
+            mean_decimals=2,
+            sd_decimals=2,
+        )
+        self.assertEqual(res_clone_clean["verdict_code"], "REPRODUCED_CLEAN")
+
+        # 3. Terminal-digit uniformity test on 50 exact strings
+        skewed_vals = [f"12.{i % 9}7" for i in range(30)] + [f"14.{i % 9}3" for i in range(20)]
+        res_td = verify_synthetic_data_forensics(mode="terminal_digit_anomaly", values=skewed_vals, min_decimals=2)
+        self.assertEqual(res_td["verdict_code"], "SYNTHETIC_DATA_DISPERSION_ANOMALY")
+        self.assertLess(res_td["p_chi2"], 0.0005)
+
+        uniform_vals = [f"12.{i % 9}{d}" for i in range(5) for d in range(10)]
+        res_td_clean = verify_synthetic_data_forensics(mode="terminal_digit_anomaly", values=uniform_vals, min_decimals=2)
+        self.assertEqual(res_td_clean["verdict_code"], "REPRODUCED_CLEAN")
+
+        # 4. Phantom / mismatched citation DOI forensics
+        canon_oa = {
+            "doi": "https://doi.org/10.1000/real-biochem-2019",
+            "title": "Crystal Structure of Bacterial Pyruvate Kinase at High Resolution",
+            "authors": [{"name": "Elena Rostova"}, {"name": "Kenji Takahashi"}],
+        }
+        res_cit_bad = verify_citation_forensics(
+            cited_entry_quote="Smith, J. (2020). Civic Trust in European Democracies. doi:10.1000/real-biochem-2019",
+            cited_doi="10.1000/real-biochem-2019",
+            claimed_author_surnames=["Smith"],
+            claimed_title="Civic Trust in European Democracies",
+            canonical_openalex_obj=canon_oa,
+        )
+        self.assertEqual(res_cit_bad["verdict_code"], "PHANTOM_OR_MISMATCHED_CITATION")
+        self.assertEqual(res_cit_bad["shared_surnames"], [])
+
+        res_cit_ok = verify_citation_forensics(
+            cited_entry_quote="Rostova, E., & Takahashi, K. (2019). Crystal Structure of Bacterial Pyruvate Kinase. doi:10.1000/real-biochem-2019",
+            cited_doi="10.1000/real-biochem-2019",
+            claimed_author_surnames=["Rostova", "Takahashi"],
+            claimed_title="Crystal Structure of Bacterial Pyruvate Kinase",
+            canonical_openalex_obj=canon_oa,
+        )
+        self.assertEqual(res_cit_ok["verdict_code"], "REPRODUCED_CLEAN")
+
+        # 5. JATS XML table parser lead extraction
+        xml_fixture = b"""<article><body>
+          <table-wrap id="t1"><label>Table 1</label><caption><p>Four-arm trial outcomes (scale 1-5)</p></caption>
+          <table>
+            <thead><tr><th>Measure</th><th>Arm 1 (n=60)</th><th>Arm 2 (n=60)</th><th>Arm 3 (n=60)</th><th>Arm 4 (n=60)</th></tr></thead>
+            <tbody>
+              <tr><td>Score A</td><td>3.12 +/- 4.20</td><td>3.45 +/- 4.20</td><td>3.88 +/- 4.20</td><td>4.01 +/- 4.20</td></tr>
+            </tbody>
+          </table></table-wrap>
+        </body></article>"""
+        leads = extract_jats_table_forensic_leads(xml_fixture)
+        self.assertEqual(leads["tables_parsed"], 1)
+        self.assertGreaterEqual(len(leads["variance_hyper_uniformity_leads"]), 1)
+        self.assertGreaterEqual(len(leads["bounded_scale_leads"]), 1)
+
+        # Comma-formatted sample sizes (e.g., n = 39,152) must not truncate to n = 39 and false-flag GRIM
+        xml_comma_n = b"""<article><body>
+          <table-wrap id="t2"><label>Table 2</label><caption><p>Number of visits count summary</p></caption>
+          <table>
+            <thead><tr><th>Measure</th><th>Cohort A (n = 39,152)</th></tr></thead>
+            <tbody>
+              <tr><td>Number of visits</td><td>1.29 (2.97)</td></tr>
+            </tbody>
+          </table></table-wrap>
+        </body></article>"""
+        leads_comma = extract_jats_table_forensic_leads(xml_comma_n)
+        self.assertEqual(leads_comma["grim_grimmer_leads"], [])
 
 
 if __name__ == "__main__":
