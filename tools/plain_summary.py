@@ -46,6 +46,9 @@ PLAIN_VERDICT_EXPLANATIONS: dict[str, str] = {
     "CITATION_SEQUENCE_PARAPHRASE_OVERLAP": "the ordered sequence of cited references mirrors an earlier uncited work by different authors across seven or more densely aligned citations",
     "TABLE_SKELETON_TEMPLATE_CLONE": "a non-standard multi-section table layout and cell-ratio profile match an unrelated paper from purportedly different cohorts",
     "PAPER_CODE_IMPLEMENTATION_DRIFT": "published experimental claims, model lists, parameters, or scoring logic contradict the authors' linked code repository at its pinned commit",
+    "PANEL_OR_DID_DATA_ANOMALY": "panel or difference-in-differences pre-trend estimates are impossibly close to zero, raw entity series follow exact constant-growth or cloned trajectories, or sample counts shift across tables without disclosure",
+    "HISTORICAL_OR_ADMINISTRATIVE_CONTRADICTION": "claimed sample counts, program start dates, or geographic eligibility boundaries contradict an official historical, statutory, or census record",
+    "DOCUMENT_PROVENANCE_ANACHRONISM": "a purported archival PDF or image contains visible post-dated digital fonts, modern word-processor metadata, or raster editor traces incompatible with its claimed origin date",
     "REPRODUCED_CLEAN": "all checked numbers, tables, or attributions matched canonical public records with zero discrepancies",
 }
 

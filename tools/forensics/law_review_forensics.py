@@ -13,7 +13,7 @@ WORD_RE = re.compile(r"[a-z0-9']+")
 BLUEBOOK_CASE_RE = re.compile(
     r"(?:([A-Z][A-Za-z0-9.&' -]{1,55}\s+v\.\s+[A-Z][A-Za-z0-9.&' -]{1,55}),\s*)?"
     r"\b(\d{1,4})\s+("
-    r"U\.S\.|S\.\s*Ct\.|F\.\s*Supp\.\s*3d|F\.\s*Supp\.\s*2d|F\.\s*Supp\.|"
+    r"U\.S\.|S\.\s*Ct\.|F\.\s*Supp\.\s*3d|F\.\s*Supp\.\s*2d|F\.\s*Supp\.|F\.\s*R\.\s*D\.|"
     r"F\.3d|F\.2d|F\.|A\.3d|A\.2d|N\.E\.3d|N\.E\.2d|N\.W\.2d|P\.3d|P\.2d|"
     r"S\.E\.2d|So\.\s*2d|S\.W\.3d|S\.W\.2d|Cal\.\s*(?:2d|3d|4th)|N\.Y\.2d|Del\.\s*Ch\."
     r")\s+(\d{1,5})(?:,\s*(\d{1,5}(?:[-–]\d{1,5})?))?"

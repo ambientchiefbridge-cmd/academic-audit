@@ -383,3 +383,115 @@ def verify_preprint_publication_drift(
         "feasible": not confirmed,
         "verdict_code": "UNDISCLOSED_PREPRINT_PUBLICATION_DRIFT" if confirmed else "REPRODUCED_CLEAN",
     }
+
+
+def verify_working_paper_raw_data_diff(
+    working_paper_stats: dict[str, dict[str, float]] | None = None,
+    published_stats: dict[str, dict[str, float]] | None = None,
+    working_paper_bytes: bytes | None = None,
+    working_paper_filename: str = "wp.dta",
+    published_bytes: bytes | None = None,
+    published_filename: str = "pub.dta",
+    variables: list[str] | None = None,
+    discloses_version_change: bool = False,
+    published_full_text: str = "",
+    n_shift_tol: float = 0.15,
+    moment_shift_tol: float = 0.20,
+) -> dict[str, Any]:
+    """Compare working-paper vs published replication-package variable distributions or summary tables."""
+    from scipy import stats as sp_stats
+    import numpy as np
+    from forensics.spreadsheet_forensics import FLOAT_RE, extract_tabular_rows
+
+    def _extract_col_arrays(raw: bytes, fname: str) -> dict[str, np.ndarray]:
+        rows = extract_tabular_rows(raw, filename=fname)
+        if len(rows) < 2:
+            return {}
+        hdr = [str(c).strip() for c in rows[0]]
+        cols: dict[str, list[float]] = {h: [] for h in hdr}
+        for r in rows[1:]:
+            for idx, h in enumerate(hdr):
+                if idx < len(r):
+                    s = str(r[idx]).strip()
+                    if FLOAT_RE.match(s):
+                        cols[h].append(float(s))
+        return {h: np.array(v, dtype=float) for h, v in cols.items() if len(v) >= 5}
+
+    wp_arrs = _extract_col_arrays(working_paper_bytes, working_paper_filename) if working_paper_bytes else {}
+    pub_arrs = _extract_col_arrays(published_bytes, published_filename) if published_bytes else {}
+
+    wp_s: dict[str, dict[str, float]] = dict(working_paper_stats or {})
+    pub_s: dict[str, dict[str, float]] = dict(published_stats or {})
+    for k, arr in wp_arrs.items():
+        if k not in wp_s:
+            wp_s[k] = {"n": float(len(arr)), "mean": float(np.mean(arr)), "sd": float(np.std(arr, ddof=1))}
+    for k, arr in pub_arrs.items():
+        if k not in pub_s:
+            pub_s[k] = {"n": float(len(arr)), "mean": float(np.mean(arr)), "sd": float(np.std(arr, ddof=1))}
+
+    target_vars = list(variables) if variables else sorted(set(wp_s.keys()) & set(pub_s.keys()))
+    if not target_vars:
+        raise ValueError("working_paper_raw_data_diff found no overlapping variables between working paper and published data")
+
+    divergences: list[dict[str, Any]] = []
+    for var in target_vars:
+        if var not in wp_s or var not in pub_s:
+            continue
+        wa, pa = wp_s[var], pub_s[var]
+        wn, pn = float(wa.get("n") or 0), float(pa.get("n") or 0)
+        wm, pm = wa.get("mean"), pa.get("mean")
+        wsd, psd = wa.get("sd"), pa.get("sd")
+        var_flags: list[str] = []
+        n_rel = abs(pn - wn) / max(1.0, wn) if (wn > 0 and pn > 0) else 0.0
+        if wn > 0 and pn > 0 and n_rel > float(n_shift_tol):
+            var_flags.append("sample_n_shift")
+        mean_rel = 0.0
+        if wm is not None and pm is not None:
+            denom = max(abs(float(wm)), float(wsd or 0.0), 1e-6)
+            mean_rel = abs(float(pm) - float(wm)) / denom
+            if mean_rel > float(moment_shift_tol):
+                var_flags.append("mean_shift")
+        sd_rel = 0.0
+        if wsd is not None and psd is not None and float(wsd) > 1e-9:
+            sd_rel = abs(float(psd) - float(wsd)) / float(wsd)
+            if sd_rel > float(moment_shift_tol):
+                var_flags.append("sd_shift")
+        ks_p: float | None = None
+        if var in wp_arrs and var in pub_arrs:
+            ks_res = sp_stats.ks_2samp(wp_arrs[var], pub_arrs[var])
+            ks_p = float(ks_res.pvalue)
+            pooled_sd = max(1e-9, float(np.std(wp_arrs[var], ddof=1)))
+            if ks_p < 1e-6 and abs(float(np.mean(pub_arrs[var])) - float(np.mean(wp_arrs[var]))) > 0.15 * pooled_sd:
+                var_flags.append("raw_distribution_ks_shift")
+
+        if var_flags:
+            divergences.append(
+                {
+                    "variable": var,
+                    "flags": var_flags,
+                    "wp_n": int(wn) if wn else None,
+                    "pub_n": int(pn) if pn else None,
+                    "wp_mean": round(float(wm), 5) if wm is not None else None,
+                    "pub_mean": round(float(pm), 5) if pm is not None else None,
+                    "wp_sd": round(float(wsd), 5) if wsd is not None else None,
+                    "pub_sd": round(float(psd), 5) if psd is not None else None,
+                    "n_rel_shift": round(n_rel, 4),
+                    "mean_rel_shift": round(mean_rel, 4),
+                    "sd_rel_shift": round(sd_rel, 4),
+                    "ks_p_value": float(f"{ks_p:.3e}") if ks_p is not None else None,
+                }
+            )
+
+    disclosed = bool(discloses_version_change) or bool(
+        published_full_text and PREPRINT_DISCLOSURE_RE.search(published_full_text)
+    )
+    confirmed = bool(divergences) and (not disclosed)
+    return {
+        "check_type": "version_diff",
+        "mode": "working_paper_raw_data_diff",
+        "variables_compared": len(target_vars),
+        "disclosed_in_paper": disclosed,
+        "divergences": divergences,
+        "feasible": not confirmed,
+        "verdict_code": "UNDISCLOSED_PREPRINT_PUBLICATION_DRIFT" if confirmed else "REPRODUCED_CLEAN",
+    }

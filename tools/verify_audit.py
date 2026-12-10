@@ -26,6 +26,8 @@ from forensics.baseline_and_figures import (  # noqa: E402
 )
 from forensics.citation_integrity import verify_citation_claim_integrity  # noqa: E402
 from forensics.correlation_and_matrix import verify_correlation_matrix_and_regression  # noqa: E402
+from forensics.document_provenance import verify_document_provenance  # noqa: E402
+from forensics.economics_forensics import verify_economics_forensics  # noqa: E402
 from forensics.fabrication_indicators import (  # noqa: E402
     verify_citation_forensics,
     verify_synthetic_data_forensics,
@@ -69,7 +71,10 @@ from forensics.stat_consistency import (  # noqa: E402
 )
 from forensics.structural_isomorphism import verify_structural_isomorphism  # noqa: E402
 from forensics.supplement_conservation import verify_supplement_conservation  # noqa: E402
-from forensics.version_diff import verify_preprint_publication_drift  # noqa: E402
+from forensics.version_diff import (  # noqa: E402
+    verify_preprint_publication_drift,
+    verify_working_paper_raw_data_diff,
+)
 from plain_summary import validate_plain_summary  # noqa: E402
 from safety_and_redact import scan_directory  # noqa: E402
 from scope_metadata import GIT_SHA40_RE, validate_examination_scope  # noqa: E402
@@ -276,6 +281,7 @@ def _load_canonical_source(
                         citation=cite_str,
                         cache_dir=cache_dir,
                         force_refresh=live_fetch,
+                        case_name_hint=str(entry.get("case_name_hint") or ""),
                     )
                 except Exception as exc:
                     errors.append(f"Gate A: failed fetching caselaw_opinion_json for {cite_str!r}: {exc}")
@@ -517,6 +523,26 @@ def _run_kernel_check(
                     channel_mode=str(params.get("channel_mode") or "auto"),
                     hp_ncc_threshold=float(params.get("hp_ncc_threshold", 0.58)),
                 )
+            elif pr_mode == "cross_paper_microdata_reuse":
+                ds_a = str(params.get("dataset_a_source_id") or "")
+                ds_b = str(params.get("dataset_b_source_id") or "")
+                if ds_a not in sources:
+                    return {}, errors + [f"Gate A: portfolio_reuse(cross_paper_microdata_reuse) missing dataset_a_source_id {ds_a!r}"]
+                if ds_b not in sources:
+                    return {}, errors + [f"Gate A: portfolio_reuse(cross_paper_microdata_reuse) missing dataset_b_source_id {ds_b!r}"]
+                res = verify_portfolio_reuse(
+                    mode=pr_mode,
+                    dataset_a_bytes=sources[ds_a],
+                    dataset_b_bytes=sources[ds_b],
+                    dataset_a_filename=str(params.get("dataset_a_filename") or "paper_a.dta"),
+                    dataset_b_filename=str(params.get("dataset_b_filename") or "paper_b.dta"),
+                    paper_a_id=str(params.get("paper_a_id") or ""),
+                    paper_b_id=str(params.get("paper_b_id") or ""),
+                    disjoint_cohorts_verified=bool(params.get("disjoint_cohorts_verified", True)),
+                    min_shared_rows=int(params.get("min_shared_rows", 15)),
+                    min_r2_affine=float(params.get("min_r2_affine", 0.9999)),
+                    min_distinct_values=int(params.get("min_distinct_values", 8)),
+                )
             else:
                 res = verify_portfolio_reuse(**params)
         elif ctype == "plot_geometry":
@@ -703,39 +729,150 @@ def _run_kernel_check(
                 meta_analysis_flip_confirmed=bool(params.get("meta_analysis_flip_confirmed", False)),
             )
         elif ctype == "version_diff":
-            pre_sid = str(params.get("preprint_source_id") or "")
-            pub_sid = str(params.get("published_source_id") or (locator or {}).get("source_id") or "")
-            if pre_sid not in sources:
-                return {}, errors + [f"Gate A: version_diff missing preprint_source_id {pre_sid!r} in sources"]
-            if pub_sid not in sources:
-                return {}, errors + [f"Gate A: version_diff missing published_source_id {pub_sid!r} in sources"]
-            pre_loc = params.get("preprint_locator")
-            pre_quote = ""
-            if isinstance(pre_loc, dict):
-                ok_pre, msg_pre = verify_quote_anchor(sources[pre_sid], pre_loc)
-                if not ok_pre:
-                    errors.append(f"Gate A: preprint quote anchor failed for check {check.get('id')}: {msg_pre}")
-                pre_quote = str(pre_loc.get("verbatim_quote") or "")
-            elif len(anchored_quotes) >= 2:
-                pre_quote = anchored_quotes[1]
+            vd_mode = str(params.get("mode") or "text_claim_diff").strip().lower()
+            if vd_mode == "working_paper_raw_data_diff":
+                wp_ds_sid = str(params.get("working_paper_dataset_source_id") or "")
+                pub_ds_sid = str(params.get("published_dataset_source_id") or "")
+                if wp_ds_sid and wp_ds_sid not in sources:
+                    return {}, errors + [f"Gate A: version_diff missing working_paper_dataset_source_id {wp_ds_sid!r} in sources"]
+                if pub_ds_sid and pub_ds_sid not in sources:
+                    return {}, errors + [f"Gate A: version_diff missing published_dataset_source_id {pub_ds_sid!r} in sources"]
+                pub_sid_opt = str(params.get("published_source_id") or (locator or {}).get("source_id") or "")
+                pub_full_text = ""
+                if pub_sid_opt and pub_sid_opt in sources:
+                    raw_p = sources[pub_sid_opt]
+                    if raw_p.lstrip().startswith(b"<"):
+                        pub_full_text = " ".join(etree.fromstring(raw_p, parser=etree.XMLParser(recover=True)).itertext())
+                    elif raw_p[:5] == b"%PDF-":
+                        pub_full_text = " ".join(extract_pdf_pages_text(raw_p))
+                    else:
+                        pub_full_text = raw_p.decode("utf-8", errors="replace")
+                res = verify_working_paper_raw_data_diff(
+                    working_paper_stats=params.get("working_paper_stats"),
+                    published_stats=params.get("published_stats"),
+                    working_paper_bytes=sources.get(wp_ds_sid) if wp_ds_sid else None,
+                    working_paper_filename=str(params.get("working_paper_filename") or "wp.dta"),
+                    published_bytes=sources.get(pub_ds_sid) if pub_ds_sid else None,
+                    published_filename=str(params.get("published_filename") or "pub.dta"),
+                    variables=params.get("variables"),
+                    discloses_version_change=bool(params.get("discloses_version_change", False)),
+                    published_full_text=pub_full_text,
+                    n_shift_tol=float(params.get("n_shift_tol", 0.15)),
+                    moment_shift_tol=float(params.get("moment_shift_tol", 0.20)),
+                )
             else:
-                pre_quote = str(params.get("preprint_quote") or "")
-            pub_quote = str((locator or {}).get("verbatim_quote") or params.get("published_quote") or "")
-            raw_pub = sources[pub_sid]
-            if raw_pub.lstrip().startswith(b"<"):
-                p_root = etree.fromstring(raw_pub, parser=etree.XMLParser(recover=True))
-                pub_full_text = " ".join(p_root.itertext())
-            elif raw_pub[:5] == b"%PDF-":
-                from forensics.source_anchor import extract_pdf_pages_text  # noqa: E402
-                pub_full_text = " ".join(extract_pdf_pages_text(raw_pub))
+                pre_sid = str(params.get("preprint_source_id") or "")
+                pub_sid = str(params.get("published_source_id") or (locator or {}).get("source_id") or "")
+                if pre_sid not in sources:
+                    return {}, errors + [f"Gate A: version_diff missing preprint_source_id {pre_sid!r} in sources"]
+                if pub_sid not in sources:
+                    return {}, errors + [f"Gate A: version_diff missing published_source_id {pub_sid!r} in sources"]
+                pre_loc = params.get("preprint_locator")
+                pre_quote = ""
+                if isinstance(pre_loc, dict):
+                    ok_pre, msg_pre = verify_quote_anchor(sources[pre_sid], pre_loc)
+                    if not ok_pre:
+                        errors.append(f"Gate A: preprint quote anchor failed for check {check.get('id')}: {msg_pre}")
+                    pre_quote = str(pre_loc.get("verbatim_quote") or "")
+                elif len(anchored_quotes) >= 2:
+                    pre_quote = anchored_quotes[1]
+                else:
+                    pre_quote = str(params.get("preprint_quote") or "")
+                pub_quote = str((locator or {}).get("verbatim_quote") or params.get("published_quote") or "")
+                raw_pub = sources[pub_sid]
+                if raw_pub.lstrip().startswith(b"<"):
+                    p_root = etree.fromstring(raw_pub, parser=etree.XMLParser(recover=True))
+                    pub_full_text = " ".join(p_root.itertext())
+                elif raw_pub[:5] == b"%PDF-":
+                    pub_full_text = " ".join(extract_pdf_pages_text(raw_pub))
+                else:
+                    pub_full_text = raw_pub.decode("utf-8", errors="replace")
+                res = verify_preprint_publication_drift(
+                    preprint_claims=params.get("preprint_claims") or {},
+                    published_claims=params.get("published_claims") or {},
+                    preprint_quote=pre_quote,
+                    published_quote=pub_quote,
+                    published_full_text=pub_full_text,
+                )
+        elif ctype == "economics_forensics":
+            ef_mode = str(params.get("mode") or "").strip().lower()
+            if ef_mode == "event_study_pretrend_uniformity":
+                res = verify_economics_forensics(
+                    mode=ef_mode,
+                    pretrend_estimates=list(params.get("pretrend_estimates") or []),
+                    alpha_hyper=float(params.get("alpha_hyper", 0.0005)),
+                    rhos=tuple(float(r) for r in (params.get("rhos") or (0.0, 0.25, 0.50))),
+                )
+            elif ef_mode == "synthetic_panel_trajectory":
+                ds_sid = str(params.get("dataset_source_id") or "")
+                if ds_sid not in sources:
+                    return {}, errors + [f"Gate A: economics_forensics(synthetic_panel_trajectory) missing dataset_source_id {ds_sid!r}"]
+                res = verify_economics_forensics(
+                    mode=ef_mode,
+                    raw_bytes=sources[ds_sid],
+                    filename=str(params.get("filename") or "panel.dta"),
+                    entity_col=params.get("entity_col", 0),
+                    time_col=params.get("time_col", 1),
+                    value_col=params.get("value_col", 2),
+                    min_entities_constant_growth=int(params.get("min_entities_constant_growth", 5)),
+                    min_cloned_entity_pairs=int(params.get("min_cloned_entity_pairs", 4)),
+                    min_periods=int(params.get("min_periods", 4)),
+                )
+            elif ef_mode == "cross_table_sample_conservation":
+                t_sid = str((locator or {}).get("source_id") or params.get("target_source_id") or "")
+                t_full = ""
+                if t_sid and t_sid in sources:
+                    raw_t = sources[t_sid]
+                    if raw_t[:5] == b"%PDF-":
+                        t_full = " ".join(extract_pdf_pages_text(raw_t))
+                    elif raw_t.lstrip().startswith(b"<"):
+                        t_full = " ".join(etree.fromstring(raw_t, parser=etree.XMLParser(recover=True)).itertext())
+                    else:
+                        t_full = raw_t.decode("utf-8", errors="replace")
+                res = verify_economics_forensics(
+                    mode=ef_mode,
+                    paper_quote=str((locator or {}).get("verbatim_quote") or ""),
+                    paper_full_text=t_full,
+                    table_a_n=params.get("table_a_n"),
+                    table_b_n=params.get("table_b_n"),
+                    table_a_label=str(params.get("table_a_label") or "Table 1"),
+                    table_b_label=str(params.get("table_b_label") or "Table 2"),
+                    discloses_sample_restriction=bool(params.get("discloses_sample_restriction", False)),
+                )
+            elif ef_mode == "historical_or_administrative_ground_truth":
+                canon_sid = str(params.get("canonical_source_id") or "")
+                if canon_sid not in sources:
+                    return {}, errors + [f"Gate A: economics_forensics(historical_or_administrative_ground_truth) missing canonical_source_id {canon_sid!r}"]
+                raw_c = sources[canon_sid]
+                if raw_c[:5] == b"%PDF-":
+                    canon_text = " ".join(extract_pdf_pages_text(raw_c))
+                elif raw_c.lstrip().startswith(b"<"):
+                    canon_text = " ".join(etree.fromstring(raw_c, parser=etree.XMLParser(recover=True)).itertext())
+                else:
+                    canon_text = raw_c.decode("utf-8", errors="replace")
+                res = verify_economics_forensics(
+                    mode=ef_mode,
+                    paper_quote=str((locator or {}).get("verbatim_quote") or ""),
+                    canonical_record_text=canon_text,
+                    canonical_quote=str(params.get("canonical_quote") or ""),
+                    claimed_count=params.get("claimed_count"),
+                    canonical_ceiling_count=params.get("canonical_ceiling_count"),
+                    claimed_effective_year=params.get("claimed_effective_year"),
+                    canonical_effective_year=params.get("canonical_effective_year"),
+                    claimed_eligible_units=params.get("claimed_eligible_units"),
+                    canonical_eligible_units=params.get("canonical_eligible_units"),
+                )
             else:
-                pub_full_text = raw_pub.decode("utf-8", errors="replace")
-            res = verify_preprint_publication_drift(
-                preprint_claims=params.get("preprint_claims") or {},
-                published_claims=params.get("published_claims") or {},
-                preprint_quote=pre_quote,
-                published_quote=pub_quote,
-                published_full_text=pub_full_text,
+                return {}, errors + [f"Gate A: unsupported economics_forensics mode {ef_mode!r}"]
+        elif ctype == "document_provenance":
+            doc_sid = str(params.get("document_source_id") or (locator or {}).get("source_id") or "")
+            if doc_sid not in sources:
+                return {}, errors + [f"Gate A: document_provenance missing document_source_id {doc_sid!r} in sources"]
+            res = verify_document_provenance(
+                raw_bytes=sources[doc_sid],
+                filename=str(params.get("filename") or "document.pdf"),
+                claimed_origin_year=params.get("claimed_origin_year"),
+                claimed_raw_archival_scan=bool(params.get("claimed_raw_archival_scan", False)),
             )
         elif ctype == "spinbot_plagiarism":
             prior_sid = str(params.get("prior_source_id") or "")

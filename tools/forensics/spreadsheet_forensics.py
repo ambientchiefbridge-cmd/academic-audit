@@ -7,6 +7,7 @@ import csv
 import io
 import math
 import re
+import struct
 from typing import Any
 import zipfile
 
@@ -445,18 +446,184 @@ def inspect_tabular_microdata(
     }
 
 
+def _extract_dta_tag(blob: bytes, tag: str) -> bytes:
+    start_tok = f"<{tag}>".encode("ascii")
+    end_tok = f"</{tag}>".encode("ascii")
+    s = blob.find(start_tok)
+    if s < 0:
+        raise ValueError(f"Stata .dta missing <{tag}> section")
+    s += len(start_tok)
+    e = blob.find(end_tok, s)
+    if e < 0:
+        raise ValueError(f"Stata .dta missing </{tag}> closing tag")
+    return blob[s:e]
+
+
+def parse_stata_dta_bytes(dta_bytes: bytes, max_rows: int = 50000) -> list[list[str]]:
+    """Pure-Python Stata .dta binary parser supporting modern formats 117/118/119 and classic 113/114/115."""
+    if not dta_bytes:
+        raise ValueError("Empty Stata .dta bytes")
+
+    if dta_bytes.lstrip().startswith(b"<stata_dta>"):
+        header_b = _extract_dta_tag(dta_bytes, "header")
+        rel_str = _extract_dta_tag(header_b, "release").decode("ascii", errors="replace").strip()
+        rel = int(rel_str) if rel_str.isdigit() else 118
+        bo_str = _extract_dta_tag(header_b, "byteorder").decode("ascii", errors="replace").strip().upper()
+        endian = "<" if bo_str == "LSF" else ">"
+        k_raw = _extract_dta_tag(header_b, "K")
+        n_raw = _extract_dta_tag(header_b, "N")
+        k_vars = struct.unpack(endian + ("I" if len(k_raw) == 4 else "H"), k_raw)[0]
+        n_obs = struct.unpack(endian + ("Q" if len(n_raw) == 8 else "I"), n_raw)[0]
+
+        vtypes_b = _extract_dta_tag(dta_bytes, "variable_types")
+        if len(vtypes_b) < 2 * k_vars:
+            raise ValueError("Stata .dta variable_types truncated")
+        vtypes = list(struct.unpack(f"{endian}{k_vars}H", vtypes_b[: 2 * k_vars]))
+
+        vnames_b = _extract_dta_tag(dta_bytes, "varnames")
+        name_stride = 129 if rel >= 118 else 33
+        varnames: list[str] = []
+        for idx in range(k_vars):
+            chunk = vnames_b[idx * name_stride : (idx + 1) * name_stride]
+            nm = chunk.split(b"\x00", 1)[0].decode("utf-8", errors="replace").strip()
+            varnames.append(nm or f"var_{idx + 1}")
+
+        data_b = _extract_dta_tag(dta_bytes, "data")
+        rows: list[list[str]] = [varnames]
+        offset = 0
+        limit_obs = min(int(n_obs), int(max_rows))
+        for _ in range(limit_obs):
+            row: list[str] = []
+            for vt in vtypes:
+                if vt == 65530:  # byte (int8)
+                    val = struct.unpack_from(endian + "b", data_b, offset)[0]
+                    offset += 1
+                    row.append("" if val > 100 else str(val))
+                elif vt == 65529:  # int (int16)
+                    val = struct.unpack_from(endian + "h", data_b, offset)[0]
+                    offset += 2
+                    row.append("" if val > 32740 else str(val))
+                elif vt == 65528:  # long (int32)
+                    val = struct.unpack_from(endian + "i", data_b, offset)[0]
+                    offset += 4
+                    row.append("" if val > 2147483620 else str(val))
+                elif vt == 65527:  # float (float32)
+                    val = struct.unpack_from(endian + "f", data_b, offset)[0]
+                    offset += 4
+                    row.append("" if (math.isnan(val) or math.isinf(val) or val >= 1.7014117e38) else f"{val:.8g}")
+                elif vt == 65526:  # double (float64)
+                    val = struct.unpack_from(endian + "d", data_b, offset)[0]
+                    offset += 8
+                    row.append("" if (math.isnan(val) or math.isinf(val) or val >= 8.988465674311579e307) else f"{val:.12g}")
+                elif vt == 32768:  # strL 8-byte pointer
+                    offset += 8
+                    row.append("")
+                elif 1 <= vt <= 2045:  # fixed-width str#
+                    raw_s = data_b[offset : offset + vt]
+                    offset += vt
+                    row.append(raw_s.split(b"\x00", 1)[0].decode("utf-8", errors="replace").strip())
+                else:
+                    raise ValueError(f"Unsupported Stata .dta variable type code: {vt}")
+            rows.append(row)
+        return rows
+
+    # Classic Stata 113 / 114 / 115 binary header
+    rel = dta_bytes[0]
+    if rel not in (113, 114, 115) or len(dta_bytes) < 109:
+        raise ValueError(f"Unsupported Stata .dta format header byte: {rel!r}")
+    endian = "<" if dta_bytes[1] == 2 else ">"
+    k_vars = struct.unpack_from(endian + "H", dta_bytes, 4)[0]
+    n_obs = struct.unpack_from(endian + "I", dta_bytes, 6)[0]
+    pos = 109
+    typlist = list(dta_bytes[pos : pos + k_vars])
+    pos += k_vars
+    varnames = []
+    for _ in range(k_vars):
+        varnames.append(dta_bytes[pos : pos + 33].split(b"\x00", 1)[0].decode("latin-1", errors="replace").strip())
+        pos += 33
+    pos += 2 * (k_vars + 1)  # srtlist
+    fmt_width = 49 if rel >= 114 else 12
+    pos += fmt_width * k_vars  # fmtlist
+    pos += 33 * k_vars  # lbllist
+    pos += 81 * k_vars  # variable labels
+    # Skip expansion fields until (type=0, len=0)
+    while pos + 5 <= len(dta_bytes):
+        etype = dta_bytes[pos]
+        elen = struct.unpack_from(endian + "I", dta_bytes, pos + 1)[0]
+        pos += 5 + elen
+        if etype == 0 and elen == 0:
+            break
+    rows = [varnames]
+    limit_obs = min(int(n_obs), int(max_rows))
+    for _ in range(limit_obs):
+        row = []
+        for vt in typlist:
+            if vt == 251:  # byte
+                val = struct.unpack_from(endian + "b", dta_bytes, pos)[0]
+                pos += 1
+                row.append("" if val > 100 else str(val))
+            elif vt == 252:  # int
+                val = struct.unpack_from(endian + "h", dta_bytes, pos)[0]
+                pos += 2
+                row.append("" if val > 32740 else str(val))
+            elif vt == 253:  # long
+                val = struct.unpack_from(endian + "i", dta_bytes, pos)[0]
+                pos += 4
+                row.append("" if val > 2147483620 else str(val))
+            elif vt == 254:  # float
+                val = struct.unpack_from(endian + "f", dta_bytes, pos)[0]
+                pos += 4
+                row.append("" if (math.isnan(val) or math.isinf(val) or val >= 1.7014117e38) else f"{val:.8g}")
+            elif vt == 255:  # double
+                val = struct.unpack_from(endian + "d", dta_bytes, pos)[0]
+                pos += 8
+                row.append("" if (math.isnan(val) or math.isinf(val) or val >= 8.988465674311579e307) else f"{val:.12g}")
+            elif 1 <= vt <= 244:
+                raw_s = dta_bytes[pos : pos + vt]
+                pos += vt
+                row.append(raw_s.split(b"\x00", 1)[0].decode("latin-1", errors="replace").strip())
+            else:
+                raise ValueError(f"Unsupported classic Stata .dta type byte: {vt}")
+        rows.append(row)
+    return rows
+
+
+def extract_tabular_rows(raw_bytes: bytes, filename: str = "dataset.csv") -> list[list[str]]:
+    """Extract tabular string rows from .dta, .xlsx, .tsv, or .csv bytes."""
+    ext = ("." + filename.rsplit(".", 1)[-1].lower()) if "." in filename else ""
+    if ext == ".dta" or raw_bytes.lstrip().startswith(b"<stata_dta>") or (len(raw_bytes) >= 109 and raw_bytes[0] in (113, 114, 115) and raw_bytes[1] in (1, 2)):
+        return parse_stata_dta_bytes(raw_bytes)
+    if ext == ".xlsx" or raw_bytes[:2] == b"PK":
+        sheets = parse_xlsx_sheets(raw_bytes)
+        for sname in sorted(sheets):
+            if len(sheets[sname]) >= 2:
+                return sheets[sname]
+        return []
+    text = raw_bytes.decode("utf-8", errors="replace")
+    delim = "\t" if ext == ".tsv" or (text.count("\t") > text.count(",")) else ","
+    return list(csv.reader(io.StringIO(text), delimiter=delim))
+
+
 def verify_spreadsheet_forensics(
     raw_bytes: bytes,
     filename: str = "dataset.xlsx",
     group_col: int | None = None,
     has_header: bool = True,
 ) -> dict[str, Any]:
-    """Deterministic verifier for deposited .xlsx XML tamper signals and tabular microdata anomalies."""
+    """Deterministic verifier for deposited .xlsx XML tamper signals and .xlsx/.csv/.dta microdata anomalies."""
     ext = ("." + filename.rsplit(".", 1)[-1].lower()) if "." in filename else ""
     xml_report: dict[str, Any] | None = None
     micro_reports: list[dict[str, Any]] = []
+    detected_format = "csv"
 
-    if ext == ".xlsx" or raw_bytes[:2] == b"PK":
+    if ext == ".dta" or raw_bytes.lstrip().startswith(b"<stata_dta>") or (len(raw_bytes) >= 109 and raw_bytes[0] in (113, 114, 115) and raw_bytes[1] in (1, 2)):
+        detected_format = "stata_dta"
+        rows = parse_stata_dta_bytes(raw_bytes)
+        rep = inspect_tabular_microdata(rows, group_col=group_col, has_header=True)
+        rep["sheet"] = "stata_dta"
+        micro_reports.append(rep)
+    elif ext == ".xlsx" or raw_bytes[:2] == b"PK":
+        detected_format = "xlsx"
         try:
             xml_report = inspect_xlsx_xml_bytes(raw_bytes)
             sheets = parse_xlsx_sheets(raw_bytes)
@@ -468,6 +635,7 @@ def verify_spreadsheet_forensics(
         except zipfile.BadZipFile as exc:
             raise ValueError(f"Invalid .xlsx archive: {exc}") from exc
     else:
+        detected_format = "tsv" if ext == ".tsv" else "csv"
         text = raw_bytes.decode("utf-8", errors="replace")
         delim = "\t" if ext == ".tsv" or (text.count("\t") > text.count(",")) else ","
         rows = list(csv.reader(io.StringIO(text), delimiter=delim))
@@ -480,6 +648,7 @@ def verify_spreadsheet_forensics(
     return {
         "check_type": "spreadsheet_forensics",
         "filename": filename,
+        "detected_format": detected_format,
         "xlsx_xml_report": xml_report,
         "microdata_reports": micro_reports,
         "feasible": not confirmed,

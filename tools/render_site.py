@@ -53,6 +53,9 @@ VERDICT_CODE_LABELS: dict[str, str] = {
     "CITATION_SEQUENCE_PARAPHRASE_OVERLAP": "ordered citation-sequence isomorphism with an earlier uncited work",
     "TABLE_SKELETON_TEMPLATE_CLONE": "non-standard table skeleton and cell-ratio match across disjoint cohorts",
     "PAPER_CODE_IMPLEMENTATION_DRIFT": "published claims, model configs, or scoring logic contradict pinned repository code",
+    "PANEL_OR_DID_DATA_ANOMALY": "panel or difference-in-differences pre-trend, trajectory, or sample conservation anomaly",
+    "HISTORICAL_OR_ADMINISTRATIVE_CONTRADICTION": "claimed count, date, or scope contradicts canonical historical/administrative record",
+    "DOCUMENT_PROVENANCE_ANACHRONISM": "archival PDF or image contains post-dated fonts or modern authoring metadata",
     "DUPLICATE_IMAGE_REGION_DETECTED": "duplicated image region detected",
     "PRIMARY_DATA_REANALYSIS_MISMATCH": "open dataset reanalysis disagrees with text",
     "REPRODUCED_CLEAN": "reproduced clean against source checks",
@@ -92,6 +95,9 @@ VERDICT_CODE_FAMILY: dict[str, str] = {
     "BASELINE_DISTRIBUTION_ANOMALY": "fabrication",
     "SPREADSHEET_OR_MICRODATA_TAMPER_ANOMALY": "fabrication",
     "PORTFOLIO_DATA_OR_FIGURE_REUSE_ANOMALY": "fabrication",
+    "PANEL_OR_DID_DATA_ANOMALY": "fabrication",
+    "DOCUMENT_PROVENANCE_ANACHRONISM": "fabrication",
+    "HISTORICAL_OR_ADMINISTRATIVE_CONTRADICTION": "attribution",
     "UNDISCLOSED_FUNDING_OR_COI": "coi",
     "UNDISCLOSED_CASE_COUNSEL_COI": "coi",
     "DISGUISED_PLAGIARISM_SPINBOT": "attribution",
@@ -146,6 +152,9 @@ VERDICT_FILTER_LABELS: dict[str, str] = {
     "CITATION_SEQUENCE_PARAPHRASE_OVERLAP": "Citation-sequence paraphrase overlap",
     "TABLE_SKELETON_TEMPLATE_CLONE": "Table-skeleton template clone",
     "PAPER_CODE_IMPLEMENTATION_DRIFT": "Paper-vs-code implementation drift",
+    "PANEL_OR_DID_DATA_ANOMALY": "Panel or difference-in-differences data anomaly",
+    "HISTORICAL_OR_ADMINISTRATIVE_CONTRADICTION": "Historical or administrative record contradiction",
+    "DOCUMENT_PROVENANCE_ANACHRONISM": "Archival document provenance or font anachronism",
 }
 
 TOOLS_DIR = Path(__file__).resolve().parent

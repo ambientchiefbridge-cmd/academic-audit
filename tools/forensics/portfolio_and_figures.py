@@ -233,6 +233,98 @@ def verify_cross_paper_figure_duplication(
     }
 
 
+def verify_cross_paper_microdata_reuse(
+    dataset_a_bytes: bytes,
+    dataset_b_bytes: bytes,
+    dataset_a_filename: str = "paper_a.dta",
+    dataset_b_filename: str = "paper_b.dta",
+    paper_a_id: str = "paper_a",
+    paper_b_id: str = "paper_b",
+    disjoint_cohorts_verified: bool = True,
+    min_shared_rows: int = 20,
+    min_distinct_values: int = 8,
+    min_r2_affine: float = 0.99998,
+) -> dict[str, Any]:
+    """Detect exact cloned or affine-rescaled numeric columns across raw .dta/.csv/.xlsx datasets from distinct papers."""
+    from forensics.spreadsheet_forensics import FLOAT_RE, extract_tabular_rows
+
+    def _continuous_columns(raw: bytes, fname: str) -> dict[str, np.ndarray]:
+        rows = extract_tabular_rows(raw, filename=fname)
+        if len(rows) < int(min_shared_rows) + 1:
+            return {}
+        hdr = [str(c).strip() or f"col_{i}" for i, c in enumerate(rows[0])]
+        n_cols = len(hdr)
+        out: dict[str, np.ndarray] = {}
+        for c_idx in range(n_cols):
+            vals: list[float] = []
+            for r in rows[1:]:
+                if c_idx < len(r) and FLOAT_RE.match(str(r[c_idx]).strip()):
+                    vals.append(float(str(r[c_idx]).strip()))
+            if len(vals) < int(min_shared_rows):
+                continue
+            arr = np.array(vals, dtype=float)
+            if len({round(float(x), 5) for x in arr}) < int(min_distinct_values):
+                continue
+            # Exclude trivial sequential IDs or calendar years (step == 1)
+            diffs = np.diff(arr)
+            if len(diffs) >= 5 and bool(np.all(np.abs(diffs - 1.0) < 1e-9)):
+                continue
+            out[hdr[c_idx]] = arr
+        return out
+
+    cols_a = _continuous_columns(dataset_a_bytes, dataset_a_filename)
+    cols_b = _continuous_columns(dataset_b_bytes, dataset_b_filename)
+    cloned_columns: list[dict[str, Any]] = []
+
+    for name_a, arr_a in cols_a.items():
+        for name_b, arr_b in cols_b.items():
+            n_cmp = min(len(arr_a), len(arr_b))
+            if n_cmp < int(min_shared_rows):
+                continue
+            xa = arr_a[:n_cmp]
+            xb = arr_b[:n_cmp]
+            sa, sb = float(np.std(xa)), float(np.std(xb))
+            if sa < 1e-9 or sb < 1e-9:
+                continue
+            r_val = float(np.corrcoef(xa, xb)[0, 1])
+            if not math.isfinite(r_val):
+                continue
+            r2 = r_val * r_val
+            if r2 >= float(min_r2_affine):
+                slope = float(np.cov(xa, xb, ddof=0)[0, 1] / max(1e-18, np.var(xa)))
+                intercept = float(np.mean(xb) - slope * np.mean(xa))
+                exact_frac = float(np.mean(np.abs(xb - xa) < 1e-6))
+                cloned_columns.append(
+                    {
+                        "col_a": name_a,
+                        "col_b": name_b,
+                        "rows_compared": n_cmp,
+                        "r_squared": round(r2, 7),
+                        "affine_slope": round(slope, 6),
+                        "affine_intercept": round(intercept, 6),
+                        "exact_match_fraction": round(exact_frac, 4),
+                    }
+                )
+                if len(cloned_columns) >= 15:
+                    break
+        if len(cloned_columns) >= 15:
+            break
+
+    confirmed = bool(disjoint_cohorts_verified) and bool(cloned_columns)
+    return {
+        "check_type": "portfolio_reuse",
+        "mode": "cross_paper_microdata_reuse",
+        "paper_a_id": paper_a_id,
+        "paper_b_id": paper_b_id,
+        "continuous_cols_a": len(cols_a),
+        "continuous_cols_b": len(cols_b),
+        "cloned_columns": cloned_columns,
+        "disjoint_cohorts_verified": bool(disjoint_cohorts_verified),
+        "feasible": not confirmed,
+        "verdict_code": "PORTFOLIO_DATA_OR_FIGURE_REUSE_ANOMALY" if confirmed else "REPRODUCED_CLEAN",
+    }
+
+
 def verify_portfolio_reuse(mode: str = "cross_paper_summary_reuse", **params: Any) -> dict[str, Any]:
     """Unified dispatcher for portfolio_reuse kernel checks."""
     m = str(mode or "cross_paper_summary_reuse").strip().lower()
@@ -242,6 +334,8 @@ def verify_portfolio_reuse(mode: str = "cross_paper_summary_reuse", **params: An
         return verify_portfolio_carlisle_meta(**params)
     if m == "cross_paper_figure_duplication":
         return verify_cross_paper_figure_duplication(**params)
+    if m == "cross_paper_microdata_reuse":
+        return verify_cross_paper_microdata_reuse(**params)
     raise ValueError(f"Unsupported portfolio_reuse mode: {mode!r}")
 
 

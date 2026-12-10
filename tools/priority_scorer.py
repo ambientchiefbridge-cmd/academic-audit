@@ -108,6 +108,12 @@ TIER1_VENUES: set[str] = {
     "linguistic inquiry",
     "speculum",
     "classical quarterly",
+    "american economic review",
+    "journal of political economy",
+    "quarterly journal of economics",
+    "econometrica",
+    "review of economic studies",
+    "review of economics and statistics",
 }
 
 TIER2_VENUES: set[str] = {
@@ -140,6 +146,14 @@ TIER2_VENUES: set[str] = {
     "discourse studies",
     "language teaching",
     "church history",
+    "journal of economic history",
+    "american economic journal applied economics",
+    "american economic journal economic policy",
+    "journal of development economics",
+    "journal of public economics",
+    "journal of labor economics",
+    "economic journal",
+    "nber working paper series",
 }
 
 TRIAL_TITLE_RE = re.compile(
@@ -230,6 +244,14 @@ HIGH_SEVERITY_VERDICTS: set[str] = {
     "PLOT_GEOMETRY_STAT_MISMATCH",
     "CITATION_SEQUENCE_PARAPHRASE_OVERLAP",
     "TABLE_SKELETON_TEMPLATE_CLONE",
+    "UNQUOTED_PAWN_SACRIFICE_OVERLAP",
+    "FOOTNOTE_STRING_LAUNDERING",
+    "LEGAL_AUTHORITY_MISQUOTATION",
+    "UNDISCLOSED_CASE_COUNSEL_COI",
+    "UNDISCLOSED_DUPLICATE_PUBLICATION",
+    "PANEL_OR_DID_DATA_ANOMALY",
+    "HISTORICAL_OR_ADMINISTRATIVE_CONTRADICTION",
+    "DOCUMENT_PROVENANCE_ANACHRONISM",
 }
 STANDARD_VERDICTS: set[str] = {
     "ARITHMETIC_IMPOSSIBILITY",
@@ -733,6 +755,68 @@ def _load_community_requests(root: Path) -> dict[str, int]:
     return counts
 
 
+def _load_external_retraction_entities(
+    root: Path,
+    works: list[dict[str, Any]],
+    init_freq: dict[str, int],
+) -> dict[str, list[dict[str, Any]]]:
+    """Index externally retracted works by ORCID and unambiguous author keys for cascade triage."""
+    by_entity: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    records: list[dict[str, Any]] = []
+
+    ext_path = root / "catalog" / "external_retractions.json"
+    if ext_path.is_file():
+        try:
+            payload = json.loads(ext_path.read_text(encoding="utf-8"))
+            if isinstance(payload, dict):
+                records.extend(r for r in (payload.get("records") or []) if isinstance(r, dict))
+        except (OSError, json.JSONDecodeError):
+            pass
+
+    for w in works:
+        if bool(w.get("is_retracted")):
+            records.append(
+                {
+                    "doi": _clean_doi_key(str(w.get("doi") or "")),
+                    "work_id": str(w.get("id") or ""),
+                    "title": str(w.get("title") or ""),
+                    "authors": list(w.get("authors") or []),
+                    "source": str(w.get("retraction_source") or "catalog_is_retracted"),
+                    "retraction_year": w.get("retraction_year"),
+                }
+            )
+
+    seen_pair: set[tuple[str, str]] = set()
+    for rec in records:
+        rec_id = _clean_doi_key(str(rec.get("doi") or "")) or str(rec.get("work_id") or rec.get("id") or rec.get("title") or "").strip().lower()
+        if not rec_id:
+            continue
+        raw_ent = _extract_raw_entities({"authors": rec.get("authors") or []})
+        # Only use strong keys (ORCID, roster, or non-homonym full surname+first_given) or rare init_keys
+        akeys = _finalize_author_keys(raw_ent["author_entries"], init_freq)
+        for ak, albl in akeys:
+            if ak.startswith("init:"):
+                # Require stronger identity than surname+initials alone unless surname is non-homonym & rare
+                surn = ak.removeprefix("init:").split("_", 1)[0]
+                if surn in COMMON_HOMONYM_SURNAMES:
+                    continue
+            pair = (ak, rec_id)
+            if pair in seen_pair:
+                continue
+            seen_pair.add(pair)
+            by_entity[ak].append(
+                {
+                    "retracted_id": rec_id,
+                    "doi": _clean_doi_key(str(rec.get("doi") or "")),
+                    "title": str(rec.get("title") or "")[:160],
+                    "entity": albl,
+                    "source": str(rec.get("source") or "external_retraction"),
+                    "retraction_year": rec.get("retraction_year"),
+                }
+            )
+    return by_entity
+
+
 def score_catalog_works(
     root: Path,
     works: list[dict[str, Any]] | None = None,
@@ -809,6 +893,7 @@ def score_catalog_works(
 
     # Pass 4: Score every catalog work
     req_counts = _load_community_requests(root)
+    ext_retractions_by_entity = _load_external_retraction_entities(root, works, init_freq)
     p0 = 0.40
     alpha_tr = 3.0
     scored: list[dict[str, Any]] = []
@@ -992,6 +1077,27 @@ def score_catalog_works(
         else:
             prior_finding_pts = 0.0
 
+        # External retraction cascade boost for non-retracted sibling works by an author with a logged retraction
+        w_doi_clean_pre = _clean_doi_key(str(w.get("doi") or ""))
+        ext_ret_links: list[dict[str, Any]] = []
+        seen_ext_ret: set[str] = set()
+        if not bool(w.get("is_retracted")):
+            for ak, _ in ent["author_keys"]:
+                for rrec in ext_retractions_by_entity.get(ak) or []:
+                    rid = str(rrec.get("retracted_id") or "")
+                    if not rid or rid == wid.lower() or (w_doi_clean_pre and rid == w_doi_clean_pre):
+                        continue
+                    if rid not in seen_ext_ret:
+                        seen_ext_ret.add(rid)
+                        ext_ret_links.append(rrec)
+        ext_ret_pts = min(22.0, 18.0 + 3.0 * (len(ext_ret_links) - 1)) if ext_ret_links else 0.0
+        if ext_ret_pts > 0.0:
+            prior_finding_pts = min(
+                26.0,
+                max(prior_finding_pts, ext_ret_pts) + 0.30 * min(prior_finding_pts, ext_ret_pts),
+            )
+            assoc_tags.append(f"external_retraction_cascade:{len(ext_ret_links)}")
+
         # Sibling cluster leverage in catalog (same_team, same_author, same_institution)
         team_sibs: set[str] = set()
         for tk, _ in ent["team_keys"]:
@@ -1097,12 +1203,14 @@ def score_catalog_works(
                     "exploration_ucb": round(explore_ucb, 2),
                     "non_empirical_multiplier": non_emp_mult,
                     "prior_finding_contagion": round(prior_finding_pts, 2),
+                    "external_retraction_cascade": round(ext_ret_pts, 2),
                     "catalog_cluster_leverage": round(cluster_pts, 2),
                     "community_demand": demand_boost,
                 },
                 "associations": {
                     "confirmed_links": confirmed_links[:10],
                     "clean_links": clean_links[:6],
+                    "external_retraction_links": ext_ret_links[:6],
                     "related_catalog_counts": {
                         "same_author": n_auth_sibs,
                         "same_team": n_team_sibs,

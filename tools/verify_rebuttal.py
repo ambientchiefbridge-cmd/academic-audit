@@ -13,6 +13,7 @@ TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
+from forensics.document_provenance import verify_document_provenance  # noqa: E402
 from forensics.reexecution_sandbox import run_reexecution_witness  # noqa: E402
 from forensics.stat_consistency import verify_grim, verify_grimmer, verify_nhst  # noqa: E402
 from safety_and_redact import scan_directory  # noqa: E402
@@ -122,6 +123,38 @@ def verify_rebuttal(
         sha = str(evidence.get("dataset_sha256") or "")
         if not URL_RE.match(url) or len(sha) != 64:
             errors.append("raw_data_deposit requires valid evidence.deposit_url and 64-char evidence.dataset_sha256")
+
+    # Document provenance check on any attached PDF or image counter-proof files in rebuttal bundle
+    claimed_origin_year = evidence.get("claimed_origin_year")
+    claimed_raw_scan = bool(evidence.get("claimed_raw_archival_scan", False))
+    attach_reports: list[dict[str, Any]] = []
+    for p in sorted(reb_dir.rglob("*")):
+        if not p.is_file():
+            continue
+        if p.suffix.lower() not in {".pdf", ".png", ".jpg", ".jpeg", ".tif", ".tiff"}:
+            continue
+        try:
+            prov = verify_document_provenance(
+                raw_bytes=p.read_bytes(),
+                filename=p.name,
+                claimed_origin_year=int(claimed_origin_year) if claimed_origin_year is not None else None,
+                claimed_raw_archival_scan=claimed_raw_scan,
+            )
+            attach_reports.append(
+                {
+                    "file": p.relative_to(reb_dir).as_posix(),
+                    "verdict_code": prov["verdict_code"],
+                    "anomaly_reasons": prov.get("anomaly_reasons") or [],
+                }
+            )
+            if prov["verdict_code"] == "DOCUMENT_PROVENANCE_ANACHRONISM":
+                errors.append(
+                    f"Rebuttal attachment {p.name!r} failed document provenance verification: {prov.get('anomaly_reasons')}"
+                )
+        except Exception as exc:
+            errors.append(f"Rebuttal attachment {p.name!r} could not be parsed for provenance verification: {exc}")
+    if attach_reports:
+        meta["attachment_provenance"] = attach_reports
 
     # Safety & neutral-language scan
     for hit in scan_directory(reb_dir, check_intent_language=True):

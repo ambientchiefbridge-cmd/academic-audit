@@ -348,11 +348,11 @@ KERNEL_CHECK_SCHEMAS: dict[str, dict[str, Any]] = {
         "example_params": {"script": "repro.py", "datasets": [{"filename": "data.csv", "sha256": "<64-hex>"}]},
     },
     "spreadsheet_forensics": {
-        "summary": "Audit deposited .xlsx/.csv microdata for interior formula overrides, precision mixtures, cloned/offset rows, digit heaping, or single-arm correlation collapse.",
+        "summary": "Audit deposited .dta/.xlsx/.csv/.tsv microdata for interior formula overrides, precision mixtures, cloned/offset rows, digit heaping, or single-arm correlation collapse.",
         "verdicts": ["SPREADSHEET_OR_MICRODATA_TAMPER_ANOMALY", "REPRODUCED_CLEAN"],
         "required_params": ["dataset_source_id"],
         "optional_params": ["filename", "group_col", "has_header"],
-        "example_params": {"dataset_source_id": "supp_xlsx", "filename": "S1_Data.xlsx", "group_col": 0, "has_header": True},
+        "example_params": {"dataset_source_id": "supp_dta", "filename": "replication_panel.dta", "group_col": 0, "has_header": True},
     },
     "correlation_matrix_forensics": {
         "summary": "Verify whether a published Pearson correlation matrix is positive semi-definite (PSD) and consistent with reported OLS betas/R-squared.",
@@ -371,20 +371,29 @@ KERNEL_CHECK_SCHEMAS: dict[str, dict[str, Any]] = {
         "example_params": {"mode": "denominator_conservation", "main_n": 200, "subgroup_counts": [120, 95], "declared_missing": 0},
     },
     "portfolio_reuse": {
-        "summary": "Detect cross-paper summary-statistic tuple reuse, multi-trial Carlisle-Stouffer meta-baseline anomalies, or cross-paper figure/plot reuse.",
+        "summary": "Detect cross-paper summary-statistic tuple reuse, multi-trial Carlisle-Stouffer meta-baseline anomalies, cross-paper figure/plot reuse, or cross-paper raw microdata column reuse (.dta/.csv/.xlsx).",
         "verdicts": ["PORTFOLIO_DATA_OR_FIGURE_REUSE_ANOMALY", "REPRODUCED_CLEAN"],
-        "modes": ["cross_paper_summary_reuse", "portfolio_carlisle_meta", "cross_paper_figure_duplication"],
+        "modes": [
+            "cross_paper_summary_reuse",
+            "portfolio_carlisle_meta",
+            "cross_paper_figure_duplication",
+            "cross_paper_microdata_reuse",
+        ],
         "required_params": ["mode"],
-        "optional_params": ["paper_a_tuples", "paper_b_tuples", "paper_a_id", "paper_b_id", "disjoint_cohorts_verified", "trial_z_scores", "alpha_meta", "img_a_source_id", "img_b_source_id", "img_a", "img_b", "box_a", "box_b", "uncredited_or_contradictory_reuse", "allow_inversion", "allow_scale_warp", "channel_mode", "hp_ncc_threshold"],
+        "optional_params": [
+            "paper_a_tuples", "paper_b_tuples", "paper_a_id", "paper_b_id", "disjoint_cohorts_verified",
+            "trial_z_scores", "alpha_meta", "img_a_source_id", "img_b_source_id", "img_a", "img_b",
+            "box_a", "box_b", "uncredited_or_contradictory_reuse", "allow_inversion", "allow_scale_warp",
+            "channel_mode", "hp_ncc_threshold", "dataset_a_source_id", "dataset_b_source_id",
+            "dataset_a_filename", "dataset_b_filename", "min_shared_rows", "min_r2_affine",
+        ],
         "example_params": {
-            "mode": "cross_paper_figure_duplication",
-            "paper_a_id": "PMC1234567",
-            "paper_b_id": "PMC7654321",
-            "img_a_source_id": "s3_fig_a",
-            "img_b_source_id": "s3_fig_b",
-            "box_a": [20, 20, 260, 260],
-            "box_b": [30, 30, 270, 270],
-            "uncredited_or_contradictory_reuse": True,
+            "mode": "cross_paper_microdata_reuse",
+            "paper_a_id": "paper_a",
+            "paper_b_id": "paper_b",
+            "dataset_a_source_id": "data_a_dta",
+            "dataset_b_source_id": "data_b_dta",
+            "disjoint_cohorts_verified": True,
         },
     },
     "plot_geometry": {
@@ -457,15 +466,67 @@ KERNEL_CHECK_SCHEMAS: dict[str, dict[str, Any]] = {
         },
     },
     "version_diff": {
-        "summary": "Compare anchored preprint and published journal versions of the same study for undisclosed primary-outcome switches, sample-size/arm drops, or significance flips.",
+        "summary": "Compare anchored preprint/working-paper and published journal versions of the same study for undisclosed outcome switches, sample-size/arm drops, significance flips, or raw microdata/summary-table distribution shifts.",
         "verdicts": ["UNDISCLOSED_PREPRINT_PUBLICATION_DRIFT", "REPRODUCED_CLEAN"],
-        "required_params": ["preprint_source_id", "published_source_id", "preprint_claims", "published_claims"],
-        "optional_params": ["preprint_locator", "preprint_quote", "published_quote"],
+        "modes": ["text_claim_diff", "working_paper_raw_data_diff"],
+        "required_params": [],
+        "optional_params": [
+            "mode", "preprint_source_id", "published_source_id", "preprint_claims", "published_claims",
+            "preprint_locator", "preprint_quote", "published_quote",
+            "working_paper_dataset_source_id", "published_dataset_source_id",
+            "working_paper_filename", "published_filename",
+            "working_paper_stats", "published_stats", "variables",
+            "discloses_version_change", "n_shift_tol", "moment_shift_tol",
+        ],
         "example_params": {
-            "preprint_source_id": "preprint_pdf",
-            "published_source_id": "published_xml",
-            "preprint_claims": {"primary_outcomes": ["All-cause mortality at 30 days"], "sample_n": 240, "focal_p": 0.14},
-            "published_claims": {"primary_outcomes": ["Self-reported fatigue score"], "sample_n": 170, "focal_p": 0.032, "discloses_version_change": False},
+            "mode": "working_paper_raw_data_diff",
+            "working_paper_dataset_source_id": "wp_dta",
+            "published_dataset_source_id": "pub_dta",
+            "discloses_version_change": False,
+        },
+    },
+    "economics_forensics": {
+        "summary": "Audit economics panel/DiD pre-trend hyper-uniformity, synthetic constant-growth/cloned panel trajectories (.dta/.csv/.xlsx), cross-table sample-size conservation, or external historical/administrative ground-truth contradictions.",
+        "verdicts": [
+            "PANEL_OR_DID_DATA_ANOMALY",
+            "HISTORICAL_OR_ADMINISTRATIVE_CONTRADICTION",
+            "REPRODUCED_CLEAN",
+        ],
+        "modes": [
+            "event_study_pretrend_uniformity",
+            "synthetic_panel_trajectory",
+            "cross_table_sample_conservation",
+            "historical_or_administrative_ground_truth",
+        ],
+        "required_params": ["mode"],
+        "optional_params": [
+            "pretrend_estimates", "alpha_hyper", "rhos",
+            "dataset_source_id", "filename", "entity_col", "time_col", "value_col",
+            "min_entities_constant_growth", "min_cloned_entity_pairs", "min_periods",
+            "table_a_n", "table_b_n", "table_a_label", "table_b_label", "discloses_sample_restriction",
+            "canonical_source_id", "canonical_quote", "claimed_count", "canonical_ceiling_count",
+            "claimed_effective_year", "canonical_effective_year",
+            "claimed_eligible_units", "canonical_eligible_units",
+        ],
+        "example_params": {
+            "mode": "event_study_pretrend_uniformity",
+            "pretrend_estimates": [
+                {"period": -4, "beta": 0.001, "se": 0.085, "decimals": 3},
+                {"period": -3, "beta": -0.002, "se": 0.082, "decimals": 3},
+                {"period": -2, "beta": 0.001, "se": 0.080, "decimals": 3},
+                {"period": -1, "beta": 0.000, "se": 0.079, "decimals": 3},
+            ],
+        },
+    },
+    "document_provenance": {
+        "summary": "Audit PDF or image archival exhibits and rebuttal attachments for post-dated visible digital fonts, modern word-processor creators, curly smart quotes (with invisible 3 Tr OCR layer guard), or raster image editor metadata.",
+        "verdicts": ["DOCUMENT_PROVENANCE_ANACHRONISM", "REPRODUCED_CLEAN"],
+        "required_params": ["document_source_id"],
+        "optional_params": ["filename", "claimed_origin_year", "claimed_raw_archival_scan"],
+        "example_params": {
+            "document_source_id": "archival_exhibit_pdf",
+            "filename": "exhibit_1955.pdf",
+            "claimed_origin_year": 1955,
         },
     },
 }
@@ -3186,6 +3247,233 @@ def cmd_submit_queue(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_econ_feed(args: argparse.Namespace) -> int:
+    """Discover top economics/economic-history open-access & replication-linked works and optionally sync external retractions."""
+    limit = max(1, min(100, int(args.limit or 25)))
+    mailto = "academic-audit@users.noreply.github.com"
+    offline_path = Path(args.offline_json) if getattr(args, "offline_json", "") else None
+
+    discovered: list[dict[str, Any]] = []
+    errors: list[str] = []
+
+    if offline_path and offline_path.is_file():
+        payload = json.loads(offline_path.read_text(encoding="utf-8"))
+        discovered = list(payload.get("results") or payload.get("works") or [])
+    else:
+        # Query OpenAlex for open-access applied economics / economic history works with replication links
+        tracks_data = json.loads((ROOT / "catalog" / "tracks.json").read_text(encoding="utf-8"))
+        econ_track = next((t for t in (tracks_data.get("tracks") or []) if t.get("id") == "applied-econ"), {})
+        venues = list(econ_track.get("openalex_venues") or [
+            "American Economic Review",
+            "Journal of Political Economy",
+            "Quarterly Journal of Economics",
+            "Econometrica",
+            "Review of Economic Studies",
+            "Journal of Economic History",
+        ])
+        for venue in venues[:6]:
+            if len(discovered) >= limit:
+                break
+            qs = urllib.parse.urlencode(
+                {
+                    "search": f'"{venue}" (openicpsr OR dataverse OR replication OR "difference-in-differences" OR "event study")',
+                    "filter": "is_oa:true,type:article",
+                    "sort": "cited_by_count:desc",
+                    "per-page": str(min(10, limit)),
+                    "select": "id,doi,title,publication_year,cited_by_count,is_retracted,authorships,primary_location,open_access",
+                    "mailto": mailto,
+                }
+            )
+            try:
+                raw = _http_get(f"https://api.openalex.org/works?{qs}", timeout=20, retries=1)
+                res = json.loads(raw.decode("utf-8")).get("results") or []
+                for item in res:
+                    if isinstance(item, dict):
+                        discovered.append(item)
+            except Exception as exc:
+                errors.append(f"venue={venue}: {exc}")
+
+    retraction_sync: dict[str, Any] = {"synced": False, "added": 0, "total_records": 0}
+    if getattr(args, "sync_retractions", False):
+        ext_path = ROOT / "catalog" / "external_retractions.json"
+        existing_data = (
+            json.loads(ext_path.read_text(encoding="utf-8"))
+            if ext_path.is_file()
+            else {"schema": "academic-audit-external-retractions.v1", "updated_at_utc": _now_utc_iso(), "records": []}
+        )
+        existing_records = list(existing_data.get("records") or [])
+        seen_dois = {str(r.get("doi") or "").strip().lower() for r in existing_records if r.get("doi")}
+        ret_candidates: list[dict[str, Any]] = []
+        if offline_path and offline_path.is_file():
+            ret_candidates = [r for r in discovered if bool(r.get("is_retracted"))]
+        else:
+            qs_ret = urllib.parse.urlencode(
+                {
+                    "filter": "is_retracted:true,publication_year:>2015",
+                    "sort": "cited_by_count:desc",
+                    "per-page": str(min(50, limit)),
+                    "select": "id,doi,title,publication_year,is_retracted,authorships",
+                    "mailto": mailto,
+                }
+            )
+            try:
+                raw_ret = _http_get(f"https://api.openalex.org/works?{qs_ret}", timeout=20, retries=1)
+                ret_candidates = list(json.loads(raw_ret.decode("utf-8")).get("results") or [])
+            except Exception as exc:
+                errors.append(f"sync_retractions: {exc}")
+
+        added_n = 0
+        for rec in ret_candidates:
+            doi = str(rec.get("doi") or "").removeprefix("https://doi.org/").removeprefix("http://doi.org/").strip().lower()
+            if not doi or doi in seen_dois:
+                continue
+            authors: list[dict[str, str]] = []
+            for a in rec.get("authorships") or []:
+                au = (a or {}).get("author") or {}
+                nm = str(au.get("display_name") or "").strip()
+                oc = str(au.get("orcid") or "").removeprefix("https://orcid.org/").strip()
+                if nm or oc:
+                    authors.append({"name": nm, "orcid": oc})
+            existing_records.append(
+                {
+                    "doi": doi,
+                    "title": str(rec.get("title") or "").strip()[:240],
+                    "authors": authors,
+                    "source": "openalex_is_retracted",
+                    "pub_year": rec.get("publication_year"),
+                }
+            )
+            seen_dois.add(doi)
+            added_n += 1
+
+        existing_data["updated_at_utc"] = _now_utc_iso()
+        existing_data["records"] = existing_records
+        ext_path.write_text(json.dumps(existing_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        retraction_sync = {"synced": True, "added": added_n, "total_records": len(existing_records)}
+
+    out = {
+        "discovered_count": len(discovered[:limit]),
+        "works": [
+            {
+                "doi": str(w.get("doi") or "").removeprefix("https://doi.org/"),
+                "title": str(w.get("title") or "")[:140],
+                "pub_year": w.get("publication_year"),
+                "cited_by_count": w.get("cited_by_count"),
+                "is_retracted": bool(w.get("is_retracted")),
+            }
+            for w in discovered[:limit]
+        ],
+        "retraction_sync": retraction_sync,
+        "errors": errors,
+    }
+    if getattr(args, "json", False):
+        print(json.dumps(out, indent=2, ensure_ascii=False))
+    else:
+        print(f"Economics feed: discovered {out['discovered_count']} work(s); retraction_sync={retraction_sync}")
+        for w in out["works"][:10]:
+            print(f"  - [{w.get('pub_year')}] {w.get('doi') or '-'} | cites={w.get('cited_by_count')} | {w.get('title')}")
+        for err in errors:
+            print(f"  WARN: {err}")
+    return 0
+
+
+def cmd_author_data_sweep(args: argparse.Namespace) -> int:
+    """Sweep an author's local replication packages (.dta/.csv/.xlsx) and archival PDFs/images for cross-paper reuse and anomalies."""
+    from forensics.document_provenance import verify_document_provenance
+    from forensics.portfolio_and_figures import verify_cross_paper_microdata_reuse
+    from forensics.spreadsheet_forensics import verify_spreadsheet_forensics
+
+    author_query = str(args.author_or_orcid or "").strip()
+    slug = re.sub(r"[^a-z0-9]+", "-", author_query.lower()).strip("-")[:40] or "author"
+    ds_dir = Path(args.datasets_dir) if getattr(args, "datasets_dir", "") else (STATE_DIR / "cache" / "author-data-sweep" / slug / "inputs")
+    out_dir = STATE_DIR / "cache" / "author-data-sweep" / slug
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    tabular_exts = {".dta", ".csv", ".tsv", ".xlsx"}
+    doc_exts = {".pdf", ".png", ".jpg", ".jpeg", ".tif", ".tiff"}
+    tabular_files: list[Path] = []
+    doc_files: list[Path] = []
+    if ds_dir.is_dir():
+        for p in sorted(ds_dir.rglob("*")):
+            if not p.is_file():
+                continue
+            ext = p.suffix.lower()
+            if ext in tabular_exts:
+                tabular_files.append(p)
+            elif ext in doc_exts:
+                doc_files.append(p)
+
+    per_file_microdata: list[dict[str, Any]] = []
+    for tf in tabular_files:
+        try:
+            res = verify_spreadsheet_forensics(tf.read_bytes(), filename=tf.name)
+            per_file_microdata.append({"file": str(tf), "verdict_code": res["verdict_code"], "result": res})
+        except Exception as exc:
+            per_file_microdata.append({"file": str(tf), "error": str(exc)})
+
+    cross_paper_matches: list[dict[str, Any]] = []
+    for i in range(len(tabular_files)):
+        for j in range(i + 1, len(tabular_files)):
+            fa, fb = tabular_files[i], tabular_files[j]
+            try:
+                res = verify_cross_paper_microdata_reuse(
+                    dataset_a_bytes=fa.read_bytes(),
+                    dataset_b_bytes=fb.read_bytes(),
+                    dataset_a_filename=fa.name,
+                    dataset_b_filename=fb.name,
+                    paper_a_id=fa.stem,
+                    paper_b_id=fb.stem,
+                    disjoint_cohorts_verified=True,
+                )
+                if res.get("cloned_columns"):
+                    cross_paper_matches.append(
+                        {
+                            "file_a": str(fa),
+                            "file_b": str(fb),
+                            "verdict_code": res["verdict_code"],
+                            "cloned_columns": res["cloned_columns"],
+                        }
+                    )
+            except Exception as exc:
+                cross_paper_matches.append({"file_a": str(fa), "file_b": str(fb), "error": str(exc)})
+
+    claimed_yr = int(args.claimed_origin_year) if getattr(args, "claimed_origin_year", 0) else None
+    provenance_findings: list[dict[str, Any]] = []
+    for df in doc_files:
+        try:
+            pres = verify_document_provenance(
+                df.read_bytes(),
+                filename=df.name,
+                claimed_origin_year=claimed_yr,
+                claimed_raw_archival_scan=bool(claimed_yr and claimed_yr <= 1985),
+            )
+            provenance_findings.append({"file": str(df), "verdict_code": pres["verdict_code"], "anomaly_reasons": pres.get("anomaly_reasons") or []})
+        except Exception as exc:
+            provenance_findings.append({"file": str(df), "error": str(exc)})
+
+    report = {
+        "schema": "academic-audit-author-data-sweep.v1",
+        "author_query": author_query,
+        "datasets_dir": str(ds_dir),
+        "generated_at_utc": _now_utc_iso(),
+        "tabular_files_scanned": len(tabular_files),
+        "document_files_scanned": len(doc_files),
+        "per_file_microdata": per_file_microdata,
+        "cross_paper_microdata_matches": cross_paper_matches,
+        "document_provenance_results": provenance_findings,
+    }
+    report_path = out_dir / "sweep_report.json"
+    report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    if getattr(args, "json", False):
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+    else:
+        print(
+            f"Author data sweep ({author_query}): scanned {len(tabular_files)} tabular file(s) & {len(doc_files)} document(s); "
+            f"cross_paper_matches={len(cross_paper_matches)}; report={report_path}"
+        )
+    return 0
+
+
 def cmd_release(args: argparse.Namespace) -> int:
     wid = args.work_id
     closed = _close_claim_issues(wid, f"Released lease: `{args.reason}`")
@@ -3389,6 +3677,20 @@ def main(argv: list[str] | None = None) -> int:
     p_sq = sub.add_parser("submit-queue")
     p_sq.add_argument("--no-wait", action="store_true")
     p_sq.set_defaults(func=cmd_submit_queue)
+
+    p_ef = sub.add_parser("econ-feed")
+    p_ef.add_argument("--limit", type=int, default=25)
+    p_ef.add_argument("--sync-retractions", action="store_true")
+    p_ef.add_argument("--offline-json", default="")
+    p_ef.add_argument("--json", action="store_true")
+    p_ef.set_defaults(func=cmd_econ_feed)
+
+    p_ads = sub.add_parser("author-data-sweep")
+    p_ads.add_argument("author_or_orcid")
+    p_ads.add_argument("--datasets-dir", default="")
+    p_ads.add_argument("--claimed-origin-year", type=int, default=0)
+    p_ads.add_argument("--json", action="store_true")
+    p_ads.set_defaults(func=cmd_author_data_sweep)
 
     p_rel = sub.add_parser("release")
     p_rel.add_argument("work_id")

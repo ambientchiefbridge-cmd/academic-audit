@@ -72,6 +72,7 @@ CHECK_TYPE_TO_LAYER: dict[str, str] = {
     "paper_code_drift": "linked_code_repository",
     "subpanel_duplication": "figures_and_plots",
     "plot_geometry": "figures_and_plots",
+    "document_provenance": "figures_and_plots",
 }
 
 GIT_SHA40_RE = re.compile(r"^[0-9a-f]{40}$")
@@ -108,6 +109,15 @@ def _derive_examined_layer_set(
                 examined.add("plagiarism_and_overlap")
             else:
                 examined.add("funding_and_coi")
+        elif ctype == "economics_forensics":
+            params = chk.get("params") or {}
+            mode = str(params.get("mode") or "").strip().lower()
+            if mode == "historical_or_administrative_ground_truth":
+                examined.add("citation_and_references")
+            elif mode == "synthetic_panel_trajectory":
+                examined.add("supplementary_files")
+            else:
+                examined.add("statistical_tables")
         else:
             layer = CHECK_TYPE_TO_LAYER.get(ctype)
             if layer:

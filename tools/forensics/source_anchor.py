@@ -42,6 +42,17 @@ ALLOWED_PUBLIC_BLOB_HOSTS: set[str] = {
     "npiregistry.cms.hhs.gov",
     "patents.google.com",
     "static.case.law",
+    "openicpsr.org",
+    "www.openicpsr.org",
+    "dataverse.harvard.edu",
+    "nber.org",
+    "www.nber.org",
+    "data.nber.org",
+    "aeaweb.org",
+    "www.aeaweb.org",
+    "assets.aeaweb.org",
+    "www.govinfo.gov",
+    "api.census.gov",
 }
 PMC_S3_BUCKET_URL = "https://pmc-oa-opendata.s3.amazonaws.com"
 PMC_SUPP_NAME_RE = re.compile(r"(?:^|[._-])(?:esm|supp|mmc\d+|media-\d+|s\d+\.)", re.IGNORECASE)
@@ -1182,16 +1193,20 @@ def fetch_canonical_caselaw_snapshot(
     citation: str,
     cache_dir: Path,
     force_refresh: bool = False,
+    case_name_hint: str = "",
 ) -> tuple[bytes, Path, str]:
     """Fetch a deterministic canonical caselaw opinion snapshot from static.case.law (zero auth).
 
+    When `case_name_hint` is supplied, disambiguates multi-case reporter pages via `CasesMetadata.json`
+    (e.g., selecting `0647-02.json` over `0647-01.json` when two opinions begin on the same page).
     Falls back to CourtListener v4 API only if `COURTLISTENER_API_TOKEN` is set in the environment.
     """
     parsed = parse_bluebook_case_cite(citation)
     slug = parsed["reporter_slug"]
     vol = parsed["volume"]
     page = parsed["first_page"]
-    safe_key = f"caselaw_{slug}_{vol}_{page}"
+    hint_clean = re.sub(r"[^a-z0-9]+", "_", str(case_name_hint or "").lower()).strip("_")[:24]
+    safe_key = f"caselaw_{slug}_{vol}_{page}" + (f"_{hint_clean}" if hint_clean else "")
     cache_dir.mkdir(parents=True, exist_ok=True)
     dest = cache_dir / f"{safe_key}.json"
     if not force_refresh and dest.is_file():
@@ -1200,37 +1215,53 @@ def fetch_canonical_caselaw_snapshot(
 
     base = f"https://static.case.law/{slug}/{vol}"
     padded = page.zfill(4)
-    candidate_urls: list[str] = [f"{base}/cases/{padded}-01.json"]
     raw_obj: dict[str, Any] | None = None
     used_url = ""
     last_err: Exception | None = None
+    hint_tokens = [w for w in re.findall(r"[a-z]{3,}", str(case_name_hint or "").lower()) if w not in {"inc", "corp", "the", "and", "state", "united", "states"}]
 
-    for cand_url in candidate_urls:
+    def _matches_hint(obj: dict[str, Any]) -> bool:
+        if not hint_tokens:
+            return True
+        nm = f"{obj.get('name') or ''} {obj.get('name_abbreviation') or ''}".lower()
+        return any(tok in nm for tok in hint_tokens)
+
+    if not hint_tokens:
         try:
+            cand_url = f"{base}/cases/{padded}-01.json"
             data = _http_get_browser_ua(cand_url, timeout=25, retries=2)
             raw_obj = json.loads(data.decode("utf-8"))
             used_url = cand_url
-            break
         except Exception as exc:
             last_err = exc
 
     if raw_obj is None:
-        # Fallback: inspect static.case.law CasesMetadata.json for the volume to find exact file_name
+        # Inspect static.case.law CasesMetadata.json for the volume to match exact file_name (handles multi-case pages)
         meta_url = f"{base}/CasesMetadata.json"
         try:
             meta_bytes = _http_get_browser_ua(meta_url, timeout=25, retries=2)
             meta_rows = json.loads(meta_bytes.decode("utf-8"))
-            for row in meta_rows if isinstance(meta_rows, list) else []:
-                if not isinstance(row, dict):
-                    continue
-                if str(row.get("first_page") or "").strip() == page:
-                    fname = str(row.get("file_name") or "").strip()
-                    if fname:
-                        case_url = f"{base}/cases/{fname}.json" if not fname.endswith(".json") else f"{base}/cases/{fname}"
-                        data = _http_get_browser_ua(case_url, timeout=25, retries=2)
-                        raw_obj = json.loads(data.decode("utf-8"))
-                        used_url = case_url
-                        break
+            page_rows = [
+                row for row in (meta_rows if isinstance(meta_rows, list) else [])
+                if isinstance(row, dict) and str(row.get("first_page") or "").strip() == page
+            ]
+            chosen_row = next((r for r in page_rows if _matches_hint(r)), page_rows[0] if page_rows else None)
+            if chosen_row is not None:
+                fname = str(chosen_row.get("file_name") or "").strip()
+                if fname:
+                    case_url = f"{base}/cases/{fname}.json" if not fname.endswith(".json") else f"{base}/cases/{fname}"
+                    data = _http_get_browser_ua(case_url, timeout=25, retries=2)
+                    raw_obj = json.loads(data.decode("utf-8"))
+                    used_url = case_url
+        except Exception as exc:
+            last_err = exc
+
+    if raw_obj is None and hint_tokens:
+        try:
+            cand_url = f"{base}/cases/{padded}-01.json"
+            data = _http_get_browser_ua(cand_url, timeout=25, retries=2)
+            raw_obj = json.loads(data.decode("utf-8"))
+            used_url = cand_url
         except Exception as exc:
             last_err = exc
 
