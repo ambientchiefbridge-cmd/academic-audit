@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import difflib
 import html
 import json
 from pathlib import Path
@@ -251,6 +252,163 @@ def _format_authors_line(authors: list[dict[str, Any]]) -> str:
     return ", ".join(names[:6]) + ", et al."
 
 
+_SBS_TOKEN_RE = re.compile(r"[A-Za-z0-9']+|\s+|[^A-Za-z0-9'\s]+")
+_SBS_WORD_RE = re.compile(r"^[A-Za-z0-9']+$")
+
+
+def _highlight_shared_runs(left_text: str, right_text: str, min_run: int = 4) -> tuple[str, str]:
+    """Return HTML-escaped (left_html, right_html) with shared contiguous word runs wrapped in <mark class=\"overlap-hl\">."""
+    l_tokens = _SBS_TOKEN_RE.findall(left_text)
+    r_tokens = _SBS_TOKEN_RE.findall(right_text)
+
+    l_word_pos: list[int] = []
+    l_words: list[str] = []
+    for idx, tok in enumerate(l_tokens):
+        if _SBS_WORD_RE.match(tok):
+            l_word_pos.append(idx)
+            l_words.append(tok.lower())
+
+    r_word_pos: list[int] = []
+    r_words: list[str] = []
+    for idx, tok in enumerate(r_tokens):
+        if _SBS_WORD_RE.match(tok):
+            r_word_pos.append(idx)
+            r_words.append(tok.lower())
+
+    l_marks = [False] * len(l_tokens)
+    r_marks = [False] * len(r_tokens)
+
+    if l_words and r_words:
+        sm = difflib.SequenceMatcher(None, l_words, r_words, autojunk=False)
+        for blk in sm.get_matching_blocks():
+            if blk.size < max(1, int(min_run)):
+                continue
+            l_start = l_word_pos[blk.a]
+            l_end = l_word_pos[blk.a + blk.size - 1]
+            for ti in range(l_start, l_end + 1):
+                l_marks[ti] = True
+            r_start = r_word_pos[blk.b]
+            r_end = r_word_pos[blk.b + blk.size - 1]
+            for ti in range(r_start, r_end + 1):
+                r_marks[ti] = True
+
+    def _render_marked(tokens: list[str], marks: list[bool]) -> str:
+        out: list[str] = []
+        in_mark = False
+        for tok, flag in zip(tokens, marks):
+            if flag and not in_mark:
+                out.append('<mark class="overlap-hl">')
+                in_mark = True
+            elif not flag and in_mark:
+                out.append("</mark>")
+                in_mark = False
+            out.append(html.escape(tok))
+        if in_mark:
+            out.append("</mark>")
+        return "".join(out)
+
+    return _render_marked(l_tokens, l_marks), _render_marked(r_tokens, r_marks)
+
+
+def _build_side_by_side_exhibits(proof: dict[str, Any]) -> str:
+    """Build deterministic two-column side-by-side comparison exhibits for textual/legal/citation checks."""
+    cards: list[str] = []
+    for idx, chk in enumerate(proof.get("checks") or [], start=1):
+        if not isinstance(chk, dict):
+            continue
+        ctype = str(chk.get("check_type") or "").strip().lower()
+        if ctype not in {
+            "law_review_overlap",
+            "bluebook_footnote_laundering",
+            "legal_authority_misquotation",
+            "spinbot_plagiarism",
+            "citation_claim_integrity",
+            "legal_coi_and_recycling",
+        }:
+            continue
+        loc = chk.get("source_locator") or {}
+        params = chk.get("params") or {}
+        falsif = chk.get("falsification_checks") or {}
+        cid = str(chk.get("id") or f"check_{idx}")
+        verdict_code = str(chk.get("claimed_verdict") or "")
+
+        left_label = "Audited work passage"
+        right_label = "Comparator source passage"
+        min_run = 4
+        left_text = str(loc.get("verbatim_quote") or "").strip()
+        right_text = ""
+
+        if ctype == "law_review_overlap":
+            right_label = "Earlier comparator passage"
+            right_text = str(params.get("prior_passage_quote") or falsif.get("prior_passage_quote") or "").strip()
+        elif ctype == "bluebook_footnote_laundering":
+            left_label = "Audited work footnote"
+            right_label = "Earlier comparator footnote"
+            min_run = 3
+            right_text = str(
+                params.get("prior_footnote_quote")
+                or params.get("prior_passage_quote")
+                or falsif.get("prior_footnote_quote")
+                or ""
+            ).strip()
+        elif ctype == "legal_authority_misquotation":
+            left_label = "Article quotation and citation"
+            right_label = "Canonical judicial opinion"
+            min_run = 3
+            claimed_q = str(params.get("claimed_case_quote") or "").strip()
+            if claimed_q and claimed_q not in left_text:
+                left_text = f'{left_text}\n\nQuoted text: "{claimed_q}"'.strip()
+            right_text = str(falsif.get("opinion_passage_quote") or "").strip()
+        elif ctype == "spinbot_plagiarism":
+            right_label = "Earlier source passage"
+            min_run = 3
+            right_text = str(falsif.get("prior_passage_quote") or "").strip()
+        elif ctype == "citation_claim_integrity":
+            left_label = "In-text citation claim"
+            right_label = "Canonical cited work passage"
+            min_run = 3
+            right_text = str(params.get("cited_verbatim_quote") or falsif.get("cited_work_quote") or "").strip()
+        elif ctype == "legal_coi_and_recycling":
+            mode = str(params.get("mode") or "").strip().lower()
+            if mode == "undisclosed_duplicate_or_brief_recycling":
+                left_label = "Audited article text"
+                right_label = "Earlier author work or brief"
+                right_text = str(falsif.get("prior_work_quote") or "").strip()
+            else:
+                left_label = "Article case discussion"
+                right_label = "Canonical opinion counsel record"
+                min_run = 2
+                right_text = str(falsif.get("canonical_attorneys_quote") or "").strip()
+
+        if len(left_text) < 15 or len(right_text) < 15:
+            continue
+
+        left_html, right_html = _highlight_shared_runs(left_text, right_text, min_run=min_run)
+        summary_note = str(chk.get("counterfactual_summary") or "").strip()
+        note_html = f'<p class="sbs-note">{html.escape(summary_note)}</p>' if summary_note else ""
+        cards.append(
+            '<div class="sbs-card">'
+            f'<div class="sbs-card-head"><span>Exhibit {len(cards) + 1} &middot; <code>{html.escape(cid)}</code></span>'
+            f'<code>{html.escape(verdict_code or ctype)}</code></div>'
+            '<div class="sbs-grid">'
+            f'<div class="sbs-col"><div class="sbs-col-head">{html.escape(left_label)}</div><div class="sbs-text">{left_html}</div></div>'
+            f'<div class="sbs-col"><div class="sbs-col-head">{html.escape(right_label)}</div><div class="sbs-text">{right_html}</div></div>'
+            "</div>"
+            f"{note_html}"
+            "</div>"
+        )
+
+    if not cards:
+        return ""
+    return (
+        '<section class="side-by-side-exhibit" aria-label="Side-by-side source comparison">'
+        '<h2>Side-by-side source exhibits</h2>'
+        '<p class="sbs-intro">Highlighted spans mark contiguous matching word runs between the audited work and the anchored canonical comparator.</p>'
+        + "".join(cards)
+        + "</section>"
+    )
+
+
 def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
     bundle_dir = root / "audits" / work_id
     proof = json.loads((bundle_dir / "proof.json").read_text(encoding="utf-8"))
@@ -380,6 +538,7 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
 
     cleaned_md = _clean_report_markdown_for_reading(report_md)
     body_html = _markdown_to_html(cleaned_md, bundle_dir)
+    exhibits_html = _build_side_by_side_exhibits(proof)
 
     is_clean = verdict == "REPRODUCED_CLEAN" or superseded
     badge_class = "badge-clean" if is_clean else "badge-finding"
@@ -569,6 +728,19 @@ figure.diagram svg {{ max-width: 100%; height: auto; }}
 figure.diagram figcaption {{ font: 13px/1.45 var(--mono); color: var(--muted); margin-top: 10px; }}
 .rebuttals-banner {{ border: 1px solid var(--rule); border-left: 4px solid var(--link); background: var(--paper-tint); padding: 14px 16px; margin: 18px 0; }}
 .rebuttal-card {{ background: var(--paper); border: 1px solid var(--rule); padding: 12px 14px; margin-top: 10px; }}
+.side-by-side-exhibit {{ margin: 22px 0 26px; }}
+.side-by-side-exhibit h2 {{ font: 700 19px/1.25 var(--serif); margin: 0 0 6px; padding-bottom: 5px; border-bottom: 1px solid var(--rule); }}
+.sbs-intro {{ font: 13.5px/1.5 var(--serif); color: var(--muted); margin: 0 0 12px; }}
+.sbs-card {{ border: 1px solid var(--rule); background: #fff; margin: 0 0 14px; }}
+.sbs-card-head {{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 7px 12px; background: var(--paper-tint); border-bottom: 1px solid var(--rule); font: 12px/1.3 var(--mono); color: var(--muted); }}
+.sbs-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 0; }}
+.sbs-col {{ padding: 12px 14px; border-right: 1px solid var(--rule); }}
+.sbs-col:last-child {{ border-right: none; }}
+.sbs-col-head {{ font: 700 11.5px/1.25 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 8px; }}
+.sbs-text {{ font: 14.5px/1.58 var(--serif); color: var(--ink); white-space: pre-wrap; word-break: break-word; }}
+mark.overlap-hl {{ background: #fde68a; color: var(--ink); padding: 0 2px; border-radius: 2px; }}
+.sbs-note {{ margin: 0; padding: 8px 12px; border-top: 1px solid var(--rule); background: var(--paper); font: 12.5px/1.45 var(--mono); color: var(--muted); }}
+@media (max-width: 680px) {{ .sbs-grid {{ grid-template-columns: 1fr; }} .sbs-col {{ border-right: none; border-bottom: 1px solid var(--rule); }} .sbs-col:last-child {{ border-bottom: none; }} }}
 details.tech-appendix {{ margin-top: 32px; border-top: 1px solid var(--ink); padding-top: 14px; }}
 details.tech-appendix summary {{ cursor: pointer; font: 700 14px/1.4 var(--mono); color: var(--ink); padding: 4px 0; }}
 details.tech-appendix summary:hover {{ color: var(--link); }}
@@ -615,6 +787,7 @@ footer {{ max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 2
   {version_strip_html}
 </header>
 {rebuttal_html}
+{exhibits_html}
 <article class="audit-body">
 {body_html}
 </article>

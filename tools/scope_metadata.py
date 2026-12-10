@@ -39,6 +39,7 @@ SOURCE_KIND_TO_LAYER: dict[str, str] = {
     "oa_pdf": "oa_pdf",
     "authorized_text": "authorized_text",
     "clinicaltrials_json": "trial_registry",
+    "caselaw_opinion_json": "citation_and_references",
 }
 
 CHECK_TYPE_TO_LAYER: dict[str, str] = {
@@ -57,6 +58,8 @@ CHECK_TYPE_TO_LAYER: dict[str, str] = {
     "version_diff": "version_alignment",
     "citation_forensics": "citation_and_references",
     "citation_claim_integrity": "citation_and_references",
+    "bluebook_footnote_laundering": "citation_and_references",
+    "legal_authority_misquotation": "citation_and_references",
     "funding_coi": "funding_and_coi",
     "spinbot_plagiarism": "plagiarism_and_overlap",
     "law_review_overlap": "plagiarism_and_overlap",
@@ -94,6 +97,13 @@ def _derive_examined_layer_set(
                 examined.add("citation_and_references")
             else:
                 examined.add("statistical_tables")
+        elif ctype == "legal_coi_and_recycling":
+            params = chk.get("params") or {}
+            mode = str(params.get("mode") or "undisclosed_case_counsel_coi").strip().lower()
+            if mode == "undisclosed_duplicate_or_brief_recycling":
+                examined.add("plagiarism_and_overlap")
+            else:
+                examined.add("funding_and_coi")
         else:
             layer = CHECK_TYPE_TO_LAYER.get(ctype)
             if layer:

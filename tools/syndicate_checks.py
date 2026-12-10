@@ -41,6 +41,8 @@ CHECK_TYPE_TO_EG_FAMILY: dict[str, str] = {
     "supplement_conservation": "data_integrity",
     "citation_forensics": "citation_integrity",
     "citation_claim_integrity": "citation_integrity",
+    "bluebook_footnote_laundering": "citation_integrity",
+    "legal_authority_misquotation": "citation_integrity",
     "structural_isomorphism": "citation_integrity",
     "reexecution_sandbox": "computational_reproducibility",
     "subpanel_duplication": "image_integrity",
@@ -48,6 +50,7 @@ CHECK_TYPE_TO_EG_FAMILY: dict[str, str] = {
     "registry_diff": "reporting_completeness",
     "version_diff": "reporting_completeness",
     "funding_coi": "reporting_completeness",
+    "legal_coi_and_recycling": "reporting_completeness",
     "spinbot_plagiarism": "methodological_check",
     "law_review_overlap": "methodological_check",
 }

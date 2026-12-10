@@ -31,6 +31,11 @@ from forensics.fabrication_indicators import (  # noqa: E402
     verify_synthetic_data_forensics,
 )
 from forensics.funding_and_coi import verify_undisclosed_coi  # noqa: E402
+from forensics.law_review_forensics import (  # noqa: E402
+    verify_bluebook_footnote_laundering,
+    verify_legal_authority_misquotation,
+    verify_legal_coi_and_recycling,
+)
 from forensics.law_review_overlap import verify_law_review_overlap  # noqa: E402
 from forensics.plagiarism_and_mills import verify_spinbot_plagiarism  # noqa: E402
 from forensics.plot_digitizer import verify_plot_geometry  # noqa: E402
@@ -40,6 +45,8 @@ from forensics.regression_consistency import verify_regression_parameter  # noqa
 from forensics.registry_diff import verify_trial_registry_alignment  # noqa: E402
 from forensics.reproducibility_crisis import verify_evidential_fragility  # noqa: E402
 from forensics.source_anchor import (  # noqa: E402
+    extract_pdf_pages_text,
+    fetch_canonical_caselaw_snapshot,
     fetch_canonical_cms_open_payments_snapshot,
     fetch_canonical_openalex_retraction_snapshot,
     fetch_canonical_openalex_snapshot,
@@ -201,6 +208,25 @@ def _load_canonical_source(
             except Exception as exc:
                 errors.append(f"Gate A: failed fetching CMS Open Payments snapshot for {sid!r}: {exc}")
                 continue
+        elif kind == "caselaw_opinion_json":
+            cite_str = str(entry.get("citation") or "").strip()
+            if not cite_str:
+                errors.append(f"Gate A: caselaw_opinion_json source {sid!r} missing citation")
+                continue
+            local_file = str(entry.get("local_file") or "").strip()
+            local_p = (cache_dir / local_file) if local_file else None
+            if not live_fetch and local_p and local_p.is_file():
+                raw = local_p.read_bytes()
+            else:
+                try:
+                    raw, _, _ = fetch_canonical_caselaw_snapshot(
+                        citation=cite_str,
+                        cache_dir=cache_dir,
+                        force_refresh=live_fetch,
+                    )
+                except Exception as exc:
+                    errors.append(f"Gate A: failed fetching caselaw_opinion_json for {cite_str!r}: {exc}")
+                    continue
         elif kind == "oa_pdf":
             pdf_url = str(entry.get("url") or "").strip()
             mirrors = [str(u) for u in (entry.get("mirror_urls") or []) if u]
@@ -686,6 +712,127 @@ def _run_kernel_check(
                 min_passage_words=int(params.get("min_passage_words", 35)),
                 min_contiguous_words=int(params.get("min_contiguous_words", 25)),
                 check_mode=str(params.get("check_mode") or "unattributed_overlap"),
+                allow_pawn_sacrifice=bool(params.get("allow_pawn_sacrifice", False)),
+            )
+        elif ctype == "bluebook_footnote_laundering":
+            target_sid = str((locator or {}).get("source_id") or params.get("target_source_id") or "")
+            if target_sid not in sources:
+                return {}, errors + [f"Gate A: bluebook_footnote_laundering missing target source {target_sid!r}"]
+            prior_sid = str(params.get("prior_source_id") or "")
+            if prior_sid not in sources:
+                return {}, errors + [f"Gate A: bluebook_footnote_laundering missing prior_source_id {prior_sid!r} in sources"]
+            prior_kind = str(params.get("prior_source_kind") or "oa_pdf").lower()
+            prior_quote = str(params.get("prior_footnote_quote") or params.get("prior_passage_quote") or "").strip()
+            prior_loc: dict[str, Any] = {
+                "source_kind": prior_kind,
+                "verbatim_quote": prior_quote,
+            }
+            if params.get("prior_page_start") is not None:
+                prior_loc["page_start"] = params.get("prior_page_start")
+            if params.get("prior_page_end") is not None:
+                prior_loc["page_end"] = params.get("prior_page_end")
+            if params.get("prior_xpath"):
+                prior_loc["xpath"] = params.get("prior_xpath")
+            ok_prior, msg_prior = verify_quote_anchor(sources[prior_sid], prior_loc)
+            if not ok_prior:
+                errors.append(f"Gate A: prior footnote anchor failed for check {check.get('id')}: {msg_prior}")
+            raw_target = sources[target_sid]
+            if raw_target[:5] == b"%PDF-":
+                t_full_text = "\n".join(extract_pdf_pages_text(raw_target))
+            elif raw_target.lstrip().startswith(b"<"):
+                xml_root = etree.fromstring(raw_target, parser=etree.XMLParser(recover=True))
+                t_full_text = " ".join(xml_root.itertext())
+            else:
+                t_full_text = raw_target.decode("utf-8", errors="replace")
+            default_cutoff = 2022 if track == "humanities" else 2015
+            res = verify_bluebook_footnote_laundering(
+                target_passage=str((locator or {}).get("verbatim_quote") or ""),
+                prior_passage=prior_quote,
+                target_pub_year=int(params["target_pub_year"]),
+                prior_pub_year=int(params["prior_pub_year"]),
+                shared_authors=list(params.get("shared_authors") or []),
+                prior_author_surnames=list(params.get("prior_author_surnames") or []),
+                prior_work_title_anchor=str(params.get("prior_work_title_anchor") or ""),
+                target_full_text=t_full_text,
+                local_fn_window=str(params.get("local_fn_window") or ""),
+                max_historical_pub_year=int(params.get("max_historical_pub_year", default_cutoff)),
+                min_lcs=int(params.get("min_lcs", 6)),
+                min_window_ratio=float(params.get("min_window_ratio", 0.70)),
+                min_parenthetical_lcs=int(params.get("min_parenthetical_lcs", 4)),
+                min_parenthetical_jaccard=float(params.get("min_parenthetical_jaccard", 0.45)),
+                documented_shared_errors=params.get("documented_shared_errors"),
+            )
+        elif ctype == "legal_authority_misquotation":
+            case_sid = str(params.get("case_source_id") or "")
+            if case_sid not in sources:
+                return {}, errors + [f"Gate A: legal_authority_misquotation missing case_source_id {case_sid!r} in sources"]
+            canon_case = json.loads(sources[case_sid].decode("utf-8"))
+            default_cutoff = 2022 if track == "humanities" else 2015
+            res = verify_legal_authority_misquotation(
+                mode=str(params.get("mode") or "pin_cite_out_of_bounds"),
+                target_quote=str((locator or {}).get("verbatim_quote") or params.get("target_quote") or ""),
+                canonical_case_obj=canon_case,
+                cited_volume=str(params.get("cited_volume") or ""),
+                cited_first_page=str(params.get("cited_first_page") or ""),
+                claimed_pin_page=params.get("claimed_pin_page"),
+                claimed_case_quote=str(params.get("claimed_case_quote") or ""),
+                target_pub_year=int(params.get("target_pub_year") or 0),
+                max_historical_pub_year=int(params.get("max_historical_pub_year", default_cutoff)),
+            )
+        elif ctype == "legal_coi_and_recycling":
+            target_sid = str((locator or {}).get("source_id") or params.get("target_source_id") or "")
+            if target_sid not in sources:
+                return {}, errors + [f"Gate A: legal_coi_and_recycling missing target source {target_sid!r}"]
+            raw_target = sources[target_sid]
+            if raw_target[:5] == b"%PDF-":
+                t_full_text = "\n".join(extract_pdf_pages_text(raw_target))
+            elif raw_target.lstrip().startswith(b"<"):
+                xml_root = etree.fromstring(raw_target, parser=etree.XMLParser(recover=True))
+                t_full_text = " ".join(xml_root.itertext())
+            else:
+                t_full_text = raw_target.decode("utf-8", errors="replace")
+            mode_val = str(params.get("mode") or "undisclosed_case_counsel_coi").strip().lower()
+            canon_case: dict[str, Any] | None = None
+            prior_full_text = ""
+            case_sid = str(params.get("case_source_id") or "")
+            if case_sid:
+                if case_sid not in sources:
+                    return {}, errors + [f"Gate A: legal_coi_and_recycling missing case_source_id {case_sid!r} in sources"]
+                canon_case = json.loads(sources[case_sid].decode("utf-8"))
+            elif mode_val == "undisclosed_case_counsel_coi":
+                return {}, errors + ["Gate A: legal_coi_and_recycling undisclosed_case_counsel_coi requires case_source_id"]
+            prior_sid = str(params.get("prior_source_id") or "")
+            if prior_sid:
+                if prior_sid not in sources:
+                    return {}, errors + [f"Gate A: legal_coi_and_recycling missing prior_source_id {prior_sid!r} in sources"]
+                raw_prior = sources[prior_sid]
+                if raw_prior[:5] == b"%PDF-":
+                    prior_full_text = "\n".join(extract_pdf_pages_text(raw_prior))
+                elif raw_prior.lstrip().startswith(b"<"):
+                    p_root = etree.fromstring(raw_prior, parser=etree.XMLParser(recover=True))
+                    prior_full_text = " ".join(p_root.itertext())
+                else:
+                    prior_full_text = raw_prior.decode("utf-8", errors="replace")
+            elif mode_val == "undisclosed_duplicate_or_brief_recycling":
+                return {}, errors + ["Gate A: legal_coi_and_recycling undisclosed_duplicate_or_brief_recycling requires prior_source_id"]
+            default_cutoff = 2022 if track == "humanities" else 2015
+            res = verify_legal_coi_and_recycling(
+                mode=mode_val,
+                target_pub_year=int(params["target_pub_year"]),
+                max_historical_pub_year=int(params.get("max_historical_pub_year", default_cutoff)),
+                author_full_name=str(params.get("author_full_name") or ""),
+                author_identifying_anchor=str(params.get("author_identifying_anchor") or ""),
+                case_discussion_quote=str((locator or {}).get("verbatim_quote") or params.get("case_discussion_quote") or ""),
+                star_footnote_text=str(params.get("star_footnote_text") or ""),
+                target_full_text=t_full_text,
+                canonical_case_obj=canon_case,
+                prior_full_text=prior_full_text,
+                prior_pub_year=int(params.get("prior_pub_year") or 0),
+                shared_author_surname=str(params.get("shared_author_surname") or ""),
+                prior_title_anchor=str(params.get("prior_title_anchor") or ""),
+                prior_venue_or_docket_anchor=str(params.get("prior_venue_or_docket_anchor") or ""),
+                min_matched_words=int(params.get("min_matched_words", 250)),
+                min_overlap_ratio=float(params.get("min_overlap_ratio", 0.35)),
             )
         elif ctype == "funding_coi":
             target_sid = str((locator or {}).get("source_id") or params.get("target_source_id") or "")

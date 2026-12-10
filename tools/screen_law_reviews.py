@@ -24,11 +24,16 @@ TOOLS_DIR = ROOT / "tools"
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
+from forensics.law_review_forensics import count_on_file_with_author, extract_bluebook_citations  # noqa: E402
 from forensics.law_review_overlap import _max_contiguous_word_run, _ngram_containment  # noqa: E402
 from forensics.source_anchor import extract_pdf_pages_text, fetch_oa_pdf  # noqa: E402
+from forensics.stat_consistency import verify_nhst  # noqa: E402
 
 USER_AGENT = "academic-audit/1.0 (+https://github.com/ambientchiefbridge-cmd/academic-audit; mailto:academic-audit@users.noreply.github.com)"
 WORD_RE = re.compile(r"[a-z0-9']+")
+NHST_T_RE = re.compile(r"\bt\s*\(\s*(\d+(?:\.\d+)?)\s*\)\s*=\s*(-?\d+(?:\.\d+)?)\s*,\s*p\s*([=<>])\s*(0?\.\d+)", re.IGNORECASE)
+NHST_F_RE = re.compile(r"\bF\s*\(\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*\)\s*=\s*(\d+(?:\.\d+)?)\s*,\s*p\s*([=<>])\s*(0?\.\d+)", re.IGNORECASE)
+NHST_CHI2_RE = re.compile(r"(?:\u03c72|chi2|chi-square)\s*\(\s*(\d+(?:\.\d+)?)\s*\)\s*=\s*(\d+(?:\.\d+)?)\s*,\s*p\s*([=<>])\s*(0?\.\d+)", re.IGNORECASE)
 LEGAL_CITE_NOISE_RE = re.compile(
     r"(?:\b\d+\s+(?:U\.S\.|S\.\s*Ct\.|F\.2d|F\.3d|F\.\s*Supp\.|U\.S\.C\.)\b|\bRestatement\b|\bFed\.\s*R\.\b)",
     re.IGNORECASE,
@@ -109,6 +114,124 @@ def _crossref_prior_check(phrase: str, target_year: int, target_surnames: set[st
     return hits
 
 
+def _nhst_scan_pdf(full_text: str) -> tuple[int, int]:
+    """Scan empirical law-review PDFs for NHST t/F/chi2 test statistics and return (scanned, flagged)."""
+    norm = full_text.replace("\u2212", "-")
+    scanned = 0
+    flagged = 0
+    for m in NHST_T_RE.finditer(norm):
+        scanned += 1
+        try:
+            res = verify_nhst("t", float(m.group(2)), float(m.group(4)), m.group(3), df1=float(m.group(1)), p_decimals=max(2, len(m.group(4)) - 1))
+            if res.get("verdict_code") != "REPRODUCED_CLEAN":
+                flagged += 1
+        except Exception:
+            pass
+    for m in NHST_F_RE.finditer(norm):
+        scanned += 1
+        try:
+            res = verify_nhst("f", float(m.group(3)), float(m.group(5)), m.group(4), df1=float(m.group(1)), df2=float(m.group(2)), p_decimals=max(2, len(m.group(5)) - 1))
+            if res.get("verdict_code") != "REPRODUCED_CLEAN":
+                flagged += 1
+        except Exception:
+            pass
+    for m in NHST_CHI2_RE.finditer(norm):
+        scanned += 1
+        try:
+            res = verify_nhst("chi2", float(m.group(2)), float(m.group(4)), m.group(3), df1=float(m.group(1)), p_decimals=max(2, len(m.group(4)) - 1))
+            if res.get("verdict_code") != "REPRODUCED_CLEAN":
+                flagged += 1
+        except Exception:
+            pass
+    return scanned, flagged
+
+
+def _openalex_prior_and_self_check(
+    phrase: str,
+    title: str,
+    target_year: int,
+    target_surnames: set[str],
+    author_name: str,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Query OpenAlex for earlier disjoint-author legal scholarship and same-author prior works."""
+    prior_leads: list[dict[str, Any]] = []
+    self_leads: list[dict[str, Any]] = []
+    try:
+        q_url = (
+            "https://api.openalex.org/works?"
+            + urllib.parse.urlencode(
+                {
+                    "search": phrase[:140],
+                    "filter": f"publication_year:<{target_year}",
+                    "per-page": "3",
+                }
+            )
+        )
+        req = urllib.request.Request(q_url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            results = json.loads(resp.read().decode("utf-8")).get("results") or []
+        p_words = set(_words(phrase))
+        for it in results:
+            auths = [
+                str((a.get("author") or {}).get("display_name") or "").split()[-1].lower()
+                for a in (it.get("authorships") or [])
+                if (a.get("author") or {}).get("display_name")
+            ]
+            cand_title = str(it.get("display_name") or "")
+            ov = len(p_words & set(_words(cand_title))) / max(1, min(len(p_words), 12))
+            if ov >= 0.35 and not any(a in target_surnames for a in auths):
+                prior_leads.append(
+                    {
+                        "openalex_id": str(it.get("id") or ""),
+                        "doi": str(it.get("doi") or ""),
+                        "year": int(it.get("publication_year") or 0),
+                        "title": cand_title[:120],
+                    }
+                )
+    except Exception:
+        pass
+
+    if author_name and title:
+        try:
+            s_url = (
+                "https://api.openalex.org/works?"
+                + urllib.parse.urlencode(
+                    {
+                        "search": f"{author_name} {title[:80]}",
+                        "filter": f"publication_year:<{target_year}",
+                        "per-page": "4",
+                    }
+                )
+            )
+            req = urllib.request.Request(s_url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                results = json.loads(resp.read().decode("utf-8")).get("results") or []
+            t_words = {w for w in _words(title) if len(w) >= 4}
+            for it in results:
+                auths = [
+                    str((a.get("author") or {}).get("display_name") or "").split()[-1].lower()
+                    for a in (it.get("authorships") or [])
+                    if (a.get("author") or {}).get("display_name")
+                ]
+                if not any(a in target_surnames for a in auths):
+                    continue
+                cand_title = str(it.get("display_name") or "")
+                c_words = {w for w in _words(cand_title) if len(w) >= 4}
+                if t_words and c_words and (len(t_words & c_words) / max(1, len(t_words))) >= 0.45:
+                    self_leads.append(
+                        {
+                            "openalex_id": str(it.get("id") or ""),
+                            "doi": str(it.get("doi") or ""),
+                            "year": int(it.get("publication_year") or 0),
+                            "title": cand_title[:120],
+                        }
+                    )
+        except Exception:
+            pass
+
+    return prior_leads, self_leads
+
+
 def _role_matches(actual: str, requested: str) -> bool:
     rf = requested.strip().lower()
     if rf in ("", "all"):
@@ -159,8 +282,9 @@ def screen_law_reviews(
     ]
     selected = lawr[:limit]
 
-    # Build 8-gram inverted index across all screened PDFs for pairwise overlap detection
+    # Build 8-gram inverted index and 3-cite Bluebook authority sequence index across screened PDFs
     shingle_index: dict[tuple[str, ...], list[tuple[str, int]]] = defaultdict(list)
+    cite3_index: dict[tuple[str, str, str], list[str]] = defaultdict(list)
     doc_summaries: list[dict[str, Any]] = []
     cache_root = root / ".desk" / "cache"
 
@@ -204,6 +328,32 @@ def screen_law_reviews(
                     cr_leads.append({"page": smp["page"], "excerpt": smp["text"][:160], "hits": hits})
 
         cited_prior = _extract_cited_prior_articles(pages, int(w["pub_year"]))
+        full_pdf_text = "\n".join(pages)
+        bb_cites = extract_bluebook_citations(full_pdf_text)
+        dedup_keys: list[str] = []
+        for c in bb_cites:
+            ck = str(c.get("canonical_key") or "")
+            if ck and (not dedup_keys or dedup_keys[-1] != ck):
+                dedup_keys.append(ck)
+        seen_c3: set[tuple[str, str, str]] = set()
+        for idx_c in range(max(0, len(dedup_keys) - 2)):
+            tri = (dedup_keys[idx_c], dedup_keys[idx_c + 1], dedup_keys[idx_c + 2])
+            if len(set(tri)) == 3 and tri not in seen_c3:
+                seen_c3.add(tri)
+                cite3_index[tri].append(wid)
+        nhst_scanned, nhst_flagged = _nhst_scan_pdf(full_pdf_text)
+        on_file_count = count_on_file_with_author(full_pdf_text)
+        oa_prior_leads: list[dict[str, Any]] = []
+        self_recyc_leads: list[dict[str, Any]] = []
+        if unquoted and crossref_queries_per_doc > 0:
+            time.sleep(0.15)
+            oa_prior_leads, self_recyc_leads = _openalex_prior_and_self_check(
+                unquoted[0]["text"],
+                str(w.get("title") or ""),
+                int(w["pub_year"]),
+                surnames,
+                str(w.get("roster_author_name") or ""),
+            )
         rec = {
             "work_id": wid,
             "author": w.get("roster_author_name"),
@@ -216,8 +366,14 @@ def screen_law_reviews(
             "sha256": sha,
             "page_count": len(pages),
             "unquoted_analytical_sentences": len(unquoted),
+            "bluebook_citations_count": len(bb_cites),
+            "on_file_with_author_mentions": on_file_count,
+            "nhst_candidates_scanned": nhst_scanned,
+            "nhst_flagged_count": nhst_flagged,
             "cited_prior_law_review_articles": cited_prior,
             "crossref_prior_leads": cr_leads,
+            "openalex_prior_leads": oa_prior_leads,
+            "self_recycling_leads": self_recyc_leads,
         }
         doc_summaries.append(rec)
         print(
@@ -248,9 +404,29 @@ def screen_law_reviews(
         for (a, b), cnt in sorted(pair_counts.items(), key=lambda x: -x[1])
         if cnt >= 4
     ]
+    fn_pair_counts: dict[tuple[str, str], int] = defaultdict(int)
+    fn_pair_samples: dict[tuple[str, str], list[list[str]]] = defaultdict(list)
+    for tri, wids in cite3_index.items():
+        uniq = sorted(set(wids))
+        if len(uniq) < 2 or len(uniq) > 5:
+            continue
+        for i in range(len(uniq)):
+            for j in range(i + 1, len(uniq)):
+                a, b = uniq[i], uniq[j]
+                if by_wid[a]["author"] == by_wid[b]["author"]:
+                    continue
+                fn_pair_counts[(a, b)] += 1
+                if len(fn_pair_samples[(a, b)]) < 5:
+                    fn_pair_samples[(a, b)].append(list(tri))
+    pairwise_fn_hits = [
+        {"work_a": a, "work_b": b, "shared_3cite_windows": cnt, "samples": fn_pair_samples[(a, b)]}
+        for (a, b), cnt in sorted(fn_pair_counts.items(), key=lambda x: -x[1])
+        if cnt >= 2
+    ]
     report = {
         "screened_count": len(doc_summaries),
         "pairwise_8gram_hits": pairwise_hits,
+        "pairwise_footnote_sequence_hits": pairwise_fn_hits,
         "documents": doc_summaries,
     }
     out_path = cache_root / "law_review_screen_summary.json"

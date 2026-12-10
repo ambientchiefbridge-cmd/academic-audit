@@ -162,6 +162,64 @@
         "prior_passage_quote"
       ]
     },
+    "UNQUOTED_PAWN_SACRIFICE_OVERLAP": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["law_review_overlap"],
+      "description": "Anchored analytical prose passage copies >= 30 contiguous words (or >= 40 words with >= 80% LCS and >= 60% 5-gram overlap) verbatim from an earlier disjoint-author work without quotation marks or block-quote framing despite naming the prior work in a nearby footnote.",
+      "required_falsification_fields": [
+        "prior_work_temporal_priority_verified",
+        "disjoint_authors_verified",
+        "primary_legal_authority_excluded",
+        "quotation_marks_and_blockquotes_excluded",
+        "prior_passage_quote"
+      ]
+    },
+    "FOOTNOTE_STRING_LAUNDERING": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["bluebook_footnote_laundering"],
+      "description": "Ordered Bluebook footnote string citations, explanatory parentheticals, or verified shared citation errors mirror an earlier disjoint-author work without crediting the intermediary scholarship.",
+      "required_falsification_fields": [
+        "prior_work_temporal_priority_verified",
+        "disjoint_authors_verified",
+        "local_footnote_attribution_searched",
+        "prior_footnote_quote"
+      ]
+    },
+    "LEGAL_AUTHORITY_MISQUOTATION": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["legal_authority_misquotation"],
+      "description": "Anchored pin cite falls outside the cited judicial opinion's canonical reporter page bounds, or an enclosed verbatim quotation reverses polarity/negation or is absent from the canonical opinion text.",
+      "required_falsification_fields": [
+        "canonical_reporter_opinion_verified",
+        "parallel_reporter_pagination_checked",
+        "opinion_passage_quote"
+      ]
+    },
+    "UNDISCLOSED_CASE_COUNSEL_COI": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["legal_coi_and_recycling"],
+      "description": "Author is listed as counsel of record or amicus counsel in the canonical judicial opinion for a case substantively discussed in the article without disclosing that representation in the star footnote or local text.",
+      "required_falsification_fields": [
+        "counsel_identity_anchor_verified",
+        "star_footnote_and_text_searched",
+        "canonical_attorneys_quote"
+      ]
+    },
+    "UNDISCLOSED_DUPLICATE_PUBLICATION": {
+      "severity": "STRUCTURAL_VALIDITY_FAILURE",
+      "category": "FINDING_CONFIRMED",
+      "kernel_checks": ["legal_coi_and_recycling"],
+      "description": "Article reuses substantial unquoted analytical prose (>= 250 matched 8-gram words and >= 35% overlap or >= 120 contiguous words) from the same author's earlier published work or brief without disclosing the prior publication.",
+      "required_falsification_fields": [
+        "same_author_verified",
+        "prior_publication_disclosure_searched",
+        "prior_work_quote"
+      ]
+    },
     "SYNTHETIC_DATA_DISPERSION_ANOMALY": {
       "severity": "MATHEMATICAL_IMPOSSIBILITY",
       "category": "FINDING_CONFIRMED",
@@ -310,7 +368,7 @@
     "REPRODUCED_CLEAN": {
       "severity": "REPRODUCED_CLEAN",
       "category": "REPRODUCED_CLEAN",
-      "kernel_checks": ["grim", "grimmer", "sprite_milp", "nhst", "contingency", "registry_diff", "reexecution_sandbox", "baseline_carlisle", "law_review_overlap", "synthetic_data_forensics", "citation_forensics", "citation_claim_integrity", "evidential_fragility", "spreadsheet_forensics", "correlation_matrix_forensics", "supplement_conservation", "portfolio_reuse", "plot_geometry", "structural_isomorphism", "funding_coi", "version_diff"],
+      "kernel_checks": ["grim", "grimmer", "sprite_milp", "nhst", "contingency", "registry_diff", "reexecution_sandbox", "baseline_carlisle", "law_review_overlap", "bluebook_footnote_laundering", "legal_authority_misquotation", "legal_coi_and_recycling", "synthetic_data_forensics", "citation_forensics", "citation_claim_integrity", "evidential_fragility", "spreadsheet_forensics", "correlation_matrix_forensics", "supplement_conservation", "portfolio_reuse", "plot_geometry", "structural_isomorphism", "funding_coi", "version_diff"],
       "description": "All audited summary statistics, table margins, registry records, deposited dataset pipelines, or historical attribution checks reproduce within standard tolerances with zero confirmed anomalies.",
       "required_falsification_fields": [
         "methods_quote"

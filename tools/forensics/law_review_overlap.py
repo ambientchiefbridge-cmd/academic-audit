@@ -93,6 +93,21 @@ def _check_quote_context(haystack: str, passage: str) -> bool:
     return False
 
 
+def _looks_like_blockquote_intro(haystack: str, passage: str) -> bool:
+    """Detect Bluebook Rule 5.1 indented block-quote framing (preceding colon or quote-intro verb)."""
+    norm_h = _dehyphen(haystack)
+    norm_p = _dehyphen(passage)
+    idx = norm_h.find(norm_p)
+    if idx <= 0:
+        return False
+    pre = norm_h[max(0, idx - 140) : idx].rstrip()
+    if pre.endswith(":"):
+        return True
+    if QUOTE_INTRO_RE.search(pre[-120:]):
+        return True
+    return False
+
+
 def _looks_like_primary_authority(passage: str, word_count: int) -> bool:
     hits = sum(1 for pat in PRIMARY_LAW_PATTERNS if pat.search(passage))
     if hits >= 2 and word_count < 85:
@@ -128,6 +143,7 @@ def verify_law_review_overlap(
     min_passage_words: int = 35,
     min_contiguous_words: int = 25,
     check_mode: str = "unattributed_overlap",
+    allow_pawn_sacrifice: bool = False,
 ) -> dict[str, Any]:
     """Deterministically verify unattributed verbatim overlap or proper footnote attribution in >10-year-old law reviews."""
     pages: list[str] = []
@@ -171,10 +187,12 @@ def verify_law_review_overlap(
     disjoint_authors = len(shared_authors) == 0
 
     enclosed_in_quotes = _check_quote_context(passage_window, target_passage)
+    blockquote_framed = _looks_like_blockquote_intro(passage_window, target_passage)
     primary_authority = _looks_like_primary_authority(target_passage, target_wc)
     cited_local = _has_attribution(local_fn_window, prior_author_surnames, prior_work_title_anchor)
     cited_anywhere = _has_attribution(full_text, prior_author_surnames, prior_work_title_anchor)
 
+    verdict_code = "REPRODUCED_CLEAN"
     if check_mode == "attribution_control":
         if not historical_cutoff_ok:
             raise ValueError(
@@ -190,6 +208,33 @@ def verify_law_review_overlap(
                 f"without local footnote attribution (cited_local={cited_local})"
             )
         confirmed = False
+    elif check_mode == "pawn_sacrifice_overlap" or (check_mode == "unattributed_overlap" and allow_pawn_sacrifice):
+        unattributed_lexical = (
+            target_wc >= min_passage_words
+            and (max_contig >= min_contiguous_words or (lcs_ratio >= 0.72 and ngram5 >= 0.45))
+        )
+        pawn_lexical = (
+            target_wc >= max(35, min_passage_words)
+            and (max_contig >= max(30, min_contiguous_words) or (target_wc >= 40 and lcs_ratio >= 0.80 and ngram5 >= 0.60))
+        )
+        base_ok = (
+            historical_cutoff_ok
+            and temporal_priority_ok
+            and disjoint_authors
+            and passage_anchored
+            and (not enclosed_in_quotes)
+            and (not blockquote_framed)
+            and (not primary_authority)
+        )
+        if base_ok and (not cited_local) and unattributed_lexical:
+            confirmed = True
+            verdict_code = "UNATTRIBUTED_VERBATIM_OVERLAP"
+        elif base_ok and (cited_local or cited_anywhere) and pawn_lexical:
+            confirmed = True
+            verdict_code = "UNQUOTED_PAWN_SACRIFICE_OVERLAP"
+        else:
+            confirmed = False
+            verdict_code = "REPRODUCED_CLEAN"
     else:
         lexical_overlap_confirmed = (
             target_wc >= min_passage_words
@@ -205,6 +250,7 @@ def verify_law_review_overlap(
             and (not primary_authority)
             and (not cited_local)
         )
+        verdict_code = "UNATTRIBUTED_VERBATIM_OVERLAP" if confirmed else "REPRODUCED_CLEAN"
 
     return {
         "check_type": "law_review_overlap",
@@ -222,9 +268,10 @@ def verify_law_review_overlap(
         "ngram5_containment": ngram5,
         "lcs_word_ratio": lcs_ratio,
         "enclosed_in_quotes": enclosed_in_quotes,
+        "blockquote_framed": blockquote_framed,
         "looks_like_primary_authority": primary_authority,
         "cited_in_local_footnotes_or_page": cited_local,
         "cited_anywhere_in_document": cited_anywhere,
         "feasible": not confirmed,
-        "verdict_code": "UNATTRIBUTED_VERBATIM_OVERLAP" if confirmed else "REPRODUCED_CLEAN",
+        "verdict_code": verdict_code,
     }

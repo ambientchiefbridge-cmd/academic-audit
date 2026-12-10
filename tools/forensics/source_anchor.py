@@ -7,6 +7,7 @@ from datetime import date
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import re
 import time
@@ -39,6 +40,7 @@ ALLOWED_PUBLIC_BLOB_HOSTS: set[str] = {
     "openpaymentsdata.cms.gov",
     "npiregistry.cms.hhs.gov",
     "patents.google.com",
+    "static.case.law",
 }
 PMC_S3_BUCKET_URL = "https://pmc-oa-opendata.s3.amazonaws.com"
 PMC_SUPP_NAME_RE = re.compile(r"(?:^|[._-])(?:esm|supp|mmc\d+|media-\d+|s\d+\.)", re.IGNORECASE)
@@ -942,6 +944,261 @@ def fetch_canonical_cms_open_payments_snapshot(
         "record_count": len(canonical_rows),
         "records": canonical_rows,
     }
+    raw = (json.dumps(immutable, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
+    dest.write_bytes(raw)
+    return raw, dest, sha256_bytes(raw)
+
+
+REPORTER_SLUG_MAP: dict[str, str] = {
+    "u.s.": "us",
+    "u. s.": "us",
+    "s. ct.": "s-ct",
+    "s.ct.": "s-ct",
+    "l. ed. 2d": "l-ed-2d",
+    "f.": "f",
+    "f.2d": "f2d",
+    "f. 2d": "f2d",
+    "f.3d": "f3d",
+    "f. 3d": "f3d",
+    "f.4th": "f4th",
+    "f. 4th": "f4th",
+    "f. supp.": "f-supp",
+    "f.supp.": "f-supp",
+    "f. supp. 2d": "f-supp-2d",
+    "f.supp.2d": "f-supp-2d",
+    "f. supp. 3d": "f-supp-3d",
+    "f.supp.3d": "f-supp-3d",
+    "f. app'x": "f-appx",
+    "f. r. d.": "frd",
+    "f.r.d.": "frd",
+    "b.r.": "br",
+    "cal. 2d": "cal2d",
+    "cal. 3d": "cal3d",
+    "cal. 4th": "cal4th",
+    "n.y.2d": "ny2d",
+    "n.y.3d": "ny3d",
+    "n.e.2d": "ne2d",
+    "n.e.3d": "ne3d",
+    "a.2d": "a2d",
+    "a.3d": "a3d",
+    "p.2d": "p2d",
+    "p.3d": "p3d",
+    "so. 2d": "so2d",
+    "so. 3d": "so3d",
+    "s.e.2d": "se2d",
+    "s.w.2d": "sw2d",
+    "s.w.3d": "sw3d",
+    "n.w.2d": "nw2d",
+}
+
+_CASE_CITE_PARSE_RE = re.compile(
+    r"\b(?P<vol>\d{1,4})\s+"
+    r"(?P<rep>"
+    r"U\.\s*S\.|S\.\s*Ct\.|L\.\s*Ed\.\s*2d|"
+    r"F\.\s*Supp\.\s*(?:3d|2d)?|F\.\s*App'x|F\.\s*R\.\s*D\.|F\.\s*(?:4th|3d|2d)|F\.|"
+    r"B\.R\.|Cal\.\s*(?:4th|3d|2d)|N\.Y\.\s*(?:3d|2d)|N\.E\.\s*(?:3d|2d)|"
+    r"A\.\s*(?:3d|2d)|P\.\s*(?:3d|2d)|So\.\s*(?:3d|2d)|S\.E\.\s*2d|S\.W\.\s*(?:3d|2d)|N\.W\.\s*2d"
+    r")\s+(?P<page>\d{1,5})\b",
+    re.IGNORECASE,
+)
+
+
+def parse_bluebook_case_cite(citation: str) -> dict[str, Any]:
+    """Parse a standard Bluebook volume/reporter/first-page citation into canonical components."""
+    raw = " ".join(str(citation or "").split()).strip()
+    m = _CASE_CITE_PARSE_RE.search(raw)
+    if not m:
+        raise ValueError(f"Unsupported or unparseable Bluebook case citation: {citation!r}")
+    vol = str(int(m.group("vol")))
+    rep_raw = " ".join(m.group("rep").split()).strip()
+    rep_norm = re.sub(r"\s+", " ", rep_raw.lower()).strip()
+    slug = REPORTER_SLUG_MAP.get(rep_norm)
+    if not slug:
+        slug = REPORTER_SLUG_MAP.get(rep_norm.replace(" ", ""))
+    if not slug:
+        raise ValueError(f"Reporter {rep_raw!r} not mapped to static.case.law slug")
+    page = str(int(m.group("page")))
+    return {
+        "volume": vol,
+        "reporter": rep_raw,
+        "reporter_slug": slug,
+        "first_page": page,
+        "normalized_citation": f"{vol} {rep_raw} {page}",
+    }
+
+
+def _canonicalize_caselaw_obj(
+    raw_obj: dict[str, Any],
+    *,
+    reporter_slug: str,
+    volume: str,
+    page: str,
+    source_url: str,
+) -> dict[str, Any]:
+    """Strip volatile metadata and normalize a CAP/CourtListener opinion payload into deterministic JSON."""
+    casebody = raw_obj.get("casebody") or {}
+    if isinstance(casebody, dict) and isinstance(casebody.get("data"), dict):
+        casebody = casebody["data"]
+    opinions_raw = casebody.get("opinions") if isinstance(casebody, dict) else []
+    opinions: list[dict[str, str]] = []
+    for op in opinions_raw or []:
+        if not isinstance(op, dict):
+            continue
+        opinions.append(
+            {
+                "type": str(op.get("type") or "").strip().lower(),
+                "author": str(op.get("author") or "").strip(),
+                "text": str(op.get("text") or "").strip(),
+            }
+        )
+    attorneys_raw = casebody.get("attorneys") if isinstance(casebody, dict) else []
+    attorneys = [str(a).strip() for a in (attorneys_raw or []) if str(a).strip()]
+    citations = [
+        {
+            "cite": str(c.get("cite") or "").strip(),
+            "type": str(c.get("type") or "").strip().lower(),
+        }
+        for c in (raw_obj.get("citations") or [])
+        if isinstance(c, dict) and c.get("cite")
+    ]
+    first_page_val = str(raw_obj.get("first_page") or page).strip()
+    last_page_val = str(raw_obj.get("last_page") or first_page_val).strip()
+    full_text_parts: list[str] = []
+    head_matter = str(casebody.get("head_matter") or "").strip() if isinstance(casebody, dict) else ""
+    if head_matter:
+        full_text_parts.append(head_matter)
+    for op in opinions:
+        if op["text"]:
+            full_text_parts.append(op["text"])
+    if not full_text_parts and raw_obj.get("full_text"):
+        full_text_parts.append(str(raw_obj["full_text"]).strip())
+
+    return {
+        "schema": "caselaw-opinion-immutable.v1",
+        "source_url": source_url,
+        "reporter_slug": reporter_slug,
+        "volume": str(volume),
+        "first_page": first_page_val,
+        "last_page": last_page_val,
+        "name": str(raw_obj.get("name") or "").strip(),
+        "name_abbreviation": str(raw_obj.get("name_abbreviation") or "").strip(),
+        "decision_date": str(raw_obj.get("decision_date") or "").strip(),
+        "docket_number": str(raw_obj.get("docket_number") or "").strip(),
+        "court": str((raw_obj.get("court") or {}).get("name") or raw_obj.get("court_name") or "").strip()
+        if isinstance(raw_obj.get("court"), dict)
+        else str(raw_obj.get("court") or "").strip(),
+        "citations": citations,
+        "attorneys": attorneys,
+        "opinions": opinions,
+        "full_text": "\n\n".join(full_text_parts).strip(),
+    }
+
+
+def fetch_canonical_caselaw_snapshot(
+    citation: str,
+    cache_dir: Path,
+    force_refresh: bool = False,
+) -> tuple[bytes, Path, str]:
+    """Fetch a deterministic canonical caselaw opinion snapshot from static.case.law (zero auth).
+
+    Falls back to CourtListener v4 API only if `COURTLISTENER_API_TOKEN` is set in the environment.
+    """
+    parsed = parse_bluebook_case_cite(citation)
+    slug = parsed["reporter_slug"]
+    vol = parsed["volume"]
+    page = parsed["first_page"]
+    safe_key = f"caselaw_{slug}_{vol}_{page}"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    dest = cache_dir / f"{safe_key}.json"
+    if not force_refresh and dest.is_file():
+        raw = dest.read_bytes()
+        return raw, dest, sha256_bytes(raw)
+
+    base = f"https://static.case.law/{slug}/{vol}"
+    padded = page.zfill(4)
+    candidate_urls: list[str] = [f"{base}/cases/{padded}-01.json"]
+    raw_obj: dict[str, Any] | None = None
+    used_url = ""
+    last_err: Exception | None = None
+
+    for cand_url in candidate_urls:
+        try:
+            data = _http_get_browser_ua(cand_url, timeout=25, retries=2)
+            raw_obj = json.loads(data.decode("utf-8"))
+            used_url = cand_url
+            break
+        except Exception as exc:
+            last_err = exc
+
+    if raw_obj is None:
+        # Fallback: inspect static.case.law CasesMetadata.json for the volume to find exact file_name
+        meta_url = f"{base}/CasesMetadata.json"
+        try:
+            meta_bytes = _http_get_browser_ua(meta_url, timeout=25, retries=2)
+            meta_rows = json.loads(meta_bytes.decode("utf-8"))
+            for row in meta_rows if isinstance(meta_rows, list) else []:
+                if not isinstance(row, dict):
+                    continue
+                if str(row.get("first_page") or "").strip() == page:
+                    fname = str(row.get("file_name") or "").strip()
+                    if fname:
+                        case_url = f"{base}/cases/{fname}.json" if not fname.endswith(".json") else f"{base}/cases/{fname}"
+                        data = _http_get_browser_ua(case_url, timeout=25, retries=2)
+                        raw_obj = json.loads(data.decode("utf-8"))
+                        used_url = case_url
+                        break
+        except Exception as exc:
+            last_err = exc
+
+    if raw_obj is None:
+        cl_token = os.environ.get("COURTLISTENER_API_TOKEN", "").strip()
+        if cl_token:
+            cl_url = (
+                "https://www.courtlistener.com/api/rest/v4/search/?"
+                + urllib.parse.urlencode({"q": f'"{parsed["normalized_citation"]}"', "type": "o"})
+            )
+            req = urllib.request.Request(
+                cl_url,
+                headers={
+                    "User-Agent": USER_AGENT,
+                    "Accept": "application/json",
+                    "Authorization": f"Token {cl_token}",
+                },
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=25) as resp:
+                    cl_payload = json.loads(resp.read().decode("utf-8"))
+                results = cl_payload.get("results") or []
+                if results:
+                    top = results[0]
+                    raw_obj = {
+                        "name": top.get("caseName") or "",
+                        "name_abbreviation": top.get("caseName") or "",
+                        "decision_date": top.get("dateFiled") or "",
+                        "docket_number": top.get("docketNumber") or "",
+                        "court": top.get("court") or "",
+                        "first_page": page,
+                        "last_page": page,
+                        "citations": [{"cite": c, "type": "official"} for c in (top.get("citation") or [])],
+                        "attorneys": [top.get("attorney")] if top.get("attorney") else [],
+                        "full_text": str(top.get("snippet") or ""),
+                    }
+                    used_url = cl_url
+            except Exception as exc:
+                last_err = exc
+
+    if raw_obj is None:
+        raise RuntimeError(
+            f"Could not fetch canonical caselaw opinion for {citation!r} from static.case.law ({last_err})"
+        )
+
+    immutable = _canonicalize_caselaw_obj(
+        raw_obj,
+        reporter_slug=slug,
+        volume=vol,
+        page=page,
+        source_url=used_url,
+    )
     raw = (json.dumps(immutable, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
     dest.write_bytes(raw)
     return raw, dest, sha256_bytes(raw)

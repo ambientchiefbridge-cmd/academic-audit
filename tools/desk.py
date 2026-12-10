@@ -56,6 +56,10 @@ from forensics.fabrication_indicators import (  # noqa: E402
     extract_jats_table_forensic_leads,
     verify_synthetic_data_forensics,
 )
+from forensics.law_review_forensics import (  # noqa: E402
+    count_on_file_with_author,
+    extract_bluebook_citations,
+)
 from forensics.registry_diff import analyze_registry_timeline  # noqa: E402
 from forensics.reproducibility_crisis import extract_evidential_fragility_leads  # noqa: E402
 from forensics.source_anchor import (  # noqa: E402
@@ -63,6 +67,7 @@ from forensics.source_anchor import (  # noqa: E402
     _normalize_ws,
     extract_jats_editorial_metadata,
     extract_pdf_pages_text,
+    fetch_canonical_caselaw_snapshot,
     fetch_clinicaltrials_study,
     fetch_jats_xml,
     fetch_oa_pdf,
@@ -254,10 +259,11 @@ KERNEL_CHECK_SCHEMAS: dict[str, dict[str, Any]] = {
         },
     },
     "law_review_overlap": {
-        "summary": "Detect multi-sentence unattributed verbatim/near-verbatim lexical overlap in historical law reviews (<=2015) or pre-2023 humanities works.",
-        "verdicts": ["UNATTRIBUTED_VERBATIM_OVERLAP", "REPRODUCED_CLEAN"],
+        "summary": "Detect multi-sentence unattributed verbatim/near-verbatim lexical overlap or unquoted pawn-sacrifice copying in historical law reviews (<=2015) or pre-2023 humanities works.",
+        "verdicts": ["UNATTRIBUTED_VERBATIM_OVERLAP", "UNQUOTED_PAWN_SACRIFICE_OVERLAP", "REPRODUCED_CLEAN"],
+        "modes": ["unattributed_overlap", "pawn_sacrifice_overlap", "attribution_control"],
         "required_params": ["prior_source_id", "target_pub_year", "prior_pub_year", "prior_author_surnames"],
-        "optional_params": ["target_source_id", "prior_source_kind", "prior_passage_quote", "prior_page_start", "prior_page_end", "prior_xpath", "shared_authors", "prior_work_title_anchor", "max_historical_pub_year", "min_passage_words", "min_contiguous_words", "check_mode"],
+        "optional_params": ["target_source_id", "prior_source_kind", "prior_passage_quote", "prior_page_start", "prior_page_end", "prior_xpath", "shared_authors", "prior_work_title_anchor", "max_historical_pub_year", "min_passage_words", "min_contiguous_words", "check_mode", "allow_pawn_sacrifice"],
         "example_params": {
             "prior_source_id": "prior_pdf",
             "prior_source_kind": "oa_pdf",
@@ -266,6 +272,51 @@ KERNEL_CHECK_SCHEMAS: dict[str, dict[str, Any]] = {
             "prior_pub_year": 2005,
             "shared_authors": [],
             "prior_author_surnames": ["Doe"],
+        },
+    },
+    "bluebook_footnote_laundering": {
+        "summary": "Detect laundered Bluebook footnote string-cite sequences, copied explanatory parentheticals, or shared citation errors against an earlier disjoint-author work.",
+        "verdicts": ["FOOTNOTE_STRING_LAUNDERING", "REPRODUCED_CLEAN"],
+        "required_params": ["prior_source_id", "prior_footnote_quote", "target_pub_year", "prior_pub_year", "prior_author_surnames"],
+        "optional_params": ["target_source_id", "prior_source_kind", "prior_passage_quote", "prior_page_start", "prior_page_end", "prior_xpath", "shared_authors", "prior_work_title_anchor", "local_fn_window", "max_historical_pub_year", "min_lcs", "min_window_ratio", "min_parenthetical_lcs", "min_parenthetical_jaccard", "documented_shared_errors"],
+        "example_params": {
+            "prior_source_id": "prior_pdf",
+            "prior_source_kind": "oa_pdf",
+            "prior_footnote_quote": "See 347 U.S. 483 (1954); 384 U.S. 436 (1966)...",
+            "target_pub_year": 2012,
+            "prior_pub_year": 2004,
+            "shared_authors": [],
+            "prior_author_surnames": ["Doe"],
+        },
+    },
+    "legal_authority_misquotation": {
+        "summary": "Verify whether a Bluebook pin cite exceeds a canonical judicial opinion's reporter page range or an enclosed court quote alters/fabricates canonical opinion text.",
+        "verdicts": ["LEGAL_AUTHORITY_MISQUOTATION", "REPRODUCED_CLEAN"],
+        "modes": ["pin_cite_out_of_bounds", "fabricated_or_negation_altered_quote"],
+        "required_params": ["mode", "case_source_id"],
+        "optional_params": ["target_quote", "cited_volume", "cited_first_page", "claimed_pin_page", "claimed_case_quote", "target_pub_year", "max_historical_pub_year"],
+        "example_params": {
+            "mode": "pin_cite_out_of_bounds",
+            "case_source_id": "caselaw_us_550_544",
+            "cited_volume": "550",
+            "cited_first_page": "544",
+            "claimed_pin_page": 620,
+            "target_pub_year": 2012,
+        },
+    },
+    "legal_coi_and_recycling": {
+        "summary": "Verify undisclosed counsel-of-record COI in a substantively discussed canonical case or undisclosed duplicate publication/brief recycling by the same author.",
+        "verdicts": ["UNDISCLOSED_CASE_COUNSEL_COI", "UNDISCLOSED_DUPLICATE_PUBLICATION", "REPRODUCED_CLEAN"],
+        "modes": ["undisclosed_case_counsel_coi", "undisclosed_duplicate_or_brief_recycling"],
+        "required_params": ["mode", "target_pub_year"],
+        "optional_params": ["target_source_id", "case_source_id", "prior_source_id", "max_historical_pub_year", "author_full_name", "author_identifying_anchor", "case_discussion_quote", "star_footnote_text", "prior_pub_year", "shared_author_surname", "prior_title_anchor", "prior_venue_or_docket_anchor", "min_matched_words", "min_overlap_ratio"],
+        "example_params": {
+            "mode": "undisclosed_case_counsel_coi",
+            "case_source_id": "caselaw_us_550_544",
+            "target_pub_year": 2012,
+            "author_full_name": "Jane Q. Counsel",
+            "author_identifying_anchor": "Washington, D.C.",
+            "star_footnote_text": "* Professor of Law.",
         },
     },
     "funding_coi": {
@@ -2059,6 +2110,70 @@ def cmd_precheck(args: argparse.Namespace) -> int:
             except Exception:
                 pass
         pdf_frag_leads = extract_evidential_fragility_leads("\n".join(pages))
+        norm_pdf_text = full_text.replace("\u2212", "-")
+        pdf_nhst_leads: list[dict[str, Any]] = []
+        for m in NHST_T_RE.finditer(norm_pdf_text):
+            df1, stat_v, op, p_str = float(m.group(1)), float(m.group(2)), m.group(3), m.group(4)
+            pdf_nhst_leads.append({"quote": m.group(0), **verify_nhst("t", stat_v, float(p_str), op, df1=df1, p_decimals=max(2, len(p_str) - 1))})
+        for m in NHST_F_RE.finditer(norm_pdf_text):
+            df1, df2, stat_v, op, p_str = float(m.group(1)), float(m.group(2)), float(m.group(3)), m.group(4), m.group(5)
+            pdf_nhst_leads.append({"quote": m.group(0), **verify_nhst("f", stat_v, float(p_str), op, df1=df1, df2=df2, p_decimals=max(2, len(p_str) - 1))})
+        for m in NHST_CHI2_RE.finditer(norm_pdf_text):
+            df1, stat_v, op, p_str = float(m.group(1)), float(m.group(2)), m.group(3), m.group(4)
+            pdf_nhst_leads.append({"quote": m.group(0), **verify_nhst("chi2", stat_v, float(p_str), op, df1=df1, p_decimals=max(2, len(p_str) - 1))})
+
+        bb_cites = extract_bluebook_citations(full_text)
+        on_file_mentions = count_on_file_with_author(full_text)
+        work_rec = _work_by_id(wid)
+        author_surnames = {
+            str(a.get("name") or "").split()[-1].lower()
+            for a in (work_rec.get("authors") or [])
+            if str(a.get("name") or "").strip()
+        }
+        if work_rec.get("roster_author_name"):
+            author_surnames.add(str(work_rec["roster_author_name"]).split()[-1].lower())
+        caselaw_spotcheck_leads: list[dict[str, Any]] = []
+        checked_case_keys: set[str] = set()
+        for cc in bb_cites:
+            if len(checked_case_keys) >= 4:
+                break
+            if cc.get("kind") != "case":
+                continue
+            rslug = str(cc.get("reporter_slug") or "")
+            if rslug not in {"us", "f2d", "f3d", "f-supp"}:
+                continue
+            ckey = str(cc.get("canonical_key") or "")
+            if not ckey or ckey in checked_case_keys:
+                continue
+            checked_case_keys.add(ckey)
+            cite_str = f"{cc['volume']} {cc['reporter']} {cc['first_page']}"
+            try:
+                raw_case, _, _ = fetch_canonical_caselaw_snapshot(cite_str, cache_dir=cache_dir)
+                cobj = json.loads(raw_case.decode("utf-8"))
+                first_p = int(str(cobj.get("first_page") or "0")) if str(cobj.get("first_page") or "").isdigit() else 0
+                last_p = int(str(cobj.get("last_page") or "0")) if str(cobj.get("last_page") or "").isdigit() else 0
+                pin_raw = str(cc.get("pin_page") or "").split("-")[0].split("\u2013")[0].strip()
+                pin_oob = False
+                if pin_raw.isdigit() and first_p > 0 and last_p >= first_p:
+                    pin_int = int(pin_raw)
+                    if pin_int < first_p or pin_int > last_p:
+                        pin_oob = True
+                att_blob = " ".join(cobj.get("attorneys") or []).lower()
+                matched_surnames = sorted(s for s in author_surnames if len(s) >= 4 and re.search(rf"\b{re.escape(s)}\b", att_blob))
+                if pin_oob or matched_surnames:
+                    caselaw_spotcheck_leads.append(
+                        {
+                            "citation": cite_str,
+                            "case_name": cobj.get("name_abbreviation") or cobj.get("name") or "",
+                            "canonical_page_range": [first_p, last_p],
+                            "claimed_pin_page": pin_raw or None,
+                            "pin_out_of_bounds": pin_oob,
+                            "author_surname_in_attorneys": matched_surnames,
+                        }
+                    )
+            except Exception:
+                continue
+
         leads = {
             "work_id": wid,
             "source_kind": "oa_pdf",
@@ -2068,6 +2183,13 @@ def cmd_precheck(args: argparse.Namespace) -> int:
             "quoted_spans_detected": len(quoted_spans),
             "star_footnote_disclosure_lines": star_footnote_disclosure_lines,
             "unquoted_analytical_candidates": candidates,
+            "nhst_candidates_scanned": len(pdf_nhst_leads),
+            "nhst_flagged": [x for x in pdf_nhst_leads if x["verdict_code"] != "REPRODUCED_CLEAN"],
+            "bluebook_citations_count": len(bb_cites),
+            "bluebook_citations_sample": bb_cites[:25],
+            "on_file_with_author_mentions": on_file_mentions,
+            "on_file_with_author_note": "Scope availability metadata only; never a standalone defect.",
+            "caselaw_spotcheck_leads": caselaw_spotcheck_leads,
             "fabrication_leads": {
                 "summary_decimal_tokens_count": len(pdf_num_tokens),
                 "terminal_digit_leads": pdf_td_leads,
@@ -2080,7 +2202,8 @@ def cmd_precheck(args: argparse.Namespace) -> int:
         print(
             f"Precheck {wid} (oa_pdf): pages={len(pages)}, words={len(words)}, "
             f"quoted_spans={len(quoted_spans)}, disclosure_lines={len(star_footnote_disclosure_lines)}, "
-            f"unquoted_candidates={len(candidates)}"
+            f"unquoted_candidates={len(candidates)}, bluebook_cites={len(bb_cites)}, "
+            f"nhst_flagged={len(leads['nhst_flagged'])}, caselaw_leads={len(caselaw_spotcheck_leads)}"
         )
         print(f"Saved leads to {out_path}")
         return 0
