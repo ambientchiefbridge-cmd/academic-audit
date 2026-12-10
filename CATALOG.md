@@ -1,6 +1,6 @@
 # Academic audit catalog
 
-Verified audits: 116 (53 confirmed findings, 63 clean controls) | Open cohort works in queue: 39311
+Verified audits: 116 (53 confirmed findings, 63 clean controls) | Open cohort works in queue: 39321
 
 ## Published machine-verified audits
 
@@ -167,9 +167,9 @@ Verified audits: 116 (53 confirmed findings, 63 clean controls) | Open cohort wo
 | 38 | `appl-pmc5101156` | `applied-econ` | 58.1 (19.4/14.2/24.5) | `PMC5101156` | finding:same_institution(Massachusetts Institute ->appl-pmc7433859), finding:same_journal(Nature medicine->clin-pmc13099396) | Efficient derivation of microglia-like cells from human pluripotent stem cells. |
 | 39 | `alzh-pmc2704382` | `alzheimers-neuro` | 58.0 (19.6/13.2/25.2) | `PMC2704382` | finding:same_institution(Howard Hughes Medical In->alzh-pmc3498958), finding:same_institution(Harvard University->clin-pmc5884496) | Disrupted in Schizophrenia 1 Regulates Neuronal Progenitor Proliferation via Modulation of |
 | 40 | `appl-pmc6567873` | `applied-econ` | 58.0 (9.2/14.8/34.0) | `PMC6567873` | finding:same_team(Donna R Miles & L S Tail->appl-pmc5852833), finding:same_author(Donna R Miles->appl-pmc5852833) | Nutrition Quality of Packaged Foods in Bogotá, Colombia: A Comparison of Two Nutrient Prof |
-| 41 | `ml-pmc7875770` | `ml-compbio` | 57.9 (23.4/4.1/30.4) | `PMC7875770` | finding:same_institution(Broad Institute->alzh-pmc3498958), finding:same_institution(UNSW Sydney->appl-pmc5852833) | Sequencing of 53,831 diverse genomes from the NHLBI TOPMed Program. |
-| 42 | `appl-pmc5940825` | `applied-econ` | 57.8 (17.9/8.9/30.9) | `PMC5940825` | finding:same_institution(Broad Institute->alzh-pmc3498958), finding:same_institution(University of North Caro->appl-pmc5852833) | Exploring the phenotypic consequences of tissue specific gene expression variation inferre |
-| 43 | `psyc-pmc8454400` | `psych-behavior` | 57.7 (13.2/11.2/33.3) | `PMC8454400` | finding:same_institution(Clemson University->psyc-pmc7790395), finding:same_author(Matthew H. E. M. Brownin->psyc-pmc7790395) | Does greenery experienced indoors and outdoors provide an escape and support mental health |
+| 41 | `psyc-pmc8454400` | `psych-behavior` | 58.0 (13.2/11.2/33.6) | `PMC8454400` | finding:same_institution(Clemson University->psyc-pmc7790395), finding:same_author(Matthew H. E. M. Brownin->psyc-pmc7790395) | Does greenery experienced indoors and outdoors provide an escape and support mental health |
+| 42 | `ml-pmc7875770` | `ml-compbio` | 57.9 (23.4/4.1/30.4) | `PMC7875770` | finding:same_institution(Broad Institute->alzh-pmc3498958), finding:same_institution(UNSW Sydney->appl-pmc5852833) | Sequencing of 53,831 diverse genomes from the NHLBI TOPMed Program. |
+| 43 | `appl-pmc5940825` | `applied-econ` | 57.8 (17.9/8.9/30.9) | `PMC5940825` | finding:same_institution(Broad Institute->alzh-pmc3498958), finding:same_institution(University of North Caro->appl-pmc5852833) | Exploring the phenotypic consequences of tissue specific gene expression variation inferre |
 | 44 | `clin-pmc13726918` | `clinical-trials` | 57.6 (7.0/19.1/31.5) | `PMC13726918` | finding:same_author(John P A Ioannidis->clin-pmc13099396), finding:same_author(John P A Ioannidis->clin-pmc5883397) | Addressing threats to validity in large dataset research. |
 | 45 | `appl-pmc4986313` | `applied-econ` | 57.5 (13.3/15.4/28.8) | `PMC4986313` | finding:same_author(Shu Wen Ng->appl-pmc5852833), cluster:team(4) | Beverage purchases from stores in Mexico under the excise tax on sugar sweetened beverages |
 | 46 | `clin-pmc7299433` | `clinical-trials` | 57.5 (13.3/16.9/27.2) | `PMC7299433` | finding:same_author(Shabir A Madhi->clin-pmc9940918), cluster:author(3) | Respiratory Syncytial Virus Vaccination during Pregnancy and Effects in Infants. |
