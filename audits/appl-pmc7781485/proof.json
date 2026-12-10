@@ -1,0 +1,249 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc7781485",
+  "track": "applied-econ",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "work_meta": {
+    "title": "Pass-through of the Oakland, California, sugar-sweetened beverage tax in food stores two years post-implementation: A difference-in-differences study",
+    "doi": "10.1371/journal.pone.0244884",
+    "pmcid": "PMC7781485",
+    "pmid": "33395444",
+    "openalex_id": "https://openalex.org/W3119977721",
+    "pub_year": 2021,
+    "journal_name": "PLoS ONE",
+    "journal_issn": "1932-6203",
+    "subfield": "Economics, Econometrics and Finance",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "authors": [
+      {
+        "name": "Julien Leider",
+        "orcid": "0000-0002-5435-8898",
+        "position": "first",
+        "is_corresponding": true,
+        "institutions": [
+          {
+            "name": "University of Illinois Chicago",
+            "ror": "02mpq6x41"
+          }
+        ]
+      },
+      {
+        "name": "Yu Li",
+        "orcid": "0000-0001-9258-4071",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Illinois Chicago",
+            "ror": "02mpq6x41"
+          }
+        ]
+      },
+      {
+        "name": "Lisa M. Powell",
+        "orcid": "0000-0002-6515-5201",
+        "position": "last",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Illinois Chicago",
+            "ror": "02mpq6x41"
+          }
+        ]
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Illinois Chicago",
+        "ror": "02mpq6x41"
+      }
+    ],
+    "funders": [
+      {
+        "name": "Bloomberg Philanthropies",
+        "funder_ror": "01sv5vd96"
+      },
+      {
+        "name": "National Institutes of Health",
+        "funder_ror": "01cwqze88",
+        "funder_award_id": "UL1TR002003"
+      }
+    ],
+    "editors": [
+      {
+        "name": "John William Apolzan",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": "2020-06-26",
+      "accepted_date": "2020-12-17",
+      "published_date": "2021-01-04",
+      "turnaround_days": 174
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-reexecution-unweighted-did-s1",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7781485",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/p[2]",
+        "verbatim_quote": "0.85 cents/ounce (95% CI = 0.54, 1.16) in supermarkets and grocery stores, -0.06 cents/ounce (95% CI = -0.60, 0.48) in convenience stores, and 1.45 cents/ounce (95% CI = 0.91, 1.99) in pharmacies.",
+        "anchored_numbers": [
+          "0.85",
+          "0.54",
+          "1.16",
+          "-0.06",
+          "-0.60",
+          "0.48",
+          "1.45",
+          "0.91",
+          "1.99"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "data/s1_dataset.csv",
+            "sha256": "c7c3044c4c68d15fc634287a4e18b49b0d225401884b6c0e6a75d8e439c77f51"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "max_abs_did_delta",
+        "published_target": 0.0,
+        "tolerance": 0.02
+      },
+      "falsification_checks": {
+        "methods_quote": "Section 2.3 and Section 4 specify two-way fixed effects OLS ('store and product fixed effects, with robust standard errors clustered on store, using the areg command in Stata/SE, version 15.1') and deposit S1 Dataset (pone.0244884.s003, CC-BY-4.0) containing all 10,976 price observations across 210 stores. Re-execution on S1 Dataset reproduces every unweighted taxed DID coefficient and 95% CI endpoint identically at 2 decimal places: 0.85 (0.54, 1.16), -0.06 (-0.60, 0.48), and 1.45 (0.91, 1.99)."
+      },
+      "counterfactual_summary": "Sandboxed TWFE DID re-estimation with store-clustered standard errors on S1 Dataset reproduces all three unweighted taxed beverage point estimates and 95% confidence bounds within 0.005 cents/ounce (rounding identically to published 2-decimal values)."
+    },
+    {
+      "id": "chk-analytical-sample-partition",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7781485",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p[3]",
+        "verbatim_quote": "The final analytical sample included 5,830 taxed SSB price observations, 3,096 untaxed ASB price observations, and 2,050 untaxed unsweetened beverage (USB) price observations from 99 stores in Oakland and 111 stores in Sacramento",
+        "anchored_numbers": [
+          "5,830",
+          "3,096",
+          "2,050"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            2516,
+            2172,
+            1142
+          ],
+          [
+            2466,
+            1518,
+            1162
+          ]
+        ],
+        "reported_row_totals": [
+          5830,
+          5146
+        ],
+        "stated_subject_n": 10976
+      },
+      "falsification_checks": {
+        "methods_quote": "Abstract and Table 2 report 5,830 taxed (2,516 + 2,172 + 1,142) and 5,146 untaxed (3,096 ASB + 2,050 USB = 2,466 + 1,518 + 1,162) observations totaling 10,976 rows in S1 Dataset."
+      },
+      "counterfactual_summary": "Taxed and untaxed beverage counts across supermarkets/grocery stores, convenience stores, and pharmacies sum identically to 5,830 taxed and 5,146 untaxed observations (10,976 total rows in S1 Dataset)."
+    },
+    {
+      "id": "chk-table2-taxed-sm-ci-consistency",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7781485",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/table-wrap/alternatives/table/tbody/tr[1]/td[2]",
+        "verbatim_quote": "0.73 (0.47, 1.00)",
+        "anchored_numbers": [
+          "0.73",
+          "0.47",
+          "1.00"
+        ]
+      },
+      "params": {
+        "beta": 0.73,
+        "ci_low": 0.47,
+        "ci_high": 1.0,
+        "df_resid": 61,
+        "ci_tol": 0.03
+      },
+      "falsification_checks": {
+        "methods_quote": "Table 2 Taxed beverages in Supermarkets and Grocery Stores (n = 2,516 across 62 clusters; df = 61) reports beta = 0.73 with symmetric 95% CI (0.47, 1.00)."
+      },
+      "counterfactual_summary": "Weighted DID estimate 0.73 (95% CI 0.47, 1.00) satisfies exact containment and symmetry (CI midpoint 0.735, delta 0.005)."
+    },
+    {
+      "id": "chk-table2-taxed-pharm-ci-consistency",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7781485",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/table-wrap/alternatives/table/tbody/tr[1]/td[4]",
+        "verbatim_quote": "0.74 (0.39,1.09)",
+        "anchored_numbers": [
+          "0.74",
+          "0.39",
+          "1.09"
+        ]
+      },
+      "params": {
+        "beta": 0.74,
+        "ci_low": 0.39,
+        "ci_high": 1.09,
+        "df_resid": 30,
+        "ci_tol": 0.03
+      },
+      "falsification_checks": {
+        "methods_quote": "Table 2 Taxed beverages in Pharmacies (n = 1,142 across 31 store clusters; df = 30) reports beta = 0.74 with symmetric 95% CI (0.39, 1.09)."
+      },
+      "counterfactual_summary": "Weighted DID estimate 0.74 (95% CI 0.39, 1.09) satisfies exact containment and symmetry (CI midpoint 0.740, delta 0.000)."
+    },
+    {
+      "id": "chk-table2-untaxed-pharm-ci-consistency",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7781485",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/table-wrap/alternatives/table/tbody/tr[3]/td[4]",
+        "verbatim_quote": "0.40 (0.05,0.75)",
+        "anchored_numbers": [
+          "0.40",
+          "0.05",
+          "0.75"
+        ]
+      },
+      "params": {
+        "beta": 0.4,
+        "ci_low": 0.05,
+        "ci_high": 0.75,
+        "df_resid": 30,
+        "ci_tol": 0.03
+      },
+      "falsification_checks": {
+        "methods_quote": "Table 2 Untaxed beverages in Pharmacies (n = 1,162 across 31 store clusters; df = 30) reports beta = 0.40 with symmetric 95% CI (0.05, 0.75)."
+      },
+      "counterfactual_summary": "Weighted DID estimate 0.40 (95% CI 0.05, 0.75) satisfies exact containment and symmetry (CI midpoint 0.400, delta 0.000)."
+    }
+  ]
+}
