@@ -1,6 +1,6 @@
 # Academic audit catalog
 
-Verified audits: 359 (126 confirmed findings, 233 clean controls) | Open cohort works in queue: 39290
+Verified audits: 359 (126 confirmed findings, 233 clean controls) | Open cohort works in queue: 39300
 
 ## Published machine-verified audits
 
@@ -412,7 +412,7 @@ Verified audits: 359 (126 confirmed findings, 233 clean controls) | Open cohort 
 | 40 | `clin-pmc12552893` | `clinical-trials` | 50.8 (8.4/8.4/34.0) | `PMC12552893` | finding:same_team(Diane Chan & Brennan L J->clin-pmc9714926), finding:same_author(Diane Chan->clin-pmc9714926) | Gamma sensory stimulation in mild Alzheimer's dementia: An open-label extension study. |
 | 41 | `psyc-pmc6898452` | `psych-behavior` | 50.8 (12.4/7.3/31.1) | `PMC6898452` | finding:same_institution(Stanford University->clin-pmc13726918), finding:same_institution(Stanford University->clin-pmc4699702) | The visual word form area (VWFA) is part of both language and attention circuitry. |
 | 42 | `ml-pmc11655360` | `ml-compbio` | 50.8 (16.5/3.4/30.9) | `PMC11655360` | finding:same_journal(Nature->alzh-pmc3498958), finding:same_journal(Nature->alzh-pmc5656389) | Study design features increase replicability in brain-wide association studies. |
-| 43 | `psyc-pmc8933171` | `psych-behavior` | 50.7 (12.8/7.5/30.4) | `PMC8933171` | finding:same_author(Hui Li->psyc-pmc10376566), finding:same_institution(Zhejiang University->ml-pmc13012505) | How does working from home affect developer productivity? — A case study of Baidu during t |
+| 43 | `psyc-pmc8933171` | `psych-behavior` | 50.6 (12.8/7.5/30.3) | `PMC8933171` | finding:same_author(Hui Li->psyc-pmc10376566), finding:same_institution(Zhejiang University->ml-pmc13012505) | How does working from home affect developer productivity? — A case study of Baidu during t |
 | 44 | `prec-pmc4739640` | `preclinical-bio` | 50.6 (19.6/3.7/27.4) | `PMC4739640` | finding:same_institution(Stanford University->psyc-pmc8196355), finding:same_author(Maximilian Diehn->clin-pmc13768157) | Robust enumeration of cell subsets from tissue expression profiles. |
 | 45 | `appl-pmc6378300` | `applied-econ` | 50.6 (9.4/9.1/32.0) | `PMC6378300` | finding:same_author(P Wesley Schultz->educ-pmc6007776), finding:same_journal(Frontiers in psychology->educ-pmc4315030) | Experiencing a Severe Weather Event Increases Concern About Climate Change. |
 | 46 | `ml-pmc5560076` | `ml-compbio` | 50.5 (13.7/2.4/34.5) | `PMC5560076` | finding:same_team(Antonis Rokas & Xing‐Xin->ml-pmc6528967), finding:same_team(Chris Todd Hittinger & A->ml-pmc6701816) | Contentious relationships in phylogenomic studies can be driven by a handful of genes |
