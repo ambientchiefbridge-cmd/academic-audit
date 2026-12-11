@@ -1,0 +1,219 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc11481169",
+  "track": "clinical-trials",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This audit recomputed four arithmetic checks in the ORION-8 inclisiran extension paper: one hazard ratio with its confidence interval and p-value, two subgroup weighted means for baseline LDL-C and LDL-goal attainment, and the registry alignment of primary outcomes and enrollment. All four reproduced within the printed rounding, so the verdict is a clean reproduction. Several internal count inconsistencies are described in the report but were not scored.",
+  "work_meta": {
+    "title": "Inclisiran administration potently and durably lowers LDL-C over an extended-term follow-up: the ORION-8 trial.",
+    "doi": "10.1093/cvr/cvae109",
+    "pmcid": "PMC11481169",
+    "openalex_id": "",
+    "pub_year": 2024,
+    "journal_name": "Cardiovascular research",
+    "journal_issn": "0008-6363",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT03705234",
+      "NCT03814187",
+      "NCT05030428",
+      "NCT05739383"
+    ],
+    "authors": [
+      {
+        "name": "R Scott Wright",
+        "orcid": "0000-0002-0625-0444",
+        "position": "first"
+      },
+      {
+        "name": "Frederick J Raal",
+        "orcid": "0000-0002-9170-7938",
+        "position": "middle"
+      },
+      {
+        "name": "Wolfgang Koenig",
+        "orcid": "0000-0002-2064-9603",
+        "position": "middle"
+      },
+      {
+        "name": "Ulf Landmesser",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Kausik K Ray",
+        "orcid": "0000-0003-0508-0954",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Mayo Clinic",
+        "ror": null
+      },
+      {
+        "name": "University of Colorado School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Novartis Pharma AG"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-clin-hr-ci-p-0-85",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11481169",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='cvae109-s2']",
+        "verbatim_quote": "trials and then switched to inclisiran in ORION-8 experienced MACE-related safety events [hazard ratio (95% CI): 0.85 (0.71-1.03); P = 0.091], suggesting some benefit from longer-term inclisiran exposure or non-significant but modestly",
+        "anchored_numbers": [
+          "95",
+          "0.85",
+          "0.71",
+          "1.03",
+          "0.091"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.85,
+        "ci_low": 0.71,
+        "ci_high": 1.03,
+        "decimals": 2,
+        "ratio_kind": "HR",
+        "reported_p": 0.091,
+        "p_operator": "=",
+        "p_decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "the mean was based on t -test, and for the percentage was calculated using Blaker’s method. The statistical analysis was non-comparative and sample size considerations did not apply. Patient demographics, baseline characteristics, and baseline safety laboratory parameters"
+      },
+      "counterfactual_summary": "The printed hazard ratio 0.85 with 95% CI 0.71 to 1.03 gives a log-scale midpoint ratio of 0.8552 (derived), 0.0052 above the printed 0.85. The Wald p-value inferred by the printed interval is 0.0868 (derived), against the printed P = 0.091. Across a grid of rounding endpoints (ratio 0.845 to 0.855, lower bound 0.705 to 0.715, upper bound 1.025 to 1.035), the inferred Wald p ranges from 0.0668 to 0.1098 (derived), which contains the printed value."
+    },
+    {
+      "id": "chk-clin-ldl-baseline-subgroup",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11481169",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='cvae109-T1']",
+        "verbatim_quote": "status, n (%) ASCVD 2709 (82.7) ASCVD risk equivalent 565 (17.3) LDL-C (mmol/L), mean ± SD Overall population 2.9 ± 1.2 ASCVD 2.7 ± 1.0 ASCVD risk equivalent 3.8 ± 1.4 ≥ 1 LMT at baseline, n (%) 3052 (93.2) Any",
+        "anchored_numbers": [
+          "2.9",
+          "1.2"
+        ]
+      },
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "ASCVD",
+            "n": 2709,
+            "mean": 2.7,
+            "sd": 1.0
+          },
+          {
+            "label": "ASCVD risk equivalent",
+            "n": 565,
+            "mean": 3.8,
+            "sd": 1.4
+          }
+        ],
+        "total_n": 3274,
+        "total_mean": 2.9,
+        "total_sd": 1.2,
+        "mean_decimals": 1,
+        "sd_decimals": 1,
+        "sample_sd": true,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "incidence rates to compensate for different treatment durations. 2.3 Statistical analysis All study data were summarized using descriptive statistics for continuous variables, including number of patients ( n ), mean, standard deviation (SD), median, quartiles (Q1"
+      },
+      "counterfactual_summary": "The two subgroup n values sum to 3274, equal to the printed total. The n-weighted mean of the printed subgroup means is 2.8900 (derived), and the rounding range for the three printed means at one decimal is 2.8398 to 2.9398 (derived), which contains the printed overall mean 2.9. The kernel's pooled-SD feasibility range from the printed subgroup SDs is 1.0953 to 1.2171 (derived), which contains the printed overall SD 1.2."
+    },
+    {
+      "id": "chk-clin-ldl-goal-subgroup",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11481169",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='cvae109-s2']",
+        "verbatim_quote": "LDL-C, low-density lipoprotein cholesterol; n , number of patients at the visit. A total of 79.4% (95% CI: 77.7-81.1) of 2205 patients and 74.3% (95% CI: 70.4-78.0) of 526 patients achieved their pre-specified LDL-C goals at",
+        "anchored_numbers": [
+          "79.4",
+          "95",
+          "77.7",
+          "81.1",
+          "2205"
+        ]
+      },
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "ASCVD",
+            "n": 2205,
+            "mean": 0.794
+          },
+          {
+            "label": "ASCVD risk equivalent",
+            "n": 526,
+            "mean": 0.743
+          }
+        ],
+        "total_n": 2731,
+        "total_mean": 0.784,
+        "mean_decimals": 3,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "percentages. Confidence interval (CI) for the mean was based on t -test, and for the percentage was calculated using Blaker’s method. The statistical analysis was non-comparative and sample size considerations did"
+      },
+      "counterfactual_summary": "The printed percentages were entered as proportions. The subgroup n values sum to 2731, equal to the printed denominator. The n-weighted proportion is 0.7842 (derived), and the rounding range is 0.78368 to 0.78468 (derived), which contains the printed overall 78.4 percent. The printed percentages imply 1751 of 2205 and 391 of 526 patients (derived), summing to 2142, which is 78.43 percent of 2731 (derived)."
+    },
+    {
+      "id": "chk-clin-registry-ctgov-alignment",
+      "check_type": "registry_diff",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11481169",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='cvae109-s1']",
+        "verbatim_quote": "from ORION-9, ORION-10, and ORION-11 trials. 2.2 Study endpoints 2.2.1 Efficacy assessments The primary efficacy endpoint evaluated the proportion of patients who attained pre-specified lipid goals for their level of ASCVD risk at end-of-study, i.e. < 1.8 mmol/L (< 70 mg/dL), and ASCVD risk",
+        "anchored_numbers": []
+      },
+      "params": {
+        "nct_source_id": "ctgov_nct03814187",
+        "paper_claims": {
+          "primary_outcomes": [
+            "Proportion of patients who attained pre-specified LDL-C goals at end-of-study",
+            "Treatment-emergent adverse events (TEAEs)"
+          ],
+          "analyzed_enrollment": 3274,
+          "discloses_retrospective_registration": false
+        },
+        "paper_received_date": "2024-03-26"
+      },
+      "falsification_checks": {
+        "methods_quote": "from ORION-9, ORION-10, and ORION-11 trials. 2.2 Study endpoints 2.2.1 Efficacy assessments The primary efficacy endpoint evaluated the proportion of patients who attained pre-specified lipid goals for their level of ASCVD risk at end-of-study, i.e. < 1.8 mmol/L (< 70 mg/dL), and ASCVD risk"
+      },
+      "counterfactual_summary": "The registry lists actual enrollment of 3275 and the paper analyzes 3274, a difference of 1 (derived). The paper text attributes the difference to one patient from the pivotal inclisiran arms who received no ORION-8 injection. The outcome-token overlap between registered and printed primary outcomes is 1.0 (kernel output). The registered start date 2019-04-16 and primary completion date 2023-02-13 match the dates printed in the paper. The registry last update posted 2024-03-06, which is 387 days after primary completion (derived); this interval is recorded but was not scored."
+    }
+  ]
+}
