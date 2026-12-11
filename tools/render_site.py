@@ -70,6 +70,7 @@ VERDICT_CODE_LABELS: dict[str, str] = {
     "GRANT_OR_ETHICS_RECORD_CONTRADICTION": "NIH/NSF grant PI/date mismatch or recycled IRB/ethics approval ID across cohorts",
     "EDITORIAL_TIMELINE_OR_CARTEL_ANOMALY": "inverted/rapid empirical peer-review dates or editor/reviewer citation stuffing",
     "BLOT_SPLICE_OR_SCALE_CONTRADICTION": "duplicated loading-control strip, unmarked gel splice, or scale-bar mismatch",
+    "SEEDED_RNG_DATA_GENERATION": "published values reproduce a seeded pseudorandom generator stream without simulation disclosure",
     "DUPLICATE_IMAGE_REGION_DETECTED": "duplicated image region detected",
     "PRIMARY_DATA_REANALYSIS_MISMATCH": "open dataset reanalysis disagrees with text",
     "REPRODUCED_CLEAN": "reproduced clean against source checks",
@@ -126,6 +127,7 @@ VERDICT_CODE_FAMILY: dict[str, str] = {
     "GRANT_OR_ETHICS_RECORD_CONTRADICTION": "coi",
     "EDITORIAL_TIMELINE_OR_CARTEL_ANOMALY": "design",
     "BLOT_SPLICE_OR_SCALE_CONTRADICTION": "fabrication",
+    "SEEDED_RNG_DATA_GENERATION": "fabrication",
     "UNDISCLOSED_FUNDING_OR_COI": "coi",
     "UNDISCLOSED_CASE_COUNSEL_COI": "coi",
     "DISGUISED_PLAGIARISM_SPINBOT": "attribution",
@@ -197,6 +199,7 @@ VERDICT_FILTER_LABELS: dict[str, str] = {
     "GRANT_OR_ETHICS_RECORD_CONTRADICTION": "Federal grant PI/date contradiction or recycled IRB approval ID",
     "EDITORIAL_TIMELINE_OR_CARTEL_ANOMALY": "Peer-review timeline impossibility or editor citation stuffing",
     "BLOT_SPLICE_OR_SCALE_CONTRADICTION": "Loading-control strip reuse, unmarked gel splice, or scale-bar error",
+    "SEEDED_RNG_DATA_GENERATION": "Values match a seeded pseudorandom stream without simulation disclosure",
 }
 
 TOOLS_DIR = Path(__file__).resolve().parent

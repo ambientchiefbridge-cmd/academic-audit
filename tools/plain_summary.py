@@ -63,6 +63,7 @@ PLAIN_VERDICT_EXPLANATIONS: dict[str, str] = {
     "GRANT_OR_ETHICS_RECORD_CONTRADICTION": "a claimed federal grant record fails public PI, institution, or timeline verification, or an identical ethics approval number appears across unrelated cohorts or incompatible species",
     "EDITORIAL_TIMELINE_OR_CARTEL_ANOMALY": "peer-review chronology shows inverted dates or zero-to-two-day empirical acceptance, or citations concentrate disproportionately on the handling editor or reviewer",
     "BLOT_SPLICE_OR_SCALE_CONTRADICTION": "loading-control blot strips are duplicated across conditions, gel lanes contain unmarked vertical splices, or scale bars contradict stated microscopy dimensions",
+    "SEEDED_RNG_DATA_GENERATION": "a published numeric column or plot sequence matches a deterministic seeded pseudorandom stream within rounding tolerance without a simulation or jitter disclosure",
     "REPRODUCED_CLEAN": "all checked numbers, tables, or attributions matched canonical public records with zero discrepancies",
 }
 

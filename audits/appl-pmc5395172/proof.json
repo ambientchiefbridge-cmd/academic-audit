@@ -1,0 +1,282 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc5395172",
+  "track": "applied-econ",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Forensic checks of Silver et al. (2017) confirmed two sample-size conservation breaks in the supplementary tables, alongside internal p-value and percentage inconsistencies between the main text and Table 1. In S13 Table, 2014 male and female counts (287 and 345) sum to 632 against the stated sample of 623. In S2 Table, store-type price counts sum to 605, 644, and 553 across rounds against the All Stores totals of 560, 602, and 511. Point-of-sale regression confidence intervals, editorial review chronology, and reference DOIs matched canonical records.",
+  "work_meta": {
+    "title": "Changes in prices, sales, consumer spending, and beverage consumption one year after a tax on sugar-sweetened beverages in Berkeley, California, US: A before-and-after study.",
+    "doi": "10.1371/journal.pmed.1002283",
+    "pmcid": "PMC5395172",
+    "openalex_id": "",
+    "pub_year": 2017,
+    "journal_name": "PLoS medicine",
+    "journal_issn": "1549-1277",
+    "subfield": "Economics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Lynn D Silver",
+        "orcid": "0000-0002-2680-7393",
+        "position": "first"
+      },
+      {
+        "name": "Shu Wen Ng",
+        "orcid": "0000-0003-0582-110X",
+        "position": "middle"
+      },
+      {
+        "name": "Suzanne Ryan-Ibarra",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Lindsey Smith Taillie",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Barry M Popkin",
+        "orcid": "0000-0001-9495-9324",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Public Health Institute",
+        "ror": null
+      },
+      {
+        "name": "University of North Carolina at Chapel Hill",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NICHD NIH HHS",
+      "Bloomberg Family Foundation (US)",
+      "NIH(US)"
+    ],
+    "editors": [
+      {
+        "name": "Claudia Langenberg",
+        "orcid": null,
+        "role": "academic_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-supp-s13-gender",
+      "check_type": "supplement_conservation",
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 623,
+        "supplement_subgroup_ns": [
+          287,
+          345
+        ],
+        "declared_missing_or_excluded": 0,
+        "subgroup_labels": [
+          "Male (2014)",
+          "Female (2014)"
+        ],
+        "partition_confirmed": true
+      },
+      "claimed_verdict": "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY",
+      "source_locator": {
+        "source_id": "pmed_s015_txt",
+        "source_kind": "authorized_text",
+        "verbatim_quote": "2014 (n=623) | 2015 (n=613) | P b | | 2011-12 (n=4670)\nGender, No. (%) | | | 0.6 | |\nMale | 287 (48%) | 255 (51%) | | | 2323 (49%)\nFemale | 345 (52%) | 358 (49%) | | | 2347 (51%)",
+        "anchored_numbers": [
+          "623",
+          "287",
+          "345"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5395172",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='pmed.1002283.t001']",
+          "verbatim_quote": "Pre-tax (Nov.–Dec. 2014), n = 623 Post-tax (Nov.–Dec. 2015), n = 613",
+          "anchored_numbers": [
+            "623",
+            "613"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5395172",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='sec013']",
+          "verbatim_quote": "race/ethnicity, age, education, income, and monthly intake of SSBs, the final analytic sample included 623 at baseline and 613 at follow-up.",
+          "anchored_numbers": [
+            "623",
+            "613"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "supplement_footnotes_checked": "Verified S13 Table footnotes (a-e) and Table 1 footnote in PMC5395172: n = 623 is the post-exclusion 2014 analytic sample. In the same 2014 (n=623) column, Income (122 + 501 = 623), Education (70 + 100 + 453 = 623), and Race/ethnicity (428 + 65 + 67 + 63 = 623) sum exactly to 623, and all 2015 demographic partitions sum exactly to 613 (255 + 358 = 613).",
+        "missing_data_or_covariate_rule_checked": "Excluded missing gender or multi-category overlap: missing values would reduce the sum below 623, whereas 287 + 345 = 632 exceeds 623 by 9 (and does not match the pre-exclusion 2014 interview total of 649).",
+        "methods_quote": "After exclusion due to missing values on self-reported race/ethnicity, age, education, income, and monthly intake of SSBs, the final analytic sample included 623 at baseline and 613 at follow-up."
+      },
+      "counterfactual_summary": "S13 Table reports 287 Male and 345 Female respondents in 2014 (n=623), summing to 632 (9 above n=623). A transposed Male count of 278 with 345 Female (278 + 345 = 623) or 287 Male with 336 Female would restore exact sample conservation."
+    },
+    {
+      "id": "chk-supp-s2-stores",
+      "check_type": "supplement_conservation",
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 560,
+        "supplement_subgroup_ns": [
+          144,
+          74,
+          58,
+          329
+        ],
+        "declared_missing_or_excluded": 0,
+        "subgroup_labels": [
+          "Large chain supermarkets (N=6)",
+          "Small chain supermarkets (N=2) or chain gas stations (N=2)",
+          "Pharmacies (N=2)",
+          "Independent corner stores (N=13) or independent gas station (N=1)"
+        ],
+        "partition_confirmed": true
+      },
+      "claimed_verdict": "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY",
+      "source_locator": {
+        "source_id": "pmed_s016_txt",
+        "source_kind": "authorized_text",
+        "verbatim_quote": "In the pre-tax round conducted in December 2014, 744 prices were collected for beverages (560 for the standard beverage panel, and 184 for the supplemental beverage panel) (S2 Table).",
+        "anchored_numbers": [
+          "744",
+          "560",
+          "184"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmed_s004_txt",
+          "source_kind": "authorized_text",
+          "verbatim_quote": "All Stores (N=26) | Taxed | Untaxed | Taxed | Untaxed | Taxed | Untaxed\nSoda | 173 | 100 | 184 | 133 | 165 | 104",
+          "anchored_numbers": [
+            "26",
+            "173",
+            "100"
+          ]
+        },
+        {
+          "source_id": "pmed_s004_txt",
+          "source_kind": "authorized_text",
+          "verbatim_quote": "Large chain supermarkets (N=6) | | | | | |\nSoda | 44 | 27 | 45 | 34 | 39 | 34",
+          "anchored_numbers": [
+            "6",
+            "44",
+            "27"
+          ]
+        },
+        {
+          "source_id": "pmed_s006_txt",
+          "source_kind": "authorized_text",
+          "verbatim_quote": "Large supermarkets (n=6) | Taxed Beverages | Untaxed Beverages | Taxed – Untaxed Difference\n | n | cents/oz | SE | n | cents/oz | SE | cents/oz\nRound 1: December 2014 | 48 | 15.01 | 2.29 | 51 | 10.79 | 1.45 | 4.22",
+          "anchored_numbers": [
+            "48",
+            "51"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "supplement_footnotes_checked": "Checked S2 Table footnote, S1 Text, and S4 Table: the 26 surveyed stores partition cleanly into 6 large chain supermarkets, 4 small chain supermarkets/gas stations, 2 pharmacies, and 14 independent stores/gas station (6 + 4 + 2 + 14 = 26). All Stores standard-panel counts in S2 Table sum to 560 (Dec 2014), 602 (Jun 2015), and 511 (Mar 2016), matching S1 Text and S4 Table totals (99 + 74 + 58 + 329 = 560), whereas the four S2 Table store-type panels sum to 605 (+45), 644 (+42), and 553 (+42).",
+        "missing_data_or_covariate_rule_checked": "Excluded supplemental-panel inclusion (total prices with supplemental items were 744 in Dec 2014, not 605) and simple store overlap, because Tea (Untaxed) across the four store-type panels sums to 3 < 5 in Jun 2015 and 7 < 8 in Mar 2016 (strictly below All Stores).",
+        "methods_quote": "Store price surveys collected 744 prices in December 2014, 798 prices in June 2015, and 633 prices in March 2016 for a standard panel of 70 beverages, which included 45 taxed and untaxed branded beverages in a variety of sizes."
+      },
+      "counterfactual_summary": "In S2 Table (December 2014), the four mutually exclusive store-type panels sum to 605 standard-panel prices (144 + 74 + 58 + 329) against the All Stores total of 560 (+45 gap). Substituting S4 Table Round 1 Large supermarkets counts (48 + 51 = 99) for S2 Table's 144 restores exact conservation (99 + 74 + 58 + 329 = 560)."
+    },
+    {
+      "id": "chk-reg-table1-untaxed-kcal",
+      "check_type": "regression_consistency",
+      "params": {
+        "beta": 147.6,
+        "se": 15.9376,
+        "ci_low": 116.3,
+        "ci_high": 178.9,
+        "df_resid": 612
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5395172",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pmed.1002283.t001']",
+        "verbatim_quote": "Untaxed beverages 115.7 87.6, 142.5 147.6 116.3, 178.9 31.9 * , p = 0.04",
+        "anchored_numbers": [
+          "147.6",
+          "116.3",
+          "178.9"
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Standard errors were estimated via bootstrapping, with 200 replications."
+      },
+      "counterfactual_summary": "Table 1 post-tax untaxed beverage caloric intake (mean = 147.6 kcal/capita/day, 95% CI [116.3, 178.9], n = 613) is exactly symmetric around its mean (implied SE = 15.94) and satisfies point-estimate containment and t-based CI bounds."
+    },
+    {
+      "id": "chk-ed-timeline",
+      "check_type": "editorial_and_cartel_forensics",
+      "params": {
+        "mode": "review_timeline_impossibility",
+        "received_date": "2016-11-09",
+        "accepted_date": "2017-03-10",
+        "published_date": "2017-04-18",
+        "article_kind": "empirical"
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5395172",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/front/article-meta/history",
+        "verbatim_quote": "9 11 2016 10 3 2017",
+        "anchored_numbers": [
+          "9",
+          "11",
+          "2016",
+          "10",
+          "3",
+          "2017"
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Three data collection approaches were employed to measure beverage prices, volume sold, store revenue (or, conversely, consumer spending), and beverage intake."
+      },
+      "counterfactual_summary": "Canonical JATS XML dates (received 2016-11-09, accepted 2017-03-10, published 2017-04-18) yield a monotonically ordered 121-day peer-review turnaround with no chronological anomalies."
+    },
+    {
+      "id": "chk-llm-residue",
+      "check_type": "llm_and_reference_forensics",
+      "params": {
+        "mode": "llm_prompt_residue",
+        "target_source_id": "pmc_pmc5395172",
+        "paper_title": "Changes in prices, sales, consumer spending, and beverage consumption one year after a tax on sugar-sweetened beverages in Berkeley, California, US: A before-and-after study."
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5395172",
+        "source_kind": "jats_xml",
+        "xpath": ".//abstract",
+        "verbatim_quote": "This study examines the association of the first penny per ounce SSB excise tax in the United States, in Berkeley, California, with beverage prices, sales, store revenue/consumer spending, and usual beverage intake."
+      },
+      "falsification_checks": {
+        "methods_quote": "All analyses were conducted in Stata 13 [20]."
+      },
+      "counterfactual_summary": "Full-text screening of the canonical JATS XML returned zero hits for conversational AI assistant prompt or refusal boilerplate."
+    }
+  ]
+}

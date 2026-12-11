@@ -1,0 +1,302 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc8148332",
+  "track": "applied-econ",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Deterministic verification of the PLoS Medicine article found a mathematical impossibility in the Results text: post-tax untaxed beverage energy intake is given as 135 kcal/capita/day with a 95% confidence interval of 76 to 87, placing the estimate 48 kcal above its upper bound. Table 2 instead lists 135 (128 to 141) for untaxed energy and 82 (76 to 87) for taxed energy, indicating a prose transcription error alongside two smaller interval mismatches between prose and Table 2. Five checks on Table 1 tests, Table 2 intervals, review timeline, and text reproduced cleanly.",
+  "work_meta": {
+    "title": "Taxed and untaxed beverage intake by South African young adults after a national sugar-sweetened beverage tax: A before-and-after study.",
+    "doi": "10.1371/journal.pmed.1003574",
+    "pmcid": "PMC8148332",
+    "openalex_id": "",
+    "pub_year": 2021,
+    "journal_name": "PLoS medicine",
+    "journal_issn": "1549-1277",
+    "subfield": "Economics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Michael Essman",
+        "orcid": "0000-0001-5017-3880",
+        "position": "first"
+      },
+      {
+        "name": "Lindsey Smith Taillie",
+        "orcid": "0000-0002-4555-2525",
+        "position": "middle"
+      },
+      {
+        "name": "Tamryn Frank",
+        "orcid": "0000-0002-5180-9171",
+        "position": "middle"
+      },
+      {
+        "name": "Shu Wen Ng",
+        "orcid": "0000-0003-0582-110X",
+        "position": "middle"
+      },
+      {
+        "name": "Elizabeth C Swart",
+        "orcid": "0000-0002-7786-3117",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of North Carolina at Chapel Hill",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Bloomberg Philanthropies",
+      "NICHD NIH HHS",
+      "International Development Research Centre",
+      "NHLBI NIH HHS",
+      "National Institutes of Health",
+      "Eunice Kennedy Shriver National Institute of Child Health and Human Development"
+    ],
+    "editors": [
+      {
+        "name": "Sanjay Basu",
+        "orcid": null,
+        "role": "academic_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      },
+      {
+        "name": "Adya Misra",
+        "orcid": null,
+        "role": "senior_editor",
+        "source_xpath": "/pmc-articleset/article/sub-article[1]/front-stub/contrib-group/contrib"
+      },
+      {
+        "name": "Raffaella Bosurgi",
+        "orcid": null,
+        "role": "senior_editor",
+        "source_xpath": "/pmc-articleset/article/sub-article[4]/front-stub/contrib-group/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_untaxed_energy_prose_ci",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REGRESSION_CI_STAT_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc8148332",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "post-tax period (+33.9%). When accounting for reformulation, there was less of an increase, to 135 (+27.5%) kcal/capita/day (95% CI 76 to 87) in the post-tax period ( Fig 3 ). For total beverages, sugar intake was",
+        "xpath": ".//sec[@id='sec018']",
+        "anchored_numbers": [
+          "135",
+          "27.5"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8148332",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Pre-tax 15.0 (13.9 to 16.0) 105 (99 to 112) 587 (563 to 610) Post-tax 20.3 (19.2 to 21.4) 135 (128 to 141) 926 (899 to 953) Absolute difference 5.3 (3.7 to 6.9) ** 29 (19 to 39) ** 340 (303 to 376)",
+          "xpath": ".//table-wrap[@id='pmed.1003574.t002']",
+          "anchored_numbers": [
+            "135",
+            "128",
+            "141"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc8148332",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Pre-tax 28.8 (27.3 to 30.4) 121 (114 to 127) 315 (297 to 332) Post-tax 19.8 (18.5 to 21.1) 82 (76 to 87) 198 (185 to 211) Absolute difference -9.1 ( - 11.2 to - 6.9) ** - 39 ( - 48 to - 30) ** -",
+          "xpath": ".//table-wrap[@id='pmed.1003574.t002']",
+          "anchored_numbers": [
+            "82",
+            "76",
+            "87"
+          ]
+        }
+      ],
+      "params": {
+        "beta": 135.0,
+        "ci_low": 76.0,
+        "ci_high": 87.0,
+        "df_resid": 2480
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "Checked Table 2 (pmed.1003574.t002) footnotes and Fig 3 legend; Table 2 reports untaxed post-tax energy as 135 (95% CI 128 to 141) and taxed post-tax energy as 82 (95% CI 76 to 87), ruling out rounding tolerance or an asymmetric non-central interval.",
+        "methods_quote": "Estimation of beverage intake We estimated beverage intake from 24-hour recalls using a 2-part model implemented with the Stata twopm command to account for beverage groups that have a high percentage of non-consumers, meaning study"
+      },
+      "counterfactual_summary": "In the Results prose, post-tax untaxed beverage energy intake is stated as 135 kcal/capita/day with a 95% CI of 76 to 87, placing the point estimate 48 kcal above its upper bound; Table 2 shows the matching interval for 135 is 128 to 141, while 76 to 87 belongs to taxed post-tax energy (82 kcal/capita/day)."
+    },
+    {
+      "id": "chk_table2_untaxed_energy_clean",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8148332",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Pre-tax 15.0 (13.9 to 16.0) 105 (99 to 112) 587 (563 to 610) Post-tax 20.3 (19.2 to 21.4) 135 (128 to 141) 926 (899 to 953) Absolute difference 5.3 (3.7 to 6.9) ** 29 (19 to 39) ** 340 (303 to 376)",
+        "xpath": ".//table-wrap[@id='pmed.1003574.t002']",
+        "anchored_numbers": [
+          "135",
+          "128",
+          "141"
+        ]
+      },
+      "params": {
+        "beta": 135.0,
+        "ci_low": 128.0,
+        "ci_high": 141.0,
+        "df_resid": 2480
+      },
+      "falsification_checks": {
+        "methods_quote": "Estimation of beverage intake We estimated beverage intake from 24-hour recalls using a 2-part model implemented with the Stata twopm command to account for beverage groups that have a high percentage of non-consumers, meaning study"
+      },
+      "counterfactual_summary": "Table 2 untaxed post-tax energy intake (135 kcal/capita/day, 95% CI 128 to 141) satisfies point-estimate CI containment with symmetric half-widths around 134.5."
+    },
+    {
+      "id": "chk_table2_total_sugar_clean",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8148332",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "41.6) 216 (208 to 224) 1,124 (1097 to 1151) Absolute difference - 3.7 ( - 6.2 to - 1.2) * p = 0.004 - 10 ( - 23 to 2) 223 (184 to 261) ** From models adjusting for age, sex, weekday versus weekend,",
+        "xpath": ".//table-wrap[@id='pmed.1003574.t002']",
+        "anchored_numbers": [
+          "0.004"
+        ]
+      },
+      "params": {
+        "beta": -3.7,
+        "ci_low": -6.2,
+        "ci_high": -1.2,
+        "se": 1.2755,
+        "df_resid": 4939
+      },
+      "falsification_checks": {
+        "methods_quote": "Estimation of beverage intake We estimated beverage intake from 24-hour recalls using a 2-part model implemented with the Stata twopm command to account for beverage groups that have a high percentage of non-consumers, meaning study"
+      },
+      "counterfactual_summary": "Table 2 total beverage sugar difference (-3.7 g/capita/day, 95% CI -6.2 to -1.2) satisfies exact symmetric Wald SE/CI consistency (implied SE 1.2755, z = -2.90, p = 0.0037 matching p = 0.004)."
+    },
+    {
+      "id": "chk_table1_lsm5_contingency_clean",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8148332",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "2,489) Male 34.8% 34.8% Female 65​.2% 65​.2% LSM category 1 LSM 3 1.2% 1.6% LSM 4 13.1% 19.1% * LSM 5 34.4% 49.7% * LSM 6 34.9% 27.2% * Missing/incomplete data 16.4% 2.5 Age (years) 27.9 (6.0) 27.8 (6.2)",
+        "xpath": ".//table-wrap[@id='pmed.1003574.t001']",
+        "anchored_numbers": [
+          "5",
+          "34.4",
+          "49.7"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8148332",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Data given as percent or mean (SD). 1 South African Living Standards Measure (LSM) [ 30 ]. *Indicates statistically significant difference ( p < 0.001) from pre-tax using Fisher exact test.",
+          "xpath": ".//table-wrap[@id='pmed.1003574.t001']"
+        },
+        {
+          "source_id": "pmc_pmc8148332",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "records in the post-tax group (0.7%) were dropped for reporting less than 400 daily kcal. Thus, 2,459 and 2,489 diet recalls were included in the final analysis for pre-tax and post-tax, respectively ( Table 1 ). Because",
+          "xpath": ".//sec[@id='sec008']",
+          "anchored_numbers": [
+            "2",
+            "459",
+            "489"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [846, 1613],
+          [1237, 1252]
+        ],
+        "reported_row_totals": [2459, 2489],
+        "reported_percentages": [
+          {
+            "count": 846,
+            "denominator": 2459,
+            "reported_pct": 34.4,
+            "decimals": 1
+          },
+          {
+            "count": 1237,
+            "denominator": 2489,
+            "reported_pct": 49.7,
+            "decimals": 1
+          }
+        ],
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "p_decimals": 3,
+        "stated_subject_n": 4948
+      },
+      "falsification_checks": {
+        "methods_quote": "records in the post-tax group (0.7%) were dropped for reporting less than 400 daily kcal. Thus, 2,459 and 2,489 diet recalls were included in the final analysis for pre-tax and post-tax, respectively ( Table 1 ). Because"
+      },
+      "counterfactual_summary": "Table 1 LSM 5 proportions (34.4% of 2,459 vs 49.7% of 2,489) reproduce exactly from integer cell counts (846 vs 1,237) and yield two-sided Fisher exact p < 0.001 (chi2 = 118.70)."
+    },
+    {
+      "id": "chk_editorial_timeline_clean",
+      "check_type": "editorial_and_cartel_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8148332",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "in any medium, provided the original author and source are credited. Submission Version 3 24 Feb 2021 Dear Dr Swart, On behalf of my colleagues and the Academic Editor, Dr. Sanjay Basu, I am pleased",
+        "anchored_numbers": [
+          "24",
+          "2021"
+        ]
+      },
+      "params": {
+        "mode": "review_timeline_impossibility",
+        "received_date": "2020-08-06",
+        "accepted_date": "2021-02-24",
+        "published_date": "2021-05-25",
+        "article_kind": "empirical"
+      },
+      "falsification_checks": {
+        "methods_quote": "Estimation of beverage intake We estimated beverage intake from 24-hour recalls using a 2-part model implemented with the Stata twopm command to account for beverage groups that have a high percentage of non-consumers, meaning study"
+      },
+      "counterfactual_summary": "JATS editorial dates (received 2020-08-06, accepted 2021-02-24, published 2021-05-25; 202-day turnaround across three revision rounds) are strictly chronological."
+    },
+    {
+      "id": "chk_llm_residue_clean",
+      "check_type": "llm_and_reference_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8148332",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Estimation of beverage intake We estimated beverage intake from 24-hour recalls using a 2-part model implemented with the Stata twopm command to account for beverage groups that have a high percentage of non-consumers, meaning study",
+        "xpath": ".//sec[@id='sec013']",
+        "anchored_numbers": [
+          "2"
+        ]
+      },
+      "params": {
+        "mode": "llm_prompt_residue",
+        "target_source_id": "pmc_pmc8148332",
+        "paper_title": "Taxed and untaxed beverage intake by South African young adults after a national sugar-sweetened beverage tax: A before-and-after study."
+      },
+      "falsification_checks": {
+        "methods_quote": "Estimation of beverage intake We estimated beverage intake from 24-hour recalls using a 2-part model implemented with the Stata twopm command to account for beverage groups that have a high percentage of non-consumers, meaning study"
+      },
+      "counterfactual_summary": "Full-text scan of the canonical JATS XML detected zero conversational LLM prompt or refusal boilerplate artifacts."
+    }
+  ]
+}

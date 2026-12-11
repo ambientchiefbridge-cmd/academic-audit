@@ -1,0 +1,256 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc7299433",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "In the LMIC expanded intent-to-treat analysis through 180 days, the Results text reports vaccine efficacy of 42.2% with a 95% confidence interval of 16.2% to 20.1%, placing the point estimate outside its own interval (log-symmetric upper bound is 60.1%).\nIn Table 2, maternal any treatment-emergent adverse events sum to 3,705 across arms (1,204 placebo plus 2,501 vaccine; 80.0%) rather than the reported total of 3,706 (80.1%).\nAll 24 Table 4 efficacy rows, primary p-values, and ClinicalTrials.gov registry records reproduced cleanly.",
+  "work_meta": {
+    "title": "Respiratory Syncytial Virus Vaccination during Pregnancy and Effects in Infants.",
+    "doi": "10.1056/nejmoa1908380",
+    "pmcid": "PMC7299433",
+    "openalex_id": "",
+    "pub_year": 2020,
+    "journal_name": "The New England journal of medicine",
+    "journal_issn": "0028-4793",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT02624947"
+    ],
+    "authors": [
+      {
+        "name": "Shabir A Madhi",
+        "orcid": "0000-0002-7629-0636",
+        "position": "first"
+      },
+      {
+        "name": "Fernando P Polack",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Pedro A Piedra",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Flor M Munoz",
+        "orcid": null,
+        "position": "middle"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of the Witwatersrand (S.A.M",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Bill and Melinda Gates Foundation"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_lmic_mslrti_ci",
+      "check_type": "table_ratio_and_subgroup",
+      "source_locator": {
+        "source_id": "pmc_pmc7299433",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec3']",
+        "verbatim_quote": "VE through 180 days was uniformly positive (95%CI >0) in the eITT analyses for RSV-MS-LRTI (42.2%; 95%CI: 16.2 to 20.1), RSV-LRTI hospitalization (53.0%; 95%CI: 31.6 to 67.8) and RSV-LRTI with severe hypoxemia",
+        "anchored_numbers": [
+          "42.2",
+          "95",
+          "16.2",
+          "20.1"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.578,
+        "ci_low": 0.799,
+        "ci_high": 0.838,
+        "decimals": 3,
+        "ratio_kind": "RR",
+        "asymmetric_method_disclosed": false,
+        "ci_level": 0.95
+      },
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "counterfactual_summary": "Converting VE = 42.2% (95% CI: 16.2% to 20.1%) to relative risk RR = 1 - VE/100 yields RR = 0.578 against a reported 95% CI of [0.799, 0.838], placing the point estimate strictly outside its own interval (implied log-midpoint RR = 0.8183, VE = 18.2%). Holding VE = 42.2% and lower bound 16.2% (RR = 0.838) fixed under symmetric log-RR bounds requires RR_low = 0.578^2 / 0.838 = 0.3987, i.e., an upper VE bound of 60.1% rather than 20.1%.",
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": true,
+        "rounding_precision_and_catchment_verified": true,
+        "table_or_methods_quote": "validated by an independent adjudication committee of three pediatricians before unblinding. VE estimates were based on the relative risk and its confidence interval (CI) obtained from Poisson regression with robust error variance."
+      }
+    },
+    {
+      "id": "chk_table2_maternal_teae_sum",
+      "check_type": "contingency",
+      "source_locator": {
+        "source_id": "pmc_pmc7299433",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='t0002']",
+        "verbatim_quote": "Event Placebo (N = 1582) RSV F Vaccine (N = 3047) Total (N = 4629) Any treatment-emergent AEs 1204 (76.1) 2501 (82.1) 3706 (80.1) Solicited AEs (reactogenicity w/i 7 days of dose) 653 (41.3) 1738",
+        "anchored_numbers": [
+          "1204",
+          "76.1",
+          "2501",
+          "82.1",
+          "3706",
+          "80.1"
+        ]
+      },
+      "params": {
+        "table": [
+          [1204, 378],
+          [2501, 546]
+        ],
+        "reported_row_totals": [1582, 3047],
+        "reported_col_totals": [3706, 923],
+        "reported_percentages": [
+          {"count": 1204, "denominator": 1582, "reported_pct": 76.1, "decimals": 1},
+          {"count": 2501, "denominator": 3047, "reported_pct": 82.1, "decimals": 1},
+          {"count": 3705, "denominator": 4629, "reported_pct": 80.1, "decimals": 1}
+        ],
+        "stated_subject_n": 4629
+      },
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "counterfactual_summary": "In Table 2, maternal participants with any treatment-emergent AE sum to 1204 + 2501 = 3705 (80.04% of N = 4629, rounding to 80.0%), whereas the Total column reports 3706 (80.1%). Reproducing 3706 (80.1%) requires one additional event in either the placebo arm (1205, 76.2%) or vaccine arm (2502, 82.1%).",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "for infant subjects; with analyses generated from data included in a database update as of 9 July 2019. The safety database remained open as of this tabulation. Therefore, some entries in this"
+      }
+    },
+    {
+      "id": "chk_primary_pp_contingency",
+      "check_type": "contingency",
+      "source_locator": {
+        "source_id": "pmc_pmc7299433",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='t0004']",
+        "verbatim_quote": "NNV ‡ Medically-significant RSV LRTI ( see footnotes for definition) Day 0 to 90, % (n/N) 2.45 (35/1430) 1.48 (41/2765) 39.4 5.3 to 61.2 † (97.52% CI: -1.0 to 63.7) 4.01 (62/1547) 2.35 (70/2980)",
+        "anchored_numbers": [
+          "2.45",
+          "35",
+          "1430",
+          "1.48",
+          "41",
+          "2765"
+        ]
+      },
+      "params": {
+        "table": [
+          [41, 2724],
+          [35, 1395]
+        ],
+        "reported_row_totals": [2765, 1430],
+        "reported_col_totals": [76, 4119],
+        "reported_percentages": [
+          {"count": 35, "denominator": 1430, "reported_pct": 2.45, "decimals": 2},
+          {"count": 41, "denominator": 2765, "reported_pct": 1.48, "decimals": 2}
+        ],
+        "stated_subject_n": 4195
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "Per-protocol primary endpoint counts through 90 days (35/1430 = 2.45% placebo vs 41/2765 = 1.48% vaccine, total N = 4195) satisfy exact row/column conservation and percentage rounding.",
+      "falsification_checks": {
+        "methods_quote": "validated by an independent adjudication committee of three pediatricians before unblinding. VE estimates were based on the relative risk and its confidence interval (CI) obtained from Poisson regression with robust error variance."
+      }
+    },
+    {
+      "id": "chk_primary_pp_nhst",
+      "check_type": "nhst",
+      "source_locator": {
+        "source_id": "pmc_pmc7299433",
+        "source_kind": "jats_xml",
+        "xpath": ".//abstract",
+        "verbatim_quote": "met per protocol criteria for efficacy (i.e. 97.52% lower bound >30%), vaccine efficacy was 39.4% (97.52% CI: -1.0, 63.7%; p=0.0278) in infants 0-90 days age. Furthermore, there was a 58.8% (95% CI 31.9, 75.0%) lower rate of",
+        "anchored_numbers": [
+          "39.4",
+          "97.52",
+          "63.7",
+          "0.0278"
+        ]
+      },
+      "params": {
+        "test_type": "z",
+        "stat": -2.20,
+        "reported_p": 0.0278,
+        "p_operator": "=",
+        "tails": 2,
+        "p_decimals": 4
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "The log-RR Wald test for PP primary RSV-MS-LRTI 0-90 days (35/1430 vs 41/2765, z = -2.20) yields two-sided p = 0.027807, matching reported p = 0.0278 within rounding tolerance.",
+      "falsification_checks": {
+        "methods_quote": "validated by an independent adjudication committee of three pediatricians before unblinding. VE estimates were based on the relative risk and its confidence interval (CI) obtained from Poisson regression with robust error variance."
+      }
+    },
+    {
+      "id": "chk_table4_primary_rr_ci",
+      "check_type": "table_ratio_and_subgroup",
+      "source_locator": {
+        "source_id": "pmc_pmc7299433",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='t0004']",
+        "verbatim_quote": "NNV ‡ Medically-significant RSV LRTI ( see footnotes for definition) Day 0 to 90, % (n/N) 2.45 (35/1430) 1.48 (41/2765) 39.4 5.3 to 61.2 † (97.52% CI: -1.0 to 63.7) 4.01 (62/1547) 2.35 (70/2980)",
+        "anchored_numbers": [
+          "39.4",
+          "5.3",
+          "61.2"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.606,
+        "ci_low": 0.388,
+        "ci_high": 0.947,
+        "decimals": 3,
+        "ratio_kind": "RR",
+        "asymmetric_method_disclosed": false,
+        "ci_level": 0.95
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "In Table 4, PP primary endpoint VE = 39.4% (95% CI: 5.3% to 61.2%) translates to RR = 0.606 (95% CI: 0.388 to 0.947) with exact log-midpoint RR = 0.6062 (asymmetry z = 0.0014).",
+      "falsification_checks": {
+        "methods_quote": "validated by an independent adjudication committee of three pediatricians before unblinding. VE estimates were based on the relative risk and its confidence interval (CI) obtained from Poisson regression with robust error variance."
+      }
+    },
+    {
+      "id": "chk_registry_nct02624947",
+      "check_type": "registry_diff",
+      "source_locator": {
+        "source_id": "pmc_pmc7299433",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec2.2']",
+        "verbatim_quote": "Study objectives The primary objective was demonstration of vaccine efficacy (VE) of maternal immunization with RSV F-protein vaccine in protecting",
+        "anchored_numbers": []
+      },
+      "params": {
+        "nct_source_id": "ctgov_nct02624947",
+        "paper_claims": {
+          "published_primary_outcomes": [
+            "Infants: Percentages of Participants With Medically Significant RSV LRTI With Either Hypoxemia (SpO2 <95% at Sea Level or <92% at Altitudes >1800 Meters) or Tachypnea"
+          ],
+          "published_timeframe": "Delivery to 90 days (hierarchical to 180 days after delivery)",
+          "analyzed_n": 4195,
+          "disclosed_in_paper": false,
+          "retrospective_registration_checked": true
+        }
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "ClinicalTrials.gov NCT02624947 matches the published primary outcome definition, 180-day maximum follow-up window, 4,636 randomized enrollment (4,195 PP analyzed = 90.5%), and prospective registration (submitted 2015-12-04, 3 days after study start 2015-12).",
+      "falsification_checks": {
+        "methods_quote": "Study objectives The primary objective was demonstration of vaccine efficacy (VE) of maternal immunization with RSV F-protein vaccine in protecting"
+      }
+    }
+  ]
+}

@@ -1,0 +1,576 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "psyc-pmc10545115",
+  "track": "psych-behavior",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "In the Results text, the reported 95% confidence intervals for the mean count of red meat products purchased in the warning label arm (3.2, 95% CI [3.0, 3.5]) and tax arm (3.1, 95% CI [2.8, 3.3]) are wider than and inconsistent with the standard errors implied by the study's ClinicalTrials.gov record (n = 891, SD = 1.8 giving [3.08, 3.32]; n = 874, SD = 1.6 giving [2.99, 3.21]). The warning label upper bound of 3.5 also equals the control mean despite a stated p-value of 0.002. Baseline randomization, trial registration alignment, and secondary calorie regression checks reproduced cleanly.",
+  "work_meta": {
+    "title": "Impact of taxes and warning labels on red meat purchases among US consumers: A randomized controlled trial.",
+    "doi": "10.1371/journal.pmed.1004284",
+    "pmcid": "PMC10545115",
+    "openalex_id": "",
+    "pub_year": 2023,
+    "journal_name": "PLoS medicine",
+    "journal_issn": "1549-1277",
+    "subfield": "Psychology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT04716010"
+    ],
+    "authors": [
+      {
+        "name": "Lindsey Smith Taillie",
+        "orcid": "0000-0002-4555-2525",
+        "position": "first"
+      },
+      {
+        "name": "Maxime Bercholz",
+        "orcid": "0000-0002-3279-6408",
+        "position": "middle"
+      },
+      {
+        "name": "Carmen E Prestemon",
+        "orcid": "0000-0002-5978-8061",
+        "position": "middle"
+      },
+      {
+        "name": "Isabella C A Higgins",
+        "orcid": "0000-0003-0241-2378",
+        "position": "middle"
+      },
+      {
+        "name": "Lindsay M Jaacks",
+        "orcid": "0000-0002-7791-5167",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of North Carolina",
+        "ror": null
+      },
+      {
+        "name": "Stanford University School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NHLBI NIH HHS",
+      "National Heart, Lung, and Blood Institute",
+      "NIDDK NIH HHS",
+      "Wellcome Trust",
+      "NICHD NIH HHS",
+      "National Institute of Child Health and Human Development"
+    ],
+    "editors": [
+      {
+        "name": "Jean Adams",
+        "orcid": null,
+        "role": "academic_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      },
+      {
+        "name": "Richard Turner",
+        "orcid": null,
+        "role": "senior_editor",
+        "source_xpath": "/pmc-articleset/article/sub-article[1]/front-stub/contrib-group/contrib"
+      },
+      {
+        "name": "Katrien Janin",
+        "orcid": null,
+        "role": "senior_editor",
+        "source_xpath": "/pmc-articleset/article/sub-article[2]/front-stub/contrib-group/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_warning_count_ci",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REGRESSION_CI_STAT_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc10545115",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "the shopping basket for the control condition was 3.5 items (95% CI [3.4 items, 3.6 items]), compared to 3.2 items (95% CI [3.0 items, 3.5 items]) in the warning label condition ( p = 0.002) and 3.1 items (95% CI",
+        "xpath": ".//sec[@id='sec020']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "ctgov_nct04716010",
+          "source_kind": "clinicaltrials_json",
+          "verbatim_quote": "\"measurements\": [ { \"groupId\": \"OG000\", \"value\": \"3.5\", \"spread\": \"1.7\" }, { \"groupId\": \"OG001\", \"value\": \"3.2\", \"spread\": \"1.8\" }, { \"groupId\": \"OG002\", \"value\": \"3.1\", \"spread\": \"1.6\" }, { \"groupId\":"
+        },
+        {
+          "source_id": "ctgov_nct04716010",
+          "source_kind": "clinicaltrials_json",
+          "verbatim_quote": "\"Participants\", \"counts\": [ { \"groupId\": \"BG000\", \"value\": \"887\" }, { \"groupId\": \"BG001\", \"value\": \"891\" }, { \"groupId\": \"BG002\", \"value\": \"874\" }, { \"groupId\": \"BG003\", \"value\": \"866\" }, { \"groupId\":"
+        }
+      ],
+      "params": {
+        "beta": 3.2,
+        "se": 0.060302,
+        "ci_low": 3.0,
+        "ci_high": 3.5,
+        "df_resid": 3514,
+        "reported_p": 0.002,
+        "ci_tol": 0.05
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "methods_quote": "assessed differences in the primary outcomes between the 3 intervention conditions. We used Poisson and fractional probit regression models for the count and percent of items in the basket that contained red meat,"
+      },
+      "counterfactual_summary": "With n = 891 and SD = 1.8 (SE = 0.0603), the 95% CI around 3.2 is [3.0818, 3.3182] (width 0.24), whereas the Results text reports an asymmetric interval [3.0, 3.5] (width 0.50)."
+    },
+    {
+      "id": "chk_tax_count_ci",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REGRESSION_CI_STAT_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc10545115",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "compared to 3.2 items (95% CI [3.0 items, 3.5 items]) in the warning label condition ( p = 0.002) and 3.1 items (95% CI [2.8 items, 3.3 items]) in the tax condition ( p < 0.001). The combined led to the smallest",
+        "xpath": ".//sec[@id='sec020']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "ctgov_nct04716010",
+          "source_kind": "clinicaltrials_json",
+          "verbatim_quote": "\"spread\": \"1.7\" }, { \"groupId\": \"OG001\", \"value\": \"3.2\", \"spread\": \"1.8\" }, { \"groupId\": \"OG002\", \"value\": \"3.1\", \"spread\": \"1.6\" }, { \"groupId\": \"OG003\", \"value\": \"2.7\", \"spread\": \"1.6\" } ] } ] } ], \"analyses\":"
+        },
+        {
+          "source_id": "ctgov_nct04716010",
+          "source_kind": "clinicaltrials_json",
+          "verbatim_quote": "\"groupId\": \"BG000\", \"value\": \"887\" }, { \"groupId\": \"BG001\", \"value\": \"891\" }, { \"groupId\": \"BG002\", \"value\": \"874\" }, { \"groupId\": \"BG003\", \"value\": \"866\" }, { \"groupId\": \"BG004\", \"value\": \"3518\" } ] } ],"
+        }
+      ],
+      "params": {
+        "beta": 3.1,
+        "se": 0.054121,
+        "ci_low": 2.8,
+        "ci_high": 3.3,
+        "df_resid": 3514,
+        "ci_tol": 0.05
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "methods_quote": "regression models for the remaining outcomes, with condition as the independent variable. We used robust standard errors in all models except linear regression models where we did not find evidence of heteroskedastic"
+      },
+      "counterfactual_summary": "With n = 874 and SD = 1.6 (SE = 0.0541), the 95% CI around 3.1 is [2.9939, 3.2061] (width 0.21), whereas the Results text reports an asymmetric interval [2.8, 3.3] (width 0.50)."
+    },
+    {
+      "id": "chk_calories_combined_ci",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc10545115",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "red meat items. Compared to the control, the combined condition reduced calories purchased (-311.9 kcals, 95% CI [-589.1 kcals, -34.7 kcals], p = 0.027), while the tax (-10.3 g, 95% CI [-18.1 g, -2.5 g], p = 0.01) and combined (-12.7 g, 95% CI",
+        "xpath": ".//abstract"
+      },
+      "params": {
+        "beta": -311.9,
+        "se": 141.43,
+        "ci_low": -589.1,
+        "ci_high": -34.7,
+        "df_resid": 3514,
+        "reported_p": 0.027,
+        "ci_tol": 0.2
+      },
+      "falsification_checks": {
+        "methods_quote": "regression models for the remaining outcomes, with condition as the independent variable. We used robust standard errors in all models except linear regression models where we did not find evidence of heteroskedastic"
+      },
+      "counterfactual_summary": "The combined-arm calorie difference (-311.9 kcal) and 95% CI [-589.1, -34.7] are algebraically consistent with SE = 141.43 kcal."
+    },
+    {
+      "id": "chk_calories_combined_nhst",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc10545115",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "red meat items. Compared to the control, the combined condition reduced calories purchased (-311.9 kcals, 95% CI [-589.1 kcals, -34.7 kcals], p = 0.027), while the tax (-10.3 g, 95% CI [-18.1 g, -2.5 g], p = 0.01) and combined (-12.7 g, 95% CI",
+        "xpath": ".//abstract"
+      },
+      "params": {
+        "test_type": "t",
+        "stat": -2.2053,
+        "reported_p": 0.027,
+        "p_operator": "=",
+        "df1": 3514,
+        "p_decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "regression models for the remaining outcomes, with condition as the independent variable. We used robust standard errors in all models except linear regression models where we did not find evidence of heteroskedastic"
+      },
+      "counterfactual_summary": "The implied t-statistic (-2.2053, df = 3514) yields two-sided p = 0.0275, matching p = 0.027."
+    },
+    {
+      "id": "chk_registry_nct04716010",
+      "check_type": "registry_diff",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc10545115",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "and household income. Statistical analysis Analyses, hypotheses, and data sharing plan were preregistered on www.clinicaltrials.gov ( NCT04716010 ) ( S1 Statistical Analysis Plan and S1 Study Protocol",
+        "xpath": ".//sec[@id='sec008']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "ctgov_nct04716010",
+          "source_kind": "clinicaltrials_json",
+          "verbatim_quote": "\"primaryPurpose\": \"PREVENTION\", \"maskingInfo\": { \"masking\": \"NONE\" } }, \"enrollmentInfo\": { \"count\": 4160, \"type\": \"ACTUAL\" } }, \"armsInterventionsModule\": { \"armGroups\": [ { \"label\": \"Control\", \"type\":"
+        },
+        {
+          "source_id": "ctgov_nct04716010",
+          "source_kind": "clinicaltrials_json",
+          "verbatim_quote": "\"Combined Warning Labels and Tax\" ] } ] }, \"outcomesModule\": { \"primaryOutcomes\": [ { \"measure\": \"Count of Products That Contain Red Meat\", \"description\": \"The number of products in a participant's shopping basket that contain red"
+        }
+      ],
+      "params": {
+        "nct_source_id": "ctgov_nct04716010",
+        "paper_claims": {
+          "nct_id": "NCT04716010",
+          "published_primary_outcomes": [
+            "Count of products that contained red meat",
+            "Percent of products in the shopping basket that contained red meat"
+          ],
+          "analyzed_n": 3518,
+          "disclosed_in_paper": true,
+          "retrospective_registration_checked": true
+        },
+        "paper_received_date": "2023-04-03"
+      },
+      "falsification_checks": {
+        "methods_quote": "and household income. Statistical analysis Analyses, hypotheses, and data sharing plan were preregistered on www.clinicaltrials.gov ( NCT04716010 ) ( S1 Statistical Analysis Plan and S1 Study Protocol"
+      },
+      "counterfactual_summary": "NCT04716010 was submitted 2021-01-14 (277 days before study start), registered both co-primary outcomes verbatim, and recorded 4,160 randomized vs 3,518 analyzed participants (ratio 0.8457)."
+    },
+    {
+      "id": "chk_table1_gender_contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc10545115",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "3,518) n (%) n (%) n (%) n (%) n (%) Gender Woman 539 (60.8) 538 (60.4) 530 (60.6) 519 (59.9) 2,126 (60.4) Man 343 (38.7) 348 (39.1) 342 (39.1) 344 (39.7) 1,377 (39.1) Nonbinary or self-described 5",
+        "xpath": ".//table-wrap[@id='pmed.1004284.t001']"
+      },
+      "params": {
+        "table": [
+          [
+            539,
+            538,
+            530,
+            519
+          ],
+          [
+            343,
+            348,
+            342,
+            344
+          ],
+          [
+            5,
+            5,
+            2,
+            3
+          ]
+        ],
+        "reported_row_totals": [
+          2126,
+          1377,
+          15
+        ],
+        "reported_col_totals": [
+          887,
+          891,
+          874,
+          866
+        ],
+        "stated_subject_n": 3518
+      },
+      "falsification_checks": {
+        "methods_quote": "and household income. Statistical analysis Analyses, hypotheses, and data sharing plan were preregistered on www.clinicaltrials.gov ( NCT04716010 ) ( S1 Statistical Analysis Plan and S1 Study Protocol"
+      },
+      "counterfactual_summary": "Table 1 gender counts sum exactly to reported row totals (2,126; 1,377; 15) and arm sizes (887; 891; 874; 866; total 3,518)."
+    },
+    {
+      "id": "chk_table1_baseline_carlisle",
+      "check_type": "baseline_carlisle",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc10545115",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "10.1371/journal.pmed.1004284.t001 Table 1 Sociodemographic characteristics by condition ( n = 3,518). Control ( n = 887) Warning Label ( n = 891) Tax ( n = 874) Warning Label + Tax ( n = 866) All ( n = 3,518) n",
+        "xpath": ".//table-wrap[@id='pmed.1004284.t001']"
+      },
+      "params": {
+        "variables": [
+          {
+            "name": "Gender",
+            "type": "categorical",
+            "table": [
+              [
+                539,
+                538,
+                530,
+                519
+              ],
+              [
+                343,
+                348,
+                342,
+                344
+              ],
+              [
+                5,
+                5,
+                2,
+                3
+              ]
+            ]
+          },
+          {
+            "name": "Age",
+            "type": "categorical",
+            "table": [
+              [
+                304,
+                305,
+                278,
+                335
+              ],
+              [
+                302,
+                283,
+                283,
+                273
+              ],
+              [
+                281,
+                303,
+                313,
+                258
+              ]
+            ]
+          },
+          {
+            "name": "Education",
+            "type": "categorical",
+            "table": [
+              [
+                292,
+                311,
+                291,
+                294
+              ],
+              [
+                191,
+                197,
+                214,
+                204
+              ],
+              [
+                269,
+                250,
+                250,
+                255
+              ],
+              [
+                127,
+                127,
+                111,
+                106
+              ]
+            ]
+          },
+          {
+            "name": "Income",
+            "type": "categorical",
+            "table": [
+              [
+                244,
+                294,
+                271,
+                255
+              ],
+              [
+                321,
+                319,
+                316,
+                333
+              ],
+              [
+                313,
+                272,
+                278,
+                271
+              ]
+            ]
+          },
+          {
+            "name": "Race_ethnicity",
+            "type": "categorical",
+            "table": [
+              [
+                83,
+                94,
+                85,
+                94
+              ],
+              [
+                643,
+                654,
+                634,
+                621
+              ],
+              [
+                80,
+                87,
+                76,
+                89
+              ],
+              [
+                33,
+                29,
+                38,
+                31
+              ],
+              [
+                40,
+                22,
+                33,
+                24
+              ]
+            ]
+          },
+          {
+            "name": "Red_meat_freq",
+            "type": "categorical",
+            "table": [
+              [
+                141,
+                130,
+                125,
+                129
+              ],
+              [
+                447,
+                430,
+                416,
+                403
+              ],
+              [
+                187,
+                204,
+                217,
+                192
+              ],
+              [
+                112,
+                127,
+                116,
+                142
+              ]
+            ]
+          },
+          {
+            "name": "Political",
+            "type": "categorical",
+            "table": [
+              [
+                272,
+                238,
+                244,
+                254
+              ],
+              [
+                339,
+                355,
+                326,
+                324
+              ],
+              [
+                268,
+                293,
+                294,
+                280
+              ]
+            ]
+          },
+          {
+            "name": "Health_interest",
+            "type": "categorical",
+            "table": [
+              [
+                93,
+                104,
+                95,
+                93
+              ],
+              [
+                233,
+                231,
+                252,
+                231
+              ],
+              [
+                432,
+                447,
+                409,
+                444
+              ],
+              [
+                121,
+                104,
+                110,
+                91
+              ]
+            ]
+          },
+          {
+            "name": "Sustain_interest",
+            "type": "categorical",
+            "table": [
+              [
+                69,
+                70,
+                72,
+                68
+              ],
+              [
+                176,
+                152,
+                164,
+                151
+              ],
+              [
+                362,
+                382,
+                385,
+                396
+              ],
+              [
+                271,
+                282,
+                245,
+                244
+              ]
+            ]
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "and household income. Statistical analysis Analyses, hypotheses, and data sharing plan were preregistered on www.clinicaltrials.gov ( NCT04716010 ) ( S1 Statistical Analysis Plan and S1 Study Protocol"
+      },
+      "counterfactual_summary": "Carlisle-Stouffer aggregation across 9 Table 1 baseline variables yields p = 0.7813 (correlation-adjusted p = 0.9012; Fisher p = 0.4455), showing no randomization anomaly."
+    }
+  ]
+}

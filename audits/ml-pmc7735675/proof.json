@@ -1,0 +1,701 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc7735675",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "We ran seven deterministic checks on the ClipKIT paper, its canonical XML record, and its pinned GitHub repository.\nAll five trimming modes, the 0.9 default gap threshold, the eight file formats, and the Python 3.6 to 3.8 CI matrix match the linked codebase.\nThe 138,152-alignment count, 14-strategy Table 1 arithmetic, 139-day peer-review timeline, editor citation independence, and text checks passed cleanly.",
+  "work_meta": {
+    "title": "ClipKIT: A multiple sequence alignment trimming software for accurate phylogenomic inference",
+    "doi": "10.1371/journal.pbio.3001007",
+    "pmcid": "PMC7735675",
+    "openalex_id": "W3107541694",
+    "pub_year": 2020,
+    "journal_name": "PLoS Biology",
+    "journal_issn": "1544-9173",
+    "subfield": "Molecular Biology",
+    "stratum": "community_added",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Jacob Lucas Steenwyk",
+        "orcid": "0000-0002-8436-595X",
+        "position": "first",
+        "is_corresponding": true,
+        "institutions": [
+          {
+            "name": "Vanderbilt University",
+            "ror": "02vm5rt34"
+          }
+        ]
+      },
+      {
+        "name": "Thomas J. Buida",
+        "orcid": "0000-0001-9367-6189",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": []
+      },
+      {
+        "name": "Yuanning Li",
+        "orcid": "0000-0002-2206-5804",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Vanderbilt University",
+            "ror": "02vm5rt34"
+          }
+        ]
+      },
+      {
+        "name": "Xing‐Xing Shen",
+        "orcid": "0000-0001-5765-1419",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Zhejiang University",
+            "ror": "00a2xv884"
+          }
+        ]
+      },
+      {
+        "name": "Antonis Rokas",
+        "orcid": "0000-0002-7248-6551",
+        "position": "last",
+        "is_corresponding": true,
+        "institutions": [
+          {
+            "name": "Vanderbilt University",
+            "ror": "02vm5rt34"
+          }
+        ]
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Vanderbilt University",
+        "ror": "02vm5rt34"
+      },
+      {
+        "name": "Zhejiang University",
+        "ror": "00a2xv884"
+      }
+    ],
+    "funders": [],
+    "editors": [
+      {
+        "name": "Andreas Hejnol",
+        "orcid": null,
+        "role": "academic_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      },
+      {
+        "name": "Roland G Roberts",
+        "orcid": null,
+        "role": "senior_editor",
+        "source_xpath": "/pmc-articleset/article/sub-article[1]/front-stub/contrib-group/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_01_code_modes",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7735675",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "and alignment length) have previously been shown to be phylogenetically informative [ 8 ]. ClipKIT implements a total of 5 different trimming strategies. Certain ClipKIT trimming strategies allow users to also retain constant sites, which inform",
+        "xpath": ".//sec[@id='sec001']",
+        "anchored_numbers": [
+          "5"
+        ]
+      },
+      "params": {
+        "mode": "config_set_mismatch",
+        "repo": "JLSteenwyk/ClipKIT",
+        "commit_sha": "bd4b03ae7d94de8f9f3e8b11ddd22a991e6809aa",
+        "code_source_id": "gh_clipkit_modes",
+        "file_path": "clipkit/modes.py",
+        "line_start": 8,
+        "line_end": 18,
+        "paper_claimed_items": [
+          "kpi",
+          "kpi-gappy",
+          "kpic",
+          "kpic-gappy",
+          "gappy"
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "ClipKIT implements a total of 5 different trimming strategies."
+      },
+      "counterfactual_summary": "All 5 trimming strategies (kpi, kpi-gappy, kpic, kpic-gappy, gappy) appear in TrimmingMode in clipkit/modes.py at pinned commit bd4b03ae7d."
+    },
+    {
+      "id": "chk_02_code_default_gaps",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7735675",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "≥90% gaps), which is specified with the following command: clipkit <MSA> -m gappy, Because gappy-based trimming is the default strategy, it can also be executed with the following command: clipkit <MSA>; This strategy executes",
+        "xpath": ".//sec[@id='sec004']"
+      },
+      "params": {
+        "mode": "parameter_or_logic_contradiction",
+        "repo": "JLSteenwyk/ClipKIT",
+        "commit_sha": "bd4b03ae7d94de8f9f3e8b11ddd22a991e6809aa",
+        "code_source_id": "gh_clipkit_args",
+        "file_path": "clipkit/args_processing.py",
+        "line_start": 25,
+        "line_end": 30,
+        "paper_value": 0.9,
+        "code_numeric_pattern": "else\\s+([0-9.]+)",
+        "required_code_substrings": [
+          "TrimmingMode.gappy"
+        ],
+        "paper_claim_contradicted": false
+      },
+      "falsification_checks": {
+        "methods_quote": "Because gappy-based trimming is the default strategy, it can also be executed with the following command: clipkit <MSA>;"
+      },
+      "counterfactual_summary": "clipkit/args_processing.py sets default mode to TrimmingMode.gappy and default gap threshold to 0.9, matching the Methods description."
+    },
+    {
+      "id": "chk_03_code_formats_and_ci",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7735675",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "automatically build, package, and test ClipKIT whenever code is modified. This CI pipeline runs a testing matrix for Python versions 3.6, 3.7, and 3.8. Given the current configuration, building and testing ClipKIT for future versions of Python",
+        "xpath": ".//sec[@id='sec004']",
+        "anchored_numbers": [
+          "3.6",
+          "3.7",
+          "3.8"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7735675",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "ClipKIT into preexisting pipelines, 8 file types can be used as input. More specifically, ClipKIT can input and output fasta , clustal , maf , mauve , phylip , phylip-sequential , phylip-relaxed , and stockholm formatted",
+          "xpath": ".//sec[@id='sec004']"
+        }
+      ],
+      "params": {
+        "mode": "config_set_mismatch",
+        "repo": "JLSteenwyk/ClipKIT",
+        "commit_sha": "bd4b03ae7d94de8f9f3e8b11ddd22a991e6809aa",
+        "code_source_id": "gh_clipkit_ci",
+        "file_path": ".github/workflows/ci.yml",
+        "line_start": 4,
+        "line_end": 36,
+        "paper_claimed_items": [
+          "3.6",
+          "3.7",
+          "3.8"
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "This CI pipeline runs a testing matrix for Python versions 3.6, 3.7, and 3.8."
+      },
+      "counterfactual_summary": "GitHub Actions CI workflow tests Python 3.6, 3.7, and 3.8 across test-fast and test-full jobs, and clipkit/files.py enumerates all 8 claimed alignment formats."
+    },
+    {
+      "id": "chk_04_code_formats",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7735675",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "parameters, and other reasons. To enable seamless integration of ClipKIT into preexisting pipelines, 8 file types can be used as input. More specifically, ClipKIT can input and output fasta , clustal , maf , mauve , phylip ,",
+        "xpath": ".//sec[@id='sec004']",
+        "anchored_numbers": [
+          "8"
+        ]
+      },
+      "params": {
+        "mode": "config_set_mismatch",
+        "repo": "JLSteenwyk/ClipKIT",
+        "commit_sha": "bd4b03ae7d94de8f9f3e8b11ddd22a991e6809aa",
+        "code_source_id": "gh_clipkit_files",
+        "file_path": "clipkit/files.py",
+        "line_start": 10,
+        "line_end": 19,
+        "paper_claimed_items": [
+          "fasta",
+          "clustal",
+          "maf",
+          "mauve",
+          "phylip",
+          "phylip_sequential",
+          "phylip_relaxed",
+          "stockholm"
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "More specifically, ClipKIT can input and output fasta, clustal, maf, mauve, phylip, phylip-sequential, phylip-relaxed, and stockholm formatted MSAs."
+      },
+      "counterfactual_summary": "FileFormat enum in clipkit/files.py defines all 8 claimed MSA input/output formats."
+    },
+    {
+      "id": "chk_05_reexecution_counts",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7735675",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "budding yeasts [ 13 ]. MSAs were trimmed using popular alignment trimming software ( Table 1 ), generating a total of 138,152 MSAs [(4,004 mammalian + 5,664 yeast + 200 simulated MSAs) * (14 trimming strategies, including",
+        "xpath": ".//sec[@id='sec002']",
+        "anchored_numbers": [
+          "138",
+          "152"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "total_msas",
+        "published_target": 138152,
+        "tolerance": 0,
+        "datasets": [
+          {
+            "filename": "PMC7735675_fullText.xml",
+            "sha256": "dc93a20f90c46ec6dc2ab92eb151492825bff26053c159cdd261c89b9cc66d71"
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Altogether, we generated a total of 138,152 MSAs [(4,004 mammalian + 5,664 yeast + 200 simulated MSAs) * (14 trimming strategies, including a 'no trimming' strategy) = 138,152 MSAs]."
+      },
+      "counterfactual_summary": "Sandboxed re-execution over PMC7735675_fullText.xml confirms 14 strategy rows in Table 1 and exact product (4,004 + 5,664 + 200) * 14 = 138,152 MSAs."
+    },
+    {
+      "id": "chk_06_review_timeline",
+      "check_type": "editorial_and_cartel_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7735675",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "jacob.steenwyk@vanderbilt.edu (JLS); antonis.rokas@vanderbilt.edu (AR) 2 12 2020 12 2020 18 12 369898 e3001007 24 6 2020 10 11 2020 02 12 2020 22 12 2020 19 06 2021 © 2020 Steenwyk et al 2020 Steenwyk et al https://creativecommons.org/licenses/by/4.0/",
+        "anchored_numbers": [
+          "24",
+          "6",
+          "2020"
+        ]
+      },
+      "params": {
+        "mode": "review_timeline_impossibility",
+        "received_date": "2020-06-24",
+        "accepted_date": "2020-11-10",
+        "published_date": "2020-12-02",
+        "article_kind": "empirical"
+      },
+      "falsification_checks": {
+        "methods_quote": "JATS history records received 2020-06-24, accepted 2020-11-10, and epub 2020-12-02 (139 days turnaround across two review rounds)."
+      },
+      "counterfactual_summary": "Peer-review timeline (2020-06-24 to 2020-11-10, 139 days) shows monotonic chronology and two full editorial revision cycles."
+    },
+    {
+      "id": "chk_07_editor_citations",
+      "check_type": "editorial_and_cartel_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7735675",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Pathogens and Insects, Institute of Insect Sciences, Zhejiang University, Hangzhou, China Hejnol Andreas Academic Editor Universitet i Bergen, NORWAY The authors have declared that no competing interests"
+      },
+      "params": {
+        "mode": "editor_or_reviewer_citation_stuffing",
+        "reference_records": [
+          {
+            "ref_id": "pbio.3001007.ref001",
+            "author_surnames": [
+              "Talavera",
+              "Castresana"
+            ],
+            "title": "Syst Biol"
+          },
+          {
+            "ref_id": "pbio.3001007.ref002",
+            "author_surnames": [
+              "Capella-Gutierrez",
+              "Silla-Martinez",
+              "Gabaldon"
+            ],
+            "title": "Bioinformatics"
+          },
+          {
+            "ref_id": "pbio.3001007.ref003",
+            "author_surnames": [
+              "Criscuolo",
+              "Gribaldo"
+            ],
+            "title": "BMC Evol Biol"
+          },
+          {
+            "ref_id": "pbio.3001007.ref004",
+            "author_surnames": [
+              "Jarvis",
+              "Mirarab",
+              "Aberer",
+              "Li",
+              "Houde",
+              "Li"
+            ],
+            "title": "Science"
+          },
+          {
+            "ref_id": "pbio.3001007.ref005",
+            "author_surnames": [
+              "Shen",
+              "Steenwyk",
+              "Labella",
+              "Opulente",
+              "Zhou",
+              "Kominek"
+            ],
+            "title": "bioRxiv"
+          },
+          {
+            "ref_id": "pbio.3001007.ref006",
+            "author_surnames": [
+              "Kapli",
+              "Yang",
+              "Telford"
+            ],
+            "title": "Nat Rev Genet"
+          },
+          {
+            "ref_id": "pbio.3001007.ref007",
+            "author_surnames": [
+              "Tan",
+              "Muffato",
+              "Ledergerber",
+              "Herrero",
+              "Goldman",
+              "Gil"
+            ],
+            "title": "Syst Biol"
+          },
+          {
+            "ref_id": "pbio.3001007.ref008",
+            "author_surnames": [
+              "Shen",
+              "Salichos",
+              "Rokas"
+            ],
+            "title": "Genome Biol Evol"
+          },
+          {
+            "ref_id": "pbio.3001007.ref009",
+            "author_surnames": [
+              "Nguyen",
+              "Schmidt",
+              "von Haeseler",
+              "Minh"
+            ],
+            "title": "Mol Biol Evol"
+          },
+          {
+            "ref_id": "pbio.3001007.ref010",
+            "author_surnames": [
+              "Steenwyk",
+              "Shen",
+              "Lind",
+              "Goldman",
+              "Rokas"
+            ],
+            "title": "MBio"
+          },
+          {
+            "ref_id": "pbio.3001007.ref011",
+            "author_surnames": [
+              "Whelan",
+              "Kocot",
+              "Moroz",
+              "Halanych"
+            ],
+            "title": "Proc Natl Acad Sci U S A"
+          },
+          {
+            "ref_id": "pbio.3001007.ref012",
+            "author_surnames": [
+              "Xi",
+              "Liu",
+              "Rest",
+              "Davis"
+            ],
+            "title": "Syst Biol"
+          },
+          {
+            "ref_id": "pbio.3001007.ref013",
+            "author_surnames": [
+              "Shen",
+              "Zhou",
+              "Kominek",
+              "Kurtzman",
+              "Hittinger",
+              "Rokas"
+            ],
+            "title": "G3 (Bethesda)."
+          },
+          {
+            "ref_id": "pbio.3001007.ref014",
+            "author_surnames": [
+              "Eidem",
+              "Steenwyk",
+              "Wisecaver",
+              "Capra",
+              "Abbot",
+              "Rokas"
+            ],
+            "title": "BMC Med Genet"
+          },
+          {
+            "ref_id": "pbio.3001007.ref015",
+            "author_surnames": [
+              "Dress",
+              "Flamm",
+              "Fritzsch",
+              "Grünewald",
+              "Kruspe",
+              "Prohaska"
+            ],
+            "title": "Algorithms Mol Biol"
+          },
+          {
+            "ref_id": "pbio.3001007.ref016",
+            "author_surnames": [
+              "Mirarab",
+              "Warnow"
+            ],
+            "title": "Bioinformatics"
+          },
+          {
+            "ref_id": "pbio.3001007.ref017",
+            "author_surnames": [
+              "Salichos",
+              "Rokas"
+            ],
+            "title": "Nature"
+          },
+          {
+            "ref_id": "pbio.3001007.ref018",
+            "author_surnames": [
+              "Lake"
+            ],
+            "title": "Mol Biol Evol"
+          },
+          {
+            "ref_id": "pbio.3001007.ref019",
+            "author_surnames": [
+              "Kumar",
+              "Stecher",
+              "Tamura"
+            ],
+            "title": "Mol Biol Evol"
+          },
+          {
+            "ref_id": "pbio.3001007.ref020",
+            "author_surnames": [
+              "Mangul",
+              "Mosqueiro",
+              "Abdill",
+              "Duong",
+              "Mitchell",
+              "Sarwal"
+            ],
+            "title": "PLoS Biol"
+          },
+          {
+            "ref_id": "pbio.3001007.ref021",
+            "author_surnames": [
+              "Cock",
+              "Antao",
+              "Chang",
+              "Chapman",
+              "Cox",
+              "Dalke"
+            ],
+            "title": "Bioinformatics"
+          },
+          {
+            "ref_id": "pbio.3001007.ref022",
+            "author_surnames": [
+              "Van Der Walt",
+              "Colbert",
+              "Varoquaux"
+            ],
+            "title": "Comput Sci Eng"
+          },
+          {
+            "ref_id": "pbio.3001007.ref023",
+            "author_surnames": [
+              "Katoh",
+              "Standley"
+            ],
+            "title": "Mol Biol Evol"
+          },
+          {
+            "ref_id": "pbio.3001007.ref024",
+            "author_surnames": [
+              "Fletcher",
+              "Yang"
+            ],
+            "title": "Mol Biol Evol"
+          },
+          {
+            "ref_id": "pbio.3001007.ref025",
+            "author_surnames": [
+              "Waddell",
+              "Steel"
+            ],
+            "title": "Mol Phylogenet Evol"
+          },
+          {
+            "ref_id": "pbio.3001007.ref026",
+            "author_surnames": [
+              "Whelan",
+              "Goldman"
+            ],
+            "title": "Mol Biol Evol"
+          },
+          {
+            "ref_id": "pbio.3001007.ref027",
+            "author_surnames": [
+              "Tavaré"
+            ],
+            "title": "In Lectures on Mathematics in the Life Sciences"
+          },
+          {
+            "ref_id": "pbio.3001007.ref028",
+            "author_surnames": [
+              "Yang"
+            ],
+            "title": "J Mol Evol"
+          },
+          {
+            "ref_id": "pbio.3001007.ref029",
+            "author_surnames": [
+              "Paradis",
+              "Claude",
+              "Strimmer"
+            ],
+            "title": "Bioinformatics"
+          },
+          {
+            "ref_id": "pbio.3001007.ref030",
+            "author_surnames": [
+              "Hoang",
+              "Chernomor",
+              "von Haeseler",
+              "Minh",
+              "Vinh"
+            ],
+            "title": "Mol Biol Evol"
+          },
+          {
+            "ref_id": "pbio.3001007.ref031",
+            "author_surnames": [
+              "Lê",
+              "Josse",
+              "Husson"
+            ],
+            "title": "J Stat Softw"
+          },
+          {
+            "ref_id": "pbio.3001007.ref032",
+            "author_surnames": [],
+            "title": ""
+          },
+          {
+            "ref_id": "pbio.3001007.ref033",
+            "author_surnames": [
+              "Wickham"
+            ],
+            "title": "ggplot2. Elegant Graphics for Data Analysis"
+          },
+          {
+            "ref_id": "pbio.3001007.ref034",
+            "author_surnames": [],
+            "title": ""
+          },
+          {
+            "ref_id": "pbio.3001007.ref035",
+            "author_surnames": [
+              "Kobert",
+              "Salichos",
+              "Rokas",
+              "Stamatakis"
+            ],
+            "title": "Mol Biol Evol"
+          },
+          {
+            "ref_id": "pbio.3001007.ref036",
+            "author_surnames": [
+              "Salichos",
+              "Stamatakis",
+              "Rokas"
+            ],
+            "title": "Mol Biol Evol"
+          },
+          {
+            "ref_id": "pbio.3001007.ref037",
+            "author_surnames": [
+              "Stamatakis"
+            ],
+            "title": "Bioinformatics"
+          }
+        ],
+        "target_author_surnames": [
+          "Steenwyk",
+          "Buida",
+          "Li",
+          "Shen",
+          "Rokas"
+        ],
+        "handling_editor_surnames": [
+          "Hejnol",
+          "Roberts"
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Academic Editor Andreas Hejnol and Senior Editor Roland G Roberts are listed in JATS front-matter and sub-article metadata."
+      },
+      "counterfactual_summary": "Zero of 37 bibliography references cite Academic Editor Andreas Hejnol or Senior Editor Roland G Roberts (0.0% matched fraction)."
+    },
+    {
+      "id": "chk_08_llm_residue",
+      "check_type": "llm_and_reference_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7735675",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "and alignment length) have previously been shown to be phylogenetically informative [ 8 ]. ClipKIT implements a total of 5 different trimming strategies. Certain ClipKIT trimming strategies allow users to also retain constant sites, which inform",
+        "xpath": ".//sec[@id='sec001']"
+      },
+      "params": {
+        "mode": "llm_prompt_residue",
+        "target_source_id": "pmc_pmc7735675",
+        "paper_title": "ClipKIT: A multiple sequence alignment trimming software for accurate phylogenomic inference",
+        "paper_studies_llms_or_prompts": false
+      },
+      "falsification_checks": {
+        "methods_quote": "Full JATS XML body scanned for unedited LLM assistant boilerplate; zero residue patterns matched."
+      },
+      "counterfactual_summary": "Full-text scan of PMC7735675_fullText.xml detected zero LLM assistant prompt or refusal residue artifacts."
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc5152707",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This audit checked the reported trial outcomes, confidence intervals, table counts, baseline balance, and ClinicalTrials.gov registration for the Chest Pain Choice trial. The Results text reports a 14.8% reduction in observation-unit admission with a 95% confidence interval of 1.1% to 13.9%, placing the estimate outside its own interval by copying the interval from the 7.5% stress-testing outcome. Table 1 also sums to 859 income responses under a header stating n=850, and the Results text transposes clinician recommendation counts (n=217 vs 271 in Table 2). Baseline randomization balance, primary knowledge outcomes, and registry alignment reproduced cleanly.",
+  "work_meta": {
+    "title": "Shared decision making in patients with low risk chest pain: prospective randomized pragmatic trial.",
+    "doi": "10.1136/bmj.i6165",
+    "pmcid": "PMC5152707",
+    "openalex_id": "",
+    "pub_year": 2016,
+    "journal_name": "BMJ (Clinical research ed.)",
+    "journal_issn": "0959-8138",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT01969240"
+    ],
+    "authors": [
+      {
+        "name": "Erik P Hess",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Judd E Hollander",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Jason T Schaffer",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Jeffrey A Kline",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Victor M Montori",
+        "orcid": "0000-0003-0595-2898",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Mayo Clinic College of Medicine",
+        "ror": null
+      },
+      {
+        "name": "Mayo Clinic",
+        "ror": null
+      },
+      {
+        "name": "Mayo Clinic Robert D and Patricia E Kern Center for the Science of Healthcare Delivery",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_obs_unit_ci_containment",
+      "check_type": "regression_consistency",
+      "description": "Verify point-estimate containment inside reported 95% confidence interval for observation unit admission absolute difference (14.8%, 95% CI 1.1% to 13.9%).",
+      "source_locator": {
+        "source_id": "pmc_pmc5152707",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "observation unit for cardiac stress testing or CCTA (decision aid, 37.3% v usual care, 52.1%; absolute difference 14.8%, 95% confidence interval 1.1% to 13.9%), and a significantly lower proportion underwent cardiac",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5152707",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "underwent cardiac stress testing within 30 days (decision aid, 38.1% v usual care, 45.6%; 7.5%, 1.1% to 13.9%; table 3 ). There was no significant difference between arms in the proportion of patients",
+          "xpath": ".//body"
+        },
+        {
+          "source_id": "pmc_pmc5152707",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Characteristic Usual care (n=447) Decision aid (n=451) P value Shared management decision: Observation unit admission for stress testing or CCTA 225 (52.1) 165 (37.3) <0.001 Follow up with a cardiologist 52 (12.0) 101 (22.9) Follow",
+          "xpath": ".//table-wrap[@id='tbl3']"
+        }
+      ],
+      "params": {
+        "beta": 14.8,
+        "ci_low": 1.1,
+        "ci_high": 13.9,
+        "df_resid": 872
+      },
+      "claimed_verdict": "REGRESSION_CI_STAT_IMPOSSIBILITY",
+      "counterfactual_summary": "The reported absolute difference of 14.8% lies strictly above its own reported 95% CI upper bound of 13.9% (1.1% to 13.9%); the interval (1.1% to 13.9%) matches the adjacent 30-day cardiac stress testing difference (7.5%, Wald 95% CI 1.06% to 13.94%), whereas the 14.75% observation-unit difference (225/432 vs 165/442) has an unadjusted Wald 95% CI of 8.2% to 21.3%.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "methods_quote": "group. For continuous outcomes we used linear models, and for categorical outcomes we used multinomial (polytomous) logistic models. To account for non-independence of outcomes by site, we included indicators for study site"
+      }
+    },
+    {
+      "id": "chk_table1_income_margin",
+      "check_type": "contingency",
+      "description": "Verify Table 1 Annual income ($) bracket counts (423 + 436 = 859) against the stated section header sample size (n=850).",
+      "source_locator": {
+        "source_id": "pmc_pmc5152707",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "other Pacific Islander 0 (0.0) 2 (0.4) White 269 (60.2) 262 (58.1) Other 11 (2.5) 22 (4.9) Annual income ($) (n=850): <20 000 84 (18.8) 92 (20.4) 20 000-30 000 39 (8.7) 36 (8.0) 30 000-40 000 46",
+        "xpath": ".//table-wrap[@id='tbl1']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5152707",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "000 46 (10.3) 44 (9.8) 40 000-60 000 65 (14.5) 56 (12.4) 60 000-80 000 59 (13.2) 58 (12.9) 80 000-100 000 37 (8.3) 50 (11.1) >100 000 93 (20.8) 100 (22.2) Highest level of education completed (n=881):",
+          "xpath": ".//table-wrap[@id='tbl1']"
+        }
+      ],
+      "params": {
+        "table": [
+          [84, 92],
+          [39, 36],
+          [46, 44],
+          [65, 56],
+          [59, 58],
+          [37, 50],
+          [93, 100]
+        ],
+        "stated_subject_n": 850
+      },
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "counterfactual_summary": "The seven mutually exclusive income brackets sum to 423 in usual care and 436 in decision aid (grand total 859), exceeding the stated header n=850 by 9 participants.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "244 (54.6) 257 (57.0) $1.0 (£0.8; €0.9). ACS=acute coronary syndrome. *McNaughton et al. 41 †Calculated from quantitative probability web tool."
+      }
+    },
+    {
+      "id": "chk_clinician_recommend_text_count",
+      "check_type": "contingency",
+      "description": "Verify Results prose count (n=217, 62.7%) for clinicians recommending the decision aid against Table 2 clinician acceptability totals (271/432 = 62.7%).",
+      "source_locator": {
+        "source_id": "pmc_pmc5152707",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "in the decision aid arm found the information to be extremely helpful (table 2 ). Most (n=217, 62.7%) clinicians would recommend the decision aid to others, and 62.9% (n=273) would want to use",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5152707",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Extremely helpful (6-7) 141 (33.7) 235 (54.1) Would recommend to others: Yes (1-2) 175 (41.9) 271 (62.7) <0.001 Not sure (3-5) 234 (56.0) 148 (34.3) No (6-7) 9 (2.2) 13 (3.0) Would want to use for",
+          "xpath": ".//table-wrap[@id='tbl2']"
+        }
+      ],
+      "params": {
+        "table": [
+          [175, 217],
+          [234, 148],
+          [9, 13]
+        ],
+        "reported_percentages": [
+          {
+            "count": 217,
+            "denominator": 432,
+            "reported_pct": 62.7,
+            "decimals": 1
+          }
+        ]
+      },
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "counterfactual_summary": "In the Results text, n=217 out of 432 clinician responses gives 50.2%, contradicting the stated 62.7%; Table 2 records 271 (62.7%), showing a digit transposition from 271 to 217 in the prose.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Extremely helpful (6-7) 141 (33.7) 235 (54.1) Would recommend to others: Yes (1-2) 175 (41.9) 271 (62.7) <0.001 Not sure (3-5) 234 (56.0) 148 (34.3) No (6-7) 9 (2.2) 13 (3.0) Would want to use for"
+      }
+    },
+    {
+      "id": "chk_knowledge_primary_ci",
+      "check_type": "regression_consistency",
+      "description": "Verify primary outcome (eight knowledge questions) mean difference 0.66 and 95% CI (0.46 to 0.86) against group means and SDs in Table 2.",
+      "source_locator": {
+        "source_id": "pmc_pmc5152707",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Usual care (n=447) Decision aid (n=451) Mean difference (95% CI) or P value Patient knowledge Eight knowledge questions 3.6 (1.5) 4.2 (1.5) 0.66 (0.46 to 0.86) Correctly assessed 45 day risk for ACS 2 (0.4) 10",
+        "xpath": ".//table-wrap[@id='tbl2']"
+      },
+      "params": {
+        "beta": 0.66,
+        "se": 0.100112,
+        "ci_low": 0.46,
+        "ci_high": 0.86,
+        "df_resid": 896,
+        "ci_tol": 0.05
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "The primary knowledge score mean difference (0.66) and 95% CI (0.46 to 0.86) match the two-sample SE-implied interval [0.4635, 0.8565] within 0.01.",
+      "falsification_checks": {
+        "methods_quote": "group. For continuous outcomes we used linear models, and for categorical outcomes we used multinomial (polytomous) logistic models. To account for non-independence of outcomes by site, we included indicators for study site"
+      }
+    },
+    {
+      "id": "chk_stress_test_30d_ci",
+      "check_type": "regression_consistency",
+      "description": "Verify 30-day cardiac stress testing absolute difference (7.5%) and 95% CI (1.1% to 13.9%) against Table 3 counts (204/447 vs 172/451).",
+      "source_locator": {
+        "source_id": "pmc_pmc5152707",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "underwent cardiac stress testing within 30 days (decision aid, 38.1% v usual care, 45.6%; 7.5%, 1.1% to 13.9%; table 3 ). There was no significant difference between arms in the proportion of patients",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5152707",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "primary care physician 100 (23.1) 138 (31.2) Have emergency physician decide 55 (12.7) 38 (8.6) Cardiac stress test performed within 30 days 204 (45.6) 172 (38.1) 0.013 Outpatient stress testing: 35 (17.2) 52 (30.2) 0.001 Exercise",
+          "xpath": ".//table-wrap[@id='tbl3']"
+        }
+      ],
+      "params": {
+        "beta": 7.5,
+        "se": 3.283518,
+        "ci_low": 1.1,
+        "ci_high": 13.9,
+        "df_resid": 896,
+        "ci_tol": 0.1
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "The 7.5% difference in 30-day cardiac stress testing (45.64% vs 38.14%) yields an unadjusted Wald 95% CI of 1.06% to 13.94%, matching the reported 1.1% to 13.9%.",
+      "falsification_checks": {
+        "methods_quote": "group. For continuous outcomes we used linear models, and for categorical outcomes we used multinomial (polytomous) logistic models. To account for non-independence of outcomes by site, we included indicators for study site"
+      }
+    },
+    {
+      "id": "chk_table3_shared_decision_contingency",
+      "check_type": "contingency",
+      "description": "Verify Table 3 Shared management decision 4x2 contingency cell percentages and overall P<0.001.",
+      "source_locator": {
+        "source_id": "pmc_pmc5152707",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "testing or CCTA 225 (52.1) 165 (37.3) <0.001 Follow up with a cardiologist 52 (12.0) 101 (22.9) Follow up with a primary care physician 100 (23.1) 138 (31.2) Have emergency physician decide 55 (12.7) 38 (8.6) Cardiac stress test",
+        "xpath": ".//table-wrap[@id='tbl3']"
+      },
+      "params": {
+        "table": [
+          [225, 165],
+          [52, 101],
+          [100, 138],
+          [55, 38]
+        ],
+        "reported_col_totals": [432, 442],
+        "reported_percentages": [
+          {"count": 225, "denominator": 432, "reported_pct": 52.1, "decimals": 1},
+          {"count": 165, "denominator": 442, "reported_pct": 37.3, "decimals": 1},
+          {"count": 52, "denominator": 432, "reported_pct": 12.0, "decimals": 1},
+          {"count": 101, "denominator": 442, "reported_pct": 22.9, "decimals": 1},
+          {"count": 100, "denominator": 432, "reported_pct": 23.1, "decimals": 1},
+          {"count": 138, "denominator": 442, "reported_pct": 31.2, "decimals": 1},
+          {"count": 55, "denominator": 432, "reported_pct": 12.7, "decimals": 1},
+          {"count": 38, "denominator": 442, "reported_pct": 8.6, "decimals": 1}
+        ],
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "p_decimals": 3
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "All eight cell percentages in the Table 3 shared management decision distribution match denominators 432 (usual care) and 442 (decision aid), with chi-square P = 2.0e-7 < 0.001.",
+      "falsification_checks": {
+        "methods_quote": "group. For continuous outcomes we used linear models, and for categorical outcomes we used multinomial (polytomous) logistic models. To account for non-independence of outcomes by site, we included indicators for study site"
+      }
+    },
+    {
+      "id": "chk_baseline_carlisle_table1",
+      "check_type": "baseline_carlisle",
+      "description": "Correlation-adjusted Carlisle-Stouffer baseline uniformity test across 11 Table 1 covariates.",
+      "source_locator": {
+        "source_id": "pmc_pmc5152707",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(percentages) unless stated otherwise Characteristic Usual care (n=447) Decision aid (n=451) Mean (SD) age (years) 50.6 (14.1) 50.0 (15.0) Median (interquartile range) age (years) 51.0 (44.0-59.0) 51.0 (43.0-58.0)",
+        "xpath": ".//table-wrap[@id='tbl1']"
+      },
+      "params": {
+        "variables": [
+          {"name": "Age", "type": "continuous", "n1": 447, "mean1": 50.6, "sd1": 14.1, "n2": 451, "mean2": 50.0, "sd2": 15.0},
+          {"name": "Subjective numeracy", "type": "continuous", "n1": 447, "mean1": 4.3, "sd1": 1.1, "n2": 451, "mean2": 4.2, "sd2": 1.1},
+          {"name": "Duration of chest pain", "type": "continuous", "n1": 447, "mean1": 3.3, "sd1": 5.5, "n2": 451, "mean2": 3.1, "sd2": 5.0},
+          {"name": "Probability of ACS", "type": "continuous", "n1": 447, "mean1": 3.8, "sd1": 4.3, "n2": 451, "mean2": 3.6, "sd2": 3.7},
+          {"name": "Women", "type": "categorical", "table": [[260, 274], [187, 177]]},
+          {"name": "Hypertension", "type": "categorical", "table": [[202, 198], [245, 253]]},
+          {"name": "Dyslipidemia", "type": "categorical", "table": [[137, 114], [310, 337]]},
+          {"name": "Diabetes mellitus", "type": "categorical", "table": [[71, 61], [376, 390]]},
+          {"name": "Family history of cardiac disease", "type": "categorical", "table": [[182, 176], [265, 275]]},
+          {"name": "Smoking", "type": "categorical", "table": [[165, 181], [282, 270]]},
+          {"name": "Friend or family member present", "type": "categorical", "table": [[244, 257], [203, 194]]}
+        ],
+        "max_corr": 0.5,
+        "alpha_tail": 0.001
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "Across 11 baseline covariates, correlation-adjusted Stouffer Z is 0.3259 (two-sided P = 0.7445) and Fisher combined P is 0.4496, consistent with dynamic stratified randomization.",
+      "falsification_checks": {
+        "methods_quote": "group. For continuous outcomes we used linear models, and for categorical outcomes we used multinomial (polytomous) logistic models. To account for non-independence of outcomes by site, we included indicators for study site"
+      }
+    },
+    {
+      "id": "chk_registry_alignment_nct01969240",
+      "check_type": "registry_diff",
+      "description": "Compare NCT01969240 primary outcome, timeframe, and enrollment against published trial claims.",
+      "source_locator": {
+        "source_id": "pmc_pmc5152707",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "report the effect of the decision aid on healthcare utilization in a separate manuscript. Clarification of primary outcome The primary outcome registered at clinicaltrials.gov is the phrase “Test if Chest Pain Choice",
+        "xpath": ".//body"
+      },
+      "params": {
+        "nct_source_id": "ctgov_nct01969240",
+        "paper_claims": {
+          "published_primary_outcomes": [
+            "patient knowledge of their risk for acute coronary syndrome and options for care"
+          ],
+          "published_timeframe": "Directly following intervention (on day 1)",
+          "analyzed_n": 898,
+          "disclosed_in_paper": true,
+          "retrospective_registration_checked": false
+        }
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "NCT01969240 actual enrollment (898) matches analyzed N=898 (ratio 1.00), day-1 timeframe matches, and the primary outcome wording difference is explicitly disclosed in the Clarification of primary outcome section.",
+      "falsification_checks": {
+        "methods_quote": "report the effect of the decision aid on healthcare utilization in a separate manuscript. Clarification of primary outcome The primary outcome registered at clinicaltrials.gov is the phrase “Test if Chest Pain Choice"
+      }
+    }
+  ]
+}

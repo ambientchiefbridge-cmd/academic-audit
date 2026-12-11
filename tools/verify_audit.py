@@ -36,6 +36,7 @@ from forensics.editorial_and_cartel_forensics import verify_editorial_and_cartel
 from forensics.grant_and_ethics_forensics import verify_grant_and_ethics_forensics  # noqa: E402
 from forensics.llm_and_reference_forensics import verify_llm_and_reference_forensics  # noqa: E402
 from forensics.pdf_vector_forensics import verify_pdf_vector_forensics  # noqa: E402
+from forensics.seeded_rng_forensics import verify_seeded_rng_forensics  # noqa: E402
 from forensics.stem_metrics_forensics import verify_stem_metrics_forensics  # noqa: E402
 from forensics.fabrication_indicators import (  # noqa: E402
     verify_citation_forensics,
@@ -1512,6 +1513,8 @@ def _run_kernel_check(
                 )
             else:
                 res = verify_blot_splice_and_scale_bar(**params)
+        elif ctype == "seeded_rng_forensics":
+            res = verify_seeded_rng_forensics(**params)
         elif ctype == "reexecution_sandbox":
             if trusted_kernel_only:
                 # In base-branch auto-merge, untrusted contributor repro.py already ran inside Tier-1 isolated CI;

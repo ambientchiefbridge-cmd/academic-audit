@@ -1,0 +1,432 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc12697981",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Four count-and-percentage checks across the abstract, results text, baseline table, and adverse-event table failed exact arithmetic conservation. The abstract reports 28.6% (17/59) for the Combined primary endpoint whereas 17/59 equals 28.8% and the results text and ClinicalTrials.gov record give 18/63, while Table 4 lists 3/81 severe dysmenorrhea cases as 4.7% instead of 3.7% and Table 1 lists impossible prediabetes percentages. Baseline randomization balance, log-scale ratio confidence intervals, weighted means, and prospective trial registration all reproduced cleanly.",
+  "work_meta": {
+    "title": "Impact of combined hormonal contraceptives and metformin on metabolic syndrome in women with hyperandrogenic polycystic ovary syndrome and obesity: The COMET-PCOS randomized clinical trial.",
+    "doi": "10.1371/journal.pmed.1004662",
+    "pmcid": "PMC12697981",
+    "openalex_id": "",
+    "pub_year": 2025,
+    "journal_name": "PLoS medicine",
+    "journal_issn": "1549-1277",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT03229057"
+    ],
+    "authors": [
+      {
+        "name": "Anuja Dokras",
+        "orcid": "0000-0002-1085-3969",
+        "position": "first"
+      },
+      {
+        "name": "Christos Coutifaris",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Alan T Remaley",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Nehal N Mehta",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Richard S Legro",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Pennsylvania",
+        "ror": null
+      },
+      {
+        "name": "M.S. Hershey Medical Center",
+        "ror": null
+      },
+      {
+        "name": "and Blood Institute",
+        "ror": null
+      },
+      {
+        "name": "George Washington University School of Medicine and Health Sciences",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Eunice Kennedy Shriver National Institute of Child Health and Human Development",
+      "NICHD NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Eszter Vanky",
+        "orcid": null,
+        "role": "academic_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_abstract_mets_contingency",
+      "check_type": "contingency",
+      "source_locator": {
+        "source_id": "pmc_pmc12697981",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "were Black). The overall prevalence of MetS was 31% at baseline and comparable across groups. At the end of the study, the prevalence of MetS was 26.2% (17/65) in the metformin group, 28.6% (17/59) in the Combined group, and 28.8% (17/59) in",
+        "xpath": ".//abstract"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12697981",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "extended-release metformin (Metformin XR), or both (COCP + metformin XR). Primary outcome The unadjusted prevalence of MetS at the end of the study was 26.2% in the metformin group (17/65), 28.6% in the combined group (18/63), and 28.8% in",
+          "xpath": ".//sec[@id='sec015']"
+        },
+        {
+          "source_id": "ctgov_nct03229057",
+          "source_kind": "clinicaltrials_json",
+          "verbatim_quote": "} ] } ] }, \"outcomeMeasuresModule\": { \"outcomeMeasures\": [ { \"type\": \"PRIMARY\", \"title\": \"Number of Participants With Metabolic Syndrome After 6 Months of Treatment Metformin or OCP+Metformin for 6 Months.\", \"description\": \"Our"
+        }
+      ],
+      "params": {
+        "table": [
+          [17, 48],
+          [17, 42],
+          [17, 42]
+        ],
+        "reported_row_totals": [65, 59, 59],
+        "reported_percentages": [
+          {
+            "count": 17,
+            "denominator": 65,
+            "reported_pct": 26.2,
+            "decimals": 1,
+            "check_any_integer_denominator": true
+          },
+          {
+            "count": 17,
+            "denominator": 59,
+            "reported_pct": 28.6,
+            "decimals": 1,
+            "check_any_integer_denominator": true
+          },
+          {
+            "count": 17,
+            "denominator": 59,
+            "reported_pct": 28.8,
+            "decimals": 1,
+            "check_any_integer_denominator": true
+          }
+        ]
+      },
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "counterfactual_summary": "The abstract reports 28.6% (17/59) for the Combined primary endpoint, whereas 17/59 equals 28.81% and no integer denominator yields 28.6% from 17 events; the Results section and NCT03229057 report 18/63 (28.57% -> 28.6%).",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "extended-release metformin (Metformin XR), or both (COCP + metformin XR). Primary outcome The unadjusted prevalence of MetS at the end of the study was 26.2% in the metformin group (17/65), 28.6% in the combined group (18/63), and 28.8% in"
+      }
+    },
+    {
+      "id": "chk_results_sensitivity_cocp_contingency",
+      "check_type": "contingency",
+      "source_locator": {
+        "source_id": "pmc_pmc12697981",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "of study was 21.2% in the metformin group (11/52), 27.9% in the combined group (12/43), and 28.3% in the COCP only group (17/59) (OR 1.42, 95% CI [0.83-2.4], p = 0.19). We also examined change in menstrual frequency in",
+        "xpath": ".//sec[@id='sec015']"
+      },
+      "params": {
+        "table": [
+          [11, 41],
+          [12, 31],
+          [17, 42]
+        ],
+        "reported_row_totals": [52, 43, 59],
+        "reported_percentages": [
+          {
+            "count": 11,
+            "denominator": 52,
+            "reported_pct": 21.2,
+            "decimals": 1,
+            "check_any_integer_denominator": true
+          },
+          {
+            "count": 12,
+            "denominator": 43,
+            "reported_pct": 27.9,
+            "decimals": 1,
+            "check_any_integer_denominator": true
+          },
+          {
+            "count": 17,
+            "denominator": 59,
+            "reported_pct": 28.3,
+            "decimals": 1,
+            "check_any_integer_denominator": true
+          }
+        ]
+      },
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "counterfactual_summary": "In the full-dose metformin sensitivity analysis, the COCP-only fraction 17/59 is reported as 28.3% rather than 28.8% (17/59 = 28.81%), whereas 28.3% corresponds to 17/60 (28.33%).",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Primary outcome The unadjusted prevalence of MetS at the end of the study was 26.2% in the metformin group (17/65), 28.6% in the combined group (18/63), and 28.8% in"
+      }
+    },
+    {
+      "id": "chk_table4_dysmenorrhea_contingency",
+      "check_type": "contingency",
+      "source_locator": {
+        "source_id": "pmc_pmc12697981",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(11.1%) 4 (5.0%) 0.36 Uterine Symptoms: Bleeding/Spotting 19 (24.1%) 2 (2.5%) 7 (8.8%) <0.001 Dysmenorrhea b 0 (0%) 3 (4.7%) 5 (6.3%) 0.09 Breast symptoms 7 (8.9%) 2 (2.5%) 5 (6.3%) 0.20 Dizziness",
+        "xpath": ".//table-wrap[@id='pmed.1004662.t004']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12697981",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(3.7%) 4 (5.0%) 0.35 Fatigue 4 (5.1%) 9 (11.1%) 6 (7.5%) 0.38 a Freeman-Halton test. b Severe dysmenorrhea reported by patient.",
+          "xpath": ".//table-wrap[@id='pmed.1004662.t004']"
+        }
+      ],
+      "params": {
+        "table": [
+          [0, 3, 5],
+          [79, 78, 75]
+        ],
+        "reported_col_totals": [79, 81, 80],
+        "reported_percentages": [
+          {
+            "count": 0,
+            "denominator": 79,
+            "reported_pct": 0.0,
+            "decimals": 0,
+            "check_any_integer_denominator": true
+          },
+          {
+            "count": 3,
+            "denominator": 81,
+            "reported_pct": 4.7,
+            "decimals": 1,
+            "check_any_integer_denominator": true
+          },
+          {
+            "count": 5,
+            "denominator": 80,
+            "reported_pct": 6.3,
+            "decimals": 1,
+            "check_any_integer_denominator": true
+          }
+        ]
+      },
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "counterfactual_summary": "Table 4 reports 3 (4.7%) severe dysmenorrhea events in Metformin (N = 81), whereas 3/81 = 3.70% (matching 3.7% in five other rows); an N = 64 denominator (3/64 = 4.69%) is undisclosed and falsified by the reported Freeman-Halton p = 0.09 (exact p = 0.094 for N = 81 vs p = 0.068 for N = 64).",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "(3.7%) 4 (5.0%) 0.35 Fatigue 4 (5.1%) 9 (11.1%) 6 (7.5%) 0.38 a Freeman-Halton test. b Severe dysmenorrhea reported by patient."
+      }
+    },
+    {
+      "id": "chk_table1_prediabetes_contingency",
+      "check_type": "contingency",
+      "source_locator": {
+        "source_id": "pmc_pmc12697981",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(62.5%) 46 (57.5%) Depression/anxiety medications: N (%) 21 (26.6%) 26 (32.1%) 18 (22.5%) Prediabetes (based on HbA1c): N (%) 27 (34.1%) 27 (33.1%) 27 (33.7%) Metabolic syndrome (%) 24 (30.4%) 25 (31.3%) 25 (31.2%)",
+        "xpath": ".//table-wrap[@id='pmed.1004662.t001']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12697981",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "multiply by 0.034, To convert the values for insulin to picomoles per liter, multiply by 6.95 a Menses data were missing in 4 participants in the COCP group, 2 participants in the metformin group and 1 participant",
+          "xpath": ".//table-wrap[@id='pmed.1004662.t001']"
+        }
+      ],
+      "params": {
+        "table": [
+          [27, 27, 27],
+          [52, 54, 53]
+        ],
+        "reported_col_totals": [79, 81, 80],
+        "reported_percentages": [
+          {
+            "count": 27,
+            "denominator": 79,
+            "reported_pct": 34.1,
+            "decimals": 1,
+            "check_any_integer_denominator": true
+          },
+          {
+            "count": 27,
+            "denominator": 81,
+            "reported_pct": 33.1,
+            "decimals": 1,
+            "check_any_integer_denominator": true
+          },
+          {
+            "count": 27,
+            "denominator": 80,
+            "reported_pct": 33.7,
+            "decimals": 1,
+            "check_any_integer_denominator": true
+          }
+        ]
+      },
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "counterfactual_summary": "Table 1 reports 27 prediabetes cases as 34.1% (N=79), 33.1% (N=81), and 33.7% (N=80), whereas exact rounded values are 34.2%, 33.3%, and 33.8%; no integer denominator yields 33.1% or 34.1% from 27 cases under standard rounding.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "multiply by 0.034, To convert the values for insulin to picomoles per liter, multiply by 6.95 a Menses data were missing in 4 participants in the COCP group, 2 participants in the metformin group and 1 participant"
+      }
+    },
+    {
+      "id": "chk_table2_triglyceride_log_ci",
+      "check_type": "table_ratio_and_subgroup",
+      "source_locator": {
+        "source_id": "pmc_pmc12697981",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "participants) 0.38 (0.15, 0.97) 0.04 0.45 (0.20, 1.02) 0.06 1.00 (0.42, 2.41) 0.99 0.80 0.14 0.19 Triglyceride ≥150 mg/dl 2.37 (1.34, 4.18) 0.003 1.26 (0.69, 2.32) 0.45 1.85 (1.00, 3.44) 0.05 0.14 0.56",
+        "xpath": ".//table-wrap[@id='pmed.1004662.t002']"
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 2.37,
+        "ci_low": 1.34,
+        "ci_high": 4.18,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "reported_p": 0.003,
+        "p_operator": "=",
+        "p_decimals": 3
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "Table 2 COCP triglyceride odds ratio 2.37 (95% CI 1.34, 4.18; p = 0.003) reproduces log-scale midpoint 2.367 and implied Wald p = 0.0029 cleanly.",
+      "falsification_checks": {
+        "methods_quote": "to 40% in the combined group and 50% in the COCP group at the end of intervention [ 10 ]. The analyses invoked the intent-to-treat paradigm for all outcomes. All analytical models included the 3 randomization stratification factors"
+      }
+    },
+    {
+      "id": "chk_table1_weighted_age_conservation",
+      "check_type": "table_ratio_and_subgroup",
+      "source_locator": {
+        "source_id": "pmc_pmc12697981",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "characteristics of participants. COCP ( N = 79) Metformin ( N = 81) Combined ( N = 80) Demographics Age mean (SD) years 29.1 (4.8) 30.1 (5.3) 29.2 (5.4) Hispanic ethnicity: N (%) 11 (13.9%) 17 (21.0%) 14 (17.5%)",
+        "xpath": ".//table-wrap[@id='pmed.1004662.t001']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12697981",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "characteristics at baseline were well balanced across groups and are shown in Tables 1 and S3 . The mean age of the participants was 29.5years, mean BMI was 35.6 kg/m 2 , and 70% of the participants were White and 23% were",
+          "xpath": ".//sec[@id='sec015']"
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {"n": 79, "mean": 29.1, "sd": 4.8},
+          {"n": 81, "mean": 30.1, "sd": 5.3},
+          {"n": 80, "mean": 29.2, "sd": 5.4}
+        ],
+        "total_n": 240,
+        "total_mean": 29.5,
+        "total_sd": 5.2,
+        "mean_decimals": 1,
+        "sd_decimals": 1
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "Arm-level baseline age means and SDs conserve the overall N = 240 cohort mean of 29.5 years (exact weighted mean 29.471) and pooled SD 5.2 years (feasible interval 5.120 to 5.227).",
+      "falsification_checks": {
+        "methods_quote": "characteristics at baseline were well balanced across groups and are shown in Tables 1 and S3 . The mean age of the participants was 29.5years, mean BMI was 35.6 kg/m 2 , and 70% of the participants were White and 23% were"
+      }
+    },
+    {
+      "id": "chk_table1_carlisle_baseline",
+      "check_type": "baseline_carlisle",
+      "source_locator": {
+        "source_id": "pmc_pmc12697981",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "characteristics of participants. COCP ( N = 79) Metformin ( N = 81) Combined ( N = 80) Demographics Age mean (SD) years 29.1 (4.8) 30.1 (5.3) 29.2 (5.4) Hispanic ethnicity: N (%) 11 (13.9%) 17 (21.0%) 14 (17.5%)",
+        "xpath": ".//table-wrap[@id='pmed.1004662.t001']"
+      },
+      "params": {
+        "variables": [
+          {"name": "Age", "type": "continuous", "n1": 79, "mean1": 29.1, "sd1": 4.8, "n2": 81, "mean2": 30.1, "sd2": 5.3},
+          {"name": "Weight", "type": "continuous", "n1": 79, "mean1": 96.7, "sd1": 17.6, "n2": 81, "mean2": 94.8, "sd2": 16.5},
+          {"name": "BMI", "type": "continuous", "n1": 79, "mean1": 35.2, "sd1": 5.6, "n2": 81, "mean2": 35.8, "sd2": 5.8},
+          {"name": "Waist circumference", "type": "continuous", "n1": 79, "mean1": 108.0, "sd1": 12.8, "n2": 81, "mean2": 107.4, "sd2": 15.6},
+          {"name": "Systolic BP", "type": "continuous", "n1": 79, "mean1": 116.8, "sd1": 9.8, "n2": 81, "mean2": 116.9, "sd2": 10.1},
+          {"name": "Diastolic BP", "type": "continuous", "n1": 79, "mean1": 76.8, "sd1": 7.3, "n2": 81, "mean2": 77.7, "sd2": 6.7},
+          {"name": "Total testosterone", "type": "continuous", "n1": 79, "mean1": 43.7, "sd1": 19.6, "n2": 81, "mean2": 42.8, "sd2": 19.4},
+          {"name": "Free testosterone", "type": "continuous", "n1": 78, "mean1": 6.1, "sd1": 3.4, "n2": 79, "mean2": 5.6, "sd2": 3.0},
+          {"name": "Ferriman-Gallwey", "type": "continuous", "n1": 79, "mean1": 15.4, "sd1": 7.5, "n2": 81, "mean2": 16.0, "sd2": 7.5},
+          {"name": "DXA Fat mass", "type": "continuous", "n1": 79, "mean1": 42.8, "sd1": 11.1, "n2": 79, "mean2": 42.0, "sd2": 10.3},
+          {"name": "DXA Lean mass", "type": "continuous", "n1": 79, "mean1": 52.4, "sd1": 8.2, "n2": 79, "mean2": 51.2, "sd2": 7.1},
+          {"name": "DXA Android fat", "type": "continuous", "n1": 79, "mean1": 3703.0, "sd1": 1269.5, "n2": 79, "mean2": 3683.1, "sd2": 1280.1}
+        ],
+        "max_corr": 0.5,
+        "alpha_tail": 0.001
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "Pairwise Carlisle-Stouffer randomization balance across 12 Table 1 baseline variables (COCP vs. Metformin) gives correlation-adjusted Z = -0.3774 (p = 0.706), consistent with random allocation.",
+      "falsification_checks": {
+        "methods_quote": "to 40% in the combined group and 50% in the COCP group at the end of intervention [ 10 ]. The analyses invoked the intent-to-treat paradigm for all outcomes. All analytical models included the 3 randomization stratification factors"
+      }
+    },
+    {
+      "id": "chk_ctgov_registry_alignment",
+      "check_type": "registry_diff",
+      "source_locator": {
+        "source_id": "ctgov_nct03229057",
+        "source_kind": "clinicaltrials_json",
+        "verbatim_quote": "\"armGroupLabels\": [ \"Metformin + Placebo\" ] } ] }, \"outcomesModule\": { \"primaryOutcomes\": [ { \"measure\": \"Number of Participants With Metabolic Syndrome After 6 Months of Treatment Metformin or OCP+Metformin for 6 Months.\", \"description\": \"Our"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12697981",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(20 μg ethinyl estradiol/0.15 mg desogestrol), metforminXR (2,000 mg), or both (Combined). The primary outcome, assessed by intention-to-treat analysis, was the effect of the different treatment groups on the prevalence of MetS at the",
+          "xpath": ".//abstract"
+        }
+      ],
+      "params": {
+        "nct_source_id": "ctgov_nct03229057",
+        "paper_claims": {
+          "published_primary_outcomes": [
+            "prevalence of metabolic syndrome at the end of 6 months treatment"
+          ],
+          "published_timeframe": "Baseline and 24 weeks (6 months)",
+          "analyzed_n": 187,
+          "disclosed_in_paper": false,
+          "retrospective_registration_checked": true
+        },
+        "paper_received_date": "2025-06-02"
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "Trial NCT03229057 was prospectively registered 186 days before study start with aligned 6-month metabolic syndrome primary endpoint (overlap 0.444) and 240 randomized to 187 analyzed (22.1% attrition).",
+      "falsification_checks": {
+        "methods_quote": "(20 μg ethinyl estradiol/0.15 mg desogestrol), metforminXR (2,000 mg), or both (Combined). The primary outcome, assessed by intention-to-treat analysis, was the effect of the different treatment groups on the prevalence of MetS at the"
+      }
+    }
+  ]
+}

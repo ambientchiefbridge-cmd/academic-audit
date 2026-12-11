@@ -1,0 +1,435 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc13497253",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Re-analysis of the 1,201-participant trial reproduces the primary Ofcom healthfulness and carbon footprint mixed-effects results, Table 1 baseline counts, and ClinicalTrials.gov (NCT06648226) registration. However, the Results report mean swaps offered across intervention visits as 2.4 (SD 2.8) for climate swaps, 2.3 (2.7) for health swaps, and 3.6 (3.8) for combined swaps. Re-running the deposited dataset and pinned GitHub code across intervention visits 2 and 3 yields 3.8 (SD 2.7), 3.6 (2.6), and 5.7 (3.3). The published means occur only when baseline visit 1 trips with zero swaps offered are included in the denominator.",
+  "work_meta": {
+    "title": "Effect of food swap recommendations on the healthfulness and carbon footprint of grocery purchases in a naturalistic online store: A randomized parallel trial.",
+    "doi": "10.1371/journal.pmed.1004847",
+    "pmcid": "PMC13497253",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "PLoS medicine",
+    "journal_issn": "1549-1277",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Anna H Grummon",
+        "orcid": "0000-0002-8705-038X",
+        "position": "first"
+      },
+      {
+        "name": "Kevin O'Sullivan",
+        "orcid": "0009-0001-4653-7853",
+        "position": "middle"
+      },
+      {
+        "name": "Amanda B Zeitlin",
+        "orcid": "0009-0005-1822-8198",
+        "position": "middle"
+      },
+      {
+        "name": "Lindsey Smith Taillie",
+        "orcid": "0000-0002-4555-2525",
+        "position": "middle"
+      },
+      {
+        "name": "Thomas N Robinson",
+        "orcid": "0000-0002-2367-0774",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Stanford University School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NHLBI NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Jean Adams",
+        "orcid": null,
+        "role": "academic_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_repro_swaps_climate",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "UNDECLARED_SUBSET_DEPENDENCE",
+      "source_locator": {
+        "source_id": "pmc_pmc13497253",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec021']",
+        "verbatim_quote": "visits, participants in the climate swaps arm were offered a mean [SD] of 2.4 [2.8] swaps, those in the health swaps arm 2.3 [2.7] swaps, and those in the climate + health swaps arm 3.6 [3.8] swaps. On average, participants",
+        "anchored_numbers": [
+          "2.4",
+          "2.8"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "data/dataset_A_nutri_and_carbon.dta",
+            "sha256": "bdf09b34f17ddbc0e1e1b8fc19d4a1ea7b34b860dffe0a44855fe32004205524"
+          }
+        ],
+        "expected_mode": "mechanism_finding",
+        "target_metric_key": "climate_swaps_offered_mean",
+        "published_target": 2.4,
+        "tolerance": 0.05,
+        "divergence_threshold": 0.15,
+        "mechanism_type": "undeclared_subset"
+      },
+      "falsification_checks": {
+        "dataset_sha256_verified": "SHA-256 bdf09b34f17ddbc0e1e1b8fc19d4a1ea7b34b860dffe0a44855fe32004205524 verified against data/share/Output/dataset A_nutri and carbon.dta at commit 42845e265d47e66f2f222953a320cb9e3973fe19.",
+        "exclusions_searched": "Checked visit_store filtering across all 3,325 trip rows: restricting to intervention visits 2 and 3 (n = 541 trips, 2,041 total swaps offered) yields mean 3.772643 (SD 2.700835), whereas pooling baseline visit 1 (n = 301 trips with ttl_swapoffer = 0) yields n = 842, mean 2.423990 (SD 2.820773), matching published 2.4 [2.8]. Acceptance proportions (25% in climate, 27% in health, 27% in combined) exclude visit 1 because prop_swapaccept is missing when ttl_swapoffer = 0.",
+        "methods_quote": "In the first visit (baseline), participants provided electronic informed consent and shopped in the store with no intervention. Pooling across intervention visits, participants in the climate swaps arm were offered a mean [SD] of 2.4 [2.8] swaps"
+      }
+    },
+    {
+      "id": "chk_repro_swaps_health",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "UNDECLARED_SUBSET_DEPENDENCE",
+      "source_locator": {
+        "source_id": "pmc_pmc13497253",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec021']",
+        "verbatim_quote": "visits, participants in the climate swaps arm were offered a mean [SD] of 2.4 [2.8] swaps, those in the health swaps arm 2.3 [2.7] swaps, and those in the climate + health swaps arm 3.6 [3.8] swaps. On average, participants",
+        "anchored_numbers": [
+          "2.3",
+          "2.7"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "data/dataset_A_nutri_and_carbon.dta",
+            "sha256": "bdf09b34f17ddbc0e1e1b8fc19d4a1ea7b34b860dffe0a44855fe32004205524"
+          }
+        ],
+        "expected_mode": "mechanism_finding",
+        "target_metric_key": "health_swaps_offered_mean",
+        "published_target": 2.3,
+        "tolerance": 0.05,
+        "divergence_threshold": 0.15,
+        "mechanism_type": "undeclared_subset"
+      },
+      "falsification_checks": {
+        "dataset_sha256_verified": "SHA-256 bdf09b34f17ddbc0e1e1b8fc19d4a1ea7b34b860dffe0a44855fe32004205524 verified against dataset A_nutri and carbon.dta.",
+        "exclusions_searched": "In the health swaps arm, intervention visits 2 and 3 (n = 535 trips, 1,907 total swaps offered) give mean 3.564486 (SD 2.636365); including visit 1 (n = 300 baseline trips with ttl_swapoffer = 0) yields n = 835, mean 2.283832 (SD 2.716353), matching published 2.3 [2.7].",
+        "methods_quote": "those in the health swaps arm 2.3 [2.7] swaps, and those in the climate + health swaps arm 3.6 [3.8] swaps."
+      }
+    },
+    {
+      "id": "chk_repro_swaps_combined",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "UNDECLARED_SUBSET_DEPENDENCE",
+      "source_locator": {
+        "source_id": "pmc_pmc13497253",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec021']",
+        "verbatim_quote": "visits, participants in the climate swaps arm were offered a mean [SD] of 2.4 [2.8] swaps, those in the health swaps arm 2.3 [2.7] swaps, and those in the climate + health swaps arm 3.6 [3.8] swaps. On average, participants",
+        "anchored_numbers": [
+          "3.6",
+          "3.8"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "data/dataset_A_nutri_and_carbon.dta",
+            "sha256": "bdf09b34f17ddbc0e1e1b8fc19d4a1ea7b34b860dffe0a44855fe32004205524"
+          }
+        ],
+        "expected_mode": "mechanism_finding",
+        "target_metric_key": "combined_swaps_offered_mean",
+        "published_target": 3.6,
+        "tolerance": 0.05,
+        "divergence_threshold": 0.15,
+        "mechanism_type": "undeclared_subset"
+      },
+      "falsification_checks": {
+        "dataset_sha256_verified": "SHA-256 bdf09b34f17ddbc0e1e1b8fc19d4a1ea7b34b860dffe0a44855fe32004205524 verified against dataset A_nutri and carbon.dta.",
+        "exclusions_searched": "In the climate + health swaps arm, intervention visits 2 and 3 (n = 509 trips, 2,879 total swaps offered) give mean 5.656189 (SD 3.293047); including visit 1 (n = 300 baseline trips with ttl_swapoffer = 0) yields n = 809, mean 3.558714 (SD 3.780398), matching published 3.6 [3.8].",
+        "methods_quote": "and those in the climate + health swaps arm 3.6 [3.8] swaps."
+      }
+    },
+    {
+      "id": "chk_code_drift_climate_csv",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "source_locator": {
+        "source_id": "pmc_pmc13497253",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec021']",
+        "verbatim_quote": "visits, participants in the climate swaps arm were offered a mean [SD] of 2.4 [2.8] swaps, those in the health swaps arm 2.3 [2.7] swaps, and those in the climate + health swaps arm 3.6 [3.8] swaps. On average, participants",
+        "anchored_numbers": [
+          "2.4"
+        ]
+      },
+      "params": {
+        "mode": "parameter_or_logic_contradiction",
+        "repo": "rulm0000/swaps",
+        "commit_sha": "42845e265d47e66f2f222953a320cb9e3973fe19",
+        "code_source_id": "gh_swaps_offered_csv",
+        "file_path": "output/tables/manuscript/swaps_offered_accepted_by_arm.csv",
+        "line_start": 1,
+        "line_end": 4,
+        "paper_value": 2.4,
+        "code_numeric_pattern": "climate swaps,541,2041,([0-9.]+)",
+        "rel_tol": 0.05,
+        "abs_tol": 0.05,
+        "paper_claim_contradicted": true
+      },
+      "falsification_checks": {
+        "commit_sha_pinned_verified": "Verified GitHub commit 42845e265d47e66f2f222953a320cb9e3973fe19 on rulm0000/swaps (main branch, 2026-10-02) with SHA-256 89552f18a7331cb5492bbdeda71ac8bc9542f9eeb44df98a9f95005c141d9d3e.",
+        "other_branches_or_configs_checked": "Checked both branches on rulm0000/swaps (main at 42845e265d47e66f2f222953a320cb9e3973fe19 and claude/inspiring-albattani-uptw04 at 1e1ca633aaa5e34579e2dceadcc64f673e6dd57b) and earlier commits; both branches report swaps_offered_accepted_by_arm.csv as climate 3.7726433, health 3.564486, combined 5.6561885.",
+        "paper_version_matches_repo_timeline": "Paper published 2026-08-21 in PLoS Medicine; commit 42845e265d47e66f2f222953a320cb9e3973fe19 (2026-10-02) post-dates publication and adds explicit correction notes documenting that keeping visit 1 understates swaps offered."
+      }
+    },
+    {
+      "id": "chk_code_drift_visit_filter",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "source_locator": {
+        "source_id": "pmc_pmc13497253",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec030']",
+        "verbatim_quote": "swap recommendations influence grocery purchases. Participants in the intervention arms were offered approximately 2-4 swaps, indicating that only approximately 20%-30% of their original selections received “C,” “D,”",
+        "anchored_numbers": [
+          "2",
+          "4"
+        ]
+      },
+      "params": {
+        "mode": "parameter_or_logic_contradiction",
+        "repo": "rulm0000/swaps",
+        "commit_sha": "42845e265d47e66f2f222953a320cb9e3973fe19",
+        "code_source_id": "gh_02_descriptive_tables",
+        "file_path": "02_descriptive_tables.do",
+        "line_start": 278,
+        "line_end": 289,
+        "required_code_substrings": [
+          "keep if inlist(visit_store,2,3) & inlist(treatment_svy,2,3,4)",
+          "keeping visit 1 would understate the mean number of swaps offered"
+        ],
+        "forbidden_override_substrings": [
+          "inlist(visit_store,1,2,3)"
+        ],
+        "paper_claim_contradicted": true
+      },
+      "falsification_checks": {
+        "commit_sha_pinned_verified": "Verified 02_descriptive_tables.do at commit 42845e265d47e66f2f222953a320cb9e3973fe19 (SHA-256 f4ac61b6bbcda0e28747a84312c6ec0b58e2ea7abff196a107e5d87eb930a53a), lines 278-289.",
+        "other_branches_or_configs_checked": "Checked 01_dataprep_master.do and 02_descriptive_tables.do; ttl_swapoffer is defined per pid and visit_store across all visits, with zero swaps offered at baseline visit 1 and 3.56-5.66 swaps offered per trip at visits 2-3 (31.5%-50.1% of the 11.3 average selected items, vs the 20%-30% cited in the Discussion).",
+        "paper_version_matches_repo_timeline": "Manuscript published 2026-08-21 retains the visit 1-3 pooled averages (2.4, 2.3, 3.6; Discussion 2-4 swaps), whereas the 2026-10-02 repository pipeline explicitly restricts to visits 2-3 (3.8, 3.6, 5.7)."
+      }
+    },
+    {
+      "id": "chk_repro_baseline_healthfulness",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13497253",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec021']",
+        "verbatim_quote": "of grocery selections At baseline (no intervention), participants selected groceries with a mean [SD] healthfulness of 57.7 [8.2] on the 1-100 scale. Compared with control, the climate ( B = 2.4, 95% CI [1.1, 3.7]),",
+        "anchored_numbers": [
+          "57.7"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "data/dataset_A_nutri_and_carbon.dta",
+            "sha256": "bdf09b34f17ddbc0e1e1b8fc19d4a1ea7b34b860dffe0a44855fe32004205524"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "baseline_ofcom_mean",
+        "published_target": 57.7,
+        "tolerance": 0.05
+      },
+      "falsification_checks": {
+        "methods_quote": "At baseline (no intervention), participants selected groceries with a mean [SD] healthfulness of 57.7 [8.2] on the 1-100 scale."
+      }
+    },
+    {
+      "id": "chk_registry_alignment",
+      "check_type": "registry_diff",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13497253",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec009']",
+        "verbatim_quote": "recommending products with a “C,” “D,” or “F” grade on either dimension ( S1 Text ). Outcomes The 2 prespecified primary endpoints were the healthfulness and carbon footprint of participants’ selections. Healthfulness was defined",
+        "anchored_numbers": [
+          "2"
+        ]
+      },
+      "params": {
+        "nct_source_id": "ctgov_nct06648226",
+        "paper_claims": {
+          "primary_outcomes": [
+            "Healthfulness of product selection",
+            "Carbon footprint of participants' grocery store selections"
+          ],
+          "analyzed_enrollment": 1201,
+          "discloses_retrospective_registration": false
+        },
+        "paper_received_date": "2025-11-14"
+      },
+      "falsification_checks": {
+        "methods_quote": "The study was prospectively registered (ClinicalTrials.gov NCT#06648226). First submitted October 16, 2024; study start May 7, 2025; actual enrollment 1,201; primary outcomes match."
+      }
+    },
+    {
+      "id": "chk_table1_age_contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13497253",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pmed.1004847.t001']",
+        "verbatim_quote": "Control n = 300 Climate swaps n = 301 Health swaps n = 300 Climate + health swaps n = 300 Age 18-25 years 601 (50%) 156 (52%) 139 (46%) 148 (49%) 158 (53%) 26-39 years 344 (29%) 88 (29%) 96 (32%)",
+        "anchored_numbers": [
+          "300",
+          "301",
+          "601",
+          "156",
+          "139",
+          "148",
+          "158"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            156,
+            139,
+            148,
+            158
+          ],
+          [
+            88,
+            96,
+            79,
+            81
+          ],
+          [
+            44,
+            60,
+            57,
+            47
+          ],
+          [
+            12,
+            6,
+            16,
+            14
+          ]
+        ],
+        "reported_row_totals": [
+          601,
+          344,
+          208,
+          48
+        ],
+        "reported_col_totals": [
+          300,
+          301,
+          300,
+          300
+        ],
+        "stated_subject_n": 1201
+      },
+      "falsification_checks": {
+        "methods_quote": "Table 1 age counts sum exactly across all four arms to 601, 344, 208, 48 and down each arm to 300, 301, 300, 300 (total n = 1,201; chi-square p = 0.234)."
+      }
+    },
+    {
+      "id": "chk_table2_primary_ci",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13497253",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pmed.1004847.t002']",
+        "verbatim_quote": "Uncorr. p -value Corr. p -value Cohen’s d B (95% CI) Uncorr. p -value Corr. p -value Cohen’s d Healthfulness, Ofcom score (1-100) 2.4 (1.1, 3.7) <0.001 <0.001 0.25 4.7 (3.3, 6.0) <0.001 <0.001 0.50 4.0 (2.7, 5.4)",
+        "anchored_numbers": [
+          "2.4",
+          "1.1",
+          "3.7"
+        ]
+      },
+      "params": {
+        "beta": 2.4,
+        "ci_low": 1.1,
+        "ci_high": 3.7,
+        "sample_n": 1201
+      },
+      "falsification_checks": {
+        "methods_quote": "Estimates are from linear mixed models, regressing the outcome on indicator variables for each trial arm, study visit, the interaction between trial arm and visit, and a random intercept to account for repeated measures within participants."
+      }
+    },
+    {
+      "id": "chk_llm_residue_clean",
+      "check_type": "llm_and_reference_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13497253",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec030']",
+        "verbatim_quote": "Discussion In this randomized trial, climate and health swap recommendations, alone and in combination with one another, improved the healthfulness of grocery selections."
+      },
+      "params": {
+        "mode": "llm_prompt_residue",
+        "target_source_id": "pmc_pmc13497253",
+        "paper_title": "Effect of food swap recommendations on the healthfulness and carbon footprint of grocery purchases in a naturalistic online store: A randomized parallel trial."
+      },
+      "falsification_checks": {
+        "methods_quote": "We used ChatGPT 4o-mini to create the mock product images shown in Fig 2B. No other content in the manuscript or supporting files was generated by artificial intelligence tools or technologies."
+      }
+    },
+    {
+      "id": "chk_editorial_timeline_clean",
+      "check_type": "editorial_and_cartel_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13497253",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec004']",
+        "verbatim_quote": "Clinical trials registration ClinicalTrials.gov (NCT#06648226), first submitted October 16, 2024."
+      },
+      "params": {
+        "mode": "review_timeline_impossibility",
+        "received_date": "2025-11-14",
+        "accepted_date": "2026-07-30",
+        "published_date": "2026-08-21",
+        "article_kind": "empirical"
+      },
+      "falsification_checks": {
+        "methods_quote": "Received 2025-11-14, accepted 2026-07-30, published 2026-08-21 (258-day peer-review turnaround in JATS editorial metadata)."
+      }
+    }
+  ]
+}

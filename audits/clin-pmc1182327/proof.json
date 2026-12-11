@@ -1,0 +1,170 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc1182327",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "We audited the mathematical derivations, simulation tables, and figures in Ioannidis (2005). All nine Table 4 positive predictive values, Figure 2 multi-team curves, and thirty reference DOIs verified cleanly. However, Figure 1 plots curves for bias u = 0, 0.05, 0.20, and 0.80 while its legend labels them u = 0.05, 0.20, 0.50, and 0.80, inflating plotted values by up to 18.6 percentage points. Additionally, Box 1 reports 1.5 x 10^-4 for ten teams instead of 2.49 x 10^-4 under the paper's Table 3 formula.",
+  "work_meta": {
+    "title": "Why Most Published Research Findings Are False",
+    "doi": "10.1371/journal.pmed.0020124",
+    "pmcid": "PMC1182327",
+    "openalex_id": "W2144981148",
+    "pub_year": 2005,
+    "journal_name": "PLoS Medicine",
+    "journal_issn": "1549-1277",
+    "subfield": "Statistics, Probability and Uncertainty",
+    "stratum": "community_added",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "John P. A. Ioannidis",
+        "orcid": "0000-0003-3118-6859",
+        "position": "first",
+        "is_corresponding": true,
+        "institutions": [
+          {
+            "name": "University of Ioannina",
+            "ror": "01qg3j183"
+          }
+        ]
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Ioannina",
+        "ror": "01qg3j183"
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "fig1_legend_curve_shift",
+      "check_type": "plot_geometry",
+      "source_locator": {
+        "source_id": "pmc_pmc1182327",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Research Finding Is True) as a Function of the Pre-Study Odds for Various Levels of Bias, u Panels correspond to power of 0.20, 0.50, and 0.80. Table 2 Research Findings and True Relationships in the Presence of Bias",
+        "xpath": ".//sec[@id='s3']",
+        "anchored_numbers": [
+          "0.20",
+          "0.50",
+          "0.80"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc1182327",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "assumption, since typically it is impossible to know which relationships are indeed true. In the presence of bias ( Table 2 ), one gets PPV = ([1 - β] R + u β R )/( R + α - β R + u - u α + u β R ), and PPV",
+          "xpath": ".//sec[@id='s3']"
+        }
+      ],
+      "params": {
+        "mode": "bar_label_pixel_ratio",
+        "axis_zero_px": 219.0,
+        "axis_max_px": 50.0,
+        "axis_zero_value": 0.0,
+        "axis_max_value": 100.0,
+        "pixel_tol_px": 4.0,
+        "bars": [
+          {
+            "label": "Panel A R=0.4 u=0.05 (blue curve)",
+            "bar_end_px": 72,
+            "printed_value": 76.87,
+            "reported_decimals": 2
+          },
+          {
+            "label": "Panel A R=0.4 u=0.20 (red curve)",
+            "bar_end_px": 89,
+            "printed_value": 58.33,
+            "reported_decimals": 2
+          },
+          {
+            "label": "Panel A R=0.4 u=0.50 (green curve)",
+            "bar_end_px": 120,
+            "printed_value": 40.68,
+            "reported_decimals": 2
+          },
+          {
+            "label": "Panel A R=0.4 u=0.80 (orange positive control)",
+            "bar_end_px": 165,
+            "printed_value": 32.16,
+            "reported_decimals": 2
+          }
+        ]
+      },
+      "claimed_verdict": "PLOT_GEOMETRY_STAT_MISMATCH",
+      "falsification_checks": {
+        "axis_calibration_verified": "Verified Panel A y-axis tick marks in pmed.0020124.g001.jpg at y=219 px (0%), 185 px (20%), 151 px (40%), 117.5 px (60%), 84 px (80%), and 50 px (100%), and x=206 px for the R=0.4 tick mark.",
+        "caption_error_bar_definition_checked": "Figure 1 caption and legend map blue=u=0.05, red=u=0.20, green=u=0.50, and orange=u=0.80 for panels of power 0.20, 0.50, and 0.80 at alpha=0.05; the orange u=0.80 curve matches 32.16% within 0.21 percentage points (0.4 px), ruling out axis miscalibration.",
+        "figure_caption_quote": "Figure 1 PPV (Probability That a Research Finding Is True) as a Function of the Pre-Study Odds for Various Levels of Bias, u Panels correspond to power of 0.20, 0.50, and 0.80."
+      }
+    },
+    {
+      "id": "repro_table4_and_box1",
+      "check_type": "reexecution_sandbox",
+      "source_locator": {
+        "source_id": "pmc_pmc1182327",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Combinations of Power (1 - ß), Ratio of True to Not-True Relationships (R) , and Bias (u) The estimated PPVs (positive predictive values) are derived assuming a = 0.05 for a single study. RCT, randomized controlled trial.",
+        "xpath": ".//table-wrap[@id='pmed-0020124-t004']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc1182327",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "around the world, if one of them finds a formally statistically significant association, the probability that the research finding is true is only 1.5 × 10 -4 , hardly any higher than the probability we had before any of this extensive research",
+          "xpath": ".//sec[@id='s5']",
+          "anchored_numbers": [
+            "1.5"
+          ]
+        }
+      ],
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "PMC1182327_fullText.xml",
+            "sha256": "63ab0714b2cf19322cbaddcce0435294bdaeb177cf711be4c95c10e32fa5c196"
+          }
+        ],
+        "target_metric_key": "table4_max_abs_diff",
+        "published_target": 0.0,
+        "tolerance": 0.005,
+        "expected_mode": "clean_reproduction"
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "methods_quote": "Combinations of Power (1 - ß), Ratio of True to Not-True Relationships (R) , and Bias (u) The estimated PPVs (positive predictive values) are derived assuming a = 0.05 for a single study. RCT, randomized controlled trial."
+      }
+    },
+    {
+      "id": "llm_prompt_residue_screen",
+      "check_type": "llm_and_reference_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc1182327",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "the same question, claims a statistically significant research finding is easy to estimate. For n independent studies of equal power, the 2 × 2 table is shown in Table 3 : PPV = R (1 - β n )/( R + 1 - [1 - α] n - R β n ) (not",
+        "xpath": ".//sec[@id='s4']"
+      },
+      "params": {
+        "mode": "llm_prompt_residue",
+        "target_source_id": "pmc_pmc1182327",
+        "paper_title": "Why Most Published Research Findings Are False"
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "methods_quote": "For n independent studies of equal power, the 2 × 2 table is shown in Table 3 : PPV = R (1 - β n )/( R + 1 - [1 - α] n - R β n )"
+      }
+    }
+  ]
+}

@@ -66,6 +66,7 @@ CHECK_TYPE_TO_EG_FAMILY: dict[str, str] = {
     "grant_and_ethics_forensics": "reporting_completeness",
     "editorial_and_cartel_forensics": "methodological_check",
     "blot_splice_and_scale_bar": "image_integrity",
+    "seeded_rng_forensics": "data_integrity",
 }
 
 

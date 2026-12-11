@@ -85,6 +85,7 @@ CHECK_TYPE_TO_LAYER: dict[str, str] = {
     "grant_and_ethics_forensics": "funding_and_coi",
     "editorial_and_cartel_forensics": "citation_and_references",
     "blot_splice_and_scale_bar": "figures_and_plots",
+    "seeded_rng_forensics": "statistical_tables",
 }
 
 GIT_SHA40_RE = re.compile(r"^[0-9a-f]{40}$")

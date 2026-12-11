@@ -64,6 +64,7 @@ from forensics.law_review_forensics import (  # noqa: E402
 from forensics.llm_and_reference_forensics import verify_llm_prompt_residue  # noqa: E402
 from forensics.registry_diff import analyze_registry_timeline  # noqa: E402
 from forensics.reproducibility_crisis import extract_evidential_fragility_leads  # noqa: E402
+from forensics.seeded_rng_forensics import scan_jats_and_supplements_for_seeded_rng  # noqa: E402
 from forensics.source_anchor import (  # noqa: E402
     _http_get,
     _normalize_ws,
@@ -765,6 +766,25 @@ KERNEL_CHECK_SCHEMAS: dict[str, dict[str, Any]] = {
             "scale_bar_um": 50,
             "panel_width_px": 500,
             "claimed_fov_um": 50.0,
+        },
+    },
+    "seeded_rng_forensics": {
+        "summary": "Verify whether a published table column, spreadsheet column, or vector sequence reproduces a deterministic seeded PRNG stream (affine a + b*z or cubic-trend B(x)c + s*z) within rounding tolerance with excess bits beyond search chance, guarded against disclosed simulations or jitter.",
+        "verdicts": ["SEEDED_RNG_DATA_GENERATION", "REPRODUCED_CLEAN"],
+        "modes": ["affine", "trend", "scan_and_verify"],
+        "required_params": ["mode", "values"],
+        "optional_params": [
+            "generator", "seed", "offset", "covariate", "decimals", "tolerance",
+            "margin_bits", "max_ulp_tolerance", "search_space_size",
+            "simulation_or_jitter_disclosed", "is_jitter_axis", "label", "check_trend",
+        ],
+        "example_params": {
+            "mode": "affine",
+            "generator": "numpy_legacy:normal",
+            "seed": 42,
+            "offset": 100,
+            "values": ["12.34", "15.67"],
+            "simulation_or_jitter_disclosed": False,
         },
     },
 }
@@ -2572,6 +2592,10 @@ def cmd_precheck(args: argparse.Namespace) -> int:
 
     fab_leads = extract_jats_table_forensic_leads(raw)
     frag_leads = extract_evidential_fragility_leads(raw)
+    try:
+        seeded_rng_leads = scan_jats_and_supplements_for_seeded_rng(raw)
+    except Exception:
+        seeded_rng_leads = {"sequences_scanned": 0, "simulation_context_detected": False, "total_flagged": 0, "hits": []}
 
     # Adversarial concealment local precheck leads (correlation-matrix PSD, table skeletons, refs, NCT timelines)
     corr_mats = extract_jats_correlation_matrices(raw)
@@ -2707,6 +2731,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
         "version_links": version_links_pre,
         "linked_code_repos": linked_code_repos,
         "wave2_leads": wave2_leads,
+        "seeded_rng_leads": seeded_rng_leads,
     }
     out_path = cache_dir / "precheck_leads.json"
     out_path.write_text(json.dumps(leads, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -2724,7 +2749,8 @@ def cmd_precheck(args: argparse.Namespace) -> int:
         f"github_repos={len(linked_code_repos)}, "
         f"ratio_ci_flagged={len(wave2_leads['ratio_ci_flagged'])}, "
         f"llm_residue={len(wave2_leads['llm_residue'].get('unquoted_residue_hits') or [])}, "
-        f"timeline_flags={len(wave2_leads['review_timeline'].get('anomalies') or [])}"
+        f"timeline_flags={len(wave2_leads['review_timeline'].get('anomalies') or [])}, "
+        f"rng_hits={int(seeded_rng_leads.get('total_flagged') or 0)}"
     )
     if work_track in ("alzheimers-neuro", "preclinical-bio") or fig_blob_count > 0:
         print(f"Cross-paper lab sweep hint: python tools/desk.py lab-sweep --work-id {wid}")

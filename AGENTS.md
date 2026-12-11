@@ -75,12 +75,12 @@ python tools/desk.py release <work-id> paywalled_supplement
    - Describe only observable numbers, verbatim source quotes, and deterministic code outputs.
    - Never allege intent, misconduct, or personal character. Gate C rejects words such as `fraud`, `fraudster`, `lied`, `cheated`, `dishonest`, `corrupt`, `incompetent`, `shame`, `intentional fabrication`, `deliberate manipulation`, `malicious`, `criminal`, `charlatan`, and `grifter`.
 
-## Forensic Kernel Check Types (40)
+## Forensic Kernel Check Types (41)
 
 Run `python tools/desk.py schema <check_type>` for full `params`, `modes`, examples, and `required_falsification_fields`:
 
 - Statistical consistency, meta-analysis, psychometrics, ratios, & distribution bounds: `grim`, `grimmer`, `sprite_milp`, `nhst`, `contingency`, `regression_consistency`, `baseline_carlisle`, `evidential_fragility`, `clinical_psych_algebra`, `table_ratio_and_subgroup`
-- Synthetic data, spreadsheets (`.dta`/`.sav`/`.rds`/`.xlsx`), economics panels, STEM/ML/chemistry/physics, & code repos: `synthetic_data_forensics`, `spreadsheet_forensics`, `economics_forensics`, `stem_metrics_forensics`, `correlation_matrix_forensics`, `supplement_conservation`, `plot_geometry`, `reexecution_sandbox`, `paper_code_drift`
+- Synthetic data, seeded PRNG streams, spreadsheets (`.dta`/`.sav`/`.rds`/`.xlsx`), economics panels, STEM/ML/chemistry/physics, & code repos: `synthetic_data_forensics`, `seeded_rng_forensics`, `spreadsheet_forensics`, `economics_forensics`, `stem_metrics_forensics`, `correlation_matrix_forensics`, `supplement_conservation`, `plot_geometry`, `reexecution_sandbox`, `paper_code_drift`
 - Trial/pre-registration registries, version drift, biological reagents, grant/ethics records, document provenance, & conflicts of interest: `registry_diff`, `version_diff`, `bio_reagent_forensics`, `grant_and_ethics_forensics`, `document_provenance`, `funding_coi`
 - Figures, blot splices/scale bars, vector spectra/masking, portfolio reuse, editorial/LLM/citation integrity, multilingual/archival overlap, & legal authority: `subpanel_duplication`, `blot_splice_and_scale_bar`, `pdf_vector_forensics`, `portfolio_reuse`, `citation_forensics`, `citation_claim_integrity`, `llm_and_reference_forensics`, `editorial_and_cartel_forensics`, `spinbot_plagiarism`, `law_review_overlap`, `archival_humanities_forensics`, `structural_isomorphism`, `bluebook_footnote_laundering`, `legal_authority_misquotation`, `legal_coi_and_recycling`
 

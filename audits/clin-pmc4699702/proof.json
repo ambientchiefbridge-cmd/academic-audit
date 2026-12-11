@@ -1,0 +1,321 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc4699702",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Recomputing the Methods chi-square goodness-of-fit test from the authors' supplementary SAS code (N = 500 sampled articles across 2000-2014) yields chi-square = 29.61 (df = 14, p = 0.0086), reversing the paper's non-significant claim (p > 0.05) that the sample year distribution matches PubMed. In addition, Table 2 swaps the row labels for conflict-of-interest statements against the main text and SAS coding, labeling the 26 (5.9%) conflict-present articles as no-conflict and the 110 (24.9%) no-conflict articles as conflict-present. Other Table 2 counts, percentages, and 2x2 Fisher tests reproduce cleanly.",
+  "work_meta": {
+    "title": "Reproducible Research Practices and Transparency across the Biomedical Literature.",
+    "doi": "10.1371/journal.pbio.1002333",
+    "pmcid": "PMC4699702",
+    "openalex_id": "",
+    "pub_year": 2016,
+    "journal_name": "PLoS biology",
+    "journal_issn": "1544-9173",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Shareen A Iqbal",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Joshua D Wallach",
+        "orcid": "0000-0002-2816-6905",
+        "position": "middle"
+      },
+      {
+        "name": "Muin J Khoury",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Sheri D Schully",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "John P A Ioannidis",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Rollins School of Public Health",
+        "ror": null
+      },
+      {
+        "name": "Stanford School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "Stanford University",
+        "ror": null
+      },
+      {
+        "name": "Stanford University School of Humanities and Sciences",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [
+      {
+        "name": "David L Vaux",
+        "orcid": null,
+        "role": "academic_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_methods_year_gof_nhst",
+      "check_type": "nhst",
+      "claimed_verdict": "DECISION_P_MISMATCH",
+      "claim_summary": "Methods chi-square goodness-of-fit test comparing the 500 sampled articles by year (2000-2014) to the PubMed English-article year distribution reports p > 0.05, whereas the authors' S1 SAS Code inputs (chi2 = 29.6066, df = 14) yield p = 0.008642.",
+      "source_locator": {
+        "source_id": "pmc_pmc4699702",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec015']",
+        "verbatim_quote": "overall distribution of PMID numbers by year for English articles. The sample was found to be representative of the overall distribution (χ2 (df = 14), p > 0.05). This sample size was chosen because given 500 articles and assuming"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_s005_sas_code",
+          "source_kind": "oa_pdf",
+          "page_start": 18,
+          "page_end": 18,
+          "verbatim_quote": "DATA a; 952 INPUT year count expect; 953 CARDS;"
+        },
+        {
+          "source_id": "pmc_s005_sas_code",
+          "source_kind": "oa_pdf",
+          "page_start": 18,
+          "page_end": 19,
+          "verbatim_quote": "TABLES year / NOCUM CHISQ TESTP=(4.4050748 4.5316944 4.6830884"
+        }
+      ],
+      "params": {
+        "test_type": "chi2",
+        "stat": 29.606642,
+        "df1": 14,
+        "reported_p": 0.05,
+        "p_operator": ">",
+        "p_decimals": 2,
+        "alpha": 0.05
+      },
+      "counterfactual_summary": "Recomputing the one-way Pearson chi-square goodness-of-fit test from S1 SAS Code DATA a yields chi2 = 29.6066 (df = 14, p = 0.008642), flipping the non-significant p > 0.05 claim. A 2x15 contingency table treating expected counts as an independent N=500 sample yields chi2 = 14.9194 (p = 0.3837), and omitting WEIGHT count yields chi2 = 1.0223 (p = 0.999999).",
+      "falsification_checks": {
+        "model_adjustment_checked": "S1 SAS Code (pbio.1002333.s005.pdf, lines 951-980) specifies an unadjusted one-way PROC FREQ goodness-of-fit test (TABLES year / NOCUM CHISQ TESTP=(...); WEIGHT count;) with no covariates or continuity corrections; the likelihood-ratio G-test on the same 15 counts gives G2 = 29.7630 (df = 14, p = 0.008226), also < 0.01.",
+        "methods_quote": "The sample was found to be representative of the overall distribution (χ2 (df = 14), p > 0.05).",
+        "tailedness_verified": "Pearson chi-square goodness-of-fit with df = 14 is strictly an upper-tail test (Pr > ChiSq); no two-tailed doubling or directional ambiguity exists."
+      }
+    },
+    {
+      "id": "chk_table2_funding_contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "claim_summary": "Table 2 Funding distribution across Clinical Medicine (n = 211) and Other (n = 230) categories: column totals, cell percentages, and p < 0.0001 reproduce cleanly.",
+      "source_locator": {
+        "source_id": "pmc_pmc4699702",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pbio.1002333.t002']",
+        "verbatim_quote": "versus other journal categories. Variables Clinical Medicine Other p -value * n (%) n (%) Funding n = 211 n = 230 <0.0001 No Mention 142 (67.3) 86 (37.4) No Funding 9 (4.3) 3 (1.3) Public 17 (8.1)",
+        "anchored_numbers": [
+          "211"
+        ]
+      },
+      "params": {
+        "table": [
+          [142, 86],
+          [9, 3],
+          [17, 69],
+          [13, 6],
+          [12, 16],
+          [18, 50]
+        ],
+        "reported_col_totals": [211, 230],
+        "reported_p": 0.0001,
+        "p_operator": "<",
+        "p_decimals": 4,
+        "reported_percentages": [
+          {"count": 142, "denominator": 211, "reported_pct": 67.3},
+          {"count": 86, "denominator": 230, "reported_pct": 37.4},
+          {"count": 9, "denominator": 211, "reported_pct": 4.3},
+          {"count": 3, "denominator": 230, "reported_pct": 1.3},
+          {"count": 17, "denominator": 211, "reported_pct": 8.1},
+          {"count": 69, "denominator": 230, "reported_pct": 30.0},
+          {"count": 13, "denominator": 211, "reported_pct": 6.2},
+          {"count": 6, "denominator": 230, "reported_pct": 2.6},
+          {"count": 12, "denominator": 211, "reported_pct": 5.7},
+          {"count": 16, "denominator": 230, "reported_pct": 7.0},
+          {"count": 18, "denominator": 211, "reported_pct": 8.5},
+          {"count": 50, "denominator": 230, "reported_pct": 21.7}
+        ]
+      },
+      "counterfactual_summary": "All 6 Funding rows sum to 211 and 230 (total 441), all 12 reported percentages round within 0.05 percentage points, and both Pearson chi-square (65.71) and Monte Carlo Fisher-Freeman-Halton yield p < 0.0001.",
+      "falsification_checks": {
+        "methods_quote": "Articles in the clinical medicine journal category were almost twice as likely to not include any information on funding and to have private funding"
+      }
+    },
+    {
+      "id": "chk_table2_replication_citing_contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "claim_summary": "Table 2 Replication of Index Study 2x2 table (n = 110 vs n = 149) reproduces column totals and exact Fisher p = 0.2903.",
+      "source_locator": {
+        "source_id": "pmc_pmc4699702",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pbio.1002333.t002']",
+        "verbatim_quote": "No Statement on Novelty or Replication 60 (54.6) 57 (38.3) Article Citation n = 110 n = 149 Replication of Index Study 0 . 2903 No Citing Article 105 (95.4) 146 (98.0) At Least One Citing Article 5 (4.6) 3 (2.0)"
+      },
+      "params": {
+        "table": [
+          [105, 146],
+          [5, 3]
+        ],
+        "reported_col_totals": [110, 149],
+        "reported_p": 0.2903,
+        "p_decimals": 4,
+        "reported_percentages": [
+          {"count": 146, "denominator": 149, "reported_pct": 98.0},
+          {"count": 3, "denominator": 149, "reported_pct": 2.0}
+        ]
+      },
+      "counterfactual_summary": "Two-sided Fisher exact test on [[105, 146], [5, 3]] returns p = 0.290299, matching the reported 0.2903 exactly; 105/110 (95.45%) and 5/110 (4.55%) were rounded to 95.4% and 4.6% to sum to 100.0%.",
+      "falsification_checks": {
+        "methods_quote": "Based on Fisher-Freeman-Halton exact test with Monte Carlo approximation."
+      }
+    },
+    {
+      "id": "chk_table2_pmcid_contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "claim_summary": "Table 2 PMCID open-access 2x2 table (28/211 vs 57/230) reproduces counts, percentages, and Fisher exact p = 0.0025.",
+      "source_locator": {
+        "source_id": "pmc_pmc4699702",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pbio.1002333.t002']",
+        "verbatim_quote": "(7.1) 11 (4.8) Statement, Conflict Exists 58 (27.5) 52 (22.6) PMCID n = 211 n = 230 0.0025 Articles with PMCID 28 (13.3) 57 (24.8) *Based on Fisher-Freeman-Halton exact test with Monte Carlo approximation."
+      },
+      "params": {
+        "table": [
+          [28, 57],
+          [183, 173]
+        ],
+        "reported_col_totals": [211, 230],
+        "reported_p": 0.0025,
+        "p_decimals": 4,
+        "reported_percentages": [
+          {"count": 28, "denominator": 211, "reported_pct": 13.3},
+          {"count": 57, "denominator": 230, "reported_pct": 24.8}
+        ]
+      },
+      "counterfactual_summary": "Two-sided Fisher exact test on [[28, 57], [183, 173]] returns p = 0.002454 (0.0025 at 4 decimals), and 28/211 (13.3%) and 57/230 (24.8%) match exactly.",
+      "falsification_checks": {
+        "methods_quote": "Availability of free access in PubMed Central was based on assignment of a PCMID (yes/no)."
+      }
+    },
+    {
+      "id": "chk_table2_coi_contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "claim_summary": "Table 2 Statement of Conflict numeric cells ([[138, 167], [15, 11], [58, 52]]) conserve column margins (211, 230) and percentages, though the row labels for 'Statement, No Conflict Exists' (26 total) and 'Statement, Conflict Exists' (110 total) are inverted relative to Results text and S1 SAS Code.",
+      "source_locator": {
+        "source_id": "pmc_pmc4699702",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pbio.1002333.t002']",
+        "verbatim_quote": "Article, Data Excluded 1 (0.9) 2 (1.3) At Least One Citing Article, Data Included 8 (7.3) 8 (5.4) Statement of Conflict n = 211 n = 230 0.2397 No Statement 138 (65.4) 167 (72.6) Statement, No Conflict Exists 15"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc4699702",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='sec002']",
+          "verbatim_quote": "articles had no conflict of interest statement (305 [69.2%]). Of the remaining, 110 (24.9%) did not report any conflicts of interest and 26 (5.9%) reported conflicts of interest. For the 15 randomized controlled trials, eight"
+        },
+        {
+          "source_id": "pmc_s005_sas_code",
+          "source_kind": "oa_pdf",
+          "page_start": 4,
+          "page_end": 4,
+          "verbatim_quote": "211 VALUE Conflictsf 0=\"No Statement\" 212 1=\"Statement Exists, Conflicts 213 Present\" 214 2=\"Statement Exists, No Conflicts\""
+        }
+      ],
+      "params": {
+        "table": [
+          [138, 167],
+          [15, 11],
+          [58, 52]
+        ],
+        "reported_col_totals": [211, 230],
+        "reported_percentages": [
+          {"count": 138, "denominator": 211, "reported_pct": 65.4},
+          {"count": 167, "denominator": 230, "reported_pct": 72.6},
+          {"count": 15, "denominator": 211, "reported_pct": 7.1},
+          {"count": 11, "denominator": 230, "reported_pct": 4.8},
+          {"count": 58, "denominator": 211, "reported_pct": 27.5},
+          {"count": 52, "denominator": 230, "reported_pct": 22.6}
+        ]
+      },
+      "counterfactual_summary": "Within Table 2, margins (211, 230), percentages, and Fisher-Freeman-Halton p = 0.2393 (reported 0.2397) are arithmetically consistent, but the middle and bottom row labels are swapped relative to Results text (110 [24.9%] no conflicts; 26 [5.9%] conflicts) and S1 SAS Code (1=Conflicts Present, 2=No Conflicts).",
+      "falsification_checks": {
+        "methods_quote": "The large majority of the 441 articles had no conflict of interest statement (305 [69.2%]). Of the remaining, 110 (24.9%) did not report any conflicts of interest and 26 (5.9%) reported conflicts of interest."
+      }
+    },
+    {
+      "id": "chk_editorial_timeline",
+      "check_type": "editorial_and_cartel_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "claim_summary": "JATS editorial review chronology (received 2015-10-13, accepted 2015-11-19, published 2016-01-04; 37-day turnaround) shows no chronological inversion or rapid-acceptance anomaly.",
+      "source_locator": {
+        "source_id": "pmc_pmc4699702",
+        "source_kind": "jats_xml",
+        "xpath": ".//history",
+        "verbatim_quote": "13 10 2015 19 11 2015"
+      },
+      "params": {
+        "mode": "review_timeline_impossibility",
+        "received_date": "2015-10-13",
+        "accepted_date": "2015-11-19",
+        "published_date": "2016-01-04",
+        "article_kind": "empirical"
+      },
+      "counterfactual_summary": "Turnaround from receipt (2015-10-13) to acceptance (2015-11-19) is 37 days, followed by publication on 2016-01-04.",
+      "falsification_checks": {
+        "methods_quote": "Two investigators independently characterized and then cross-compared all extractions in groups of 50 articles at a time."
+      }
+    },
+    {
+      "id": "chk_llm_residue",
+      "check_type": "llm_and_reference_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "claim_summary": "Full-text JATS XML contains zero conversational LLM prompt or refusal boilerplate patterns.",
+      "source_locator": {
+        "source_id": "pmc_pmc4699702",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec001']",
+        "verbatim_quote": "In this study, we aimed to assess the current status of reproducibility and transparency in a random sample of published biomedical journal articles"
+      },
+      "params": {
+        "mode": "llm_prompt_residue",
+        "target_source_id": "pmc_pmc4699702",
+        "paper_title": "Reproducible Research Practices and Transparency across the Biomedical Literature."
+      },
+      "counterfactual_summary": "Deterministic scan of the 2016 PLOS Biology XML returned zero conversational AI assistant residue hits.",
+      "falsification_checks": {
+        "methods_quote": "In this study, we aimed to assess the current status of reproducibility and transparency in a random sample of published biomedical journal articles"
+      }
+    }
+  ]
+}

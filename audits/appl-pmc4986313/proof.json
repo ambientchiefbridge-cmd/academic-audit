@@ -1,0 +1,222 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc4986313",
+  "track": "applied-econ",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "We verified five deterministic checks against the published BMJ article and tables on Mexico's 2014 sugar-sweetened beverage excise tax. Complete-case sample attrition (205,827 minus 715 dropped observations equals 205,112; 0.3%), cross-table household panel counts (6,253 panel vs. 5,657-5,813 yearly households), Table 1 percentage totals (100.0%), and all 24 monthly counterfactual comparisons and annual volume totals in Table 2 (-6.1% taxed, +3.9% untaxed) reproduced within rounding bounds. Text screening and publication dates showed no anomalies, though raw Nielsen microdata and the supplemental file were unavailable for re-estimation.",
+  "work_meta": {
+    "title": "Beverage purchases from stores in Mexico under the excise tax on sugar sweetened beverages: observational study.",
+    "doi": "10.1136/bmj.h6704",
+    "pmcid": "PMC4986313",
+    "openalex_id": "",
+    "pub_year": 2016,
+    "journal_name": "BMJ (Clinical research ed.)",
+    "journal_issn": "0959-8138",
+    "subfield": "Economics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "M Arantxa Colchero",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Barry M Popkin",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Juan A Rivera",
+        "orcid": "0000-0003-2586-4908",
+        "position": "middle"
+      },
+      {
+        "name": "Shu Wen Ng",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of North Carolina at Chapel Hill",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIDDK NIH HHS",
+      "NICHD NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": "2015-11-24",
+      "published_date": "2016-01-06",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_01_attrition_contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "table": [
+          [
+            205112,
+            715
+          ]
+        ],
+        "reported_row_totals": [
+          205827
+        ],
+        "reported_percentages": [
+          {
+            "count": 715,
+            "denominator": 205827,
+            "reported_pct": 0.3,
+            "decimals": 1
+          }
+        ],
+        "stated_subject_n": 205827
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc4986313",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "205 827 household-month observations from 6286 households. We used complete case analysis; 715 observations (0.3%) were dropped because of missing information on the highest educational attainment of",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc4986313",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Consequently, our analytic sample included 205 112 household months across 6253 households, of which 86% participated in all rounds. Each household is weighted based on household composition, locality, and socioeconomic measures",
+          "xpath": ".//body"
+        }
+      ],
+      "counterfactual_summary": "Complete-case observation attrition (205,827 total minus 715 excluded equals 205,112 analytic household-months, or 0.347% rounding to 0.3%) satisfies exact arithmetic conservation.",
+      "falsification_checks": {
+        "methods_quote": "205 827 household-month observations from 6286 households. We used complete case analysis; 715 observations (0.3%) were dropped because of missing information on the highest educational attainment of"
+      }
+    },
+    {
+      "id": "chk_02_panel_table1_conservation",
+      "check_type": "economics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "cross_table_sample_conservation",
+        "target_source_id": "pmc_pmc4986313",
+        "table_a_n": 6253,
+        "table_b_n": 5657,
+        "table_a_label": "Analytic panel (2012-2014 unique households)",
+        "table_b_label": "Table 1 (2014 sample households)",
+        "discloses_sample_restriction": true
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc4986313",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "used data on the purchase of beverages in Mexico from January 2012 to December 2014 from an unbalanced panel of 6253 households providing 205 112 observations in 53 cities with more than 50 000 inhabitants. To test whether",
+        "xpath": ".//abstract"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc4986313",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(standard errors) unless stated otherwise Characteristics 2012 2013 2014 No of sample households 5813 5775 5657 No of projected households* 16 215 694 16 419 030 16 618 996 Household socioeconomic",
+          "xpath": ".//table-wrap[@id='tbl1']"
+        }
+      ],
+      "counterfactual_summary": "The 9.53% difference between 6,253 total analytic households and 5,657 households observed in 2014 (5,813 in 2012; 5,775 in 2013) is below the 15% conservation threshold and explicitly explained by the disclosed unbalanced panel design (86% participating in all rounds).",
+      "falsification_checks": {
+        "methods_quote": "Consequently, our analytic sample included 205 112 household months across 6253 households, of which 86% participated in all rounds. Each household is weighted based on household composition, locality, and socioeconomic measures"
+      }
+    },
+    {
+      "id": "chk_03_table2_reexecution",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "PMC4986313_fullText.xml",
+            "sha256": "a9ff68b623fb8f23e083f291faf33cf3c48385f6b1cd678fb5ca15373241c2d8"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "mean_taxed_rel_diff_pct",
+        "published_target": -6.1,
+        "tolerance": 0.05
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc4986313",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.38 170 0.34 -19** -9.9 Nov 187 0.38 166 0.34 -20** -10.9 Dec 185 0.38 163 0.33 -22** -11.9 Average over 2014 192 — 180 — -12** -6.1 Untaxed beverages Jan 845 1.88 908 2.02 63** 7.5 Feb 842 1.87 899 2.00",
+        "xpath": ".//table-wrap[@id='tbl2']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc4986313",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "average change of -6.1% over 2014. In total, during 2014 the average urban Mexican purchased 4241 mL (seven 600 mL or 20 oz bottles) fewer taxed beverages than expected (based on pretax trends).",
+          "xpath": ".//body"
+        },
+        {
+          "source_id": "pmc_pmc4986313",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "36 mL/capita/day (4% relative to the counterfactual), which translates to the purchase of 12 827 mL (21 600 mL or 20 oz bottles) more untaxed beverages by the average urban Mexican over 2014",
+          "xpath": ".//body"
+        }
+      ],
+      "counterfactual_summary": "All 24 monthly counterfactual and post-tax entries in Table 2 are simultaneously feasible under standard +-0.5 mL rounding, yielding a 12-month taxed relative mean of -6.0833% (vs. -6.1% reported), untaxed mean of +3.9417% (vs. +3.9% reported), and day-weighted significant-month totals consistent with -4,241 mL and +12,827 mL.",
+      "falsification_checks": {
+        "methods_quote": "back transformed the logged outcomes into milliliters per capita by calculating and applying Duan smearing factors. 38 Specifically, Duan smearing ensures that in the presence of non-zero variances in the"
+      }
+    },
+    {
+      "id": "chk_04_llm_residue_screen",
+      "check_type": "llm_and_reference_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "llm_prompt_residue",
+        "target_source_id": "pmc_pmc4986313",
+        "paper_title": "Beverage purchases from stores in Mexico under the excise tax on sugar sweetened beverages: observational study.",
+        "paper_studies_llms_or_prompts": false
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc4986313",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "applied a pre-post quasiexperimental approach using difference in difference analyses along with fixed effects models, 36 37 with fixed effects at the household level. Fixed effect models have several advantages,",
+        "xpath": ".//body"
+      },
+      "counterfactual_summary": "Full-text screening of the canonical JATS XML detected zero conversational assistant prompt or refusal strings outside or inside quotation marks.",
+      "falsification_checks": {
+        "methods_quote": "applied a pre-post quasiexperimental approach using difference in difference analyses along with fixed effects models, 36 37 with fixed effects at the household level. Fixed effect models have several advantages,"
+      }
+    },
+    {
+      "id": "chk_05_editorial_timeline",
+      "check_type": "editorial_and_cartel_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "review_timeline_impossibility",
+        "accepted_date": "2015-11-24",
+        "published_date": "2016-01-06",
+        "article_kind": "empirical",
+        "is_invited_or_editorial": false,
+        "transferred_manuscript_disclosed": false
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc4986313",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Salud Pública and the Carolina Population Center. The authors have no competing interests. No additional data are available.",
+        "xpath": ".//abstract"
+      },
+      "counterfactual_summary": "JATS publication chronology (accepted 2015-11-24, published 2016-01-06, a 43-day post-acceptance interval) contains no inverted dates or same-day acceptance anomalies; received_date is omitted in the publisher JATS record.",
+      "falsification_checks": {
+        "methods_quote": "Salud Pública and the Carolina Population Center. The authors have no competing interests. No additional data are available."
+      }
+    }
+  ]
+}

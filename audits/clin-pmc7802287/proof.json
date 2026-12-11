@@ -1,0 +1,437 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc7802287",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Deterministic checks of Table 1 found that five integer-measured baseline means in the saccharin arm (age, triglycerides, total cholesterol, HDL, and LDL) cannot arise from the reported group size of 13 under standard rounding.\nEvery one of those five averages matches an exact whole-number sum divided by 11, indicating an undocumented omission of two participants or a misstated arm count.\nSex totals, baseline balance across arms, review timeline, and registry alignment with NCT03032640 passed without anomalies.",
+  "work_meta": {
+    "title": "High-dose saccharin supplementation does not induce gut microbiota changes or glucose intolerance in healthy humans and mice.",
+    "doi": "10.1186/s40168-020-00976-w",
+    "pmcid": "PMC7802287",
+    "openalex_id": "",
+    "pub_year": 2021,
+    "journal_name": "Microbiome",
+    "journal_issn": "2049-2618",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT02835859",
+      "NCT03032640"
+    ],
+    "authors": [
+      {
+        "name": "Joan Serrano",
+        "orcid": "0000-0001-6002-116X",
+        "position": "first"
+      },
+      {
+        "name": "Kathleen R Smith",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Audra L Crouch",
+        "orcid": "0000-0003-3529-0418",
+        "position": "middle"
+      },
+      {
+        "name": "Vandana Sharma",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "George A Kyriazis",
+        "orcid": "0000-0001-9514-3482",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "College of Medicine",
+        "ror": null
+      },
+      {
+        "name": "College of Arts & Sciences",
+        "ror": null
+      },
+      {
+        "name": "Sanford Burnham Prebys Medical Discovery Institute",
+        "ror": null
+      },
+      {
+        "name": "Translational Research Institute for Metabolism and Diabetes",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Institute of Diabetes and Digestive and Kidney Diseases",
+      "NIDDK NIH HHS",
+      "NIAID NIH HHS",
+      "National Institute of Food and Agriculture"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_grim_saccharin_age",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "description": "GRIM granularity check on Table 1 baseline Age (28.91 years) for the Saccharin arm (reported n = 13).",
+      "source_locator": {
+        "source_id": "pmc_pmc7802287",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "Saccharin Lactisole Sac + Lac P value 11 (3/8) 13 (4/9) 12 (2/10) 10 (5/5) Age, year 24.91 ± 1.59 28.91 ± 2.60 32.92 ± 2.78 28.80 ± 2.91 0.199 Height, cm 166.61 ± 2.37 169.03 ± 3.31 164.54 ± 1.92",
+        "anchored_numbers": [
+          "13",
+          "28.91",
+          "2.60"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7802287",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='Sec2']",
+          "verbatim_quote": "participants A total of fifty-four participants were randomized to four treatment groups. Forty-six subjects completed the study and were included in all analyses. Eight participants were excluded from the analysis",
+          "anchored_numbers": [
+            "Forty-six"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7802287",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "LDL:HDL ratio 1.36 ± 0.17 1.67 ± 0.22 1.77 ± 0.25 1.26 ± 0.19 0.115 All values are mean ± SEM. Baseline differences between groups were assessed by ANCOVA using sex as covariate M/F male/female, BMI body mass index, HDL high-density cholesterol,",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "n": 13,
+        "reported_mean": "28.91",
+        "decimals": 2,
+        "items_per_score": 1
+      },
+      "counterfactual_summary": "For n = 13 integer ages, 28.91 * 13 = 375.83, and nearest feasible means are 28.85 (375/13) or 28.92 (376/13); 28.91 reproduces identically at n = 11 (318/11 = 28.9091).",
+      "falsification_checks": {
+        "instrument_items_per_score_verified": true,
+        "items_quote": "Placebo (n=11): Age 24.91 = 274/11; Lactisole (n=12): Age 32.92 = 395/12; Sac + Lac (n=10): Age 28.80 = 288/10. All 15 integer-unit cells (Age, Triglycerides, Total cholesterol, HDL, LDL) across the three comparator arms equal integer/N to two decimals, confirming items_per_score = 1.",
+        "unweighted_sample_confirmed": true
+      }
+    },
+    {
+      "id": "chk_grim_saccharin_triglycerides",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "description": "GRIM granularity check on Table 1 baseline Triglycerides (71.82 mg/dL) for the Saccharin arm (reported n = 13).",
+      "source_locator": {
+        "source_id": "pmc_pmc7802287",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "87.55 ± 2.40 92.00 ± 2.41 91.63 ± 2.64 90.00 ± 1.23 0.519 Triglycerides, mg/dL 72.36 ± 7.93 71.82 ± 13.88 87.42 ± 12.85 65.70 ± 7.57 0.605 Total cholesterol, mg/dL 166.91 ± 9.38 163.82 ± 10.09",
+        "anchored_numbers": [
+          "71.82",
+          "13.88"
+        ]
+      },
+      "params": {
+        "n": 13,
+        "reported_mean": "71.82",
+        "decimals": 2,
+        "items_per_score": 1
+      },
+      "counterfactual_summary": "For n = 13 integer mg/dL values, 71.82 * 13 = 933.66, and nearest feasible means are 71.77 (933/13) or 71.85 (934/13); 71.82 reproduces identically at n = 11 (790/11 = 71.8182).",
+      "falsification_checks": {
+        "instrument_items_per_score_verified": true,
+        "items_quote": "Placebo (n=11): Triglycerides 72.36 = 796/11; Lactisole (n=12): Triglycerides 87.42 = 1049/12; Sac + Lac (n=10): Triglycerides 65.70 = 657/10, confirming integer mg/dL measurement.",
+        "unweighted_sample_confirmed": true
+      }
+    },
+    {
+      "id": "chk_grim_saccharin_total_chol",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "description": "GRIM granularity check on Table 1 baseline Total cholesterol (163.82 mg/dL) for the Saccharin arm (reported n = 13).",
+      "source_locator": {
+        "source_id": "pmc_pmc7802287",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "7.93 71.82 ± 13.88 87.42 ± 12.85 65.70 ± 7.57 0.605 Total cholesterol, mg/dL 166.91 ± 9.38 163.82 ± 10.09 182.33 ± 8.25 154.60 ± 7.47 0.333 HDL, mg/dL 66.55 ± 4.12 57.55 ± 3.74 62.58 ± 4.60",
+        "anchored_numbers": [
+          "163.82",
+          "10.09"
+        ]
+      },
+      "params": {
+        "n": 13,
+        "reported_mean": "163.82",
+        "decimals": 2,
+        "items_per_score": 1
+      },
+      "counterfactual_summary": "For n = 13 integer mg/dL values, 163.82 * 13 = 2129.66, and nearest feasible means are 163.77 (2129/13) or 163.85 (2130/13); 163.82 reproduces identically at n = 11 (1802/11 = 163.8182).",
+      "falsification_checks": {
+        "instrument_items_per_score_verified": true,
+        "items_quote": "Placebo (n=11): Total cholesterol 166.91 = 1836/11; Lactisole (n=12): 182.33 = 2188/12; Sac + Lac (n=10): 154.60 = 1546/10, confirming integer mg/dL measurement.",
+        "unweighted_sample_confirmed": true
+      }
+    },
+    {
+      "id": "chk_grim_saccharin_hdl",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "description": "GRIM granularity check on Table 1 baseline HDL (57.55 mg/dL) for the Saccharin arm (reported n = 13).",
+      "source_locator": {
+        "source_id": "pmc_pmc7802287",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "mg/dL 166.91 ± 9.38 163.82 ± 10.09 182.33 ± 8.25 154.60 ± 7.47 0.333 HDL, mg/dL 66.55 ± 4.12 57.55 ± 3.74 62.58 ± 4.60 64.80 ± 3.96 0.236 LDL, mg/dL 85.91 ± 7.92 91.82 ± 7.47 102.25 ± 7.29",
+        "anchored_numbers": [
+          "57.55",
+          "3.74"
+        ]
+      },
+      "params": {
+        "n": 13,
+        "reported_mean": "57.55",
+        "decimals": 2,
+        "items_per_score": 1
+      },
+      "counterfactual_summary": "For n = 13 integer mg/dL values, 57.55 * 13 = 748.15, and nearest feasible means are 57.54 (748/13) or 57.62 (749/13); 57.55 reproduces identically at n = 11 (633/11 = 57.5455).",
+      "falsification_checks": {
+        "instrument_items_per_score_verified": true,
+        "items_quote": "Placebo (n=11): HDL 66.55 = 732/11; Lactisole (n=12): HDL 62.58 = 751/12; Sac + Lac (n=10): HDL 64.80 = 648/10, confirming integer mg/dL measurement.",
+        "unweighted_sample_confirmed": true
+      }
+    },
+    {
+      "id": "chk_grim_saccharin_ldl",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "description": "GRIM granularity check on Table 1 baseline LDL (91.82 mg/dL) for the Saccharin arm (reported n = 13).",
+      "source_locator": {
+        "source_id": "pmc_pmc7802287",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "HDL, mg/dL 66.55 ± 4.12 57.55 ± 3.74 62.58 ± 4.60 64.80 ± 3.96 0.236 LDL, mg/dL 85.91 ± 7.92 91.82 ± 7.47 102.25 ± 7.29 76.50 ± 9.24 0.162 Cholesterol:HDL ratio 2.58 ± 0.18 2.95 ± 0.27 3.08",
+        "anchored_numbers": [
+          "91.82",
+          "7.47"
+        ]
+      },
+      "params": {
+        "n": 13,
+        "reported_mean": "91.82",
+        "decimals": 2,
+        "items_per_score": 1
+      },
+      "counterfactual_summary": "For n = 13 integer mg/dL values, 91.82 * 13 = 1193.66, and nearest feasible means are 91.77 (1193/13) or 91.85 (1194/13); 91.82 reproduces identically at n = 11 (1010/11 = 91.8182).",
+      "falsification_checks": {
+        "instrument_items_per_score_verified": true,
+        "items_quote": "Placebo (n=11): LDL 85.91 = 945/11; Lactisole (n=12): LDL 102.25 = 1227/12; Sac + Lac (n=10): LDL 76.50 = 765/10, confirming integer mg/dL measurement.",
+        "unweighted_sample_confirmed": true
+      }
+    },
+    {
+      "id": "chk_grim_placebo_age_clean",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Control GRIM check on Table 1 baseline Age (24.91 years) for the Placebo arm (n = 11).",
+      "source_locator": {
+        "source_id": "pmc_pmc7802287",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "Placebo Saccharin Lactisole Sac + Lac P value 11 (3/8) 13 (4/9) 12 (2/10) 10 (5/5) Age, year 24.91 ± 1.59 28.91 ± 2.60 32.92 ± 2.78 28.80 ± 2.91 0.199",
+        "anchored_numbers": [
+          "11",
+          "24.91"
+        ]
+      },
+      "params": {
+        "n": 11,
+        "reported_mean": "24.91",
+        "decimals": 2,
+        "items_per_score": 1
+      },
+      "counterfactual_summary": "Placebo baseline age 24.91 at n = 11 reproduces cleanly from integer sum 274 (274/11 = 24.9091).",
+      "falsification_checks": {
+        "methods_quote": "All values are mean ± SEM. Baseline differences between groups were assessed by ANCOVA using sex as covariate"
+      }
+    },
+    {
+      "id": "chk_contingency_sex_table1",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Contingency margin conservation check across Table 1 M/F participant counts and stated total N = 46.",
+      "source_locator": {
+        "source_id": "pmc_pmc7802287",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "Total, n (M/F) Placebo Saccharin Lactisole Sac + Lac P value 11 (3/8) 13 (4/9) 12 (2/10) 10 (5/5)",
+        "anchored_numbers": [
+          "11",
+          "3",
+          "8",
+          "13",
+          "4",
+          "9",
+          "12",
+          "2",
+          "10",
+          "5"
+        ]
+      },
+      "params": {
+        "table": [
+          [3, 8],
+          [4, 9],
+          [2, 10],
+          [5, 5]
+        ],
+        "reported_row_totals": [11, 13, 12, 10],
+        "reported_col_totals": [14, 32],
+        "stated_subject_n": 46
+      },
+      "counterfactual_summary": "Table 1 sex counts sum cleanly to 14 males, 32 females, and 46 total participants (chi2 = 2.94, p = 0.402).",
+      "falsification_checks": {
+        "methods_quote": "Forty-six subjects completed the study and were included in all analyses."
+      }
+    },
+    {
+      "id": "chk_baseline_carlisle_table1",
+      "check_type": "baseline_carlisle",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Correlation-adjusted Carlisle-Stouffer baseline distribution check comparing Placebo (n=11) and Saccharin (n=13) across 9 continuous variables in Table 1.",
+      "source_locator": {
+        "source_id": "pmc_pmc7802287",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "Placebo Saccharin Lactisole Sac + Lac P value 11 (3/8) 13 (4/9) 12 (2/10) 10 (5/5) Age, year 24.91 ± 1.59 28.91 ± 2.60 32.92 ± 2.78 28.80 ± 2.91 0.199 Height, cm 166.61 ± 2.37 169.03 ± 3.31 164.54 ± 1.92 172.53 ± 2.23 0.494 Weight, kg 59.00 ± 1.81 64.52 ± 3.49 62.13 ± 1.90 66.57 ± 2.64 0.305 BMI, kg/m 2 21.29 ± 0.62 22.40 ± 0.53 22.93 ± 0.47 22.38 ± 0.78 0.261 Glucose, mg/dL 87.55 ± 2.40 92.00 ± 2.41 91.63 ± 2.64 90.00 ± 1.23 0.519 Triglycerides, mg/dL 72.36 ± 7.93 71.82 ± 13.88 87.42 ± 12.85 65.70 ± 7.57 0.605 Total cholesterol, mg/dL 166.91 ± 9.38 163.82 ± 10.09 182.33 ± 8.25 154.60 ± 7.47 0.333 HDL, mg/dL 66.55 ± 4.12 57.55 ± 3.74 62.58 ± 4.60 64.80 ± 3.96 0.236 LDL, mg/dL 85.91 ± 7.92 91.82 ± 7.47 102.25 ± 7.29 76.50 ± 9.24 0.162",
+        "anchored_numbers": [
+          "24.91",
+          "28.91",
+          "66.55",
+          "57.55"
+        ]
+      },
+      "params": {
+        "variables": [
+          {"name": "Age", "type": "continuous", "n1": 11, "mean1": 24.91, "sd1": 5.2734, "n2": 13, "mean2": 28.91, "sd2": 9.3744},
+          {"name": "Height", "type": "continuous", "n1": 11, "mean1": 166.61, "sd1": 7.8604, "n2": 13, "mean2": 169.03, "sd2": 11.9344},
+          {"name": "Weight", "type": "continuous", "n1": 11, "mean1": 59.0, "sd1": 6.0031, "n2": 13, "mean2": 64.52, "sd2": 12.5834},
+          {"name": "BMI", "type": "continuous", "n1": 11, "mean1": 21.29, "sd1": 2.0563, "n2": 13, "mean2": 22.4, "sd2": 1.9109},
+          {"name": "Glucose", "type": "continuous", "n1": 11, "mean1": 87.55, "sd1": 7.9599, "n2": 13, "mean2": 92.0, "sd2": 8.6894},
+          {"name": "Triglycerides", "type": "continuous", "n1": 11, "mean1": 72.36, "sd1": 26.3008, "n2": 13, "mean2": 71.82, "sd2": 50.0451},
+          {"name": "Total_cholesterol", "type": "continuous", "n1": 11, "mean1": 166.91, "sd1": 31.1099, "n2": 13, "mean2": 163.82, "sd2": 36.38},
+          {"name": "HDL", "type": "continuous", "n1": 11, "mean1": 66.55, "sd1": 13.6645, "n2": 13, "mean2": 57.55, "sd2": 13.4848},
+          {"name": "LDL", "type": "continuous", "n1": 11, "mean1": 85.91, "sd1": 26.2677, "n2": 13, "mean2": 91.82, "sd2": 26.9335}
+        ],
+        "max_corr": 0.5,
+        "alpha_tail": 0.001
+      },
+      "counterfactual_summary": "Baseline balance across 9 variables between Placebo and Saccharin yields correlation-adjusted Carlisle-Stouffer Z = 0.2064 (two-sided p = 0.8365).",
+      "falsification_checks": {
+        "methods_quote": "A sealed envelope with the randomization allocation sequence (SAS procedure PROC PLAN) was given to the pharmacist who prepared and provided the appropriate treatment."
+      }
+    },
+    {
+      "id": "chk_registry_nct03032640",
+      "check_type": "registry_diff",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Trial registry alignment check against ClinicalTrials.gov record NCT03032640 cited in Trial registration and Ethics sections.",
+      "source_locator": {
+        "source_id": "pmc_pmc7802287",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='Sec9']",
+        "verbatim_quote": "system; BD Bioscience, CA). Glucose concentrations were measured by a point of care device (NOVA StatStrip Meter); insulin, C-peptide, total GLP1, and glucagon concentrations by immunoassay (Milliplex Map",
+        "anchored_numbers": []
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7802287",
+          "source_kind": "jats_xml",
+          "xpath": ".//abstract",
+          "verbatim_quote": "Trial registration Trial registration number NCT03032640 , registered on January 26, 2017.",
+          "anchored_numbers": [
+            "26",
+            "2017"
+          ]
+        }
+      ],
+      "params": {
+        "nct_source_id": "ctgov_nct03032640",
+        "paper_received_date": "2020-07-14",
+        "paper_claims": {
+          "published_primary_outcomes": [
+            "Glucose concentrations were measured by a point of care device (NOVA StatStrip Meter); insulin, C-peptide, total GLP1, and glucagon concentrations by immunoassay (Milliplex Map Kit, Millipore, MA)."
+          ],
+          "published_timeframe": "2 weeks intervention plus 2 weeks recovery",
+          "analyzed_n": 46,
+          "disclosed_in_paper": true,
+          "retrospective_registration_checked": true
+        }
+      },
+      "counterfactual_summary": "NCT03032640 was prospectively submitted on 2016-11-11 (76 days before 2017-01-26 start) with matching NOVA StatStrip Meter and Milliplex Map Kit primary assays; screened n = 102 vs analyzed n = 46 is accounted for in Supp. Figure 1.",
+      "falsification_checks": {
+        "methods_quote": "Trial registration Trial registration number NCT03032640, registered on January 26, 2017."
+      }
+    },
+    {
+      "id": "chk_editorial_timeline",
+      "check_type": "editorial_and_cartel_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Peer-review timeline chronology check on JATS received, accepted, and published dates.",
+      "source_locator": {
+        "source_id": "pmc_pmc7802287",
+        "source_kind": "jats_xml",
+        "xpath": ".//front/article-meta/history",
+        "verbatim_quote": "14 7 2020 7 12 2020",
+        "anchored_numbers": [
+          "14",
+          "7",
+          "2020",
+          "12"
+        ]
+      },
+      "params": {
+        "mode": "review_timeline_impossibility",
+        "received_date": "2020-07-14",
+        "accepted_date": "2020-12-07",
+        "published_date": "2021-01-12",
+        "article_kind": "empirical"
+      },
+      "counterfactual_summary": "Peer review spanned 146 days from receipt (2020-07-14) to acceptance (2020-12-07), followed by publication on 2021-01-12, with no timeline inversion.",
+      "falsification_checks": {
+        "methods_quote": "14 7 2020 7 12 2020"
+      }
+    },
+    {
+      "id": "chk_llm_prompt_residue",
+      "check_type": "llm_and_reference_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Automated scan for conversational LLM prompt or refusal boilerplate across the JATS XML full text.",
+      "source_locator": {
+        "source_id": "pmc_pmc7802287",
+        "source_kind": "jats_xml",
+        "xpath": ".//abstract",
+        "verbatim_quote": "Background Non-caloric artificial sweeteners (NCAS) are widely used as a substitute for dietary sugars to control body weight or glycemia.",
+        "anchored_numbers": []
+      },
+      "params": {
+        "mode": "llm_prompt_residue",
+        "target_source_id": "pmc_pmc7802287",
+        "paper_title": "High-dose saccharin supplementation does not induce gut microbiota changes or glucose intolerance in healthy humans and mice."
+      },
+      "counterfactual_summary": "Full-text JATS XML scan detected zero conversational LLM prompt or refusal residue patterns.",
+      "falsification_checks": {
+        "methods_quote": "Background Non-caloric artificial sweeteners (NCAS) are widely used as a substitute for dietary sugars to control body weight or glycemia."
+      }
+    }
+  ]
+}
