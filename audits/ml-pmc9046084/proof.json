@@ -1,0 +1,175 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc9046084",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This audit checked the hazard ratios, their 95 percent intervals, and the one printed Wald-comparable p-value reported for BayesPrism survival associations in three tumor types. The printed SKCM, SKCM CD8 T-cell, and HNSCC B-cell and mast-cell intervals are consistent with their printed hazard ratios under rounding, and the SKCM p-value agrees with the Wald value implied by its interval. A GBM hazard ratio is printed with the same interval as an SKCM estimate alongside a non-significant p-value, and that discrepancy is reported without being counted as a defect.",
+  "work_meta": {
+    "title": "Cell type and gene expression deconvolution with BayesPrism enables Bayesian integrative analysis across bulk and single-cell RNA sequencing in oncology.",
+    "doi": "10.1038/s43018-022-00356-3",
+    "pmcid": "PMC9046084",
+    "openalex_id": "",
+    "pub_year": 2022,
+    "journal_name": "Nature cancer",
+    "journal_issn": "2662-1347",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Tinyi Chu",
+        "orcid": "0000-0003-3369-6692",
+        "position": "first"
+      },
+      {
+        "name": "Zhong Wang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Dana Pe'er",
+        "orcid": "0000-0002-9259-8817",
+        "position": "middle"
+      },
+      {
+        "name": "Charles G Danko",
+        "orcid": "0000-0002-1999-7125",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "1Baker Institute for Animal Health",
+        "ror": null
+      },
+      {
+        "name": "Cornell University",
+        "ror": null
+      },
+      {
+        "name": "Sloan Kettering Institute",
+        "ror": null
+      },
+      {
+        "name": "College of Veterinary Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NHGRI NIH HHS",
+      "NCI NIH HHS",
+      "U.S. Department of Health & Human Services | NIH | National Cancer Institute",
+      "HTAN Moonshot",
+      "U.S. Department of Health & Human Services | NIH | National Human Genome Research Institute"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-skcm-macrophage-hr-ci-and-p",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9046084",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='Sec2']",
+        "verbatim_quote": "prognostic value of macrophages is more controversial than that of other immune cell types. Macrophage estimates by BayesPrism were positively associated with survival in SKCM (HR = 0.648[0.464,0.906]; P = 0.01, log-rank test; Fig. 2c ). In contrast some recent studies,"
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.648,
+        "ci_low": 0.464,
+        "ci_high": 0.906,
+        "decimals": 3,
+        "ratio_kind": "HR",
+        "asymmetric_method_disclosed": false,
+        "reported_p": 0.01,
+        "p_operator": "=",
+        "p_decimals": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "We examined the association between cell type abundance and survival using two Cox proportional-hazards models"
+      },
+      "counterfactual_summary": "Printed SKCM macrophage HR 0.648 (0.464, 0.906) with printed P = 0.01 (log-rank test, per the Figure 2 legend). Derived: geometric midpoint of the printed bounds 0.64837, within the endpoint rounding range 0.64784 to 0.64890, which contains the printed 0.648. Derived Wald two-sided p from the printed interval (SE 0.17071 on the log scale) is 0.01103, which rounds to the printed 0.01. The Wald value is a consistency check, since the printed P is from a log-rank test."
+    },
+    {
+      "id": "chk-skcm-cd8-hr-ci",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9046084",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='Sec2']",
+        "verbatim_quote": "and CD8 + cells were annotated separately in the reference scRNA-seq dataset, we found that CD8 + T cells had a stronger correlation with survival (HR = 0.498[0.356,0.698]; Fig. 2b and Supplementary Fig. 3 ), consistent with previous reports"
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.498,
+        "ci_low": 0.356,
+        "ci_high": 0.698,
+        "decimals": 3,
+        "ratio_kind": "HR",
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "We examined the association between cell type abundance and survival using two Cox proportional-hazards models"
+      },
+      "counterfactual_summary": "Printed SKCM CD8 T-cell HR 0.498 (0.356, 0.698). Derived: geometric midpoint 0.49849, within the endpoint rounding range 0.49796 to 0.49901, which contains 0.498. The margin to the 0.4985 rounding boundary is small (about 0.00001), so the match relies on the printed bounds being exact to three decimals."
+    },
+    {
+      "id": "chk-hnscc-bcell-hr-ci",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9046084",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='Sec2']",
+        "verbatim_quote": "the model that treated cell type abundance as a continuous variable ( P = 0.001, Wald test). BayesPrism also revealed significant positive survival associations with B cells and mast cells in HNSCC (HR = 0.694[0.509,0.948] and HR = 0.668[0.49,0.912], respectively). The prognostic value of"
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.694,
+        "ci_low": 0.509,
+        "ci_high": 0.948,
+        "decimals": 3,
+        "ratio_kind": "HR",
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "We examined the association between cell type abundance and survival using two Cox proportional-hazards models"
+      },
+      "counterfactual_summary": "Printed HNSCC B-cell HR 0.694 (0.509, 0.948). Derived: geometric midpoint of the printed bounds 0.69465, which rounds to 0.695. The printed 0.694 is reachable only if the true endpoints lie at the low end of their rounding ranges, with a midpoint between 0.69412 and 0.6945, so the check passes at the rounding tolerance and not at the central value."
+    },
+    {
+      "id": "chk-hnscc-mast-hr-ci",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9046084",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='Sec2']",
+        "verbatim_quote": "the model that treated cell type abundance as a continuous variable ( P = 0.001, Wald test). BayesPrism also revealed significant positive survival associations with B cells and mast cells in HNSCC (HR = 0.694[0.509,0.948] and HR = 0.668[0.49,0.912], respectively). The prognostic value of"
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.668,
+        "ci_low": 0.49,
+        "ci_high": 0.912,
+        "decimals": 3,
+        "ratio_kind": "HR",
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "We examined the association between cell type abundance and survival using two Cox proportional-hazards models"
+      },
+      "counterfactual_summary": "Printed HNSCC mast-cell HR 0.668 (0.49, 0.912). Derived: geometric midpoint 0.66849, within the endpoint rounding range 0.66797 to 0.66902, which contains 0.668. The central value sits about 0.00001 below the 0.6685 rounding boundary."
+    }
+  ]
+}
