@@ -1,0 +1,221 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc9823570",
+  "track": "applied-econ",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "Three deterministic checks reproduced within rounding: the Table 2 sex counts and percentages, the Table 2 wealth-index categories and total of 2,101, and the Table 3 crude hypertension odds ratio with its P value. Six other printed values do not agree with neighbouring numbers, including a Table 3 adjusted odds ratio of 2.64 printed outside its own interval of 0.07 to 2.10 and three Table 2 count-percentage pairs. Each looks like a single transcription slip, so they are listed for readers and not counted as defects.",
+  "work_meta": {
+    "title": "Factors Influencing Adoption and Use of Telemedicine Services in Rural Areas of China: Mixed Methods Study.",
+    "doi": "10.2196/40771",
+    "pmcid": "PMC9823570",
+    "openalex_id": "",
+    "pub_year": 2022,
+    "journal_name": "JMIR public health and surveillance",
+    "journal_issn": "2369-2960",
+    "subfield": "Economics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Yumeng Du",
+        "orcid": "0000-0002-6430-9440",
+        "position": "first"
+      },
+      {
+        "name": "Qiru Zhou",
+        "orcid": "0000-0001-5915-271X",
+        "position": "middle"
+      },
+      {
+        "name": "Weibin Cheng",
+        "orcid": "0000-0002-9845-6676",
+        "position": "middle"
+      },
+      {
+        "name": "Zhang Zhang",
+        "orcid": "0000-0001-9344-6578",
+        "position": "middle"
+      },
+      {
+        "name": "Weiming Tang",
+        "orcid": "0000-0002-9026-707X",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Institute for Global Health and Infectious Disease",
+        "ror": null
+      },
+      {
+        "name": "University of North Carolina at Chapel Hill",
+        "ror": null
+      },
+      {
+        "name": "Harvard University",
+        "ror": null
+      },
+      {
+        "name": "Stanford University",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [
+      {
+        "name": "Amaryllis Mavragani",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[1]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-t2-sex-counts-over-derived-denominator",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9823570",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(84.60) 82.32-86.63 Age (years), mean (SD) Continuous 61.4 (14.41) 60.57-62.15 Sex, n (%) Male 1364 (72.94) 70.46-75.29 Female 506 (27.06) 24.71-29.54 Education level, n (%) Junior high school or below",
+        "xpath": ".//table-wrap[@id='table2']",
+        "anchored_numbers": [
+          "1364",
+          "72.94"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            1364,
+            506
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 1364,
+            "denominator": 1870,
+            "reported_pct": 72.94,
+            "decimals": 2
+          },
+          {
+            "count": 506,
+            "denominator": 1870,
+            "reported_pct": 27.06,
+            "decimals": 2
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "The quantitative data were exported to Stata SE 16.0 (StataCorp) for statistical analysis. Descriptive statistics such as frequencies (n), proportions (%) with 95% CIs, and numerical summary measures (including means and SDs) were used to describe the data."
+      },
+      "counterfactual_summary": "Table 2 prints male 1,364 (72.94%) and female 506 (27.06%) for sex. The denominator 1,870 is derived as the sum of the two printed counts. Derived: 1,364 over 1,870 is 72.94% and 506 over 1,870 is 27.06%, matching both printed percentages at two decimals. Its agreement on a denominator of 1,870 is contrasted with the abstract fraction in a separate finding. No value was read off a figure image."
+    },
+    {
+      "id": "chk-t3-hypertension-crude-ratio-and-p",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9823570",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(0.48-3.90) .56 Health needs and demand of family members Hypertension No Ref .06 N/A .17 Yes 0.38 (0.14-1.05) .06 0.46 (0.15-1.40) .17 Diabetes No Ref .38 N/A .26 Yes 0.61 (0.20-1.82) .38 0.49 (0.14-1.68)",
+        "xpath": ".//table-wrap[@id='table3']",
+        "anchored_numbers": [
+          "0.38",
+          "0.14",
+          "1.05"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.38,
+        "ci_low": 0.14,
+        "ci_high": 1.05,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "reported_p": 0.06,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "alpha": 0.05,
+        "ci_level": 0.95
+      },
+      "falsification_checks": {
+        "methods_quote": "sociodemographic factors, access to digital health care, and health needs and demand factors. We conducted univariate and multivariate analyses using Firth logistic regression to examine the correlations of telemedicine uptake. A thematic approach was used, guided by"
+      },
+      "counterfactual_summary": "Table 3 crude OR for hypertension (Yes) is 0.38 with 95% CI 0.14 to 1.05 and P = .06. Derived: the geometric midpoint of the interval is 0.3834, which rounds to the printed 0.38. The derived Wald p-value is 0.0598, which rounds to the printed .06. The CI includes 1 and the printed P is above 0.05, so the interval and the P value agree on the decision. No value was read off a figure image."
+    },
+    {
+      "id": "chk-t2-wealth-index-categories-sum-and-percent",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9823570",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "626 (29.80) 27.73-31.94 >5 727 (34.60) 32.05-37.25 Financial situation (wealth index) <20% 420 (19.99) 17.66-22.54 20%-40% 411 (19.56) 17.85-21.39 40%-60% 429 (20.42) 18.64-22.32 60%-80% 419 (19.94)",
+        "xpath": ".//table-wrap[@id='table2']",
+        "anchored_numbers": [
+          "420",
+          "19.99"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            420,
+            411,
+            429,
+            419,
+            422
+          ]
+        ],
+        "reported_row_totals": [
+          2101
+        ],
+        "reported_percentages": [
+          {
+            "count": 420,
+            "denominator": 2101,
+            "reported_pct": 19.99,
+            "decimals": 2
+          },
+          {
+            "count": 411,
+            "denominator": 2101,
+            "reported_pct": 19.56,
+            "decimals": 2
+          },
+          {
+            "count": 429,
+            "denominator": 2101,
+            "reported_pct": 20.42,
+            "decimals": 2
+          },
+          {
+            "count": 419,
+            "denominator": 2101,
+            "reported_pct": 19.94,
+            "decimals": 2
+          },
+          {
+            "count": 422,
+            "denominator": 2101,
+            "reported_pct": 20.09,
+            "decimals": 2
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "The quantitative data were exported to Stata SE 16.0 (StataCorp) for statistical analysis. Descriptive statistics such as frequencies (n), proportions (%) with 95% CIs, and numerical summary measures (including means and SDs) were used to describe the data."
+      },
+      "counterfactual_summary": "Table 2 wealth index categories print 420, 411, 429, 419 and 422, with percentages 19.99, 19.56, 20.42, 19.94 and 20.09 and N = 2,101. Derived: the five counts sum to 2,101 (matching the printed total) and each count over 2,101 reproduces its printed percentage at two decimals. The derived percentages sum to 100.00. No value was read off a figure image."
+    }
+  ]
+}
