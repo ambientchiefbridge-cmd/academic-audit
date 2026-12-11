@@ -1,6 +1,6 @@
 # Academic audit catalog
 
-Verified audits: 434 (134 confirmed findings, 300 clean controls) | Open cohort works in queue: 39304
+Verified audits: 434 (134 confirmed findings, 300 clean controls) | Open cohort works in queue: 39314
 
 ## Published machine-verified audits
 
@@ -499,9 +499,9 @@ Verified audits: 434 (134 confirmed findings, 300 clean controls) | Open cohort 
 | 52 | `psyc-pmc5515028` | `psych-behavior` | 49.2 (8.5/7.0/33.7) | `PMC5515028` | finding:same_team(Weiming Tang & Joseph D ->clin-pmc6112627), finding:same_author(Weiming Tang->clin-pmc6112627) | Community engagement in sexual health and uptake of HIV testing and syphilis testing among |
 | 53 | `nutr-pmc11280217` | `nutrition-epi` | 49.0 (10.2/6.0/32.8) | `PMC11280217` | finding:same_author(Thierry Claudien Uhaweni->nutr-pmc12810831), finding:same_journal(PLoS ONE->appl-pmc10256178) | Factors affecting the prevention of unwanted pregnancies among young adolescents in second |
 | 54 | `nutr-pmc7182503` | `nutrition-epi` | 49.0 (10.6/4.7/33.7) | `PMC7182503` | finding:same_team(Toni-Kim Clarke & Daniel->psyc-pmc7717538), finding:same_author(Daniel B Rosoff->psyc-pmc7717538) | Educational attainment impacts drinking behaviors and risk for alcohol dependence: results |
-| 55 | `psyc-pmc6021386` | `psych-behavior` | 48.9 (13.2/6.9/28.8) | `PMC6021386` | finding:same_institution(Stanford University Scho->clin-pmc13497253), finding:same_institution(Stanford University Scho->clin-pmc13726918) | Uncovering hidden brain state dynamics that regulate performance and decision-making durin |
-| 56 | `ml-pmc1637082` | `ml-compbio` | 48.8 (11.6/6.0/31.1) | `PMC1637082` | finding:same_institution(Broad Institute->alzh-pmc3498958), finding:same_institution(Broad Institute->alzh-pmc5656389) | Bushes in the Tree of Life |
-| 57 | `alzh-pmc5564396` | `alzheimers-neuro` | 48.2 (13.2/7.3/27.7) | `PMC5564396` | finding:same_author(Li‐Huei Tsai->clin-pmc9714926), finding:same_institution(Howard Hughes Medical In->alzh-pmc3498958) | Interaction of FUS and HDAC1 regulates DNA damage response and repair in neurons |
-| 58 | `nutr-pmc10884610` | `nutrition-epi` | 48.2 (10.6/3.6/34.0) | `PMC10884610` | finding:same_author(Lindsey Smith Taillie->appl-pmc3639863), finding:same_author(Lindsey Smith Taillie->appl-pmc5852833) | Adherence to the Planetary Health Diet Index and correlation with nutrients of public heal |
-| 59 | `nutr-pmc10568387` | `nutrition-epi` | 48.1 (4.6/10.2/33.4) | `PMC10568387` | finding:same_team(Richard Nsengiyumva & Th->nutr-pmc12810831), finding:same_author(Thierry Claudien Uhaweni->nutr-pmc12810831) | Sexuality and Sexual and Reproductive Health Depiction in Social Media: Content Analysis o |
-| 60 | `prec-pmc5042324` | `preclinical-bio` | 48.1 (18.9/4.4/24.8) | `PMC5042324` | finding:same_institution(Massachusetts Institute ->clin-pmc9714926), finding:same_journal(Nature->alzh-pmc3498958) | Parkinson-associated risk variant in distal enhancer of α-synuclein modulates target gene  |
+| 55 | `appl-pmc6940394` | `applied-econ` | 48.9 (14.1/6.9/27.9) | `PMC6940394` | finding:same_institution(Shanghai Jiao Tong Unive->clin-pmc9491115), finding:same_journal(Nature Communications->prec-pmc9156717) | Gut stem cell aging is driven by mTORC1 via a p38 MAPK-p53 pathway. |
+| 56 | `psyc-pmc6021386` | `psych-behavior` | 48.9 (13.2/6.9/28.8) | `PMC6021386` | finding:same_institution(Stanford University Scho->clin-pmc13497253), finding:same_institution(Stanford University Scho->clin-pmc13726918) | Uncovering hidden brain state dynamics that regulate performance and decision-making durin |
+| 57 | `ml-pmc1637082` | `ml-compbio` | 48.8 (11.6/6.0/31.1) | `PMC1637082` | finding:same_institution(Broad Institute->alzh-pmc3498958), finding:same_institution(Broad Institute->alzh-pmc5656389) | Bushes in the Tree of Life |
+| 58 | `appl-pmc5374023` | `applied-econ` | 48.6 (19.1/7.4/22.1) | `PMC5374023` | finding:same_institution(The University of Texas ->clin-pmc13135162), finding:same_journal(Nature->alzh-pmc3498958) | Effective combinatorial immunotherapy for castration-resistant prostate cancer. |
+| 59 | `alzh-pmc5564396` | `alzheimers-neuro` | 48.2 (13.2/7.3/27.7) | `PMC5564396` | finding:same_author(Li‐Huei Tsai->clin-pmc9714926), finding:same_institution(Howard Hughes Medical In->alzh-pmc3498958) | Interaction of FUS and HDAC1 regulates DNA damage response and repair in neurons |
+| 60 | `nutr-pmc10884610` | `nutrition-epi` | 48.2 (10.6/3.6/34.0) | `PMC10884610` | finding:same_author(Lindsey Smith Taillie->appl-pmc3639863), finding:same_author(Lindsey Smith Taillie->appl-pmc5852833) | Adherence to the Planetary Health Diet Index and correlation with nutrients of public heal |
