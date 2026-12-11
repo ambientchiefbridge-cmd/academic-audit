@@ -1,0 +1,212 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc9720355",
+  "track": "nutrition-epi",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This audit checked the printed counts, percentages, odds ratios, and confidence intervals in the two tables of this BRFSS cross-sectional study of smokeless tobacco use and dental visits. Three table rows fail deterministic checks as printed: the current-smoking odds ratio has a confidence interval whose bounds are reversed, and two count rows do not sum to their printed totals. The findings are provisional until independent review confirms the printed values, and the audit makes no claim about the cause of these printed values.",
+  "work_meta": {
+    "title": "Smokeless tobacco use and dental care utilization, using a National dataset.",
+    "doi": "10.1016/j.abrep.2022.100472",
+    "pmcid": "PMC9720355",
+    "openalex_id": "",
+    "pub_year": 2022,
+    "journal_name": "Addictive behaviors reports",
+    "journal_issn": "2352-8532",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "R Constance Wiener",
+        "orcid": null,
+        "position": "first"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "West Virginia University",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIGMS NIH HHS",
+      "National Institutes of Health",
+      "National Institute of General Medical Sciences"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-table2-current-smoking-ci-reversed",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc9720355",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='t0010']",
+        "verbatim_quote": "Smoking Current 1.98 1.77, 1.44 <0.0001 Former 1.30 1.18, 1.44 <0.0001 Never Reference",
+        "anchored_numbers": [
+          "1.98",
+          "1.77",
+          "1.44"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.98,
+        "ci_low": 1.77,
+        "ci_high": 1.44,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "asymmetric_method_disclosed": false,
+        "ci_level": 0.95
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": true,
+        "rounding_precision_and_catchment_verified": true,
+        "table_or_methods_quote": "Table 2 row for current smoking: OR 1.98, 95 % CI printed as 1.77, 1.44, p <0.0001. The point estimate lies outside the printed interval and the lower bound exceeds the upper bound."
+      },
+      "counterfactual_summary": "Printed OR 1.98 with printed interval 1.77 to 1.44. The lower bound exceeds the upper bound by 0.33 and the point estimate lies 0.54 above the upper bound. The geometric mean of the printed bounds is sqrt(1.77 x 1.44) = 1.596, not 1.98. Reproducing 1.98 as the log-scale midpoint would need an upper bound of 2.21 (computed: 1.98 squared divided by 1.77 = 2.21). The former-smoking row prints an upper bound of 1.44, so the audit does not establish which value was intended."
+    },
+    {
+      "id": "chk-table1-nhw-row-total-mismatch",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc9720355",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='t0005']",
+        "verbatim_quote": "Race/ethnicity <0.0001 Non-Hispanic white 59,944 64.1 49,632 70.1 20,312 29.9 Non-Hispanic black 5959 11.1 3447 59.7 2512 40.3 Hispanic 7897 21.4 4742 56.5 3155 43.5 Other",
+        "anchored_numbers": [
+          "59,944",
+          "64.1",
+          "49,632",
+          "20,312"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            49632,
+            20312
+          ],
+          [
+            3447,
+            2512
+          ],
+          [
+            4742,
+            3155
+          ],
+          [
+            7306,
+            3715
+          ]
+        ],
+        "reported_row_totals": [
+          59944,
+          5959,
+          7897,
+          11021
+        ],
+        "reported_col_totals": [
+          65127,
+          29694
+        ],
+        "stated_subject_n": 94821
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Table 1 Bivariate description of dental visit within the year with variables of interest, 2020 BRFSS (n = 94,821)."
+      },
+      "counterfactual_summary": "The non-Hispanic white row prints a total of 59,944, but its printed dental-visit and no-visit counts (49,632 and 20,312) sum to 69,944, a difference of 10,000. With 69,944 the four race rows sum to 94,821, which matches the printed sample size; as printed they sum to 84,821. The printed row counts for dental visits (65,127) and no visits (29,694) match the column totals."
+    },
+    {
+      "id": "chk-table1-smokeless-row-cells-mismatch",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc9720355",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='t0005']",
+        "verbatim_quote": "94,821 100 65 127 65.1 29,694 34.9 Smokeless Tobacco use <0.0001 Yes 2929 2.6 1487 51.0 63,640 49.0 No 91,892 97.4 1422 65.5 28,252 34.5",
+        "anchored_numbers": [
+          "2929",
+          "1487",
+          "63,640",
+          "91,892",
+          "1422",
+          "28,252"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            1487,
+            63640
+          ],
+          [
+            1422,
+            28252
+          ]
+        ],
+        "reported_row_totals": [
+          2929,
+          91892
+        ],
+        "reported_col_totals": [
+          65127,
+          29694
+        ],
+        "stated_subject_n": 94821
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Table 1 Bivariate description of dental visit within the year with variables of interest, 2020 BRFSS (n = 94,821)."
+      },
+      "counterfactual_summary": "As printed, the smokeless-tobacco 'Yes' row cells (1,487 and 63,640) sum to 65,127, not its total of 2,929, and the 'No' row cells (1,422 and 28,252) sum to 29,674, not 91,892. The printed values reconcile if 63,640 is the 'No' row dental-visit count (91,892 minus 28,252) and 1,442 is the 'Yes' row no-visit count (2,929 minus 1,487). The printed 1,422 differs from that 1,442 by 20."
+    },
+    {
+      "id": "chk-table2-aor-smokeless-log-midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9720355",
+        "source_kind": "jats_xml",
+        "xpath": ".//abstract",
+        "verbatim_quote": "adjusting for sex, race/ethnicity, age, education, income, health insurance, smoking, and region. The adjusted odds ratio was 1.42 (95 %CI: 1.17, 1.69; p = 0.0002).",
+        "anchored_numbers": [
+          "1.42",
+          "1.17",
+          "1.69",
+          "0.0002"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.42,
+        "ci_low": 1.17,
+        "ci_high": 1.69,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "asymmetric_method_disclosed": false,
+        "ci_level": 0.95,
+        "reported_p": 0.0002,
+        "p_operator": "=",
+        "p_decimals": 4,
+        "alpha": 0.05
+      },
+      "falsification_checks": {
+        "methods_quote": "Data frequencies, bivariate analyses with Rao Scott Chi square, and logistic regression analyses were conducted."
+      },
+      "counterfactual_summary": "The adjusted OR 1.42 with interval 1.17 to 1.69 passes the kernel log-scale midpoint test (asymmetry z = 0.10, below its 0.35 threshold). The geometric midpoint of the interval is 1.406, and the Wald p-value implied by the interval is 0.00019, which agrees with the printed 0.0002."
+    }
+  ]
+}
