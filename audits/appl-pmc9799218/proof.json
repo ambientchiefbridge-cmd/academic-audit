@@ -1,0 +1,152 @@
+{
+  "schema": "audit-proof.v1",
+  "work_id": "appl-pmc9799218",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "verdict_codes": [
+    "REPRODUCED_CLEAN"
+  ],
+  "audited_at": "2026-12-11T17:06:00-06:00",
+  "auditor_model": "antigravity-hourly",
+  "bundle_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "work_meta": {
+    "work_id": "appl-pmc9799218",
+    "pmcid": "PMC9799218",
+    "doi": "10.1093/geronb/gbac138",
+    "openalex_id": "https://openalex.org/W4297145341",
+    "title": "The Role of Incarceration as a Risk Factor for Cognitive Impairment",
+    "journal": "The Journals of Gerontology: Series B",
+    "publication_date": "2022-09-25",
+    "authors": [
+      {
+        "name": "Robynn J. A. Cox",
+        "orcid": "0000-0003-3687-786X",
+        "institutions": [
+          "University of California, Riverside"
+        ]
+      },
+      {
+        "name": "Robert B. Wallace",
+        "orcid": "0000-0001-6040-3803",
+        "institutions": [
+          "University of Iowa"
+        ]
+      }
+    ],
+    "editors": [
+      {
+        "name": "Jessica Kelley",
+        "orcid": null,
+        "role": "Decision Editor",
+        "source_xpath": "//front//contrib[@contrib-type='editor']"
+      }
+    ],
+    "review_timeline": {
+      "received": "2021-09-19",
+      "editorial_decision": "2022-09-09",
+      "published_epub": "2022-09-25",
+      "published_collection": "2022-12"
+    },
+    "data_deposit_urls": [],
+    "priority_profile_links": {
+      "confirmed_links": [],
+      "clean_links": [],
+      "related_work_ids": [
+        "ml-pmc7875770",
+        "nutr-pmc12904250"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-cohort-prior-concurrent-conservation",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9799218",
+        "xpath": "//body/sec[5]/sec[3]/p",
+        "verbatim_quote": "this way, incarceration status is documented in every survey year, which allows us to create our key independent variable of interest: incarcerated prior to the 48+ cognition survey ( N = 567). Given the conceptual framework and research suggests that there could be direct effects of incarceration on cognition during incarceration, as well as indirect effects after release, we also created a dichotomous variable to control for those incarcerated at the time of the 48+ cognition survey year for which the TICS-m was administered ( N = 60, of which 6 were not incarcerated prior to the 48+ cognition survey)."
+      },
+      "params": {
+        "table": [
+          [567, 6]
+        ],
+        "reported_row_totals": [573]
+      },
+      "falsification_checks": {
+        "methods_quote": "this way, incarceration status is documented in every survey year, which allows us to create our key independent variable of interest: incarcerated prior to the 48+ cognition survey ( N = 567)."
+      }
+    },
+    {
+      "id": "chk-cohort-total-sample-conservation",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9799218",
+        "xpath": "//body/sec[6]/fig/caption/p",
+        "verbatim_quote": "N = 8,021, N (FI/I) = 573, and N (NI) = 7,448."
+      },
+      "params": {
+        "table": [
+          [573, 7448]
+        ],
+        "reported_row_totals": [8021]
+      },
+      "falsification_checks": {
+        "methods_quote": "By 2016, 8,021 men and women took the cognition survey. Multiple imputation by chained equations (MICE) was used to impute missing values due to item nonresponse."
+      }
+    },
+    {
+      "id": "chk-underweight-ticsm-nhst",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9799218",
+        "xpath": "//body/sec[6]/sec[1]/p[3]",
+        "verbatim_quote": "whereas underweight individuals scored lower (-0.755, p = .159) than individuals with normal weight."
+      },
+      "params": {
+        "test_type": "t",
+        "stat": -1.411215,
+        "df1": 7990,
+        "tails": 2,
+        "reported_p": 0.159,
+        "p_operator": "=",
+        "p_decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "Missing values were imputed using MICE. All regressions, except Model 1, included urban and region fixed effects and were run using Stata/MP 16 ( StataCorp, 2019 )."
+      }
+    },
+    {
+      "id": "chk-reexecution-tables-1-to-4",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9799218",
+        "xpath": "//body/sec[6]/sec[1]/p[1]",
+        "verbatim_quote": "Table 2 presents regression coefficients measuring the effect of a prior incarceration on the TICS-m scores for Models 1, 5, 6, and 10 (see Appendix Figure 3 and Appendix Table 1 for the full models)."
+      },
+      "params": {
+        "script": "repro.py",
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "table1_ci_contained_fraction",
+        "published_target": 1.0,
+        "tolerance": 0.001,
+        "datasets": [
+          {
+            "filename": "data/table1_summary_ci.csv",
+            "sha256": "78491e360cac59b4d7cf0769034b5781d99b0942be7871240b78cb6a64f178b6"
+          },
+          {
+            "filename": "data/tables_2_3_4_regressions.csv",
+            "sha256": "ec257757c374e54e4bffd9989ccf20d1450c50c6904c3aec51e18ede4a108bbc"
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "We estimated the association between TICS-m scores and incarceration using multiple regression analysis. The difference in odds of cognitive impairment between FI and NI were estimated using logistic regression."
+      }
+    }
+  ]
+}
