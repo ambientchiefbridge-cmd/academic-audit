@@ -194,6 +194,7 @@ code { font: 12.5px var(--mono); background: transparent; padding: 0; }
 .network-workspace.is-compact .network-stage { min-height: 516px; height: 516px; }
 .network-stage canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 .network-stage canvas:active { cursor: grabbing; }
+.net-lod-hint { position: absolute; top: 12px; left: 12px; z-index: 3; pointer-events: none; padding: 5px 9px; border: 1px solid rgba(148, 163, 184, 0.24); background: rgba(9, 17, 32, 0.78); color: #94a3b8; font: 10.5px/1.2 var(--mono); backdrop-filter: blur(6px); max-width: calc(100% - 170px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .net-toolbar { position: absolute; top: 12px; right: 12px; display: flex; gap: 5px; z-index: 3; }
 .net-toolbar button { font: 11.5px/1.2 var(--mono); padding: 5px 9px; border: 1px solid rgba(148, 163, 184, 0.32); background: rgba(9, 17, 32, 0.84); color: #e2e8f0; cursor: pointer; backdrop-filter: blur(6px); }
 .net-toolbar button:hover { border-color: #93c5fd; background: rgba(23, 37, 64, 0.94); color: #ffffff; }
@@ -337,6 +338,7 @@ footer a { color: var(--link); }
   <div class="network-workspace is-compact">
     <div class="network-stage">
       <canvas id="home-network-canvas" aria-label="Interactive Audit Map of academic subjects, institutions, and researchers"></canvas>
+      <div id="home-network-canvas-lod" class="net-lod-hint"></div>
       <div id="home-network-canvas-tooltip" class="net-tooltip" role="tooltip"></div>
       <div class="net-toolbar">
         <button type="button" id="home-network-canvas-zin" title="Zoom in">+</button>
@@ -936,6 +938,37 @@ footer a { color: var(--link); }
       adj[n.id] = {};
       incEdges[n.id] = [];
     }
+    // Precompute per-region institution priority ranks for clean macro semantic zoom
+    var instByReg = {};
+    var allInsts = [];
+    for (var iRank = 0; iRank < nodes.length; iRank++) {
+      var nr = nodes[iRank];
+      if (nr.kind !== 'institution') continue;
+      allInsts.push(nr);
+      var rk = nr.primary_track || '_other';
+      if (!instByReg[rk]) instByReg[rk] = [];
+      instByReg[rk].push(nr);
+    }
+    function _cmpInstRank(a, b) {
+      return (b.finding_count || 0) - (a.finding_count || 0)
+        || (b.concentration_index || 0) - (a.concentration_index || 0)
+        || (b.audited_count || 0) - (a.audited_count || 0)
+        || (b.queued_count || 0) - (a.queued_count || 0)
+        || String(a.label || '').localeCompare(String(b.label || ''));
+    }
+    allInsts.sort(_cmpInstRank);
+    for (var gi = 0; gi < allInsts.length; gi++) {
+      allInsts[gi]._globalInstRank = gi;
+    }
+    var macroHubLimit = CFG.compact ? 4 : 6;
+    for (var rKey in instByReg) {
+      var lst = instByReg[rKey];
+      lst.sort(_cmpInstRank);
+      for (var ri = 0; ri < lst.length; ri++) {
+        lst[ri]._instRankInRegion = ri;
+        lst[ri]._isMacroHub = (ri < macroHubLimit);
+      }
+    }
     for (var j = 0; j < edges.length; j++) {
       var e = edges[j];
       if (!nodeMap[e.source] || !nodeMap[e.target]) continue;
@@ -945,8 +978,9 @@ footer a { color: var(--link); }
       incEdges[e.target].push(e);
     }
 
+    var baseResetZoom = CFG.compact ? 0.94 : 0.96;
     var state = {
-      zoom: CFG.compact ? 1.02 : 1.0,
+      zoom: baseResetZoom,
       panX: 0,
       panY: 0,
       targetZoom: null,
@@ -967,7 +1001,8 @@ footer a { color: var(--link); }
       track: '',
       showQueued: true,
       search: '',
-      visibleSet: {}
+      visibleSet: {},
+      interactiveSet: {}
     };
 
     var pfx = CFG.controlsPrefix || '';
@@ -980,6 +1015,7 @@ footer a { color: var(--link); }
     var zoomOutBtn = document.getElementById(CFG.canvasId + '-zout');
     var resetBtn = document.getElementById(CFG.canvasId + '-reset');
     var tooltipEl = document.getElementById(CFG.canvasId + '-tooltip');
+    var lodHintEl = document.getElementById(CFG.canvasId + '-lod');
     var prefersReducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var animStart = performance.now ? performance.now() : Date.now();
     var animPhase = 0;
@@ -1105,15 +1141,18 @@ footer a { color: var(--link); }
     }
 
     function nodeRadius(n) {
-      var zBoost = Math.min(1.35, Math.max(0.85, Math.sqrt(state.zoom)));
+      var zBoost = Math.min(1.30, Math.max(0.84, Math.sqrt(state.zoom)));
       if (n.kind === 'article') {
-        if (n.status === 'finding') return 5.8 * zBoost;
-        if (n.status === 'clean') return 5.2 * zBoost;
-        return 3.1 * zBoost;
+        if (n.status === 'finding') return 4.2 * zBoost;
+        if (n.status === 'clean') return 3.6 * zBoost;
+        return 2.3 * zBoost;
       }
       var deg = (n.audited_count || 0) + (n.mapped_queued_count || 0);
-      var boost = Math.min(4.8, Math.log(1 + deg) / Math.LN2 * 1.05);
-      return ((n.kind === 'institution' ? 6.4 : 4.8) + boost) * Math.min(1.25, Math.max(0.9, Math.sqrt(state.zoom)));
+      var zNode = Math.min(1.22, Math.max(0.88, Math.sqrt(state.zoom)));
+      if (n.kind === 'institution') {
+        return (4.6 + Math.min(3.4, Math.log(1 + deg) / Math.LN2 * 0.75)) * zNode;
+      }
+      return (3.5 + Math.min(2.6, Math.log(1 + deg) / Math.LN2 * 0.65)) * zNode;
     }
 
     function drawRoundedRect(x, y, r) {
@@ -1210,6 +1249,20 @@ footer a { color: var(--link); }
       var activeId = state.hoverId || state.selectedId;
       var activeNb = activeId ? (adj[activeId] || {}) : null;
       var activeRegId = state.selectedRegionId || state.hoverRegionId;
+      var isMacro = !activeId && state.zoom < 1.55;
+      var isMeso = !activeId && state.zoom >= 1.55 && state.zoom < 2.20;
+      var isMicro = !!activeId || state.zoom >= 2.20;
+      if (lodHintEl) {
+        if (activeId && nodeMap[activeId]) {
+          lodHintEl.textContent = 'Focused · ' + (nodeMap[activeId].short_label || nodeMap[activeId].label);
+        } else if (isMacro) {
+          lodHintEl.textContent = 'Subjects & top hubs · click a subject or scroll to zoom';
+        } else if (isMeso) {
+          lodHintEl.textContent = 'Institutions & discrepancies · zoom further for researchers';
+        } else {
+          lodHintEl.textContent = 'Researchers & audited papers view';
+        }
+      }
       var breathe = prefersReducedMotion ? 0 : Math.sin(animPhase * 1.35);
 
       // Layer 1: Subject continents (organic topographic latent density contours + catalog starfield)
@@ -1223,17 +1276,17 @@ footer a { color: var(--link); }
         var ery = reg.ry * scaleY;
         var pal = regionPalette(reg.heat_polarity || 0, reg.status === 'frontier');
         var isRegFocus = (activeRegId === reg.id);
-        var regDim = (activeRegId && !isRegFocus && !activeId) ? 0.35 : (reg.status === 'frontier' ? 0.72 : 1.0);
-        var pulse = (reg.heat_polarity > 0.25 && !activeId) ? (1.0 + breathe * 0.03) : 1.0;
+        var regDim = (activeRegId && !isRegFocus && !activeId) ? 0.35 : (reg.status === 'frontier' ? 0.68 : 1.0);
+        var pulse = (reg.heat_polarity > 0.25 && !activeId) ? (1.0 + breathe * 0.025) : 1.0;
 
         // Soft outer thermal elevation nebula
         ctx.save();
         ctx.translate(rc.x, rc.y);
-        ctx.scale(erx * 1.18 * pulse, ery * 1.18 * pulse);
+        ctx.scale(erx * 1.15 * pulse, ery * 1.15 * pulse);
         var rGrad = ctx.createRadialGradient(0, 0, 0.08, 0, 0, 1.0);
-        var baseA = (0.16 + Math.abs(reg.heat_polarity || 0) * 0.16) * regDim * (isRegFocus ? 1.25 : 1.0);
+        var baseA = (0.13 + Math.abs(reg.heat_polarity || 0) * 0.13) * regDim * (isRegFocus ? 1.25 : 1.0);
         rGrad.addColorStop(0, 'rgba(' + pal.rgb + ', ' + baseA.toFixed(3) + ')');
-        rGrad.addColorStop(0.55, 'rgba(' + pal.rgb + ', ' + (baseA * 0.42).toFixed(3) + ')');
+        rGrad.addColorStop(0.55, 'rgba(' + pal.rgb + ', ' + (baseA * 0.40).toFixed(3) + ')');
         rGrad.addColorStop(1, 'rgba(' + pal.rgb + ', 0)');
         ctx.fillStyle = rGrad;
         ctx.beginPath();
@@ -1243,25 +1296,26 @@ footer a { color: var(--link); }
 
         // Two crisp concentric topographic contour rings
         ctx.save();
-        ctx.globalAlpha = regDim * (isRegFocus ? 1.0 : 0.78);
+        ctx.globalAlpha = regDim * (isRegFocus ? 0.96 : 0.68);
         ctx.strokeStyle = pal.stroke;
-        ctx.lineWidth = isRegFocus ? 1.5 : 1.0;
+        ctx.lineWidth = isRegFocus ? 1.45 : 0.95;
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
         ctx.ellipse(rc.x, rc.y, erx * 0.96, ery * 0.96, 0, 0, Math.PI * 2);
         ctx.stroke();
 
         ctx.setLineDash([]);
-        ctx.globalAlpha = regDim * 0.38;
-        ctx.lineWidth = 0.8;
+        ctx.globalAlpha = regDim * 0.30;
+        ctx.lineWidth = 0.75;
         ctx.beginPath();
         ctx.ellipse(rc.x, rc.y, erx * 0.62, ery * 0.62, 0, 0, Math.PI * 2);
         ctx.stroke();
         ctx.restore();
       }
 
-      // Subtle background catalog starfield showing the 38,000+ work academic corpus
-      for (var bp = 0; bp < bgPoints.length; bp++) {
+      // Subtle background catalog starfield showing the academic corpus without visual noise
+      var bgStep = (isMacro && CFG.compact) ? 2 : 1;
+      for (var bp = 0; bp < bgPoints.length; bp += bgStep) {
         var pt0 = bgPoints[bp];
         var bReg = regions[pt0[2]];
         if (!bReg || (state.track && bReg.track_id !== state.track)) continue;
@@ -1270,59 +1324,74 @@ footer a { color: var(--link); }
         var bPal = regionPalette(bReg.heat_polarity || 0, bReg.status === 'frontier');
         ctx.fillStyle = bPal.star;
         ctx.beginPath();
-        ctx.arc(sp0.x, sp0.y, 1.25, 0, Math.PI * 2);
+        ctx.arc(sp0.x, sp0.y, 0.95, 0, Math.PI * 2);
         ctx.fill();
       }
 
       var screenPos = {};
+      var inViewPos = {};
       for (var i = 0; i < nodes.length; i++) {
         var nd = nodes[i];
         if (!state.visibleSet[nd.id]) continue;
-        screenPos[nd.id] = worldToScreen(nd._x, nd._y, sz.w, sz.h);
+        var wp = worldToScreen(nd._x, nd._y, sz.w, sz.h);
+        screenPos[nd.id] = wp;
+        if (wp.x >= -64 && wp.x <= sz.w + 64 && wp.y >= -64 && wp.y <= sz.h + 64) {
+          inViewPos[nd.id] = wp;
+        }
       }
 
-      // Layer 2: Nested Institution enclosures inside Subjects + discrepancy heat cores
+      // Layer 2: Nested Institution enclosures inside Subjects + restrained discrepancy heat cores
       for (var h = 0; h < nodes.length; h++) {
         var hn = nodes[h];
         if (!state.visibleSet[hn.id] || hn.kind !== 'institution') continue;
-        var hp = screenPos[hn.id];
+        var hp = inViewPos[hn.id];
+        if (!hp) continue;
         var locR = (hn.local_r || 0.042) * Math.min(scaleX, scaleY);
         var dimH = activeId && activeId !== hn.id && !activeNb[hn.id];
 
-        // Translucent institutional neighborhood ring (shows researchers nested inside each institution)
-        if (locR >= 10) {
+        // Dashed institutional neighborhood ring appears at meso/micro zoom only (eliminates macro clutter)
+        var showRing = false;
+        if (activeId) {
+          showRing = (hn.id === activeId || !!activeNb[hn.id]) && locR >= 10;
+        } else if (isMeso) {
+          showRing = locR >= 12 && ((hn._instRankInRegion || 0) < 8 || (hn.finding_count || 0) >= 1);
+        } else if (isMicro) {
+          showRing = locR >= 14;
+        }
+        if (showRing) {
           ctx.save();
-          ctx.globalAlpha = dimH ? 0.06 : Math.min(0.65, 0.22 + (state.zoom - 1.0) * 0.25);
+          ctx.globalAlpha = dimH ? 0.05 : Math.min(0.55, 0.20 + Math.max(0, state.zoom - 1.2) * 0.22);
           ctx.beginPath();
           ctx.arc(hp.x, hp.y, locR, 0, Math.PI * 2);
           if ((hn.finding_count || 0) >= 1 && (hn.clean_count || 0) === 0) {
-            ctx.fillStyle = 'rgba(220, 38, 38, 0.08)';
-            ctx.strokeStyle = 'rgba(248, 113, 113, 0.34)';
+            ctx.fillStyle = 'rgba(220, 38, 38, 0.07)';
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.30)';
           } else if ((hn.finding_count || 0) >= 1 && (hn.clean_count || 0) >= 1) {
-            ctx.fillStyle = 'rgba(217, 119, 6, 0.07)';
-            ctx.strokeStyle = 'rgba(251, 191, 36, 0.30)';
+            ctx.fillStyle = 'rgba(217, 119, 6, 0.06)';
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.26)';
           } else if ((hn.clean_count || 0) >= 1) {
-            ctx.fillStyle = 'rgba(16, 185, 129, 0.07)';
-            ctx.strokeStyle = 'rgba(52, 211, 153, 0.30)';
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.06)';
+            ctx.strokeStyle = 'rgba(52, 211, 153, 0.26)';
           } else {
-            ctx.fillStyle = 'rgba(59, 130, 246, 0.06)';
-            ctx.strokeStyle = 'rgba(148, 184, 230, 0.22)';
+            ctx.fillStyle = 'rgba(59, 130, 246, 0.05)';
+            ctx.strokeStyle = 'rgba(148, 184, 230, 0.18)';
           }
           ctx.fill();
           ctx.setLineDash([2, 3]);
-          ctx.lineWidth = 0.9;
+          ctx.lineWidth = 0.85;
           ctx.stroke();
           ctx.restore();
         }
 
-        // Local crimson thermal core on high-concentration institution hubs
+        // Restrained crimson thermal glow on top discrepancy hubs only
         var conc = hn.concentration_index || 0;
-        if ((hn.finding_count || 0) >= 1 && conc >= 35) {
-          var hRad = (20 + conc * 0.55) * Math.sqrt(Math.max(0.75, state.zoom)) * (1.0 + breathe * 0.04);
-          var alpha = dimH ? 0.03 : (0.14 + Math.min(0.16, (conc - 35) / 210));
+        var allowGlow = activeId ? (hn.id === activeId || !!activeNb[hn.id]) : (isMacro ? ((hn._instRankInRegion || 0) < 2) : ((hn._instRankInRegion || 0) < 4));
+        if (allowGlow && (hn.finding_count || 0) >= 1 && conc >= 40) {
+          var hRad = (isMacro ? (14 + conc * 0.28) : (18 + conc * 0.40)) * Math.sqrt(Math.max(0.75, state.zoom)) * (1.0 + breathe * 0.03);
+          var alpha = dimH ? 0.02 : ((isMacro ? 0.10 : 0.13) + Math.min(0.11, (conc - 40) / 320));
           var grad = ctx.createRadialGradient(hp.x, hp.y, 2, hp.x, hp.y, hRad);
           grad.addColorStop(0, 'rgba(239, 68, 68, ' + alpha.toFixed(3) + ')');
-          grad.addColorStop(0.5, 'rgba(220, 38, 38, ' + (alpha * 0.42).toFixed(3) + ')');
+          grad.addColorStop(0.55, 'rgba(220, 38, 38, ' + (alpha * 0.36).toFixed(3) + ')');
           grad.addColorStop(1, 'rgba(153, 27, 27, 0)');
           ctx.fillStyle = grad;
           ctx.beginPath();
@@ -1331,170 +1400,247 @@ footer a { color: var(--link); }
         }
       }
 
-      // Layer 3: Curved luminous Bezier edges
+      // Layer 3: LOD-gated Curved Bezier edges (0 clutter edges at macro zoom)
       var curveControls = {};
-      for (var eIdx = 0; eIdx < edges.length; eIdx++) {
-        var ed = edges[eIdx];
-        if (!state.visibleSet[ed.source] || !state.visibleSet[ed.target]) continue;
-        var p1 = screenPos[ed.source];
-        var p2 = screenPos[ed.target];
-        var dx = p2.x - p1.x;
-        var dy = p2.y - p1.y;
-        var curv = edgeCurves[eIdx] || 0.08;
-        var cpx = (p1.x + p2.x) * 0.5 - dy * curv;
-        var cpy = (p1.y + p2.y) * 0.5 + dx * curv;
-        curveControls[eIdx] = { x: cpx, y: cpy };
-
-        var srcN = nodeMap[ed.source];
-        var isLit = !activeId || ed.source === activeId || ed.target === activeId;
-        var distPx = Math.hypot(dx, dy);
-        // Gently soften long cross-subject edges at macro zoom so local subject->institution->researcher nesting stays crisp
-        var crossFade = (!activeId && distPx > sz.w * 0.34) ? 0.38 : 1.0;
-
-        ctx.save();
-        if (ed.relation === 'edited_by') {
-          ctx.setLineDash([5, 3]);
-        } else if (ed.relation === 'affiliated_with') {
-          ctx.setLineDash([2, 3]);
-        } else {
-          ctx.setLineDash([]);
-        }
-        if (activeId && !isLit) {
-          ctx.strokeStyle = 'rgba(148, 163, 184, 0.04)';
-          ctx.lineWidth = 0.65;
-        } else if (activeId && isLit) {
-          ctx.strokeStyle = srcN.status === 'finding'
+      if (activeId) {
+        var inc = incEdges[activeId] || [];
+        for (var eInc = 0; eInc < inc.length; eInc++) {
+          var edF = inc[eInc];
+          if (!state.visibleSet[edF.source] || !state.visibleSet[edF.target]) continue;
+          var pf1 = screenPos[edF.source];
+          var pf2 = screenPos[edF.target];
+          if (!pf1 || !pf2) continue;
+          var dxf = pf2.x - pf1.x;
+          var dyf = pf2.y - pf1.y;
+          var cxf = (pf1.x + pf2.x) * 0.5 - dyf * 0.09;
+          var cyf = (pf1.y + pf2.y) * 0.5 + dxf * 0.09;
+          var srcNF = nodeMap[edF.source];
+          ctx.save();
+          if (edF.relation === 'edited_by') ctx.setLineDash([5, 3]);
+          else if (edF.relation === 'affiliated_with') ctx.setLineDash([2, 3]);
+          else ctx.setLineDash([]);
+          ctx.strokeStyle = srcNF && srcNF.status === 'finding'
             ? 'rgba(248, 113, 113, 0.90)'
-            : (srcN.status === 'clean' ? 'rgba(52, 211, 153, 0.88)' : 'rgba(251, 191, 36, 0.80)');
-          ctx.lineWidth = 1.85;
-        } else {
-          ctx.globalAlpha = crossFade;
-          ctx.strokeStyle = srcN.status === 'finding'
-            ? 'rgba(248, 113, 113, 0.32)'
-            : (srcN.status === 'clean' ? 'rgba(52, 211, 153, 0.28)' : 'rgba(148, 184, 230, 0.14)');
-          ctx.lineWidth = srcN.status === 'finding' ? 1.15 : 0.8;
+            : (srcNF && srcNF.status === 'clean' ? 'rgba(52, 211, 153, 0.88)' : 'rgba(251, 191, 36, 0.82)');
+          ctx.lineWidth = 1.75;
+          ctx.beginPath();
+          ctx.moveTo(pf1.x, pf1.y);
+          ctx.quadraticCurveTo(cxf, cyf, pf2.x, pf2.y);
+          ctx.stroke();
+          ctx.restore();
         }
-        ctx.beginPath();
-        ctx.moveTo(p1.x, p1.y);
-        ctx.quadraticCurveTo(cpx, cpy, p2.x, p2.y);
-        ctx.stroke();
-        ctx.restore();
+      } else if (!isMacro) {
+        var maxEdgesToDraw = isMeso ? 180 : 520;
+        var drawnEdges = 0;
+        for (var eIdx = 0; eIdx < edges.length && drawnEdges < maxEdgesToDraw; eIdx++) {
+          var ed = edges[eIdx];
+          if (!state.visibleSet[ed.source] || !state.visibleSet[ed.target]) continue;
+          var p1 = inViewPos[ed.source];
+          var p2 = inViewPos[ed.target];
+          if (!p1 || !p2) continue;
+          var srcN = nodeMap[ed.source];
+          var dstN = nodeMap[ed.target];
+          var isFindingEdge = (srcN && srcN.status === 'finding') || (dstN && (dstN.finding_count || 0) >= 1);
+          if (isMeso && !isFindingEdge) continue;
+          var dx = p2.x - p1.x;
+          var dy = p2.y - p1.y;
+          var distPx = Math.hypot(dx, dy);
+          if (distPx > sz.w * 0.55) continue;
+          var curv = edgeCurves[eIdx] || 0.08;
+          var cpx = (p1.x + p2.x) * 0.5 - dy * curv;
+          var cpy = (p1.y + p2.y) * 0.5 + dx * curv;
+          curveControls[eIdx] = { x: cpx, y: cpy };
+          drawnEdges++;
+
+          ctx.save();
+          if (ed.relation === 'edited_by') ctx.setLineDash([5, 3]);
+          else if (ed.relation === 'affiliated_with') ctx.setLineDash([2, 3]);
+          else ctx.setLineDash([]);
+          ctx.globalAlpha = isMeso ? 0.55 : 0.82;
+          ctx.strokeStyle = srcN && srcN.status === 'finding'
+            ? 'rgba(248, 113, 113, 0.24)'
+            : (srcN && srcN.status === 'clean' ? 'rgba(52, 211, 153, 0.20)' : 'rgba(148, 184, 230, 0.11)');
+          ctx.lineWidth = srcN && srcN.status === 'finding' ? 0.95 : 0.72;
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.quadraticCurveTo(cpx, cpy, p2.x, p2.y);
+          ctx.stroke();
+          ctx.restore();
+        }
       }
 
-      // Layer 3b: Subtle drifting signal sparks along finding edges
-      if (!prefersReducedMotion && !activeId) {
+      // Layer 3b: Subtle signal sparks along visible finding edges at micro zoom
+      if (!prefersReducedMotion && !activeId && isMicro) {
         for (var sp = 0; sp < sparks.length; sp++) {
           var sObj = sparks[sp];
           var sed = edges[sObj.edgeIdx];
-          if (!sed || !state.visibleSet[sed.source] || !state.visibleSet[sed.target]) continue;
-          var sp1 = screenPos[sed.source];
-          var sp2 = screenPos[sed.target];
+          if (!sed || !curveControls[sObj.edgeIdx]) continue;
+          var sp1 = inViewPos[sed.source];
+          var sp2 = inViewPos[sed.target];
+          if (!sp1 || !sp2) continue;
           var scp = curveControls[sObj.edgeIdx];
-          if (!scp) continue;
           var t = (sObj.offset + animPhase * sObj.speed) % 1.0;
           var omt = 1.0 - t;
           var sx = omt * omt * sp1.x + 2 * omt * t * scp.x + t * t * sp2.x;
           var sy = omt * omt * sp1.y + 2 * omt * t * scp.y + t * t * sp2.y;
-          var sGrad = ctx.createRadialGradient(sx, sy, 0.2, sx, sy, 3.8);
-          sGrad.addColorStop(0, 'rgba(254, 202, 202, 0.90)');
-          sGrad.addColorStop(0.5, 'rgba(239, 68, 68, 0.42)');
+          var sGrad = ctx.createRadialGradient(sx, sy, 0.2, sx, sy, 3.2);
+          sGrad.addColorStop(0, 'rgba(254, 202, 202, 0.82)');
+          sGrad.addColorStop(0.5, 'rgba(239, 68, 68, 0.35)');
           sGrad.addColorStop(1, 'rgba(239, 68, 68, 0)');
           ctx.fillStyle = sGrad;
           ctx.beginPath();
-          ctx.arc(sx, sy, 3.8, 0, Math.PI * 2);
+          ctx.arc(sx, sy, 3.2, 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
-      // Layer 3: Glowing jewel-like nodes
+      // Layer 3: LOD jewel nodes & ambient constellation dust
       var labelQueue = [];
+      var interactiveSet = {};
       for (var nIdx = 0; nIdx < nodes.length; nIdx++) {
         var n = nodes[nIdx];
         if (!state.visibleSet[n.id]) continue;
-        var p = screenPos[n.id];
+        var p = inViewPos[n.id];
+        if (!p) continue;
         var r = nodeRadius(n);
         var isSelf = (n.id === state.selectedId || n.id === state.hoverId);
         var isNb = activeId && (n.id === activeId || !!activeNb[n.id]);
-        var alphaN = (activeId && !isNb) ? 0.14 : 1.0;
+
+        // Dim non-neighbor nodes cleanly when focused on an ego-network
+        if (activeId && !isNb) {
+          ctx.save();
+          ctx.globalAlpha = 0.10;
+          ctx.fillStyle = '#64748b';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 1.35, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          continue;
+        }
+
+        // In Macro zoom, distill dense crowds into ambient constellation points + prominent hubs & findings
+        if (isMacro && !isSelf) {
+          if (n.kind === 'researcher') {
+            ctx.fillStyle = (n.finding_count || 0) >= 1
+              ? 'rgba(253, 164, 175, 0.28)'
+              : ((n.clean_count || 0) >= 1 ? 'rgba(110, 231, 183, 0.24)' : 'rgba(125, 211, 252, 0.20)');
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 1.05, 0, Math.PI * 2);
+            ctx.fill();
+            continue;
+          }
+          if (n.kind === 'article' && n.status === 'queued') {
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.16)';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 0.95, 0, Math.PI * 2);
+            ctx.fill();
+            continue;
+          }
+          if (n.kind === 'article') {
+            interactiveSet[n.id] = true;
+            ctx.fillStyle = n.status === 'finding' ? 'rgba(239, 68, 68, 0.88)' : 'rgba(16, 185, 129, 0.78)';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, n.status === 'finding' ? 2.0 : 1.55, 0, Math.PI * 2);
+            ctx.fill();
+            continue;
+          }
+          if (n.kind === 'institution' && !n._isMacroHub) {
+            ctx.fillStyle = (n.finding_count || 0) >= 1
+              ? 'rgba(248, 113, 113, 0.34)'
+              : ((n.clean_count || 0) >= 1 ? 'rgba(52, 211, 153, 0.28)' : 'rgba(96, 165, 250, 0.24)');
+            ctx.fillRect(p.x - 1.35, p.y - 1.35, 2.7, 2.7);
+            continue;
+          }
+        } else if (isMeso && !isSelf) {
+          if (n.kind === 'researcher' && state.zoom < 1.90) {
+            ctx.fillStyle = (n.finding_count || 0) >= 1
+              ? 'rgba(253, 164, 175, 0.48)'
+              : ((n.clean_count || 0) >= 1 ? 'rgba(110, 231, 183, 0.42)' : 'rgba(125, 211, 252, 0.36)');
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 1.55, 0, Math.PI * 2);
+            ctx.fill();
+            continue;
+          }
+          if (n.kind === 'article' && n.status === 'queued') {
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.38)';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 1.55, 0, Math.PI * 2);
+            ctx.fill();
+            continue;
+          }
+        }
+
+        interactiveSet[n.id] = true;
+        var drawR = (isMacro && n.kind === 'institution') ? (r * 0.86) : r;
 
         ctx.save();
-        ctx.globalAlpha = alphaN;
         if (n.kind === 'article') {
           if (n.status === 'finding') {
-            var fb = ctx.createRadialGradient(p.x, p.y, r * 0.2, p.x, p.y, r * 2.5);
-            fb.addColorStop(0, 'rgba(239, 68, 68, 0.55)');
-            fb.addColorStop(1, 'rgba(239, 68, 68, 0)');
-            ctx.fillStyle = fb;
-            ctx.beginPath(); ctx.arc(p.x, p.y, r * 2.5, 0, Math.PI * 2); ctx.fill();
-
-            ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+            var arF = isMeso ? drawR * 0.72 : drawR;
+            if (!isMeso || isSelf) {
+              var fb = ctx.createRadialGradient(p.x, p.y, arF * 0.2, p.x, p.y, arF * 2.0);
+              fb.addColorStop(0, 'rgba(239, 68, 68, 0.45)');
+              fb.addColorStop(1, 'rgba(239, 68, 68, 0)');
+              ctx.fillStyle = fb;
+              ctx.beginPath(); ctx.arc(p.x, p.y, arF * 2.0, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.beginPath(); ctx.arc(p.x, p.y, arF, 0, Math.PI * 2);
             ctx.fillStyle = '#dc2626'; ctx.fill();
-            ctx.lineWidth = isSelf ? 2.4 : 1.3;
+            ctx.lineWidth = isSelf ? 2.2 : 1.05;
             ctx.strokeStyle = isSelf ? '#ffffff' : '#fca5a5'; ctx.stroke();
-
-            ctx.beginPath(); ctx.arc(p.x - r * 0.24, p.y - r * 0.24, r * 0.34, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(254, 226, 226, 0.92)'; ctx.fill();
           } else if (n.status === 'clean') {
-            var cb = ctx.createRadialGradient(p.x, p.y, r * 0.2, p.x, p.y, r * 2.2);
-            cb.addColorStop(0, 'rgba(16, 185, 129, 0.42)');
-            cb.addColorStop(1, 'rgba(16, 185, 129, 0)');
-            ctx.fillStyle = cb;
-            ctx.beginPath(); ctx.arc(p.x, p.y, r * 2.2, 0, Math.PI * 2); ctx.fill();
-
-            ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+            var arC = isMeso ? drawR * 0.70 : drawR;
+            ctx.beginPath(); ctx.arc(p.x, p.y, arC, 0, Math.PI * 2);
             ctx.fillStyle = '#059669'; ctx.fill();
-            ctx.lineWidth = isSelf ? 2.4 : 1.2;
-            ctx.strokeStyle = isSelf ? '#ffffff' : '#6ee7b7'; ctx.stroke();
-
-            ctx.beginPath(); ctx.arc(p.x - r * 0.22, p.y - r * 0.22, r * 0.3, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(209, 250, 229, 0.9)'; ctx.fill();
-          } else {
-            ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-            ctx.fillStyle = isSelf ? '#fde68a' : 'rgba(251, 191, 36, 0.88)';
-            ctx.fill();
             ctx.lineWidth = isSelf ? 2.2 : 1.0;
-            ctx.strokeStyle = isSelf ? '#ffffff' : 'rgba(254, 243, 199, 0.55)';
+            ctx.strokeStyle = isSelf ? '#ffffff' : '#6ee7b7'; ctx.stroke();
+          } else {
+            ctx.beginPath(); ctx.arc(p.x, p.y, drawR, 0, Math.PI * 2);
+            ctx.fillStyle = isSelf ? '#fde68a' : 'rgba(251, 191, 36, 0.85)';
+            ctx.fill();
+            ctx.lineWidth = isSelf ? 2.0 : 0.9;
+            ctx.strokeStyle = isSelf ? '#ffffff' : 'rgba(254, 243, 199, 0.50)';
             ctx.stroke();
           }
         } else if (n.kind === 'researcher') {
-          drawDiamond(p.x, p.y, r);
+          drawDiamond(p.x, p.y, drawR);
           if ((n.finding_count || 0) >= 1) {
-            ctx.fillStyle = (n.clean_count || 0) >= 1 ? 'rgba(245, 158, 11, 0.34)' : 'rgba(244, 63, 94, 0.30)';
+            ctx.fillStyle = (n.clean_count || 0) >= 1 ? 'rgba(245, 158, 11, 0.36)' : 'rgba(244, 63, 94, 0.32)';
             ctx.strokeStyle = isSelf ? '#ffffff' : ((n.clean_count || 0) >= 1 ? '#fbbf24' : '#fda4af');
           } else if ((n.clean_count || 0) >= 1) {
-            ctx.fillStyle = 'rgba(16, 185, 129, 0.28)';
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.30)';
             ctx.strokeStyle = isSelf ? '#ffffff' : '#6ee7b7';
           } else {
             ctx.fillStyle = 'rgba(56, 189, 248, 0.24)';
             ctx.strokeStyle = isSelf ? '#ffffff' : '#7dd3fc';
           }
           ctx.fill();
-          ctx.lineWidth = isSelf ? 2.4 : 1.5;
+          ctx.lineWidth = isSelf ? 2.2 : 1.3;
           ctx.stroke();
         } else {
-          if ((n.concentration_index || 0) >= 42) {
+          if ((n.concentration_index || 0) >= 48 && !isMacro) {
             ctx.beginPath();
-            ctx.arc(p.x, p.y, r * 1.65, 0, Math.PI * 2);
-            ctx.strokeStyle = 'rgba(248, 113, 113, 0.34)';
-            ctx.lineWidth = 1.1;
+            ctx.arc(p.x, p.y, drawR * 1.55, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.30)';
+            ctx.lineWidth = 1.0;
             ctx.stroke();
           }
-          drawRoundedRect(p.x, p.y, r);
+          drawRoundedRect(p.x, p.y, drawR);
           if ((n.finding_count || 0) >= 1 && (n.clean_count || 0) === 0) {
-            ctx.fillStyle = 'rgba(185, 28, 28, 0.42)';
+            ctx.fillStyle = 'rgba(185, 28, 28, 0.45)';
             ctx.strokeStyle = isSelf ? '#ffffff' : '#f87171';
           } else if ((n.finding_count || 0) >= 1 && (n.clean_count || 0) >= 1) {
-            ctx.fillStyle = 'rgba(180, 83, 9, 0.42)';
+            ctx.fillStyle = 'rgba(180, 83, 9, 0.45)';
             ctx.strokeStyle = isSelf ? '#ffffff' : '#fbbf24';
           } else if ((n.clean_count || 0) >= 1) {
-            ctx.fillStyle = 'rgba(6, 95, 70, 0.42)';
+            ctx.fillStyle = 'rgba(6, 95, 70, 0.45)';
             ctx.strokeStyle = isSelf ? '#ffffff' : '#34d399';
           } else {
-            ctx.fillStyle = 'rgba(30, 58, 138, 0.44)';
+            ctx.fillStyle = 'rgba(30, 58, 138, 0.45)';
             ctx.strokeStyle = isSelf ? '#ffffff' : '#60a5fa';
           }
           ctx.fill();
-          ctx.lineWidth = isSelf ? 2.4 : 1.6;
+          ctx.lineWidth = isSelf ? 2.2 : 1.4;
           ctx.stroke();
         }
         ctx.restore();
@@ -1504,78 +1650,105 @@ footer a { color: var(--link); }
           showLbl = true;
         } else if (activeId && isNb) {
           showLbl = true;
-        } else if (!activeId) {
-          // 3-tier semantic zoom: macro -> top institutions; meso (1.45+) -> all institutions; micro (2.1+) -> nested researchers & audited works
-          if (n.kind === 'institution' && (n.concentration_index || 0) >= (CFG.compact ? 45.0 : 42.0)) {
+        } else if (isMacro) {
+          if (
+            n.kind === 'institution'
+            && n._isMacroHub
+            && (n.finding_count || 0) >= 1
+            && ((n._instRankInRegion || 0) === 0 || (n.concentration_index || 0) >= 48)
+          ) {
             showLbl = true;
-          } else if (state.zoom >= 1.45 && n.kind === 'institution') {
+          }
+        } else if (isMeso) {
+          if (n.kind === 'institution' && ((n._instRankInRegion || 0) < 4 || (n.finding_count || 0) >= 1)) {
             showLbl = true;
-          } else if (state.zoom >= 2.05 && n.kind === 'researcher') {
+          }
+        } else {
+          if (n.kind === 'institution') {
             showLbl = true;
-          } else if (state.zoom >= 2.45 && n.kind === 'article' && n.status !== 'queued') {
+          } else if (n.kind === 'researcher' && ((n.finding_count || 0) >= 1 || state.zoom >= 2.5)) {
+            showLbl = true;
+          } else if (state.zoom >= 2.75 && n.kind === 'article' && n.status !== 'queued') {
             showLbl = true;
           }
         }
         if (showLbl) {
-          labelQueue.push({ n: n, p: p, r: r, prio: isSelf ? 999 : ((n.kind === 'institution' ? 20 : 0) + (n.concentration_index || 0)) });
+          labelQueue.push({
+            n: n,
+            p: p,
+            r: drawR,
+            prio: isSelf ? 999 : ((n.kind === 'institution' ? 25 : 0) + (n.finding_count || 0) * 12 + (n.concentration_index || 0)),
+          });
         }
       }
+      state.interactiveSet = interactiveSet;
 
-      // Layer 4: Subject Continent Headers (Macro & Meso cartographic anchors)
+      // Layer 4: Subject Continent Headers (overlap-resolved cartographic anchors)
       var placedBoxes = [];
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
+      ctx.font = '9.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
       for (var sr = 0; sr < regions.length; sr++) {
         var sreg = regions[sr];
         if (state.track && sreg.track_id !== state.track) continue;
         var spc = worldToScreen(sreg.cx, sreg.cy, sz.w, sz.h);
+        if (spc.x < -90 || spc.x > sz.w + 90 || spc.y < -60 || spc.y > sz.h + 60) continue;
         var sry = sreg.ry * scaleY;
         var sPal = regionPalette(sreg.heat_polarity || 0, sreg.status === 'frontier');
         var statTag = sreg.status === 'frontier'
           ? 'OPEN'
           : (sreg.audited_count > 0
-              ? (sreg.finding_count + 'F / ' + sreg.clean_count + 'C')
+              ? (sreg.finding_count + 'F/' + sreg.clean_count + 'C')
               : (sreg.catalog_total.toLocaleString() + ' queued'));
-        var headerTxt = sreg.short_label + '  ·  ' + statTag;
-        ctx.font = '10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+        var headerTxt = sreg.short_label + ' · ' + statTag;
         var htw = ctx.measureText(headerTxt).width;
-        var hpw = htw + 14;
-        var hph = 19;
-        var hpx = spc.x - hpw * 0.5;
-        var hpy = Math.max(8, spc.y - sry * 0.88 - 8);
+        var hpw = htw + 12;
+        var hph = 17;
+        var hpx = Math.max(6, Math.min(sz.w - hpw - 6, spc.x - hpw * 0.5));
+        var hpy = Math.max(36, Math.min(sz.h - hph - 38, spc.y - sry * 0.84 - 6));
+        for (var hb = 0; hb < placedBoxes.length; hb++) {
+          var prevH = placedBoxes[hb];
+          if (hpx < prevH.x2 + 4 && hpx + hpw > prevH.x1 - 4 && hpy < prevH.y2 + 3 && hpy + hph > prevH.y1 - 3) {
+            hpy = Math.min(sz.h - hph - 38, prevH.y2 + 4);
+          }
+        }
         var isRHi = (activeRegId === sreg.id);
-        drawPill(hpx, hpy, hpw, hph, 9);
-        ctx.fillStyle = isRHi ? sPal.badgeBg : 'rgba(7, 13, 25, 0.86)';
+        drawPill(hpx, hpy, hpw, hph, 8);
+        ctx.fillStyle = isRHi ? sPal.badgeBg : 'rgba(7, 13, 25, 0.84)';
         ctx.fill();
-        ctx.lineWidth = isRHi ? 1.5 : 1.0;
+        ctx.lineWidth = isRHi ? 1.4 : 0.9;
         ctx.strokeStyle = sPal.badgeBorder;
         ctx.stroke();
         ctx.fillStyle = sPal.badgeText;
-        ctx.fillText(headerTxt, spc.x, hpy + hph * 0.5 + 0.5);
+        ctx.fillText(headerTxt, hpx + hpw * 0.5, hpy + hph * 0.5 + 0.5);
         placedBoxes.push({ x1: hpx, y1: hpy, x2: hpx + hpw, y2: hpy + hph });
       }
 
-      // Layer 5: Crisp frosted dark-pill Institution / Researcher / Article labels (overlap-guarded)
+      // Layer 5: Strict LOD-capped Institution / Researcher / Article callout pills
       labelQueue.sort(function(a, b) { return b.prio - a.prio; });
-      ctx.font = '10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+      ctx.font = '10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
+      var maxNodeLabels = isMacro ? (CFG.compact ? 5 : 8) : (isMeso ? 12 : 14);
+      var padCollX = isMacro ? 10 : 6;
+      var padCollY = isMacro ? 6 : 4;
       var toDraw = [];
-      for (var l = 0; l < labelQueue.length; l++) {
+      for (var l = 0; l < labelQueue.length && toDraw.length < maxNodeLabels; l++) {
         var it = labelQueue[l];
         var txt = it.n.short_label || it.n.label || it.n.id;
         var tw = ctx.measureText(txt).width;
         var padX = 6;
-        var ph = 17;
+        var ph = 16;
         var pw = tw + padX * 2;
         var px = it.p.x - pw * 0.5;
         var py = it.p.y + it.r + 4;
         var isFocus = (it.n.id === state.selectedId || it.n.id === state.hoverId);
+        if (!isFocus && (px < 6 || px + pw > sz.w - 6 || py < 36 || py + ph > sz.h - 40)) continue;
         if (!isFocus) {
           var collides = false;
           for (var b = 0; b < placedBoxes.length; b++) {
             var pb = placedBoxes[b];
-            if (px < pb.x2 + 4 && px + pw > pb.x1 - 4 && py < pb.y2 + 3 && py + ph > pb.y1 - 3) {
+            if (px < pb.x2 + padCollX && px + pw > pb.x1 - padCollX && py < pb.y2 + padCollY && py + ph > pb.y1 - padCollY) {
               collides = true;
               break;
             }
@@ -1591,7 +1764,7 @@ footer a { color: var(--link); }
         ctx.fillStyle = item.isFocus ? 'rgba(15, 23, 42, 0.96)' : 'rgba(7, 13, 25, 0.84)';
         ctx.fill();
         ctx.lineWidth = 1;
-        ctx.strokeStyle = item.isFocus ? 'rgba(248, 113, 113, 0.88)' : 'rgba(148, 163, 184, 0.28)';
+        ctx.strokeStyle = item.isFocus ? 'rgba(248, 113, 113, 0.88)' : 'rgba(148, 163, 184, 0.26)';
         ctx.stroke();
         ctx.fillStyle = item.isFocus ? '#ffffff' : '#e2e8f0';
         ctx.fillText(item.txt, item.it.p.x, item.py + item.ph * 0.5 + 0.5);
@@ -1861,7 +2034,7 @@ footer a { color: var(--link); }
         clr.addEventListener('click', function() {
           state.selectedId = null;
           state.selectedRegionId = null;
-          flyTo(0, 0, CFG.compact ? 1.02 : 1.0);
+          flyTo(0, 0, baseResetZoom);
           renderInspector(null);
           draw();
         });
@@ -1871,18 +2044,23 @@ footer a { color: var(--link); }
     function hitTest(mx, my) {
       var sz = getSize();
       var bestId = null;
-      var bestDist = 1e9;
+      var bestScore = 1e9;
+      var iSet = state.interactiveSet || {};
       for (var i = 0; i < nodes.length; i++) {
         var n = nodes[i];
-        if (!state.visibleSet[n.id]) continue;
+        if (!state.visibleSet[n.id] || !iSet[n.id]) continue;
         var p = worldToScreen(n._x, n._y, sz.w, sz.h);
         var dx = mx - p.x;
         var dy = my - p.y;
-        var rad = nodeRadius(n) + 5;
+        var rad = Math.max(6.0, nodeRadius(n) + 4.5);
         var d2 = dx * dx + dy * dy;
-        if (d2 <= rad * rad && d2 < bestDist) {
-          bestDist = d2;
-          bestId = n.id;
+        if (d2 <= rad * rad) {
+          var tierBias = n.kind === 'institution' ? 0.72 : (n.status === 'finding' ? 0.85 : 1.0);
+          var score = d2 * tierBias;
+          if (score < bestScore) {
+            bestScore = score;
+            bestId = n.id;
+          }
         }
       }
       return bestId;
@@ -1995,7 +2173,7 @@ footer a { color: var(--link); }
     if (resetBtn) resetBtn.addEventListener('click', function() {
       state.selectedId = null;
       state.selectedRegionId = null;
-      flyTo(0, 0, CFG.compact ? 1.02 : 1.0);
+      flyTo(0, 0, baseResetZoom);
       renderInspector(null);
       draw();
     });
