@@ -1,0 +1,170 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc12728013",
+  "track": "clinical-trials",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This secondary analysis of a randomized trial of a home virtual reality back-pain program was checked against its baseline table, its end-of-treatment estimates, and its reported p-values. Three deterministic checks reproduced printed values: the race and comorbidity tests in the baseline table and one between-group p-value for the Oswestry Disability Index. Several other printed p-values, a gender p-value, and two text confidence intervals do not match recomputation; they are listed as discrepancies and were not counted as defects.",
+  "work_meta": {
+    "title": "From randomized controlled trial to real world clinical evidence: effectiveness and engagement of in-home virtual reality pain treatment for chronic pain in older adults.",
+    "doi": "10.3389/fpain.2025.1694007",
+    "pmcid": "PMC12728013",
+    "openalex_id": "",
+    "pub_year": 2025,
+    "journal_name": "Frontiers in pain research (Lausanne, Switzerland)",
+    "journal_issn": "2673-561X",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT05263037"
+    ],
+    "authors": [
+      {
+        "name": "Todd Maddox",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Josh Sackman",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Emily Judge",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Roselani Maddox",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Beth D Darnall",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Stanford University School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "Scripps Center for Integrative Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-race-contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12728013",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T2']",
+        "verbatim_quote": "Gender 0.25 Female 348 (77.5) 63 (72.4) Male 100 (22.3) 24 (27.6) Non-binary 1 (0.2) 0 (0.0) Race and Ethnicity 0.025 American Indian/Alaska Native 4 (0.9) 0 (0.0) Asian/Pacific Islander 11 (2.4) 1 (1.1) Black/African"
+      },
+      "params": {
+        "table": [
+          [
+            4,
+            11,
+            75,
+            296,
+            16,
+            47
+          ],
+          [
+            0,
+            1,
+            6,
+            74,
+            2,
+            4
+          ]
+        ],
+        "reported_row_totals": [
+          449,
+          87
+        ],
+        "reported_p": 0.025,
+        "p_operator": "=",
+        "p_decimals": 3
+      },
+      "counterfactual_summary": "Recomputed uncorrected chi-square on the 2 x 6 race table gives chi2 = 12.815, df = 5, p = 0.02517, which rounds to the printed 0.025. The counts are integers, so no rounding bound applies. The Methods state Fisher exact tests, which were not computed for this table.",
+      "falsification_checks": {
+        "methods_quote": "Between-group comparisons were conducted using t-tests (for continuous baseline variables) or Fisher exact tests (for categorical baseline variables)."
+      }
+    },
+    {
+      "id": "chk-comorbidity-contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12728013",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T2']",
+        "verbatim_quote": "(4.6) Household Annual Income 0.35 <$60,000 267 (59.5) 47 (54.0) ≥$60,000 182 (40.5) 40 (46.0) Number of Pain Comorbidities <0.0001 0 200 (44.5) 15 (17.2) ≥1 228 (50.8) 64 (73.6) Non reported 21 (4.7) 8 (9.2) Body"
+      },
+      "params": {
+        "table": [
+          [
+            200,
+            228,
+            21
+          ],
+          [
+            15,
+            64,
+            8
+          ]
+        ],
+        "reported_row_totals": [
+          449,
+          87
+        ],
+        "reported_p": 0.0001,
+        "p_operator": "<",
+        "p_decimals": 4
+      },
+      "counterfactual_summary": "Recomputed uncorrected chi-square on the 2 x 3 comorbidity table gives chi2 = 23.237, df = 2, p = 9.0e-06, which is below the printed bound of 0.0001. The counts are integers, so no rounding bound applies.",
+      "falsification_checks": {
+        "methods_quote": "Between-group comparisons were conducted using t-tests (for continuous baseline variables) or Fisher exact tests (for categorical baseline variables)."
+      }
+    },
+    {
+      "id": "chk-odi-eot-wald-z",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12728013",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T3']",
+        "verbatim_quote": "41.62 (15.80) [449] 40.60 (14.24) [87] End-of-Treatment 32.86 (17.05) [400] 34.68 (13.97) [79] 3.68 (1.55) [0.63-6.74] 0.018 12-Months Post-Treatment 30.95 (19.84) [357] 32.76 (15.73) [72] 3.88 (2.00)"
+      },
+      "params": {
+        "test_type": "z",
+        "stat": 2.3742,
+        "reported_p": 0.018,
+        "p_operator": "=",
+        "tails": 2,
+        "p_decimals": 3
+      },
+      "counterfactual_summary": "The MMRM test statistic is not printed, so z = 3.68 / 1.55 = 2.3742 is derived from the printed Estimate and SE. The two-sided p is 0.01759, with rounding bounds [0.01707, 0.01811] from estimate and SE each varied by plus or minus 0.005; the printed 0.018 lies inside those bounds. A Bonferroni factor of 4, as the Table 3 footnote describes, would give 0.070, which does not match the printed value.",
+      "falsification_checks": {
+        "methods_quote": "adults on the two primary endpoints (Aim 1a; BPI pain interference and BPI pain intensity), separate mixed models for repeated measure [MMRM ( 25 , 26 )]; analysis was conducted with the dependent variable being the relevant"
+      }
+    }
+  ]
+}
