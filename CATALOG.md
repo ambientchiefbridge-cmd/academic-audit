@@ -1,6 +1,6 @@
 # Academic audit catalog
 
-Verified audits: 411 (133 confirmed findings, 278 clean controls) | Open cohort works in queue: 39307
+Verified audits: 411 (133 confirmed findings, 278 clean controls) | Open cohort works in queue: 39317
 
 ## Published machine-verified audits
 
@@ -466,8 +466,8 @@ Verified audits: 411 (133 confirmed findings, 278 clean controls) | Open cohort 
 | 42 | `ml-pmc7951980` | `ml-compbio` | 50.6 (10.7/7.0/32.9) | `PMC7951980` | finding:same_author(John P A Ioannidis->clin-pmc1182327), finding:same_author(John P A Ioannidis->clin-pmc13726918) | Assessment of transparency indicators across the biomedical literature: How open is open? |
 | 43 | `psyc-pmc4799853` | `psych-behavior` | 50.5 (14.8/7.0/28.8) | `PMC4799853` | finding:same_author(John E Morley->nutr-pmc8597989), cluster:team(1) | SARC-F: a symptom score to predict persons with sarcopenia at risk for poor functional out |
 | 44 | `appl-pmc6378300` | `applied-econ` | 50.5 (9.4/9.0/32.0) | `PMC6378300` | finding:same_author(P Wesley Schultz->educ-pmc6007776), finding:same_journal(Frontiers in psychology->educ-pmc4315030) | Experiencing a Severe Weather Event Increases Concern About Climate Change. |
-| 45 | `psyc-pmc8933171` | `psych-behavior` | 50.1 (12.8/7.0/30.3) | `PMC8933171` | finding:same_author(Hui Li->psyc-pmc10376566), finding:same_institution(Zhejiang University->ml-pmc13012505) | How does working from home affect developer productivity? — A case study of Baidu during t |
-| 46 | `clin-pmc10575484` | `clinical-trials` | 50.1 (9.7/8.9/31.5) | `PMC10575484` | finding:same_author(Barry M Popkin->appl-pmc3639863), finding:same_institution(University of North Caro->appl-pmc4348538) | Comprehensive mandatory policies are needed to fully protect all children from unhealthy f |
+| 45 | `clin-pmc10575484` | `clinical-trials` | 50.1 (9.7/8.9/31.5) | `PMC10575484` | finding:same_author(Barry M Popkin->appl-pmc3639863), finding:same_institution(University of North Caro->appl-pmc4348538) | Comprehensive mandatory policies are needed to fully protect all children from unhealthy f |
+| 46 | `psyc-pmc8933171` | `psych-behavior` | 50.1 (12.8/7.0/30.3) | `PMC8933171` | finding:same_author(Hui Li->psyc-pmc10376566), finding:same_institution(Zhejiang University->ml-pmc13012505) | How does working from home affect developer productivity? — A case study of Baidu during t |
 | 47 | `clin-pmc12552893` | `clinical-trials` | 50.1 (8.4/7.6/34.0) | `PMC12552893` | finding:same_team(Diane Chan & Brennan L J->clin-pmc9714926), finding:same_author(Diane Chan->clin-pmc9714926) | Gamma sensory stimulation in mild Alzheimer's dementia: An open-label extension study. |
 | 48 | `appl-pmc7875012` | `applied-econ` | 50.0 (10.3/8.2/31.5) | `PMC7875012` | finding:same_author(John P A Ioannidis->clin-pmc1182327), finding:same_author(John P A Ioannidis->clin-pmc13726918) | Second versus first wave of COVID-19 deaths: Shifts in age distribution and in nursing hom |
 | 49 | `ml-pmc11655360` | `ml-compbio` | 49.8 (16.5/2.8/30.5) | `PMC11655360` | finding:same_journal(Nature->alzh-pmc3498958), finding:same_journal(Nature->alzh-pmc5656389) | Study design features increase replicability in brain-wide association studies. |
