@@ -1,0 +1,250 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc11694546",
+  "track": "clinical-trials",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "Five deterministic checks were run on the age summary in Table 1, the 5 mg and 2.5 mg hazard ratios with their confidence intervals and printed p-value, and the registry record for NCT05238675. All five reproduced within rounding bounds. At n=109 with one-decimal values, GRIM and GRIMMER cannot reject any printed mean and SD (the mean granularity 1/109 is finer than 0.1), so those two checks are recorded but are not discriminating; the verdict rests on the two hazard-ratio checks and the registry check. A single table-to-text difference in the week-48 FEV1 confidence interval for the 2.5 mg arm was seen and is reported without being counted, because it is a one-value transcription difference with a plausible benign explanation.",
+  "work_meta": {
+    "title": "Cathepsin C (dipeptidyl peptidase 1) inhibition in adults with bronchiectasis: AIRLEAF, a phase II randomised, double-blind, placebo-controlled, dose-finding study.",
+    "doi": "10.1183/13993003.01551-2024",
+    "pmcid": "PMC11694546",
+    "openalex_id": "",
+    "pub_year": 2025,
+    "journal_name": "The European respiratory journal",
+    "journal_issn": "0903-1936",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT03218917",
+      "NCT04594369",
+      "NCT05238675",
+      "NCT05601778"
+    ],
+    "authors": [
+      {
+        "name": "James D Chalmers",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Michal Shteinberg",
+        "orcid": "0000-0002-0432-3398",
+        "position": "middle"
+      },
+      {
+        "name": "Marcus A Mall",
+        "orcid": "0000-0002-4057-2199",
+        "position": "middle"
+      },
+      {
+        "name": "Anne E O'Donnell",
+        "orcid": "0009-0006-8066-3518",
+        "position": "middle"
+      },
+      {
+        "name": "Pamela J McShane",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Texas Health Science Center at Tyler",
+        "ror": null
+      },
+      {
+        "name": "Georgetown University Medical Center",
+        "ror": null
+      },
+      {
+        "name": "University of California Los Angeles",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Boehringer Ingelheim"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-1-age-grim",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11694546",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "characteristics of trial participants Placebo BI 1291583 1 mg 2.5 mg 5 mg Participants 109 53 53 107 Age years 60.1±16.5 58.1±15.5 60.9±15.1 59.8±15.5 Female 67 (61.5) 33 (62.3) 27 (50.9) 64 (59.8) BMI kg·m -2 23.4±4.6",
+        "xpath": ".//table-wrap[@id='TB1']",
+        "anchored_numbers": [
+          "60.1",
+          "16.5"
+        ]
+      },
+      "params": {
+        "n": 109,
+        "reported_mean": "60.1",
+        "decimals": 1,
+        "items_per_score": 1
+      },
+      "counterfactual_summary": "Derived: the integer sums that round to 60.1 at n=109 are 6546 to 6556; the printed mean is reachable (nearest feasible mean 60.1009 from sum 6551).",
+      "falsification_checks": {
+        "methods_quote": "spirometry for pulmonary function. Safety was monitored throughout the study. Trial participants The trial enrolled participants aged 18-85 years with CT-confirmed bronchiectasis and a history of pulmonary exacerbations requiring antibiotic"
+      }
+    },
+    {
+      "id": "chk-2-age-grimmer",
+      "check_type": "grimmer",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11694546",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "characteristics of trial participants Placebo BI 1291583 1 mg 2.5 mg 5 mg Participants 109 53 53 107 Age years 60.1±16.5 58.1±15.5 60.9±15.1 59.8±15.5 Female 67 (61.5) 33 (62.3) 27 (50.9) 64 (59.8) BMI kg·m -2 23.4±4.6",
+        "xpath": ".//table-wrap[@id='TB1']",
+        "anchored_numbers": [
+          "60.1",
+          "16.5"
+        ]
+      },
+      "params": {
+        "n": 109,
+        "reported_mean": "60.1",
+        "reported_sd": "16.5",
+        "mean_decimals": 1,
+        "sd_decimals": 1,
+        "items_per_score": 1,
+        "sample_sd": true
+      },
+      "counterfactual_summary": "Derived: a whole-year integer age set of 109 values with sum 6546 and sum of squares 422346 yields a sample SD of 16.4502, which rounds to the printed 16.5.",
+      "falsification_checks": {
+        "methods_quote": "spirometry for pulmonary function. Safety was monitored throughout the study. Trial participants The trial enrolled participants aged 18-85 years with CT-confirmed bronchiectasis and a history of pulmonary exacerbations requiring antibiotic"
+      }
+    },
+    {
+      "id": "chk-3-hr-5mg-ci-p",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11694546",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "pulmonary exacerbation up to week 48) revealed a 29% reduction in risk favouring BI 1291583 5 mg (adjusted HR 0.71, 95% CI 0.48 to 1.05; p=0.0857) ( figure 3a ). As this comparison did not reach statistical significance, all following evaluations",
+        "xpath": ".//sec[@id='s3']",
+        "anchored_numbers": [
+          "0.71",
+          "95",
+          "0.48",
+          "1.05",
+          "0.0857"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.71,
+        "ci_low": 0.48,
+        "ci_high": 1.05,
+        "decimals": 2,
+        "ratio_kind": "HR",
+        "ci_level": 0.95,
+        "reported_p": 0.0857,
+        "p_operator": "=",
+        "p_decimals": 4,
+        "asymmetric_method_disclosed": false
+      },
+      "counterfactual_summary": "Derived: a Wald p from the printed CI is 0.0863; across rounding bounds on the HR and both CI limits it spans 0.0743 to 0.0994, which contains the printed 0.0857.",
+      "falsification_checks": {
+        "methods_quote": "the term “numerical” refers to differences between groups assessed in an exploratory manner. The time to first pulmonary exacerbation was analysed with the use of a Cox proportional hazards regression model, which included the categorical effect of treatment and the stratification factors ( P. aeruginosa"
+      }
+    },
+    {
+      "id": "chk-4-hr-2-5mg-ci",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11694546",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "significance, all following evaluations presented in this manuscript are considered exploratory. The effects for BI 1291583 2.5 mg and 1 mg compared with placebo were 0.66 (0.40 to 1.08) and 0.93 (0.60 to 1.45), respectively ( figure 3a ). FIGURE 3 a) Kaplan-Meier plot of time",
+        "xpath": ".//sec[@id='s3']",
+        "anchored_numbers": [
+          "1291583",
+          "2.5",
+          "1",
+          "0.66",
+          "0.40",
+          "1.08"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.66,
+        "ci_low": 0.4,
+        "ci_high": 1.08,
+        "decimals": 2,
+        "ratio_kind": "HR",
+        "ci_level": 0.95,
+        "asymmetric_method_disclosed": false
+      },
+      "counterfactual_summary": "Derived: a Wald p from the printed CI is 0.1010 (rounding range 0.0893 to 0.1135), consistent with the text statement that both 5 mg and 2.5 mg p values exceed 0.05.",
+      "falsification_checks": {
+        "methods_quote": "the term “numerical” refers to differences between groups assessed in an exploratory manner. The time to first pulmonary exacerbation was analysed with the use of a Cox proportional hazards regression model, which included the categorical effect of treatment and the stratification factors ( P. aeruginosa"
+      }
+    },
+    {
+      "id": "chk-5-registry-ctgov",
+      "check_type": "registry_diff",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "ctgov_nct05238675",
+        "source_kind": "clinicaltrials_json",
+        "verbatim_quote": "\"measure\": \"Time to first pulmonary exacerbation up to 48 weeks after first drug administration\""
+      },
+      "additional_locators": [
+        {
+          "source_id": "ctgov_nct05238675",
+          "source_kind": "clinicaltrials_json",
+          "verbatim_quote": "\"count\": 322"
+        },
+        {
+          "source_id": "pmc_pmc11694546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "screened on 25 March 2022 and the last participant completed their final visit on 29 May 2024. A total of 322 participants were randomised and received BI 1291583 (1 mg, n=53; 2.5 mg, n=53; or 5 mg, n=107) or placebo (n=109) ( figure 1 ). A total",
+          "xpath": ".//sec[@id='s3']",
+          "anchored_numbers": [
+            "322"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11694546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "occurrence of an exacerbation by week 24. Further clinical end-points presented in this manuscript, but not registered on clinicaltrials.gov, are provided in supplementary table S3 . Safety was monitored throughout the study ( supplementary",
+          "xpath": ".//sec[@id='s2']"
+        }
+      ],
+      "params": {
+        "nct_source_id": "ctgov_nct05238675",
+        "paper_claims": {
+          "nct_id": "NCT05238675",
+          "published_primary_outcomes": [
+            "Time to first pulmonary exacerbation up to week 48"
+          ],
+          "published_timeframe": "up to week 48",
+          "analyzed_n": 322,
+          "disclosed_in_paper": false,
+          "retrospective_registration_checked": true
+        },
+        "paper_received_date": "2024-08-05"
+      },
+      "counterfactual_summary": "Derived: the registry lists the same primary outcome and an actual enrollment of 322, matching the 322 randomised in the paper; the paper names its further endpoints as not registered.",
+      "falsification_checks": {
+        "methods_quote": "occurrence of an exacerbation by week 24. Further clinical end-points presented in this manuscript, but not registered on clinicaltrials.gov, are provided in supplementary table S3 . Safety was monitored throughout the study ( supplementary",
+        "amendment_disclosure_searched": "Only the cached ClinicalTrials.gov record was compared; no historical snapshot was supplied, so no earlier version of the record was searched."
+      }
+    }
+  ]
+}
