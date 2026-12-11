@@ -1,0 +1,341 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc11611108",
+  "track": "applied-econ",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "I recomputed the Table 1 correlation matrix checks and the Table 2 Model 1 fit from the printed correlations, and they reproduce within rounding. I also recomputed three t-statistics from Table 2 coefficients and standard errors, and each printed significance marking agrees with the recomputed p-value. No discrepancy was found in these arithmetic checks, which do not test the clustering procedure or the SafeGraph mobility data.",
+  "work_meta": {
+    "title": "Do neighborhoods have boundaries? A novel empirical test for a historic question.",
+    "doi": "10.1371/journal.pone.0313282",
+    "pmcid": "PMC11611108",
+    "openalex_id": "",
+    "pub_year": 2024,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Economics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Karl Vachuska",
+        "orcid": "0000-0003-1686-0112",
+        "position": "first"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Wisconsin-Madison",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NICHD NIH HHS",
+      "Eunice Kennedy Shriver National Institute of Child Health and Human Development"
+    ],
+    "editors": [
+      {
+        "name": "Anand Sahasranaman",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-1-table1-psd",
+      "check_type": "correlation_matrix_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11611108",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pone.0313282.t001']",
+        "verbatim_quote": "Race/Ethnicity Correlation Educational Correlation Occupational Correlation Age Correlation Mobility Correlation 1 0.032 0.206 0.2 0.133 0.092 Income Correlation 0.032 1 0.111 0.144 0.199 0.122 Race/Ethnicity Correlation",
+        "anchored_numbers": [
+          "0.032",
+          "0.206",
+          "0.2",
+          "0.133",
+          "0.092"
+        ]
+      },
+      "params": {
+        "mode": "psd_feasibility",
+        "corr_matrix": [
+          [
+            1.0,
+            0.032,
+            0.206,
+            0.2,
+            0.133,
+            0.092
+          ],
+          [
+            0.032,
+            1.0,
+            0.111,
+            0.144,
+            0.199,
+            0.122
+          ],
+          [
+            0.206,
+            0.111,
+            1.0,
+            0.362,
+            0.251,
+            0.142
+          ],
+          [
+            0.2,
+            0.144,
+            0.362,
+            1.0,
+            0.167,
+            0.093
+          ],
+          [
+            0.133,
+            0.199,
+            0.251,
+            0.167,
+            1.0,
+            0.196
+          ],
+          [
+            0.092,
+            0.122,
+            0.142,
+            0.093,
+            0.196,
+            1.0
+          ]
+        ],
+        "decimals": 3,
+        "labels": [
+          "Mobility",
+          "Income",
+          "Race",
+          "Education",
+          "Occupation",
+          "Age"
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "I estimate Pearson correlation coefficients across five variables"
+      },
+      "counterfactual_summary": "Printed 6x6 correlation matrix (Table 1, three decimals) is positive semi-definite; its smallest eigenvalue is 0.6147 (derived). All 20,000 random perturbations of every off-diagonal entry within plus or minus 0.0005 remained PSD, so the printed values are feasible under rounding."
+    },
+    {
+      "id": "chk-2-table2-model1-r2",
+      "check_type": "correlation_matrix_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11611108",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pone.0313282.t002']",
+        "verbatim_quote": "Adj. R2 0.068 0.167 0.069 0.168 *** p < 0.001 ** p < 0.01 * p < 0.05.",
+        "anchored_numbers": [
+          "0.068",
+          "0.167",
+          "0.069",
+          "0.168"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11611108",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='pone.0313282.t001']",
+          "verbatim_quote": "Race/Ethnicity Correlation Educational Correlation Occupational Correlation Age Correlation Mobility Correlation 1 0.032 0.206 0.2 0.133 0.092 Income Correlation 0.032 1 0.111 0.144 0.199 0.122 Race/Ethnicity Correlation",
+          "anchored_numbers": [
+            "0.032",
+            "0.206",
+            "0.092"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "ols_reconstruction",
+        "r_xx": [
+          [
+            1.0,
+            0.111,
+            0.144,
+            0.199,
+            0.122
+          ],
+          [
+            0.111,
+            1.0,
+            0.362,
+            0.251,
+            0.142
+          ],
+          [
+            0.144,
+            0.362,
+            1.0,
+            0.167,
+            0.093
+          ],
+          [
+            0.199,
+            0.251,
+            0.167,
+            1.0,
+            0.196
+          ],
+          [
+            0.122,
+            0.142,
+            0.093,
+            0.196,
+            1.0
+          ]
+        ],
+        "r_xy": [
+          0.032,
+          0.206,
+          0.2,
+          0.133,
+          0.092
+        ],
+        "n": 478884,
+        "reported_r2": 0.068,
+        "corr_decimals": 3,
+        "r2_decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "I estimate the Pearson correlation coefficient between mobility patterns"
+      },
+      "counterfactual_summary": "Regressing mobility correlation on the five predictor correlations in Table 1 gives R-squared 0.06847 (derived), with feasible interval 0.06799 to 0.06895 under rounding. The printed Model 1 adjusted R-squared of 0.068 (printed) is consistent with this; the adjustment at n = 478,884 and k = 5 changes R-squared by about 0.00001 (derived)."
+    },
+    {
+      "id": "chk-3-model1-race-star",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11611108",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pone.0313282.t002']",
+        "verbatim_quote": "Race/Ethnicity Correlation 0.220 *** 0.192 *** 0.221 *** 0.193 *** (0.003) (0.015) (0.003) (0.015)",
+        "anchored_numbers": [
+          "0.220",
+          "0.003"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11611108",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='pone.0313282.t002']",
+          "verbatim_quote": "Adj. R2 0.068 0.167 0.069 0.168 *** p < 0.001 ** p < 0.01 * p < 0.05.",
+          "anchored_numbers": [
+            "0.001"
+          ]
+        }
+      ],
+      "params": {
+        "test_type": "t",
+        "stat": 73.3333,
+        "df1": 478878,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "p_decimals": 3,
+        "tails": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "I estimate the Pearson correlation coefficient between mobility patterns"
+      },
+      "counterfactual_summary": "Printed Model 1 race coefficient 0.220 with printed SE 0.003 gives t = 73.33 (derived), two-sided p far below 0.001. Across the rounding bounds of coefficient and SE, t lies between 62.71 and 88.20 (derived), so the three-star marking is consistent."
+    },
+    {
+      "id": "chk-4-model2-income-nostar",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11611108",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pone.0313282.t002']",
+        "verbatim_quote": "Income Correlation -0.008 *** 0.001 (0.001) (0.003)",
+        "anchored_numbers": [
+          "-0.008",
+          "0.001",
+          "0.001",
+          "0.003"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11611108",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='pone.0313282.t002']",
+          "verbatim_quote": "Adj. R2 0.068 0.167 0.069 0.168 *** p < 0.001 ** p < 0.01 * p < 0.05.",
+          "anchored_numbers": [
+            "0.05"
+          ]
+        }
+      ],
+      "params": {
+        "test_type": "t",
+        "stat": 0.3333,
+        "df1": 478453,
+        "reported_p": 0.05,
+        "p_operator": ">",
+        "p_decimals": 2,
+        "tails": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "I estimate Pearson correlation coefficients across five variables"
+      },
+      "counterfactual_summary": "Model 2 income coefficient 0.001 with printed SE 0.003 gives t = 0.333 and two-sided p = 0.739 (derived). Across rounding bounds t lies between 0.14 and 0.60 (derived), with p between 0.55 and 0.89 (derived). The absence of a star is consistent with p at or above 0.05."
+    },
+    {
+      "id": "chk-5-model2-occupation-star",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11611108",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pone.0313282.t002']",
+        "verbatim_quote": "Occupational Correlation 0.044 *** 0.073 *** 0.042 *** 0.075 *** (0.001) (0.010) (0.001) (0.010)",
+        "anchored_numbers": [
+          "0.073",
+          "0.010"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11611108",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='pone.0313282.t002']",
+          "verbatim_quote": "Adj. R2 0.068 0.167 0.069 0.168 *** p < 0.001 ** p < 0.01 * p < 0.05.",
+          "anchored_numbers": [
+            "0.001"
+          ]
+        }
+      ],
+      "params": {
+        "test_type": "t",
+        "stat": 7.3,
+        "df1": 478453,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "p_decimals": 3,
+        "tails": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "I estimate the Pearson correlation coefficient between mobility patterns"
+      },
+      "counterfactual_summary": "Model 2 occupation coefficient 0.073 with printed SE 0.010 gives t = 7.30 and p about 2.9e-13 (derived). Across rounding bounds t lies between 6.90 and 7.74 (derived), so the three-star marking is consistent."
+    }
+  ]
+}
