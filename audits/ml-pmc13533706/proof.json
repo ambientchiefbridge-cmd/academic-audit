@@ -1,0 +1,175 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc13533706",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "The audit recomputed the classification metrics in Table 2 from the printed confusion-matrix counts for the primary elastic-net model and the L2 comparison model, and recomputed the sex-row Fisher p-value in Table 1. All three printed values reproduce within the printed rounding. The 95% confidence intervals in Table 2 do not match the standard methods checked and are reported without being counted.",
+  "work_meta": {
+    "title": "Explainable MRI radiomics identifies a PTEN-associated imaging phenotype in adult gliomas.",
+    "doi": "10.3389/fonc.2026.1900609",
+    "pmcid": "PMC13533706",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "Frontiers in oncology",
+    "journal_issn": "2234-943X",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Rafail C Christodoulou",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Georgios Vamvouras",
+        "orcid": "0009-0000-0002-5513",
+        "position": "middle"
+      },
+      {
+        "name": "Mateus A Esmeraldo",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Platon S Papageorgiou",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Michalis F Georgiou",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Stanford University",
+        "ror": null
+      },
+      {
+        "name": "University of Miami",
+        "ror": null
+      },
+      {
+        "name": "Kean University",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13533706",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "was 90.9%, specificity for PTEN-negative cases was 71.7%, and balanced accuracy was 81.3%. The confusion matrix included 10 true positives, 52 false positives, 132 true negatives, and 1 false negative ( Table 2 ). The ROC curve showed strong overall discrimination, whereas the precision-recall",
+        "xpath": ".//sec[@id='s3']",
+        "anchored_numbers": [
+          "10",
+          "52",
+          "132",
+          "1"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 10,
+        "fp": 52,
+        "tn": 132,
+        "fn": 1,
+        "reported_precision": 0.161,
+        "reported_recall": 0.909,
+        "reported_specificity": 0.717,
+        "decimals": 3
+      },
+      "counterfactual_summary": "Elastic-net primary model, Table 2 row, with counts printed in the same row. Derived precision is 10/62 = 0.16129 (printed 0.161, printed-rounding interval 0.1605 to 0.1615). Derived sensitivity (recall) is 10/11 = 0.90909 (printed 0.909, interval 0.9085 to 0.9095). Derived specificity is 132/184 = 0.71739 (printed 0.717, interval 0.7165 to 0.7175). All three printed values reproduce within the printed rounding.",
+      "falsification_checks": {
+        "methods_quote": "Secondary metrics included precision, recall, AUC, Brier score, sensitivity, specificity, balanced accuracy, and confusion-matrix counts."
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13533706",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "L2-regularized logistic regression 0.889 ± 0.018 0.800 (0.621-0.944) 0.260 (0.115-0.535) 0.052 1.000 (1.000-1.000) 0.728 (0.665-0.791) 0.864 (0.832-0.896) 0.180 (0.089-0.281) 1.000 (1.000-1.000) 11 50 134 0",
+        "xpath": ".//table-wrap[@id='T2']",
+        "anchored_numbers": [
+          "0.889",
+          "0.018"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 11,
+        "fp": 50,
+        "tn": 134,
+        "fn": 0,
+        "reported_precision": 0.18,
+        "reported_recall": 1.0,
+        "reported_specificity": 0.728,
+        "decimals": 3
+      },
+      "counterfactual_summary": "L2-regularized logistic regression comparison model, Table 2 row. Derived precision is 11/61 = 0.18033 (printed 0.180, printed-rounding interval 0.1795 to 0.1805). Derived sensitivity is 11/11 = 1.00000 (printed 1.000). Derived specificity is 134/184 = 0.72826 (printed 0.728, interval 0.7275 to 0.7285). All three printed values reproduce within the printed rounding.",
+      "falsification_checks": {
+        "methods_quote": "Secondary metrics included precision, recall, AUC, Brier score, sensitivity, specificity, balanced accuracy, and confusion-matrix counts."
+      }
+    },
+    {
+      "id": "chk-3",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13533706",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Female 74/184 (40.2%) 3/11 (27.3%) 0.532 Male 110/184 (59.8%) 8/11 (72.7%) IDH status Mutant 26/184 (14.1%) 0/11 (0.0%) 0.402",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "74",
+          "184",
+          "3",
+          "11",
+          "0.532"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            74,
+            110
+          ],
+          [
+            3,
+            8
+          ]
+        ],
+        "reported_row_totals": [
+          184,
+          11
+        ],
+        "reported_p": 0.532,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "stated_subject_n": 195
+      },
+      "counterfactual_summary": "Table 1 sex-at-birth row, 2x2 table (female 74 and 3, male 110 and 8; PTEN-negative 184 and PTEN-positive 11). The exact two-sided Fisher p-value is 0.53172 (printed 0.532, printed-rounding interval 0.5315 to 0.5325). The uncorrected chi-square p-value is 0.3936 and is not the printed test. Row totals 184 and 11 and the grand total of 195 match the stated cohort.",
+      "falsification_checks": {
+        "methods_quote": "PTEN-negative groups. Continuous variables were compared using the two-sided Mann-Whitney U test. Categorical variables were compared using Fisher’s exact tests."
+      }
+    }
+  ]
+}
