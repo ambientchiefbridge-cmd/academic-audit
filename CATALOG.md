@@ -1,6 +1,6 @@
 # Academic audit catalog
 
-Verified audits: 358 (125 confirmed findings, 233 clean controls) | Open cohort works in queue: 39278
+Verified audits: 358 (125 confirmed findings, 233 clean controls) | Open cohort works in queue: 39288
 
 ## Published machine-verified audits
 
@@ -418,7 +418,7 @@ Verified audits: 358 (125 confirmed findings, 233 clean controls) | Open cohort 
 | 47 | `nutr-pmc7182503` | `nutrition-epi` | 50.2 (10.6/6.0/33.7) | `PMC7182503` | finding:same_team(Toni-Kim Clarke & Daniel->psyc-pmc7717538), finding:same_author(Daniel B Rosoff->psyc-pmc7717538) | Educational attainment impacts drinking behaviors and risk for alcohol dependence: results |
 | 48 | `nutr-pmc11280217` | `nutrition-epi` | 50.1 (10.2/7.1/32.8) | `PMC11280217` | finding:same_author(Thierry Claudien Uhaweni->nutr-pmc12810831), finding:same_journal(PLoS ONE->appl-pmc10256178) | Factors affecting the prevention of unwanted pregnancies among young adolescents in second |
 | 49 | `clin-pmc7468981` | `clinical-trials` | 50.1 (11.1/10.1/28.9) | `PMC7468981` | finding:same_author(Tiffany L Weir->clin-pmc6471193), finding:same_institution(Colorado State Universit->clin-pmc6471193) | PHAGE-2 Study: Supplemental Bacteriophages Extend Bifidobacterium animalis subsp. lactis B |
-| 50 | `alzh-pmc2173445` | `alzheimers-neuro` | 49.9 (12.3/10.0/27.6) | `PMC2173445` | finding:same_author(Li‐Huei Tsai->clin-pmc9714926), finding:same_institution(Howard Hughes Medical In->alzh-pmc3498958) | APP processing is regulated by cytoplasmic phosphorylation |
+| 50 | `alzh-pmc2173445` | `alzheimers-neuro` | 49.8 (12.3/10.0/27.6) | `PMC2173445` | finding:same_author(Li‐Huei Tsai->clin-pmc9714926), finding:same_institution(Howard Hughes Medical In->alzh-pmc3498958) | APP processing is regulated by cytoplasmic phosphorylation |
 | 51 | `psyc-pmc5515028` | `psych-behavior` | 49.8 (8.5/7.7/33.7) | `PMC5515028` | finding:same_team(Weiming Tang & Joseph D ->clin-pmc6112627), finding:same_author(Weiming Tang->clin-pmc6112627) | Community engagement in sexual health and uptake of HIV testing and syphilis testing among |
 | 52 | `appl-pmc7875012` | `applied-econ` | 49.6 (10.3/7.8/31.5) | `PMC7875012` | finding:same_author(John P A Ioannidis->clin-pmc1182327), finding:same_author(John P A Ioannidis->clin-pmc13726918) | Second versus first wave of COVID-19 deaths: Shifts in age distribution and in nursing hom |
 | 53 | `appl-pmc6597290` | `applied-econ` | 49.5 (21.2/7.5/20.7) | `PMC6597290` | finding:same_journal(Nature->alzh-pmc3498958), finding:same_journal(Nature->alzh-pmc5656389) | Mapping human microbiome drug metabolism by gut bacteria and their genes. |
