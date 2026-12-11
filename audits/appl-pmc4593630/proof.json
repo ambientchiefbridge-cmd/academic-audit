@@ -1,0 +1,163 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc4593630",
+  "track": "applied-econ",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This audit recomputed the coefficient arithmetic in Table 2 of a longitudinal tobit model of daily time out-of-home in 85 older adults, and checked one Table 1 p-value. The cognitive status (CDR) row is internally inconsistent: its z statistic and interval centre imply an estimate near -1.92, while the printed coefficient is -1.687. The pain row and the CDR missingness p-value reproduce within rounding. This result is provisional because the paper uses bootstrap intervals and does not state the interval method for each row.",
+  "work_meta": {
+    "title": "Time Out-of-Home and Cognitive, Physical, and Emotional Wellbeing of Older Adults: A Longitudinal Mixed Effects Model.",
+    "doi": "10.1371/journal.pone.0139643",
+    "pmcid": "PMC4593630",
+    "openalex_id": "",
+    "pub_year": 2015,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Economics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Johanna Petersen",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Daniel Austin",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Nora Mattek",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Jeffrey Kaye",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Oregon Health & Science University",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIA NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Guillermo López Lluch",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-cdr-row-ci-and-z-table2",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REGRESSION_CI_STAT_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc4593630",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Variable β T out |Out P(out) Standard Error z 95% CI Cognitive Status CDR -1.687 *** -1.557 0.867 0.150 -12.82 -2.220 -1.631 Physical Ability Pain Level -0.123 *** -0.099 0.992 0.017 -7.31 -0.156 -0.090 Clinical Walking",
+        "xpath": ".//table-wrap[@id='pone.0139643.t002']",
+        "anchored_numbers": [
+          "0.150",
+          "12.82",
+          "2.220",
+          "1.631"
+        ]
+      },
+      "params": {
+        "beta": -1.687,
+        "se": 0.15,
+        "ci_low": -2.22,
+        "ci_high": -1.631,
+        "t_stat": -12.82
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "methods_quote": "Confidence intervals for the parameter estimates were determined using 1000-fold bootstrap replicates"
+      },
+      "counterfactual_summary": "Printed CDR row of Table 2: beta -1.687, SE 0.150, z -12.82, 95% CI -2.220 to -1.631. Derived beta/SE is -11.25 (rounding bounds -11.21 to -11.28), which differs from the printed z by 1.57. The printed interval centre is -1.925 (derived), 0.238 to 0.239 away from the symmetric interval beta plus or minus 1.96 SE, which is -1.981 to -1.393. The printed interval half-width divided by 1.96 is 0.150 and matches the printed SE, so the SE and interval width agree while the centre does not. The printed z and interval centre both imply an estimate near -1.92 (z times SE is -1.923), while the printed beta is -1.687 and lies inside the printed interval."
+    },
+    {
+      "id": "chk-pain-row-table2",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc4593630",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "-1.557 0.867 0.150 -12.82 -2.220 -1.631 Physical Ability Pain Level -0.123 *** -0.099 0.992 0.017 -7.31 -0.156 -0.090 Clinical Walking Speed -0.008 ** -0.006 0.999 0.003 -2.64 -0.013 -0.002 Normalized Daily Walking",
+        "xpath": ".//table-wrap[@id='pone.0139643.t002']",
+        "anchored_numbers": [
+          "0.017",
+          "7.31",
+          "0.156",
+          "0.090"
+        ]
+      },
+      "params": {
+        "beta": -0.123,
+        "se": 0.017,
+        "ci_low": -0.156,
+        "ci_high": -0.09,
+        "t_stat": -7.31
+      },
+      "falsification_checks": {
+        "methods_quote": "Confidence intervals for the parameter estimates were determined using 1000-fold bootstrap replicates"
+      },
+      "counterfactual_summary": "Printed pain-level row of Table 2: beta -0.123, SE 0.017, z -7.31, 95% CI -0.156 to -0.090. Derived beta/SE is -7.24 (rounding bounds -7.00 to -7.49), which contains the printed z. The interval centre is -0.123 and the half-width divided by 1.96 is 0.0168, which rounds to the printed 0.017."
+    },
+    {
+      "id": "chk-cdr-missingness-table1",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc4593630",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "10 7 17 Living Environment 0.208 Retirement Community 33 27 60 Independent Housing 10 15 25 CDR Score 0.048 0 35 40 75 0.5 8 2 10",
+        "xpath": ".//table-wrap[@id='pone.0139643.t001']",
+        "anchored_numbers": [
+          "0.048"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            35,
+            40
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        "reported_row_totals": [
+          75,
+          10
+        ],
+        "reported_p": 0.048,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "stated_subject_n": 85
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "methods_quote": "Participants who completed the survey were younger than those who did not"
+      },
+      "counterfactual_summary": "Printed Table 1 CDR counts: 35 and 8 in the missing-loneliness group (n = 43), 40 and 2 in the known group (n = 42). Pearson chi-square without continuity correction gives 3.922 (1 df), p = 0.0477, which rounds to the printed 0.048. Fisher exact two-sided p is 0.0887, which does not round to 0.048. The Methods do not name the Table 1 test, so the match to the uncorrected chi-square is an observation about the printed value."
+    }
+  ]
+}
