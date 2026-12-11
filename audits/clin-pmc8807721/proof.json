@@ -1,0 +1,272 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc8807721",
+  "track": "clinical-trials",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "The audit recomputed odds-ratio confidence intervals and the group totals behind the vaccine hesitancy and uptake tables of a 2022 survey study with 1,228,638 willingness respondents in the United States and United Kingdom. All five checks reproduce: one log-scale odds-ratio interval is symmetric within rounding, and the hesitant and willing counts and the frontline and general denominators add back to the printed group totals. One near-threshold odds-ratio interval was recorded but not counted, and the registry and code links were not checked; both are listed in the report.",
+  "work_meta": {
+    "title": "Self-reported COVID-19 vaccine hesitancy and uptake among participants from different racial and ethnic groups in the United States and United Kingdom.",
+    "doi": "10.1038/s41467-022-28200-3",
+    "pmcid": "PMC8807721",
+    "openalex_id": "",
+    "pub_year": 2022,
+    "journal_name": "Nature communications",
+    "journal_issn": "2041-1723",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT04331509"
+    ],
+    "authors": [
+      {
+        "name": "Long H Nguyen",
+        "orcid": "0000-0002-5436-4219",
+        "position": "first"
+      },
+      {
+        "name": "Amit D Joshi",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "David A Drew",
+        "orcid": "0000-0002-8813-0816",
+        "position": "middle"
+      },
+      {
+        "name": "Jordi Merino",
+        "orcid": "0000-0001-8312-1438",
+        "position": "middle"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Massachusetts General Hospital and Harvard Medical School",
+        "ror": null
+      },
+      {
+        "name": "Harvard T.H. Chan School of Public Health",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Crohn's & Colitis Foundation",
+      "Medical Research Council",
+      "NIDDK NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "c1_us_black_age_adj_or_log_midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8807721",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "unsure/total 4715/64,144 611/2179 505/3235 309/3089 166/1003 Age-adjusted OR (95% CI) a 1.0 (ref.) 3.84 (3.51-4.21) 1.69 (1.53-1.86) 1.22 (1.03-1.38) 2.14 (1.82-2.52) Multivariable-adjusted OR (95% CI)",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "3.84",
+          "3.51"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 3.84,
+        "ci_low": 3.51,
+        "ci_high": 4.21,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "ci_level": 0.95
+      },
+      "falsification_checks": {
+        "methods_quote": "In the text, the same odds ratio is reported as: In the U.S., compared to white participants, the age-adjusted ORs for vaccine hesitancy were 3.84 (95% CI: 3.51-4.21) for Black participants, 1.69 (95% CI: 1.53-1.86) for Hispanic participants,"
+      },
+      "counterfactual_summary": "Printed OR 3.84 with CI 3.51 to 4.21. Derived: the log-scale midpoint sqrt(3.51 x 4.21) = 3.8441, which lies inside the printed-ratio rounding band [3.835, 3.845). Across the corners of the CI rounding bands the midpoint ranges from 3.8391 to 3.8491 (derived), so the printed values are consistent with a symmetric log-scale interval."
+    },
+    {
+      "id": "c2_us_hesitancy_partition_totals",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8807721",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "according to country of enrollment. United States White Black Hispanic Asian More than one/other Number hesitant or unsure/total 4715/64,144 611/2179 505/3235 309/3089 166/1003 Age-adjusted OR (95% CI) a 1.0 (ref.) 3.84",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "4715",
+          "64,144"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            4715,
+            611,
+            505,
+            309,
+            166
+          ],
+          [
+            59429,
+            1568,
+            2730,
+            2780,
+            837
+          ]
+        ],
+        "reported_col_totals": [
+          64144,
+          2179,
+          3235,
+          3089,
+          1003
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Vaccine hesitancy among racial and ethnic minorities Among 1,228,638 individuals who answered the question on vaccine willingness, 91% of U.S. participants and 95% of U.K. study participants were willing to accept a COVID-19"
+      },
+      "counterfactual_summary": "Row 1 is the printed hesitant-or-unsure count (Table 1) and row 2 is the printed vaccine-willing denominator (Table 3, n per group). Derived: each group total is reproduced exactly (64,144; 2,179; 3,235; 3,089; 1,003), grand total 73,650, hesitant 6,306, willing 67,344. Derived willing share 91.44%, which rounds to the printed 91%. A 1-unit change in any cell would break a column total."
+    },
+    {
+      "id": "c3_uk_hesitancy_partition_totals",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8807721",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Black South Asian Middle East/East Asian More than one/other Number hesitant or unsure/total 56,734/1,110,544 1616/8787 1487/15,199 771/6946 1270/13,512 Age-adjusted OR (95% CI) a 1.0 (ref.) 3.00 (2.86-3.16)",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "56,734",
+          "1,110,544"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            56734,
+            1616,
+            1487,
+            771,
+            1270
+          ],
+          [
+            1053810,
+            7171,
+            13712,
+            6175,
+            12242
+          ]
+        ],
+        "reported_col_totals": [
+          1110544,
+          8787,
+          15199,
+          6946,
+          13512
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Vaccine hesitancy among racial and ethnic minorities Among 1,228,638 individuals who answered the question on vaccine willingness, 91% of U.S. participants and 95% of U.K. study participants were willing to accept a COVID-19"
+      },
+      "counterfactual_summary": "Row 1 is the printed UK hesitant-or-unsure count (Table 1) and row 2 is the UK willing denominator (Table 3). Derived: all five column totals are reproduced exactly; grand total 1,154,988, hesitant 61,878, willing 1,093,110, willing share 94.64%, which rounds to the printed 95%. The US and UK grand totals sum to 1,228,638, the printed willingness N."
+    },
+    {
+      "id": "c4_us_frontline_general_denominators",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8807721",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Hispanic Asian More than one/other Frontline healthcare workers Number receiving a vaccine/total 827/1906 28/112 41/136 41/89 18/44 Age-adjusted OR (95% CI) a 1.0 (ref.) 0.59 (0.38-0.92) 0.85 (0.57-1.27)",
+        "xpath": ".//table-wrap[@id='Tab4']",
+        "anchored_numbers": [
+          "827",
+          "1906"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            1906,
+            112,
+            136,
+            89,
+            44
+          ],
+          [
+            62238,
+            2067,
+            3099,
+            3000,
+            959
+          ]
+        ],
+        "reported_col_totals": [
+          64144,
+          2179,
+          3235,
+          3089,
+          1003
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "We performed stratified analyses among frontline HCWs and the general community, and both lower and higher community-level educational attainment and financial deprivation,"
+      },
+      "counterfactual_summary": "Frontline and general-community denominators (Table 4) sum to the printed US group totals (Table 1 and Table 2) in all five columns. Derived: frontline 2,287, general 71,363, sum 73,650. Derived vaccinated split: frontline 955 plus general 16,185 gives 17,140, which equals the printed Table 2 vaccinated total. A 1-unit change in any frontline or general denominator would break a column total."
+    },
+    {
+      "id": "c5_uk_frontline_general_denominators",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8807721",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "East/East Asian More than one/other Frontline healthcare workers Number receiving a vaccine/total 14,955/25,449 158/373 313/579 106/204 152/320 Age-adjusted OR (95% CI) a 1.0 (ref.) 0.70 (0.59-0.82) 0.94",
+        "xpath": ".//table-wrap[@id='Tab4']",
+        "anchored_numbers": [
+          "14,955",
+          "25,449"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            25449,
+            373,
+            579,
+            204,
+            320
+          ],
+          [
+            1085095,
+            8414,
+            14620,
+            6742,
+            13192
+          ]
+        ],
+        "reported_col_totals": [
+          1110544,
+          8787,
+          15199,
+          6946,
+          13512
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "We performed stratified analyses among frontline HCWs and the general community, and both lower and higher community-level educational attainment and financial deprivation,"
+      },
+      "counterfactual_summary": "UK frontline and general-community denominators (Table 4) sum to the printed UK group totals in all five columns. Derived: frontline 26,925, general 1,128,063, sum 1,154,988. Derived UK vaccinated split: frontline 15,684 plus general 161,558 gives 177,242, which equals the printed Table 2 UK vaccinated total (171,453 + 1,022 + 2,339 + 922 + 1,506)."
+    }
+  ]
+}
