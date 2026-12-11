@@ -1,0 +1,140 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc6283836",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "The audit recomputed precision and sensitivity for three classes of the unweighted confusion matrix in Table 3 and they match the printed values within rounding. The model accuracy implied by the unweighted diagonal is 86.76 percent, consistent with the 87 percent headline. Table 1 paired t-test p-values reproduce with 68 degrees of freedom, while the stated 70 subjects would imply 69, so this is recorded as an unresolved discrepancy. A weighted N3 precision printed as 0.91 cannot be reproduced from the printed weighted row under two-decimal rounding, and it is also flagged for review.",
+  "work_meta": {
+    "title": "Neural network analysis of sleep stages enables efficient diagnosis of narcolepsy.",
+    "doi": "10.1038/s41467-018-07229-3",
+    "pmcid": "PMC6283836",
+    "openalex_id": "",
+    "pub_year": 2018,
+    "journal_name": "Nature communications",
+    "journal_issn": "2041-1723",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Jens B Stephansen",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Alexander N Olesen",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Mads Olsen",
+        "orcid": "0000-0002-9071-6760",
+        "position": "middle"
+      },
+      {
+        "name": "Aditya Ambati",
+        "orcid": "0000-0001-8462-3552",
+        "position": "middle"
+      },
+      {
+        "name": "Emmanuel Mignot",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Stanford University",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NHLBI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6283836",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab3']",
+        "verbatim_quote": "targets and the ensemble estimate Target Model Predictions Wake N1 N2 N3 REM Precision Wake 14.08% 0.35% 0.88% 0.007% 0.08% 0.91 16.68% 0.15% 0.44% 0.003% 0.02% 0.96 N1 1.13% 1.78% 3.00% 0.002%"
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 14080,
+        "fp": 1317,
+        "tn": 82642,
+        "fn": 1962,
+        "reported_precision": 0.91,
+        "reported_recall": 0.88,
+        "decimals": 2
+      },
+      "counterfactual_summary": "Unweighted Table 3, class Wake, one-vs-rest. Integer units are 0.001 percent of the 100,001 total units, derived by multiplying the printed cells by 1000. Derived precision is 0.9145 (printed 0.91) and derived sensitivity is 0.8777 (printed 0.88). Rounding bounds from the printed cells are 0.9135 to 0.9154 for precision and 0.8768 to 0.8786 for sensitivity, so both printed values reproduce.",
+      "falsification_checks": {
+        "methods_quote": "In the event of no majority vote for an epoch, the epoch was counted equally in all classes in which there was disagreement."
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6283836",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab3']",
+        "verbatim_quote": "0.96 N1 1.13% 1.78% 3.00% 0.002% 0.36% 0.28 0.47% 0.88% 1.15% 0% 0.12% 0.34 N2 0.29% 0.59% 52.58% 1.27% 0.66% 0.95 0.12% 0.25% 56.30% 0.34% 0.32% 0.98 N3 0.002% 0% 2.13% 4.87% 0% 0.70 0% 0%"
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 52580,
+        "fp": 2810,
+        "tn": 37821,
+        "fn": 6790,
+        "reported_precision": 0.95,
+        "reported_recall": 0.89,
+        "decimals": 2
+      },
+      "counterfactual_summary": "Unweighted Table 3, class N2, one-vs-rest, same unit convention. Derived precision is 0.9493 (printed 0.95), with rounding bounds 0.9489 to 0.9496. Derived sensitivity is 0.8856 (printed 0.89), with rounding bounds 0.8780 to 0.8934. Both printed values reproduce within rounding.",
+      "falsification_checks": {
+        "methods_quote": "In the event of no majority vote for an epoch, the epoch was counted equally in all classes in which there was disagreement."
+      }
+    },
+    {
+      "id": "chk-3",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6283836",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab3']",
+        "verbatim_quote": "0.32% 0.98 N3 0.002% 0% 2.13% 4.87% 0% 0.70 0% 0% 1.09% 4.23% 0% 0.91 REM 0.54% 1.17% 0.78% 0% 13.45% 0.84 0.40% 0.73% 0.41% 0% 15.86% 0.91 Sensitivity 0.88 0.46 0.89 0.79 0.92 0.87 0.94 0.44"
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 13450,
+        "fp": 2490,
+        "tn": 82961,
+        "fn": 1100,
+        "reported_precision": 0.84,
+        "reported_recall": 0.92,
+        "decimals": 2
+      },
+      "counterfactual_summary": "Unweighted Table 3, class REM, one-vs-rest, same unit convention. Derived precision is 0.8438 (printed 0.84), with rounding bounds 0.8173 to 0.8720. Derived sensitivity is 0.9244 (printed 0.92), with rounding bounds 0.8928 to 0.9583. Both printed values reproduce within the bounds.",
+      "falsification_checks": {
+        "methods_quote": "In the event of no majority vote for an epoch, the epoch was counted equally in all classes in which there was disagreement."
+      }
+    }
+  ]
+}
