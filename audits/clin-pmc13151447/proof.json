@@ -1,0 +1,193 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc13151447",
+  "track": "clinical-trials",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This audit recomputed the baseline summaries in Table 1 of a cross-over trial comparing filtered and unfiltered cigarettes, using only printed numbers. The income summary, the pooled SD, and the sex and education count tables are consistent with their printed values. The printed overall mean age of 38.14 cannot be the weighted mean of the two arm means, which are both printed as 37.93. This looks like a transcription error, so it is reported but not counted.",
+  "work_meta": {
+    "title": "Nitrosamine and nicotine exposure after switching from filtered to unfiltered cigarette smoking: a cross-over clinical trial.",
+    "doi": "10.1136/tc-2024-058765",
+    "pmcid": "PMC13151447",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "Tobacco control",
+    "journal_issn": "0964-4563",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT03749876"
+    ],
+    "authors": [
+      {
+        "name": "Giovanni Appolon",
+        "orcid": "0009-0009-9766-341X",
+        "position": "first"
+      },
+      {
+        "name": "Eyal Oren",
+        "orcid": "0000-0001-7817-3516",
+        "position": "middle"
+      },
+      {
+        "name": "Kim Pulvers",
+        "orcid": "0000-0002-0282-1975",
+        "position": "middle"
+      },
+      {
+        "name": "Devan Romero",
+        "orcid": "0000-0002-0724-5196",
+        "position": "middle"
+      },
+      {
+        "name": "Thomas E Novotny",
+        "orcid": "0000-0001-9235-0582",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "San Diego State University School of Public Health",
+        "ror": null
+      },
+      {
+        "name": "University of California San Diego Herbert Wertheim School of Public Health and Human Longevity Science",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Tobacco-Related Disease Research Program"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-2-income-row-subgroup-conservation",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13151447",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "school 16 (55.17) 6 (42.86) 10 (66.67) College graduate or above 8 (27.59) 5 (35.71) 3 (20.00) Income (in US$1000s), mean (SD) 39.97 (34.24) 44.86 (33.61) 35.40 (35.35) # years smoked cigarettes, mean (SD) 19 (9.26) 19.36 (8.91)",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "39.97"
+        ]
+      },
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 14,
+            "mean": 44.86,
+            "sd": 33.61
+          },
+          {
+            "n": 15,
+            "mean": 35.4,
+            "sd": 35.35
+          }
+        ],
+        "total_n": 29,
+        "total_mean": 39.97,
+        "total_sd": 34.24,
+        "mean_decimals": 2,
+        "sd_decimals": 2,
+        "sample_sd": true
+      },
+      "falsification_checks": {
+        "methods_quote": "Statistical analysis Descriptive data included frequencies and percentages for categorical variables, mean and SDs for smoking behaviour/ST variables, and geometric means, median and IQRs for"
+      },
+      "counterfactual_summary": "The arm-weighted income mean is 39.967 against a printed overall 39.97 (rounding bound 0.005), and the pooled SD range 34.2352 to 34.2463 contains the printed 34.24. Both match within rounding."
+    },
+    {
+      "id": "chk-3-sex-by-arm-contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13151447",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Arm N=29 FU (n=14) UF (n=15) n (%) Age, mean (SD) 38.14 (9.05) 37.93 (9.08) 37.93 (9.35) Sex Female 15 (51.72) 8 (57.14) 7 (46.67) Male 14 (48.28) 6 (42.86) 8 (53.33) Ethnicity Not Hispanic/Latino 25 (86.21)",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "15",
+          "51.72"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            8,
+            6
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "reported_row_totals": [
+          14,
+          15
+        ],
+        "reported_col_totals": [
+          15,
+          14
+        ],
+        "stated_subject_n": 29
+      },
+      "falsification_checks": {
+        "methods_quote": "Statistical analysis Descriptive data included frequencies and percentages for categorical variables, mean and SDs for smoking behaviour/ST variables, and geometric means, median and IQRs for"
+      },
+      "counterfactual_summary": "Rows are arms (FU 8 female and 6 male; UF 7 female and 8 male) and columns are sex. The row totals 14 and 15 and column totals 15 and 14 match the printed Table 1 margins, and the printed percentages (for example 8/14 = 57.14 percent) match to two decimals. Derived, not printed: uncorrected chi-square p = 0.573 and Fisher exact two-sided p = 0.715."
+    },
+    {
+      "id": "chk-4-education-by-arm-contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13151447",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Asian American 2 (6.90) 1 (7.14) 1 (6.67) African American 2 (6.90) 2 (14.29) 0 Education High school or below 5 (17.24) 3 (21.43) 2 (13.34) Some college or technical school 16 (55.17) 6 (42.86) 10 (66.67) College",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "5",
+          "17.24"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            3,
+            6,
+            5
+          ],
+          [
+            2,
+            10,
+            3
+          ]
+        ],
+        "reported_row_totals": [
+          14,
+          15
+        ],
+        "reported_col_totals": [
+          5,
+          16,
+          8
+        ],
+        "stated_subject_n": 29
+      },
+      "falsification_checks": {
+        "methods_quote": "Statistical analysis Descriptive data included frequencies and percentages for categorical variables, mean and SDs for smoking behaviour/ST variables, and geometric means, median and IQRs for"
+      },
+      "counterfactual_summary": "Rows are arms (FU 14, UF 15) and columns are high school or below, some college, and college graduate or above. The column totals 5, 16 and 8 and the row totals match the printed Table 1 counts. Derived, not printed: uncorrected chi-square p = 0.434. One printed percentage (UF high school, 2 of 15 printed as 13.34) differs from 13.33 in the last digit; it is not counted."
+    }
+  ]
+}
