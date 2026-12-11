@@ -1,0 +1,452 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc11638608",
+  "track": "clinical-trials",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This audit recomputed the hazard-ratio confidence interval and its p-value from the primary analysis, and checked the column percentages in Table 1 against their counts and denominators. Both checks reproduce within rounding. Several other printed numbers do not match the stated population: the 89% white share, the 84% response rate in both arms, and the adverse-event denominators of 137 and 72. These are reported as discrepancies and are not counted as findings.",
+  "work_meta": {
+    "title": "Vitamin D in patients with low tumor-burden indolent non-Hodgkin lymphoma treated with rituximab therapy (ILyAD): a randomized, phase 3 clinical trial.",
+    "doi": "10.1016/j.eclinm.2024.102959",
+    "pmcid": "PMC11638608",
+    "openalex_id": "",
+    "pub_year": 2024,
+    "journal_name": "EClinicalMedicine",
+    "journal_issn": "2589-5370",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT01787409",
+      "NCT03078855"
+    ],
+    "authors": [
+      {
+        "name": "Jonathan W Friedberg",
+        "orcid": "0000-0002-1420-5563",
+        "position": "first"
+      },
+      {
+        "name": "Michael T Brady",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Myla Strawderman",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Brad S Kahl",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Loretta J Nastoupil",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Wilmot Cancer Institute",
+        "ror": null
+      },
+      {
+        "name": "MD Anderson Cancer Center",
+        "ror": null
+      },
+      {
+        "name": "University of Rochester",
+        "ror": null
+      },
+      {
+        "name": "Washington University School of Medicine in St. Louis",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCI NIH HHS",
+      "National Cancer Institute",
+      "NCATS NIH HHS",
+      "National Institutes of Health"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-hr-1-28-ci-and-p",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11638608",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec3']",
+        "verbatim_quote": "randomization strata, the estimated HR for vitamin D supplementation from the primary analysis was 1.28 (95% CI, 0.83-1.98, P = 0.26), with insufficient evidence of benefit (HR < 1) or harm (HR > 1). Excluding",
+        "anchored_numbers": [
+          "1.28",
+          "95"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.28,
+        "ci_low": 0.83,
+        "ci_high": 1.98,
+        "decimals": 2,
+        "ratio_kind": "HR",
+        "ci_level": 0.95,
+        "reported_p": 0.26,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "alpha": 0.05
+      },
+      "falsification_checks": {
+        "methods_quote": "The primary analysis was based on a 1-df robust Wald test of treatment in the histology-stratified grouped Cox model, adjusted for site and age."
+      },
+      "counterfactual_summary": "Printed: HR 1.28, 95% CI 0.83 to 1.98, P = 0.26. Derived: the geometric midpoint of the interval is 1.282, and the log-scale asymmetry z is 0.007, so the printed estimate sits at the center of its interval. The Wald p from the printed bounds is 0.2657, which rounds to 0.27 rather than the printed 0.26. Across the rounding bounds of the three printed values (HR 1.275 to 1.285, lower bound 0.825 to 0.835, upper bound 1.975 to 1.985), the Wald p ranges from 0.2535 to 0.2781, so the printed 0.26 is reachable under input rounding. This recomputation is a Wald approximation from the interval and does not reproduce the stratified Cox model itself."
+    },
+    {
+      "id": "chk-table1-column-percent-and-sex-by-arm",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11638608",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "verbatim_quote": "135) Placebo (N = 71) Age at randomization, years, Median (IQR) 62 (54-70) 64 (56-71) Male 57 (42) 31 (44) Race White 120 (89) 62 (87) African American 10 (7) 5 (7) Other/Unknown race 5 (4)",
+        "anchored_numbers": [
+          "57",
+          "42"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            57,
+            78
+          ],
+          [
+            31,
+            40
+          ]
+        ],
+        "reported_row_totals": [
+          135,
+          71
+        ],
+        "reported_percentages": [
+          {
+            "count": 57,
+            "denominator": 135,
+            "reported_pct": 42,
+            "decimals": 0
+          },
+          {
+            "count": 31,
+            "denominator": 71,
+            "reported_pct": 44,
+            "decimals": 0
+          },
+          {
+            "count": 120,
+            "denominator": 135,
+            "reported_pct": 89,
+            "decimals": 0
+          },
+          {
+            "count": 62,
+            "denominator": 71,
+            "reported_pct": 87,
+            "decimals": 0
+          },
+          {
+            "count": 10,
+            "denominator": 135,
+            "reported_pct": 7,
+            "decimals": 0
+          },
+          {
+            "count": 5,
+            "denominator": 71,
+            "reported_pct": 7,
+            "decimals": 0
+          },
+          {
+            "count": 5,
+            "denominator": 135,
+            "reported_pct": 4,
+            "decimals": 0
+          },
+          {
+            "count": 4,
+            "denominator": 71,
+            "reported_pct": 6,
+            "decimals": 0
+          },
+          {
+            "count": 10,
+            "denominator": 133,
+            "reported_pct": 8,
+            "decimals": 0
+          },
+          {
+            "count": 5,
+            "denominator": 68,
+            "reported_pct": 7,
+            "decimals": 0
+          },
+          {
+            "count": 123,
+            "denominator": 133,
+            "reported_pct": 92,
+            "decimals": 0
+          },
+          {
+            "count": 63,
+            "denominator": 68,
+            "reported_pct": 93,
+            "decimals": 0
+          },
+          {
+            "count": 31,
+            "denominator": 135,
+            "reported_pct": 23,
+            "decimals": 0
+          },
+          {
+            "count": 16,
+            "denominator": 71,
+            "reported_pct": 23,
+            "decimals": 0
+          },
+          {
+            "count": 45,
+            "denominator": 135,
+            "reported_pct": 33,
+            "decimals": 0
+          },
+          {
+            "count": 27,
+            "denominator": 71,
+            "reported_pct": 38,
+            "decimals": 0
+          },
+          {
+            "count": 59,
+            "denominator": 135,
+            "reported_pct": 44,
+            "decimals": 0
+          },
+          {
+            "count": 28,
+            "denominator": 71,
+            "reported_pct": 39,
+            "decimals": 0
+          },
+          {
+            "count": 33,
+            "denominator": 135,
+            "reported_pct": 24,
+            "decimals": 0
+          },
+          {
+            "count": 14,
+            "denominator": 71,
+            "reported_pct": 20,
+            "decimals": 0
+          },
+          {
+            "count": 13,
+            "denominator": 135,
+            "reported_pct": 10,
+            "decimals": 0
+          },
+          {
+            "count": 9,
+            "denominator": 71,
+            "reported_pct": 13,
+            "decimals": 0
+          },
+          {
+            "count": 89,
+            "denominator": 135,
+            "reported_pct": 66,
+            "decimals": 0
+          },
+          {
+            "count": 48,
+            "denominator": 71,
+            "reported_pct": 68,
+            "decimals": 0
+          },
+          {
+            "count": 62,
+            "denominator": 89,
+            "reported_pct": 70,
+            "decimals": 0
+          },
+          {
+            "count": 32,
+            "denominator": 48,
+            "reported_pct": 67,
+            "decimals": 0
+          },
+          {
+            "count": 27,
+            "denominator": 89,
+            "reported_pct": 30,
+            "decimals": 0
+          },
+          {
+            "count": 16,
+            "denominator": 48,
+            "reported_pct": 33,
+            "decimals": 0
+          },
+          {
+            "count": 35,
+            "denominator": 89,
+            "reported_pct": 39,
+            "decimals": 0
+          },
+          {
+            "count": 21,
+            "denominator": 48,
+            "reported_pct": 44,
+            "decimals": 0
+          },
+          {
+            "count": 44,
+            "denominator": 89,
+            "reported_pct": 49,
+            "decimals": 0
+          },
+          {
+            "count": 24,
+            "denominator": 48,
+            "reported_pct": 50,
+            "decimals": 0
+          },
+          {
+            "count": 10,
+            "denominator": 89,
+            "reported_pct": 11,
+            "decimals": 0
+          },
+          {
+            "count": 3,
+            "denominator": 48,
+            "reported_pct": 6,
+            "decimals": 0
+          },
+          {
+            "count": 20,
+            "denominator": 135,
+            "reported_pct": 15,
+            "decimals": 0
+          },
+          {
+            "count": 7,
+            "denominator": 71,
+            "reported_pct": 10,
+            "decimals": 0
+          },
+          {
+            "count": 45,
+            "denominator": 135,
+            "reported_pct": 33,
+            "decimals": 0
+          },
+          {
+            "count": 27,
+            "denominator": 71,
+            "reported_pct": 38,
+            "decimals": 0
+          },
+          {
+            "count": 70,
+            "denominator": 135,
+            "reported_pct": 52,
+            "decimals": 0
+          },
+          {
+            "count": 37,
+            "denominator": 71,
+            "reported_pct": 52,
+            "decimals": 0
+          },
+          {
+            "count": 15,
+            "denominator": 129,
+            "reported_pct": 12,
+            "decimals": 0
+          },
+          {
+            "count": 10,
+            "denominator": 70,
+            "reported_pct": 14,
+            "decimals": 0
+          },
+          {
+            "count": 39,
+            "denominator": 129,
+            "reported_pct": 30,
+            "decimals": 0
+          },
+          {
+            "count": 18,
+            "denominator": 70,
+            "reported_pct": 26,
+            "decimals": 0
+          },
+          {
+            "count": 75,
+            "denominator": 129,
+            "reported_pct": 58,
+            "decimals": 0
+          },
+          {
+            "count": 42,
+            "denominator": 70,
+            "reported_pct": 60,
+            "decimals": 0
+          },
+          {
+            "count": 3,
+            "denominator": 127,
+            "reported_pct": 2,
+            "decimals": 0
+          },
+          {
+            "count": 3,
+            "denominator": 69,
+            "reported_pct": 4,
+            "decimals": 0
+          },
+          {
+            "count": 60,
+            "denominator": 135,
+            "reported_pct": 44,
+            "decimals": 0
+          },
+          {
+            "count": 30,
+            "denominator": 71,
+            "reported_pct": 42,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Frequency (column percent) is reported unless otherwise specified. Table 1 footnotes: b Baseline vitamin D not measured in 6 patients in the vitamin D arm and 1 in the placebo arm; c Baseline PTH not measured in 8 patients in the vitamin D arm and 2 in the placebo arm."
+      },
+      "counterfactual_summary": "Printed: arm sizes 135 and 71, and 50 column percentages in Table 1 with integer precision. Derived: the 2 by 2 sex table uses female counts of 78 and 40 (arm N minus printed male count), which sum to 118, matching the printed 118 (57%) female of 206 (derived 57.3%). Every one of the 50 printed percentages rounds to its printed integer at 0 decimals (0 mismatches), using the denominators in the table footnotes. Sensitivity: twelve items use footnoted non-missing denominators (ethnicity 133 and 68, PTH 127 and 69, baseline vitamin D 129 and 70). With the full arm denominators (135 and 71), eight of those twelve items would print a different integer (derived), for example 7 instead of 8 for Hispanic vitamin D and 89 instead of 93 for non-Hispanic placebo, so the footnoted denominators are the ones that reproduce the printed values."
+    }
+  ]
+}
