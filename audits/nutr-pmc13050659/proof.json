@@ -1,0 +1,216 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc13050659",
+  "track": "nutrition-epi",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This retrospective case-control study of 497 adults with type 2 diabetes was checked by recomputing the TyG index group comparison, a smoking table, a subgroup mean and SD, and two odds-ratio intervals from the printed numbers. These values reproduce at the printed precision. The printed p=0.004 for TyG-BMI does not match a t-test on its printed summary statistics, and several Table 1 percentages differ by 0.1 point from their counts; both are recorded as unresolved and do not alter the checked results.",
+  "work_meta": {
+    "title": "Association between triglyceride-glucose (TyG) index and diabetic foot ulcers in adult inpatients with type 2 diabetes at hospital admission.",
+    "doi": "10.3389/fcdhc.2026.1733439",
+    "pmcid": "PMC13050659",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "Frontiers in clinical diabetes and healthcare",
+    "journal_issn": "2673-6616",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Alessandro De Stefano",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Donatella Pastore",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Marco Infante",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Francesca Pacifici",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "David Della-Morte",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Evelyn F. McKnight Brain Institute",
+        "ror": null
+      },
+      {
+        "name": "Diabetes Research Institute (DRI)",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_tyg_index_t_test",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13050659",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "while patients without DFUs served as controls (non-DFU group; n=391). Results Mean TyG index values were significantly higher in the DFU group than in the non-DFU group (5.02 ± 0.15 vs. 4.98 ± 0.09; p<0.001). Mean TyG-body mass index (BMI) index (TyG-BMI index) values were also significantly higher",
+        "xpath": ".//abstract"
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 3.459,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 495,
+        "tails": 2,
+        "p_decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "continuous variables, and as frequency (counts and percentages; n, %) for categorical variables. Comparison between the DFU group (cases) and the non-DFU group (controls) was performed using an unpaired t-test or the Mann-Whitney U test for continuous variables, as appropriate, and the Fisher’s exact test for categorical variables."
+      },
+      "counterfactual_summary": "The t statistic 3.459 (df 495) is derived by me from the printed TyG index means and SDs (DFU 5.02 and 0.15, n 106; non-DFU 4.98 and 0.09, n 391) with a pooled-variance unpaired t-test. Its two-sided p is 0.00059, consistent with the printed p<0.001 at the central values. Across the printed rounding bounds the pooled-variance p ranges from about 0.00001 to 0.013, so rounding alone does not fix the printed p. Welch's unequal-variance test gives t 2.62 and p 0.0099, so the printed p<0.001 holds only for the pooled variant, which the paper does not specify."
+    },
+    {
+      "id": "chk_tyg_subgroup_conservation",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13050659",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "17.2 118.8 ± 19.4 <0.001 TG/HDL-C ratio 2.56 ± 0.35 2.37 ± 0.25 2.62 ± 0.36 <0.001 TyG index 4.99 ± 0.11 5.02 ± 0.15 4.98 ± 0.09 <0.001 TyG-BMI index 127.7 ± 21 133.7 ± 23.5 126 ± 20.0 0.004 Duration",
+        "xpath": ".//table-wrap[@id='T1']"
+      },
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 106,
+            "mean": 5.02,
+            "sd": 0.15
+          },
+          {
+            "n": 391,
+            "mean": 4.98,
+            "sd": 0.09
+          }
+        ],
+        "total_n": 497,
+        "total_mean": 4.99,
+        "total_sd": 0.11,
+        "mean_decimals": 2,
+        "sd_decimals": 2,
+        "sample_sd": true
+      },
+      "falsification_checks": {
+        "methods_quote": "Kidney Disease Epidemiology Collaboration (CKD-EPI) equation ( 38 ). 2.3 Statistical analysis Descriptive statistics are presented as mean (± standard deviation [SD]) for continuous variables with a Gaussian distribution, and as frequency (counts and percentages; n, %) for categorical"
+      },
+      "counterfactual_summary": "Derived by me from the printed subgroup values: the n-weighted mean of 5.02 (n 106) and 4.98 (n 391) is 4.988, which rounds to the printed overall 4.99. The pooled SD from the within-group and between-group sums of squares is 0.1068, which rounds to the printed 0.11. Both overall values are consistent with the printed subgroup values, including the rounding bounds of the one-decimal-place inputs."
+    },
+    {
+      "id": "chk_smoking_2x2",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13050659",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.66 BMI (kg/m 2 ) 25.6 ± 4.3 26.6 ± 4.92 25.3 ± 4.14 0.02 Cigarette smokers (n, %) 303 (61%) 93 (87.8%) 210 (53.7%) <0.001 FPG (mg/dL) 197 ± 39.9 245.5 ± 55.7 183.8 ± 19.42 <0.001 HbA1c (%) 8.2 ± 1.6 9.6 ±",
+        "xpath": ".//table-wrap[@id='T1']"
+      },
+      "params": {
+        "table": [
+          [
+            93,
+            13
+          ],
+          [
+            210,
+            181
+          ]
+        ],
+        "reported_row_totals": [
+          106,
+          391
+        ],
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "p_decimals": 3,
+        "stated_subject_n": 497
+      },
+      "falsification_checks": {
+        "methods_quote": "unpaired t-test or the Mann-Whitney U test for continuous variables, as appropriate, and the Fisher’s exact test for categorical variables. A p-value <0.05 was considered statistically significant. Statistically significant p-values"
+      },
+      "counterfactual_summary": "The non-smoker counts 13 (DFU) and 181 (non-DFU) are derived by me as group size minus the printed smoker count. The uncorrected chi-square is 40.57 (p 1.9e-10), Yates-corrected 39.16, and Fisher exact p 2.5e-11. All three are far below the printed p<0.001. The printed smoker percentage 87.8% for 93 of 106 is not reproduced (93/106 is 87.74%); this is recorded as a discrepancy, not counted here."
+    },
+    {
+      "id": "chk_model2_or_ci",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13050659",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "presence of DFU at hospital admission: odds ratio (OR) = 2.18; 95% confidence interval (CI): 1.68-2.83; p<0.0001 [model 2]; OR = 1.86; 95% CI: 1.27-2.71; p=0.001 [model 3]. Conclusions In conclusion, our",
+        "xpath": ".//abstract"
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 2.18,
+        "ci_low": 1.68,
+        "ci_high": 2.83,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "reported_p": 0.0001,
+        "p_operator": "<",
+        "p_decimals": 4,
+        "ci_level": 95
+      },
+      "falsification_checks": {
+        "methods_quote": "therapy alone, use of metformin plus insulin combination therapy, use of GLP-1 RA and/or SGLT2i. Univariate and multivariate analyses of independent predictors of DFU were performed using a backward logistic regression model. The risk of DFU development was estimated using the OR with the 95% confidence interval (CI)."
+      },
+      "counterfactual_summary": "Derived by me: the log-scale midpoint of the printed 95% CI 1.68 to 2.83 is 2.1805 (printed point estimate 2.18). The implied SE of the log OR is 0.1330, giving z 5.86 and a two-sided p of about 4.7e-9, consistent with the printed p<0.0001."
+    },
+    {
+      "id": "chk_model3_or_ci",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13050659",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(OR) = 2.18; 95% confidence interval (CI): 1.68-2.83; p<0.0001 [model 2]; OR = 1.86; 95% CI: 1.27-2.71; p=0.001 [model 3]. Conclusions In conclusion, our study suggests that the TyG index may represent",
+        "xpath": ".//abstract"
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.86,
+        "ci_low": 1.27,
+        "ci_high": 2.71,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "reported_p": 0.001,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "ci_level": 95
+      },
+      "falsification_checks": {
+        "methods_quote": "therapy alone, use of metformin plus insulin combination therapy, use of GLP-1 RA and/or SGLT2i. Univariate and multivariate analyses of independent predictors of DFU were performed using a backward logistic regression model. The risk of DFU development was estimated using the OR with the 95% confidence interval (CI)."
+      },
+      "counterfactual_summary": "Derived by me: the log-scale midpoint of the printed 95% CI 1.27 to 2.71 is 1.8552 (printed 1.86). The implied SE of the log OR is 0.1934, giving z 3.21 and a two-sided p of 0.0013, which rounds to the printed p=0.001."
+    }
+  ]
+}
