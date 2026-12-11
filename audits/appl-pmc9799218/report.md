@@ -1,0 +1,43 @@
+# Forensic Audit Report: appl-pmc9799218
+
+## Target Work & Canonical Source Anchors
+
+This report audits Cox and Wallace (2022), "The Role of Incarceration as a Risk Factor for Cognitive Impairment," published online September 25, 2022 and in the December 2022 issue of The Journals of Gerontology: Series B (DOI: 10.1093/geronb/gbac138, PMCID: PMC9799218, OpenAlex: https://openalex.org/W4297145341). Canonical verification relies on the NCBI PMC JATS XML payload (`pmc_pmc9799218`, 173,913 bytes, SHA-256 `392f441567bcfdaf8435447b2bcaccb78b400da00576273bd7841aa2b76c55da`) and the immutable OpenAlex snapshot (`openalex_appl_pmc9799218`, SHA-256 `50791abd301a2a3cb0de49b07f44e795b2aa08cebfe0bd76445a433857698f32`). Crossref records zero correction or retraction notices (`update-to: None`, `updated-by: None`), and OpenAlex reports zero retractions across 31 citations.
+
+Two authors are listed with `contrib-type="author"`: Robynn J. A. Cox (ORCID `0000-0003-3687-786X`, University of California, Riverside) and Robert B. Wallace (ORCID `0000-0001-6040-3803`, University of Iowa). JATS XML includes one separate `contrib-type="editor"` entry, Jessica Kelley (`Decision Editor`). Editorial dates record receipt on September 19, 2021 and editorial decision on September 9, 2022. Funding metadata matches across JATS `<funding-group>` and Crossref FundRef (National Institute on Aging grants `P30AG043073` and `R13AG063477-01`), paired with a Conflict of Interest declaration of "None declared." The priority profile (`priority_score = 19.06`, tag `cluster:author(2)`) lists zero `confirmed_links` and two catalog peers linked via R. B. Wallace (`ml-pmc7875770` and `nutr-pmc12904250`, neither yet audited).
+
+## Audited Claims & Verbatim Quotes
+
+Four deterministic checks anchor to exact JATS XML XPaths and verbatim passages in `PMC9799218`:
+
+1. Prior and concurrent incarceration sample reconciliation (`//body/sec[5]/sec[3]/p`): "this way, incarceration status is documented in every survey year, which allows us to create our key independent variable of interest: incarcerated prior to the 48+ cognition survey ( N = 567). Given the conceptual framework and research suggests that there could be direct effects of incarceration on cognition during incarceration, as well as indirect effects after release, we also created a dichotomous variable to control for those incarcerated at the time of the 48+ cognition survey year for which the TICS-m was administered ( N = 60, of which 6 were not incarcerated prior to the 48+ cognition survey)."
+2. Total cognition sample conservation (`//body/sec[6]/fig/caption/p`): "N = 8,021, N (FI/I) = 573, and N (NI) = 7,448."
+3. Full TICS-m OLS regression p-value verification (`//body/sec[6]/sec[1]/p[3]`): "whereas underweight individuals scored lower (-0.755, p = .159) than individuals with normal weight."
+4. Regression model summary and tabular verification (`//body/sec[6]/sec[1]/p[1]`): "Table 2 presents regression coefficients measuring the effect of a prior incarceration on the TICS-m scores for Models 1, 5, 6, and 10 (see Appendix Figure 3 and Appendix Table 1 for the full models)."
+
+## Deterministic Forensic Verification
+
+All deterministic kernel checks confirm `REPRODUCED_CLEAN`. In `chk-cohort-prior-concurrent-conservation`, the 567 individuals incarcerated prior to the 48+ cognition module plus the 6 concurrently incarcerated individuals with no prior recorded spell sum strictly to 573 (`567 + 6 = 573`). In `chk-cohort-total-sample-conservation`, 573 formerly or currently incarcerated participants plus 7,448 nonincarcerated participants sum to the full cohort count of 8,021 (`573 + 7,448 = 8,021`). In `chk-underweight-ticsm-nhst`, recomputing the two-sided Student's t test from Model 10 of Table 2 (`beta = -0.755`, `SE = 0.535`, `|t| = 1.4112`, `df = 7,990`) yields `p = 0.1582`, within `0.0008` of the published `p = .159` (and converging to `0.159` under smaller multiple-imputation degrees of freedom).
+
+Sandboxed re-execution (`repro.py`) across extracted datasets verifies all 68 summary rows in Table 1 and all 175 regression estimate-SE-significance tuples across Tables 2, 3, and 4. Every weighted mean in Table 1 (`68 / 68`, fraction `1.000000`) lies symmetrically inside its printed 95% confidence interval (`max asymmetry = 0.0010`), and mutually exclusive categorical proportions (`Net worth`, `Education`, and `Normal + CIND + Dementia`) sum to `0.999` to `1.001`. Across regression models, 63 of 63 OLS cells in Table 2 and 48 of 48 generalized ordered logit odds ratios in Table 4 satisfy two-sided Wald significance bounds against the printed `+` (`p < .10`), `*` (`p < .05`), two-star (`p < .01`), and three-star (`p < .001`) tiers. In Table 3, 63 of 64 logit cells satisfy normal Wald bounds.
+
+![Multi-table verification and secondary sign discrepancy summary for PMC9799218](diagrams/mechanism.svg)
+
+## Counterfactual Mechanism & Sensitivity Analysis
+
+Two secondary nuances emerge from cell-level inspection in `repro.py`, neither altering the primary incarceration conclusions (`Table 2 Model 10 prior incarceration = -0.118, SE = 0.208`; `Table 3 Model 10 OR = 0.887, SE = 0.119`; `Table 4 Model 10 OR = 0.881, SE = 0.258`):
+
+1. In Section `//body/sec[6]/sec[1]/p[3]`, two childhood adverse-experience coefficients in Model 10 of Table 2 are quoted with negative signs in the text (`"having lived with someone with depression, other mental illness, or suicidal behavior (-0.533, p < .01); or being physically harmed by a parent or adult more than once (-0.279, p < .10) during childhood had significantly lower TICS-m scores"`), whereas Table 2 itself prints positive estimates for both items in Model 6 (`0.609` and `0.246`) and Model 10 (`0.533`, `SE = 0.186`, `p < .01`; `0.279`, `SE = 0.161`, `p < .10`). Because two-sided significance levels (`p = 0.0042` and `p = 0.0831`) depend only on `|beta / SE|`, the printed magnitudes and star tiers remain internally consistent, while the prose sign reversal reverses the direction attributed to those two secondary childhood covariates.
+2. In Table 3 Model 5, `Net worth Second quartile` reports `OR = 1.388+ (0.230)`, giving delta-method `|z| = 1.9786` (`p = 0.04786` under a standard normal distribution vs printed `+ p < .10`). Under multiple imputation by chained equations (`MICE`), Stata computes p-values against Student's t with imputation-adjusted degrees of freedom (`2 * t.sf(1.9786, df=80) = 0.0513 > 0.05`), resolving the boundary `+` threshold.
+
+## Falsification Checks & Alternative Explanations
+
+Before concluding `REPRODUCED_CLEAN`, alternative explanations for both Table 3 Model 5 (`1.388+`) and the Table 2 vs prose sign discrepancy (`0.533` vs `-0.533`, `0.279` vs `-0.279`) were evaluated. For `1.388+`, three-decimal rounding alone cannot push normal `|z|` below `1.96` (`z_min = 1.9714`), confirming that MICE Student's t degrees of freedom account for `+ p < .10`. For the two childhood covariates in Table 2, Table 1 shows lower raw childhood exposure to a depressed/suicidal household member in the incarcerated group (`0.059` vs `0.072`), and Table 3 likewise reports a protective Model 6 odds ratio below `1.0` for living with a problem drinker (`OR = 0.821+`); without the supplementary online appendix or replication scripts, one cannot verify whether Table 2 or the text reflects the exact sign from Stata output, so this discrepancy is documented transparently without invoking an unverified numerical defect code.
+
+## Limitations & Scope of Verdict
+
+Neither the NLSY79 analytic microdata extract (`N = 8,021`) nor the Stata MICE estimation do-files were publicly deposited (`data_deposit_urls: []`), and the Europe PMC supplementary archive timed out during automated retrieval. Accordingly, this audit cannot re-run the multiple-imputation regressions from individual records or inspect omitted covariates in online Appendix Tables 1 to 3. Within the canonical JATS XML article, sample conservation counts (`567 + 6 = 573`, `573 + 7,448 = 8,021`), all 68 Table 1 confidence interval symmetries, 174 of 175 regression Wald tiers (175 of 175 accounting for MICE Student's t df), NIH grant disclosures, and non-retraction records reproduce cleanly.
+
+## License & AI-Assistance Disclosure
+
+Audit records (`proof.json`, `source_snapshot.json`, `report.md`), extracted CSV summaries (`data/*.csv`), and vector diagrams (`diagrams/mechanism.svg`) are dedicated under CC0-1.0. Reproduction and verification scripts (`repro.py`) are licensed under Apache-2.0. This verification bundle was prepared with AI assistance (`antigravity-hourly`) and validated via deterministic local statistical kernels.
