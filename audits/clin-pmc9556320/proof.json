@@ -1,0 +1,243 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc9556320",
+  "track": "clinical-trials",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "The audit recomputed the week-104 responder counts and percentages in Table 2 and the sex counts in Table 1, checked that the reported odds-ratio interval is centred on its estimate on the log scale, and compared the primary outcomes and enrollment in registry record NCT03693430 with the paper. All four checks reproduce within rounding. The covariate-adjusted estimates from the logistic models differ from crude odds ratios computed from the printed counts, and that difference cannot be recomputed from the printed data, so it is reported but not counted.",
+  "work_meta": {
+    "title": "Two-year effects of semaglutide in adults with overweight or obesity: the STEP 5 trial.",
+    "doi": "10.1038/s41591-022-02026-4",
+    "pmcid": "PMC9556320",
+    "openalex_id": "",
+    "pub_year": 2022,
+    "journal_name": "Nature medicine",
+    "journal_issn": "1078-8956",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT03693430"
+    ],
+    "authors": [
+      {
+        "name": "W Timothy Garvey",
+        "orcid": "0000-0003-0822-0860",
+        "position": "first"
+      },
+      {
+        "name": "Rachel L Batterham",
+        "orcid": "0000-0002-5477-8585",
+        "position": "middle"
+      },
+      {
+        "name": "Meena Bhatta",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Silvio Buscemi",
+        "orcid": "0000-0003-0730-7649",
+        "position": "middle"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Alabama at Birmingham",
+        "ror": null
+      },
+      {
+        "name": "National Research Institute",
+        "ror": null
+      },
+      {
+        "name": "Perelman School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Novo Nordisk",
+      "National Institute for Health Research (NIHR)",
+      "NIDDK NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-registry-primary-endpoints-enrollment",
+      "check_type": "registry_diff",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9556320",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='Sec8']",
+        "verbatim_quote": "The two co-primary endpoints were analyzed independently of each other",
+        "anchored_numbers": []
+      },
+      "params": {
+        "nct_source_id": "ctgov_nct03693430",
+        "paper_claims": {
+          "primary_outcomes": [
+            "Body weight change from baseline to week 104, percent",
+            "Participants with at least 5% body weight loss at week 104"
+          ],
+          "analyzed_enrollment": 304,
+          "discloses_retrospective_registration": false
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The two co-primary endpoints were analyzed independently of each other, and for the trial to be considered to be positive (indicating a significant benefit of semaglutide versus placebo), statistical superiority for both co-primary endpoints was required to be demonstrated."
+      },
+      "counterfactual_summary": "The registry record lists the same two primary outcomes as the paper's co-primary endpoints (percentage change in body weight to week 104, and at least 5% weight loss at week 104) and an actual enrollment of 304, which equals the 152 + 152 participants in Table 1."
+    },
+    {
+      "id": "chk-weight-loss-counts-percentages",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9556320",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab2']",
+        "verbatim_quote": "-15.2% (0.9) -2.6% (1.1) ETD -12.6 (-15.3 to -9.8); P < 0.0001 ≥5% weight loss at week 104 111/144 (77.1%) 44/128 (34.4%) OR 5.0 (3.0 to 8.4); P < 0.0001",
+        "anchored_numbers": [
+          "111",
+          "144",
+          "77.1",
+          "44",
+          "128",
+          "34.4",
+          "5.0",
+          "3.0",
+          "8.4"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            111,
+            33
+          ],
+          [
+            44,
+            84
+          ]
+        ],
+        "reported_row_totals": [
+          144,
+          128
+        ],
+        "reported_percentages": [
+          {
+            "count": 111,
+            "denominator": 144,
+            "reported_pct": 77.1,
+            "decimals": 1
+          },
+          {
+            "count": 44,
+            "denominator": 128,
+            "reported_pct": 34.4,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Analyses of categorical endpoints were conducted with the use of logistic regression, with the same factor and covariate."
+      },
+      "counterfactual_summary": "Entering the Table 2 responder counts as [[111, 33], [44, 84]] with row totals 144 and 128 reproduces the printed percentages 77.1% (111/144 = 77.08%) and 34.4% (44/128 = 34.38%). The registry record reports the same counts (111/144 and 44/128) for the in-trial period."
+    },
+    {
+      "id": "chk-baseline-sex-counts-percentages",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9556320",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "Sex a Female 123 (80.9%) 113 (74.3%) Male 29 (19.1%) 39 (25.7%)",
+        "anchored_numbers": [
+          "123",
+          "80.9",
+          "113",
+          "74.3",
+          "29",
+          "39"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            123,
+            29
+          ],
+          [
+            113,
+            39
+          ]
+        ],
+        "reported_row_totals": [
+          152,
+          152
+        ],
+        "reported_percentages": [
+          {
+            "count": 123,
+            "denominator": 152,
+            "reported_pct": 80.9,
+            "decimals": 1
+          },
+          {
+            "count": 113,
+            "denominator": 152,
+            "reported_pct": 74.3,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Data are n (%) or mean (s.d.) and include all patients in the full analysis set, unless indicated otherwise."
+      },
+      "counterfactual_summary": "The Table 1 sex counts [[123, 29], [113, 39]] sum to 152 in each arm and reproduce the printed percentages 80.9% (123/152 = 80.92%) and 74.3% (113/152 = 74.34%); the male percentages 19.1% and 25.7% are the complements of these values."
+    },
+    {
+      "id": "chk-ratio-ci-midpoint-or-5",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9556320",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab2']",
+        "verbatim_quote": "-15.2% (0.9) -2.6% (1.1) ETD -12.6 (-15.3 to -9.8); P < 0.0001 ≥5% weight loss at week 104 111/144 (77.1%) 44/128 (34.4%) OR 5.0 (3.0 to 8.4); P < 0.0001",
+        "anchored_numbers": [
+          "111",
+          "144",
+          "77.1",
+          "44",
+          "128",
+          "34.4",
+          "5.0",
+          "3.0",
+          "8.4"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 5.0,
+        "ci_low": 3.0,
+        "ci_high": 8.4,
+        "decimals": 1,
+        "ratio_kind": "OR",
+        "ci_level": 95
+      },
+      "falsification_checks": {
+        "methods_quote": "Analyses of categorical endpoints were conducted with the use of logistic regression, with the same factor and covariate."
+      },
+      "counterfactual_summary": "The geometric midpoint of the printed 95% interval is sqrt(3.0 x 8.4) = 5.02, which rounds to the printed OR 5.0; propagating the half-unit rounding of each printed bound gives a range of 4.96 to 5.08, which contains 5.0."
+    }
+  ]
+}
