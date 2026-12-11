@@ -1,6 +1,6 @@
 # Academic audit catalog
 
-Verified audits: 321 (119 confirmed findings, 202 clean controls) | Open cohort works in queue: 39280
+Verified audits: 321 (119 confirmed findings, 202 clean controls) | Open cohort works in queue: 39290
 
 ## Published machine-verified audits
 
@@ -365,9 +365,9 @@ Verified audits: 321 (119 confirmed findings, 202 clean controls) | Open cohort 
 | 31 | `ml-pmc6245499` | `ml-compbio` | 52.5 (11.3/9.8/31.5) | `PMC6245499` | finding:same_team(John P A Ioannidis & Jos->clin-pmc4699702), finding:same_author(John P A Ioannidis->clin-pmc1182327) | Reproducible research practices, transparency, and open access data in the biomedical lite |
 | 32 | `clin-pmc9013935` | `clinical-trials` | 52.4 (13.1/11.2/28.1) | `PMC9013935` | finding:same_institution(Wuhan Union Hospital->clin-pmc9491115), finding:same_journal(Frontiers in Pharmacolog->clin-pmc11458467) | Maresin1 Protect Against Ferroptosis-Induced Liver Injury Through ROS Inhibition and Nrf2/ |
 | 33 | `appl-pmc5101156` | `applied-econ` | 52.2 (19.4/7.5/25.4) | `PMC5101156` | finding:same_institution(Massachusetts Institute ->clin-pmc9714926), finding:same_institution(Massachusetts Institute ->appl-pmc7433859) | Efficient derivation of microglia-like cells from human pluripotent stem cells. |
-| 34 | `alzh-pmc1914106` | `alzheimers-neuro` | 51.9 (14.7/9.3/27.9) | `PMC1914106` | finding:same_author(Li‐Huei Tsai->clin-pmc9714926), finding:same_institution(Howard Hughes Medical In->alzh-pmc3498958) | SIRT1 deacetylase protects against neurodegeneration in models for Alzheimer's disease and |
-| 35 | `psyc-pmc4799853` | `psych-behavior` | 51.9 (14.8/8.4/28.8) | `PMC4799853` | finding:same_author(John E Morley->nutr-pmc8597989), cluster:team(1) | SARC-F: a symptom score to predict persons with sarcopenia at risk for poor functional out |
-| 36 | `nutr-pmc8071067` | `nutrition-epi` | 51.9 (9.8/10.6/31.5) | `PMC8071067` | finding:same_author(Shu Wen Ng->appl-pmc3639863), finding:same_author(Shu Wen Ng->appl-pmc5852833) | Changes in beverage purchases following the announcement and implementation of South Afric |
+| 34 | `psyc-pmc4799853` | `psych-behavior` | 51.9 (14.8/8.4/28.8) | `PMC4799853` | finding:same_author(John E Morley->nutr-pmc8597989), cluster:team(1) | SARC-F: a symptom score to predict persons with sarcopenia at risk for poor functional out |
+| 35 | `nutr-pmc8071067` | `nutrition-epi` | 51.9 (9.8/10.6/31.5) | `PMC8071067` | finding:same_author(Shu Wen Ng->appl-pmc3639863), finding:same_author(Shu Wen Ng->appl-pmc5852833) | Changes in beverage purchases following the announcement and implementation of South Afric |
+| 36 | `alzh-pmc1914106` | `alzheimers-neuro` | 51.9 (14.7/9.3/27.8) | `PMC1914106` | finding:same_author(Li‐Huei Tsai->clin-pmc9714926), finding:same_institution(Howard Hughes Medical In->alzh-pmc3498958) | SIRT1 deacetylase protects against neurodegeneration in models for Alzheimer's disease and |
 | 37 | `appl-pmc5520675` | `applied-econ` | 51.7 (20.1/6.3/25.3) | `PMC5520675` | finding:same_institution(Picower Institute for Le->clin-pmc9714926), finding:same_author(Edward S Boyden->alzh-pmc5656389) | Noninvasive Deep Brain Stimulation via Temporally Interfering Electric Fields. |
 | 38 | `alzh-pmc2173445` | `alzheimers-neuro` | 51.7 (12.3/11.7/27.7) | `PMC2173445` | finding:same_author(Li‐Huei Tsai->clin-pmc9714926), finding:same_institution(Howard Hughes Medical In->alzh-pmc3498958) | APP processing is regulated by cytoplasmic phosphorylation |
 | 39 | `ml-pmc7951980` | `ml-compbio` | 51.4 (10.7/7.8/32.9) | `PMC7951980` | finding:same_author(John P A Ioannidis->clin-pmc1182327), finding:same_author(John P A Ioannidis->clin-pmc13726918) | Assessment of transparency indicators across the biomedical literature: How open is open? |
