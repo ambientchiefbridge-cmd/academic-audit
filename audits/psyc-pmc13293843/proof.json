@@ -1,0 +1,169 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "psyc-pmc13293843",
+  "track": "psych-behavior",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "The check recomputed the p-values for four printed t and Pearson r statistics from their stated degrees of freedom and sample sizes, and each matched its printed p-value. The session-level tests treat 4,224 sessions as independent, although the authors report an intraclass correlation of 0.432; this check does not test that assumption, and a rough design-effect adjustment keeps the session-level effect significant. Two count inconsistencies in the text and one fit-statistic issue in the model table are described in the report and were not counted.",
+  "work_meta": {
+    "title": "Mood changes of children and adolescents in dance classes: a prospective repeated-measures study.",
+    "doi": "10.3389/fpsyg.2026.1719704",
+    "pmcid": "PMC13293843",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "Frontiers in psychology",
+    "journal_issn": "1664-1078",
+    "subfield": "Psychology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Tiffany C Henderson",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Paul R Henderson",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Claire Robertson-Kraft",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Judy Saltzberg Levick",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Pennsylvania",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-1-session-t",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13293843",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "mean increase of 0.34 points ( SD = 1.25). The session-level paired t -test was significant, t (4223) = 17.53, p < 0.001, Cohen’s d = 0.27, 95% CI [0.299, 0.374]. This corresponds to roughly a 6.2% improvement",
+        "xpath": ".//sec[@id='sec16']",
+        "anchored_numbers": [
+          "4223",
+          "17.53"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 17.53,
+        "df1": 4223,
+        "tails": 2,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "p_decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "compression differentially affected frequency cohorts. 2.6.3 Descriptive and exploratory analyses Session-level paired t -tests quantified the overall pre-to-post mood change with Cohen’s d as an effect size ( Cohen,"
+      },
+      "counterfactual_summary": "Design-effect sensitivity (derived, not printed): 4,224 sessions over 256 students gives 16.5 sessions per student; with the printed null-model ICC of 0.432 used as a proxy, DEFF = 1 + 15.5 x 0.432 = 7.70, effective n about 549, and t about 6.32 (two-sided p about 5.5e-10). The session-level result stays significant under this approximation."
+    },
+    {
+      "id": "chk-2-student-t",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13293843",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "post-class averaged 5.68, a mean gain of 0.28 points. The paired t -test was significant, t (255) = 6.91, p < 0.001, Cohen’s d _z = 0.43. The larger per-student effect size reflects reduced within-student",
+        "xpath": ".//sec[@id='sec16']",
+        "anchored_numbers": [
+          "255",
+          "6.91"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 6.91,
+        "df1": 255,
+        "tails": 2,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "p_decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "compression differentially affected frequency cohorts. 2.6.3 Descriptive and exploratory analyses Session-level paired t -tests quantified the overall pre-to-post mood change with Cohen’s d as an effect size ( Cohen,"
+      }
+    },
+    {
+      "id": "chk-3-overall-r",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13293843",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Convergent validity between the emoji scale and PANAS-C Positive Affect was significant ( r = 0.19, p = 0.011, n = 175), with the strongest association among students attending 4-6 classes per week (",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "0.19",
+          "0.011"
+        ]
+      },
+      "params": {
+        "test_type": "r",
+        "stat": 0.19,
+        "df1": 173,
+        "tails": 2,
+        "reported_p": 0.011,
+        "p_operator": "=",
+        "p_decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "window of each student’s selected PANAS-C response. We report overall and frequency-stratified Pearson correlations with Fisher z -transformed 95% confidence intervals. 2.6.4 Software All analyses were conducted in R 4.5"
+      },
+      "counterfactual_summary": "Recomputed p at the printed r = 0.19 (n = 175, df = 173) is 0.0118, which the paper prints as 0.011. Printed p = 0.011 is reproduced for r between about 0.1906 and 0.1930, which lies inside the rounding interval of the printed r. The printed pair is consistent and the decision (p < 0.05) is unchanged."
+    },
+    {
+      "id": "chk-4-4to6-r",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13293843",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "correlation at moderate frequency 1-3/week ( n = 132, r = 0.17, p = 0.048), 4-6/week ( n = 25, r = 0.51, p = 0.010), and 7+/week ( n = 18, r = 0.29, p = 0.237). The peak association at 4-6 classes per week",
+        "xpath": ".//sec[@id='sec16']",
+        "anchored_numbers": [
+          "0.51",
+          "0.010"
+        ]
+      },
+      "params": {
+        "test_type": "r",
+        "stat": 0.51,
+        "df1": 23,
+        "tails": 2,
+        "reported_p": 0.01,
+        "p_operator": "=",
+        "p_decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "window of each student’s selected PANAS-C response. We report overall and frequency-stratified Pearson correlations with Fisher z -transformed 95% confidence intervals. 2.6.4 Software All analyses were conducted in R 4.5"
+      },
+      "counterfactual_summary": "Recomputed p at the printed r = 0.51 (n = 25, df = 23) is 0.0092 (derived), which would print as 0.009. Across the rounding interval r in [0.505, 0.515) the p range is about 0.0084 to 0.0100 (derived), and a printed p of 0.010 is reproduced for r from about 0.5050 to 0.5082, which lies inside the lower part of that interval. The printed pair is consistent within rounding of r, and the decision (p < 0.05) is unchanged."
+    }
+  ]
+}
