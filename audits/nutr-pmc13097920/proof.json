@@ -1,0 +1,200 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc13097920",
+  "track": "nutrition-epi",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This audit checked the reported confidence intervals and p-values for the adjusted and Hispanic odds ratios, and the count margins in the baseline table, of this multi-ethnic cohort study of autoantibodies and subclinical lung abnormalities. The printed odds ratios, intervals and p-values are consistent with symmetric log-scale intervals once the printed values are allowed their rounding range. The sex and race counts sum to the printed denominators. The adjusted regression models and the supplementary tables were not recomputed.",
+  "work_meta": {
+    "title": "Association between anti-citrullinated peptide antibodies and subclinical interstitial lung disease in community-dwelling adults: the multi-ethnic study of atherosclerosis.",
+    "doi": "10.1186/s12931-026-03616-3",
+    "pmcid": "PMC13097920",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "Respiratory research",
+    "journal_issn": "1465-9921",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Jenna V Lanz",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Jan Hughes-Austin",
+        "orcid": "0000-0002-7255-274X",
+        "position": "middle"
+      },
+      {
+        "name": "Anna J Podolanczuk",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "John S Kim",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Elana J Bernstein",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Duke University Medical Center",
+        "ror": null
+      },
+      {
+        "name": "Columbia University Medical Center",
+        "ror": null
+      },
+      {
+        "name": "Columbia University Vagelos College of Physicians and Surgeons",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Heart, Lung, and Blood Institute",
+      "National Institute of Arthritis and Musculoskeletal and Skin Diseases",
+      "U.S. Department of Defense",
+      "NHLBI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_adj_or_ci_midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13097920",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.68 to 0.99, p = 0.041; Table 2 ), which was largely unchanged in the fully adjusted model (OR 0.83 95% CI 0.68 to 1.01, p = 0.062; Table 2 ; Figure 1 ). In our exploratory analysis, we did not detect a statistically significant",
+        "xpath": ".//sec[@id='Sec10']"
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.83,
+        "ci_low": 0.68,
+        "ci_high": 1.01,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "ci_level": 0.95,
+        "reported_p": 0.062,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "The multivariable logistic regression model was adjusted for age, sex, self-reported race/ethnicity, education, cigarette pack-years, and smoking status"
+      },
+      "counterfactual_summary": "The geometric midpoint sqrt(0.68 x 1.01) is 0.8288, which prints as 0.83. Allowing each printed value its two-decimal rounding range gives a midpoint range of 0.8236 to 0.8338 and an implied two-sided Wald p range of 0.056 to 0.070, which contains the printed p = 0.062. The interval method is not stated in the paper, so symmetry on the log scale is assumed."
+    },
+    {
+      "id": "chk_hisp_or_ci_midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13097920",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.99, p = 0.04; Table 4 ; Figure 2 B) and 42% lower odds of ILA among Hispanic participants (OR 0.58, 95% CI 0.36 to 0.91, p = 0.02; Table 4 ; Figure 2 C). There was no significant association between the log-transformed number",
+        "xpath": ".//sec[@id='Sec10']"
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.58,
+        "ci_low": 0.36,
+        "ci_high": 0.91,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "ci_level": 0.95,
+        "reported_p": 0.02,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "The multivariable logistic regression model was adjusted for age, sex, self-reported race/ethnicity, education, cigarette pack-years, and smoking status"
+      },
+      "counterfactual_summary": "The geometric midpoint sqrt(0.36 x 0.91) is 0.5724, which prints as 0.57 rather than the printed 0.58. Allowing rounding of the printed values gives a midpoint range of 0.5668 to 0.5779, which overlaps the range that prints as 0.58 only near its upper end. The implied two-sided Wald p range is 0.0168 to 0.0199, which prints as 0.02. The printed OR is therefore consistent with a symmetric interval only at the upper edge of the rounding range."
+    },
+    {
+      "id": "chk_sex_ila_margins",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13097920",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "ILA(N=100) Participants without ILA(N=768) Age, median (IQR) 58 (52-66) 65 (57-71) 57 (51.5-65.5) Female sex, n (%) 432 (49.8) 53 (53) 379 (49.4) Race/Ethnicity, n (%) White 367 (42.3) 41 (41) 326 (42.5) African",
+        "xpath": ".//table-wrap[@id='Tab1']"
+      },
+      "params": {
+        "table": [
+          [
+            53,
+            379
+          ],
+          [
+            47,
+            389
+          ]
+        ],
+        "reported_row_totals": [
+          432,
+          436
+        ],
+        "stated_subject_n": 868
+      },
+      "falsification_checks": {
+        "methods_quote": "Demographics, tobacco use, and anthropometric data were collected at Exam 1 (2000–2002)"
+      },
+      "counterfactual_summary": "Rows are female and male participants. Female counts 53 with ILA and 379 without sum to the printed 432, and male counts 47 and 389 sum to 436, which is derived by subtraction from the printed 868. The grand total is 868, and the ILA column totals 100 and 768 match the printed headers."
+    },
+    {
+      "id": "chk_race_ila_margins",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13097920",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "ILA(N=100) Participants without ILA(N=768) Age, median (IQR) 58 (52-66) 65 (57-71) 57 (51.5-65.5) Female sex, n (%) 432 (49.8) 53 (53) 379 (49.4) Race/Ethnicity, n (%) White 367 (42.3) 41 (41) 326 (42.5) African",
+        "xpath": ".//table-wrap[@id='Tab1']"
+      },
+      "params": {
+        "table": [
+          [
+            41,
+            22,
+            24,
+            13
+          ],
+          [
+            326,
+            158,
+            185,
+            99
+          ]
+        ],
+        "reported_row_totals": [
+          100,
+          768
+        ],
+        "stated_subject_n": 868
+      },
+      "falsification_checks": {
+        "methods_quote": "Demographics, tobacco use, and anthropometric data were collected at Exam 1 (2000–2002)"
+      },
+      "counterfactual_summary": "Rows are participants with and without ILA, and columns are White, African American, Hispanic and Chinese American participants. The ILA row sums to 100 and the non-ILA row sums to 768, matching the printed headers. The column totals 367, 180, 209 and 112 sum to the printed 868 and match the printed race counts."
+    }
+  ]
+}
