@@ -1,0 +1,168 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "prec-pmc8674234",
+  "track": "preclinical-bio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "The audit recomputed the Pearson p-value for the human TMEM density correlation (r = 0.86, n = 13) and the Fisher exact p-value for the live-imaging contact counts in Figure 3c, the latter from counts derived from the printed group sizes and percentages. Both reproduce within rounding, with one grid exception in the Fisher bounds. The printed CSC share of arriving lung tumor cells (18 of 24) matches exactly. Several cross-reference, significance-symbol, and rounding inconsistencies were noted and not counted.",
+  "work_meta": {
+    "title": "Live tumor imaging shows macrophage induction and TMEM-mediated enrichment of cancer stem cells during metastatic dissemination.",
+    "doi": "10.1038/s41467-021-27308-2",
+    "pmcid": "PMC8674234",
+    "openalex_id": "",
+    "pub_year": 2021,
+    "journal_name": "Nature communications",
+    "journal_issn": "2041-1723",
+    "subfield": "Molecular Biology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Ved P Sharma",
+        "orcid": "0000-0001-9998-5070",
+        "position": "first"
+      },
+      {
+        "name": "Binwu Tang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Yarong Wang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Camille L Duran",
+        "orcid": "0000-0002-7614-3265",
+        "position": "middle"
+      },
+      {
+        "name": "Maja H Oktay",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Albert Einstein College of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCI NIH HHS",
+      "NIGMS NIH HHS",
+      "NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_pearson_tmen_human",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8674234",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "the above human tissues ( n = 13) were correlated with the TMEM score for each human tissue. Pearson’s correlation r = 0.86, p = 0.0002, data normalized to the min and max Sox9 mean fluorescence intensity values. g A composite",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "0.86",
+          "0.0002"
+        ]
+      },
+      "params": {
+        "test_type": "r",
+        "stat": 0.86,
+        "reported_p": 0.0002,
+        "p_operator": "=",
+        "p_decimals": 4,
+        "df1": 11,
+        "stated_total_n": 13,
+        "num_groups_or_params": 2,
+        "tails": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "flow cytometry for % cells expressing CD44+/CD24-. TMEM score from the same tumor tissue was correlated with the % CD44+/24- cells by Pearson’s correlation. d Correlation of TMEM with the percentage of breast cancer cells expressing stem cell markers"
+      },
+      "counterfactual_summary": "r = 0.86 with n = 13 gives t = 5.59 on 11 degrees of freedom and two-sided p = 0.000163, against printed 0.0002. Across the rounding interval r in [0.855, 0.865] the p-value spans 0.000135 to 0.000196, overlapping the printed-precision interval 0.00015 to 0.00025."
+    },
+    {
+      "id": "chk_fisher_fig3c_contact",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8674234",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Quantification of % CSCs and % non-CSCs in direct contact with macrophages or not in live tissue. n = 42 CSCs from 17 fields of 340 × 340 µm 2 in 4 mice, n = 602 non-CSCs from 11 fields of 340 × 340 µm 2 in 3 mice;",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "42",
+          "17"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            27,
+            15
+          ],
+          [
+            181,
+            421
+          ]
+        ],
+        "reported_p": 0.0001,
+        "p_operator": "<",
+        "p_decimals": 4
+      },
+      "falsification_checks": {
+        "methods_quote": "of 340 × 340 µm 2 in 4 mice, n = 602 non-CSCs from 11 fields of 340 × 340 µm 2 in 3 mice; two-sided Fisher’s exact test, **** p < 0.0001. d Quantification of changes in macrophage density in live mammary tumor"
+      },
+      "counterfactual_summary": "The printed counts are not given. Using 27 of 42 CSCs in contact (64.3%, within the printed 60 to 70 percent range) and 181 of 602 non-CSCs in contact (30.1%, printed as about 30%), the two-sided Fisher p is 1.17e-5. Across k in 25 to 29 and m in 176 to 185, p is below 0.0001 for 40 of 50 combinations; the 10 exceptions all have k = 25 (59.5%), which rounds to the printed 60%."
+    },
+    {
+      "id": "chk_fig7g_cscshare",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8674234",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "lungs. Note significant enrichment in CSCs at both sites compared to TMEM doorways ( b ); n = 18 stem cells, six non-stem cells in five mice, unpaired two-tailed Student’s t -test, n.s. p = 0.11. h Representative images of fixed-frozen",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "18"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            18,
+            6
+          ]
+        ],
+        "reported_row_totals": [
+          24
+        ],
+        "reported_percentages": [
+          {
+            "count": 18,
+            "denominator": 24,
+            "reported_pct": 75,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "lungs. Note significant enrichment in CSCs at both sites compared to TMEM doorways ( b ); n = 18 stem cells, six non-stem cells in five mice, unpaired two-tailed Student’s t -test, n.s. p = 0.11. h Representative images of fixed-frozen"
+      },
+      "counterfactual_summary": "18/24 = 75.00%, matching the printed 75% at zero decimals. The Results state CSCs are over 70% of arriving cells and the Discussion states more than 75%; the exact share is 75.00%, not above 75%, which is noted and not counted."
+    }
+  ]
+}
