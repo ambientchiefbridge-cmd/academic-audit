@@ -1,6 +1,6 @@
 # Academic audit catalog
 
-Verified audits: 206 (87 confirmed findings, 119 clean controls) | Open cohort works in queue: 39352
+Verified audits: 206 (87 confirmed findings, 119 clean controls) | Open cohort works in queue: 39362
 
 ## Published machine-verified audits
 
@@ -252,7 +252,7 @@ Verified audits: 206 (87 confirmed findings, 119 clean controls) | Open cohort w
 | 33 | `ml-pmc9021021` | `ml-compbio` | 55.6 (23.2/4.6/27.8) | `PMC9021021` | finding:same_journal(Nature->alzh-pmc3498958), finding:same_author(J Seidlitz->psyc-pmc9272767) | Brain charts for the human lifespan. |
 | 34 | `clin-pmc9714926` | `clinical-trials` | 55.5 (14.5/14.6/26.5) | `PMC9714926` | finding:same_journal(PloS one->appl-pmc11616879), finding:same_journal(PloS one->appl-pmc4348538) | Gamma frequency sensory stimulation in mild probable Alzheimer's dementia patients: Result |
 | 35 | `clin-pmc13288950` | `clinical-trials` | 55.1 (5.2/18.6/31.3) | `PMC13288950` | finding:same_author(John Pa Ioannidis->clin-pmc13099396), finding:same_author(John Pa Ioannidis->clin-pmc5883397) | Effects of polygenic risk score communication on short term health outcomes: systematic re |
-| 36 | `appl-pmc8639733` | `applied-econ` | 55.1 (16.1/6.5/32.5) | `PMC8639733` | finding:same_author(Shu Wen Ng->appl-pmc5852833), finding:same_institution(University of North Caro->appl-pmc5852833) | The nutrition transition to a stage of high obesity and noncommunicable disease prevalence |
+| 36 | `appl-pmc8639733` | `applied-econ` | 55.0 (16.1/6.5/32.5) | `PMC8639733` | finding:same_author(Shu Wen Ng->appl-pmc5852833), finding:same_institution(University of North Caro->appl-pmc5852833) | The nutrition transition to a stage of high obesity and noncommunicable disease prevalence |
 | 37 | `appl-pmc4986313` | `applied-econ` | 55.0 (13.3/12.8/28.8) | `PMC4986313` | finding:same_author(Shu Wen Ng->appl-pmc5852833), cluster:team(4) | Beverage purchases from stores in Mexico under the excise tax on sugar sweetened beverages |
 | 38 | `alzh-pmc10644954` | `alzheimers-neuro` | 54.9 (20.9/9.4/24.6) | `PMC10644954` | finding:same_institution(Broad Institute->alzh-pmc3498958), finding:same_author(Li‐Huei Tsai->alzh-pmc3498958) | Human microglial state dynamics in Alzheimer’s disease progression |
 | 39 | `psyc-pmc6800406` | `psych-behavior` | 54.4 (15.2/9.9/29.3) | `PMC6800406` | finding:same_author(J E Morley->nutr-pmc8597989), cluster:team(1) | Physical Frailty: ICFSR International Clinical Practice Guidelines for Identification and  |
