@@ -1,0 +1,270 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc8336685",
+  "track": "nutrition-epi",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "Four deterministic checks were run on the printed Table 1 counts and percentages and on the primary hazard ratio of the Adult Changes in Thought cohort analysis of fine particulate matter and dementia. All four recomputed values agree with the printed figures within rounding, and the difference between 1,138 dementia cases in Table 1 and 1,136 cases in the text is explained by a table footnote. The check did not recompute the sex-interaction p-value, the supplementary models, or any figure.",
+  "work_meta": {
+    "title": "Fine Particulate Matter and Dementia Incidence in the Adult Changes in Thought Study.",
+    "doi": "10.1289/ehp9018",
+    "pmcid": "PMC8336685",
+    "openalex_id": "",
+    "pub_year": 2021,
+    "journal_name": "Environmental health perspectives",
+    "journal_issn": "0091-6765",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Rachel M Shaffer",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Magali N Blanco",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Ge Li",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Sara D Adar",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Lianne Sheppard",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Washington Seattle School of Public Health",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIA NIH HHS",
+      "NIEHS NIH HHS",
+      "NINDS NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-hr-primary-ci-midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8336685",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(M2) covariates listed above, a higher 10-y average PM 2.5 was associated with a 16% greater [1.16 (1.03, 1.31)] hazard of all-cause dementia onset. In our secondary analysis of AD dementia, we estimated",
+        "xpath": ".//sec[@id='s3']",
+        "anchored_numbers": [
+          "1.16",
+          "1.03",
+          "1.31"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.16,
+        "ci_low": 1.03,
+        "ci_high": 1.31,
+        "decimals": 2,
+        "ratio_kind": "HR",
+        "ci_level": 0.95
+      },
+      "falsification_checks": {
+        "methods_quote": "individuals were censored when they received an alternative dementia diagnosis. Statistical Analysis We used a Cox proportional hazards model to estimate a common hazard ratio (HR) across age for incident dementia or AD, stratified by APOE genotype (0 vs. ≥ 1 copies"
+      },
+      "counterfactual_summary": "Printed primary hazard ratio 1.16 with printed 95% CI 1.03 to 1.31 (Results). Derived: the geometric midpoint of the CI is 1.1616, which rounds to the printed 1.16; the log-scale offset between the printed point and the log-midpoint is -0.0014. Derived Wald standard error on the log scale is 0.0613 and the derived two-sided Wald p-value is 0.0155; no p-value for this primary estimate is printed. Under the printed rounding (point estimate in [1.155, 1.165), each CI bound within plus or minus 0.005), the log-midpoint ratio can range from 1.1566 to 1.1666, which contains 1.16. No value was read off a figure image for this check."
+    },
+    {
+      "id": "chk-table1-intake-age-subgroup-conservation",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8336685",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "4,166 ) Mean-centered baseline 10-y average PM 2.5 ≤ Mean > Mean ( n = 1,413 ) ( n = 2,753 ) Intake age (y) 75 ( ± 6.3 ) 73 ( ± 6.0 ) 76 ( ± 6.2 ) Sex Male 1,748 (42 %) 627 (44 %) 1,121 (41 %) Female",
+        "xpath": ".//table-wrap[@id='t1']"
+      },
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "mean_centered_pm25_at_or_below_mean",
+            "n": 1413,
+            "mean": 73,
+            "sd": 6.0
+          },
+          {
+            "label": "mean_centered_pm25_above_mean",
+            "n": 2753,
+            "mean": 76,
+            "sd": 6.2
+          }
+        ],
+        "total_n": 4166,
+        "total_mean": 75,
+        "total_sd": 6.3,
+        "mean_decimals": 0,
+        "sd_decimals": 1,
+        "sample_sd": true,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "with nonmissing APOE; total and stratified by above/below mean-centered baseline P M 2.5 . a Continuous variables reported as mean (± SD); categorical variables reported as n (%) b . Table 1, in three main columns, lists"
+      },
+      "counterfactual_summary": "Printed Table 1 intake age: total n 4,166, mean 75 (SD 6.3); at or below the mean-centered exposure n 1,413, mean 73 (SD 6.0); above the mean n 2,753, mean 76 (SD 6.2). Derived: subgroup n values sum to 4,166, equal to the printed total. Derived weighted mean is 74.98, which is 0.02 from the printed 75. Because each printed mean is rounded to whole years, the weighted mean can range from 74.48 to 75.48 under the rounding interval, so this arithmetic constrains the total weakly. Derived pooled SD from the within plus between sum-of-squares identity is 6.2945 (within 156,618.88, between 8,403.72, divided by 4,165); across the rounding corners of the three printed SDs and means it spans 6.155 to 6.466, which contains the printed 6.3. No value was read off a figure image for this check."
+    },
+    {
+      "id": "chk-table1-sex-by-exposure-stratum-margins",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8336685",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "( n = 1,413 ) ( n = 2,753 ) Intake age (y) 75 ( ± 6.3 ) 73 ( ± 6.0 ) 76 ( ± 6.2 ) Sex Male 1,748 (42 %) 627 (44 %) 1,121 (41 %) Female 2,418 (58 %) 786 (56 %) 1,632 (59 %) ACT cohort Original (1994-1996)",
+        "xpath": ".//table-wrap[@id='t1']",
+        "anchored_numbers": [
+          "1",
+          "748",
+          "42"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            627,
+            1121
+          ],
+          [
+            786,
+            1632
+          ]
+        ],
+        "reported_row_totals": [
+          1748,
+          2418
+        ],
+        "reported_col_totals": [
+          1413,
+          2753
+        ],
+        "reported_percentages": [
+          {
+            "count": 1748,
+            "denominator": 4166,
+            "reported_pct": 42,
+            "decimals": 0
+          },
+          {
+            "count": 2418,
+            "denominator": 4166,
+            "reported_pct": 58,
+            "decimals": 0
+          },
+          {
+            "count": 627,
+            "denominator": 1413,
+            "reported_pct": 44,
+            "decimals": 0
+          },
+          {
+            "count": 786,
+            "denominator": 1413,
+            "reported_pct": 56,
+            "decimals": 0
+          },
+          {
+            "count": 1121,
+            "denominator": 2753,
+            "reported_pct": 41,
+            "decimals": 0
+          },
+          {
+            "count": 1632,
+            "denominator": 2753,
+            "reported_pct": 59,
+            "decimals": 0
+          }
+        ],
+        "stated_subject_n": 4166
+      },
+      "falsification_checks": {
+        "methods_quote": "with nonmissing APOE; total and stratified by above/below mean-centered baseline P M 2.5 . a Continuous variables reported as mean (± SD); categorical variables reported as n (%) b . Table 1, in three main columns, lists"
+      },
+      "counterfactual_summary": "Printed Table 1 sex by mean-centered exposure stratum: male 627 (at or below mean) and 1,121 (above mean), female 786 and 1,632, with printed row totals 1,748 and 2,418, column totals 1,413 and 2,753, and total 4,166. All four margins sum to the printed totals. Derived percentages: male 41.96 percent of the total (printed 42), female 58.04 (printed 58); within the at-or-below-mean column male 44.37 (printed 44) and female 55.63 (printed 56); within the above-mean column male 40.72 (printed 41) and female 59.28 (printed 59). Every printed whole-number percentage equals the derived value rounded to a whole percent. No p-value is printed for this table, so none was recomputed. No value was read off a figure image for this check."
+    },
+    {
+      "id": "chk-table1-dementia-by-exposure-stratum-margins",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8336685",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "%) 1,928 (70 %) No 1,806 (43 %) 988 (70 %) 818 (30 %) Missing 10 (0.2%) 3 (0.2%) 7 (0.3%) Dementia diagnosis d Yes 1,138 (27 %) 175 (12 %) 963 (35 %) No 3,028 (73 %) 1,238 (88 %) 1,790 (65 %) Alzheimer’s",
+        "xpath": ".//table-wrap[@id='t1']"
+      },
+      "params": {
+        "table": [
+          [
+            175,
+            963
+          ],
+          [
+            1238,
+            1790
+          ]
+        ],
+        "reported_row_totals": [
+          1138,
+          3028
+        ],
+        "reported_col_totals": [
+          1413,
+          2753
+        ],
+        "reported_percentages": [
+          {
+            "count": 1138,
+            "denominator": 4166,
+            "reported_pct": 27,
+            "decimals": 0
+          },
+          {
+            "count": 175,
+            "denominator": 1413,
+            "reported_pct": 12,
+            "decimals": 0
+          },
+          {
+            "count": 963,
+            "denominator": 2753,
+            "reported_pct": 35,
+            "decimals": 0
+          }
+        ],
+        "stated_subject_n": 4166
+      },
+      "falsification_checks": {
+        "methods_quote": "with nonmissing APOE; total and stratified by above/below mean-centered baseline P M 2.5 . a Continuous variables reported as mean (± SD); categorical variables reported as n (%) b . Table 1, in three main columns, lists"
+      },
+      "counterfactual_summary": "Printed Table 1 dementia diagnosis by exposure stratum: Yes 175 (at or below mean) and 963 (above mean); No 1,238 and 1,790; row totals 1,138 and 3,028; column totals 1,413 and 2,753; total 4,166. All margins conserve. Derived percentages: the Yes row is 27.32 percent of the total (printed 27), 12.38 percent of the at-or-below-mean column (printed 12) and 34.98 percent of the above-mean column (printed 35). The printed Table 1 total of 1,138 dementia cases exceeds the 1,136 cases in the Results by 2; the Table 1 footnote states the primary analysis has two fewer cases, and 1,138 minus 2 equals 1,136. No value was read off a figure image for this check."
+    }
+  ]
+}
