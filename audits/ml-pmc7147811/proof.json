@@ -1,0 +1,159 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc7147811",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This audit recomputed the neuron counts and percentages printed in the Results of a 2019 Nature paper on dopamine neurons in mice. The 292 VTA and 11 SNc neurons sum to the printed total of 303, and six printed percentages each match their count divided by 303. Both arithmetic checks matched, which says nothing about the paper's statistical models or conclusions.",
+  "work_meta": {
+    "title": "Specialized coding of sensory, motor and cognitive variables in VTA dopamine neurons.",
+    "doi": "10.1038/s41586-019-1261-9",
+    "pmcid": "PMC7147811",
+    "openalex_id": "",
+    "pub_year": 2019,
+    "journal_name": "Nature",
+    "journal_issn": "0028-0836",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Ben Engelhard",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Joel Finkelstein",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Julia Cox",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Weston Fleming",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Ilana B Witten",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Princeton Neuroscience Institute",
+        "ror": null
+      },
+      {
+        "name": "Princeton University",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NINDS NIH HHS",
+      "NIH HHS",
+      "NIMH NIH HHS",
+      "NIDA NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7147811",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "of 20 mice during performance of the VR task ( Fig. 1e , f ; n=303 DA neurons from 20 mice; 292 neurons were estimated to be in the VTA and 11 in the SNc, see Extended Data Fig. 4b for reconstructed locations). Responses of 284 out of 303 DA neurons"
+      },
+      "params": {
+        "table": [
+          [
+            292,
+            11
+          ]
+        ],
+        "reported_row_totals": [
+          303
+        ]
+      },
+      "counterfactual_summary": "The printed VTA count (292) and SNc count (11) sum to the printed total of 303. A VTA count of 291 or 293 would give row sums of 302 or 304 and would fail this margin check.",
+      "falsification_checks": {
+        "methods_quote": "the threshold for significance was a p-value of 0.01 after correction"
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7147811",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "neurons were significantly modulated by one or more of the following variables ( Fig. 2a ): spatial position (n=91, 30%), kinematics (n=137, 45%), reward-predicting cues (n=77, 25%), choice accuracy (whether the"
+      },
+      "params": {
+        "table": [
+          [
+            292,
+            11
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 91,
+            "denominator": 303,
+            "reported_pct": 30.0,
+            "decimals": 0
+          },
+          {
+            "count": 137,
+            "denominator": 303,
+            "reported_pct": 45.0,
+            "decimals": 0
+          },
+          {
+            "count": 77,
+            "denominator": 303,
+            "reported_pct": 25.0,
+            "decimals": 0
+          },
+          {
+            "count": 69,
+            "denominator": 303,
+            "reported_pct": 23.0,
+            "decimals": 0
+          },
+          {
+            "count": 95,
+            "denominator": 303,
+            "reported_pct": 31.0,
+            "decimals": 0
+          },
+          {
+            "count": 232,
+            "denominator": 303,
+            "reported_pct": 77.0,
+            "decimals": 0
+          }
+        ]
+      },
+      "counterfactual_summary": "Recomputed against a denominator of 303 the six printed percentages are 30.03, 45.21, 25.41, 22.77, 31.35 and 76.57, which round to the printed 30, 45, 25, 23, 31 and 77. Against a denominator of 284 the same counts would give 32.04, 48.24, 27.11, 24.30, 33.45 and 81.69, which do not match the printed values.",
+      "falsification_checks": {
+        "methods_quote": "the threshold for significance was a p-value of 0.01 after correction"
+      }
+    }
+  ]
+}
