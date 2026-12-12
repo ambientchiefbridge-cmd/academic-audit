@@ -1,0 +1,138 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc8630837",
+  "track": "clinical-trials",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "Printed p-values were recomputed from printed test statistics and degrees of freedom in Tables 1 and 2. A paired t-test row in Table 1 and a partial correlation in Table 2 reproduce their printed p-values. Two Table 3 partial correlations, printed with df 27, give p-values of about 0.0003 and 0.002 against printed .011 and .041; the printed df also exceeds what the 22 responders with stool samples allow, so the df column may be misprinted, and these rows are noted as a limitation rather than counted.",
+  "work_meta": {
+    "title": "Cognitive behavioral therapy for irritable bowel syndrome induces bidirectional alterations in the brain-gut-microbiome axis associated with gastrointestinal symptom improvement.",
+    "doi": "10.1186/s40168-021-01188-6",
+    "pmcid": "PMC8630837",
+    "openalex_id": "",
+    "pub_year": 2021,
+    "journal_name": "Microbiome",
+    "journal_issn": "2049-2618",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT00738920"
+    ],
+    "authors": [
+      {
+        "name": "Jonathan P Jacobs",
+        "orcid": "0000-0003-4698-0254",
+        "position": "first"
+      },
+      {
+        "name": "Arpana Gupta",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Ravi R Bhatt",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Jacob Brawer",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Emeran A Mayer",
+        "orcid": "0000-0003-3923-3349",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "G. Oppenheimer Center for Neurobiology of Stress and Resilience",
+        "ror": null
+      },
+      {
+        "name": "David Geffen School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "Vatche and Tamar Manoukian Division of Digestive Diseases",
+        "ror": null
+      },
+      {
+        "name": "Division of Gastroenterology, Hepatology and Parenteral Nutrition, Veterans Administration Greater Los Angeles",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIDDK NIH HHS",
+      "CSRD VA"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-table2-adc-brainstem-partial-r-p",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8630837",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab2']",
+        "verbatim_quote": "p value q value FA—inferior longitudinal fasciculus PANAS positive affect .38 41 .012 .04 ADC — brainstem POMS—positive score .41 42 .006 .03 Abbreviations : r partial Pearson’s correlation (controlling for age and sex)",
+        "anchored_numbers": [
+          ".41",
+          "42",
+          ".006"
+        ]
+      },
+      "params": {
+        "test_type": "r",
+        "stat": 0.41,
+        "df1": 42,
+        "reported_p": 0.006,
+        "p_operator": "=",
+        "tails": 2,
+        "p_decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "Partial correlations controlling for age and sex were run between significant brain changes and microbiome or clinical changes in CBT responders compared to non-responders."
+      },
+      "counterfactual_summary": "At r = 0.41 and df = 42 the two-sided p value is 0.00571, which rounds to the printed .006 at three decimals. No adjustment was needed."
+    },
+    {
+      "id": "chk-table1-responder-row1-paired-t-p",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8630837",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "(Heschl’s Gyrus)—right anterior insula (anterior segment of the circular sulcus of the insula) -4.07 117 .0001 .014 -0.75 Decrease after CBT Left anterior insula (inferior segment of the circular",
+        "anchored_numbers": [
+          "4.07",
+          "117",
+          ".0001"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 4.07,
+        "df1": 117,
+        "reported_p": 0.0001,
+        "p_operator": "=",
+        "tails": 2,
+        "p_decimals": 4
+      },
+      "falsification_checks": {
+        "methods_quote": "A paired t test controlling for age and sex, using the general linear model (GLM) framework in CONN, was conducted on all connections"
+      },
+      "counterfactual_summary": "At t = -4.07 (absolute value 4.07) and df = 117 the two-sided p value is 0.000086, which rounds to the printed .0001 at four decimals. The printed Cohen's d of -0.75 is consistent with d = 2t/sqrt(df + 1) = -0.749 (derived), though that relation was not used as a check. The df of 117 is the same for responders (n = 58) and non-responders (n = 26); a df derived from those group sizes would differ, so the df basis was not counted."
+    }
+  ]
+}
