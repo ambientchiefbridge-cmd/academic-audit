@@ -1,0 +1,163 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc9531792",
+  "track": "applied-econ",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "Three deterministic checks were run on the age-64 column of Table 1 in this study of Medicare eligibility at age 65 among US adults. One check confirmed that the low-income and higher-income weighted population sizes sum to the printed overall total. Two checks confirmed that the printed overall Medicare and hypertension percentages agree with population-weighted averages of the income-group percentages within rounding bounds. A one-unit difference in the age-66 weighted totals was seen and was not treated as a finding.",
+  "work_meta": {
+    "title": "Medicare eligibility and healthcare access, affordability, and financial strain for low- and higher-income adults in the United States: A regression discontinuity analysis.",
+    "doi": "10.1371/journal.pmed.1004083",
+    "pmcid": "PMC9531792",
+    "openalex_id": "",
+    "pub_year": 2022,
+    "journal_name": "PLoS medicine",
+    "journal_issn": "1549-1277",
+    "subfield": "Economics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Rahul Aggarwal",
+        "orcid": "0000-0002-4746-8511",
+        "position": "first"
+      },
+      {
+        "name": "Robert W Yeh",
+        "orcid": "0000-0002-0564-4468",
+        "position": "middle"
+      },
+      {
+        "name": "Issa J Dahabreh",
+        "orcid": "0000-0002-2215-9931",
+        "position": "middle"
+      },
+      {
+        "name": "Sarah E Robertson",
+        "orcid": "0000-0002-8973-8655",
+        "position": "middle"
+      },
+      {
+        "name": "Rishi K Wadhera",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Richard A. and Susan F. Smith Center for Outcomes Research",
+        "ror": null
+      },
+      {
+        "name": "Brigham and Women's Hospital and Harvard Medical School",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Heart, Lung, and Blood Institute",
+      "NHLBI NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Elvin Hsing Geng",
+        "orcid": null,
+        "role": "academic_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-1-age64-weighted-population-denominator",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9531792",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pmed.1004083.t001']",
+        "verbatim_quote": "aSMD Age 64 years Age 66 years aSMD Age 64 years Age 66 years aSMD Weighted Population Size 4 1,660,188 1,488,875 2,110,995 2,167,676 3,771,183 3,656,550 Insurance 1.573 2.499 1.981 Medicare 27.6"
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 3771183,
+        "supplement_subgroup_ns": [
+          1660188,
+          2110995
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "falsification_checks": {
+        "methods_quote": "National estimates based on survey weights for the 2019 NHIS."
+      },
+      "counterfactual_summary": "Printed age-64 weighted population sizes 1,660,188 (low-income) and 2,110,995 (higher-income) sum to 3,771,183 (derived sum), exactly the printed overall value. The low-income share of the weighted population is 44.02% (derived)."
+    },
+    {
+      "id": "chk-2-age64-medicare-weighted-mean",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9531792",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pmed.1004083.t001']",
+        "verbatim_quote": "4 1,660,188 1,488,875 2,110,995 2,167,676 3,771,183 3,656,550 Insurance 1.573 2.499 1.981 Medicare 27.6 87.8 8.0 85.9 16.6 86.7 Other Public 5 17.0 0 0.8 0 8.0 0 Private or Other 38.9 9.6 85.4 13.4"
+      },
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 1660188,
+            "mean": 27.6
+          },
+          {
+            "n": 2110995,
+            "mean": 8.0
+          }
+        ],
+        "total_n": 3771183,
+        "total_mean": 16.6,
+        "mean_decimals": 1
+      },
+      "falsification_checks": {
+        "methods_quote": "National estimates based on survey weights for the 2019 NHIS."
+      },
+      "counterfactual_summary": "Population-weighted average of the printed 27.6 (low-income) and 8.0 (higher-income) percentages, weighted by the printed sizes, is 16.629 (derived). Allowing each input its plus or minus 0.05 rounding gives a range of 16.579 to 16.679 (derived), which overlaps the printed 16.6 rounding interval [16.55, 16.65]. The gap to the printed value is 0.029."
+    },
+    {
+      "id": "chk-3-age64-hypertension-weighted-mean",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9531792",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pmed.1004083.t001']",
+        "verbatim_quote": "23.1 60.5 46.3 48.1 36.9 Retired 35.1 52.3 30.7 49.8 32.6 50.8 Self-Reported Comorbidities Hypertension 67.5 60.3 0.151 47.7 44.4 0.066 56.4 50.9 0.111 Hyperlipidemia 46.8 46 0.016 39.9 39.5 0.008 42.9"
+      },
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 1660188,
+            "mean": 67.5
+          },
+          {
+            "n": 2110995,
+            "mean": 47.7
+          }
+        ],
+        "total_n": 3771183,
+        "total_mean": 56.4,
+        "mean_decimals": 1
+      },
+      "falsification_checks": {
+        "methods_quote": "National estimates based on survey weights for the 2019 NHIS."
+      },
+      "counterfactual_summary": "Population-weighted average of the printed 67.5 (low-income) and 47.7 (higher-income) percentages is 56.417 (derived). Allowing each input its plus or minus 0.05 rounding gives 56.367 to 56.467 (derived), overlapping the printed 56.4 rounding interval [56.35, 56.45]. The gap to the printed value is 0.017."
+    }
+  ]
+}
