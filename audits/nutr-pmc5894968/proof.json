@@ -1,0 +1,311 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc5894968",
+  "track": "nutrition-epi",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "work_meta": {
+    "title": "Muscle mass, BMI, and mortality among adults in the United States: A population-based cohort study",
+    "doi": "10.1371/journal.pone.0194697",
+    "pmcid": "PMC5894968",
+    "pmid": "29641540",
+    "openalex_id": "W2796563472",
+    "pub_year": 2018,
+    "journal_name": "PLoS ONE",
+    "journal_issn": "1932-6203",
+    "subfield": "Physiology (medical)",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "authors": [
+      {
+        "name": "Matthew K. Abramowitz",
+        "orcid": "0000-0001-6984-9799",
+        "position": "first",
+        "is_corresponding": true,
+        "institutions": [
+          {
+            "name": "Albert Einstein College of Medicine",
+            "ror": "05cf8a891"
+          }
+        ]
+      },
+      {
+        "name": "Charles B. Hall",
+        "orcid": "0000-0001-9982-8120",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Albert Einstein College of Medicine",
+            "ror": "05cf8a891"
+          }
+        ]
+      },
+      {
+        "name": "Afolarin Amodu",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Brigham and Women's Hospital",
+            "ror": "04b6nzv94"
+          },
+          {
+            "name": "Massachusetts General Hospital",
+            "ror": "002pd6e78"
+          }
+        ]
+      },
+      {
+        "name": "Deep Raj Sharma",
+        "orcid": "0000-0002-2971-5013",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Albert Einstein College of Medicine",
+            "ror": "05cf8a891"
+          }
+        ]
+      },
+      {
+        "name": "Lagu A. Androga",
+        "orcid": "0000-0002-8215-6951",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Albert Einstein College of Medicine",
+            "ror": "05cf8a891"
+          }
+        ]
+      },
+      {
+        "name": "Meredith A. Hawkins",
+        "orcid": "0000-0003-3121-010X",
+        "position": "last",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Albert Einstein College of Medicine",
+            "ror": "05cf8a891"
+          }
+        ]
+      }
+    ],
+    "editors": [
+      {
+        "name": "Olga Y. Gorlova",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": "2017-12-27",
+      "accepted_date": "2018-03-07",
+      "published_date": "2018-04-11",
+      "turnaround_days": 70
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-t1-weighted-pooling-reexec",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5894968",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pone.0194697.t001']",
+        "verbatim_quote": "Participant characteristics by muscle mass status and BMI in 11,687 participants of NHANES 1999-2004.",
+        "anchored_numbers": [
+          "11,687"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "expected_mode": "clean_reproduction",
+        "datasets": [
+          {
+            "filename": "data/table1_baseline.csv",
+            "sha256": "8d50f1811123c0c8405dd27b6f7120257c6e291cc4aa0de1e8d280faa03e20f3"
+          },
+          {
+            "filename": "data/table2_mortality_hr.csv",
+            "sha256": "c46e9d5db91b9e6995a5e92c6d3873735bb695f18e7f32e18529f384cf46631e"
+          },
+          {
+            "filename": "data/s2_table_sensitivity_hr.csv",
+            "sha256": "ae26ac5666ec03ce8d4ba3560205d0b2fab00f3cf2fef1c0df34f74d14c0a636"
+          },
+          {
+            "filename": "data/s1_appendix_mediation.csv",
+            "sha256": "633c668e393741d7c5229ea3ce589ed6435f26143a2ebb3b5ac4bc224e67b0b6"
+          }
+        ],
+        "target_metric_key": "t1_pooled_preserved_age",
+        "published_target": 45.3,
+        "tolerance": 0.05
+      },
+      "falsification_checks": {
+        "methods_quote": "Participant characteristics were examined based on muscle mass status and then within categories of BMI stratified by muscle mass status."
+      },
+      "counterfactual_summary": "Weighted pooling of Table 1 BMI-stratum values (23.2%, 35.1%, 27.7% preserved; 12.0%, 2.0%, 0.08% low) reproduces overall preserved mean age (45.3049 vs 45.3 years) and all 26 full-cohort variables within <= 0.08 units (max diff 0.2665 in n = 11,392 waist subgroup)."
+    },
+    {
+      "id": "chk-cohort-partition-reexec",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5894968",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec007']/p[1]",
+        "verbatim_quote": "excluding 35 individuals with missing data on covariates of interest, the final cohort comprised 11,687 participants.",
+        "anchored_numbers": [
+          "35",
+          "11,687"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "expected_mode": "clean_reproduction",
+        "datasets": [
+          {
+            "filename": "data/table2_mortality_hr.csv",
+            "sha256": "c46e9d5db91b9e6995a5e92c6d3873735bb695f18e7f32e18529f384cf46631e"
+          },
+          {
+            "filename": "data/s2_table_sensitivity_hr.csv",
+            "sha256": "ae26ac5666ec03ce8d4ba3560205d0b2fab00f3cf2fef1c0df34f74d14c0a636"
+          }
+        ],
+        "target_metric_key": "cohort_total_reconstructed",
+        "published_target": 11687.0,
+        "tolerance": 0.5
+      },
+      "falsification_checks": {
+        "methods_quote": "After excluding 35 individuals with missing data on covariates of interest, the final cohort comprised 11,687 participants."
+      },
+      "counterfactual_summary": "Cohort counts reconcile identically across Table 2 BMI strata (3,837 + 4,503 + 3,347 = 11,687), S2 Table age subgroups (7,395 + 4,292 = 11,687), and chronic-disease-excluded age subgroups (6,322 + 2,480 = 8,802)."
+    },
+    {
+      "id": "chk-s1-appendix-mediation-reexec",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5894968",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec011']/p[2]",
+        "verbatim_quote": "Causal mediation analyses were performed to further evaluate mediation effects of muscle mass (methods described in S1 Appendix ) [ 34 ]. A p-value <0.05 was considered statistically significant.",
+        "anchored_numbers": [
+          "0.05"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "expected_mode": "clean_reproduction",
+        "datasets": [
+          {
+            "filename": "data/s1_appendix_mediation.csv",
+            "sha256": "633c668e393741d7c5229ea3ce589ed6435f26143a2ebb3b5ac4bc224e67b0b6"
+          }
+        ],
+        "target_metric_key": "s1_mediation_te_low_bm1",
+        "published_target": -1.21,
+        "tolerance": 0.02
+      },
+      "falsification_checks": {
+        "methods_quote": "Causal mediation analyses were performed to further evaluate mediation effects of muscle mass (methods described in S1 Appendix ) [ 34 ]."
+      },
+      "counterfactual_summary": "All 15 four-component total-effect sums (CDE + INT_ref + INT_med + PIE) in S1 Appendix match printed TE within <= 0.01 rounding tolerance (-1.21 exact for low muscle mass BMI 18.5-<22), with 0 significance flips across 98 reported P-values."
+    },
+    {
+      "id": "chk-asmi-continuous-hr-clean",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5894968",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec015']/p[3]",
+        "verbatim_quote": "Higher ASMI was independently associated with a reduced risk of death (HR 0.82 per 1 kg/m 2 (95% CI 0.73-0.92)).",
+        "anchored_numbers": [
+          "0.82",
+          "0.73",
+          "0.92"
+        ]
+      },
+      "params": {
+        "beta": -0.19845093872383832,
+        "t_stat": -3.35631286,
+        "ci_low": -0.31471074483970024,
+        "ci_high": -0.08338160893905101,
+        "df_resid": 10000,
+        "ci_level": 0.95,
+        "ci_tol": 0.03
+      },
+      "falsification_checks": {
+        "methods_quote": "Cox proportional hazards regression models were created to test the hypothesis that muscle mass is a mediator of the relationship of BMI with mortality"
+      },
+      "counterfactual_summary": "Continuous ASMI hazard ratio (HR 0.82, 95% CI 0.73-0.92) satisfies exact log-scale containment and CI-width symmetry (expected log CI [-0.3141, -0.0828] vs reported [-0.3147, -0.0834])."
+    },
+    {
+      "id": "chk-bmi-wc-preserved-hr-clean",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5894968",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec015']/p[4]",
+        "verbatim_quote": "higher BMI was then associated with reduced mortality among participants with preserved muscle mass (HR 0.95 per kg/m 2 (95% CI 0.91-0.98)). Further, the hazard ratio for ASMI did not change after adding waist circumference to the model (HR 0.81 (95% CI 0.72-0.92); S2 Table ).",
+        "anchored_numbers": [
+          "0.95",
+          "0.91",
+          "0.98",
+          "0.81",
+          "0.72",
+          "0.92"
+        ]
+      },
+      "params": {
+        "beta": -0.05129329438755058,
+        "t_stat": -2.70733928,
+        "ci_low": -0.09431067947124129,
+        "ci_high": -0.02020270731751947,
+        "df_resid": 10000,
+        "ci_level": 0.95,
+        "ci_tol": 0.03
+      },
+      "falsification_checks": {
+        "methods_quote": "After stratification by muscle mass status, adjustment for waist circumference attenuated the risk of death for higher BMI"
+      },
+      "counterfactual_summary": "Waist-adjusted BMI HR among preserved muscle mass participants (HR 0.95, 95% CI 0.91-0.98) passes log-CI containment and symmetry (expected log CI [-0.0884, -0.0142] vs [-0.0943, -0.0202])."
+    },
+    {
+      "id": "chk-s1-appendix-pie-nhst-clean",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5894968",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec011']/p[2]",
+        "verbatim_quote": "Causal mediation analyses were performed to further evaluate mediation effects of muscle mass (methods described in S1 Appendix ) [ 34 ]. A p-value <0.05 was considered statistically significant.",
+        "anchored_numbers": [
+          "0.05"
+        ]
+      },
+      "params": {
+        "test_type": "z",
+        "stat": 3.48444444,
+        "reported_p": 0.001,
+        "p_operator": "=",
+        "tails": 2,
+        "alpha": 0.05,
+        "p_decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "Causal mediation analyses were performed to further evaluate mediation effects of muscle mass (methods described in S1 Appendix ) [ 34 ]. A p-value <0.05 was considered statistically significant."
+      },
+      "counterfactual_summary": "Control NHST verification confirms S1 Appendix Table 2 pure indirect effect for BMI 30-<35 (0.16, 95% CI 0.07 to 0.25; z = 3.4844) yields two-sided P = 0.000493, matching printed P = 0.001 within 3-decimal rounding."
+    }
+  ]
+}
