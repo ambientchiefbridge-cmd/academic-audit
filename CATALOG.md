@@ -1,6 +1,6 @@
 # Academic audit catalog
 
-Verified audits: 573 (142 confirmed findings, 431 clean controls) | Open cohort works in queue: 39333
+Verified audits: 573 (142 confirmed findings, 431 clean controls) | Open cohort works in queue: 39343
 
 ## Published machine-verified audits
 
@@ -630,7 +630,7 @@ Verified audits: 573 (142 confirmed findings, 431 clean controls) | Open cohort 
 | 44 | `nutr-pmc10119095` | `nutrition-epi` | 48.6 (15.7/2.9/30.0) | `PMC10119095` | finding:same_author(Tao Huang->nutr-pmc7532639), finding:same_institution(School of Public Health->appl-pmc10256178) | Accelerated biological aging and risk of depression and anxiety: evidence from 424,299 UK  |
 | 45 | `clin-pmc11135636` | `clinical-trials` | 48.5 (10.5/4.3/33.7) | `PMC11135636` | finding:same_author(Nehal N Mehta->clin-pmc12697981), finding:same_author(Nehal N Mehta->psyc-pmc7717538) | Inhibition of oxidized low-density lipoprotein with orticumab inhibits coronary inflammati |
 | 46 | `psyc-pmc524249` | `psych-behavior` | 48.4 (11.2/10.5/26.7) | `PMC524249` | finding:same_journal(PLoS Biology->clin-pmc4699702), finding:same_journal(PLoS Biology->psyc-pmc5333800) | Representation of Attended Versus Remembered Locations in Prefrontal Cortex |
-| 47 | `alzh-pmc5564396` | `alzheimers-neuro` | 48.3 (13.2/7.3/27.7) | `PMC5564396` | finding:same_author(Li‐Huei Tsai->clin-pmc9714926), finding:same_institution(Howard Hughes Medical In->alzh-pmc3498958) | Interaction of FUS and HDAC1 regulates DNA damage response and repair in neurons |
+| 47 | `alzh-pmc5564396` | `alzheimers-neuro` | 48.2 (13.2/7.3/27.7) | `PMC5564396` | finding:same_author(Li‐Huei Tsai->clin-pmc9714926), finding:same_institution(Howard Hughes Medical In->alzh-pmc3498958) | Interaction of FUS and HDAC1 regulates DNA damage response and repair in neurons |
 | 48 | `ml-pmc7951980` | `ml-compbio` | 48.2 (10.7/4.5/32.9) | `PMC7951980` | finding:same_author(John P A Ioannidis->clin-pmc1182327), finding:same_author(John P A Ioannidis->clin-pmc13726918) | Assessment of transparency indicators across the biomedical literature: How open is open? |
 | 49 | `appl-pmc6378300` | `applied-econ` | 48.0 (9.4/6.5/32.0) | `PMC6378300` | finding:same_author(P Wesley Schultz->educ-pmc6007776), finding:same_journal(Frontiers in psychology->educ-pmc4315030) | Experiencing a Severe Weather Event Increases Concern About Climate Change. |
 | 50 | `psyc-pmc6898452` | `psych-behavior` | 48.0 (12.4/5.2/30.4) | `PMC6898452` | finding:same_institution(Stanford University->clin-pmc13726918), finding:same_institution(Stanford University->clin-pmc4699702) | The visual word form area (VWFA) is part of both language and attention circuitry. |
