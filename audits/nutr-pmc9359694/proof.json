@@ -1,0 +1,440 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc9359694",
+  "track": "nutrition-epi",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This audit recomputed the sex p-value and eleven odds-ratio confidence intervals printed in the IMPACC cohort paper. The sex p-value and all eleven intervals were consistent with their printed values within rounding. Two overall-column counts in Table 1 (race and class 3 obesity) differ by 2 to 3 patients from the sum of the trajectory columns. These were recorded but not counted, because a benign explanation such as a data update or a typesetting error is not excluded.",
+  "work_meta": {
+    "title": "Phenotypes of disease severity in a cohort of hospitalized COVID-19 patients: Results from the IMPACC study.",
+    "doi": "10.1016/j.ebiom.2022.104208",
+    "pmcid": "PMC9359694",
+    "openalex_id": "",
+    "pub_year": 2022,
+    "journal_name": "EBioMedicine",
+    "journal_issn": "2352-3964",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT04378777"
+    ],
+    "authors": [
+      {
+        "name": "Al Ozonoff",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Joanna Schaenman",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Naresh Doni Jayavelu",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Carly E Milliren",
+        "orcid": null,
+        "position": "middle"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Boston Children's Hospital",
+        "ror": null
+      },
+      {
+        "name": "David Geffen School of Medicine at the University of California Los Angeles",
+        "ror": null
+      },
+      {
+        "name": "Benaroya Research Institute",
+        "ror": null
+      },
+      {
+        "name": "University of California San Francisco School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIAID NIH HHS",
+      "NCATS NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-sex-trajectory-chi2",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "table": [
+          [
+            148,
+            195,
+            151,
+            143,
+            74
+          ],
+          [
+            110,
+            115,
+            125,
+            69,
+            34
+          ]
+        ],
+        "reported_col_totals": [
+          258,
+          310,
+          276,
+          212,
+          108
+        ],
+        "reported_p": 0.012,
+        "p_operator": "=",
+        "p_decimals": 3
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc9359694",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "-value Age, median (IQR) in years 59 (20) 55 (22) 56 (22) 59.5 (21) 61.5 (17) 70 (18) <.001 Sex, No. (%) Male 711 (61) 148 (57) 195 (63) 151 (55) 143 (67) 74 (69) 0.012 Race, No. (%) a White 559 (48)",
+        "xpath": ".//table-wrap[@id='tbl0001']"
+      },
+      "counterfactual_summary": "Male counts 148, 195, 151, 143, 74 are printed. Female counts are not printed; they were derived as trajectory n minus male count: 110, 115, 125, 69, 34 (total 453 = 1,164 - 711). Uncorrected Pearson chi-square on the 2x5 table gives p = 0.01241 (derived), which rounds to the printed 0.012 (printed interval [0.0115, 0.0125)). This result depends on the derived female counts assuming no sex-missing participants, which the table does not state.",
+      "falsification_checks": {
+        "methods_quote": "(percentage) compared across clinical trajectory groups using one-way ANOVA, Kruskal-Wallis tests, or chi-square tests as appropriate. Where distributions were skewed, continuous laboratory values were log-transformed prior"
+      }
+    },
+    {
+      "id": "chk-or-age-65-or-older",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 2.01,
+        "ci_low": 1.28,
+        "ci_high": 3.17,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "asymmetric_method_disclosed": false
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc9359694",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "with prolonged hospitalization or death by day 28 included age ≥ 65 years (odds ratio [OR], 2.01; 95% CI 1.28-3.17), Hispanic ethnicity (OR, 1.71; 95% CI 1.13-2.57), elevated baseline creatinine (OR 2.80;",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "2.01",
+          "95",
+          "1.28"
+        ]
+      },
+      "counterfactual_summary": "Printed OR 2.01 (95% CI 1.28-3.17) for age 65 years or older, prolonged hospitalization or death by day 28 (Results and Abstract). Geometric midpoint sqrt(1.28*3.17) = 2.0143 (derived). Across the printed bounds rounded to two decimals (each +/-0.005), the geometric midpoint ranges over [2.0088, 2.0199], which overlaps the printed-value interval [2.005, 2.015). Consistent with log-scale symmetric Wald-type CI within rounding. Derived values; no value read from a figure.",
+      "falsification_checks": {
+        "methods_quote": "infiltrate on chest x-ray, lymphocyte count, creatinine level, troponin level, and N1 CT value. Ordinal and logistic regressions identified laboratory variables associated with the overall ordinal clinical trajectory trend,"
+      }
+    },
+    {
+      "id": "chk-or-hispanic-ethnicity",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.71,
+        "ci_low": 1.13,
+        "ci_high": 2.57,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "asymmetric_method_disclosed": false
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc9359694",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "hospitalization or death by day 28 included age ≥ 65 years (odds ratio [OR], 2.01; 95% CI 1.28-3.17), Hispanic ethnicity (OR, 1.71; 95% CI 1.13-2.57), elevated baseline creatinine (OR 2.80; 95% CI 1.63- 4.80) or troponin",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "1.71"
+        ]
+      },
+      "counterfactual_summary": "Printed OR 1.71 (95% CI 1.13-2.57) for Hispanic ethnicity, trajectories 1-3 vs 4-5. Geometric midpoint sqrt(1.13*2.57) = 1.7041 (derived). Across the printed bounds rounded to two decimals (each +/-0.005), the geometric midpoint ranges over [1.6987, 1.7096], which overlaps the printed-value interval [1.705, 1.715). Consistent with log-scale symmetric Wald-type CI within rounding. Derived values; no value read from a figure.",
+      "falsification_checks": {
+        "methods_quote": "infiltrate on chest x-ray, lymphocyte count, creatinine level, troponin level, and N1 CT value. Ordinal and logistic regressions identified laboratory variables associated with the overall ordinal clinical trajectory trend,"
+      }
+    },
+    {
+      "id": "chk-or-baseline-creatinine",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 2.8,
+        "ci_low": 1.63,
+        "ci_high": 4.8,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "asymmetric_method_disclosed": false
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc9359694",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "2.01; 95% CI 1.28-3.17), Hispanic ethnicity (OR, 1.71; 95% CI 1.13-2.57), elevated baseline creatinine (OR 2.80; 95% CI 1.63- 4.80) or troponin (OR 1.89; 95% 1.03-3.47), baseline lymphopenia (OR 2.19; 95% CI 1.61-2.97),",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "2.80",
+          "95",
+          "1.63"
+        ]
+      },
+      "counterfactual_summary": "Printed OR 2.8 (95% CI 1.63-4.8) for baseline creatinine (Abstract/Results). Geometric midpoint sqrt(1.63*4.8) = 2.7971 (derived). Across the printed bounds rounded to two decimals (each +/-0.005), the geometric midpoint ranges over [2.7914, 2.8029], which overlaps the printed-value interval [2.795, 2.805). Consistent with log-scale symmetric Wald-type CI within rounding. Derived values; no value read from a figure.",
+      "falsification_checks": {
+        "methods_quote": "infiltrate on chest x-ray, lymphocyte count, creatinine level, troponin level, and N1 CT value. Ordinal and logistic regressions identified laboratory variables associated with the overall ordinal clinical trajectory trend,"
+      }
+    },
+    {
+      "id": "chk-or-baseline-troponin",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.89,
+        "ci_low": 1.03,
+        "ci_high": 3.47,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "asymmetric_method_disclosed": false
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc9359694",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(OR, 1.71; 95% CI 1.13-2.57), elevated baseline creatinine (OR 2.80; 95% CI 1.63- 4.80) or troponin (OR 1.89; 95% 1.03-3.47), baseline lymphopenia (OR 2.19; 95% CI 1.61-2.97), presence of infiltrate by chest imaging",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "1.89",
+          "95",
+          "1.03"
+        ]
+      },
+      "counterfactual_summary": "Printed OR 1.89 (95% CI 1.03-3.47) for baseline troponin. Geometric midpoint sqrt(1.03*3.47) = 1.8905 (derived). Across the printed bounds rounded to two decimals (each +/-0.005), the geometric midpoint ranges over [1.8846, 1.8965], which overlaps the printed-value interval [1.885, 1.895). Consistent with log-scale symmetric Wald-type CI within rounding. Derived values; no value read from a figure.",
+      "falsification_checks": {
+        "methods_quote": "infiltrate on chest x-ray, lymphocyte count, creatinine level, troponin level, and N1 CT value. Ordinal and logistic regressions identified laboratory variables associated with the overall ordinal clinical trajectory trend,"
+      }
+    },
+    {
+      "id": "chk-or-baseline-lymphopenia",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 2.19,
+        "ci_low": 1.61,
+        "ci_high": 2.97,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "asymmetric_method_disclosed": false
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc9359694",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "elevated baseline creatinine (OR 2.80; 95% CI 1.63- 4.80) or troponin (OR 1.89; 95% 1.03-3.47), baseline lymphopenia (OR 2.19; 95% CI 1.61-2.97), presence of infiltrate by chest imaging (OR 3.16; 95% CI 1.96-5.10), and high SARS-CoV2",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "2.19",
+          "95",
+          "1.61"
+        ]
+      },
+      "counterfactual_summary": "Printed OR 2.19 (95% CI 1.61-2.97) for baseline lymphopenia. Geometric midpoint sqrt(1.61*2.97) = 2.1867 (derived). Across the printed bounds rounded to two decimals (each +/-0.005), the geometric midpoint ranges over [2.1815, 2.1919], which overlaps the printed-value interval [2.185, 2.195). Consistent with log-scale symmetric Wald-type CI within rounding. Derived values; no value read from a figure.",
+      "falsification_checks": {
+        "methods_quote": "infiltrate on chest x-ray, lymphocyte count, creatinine level, troponin level, and N1 CT value. Ordinal and logistic regressions identified laboratory variables associated with the overall ordinal clinical trajectory trend,"
+      }
+    },
+    {
+      "id": "chk-or-chest-infiltrate",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 3.16,
+        "ci_low": 1.96,
+        "ci_high": 5.1,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "asymmetric_method_disclosed": false
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc9359694",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "4.80) or troponin (OR 1.89; 95% 1.03-3.47), baseline lymphopenia (OR 2.19; 95% CI 1.61-2.97), presence of infiltrate by chest imaging (OR 3.16; 95% CI 1.96-5.10), and high SARS-CoV2 viral load (OR 1.53; 95% CI 1.17-2.00). Fatal cases had the lowest",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "3.16",
+          "95",
+          "1.96"
+        ]
+      },
+      "counterfactual_summary": "Printed OR 3.16 (95% CI 1.96-5.1) for chest imaging infiltrate. Geometric midpoint sqrt(1.96*5.1) = 3.1616 (derived). Across the printed bounds rounded to two decimals (each +/-0.005), the geometric midpoint ranges over [3.1561, 3.1672], which overlaps the printed-value interval [3.155, 3.165). Consistent with log-scale symmetric Wald-type CI within rounding. Derived values; no value read from a figure.",
+      "falsification_checks": {
+        "methods_quote": "infiltrate on chest x-ray, lymphocyte count, creatinine level, troponin level, and N1 CT value. Ordinal and logistic regressions identified laboratory variables associated with the overall ordinal clinical trajectory trend,"
+      }
+    },
+    {
+      "id": "chk-or-viral-load",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.53,
+        "ci_low": 1.17,
+        "ci_high": 2.0,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "asymmetric_method_disclosed": false
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc9359694",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "1.61-2.97), presence of infiltrate by chest imaging (OR 3.16; 95% CI 1.96-5.10), and high SARS-CoV2 viral load (OR 1.53; 95% CI 1.17-2.00). Fatal cases had the lowest ratio of SARS-CoV-2 antibody to viral load",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "1.53"
+        ]
+      },
+      "counterfactual_summary": "Printed OR 1.53 (95% CI 1.17-2.0) for high SARS-CoV-2 viral load. Geometric midpoint sqrt(1.17*2.0) = 1.5297 (derived). Across the printed bounds rounded to two decimals (each +/-0.005), the geometric midpoint ranges over [1.5245, 1.5349], which overlaps the printed-value interval [1.525, 1.535). Consistent with log-scale symmetric Wald-type CI within rounding. Derived values; no value read from a figure.",
+      "falsification_checks": {
+        "methods_quote": "infiltrate on chest x-ray, lymphocyte count, creatinine level, troponin level, and N1 CT value. Ordinal and logistic regressions identified laboratory variables associated with the overall ordinal clinical trajectory trend,"
+      }
+    },
+    {
+      "id": "chk-or-t5-vs-t4-age",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.81,
+        "ci_low": 1.24,
+        "ci_high": 2.64,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "asymmetric_method_disclosed": false
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc9359694",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "those with a prolonged hospitalization (trajectory 4), death was independently associated with older age (OR 1 . 81; 95% CI 1 . 24-2 . 64), chronic respiratory disease (OR 2 . 11; 95% 1 . 34-3 . 34), chronic kidney disease",
+        "xpath": ".//sec[@id='sec0016']",
+        "anchored_numbers": [
+          "1",
+          "81",
+          "95",
+          "24"
+        ]
+      },
+      "counterfactual_summary": "Printed OR 1.81 (95% CI 1.24-2.64) for older age, trajectory 5 vs 4 (N=320). Geometric midpoint sqrt(1.24*2.64) = 1.8093 (derived). Across the printed bounds rounded to two decimals (each +/-0.005), the geometric midpoint ranges over [1.8039, 1.8147], which overlaps the printed-value interval [1.805, 1.815). Consistent with log-scale symmetric Wald-type CI within rounding. Derived values; no value read from a figure.",
+      "falsification_checks": {
+        "methods_quote": "infiltrate on chest x-ray, lymphocyte count, creatinine level, troponin level, and N1 CT value. Ordinal and logistic regressions identified laboratory variables associated with the overall ordinal clinical trajectory trend,"
+      }
+    },
+    {
+      "id": "chk-or-t5-vs-t4-chronic-respiratory",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 2.11,
+        "ci_low": 1.34,
+        "ci_high": 3.34,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "asymmetric_method_disclosed": false
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc9359694",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(trajectory 4), death was independently associated with older age (OR 1 . 81; 95% CI 1 . 24-2 . 64), chronic respiratory disease (OR 2 . 11; 95% 1 . 34-3 . 34), chronic kidney disease (OR 2 . 65; 95% CI 1 . 63-4 . 33), and low baseline platelet",
+        "xpath": ".//sec[@id='sec0016']",
+        "anchored_numbers": [
+          "2",
+          "11",
+          "95",
+          "1",
+          "34"
+        ]
+      },
+      "counterfactual_summary": "Printed OR 2.11 (95% CI 1.34-3.34) for chronic respiratory disease, trajectory 5 vs 4. Geometric midpoint sqrt(1.34*3.34) = 2.1156 (derived). Across the printed bounds rounded to two decimals (each +/-0.005), the geometric midpoint ranges over [2.1100, 2.1211], which overlaps the printed-value interval [2.105, 2.115). Consistent with log-scale symmetric Wald-type CI within rounding. Derived values; no value read from a figure.",
+      "falsification_checks": {
+        "methods_quote": "infiltrate on chest x-ray, lymphocyte count, creatinine level, troponin level, and N1 CT value. Ordinal and logistic regressions identified laboratory variables associated with the overall ordinal clinical trajectory trend,"
+      }
+    },
+    {
+      "id": "chk-or-t5-vs-t4-ckd",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 2.65,
+        "ci_low": 1.63,
+        "ci_high": 4.33,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "asymmetric_method_disclosed": false
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc9359694",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "1 . 81; 95% CI 1 . 24-2 . 64), chronic respiratory disease (OR 2 . 11; 95% 1 . 34-3 . 34), chronic kidney disease (OR 2 . 65; 95% CI 1 . 63-4 . 33), and low baseline platelet count (OR 2 . 68; 95% CI 1 . 13-6 . 36) ( Figure 4 ). 589",
+        "xpath": ".//sec[@id='sec0016']",
+        "anchored_numbers": [
+          "2",
+          "65",
+          "95",
+          "1",
+          "63"
+        ]
+      },
+      "counterfactual_summary": "Printed OR 2.65 (95% CI 1.63-4.33) for chronic kidney disease, trajectory 5 vs 4. Geometric midpoint sqrt(1.63*4.33) = 2.6567 (derived). Across the printed bounds rounded to two decimals (each +/-0.005), the geometric midpoint ranges over [2.6511, 2.6623], which overlaps the printed-value interval [2.645, 2.655). Consistent with log-scale symmetric Wald-type CI within rounding. Derived values; no value read from a figure.",
+      "falsification_checks": {
+        "methods_quote": "infiltrate on chest x-ray, lymphocyte count, creatinine level, troponin level, and N1 CT value. Ordinal and logistic regressions identified laboratory variables associated with the overall ordinal clinical trajectory trend,"
+      }
+    },
+    {
+      "id": "chk-or-t5-vs-t4-platelets",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 2.68,
+        "ci_low": 1.13,
+        "ci_high": 6.36,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "asymmetric_method_disclosed": false
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc9359694",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "2 . 11; 95% 1 . 34-3 . 34), chronic kidney disease (OR 2 . 65; 95% CI 1 . 63-4 . 33), and low baseline platelet count (OR 2 . 68; 95% CI 1 . 13-6 . 36) ( Figure 4 ). 589 participants completed at least one quarterly survey post discharge",
+        "xpath": ".//sec[@id='sec0016']",
+        "anchored_numbers": [
+          "2",
+          "68",
+          "95",
+          "1",
+          "13"
+        ]
+      },
+      "counterfactual_summary": "Printed OR 2.68 (95% CI 1.13-6.36) for low baseline platelet count, trajectory 5 vs 4. Geometric midpoint sqrt(1.13*6.36) = 2.6808 (derived). Across the printed bounds rounded to two decimals (each +/-0.005), the geometric midpoint ranges over [2.6738, 2.6878], which overlaps the printed-value interval [2.675, 2.685). Consistent with log-scale symmetric Wald-type CI within rounding. Derived values; no value read from a figure.",
+      "falsification_checks": {
+        "methods_quote": "infiltrate on chest x-ray, lymphocyte count, creatinine level, troponin level, and N1 CT value. Ordinal and logistic regressions identified laboratory variables associated with the overall ordinal clinical trajectory trend,"
+      }
+    }
+  ]
+}
