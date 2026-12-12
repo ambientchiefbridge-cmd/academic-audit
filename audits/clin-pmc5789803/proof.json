@@ -1,0 +1,217 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc5789803",
+  "track": "clinical-trials",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This audit recomputed the overall survival and disease-free survival hazard ratios, the sex-by-arm counts in Table 1, and the registry match for the E1505 trial. All four checks returned clean verdicts on the printed hazard ratios, counts and registry fields. The disease-free survival p-value sits just outside a Wald approximation, and pneumonectomy counts differ between Table 1 and the Results text; both were recorded but not counted as defects.",
+  "work_meta": {
+    "title": "Adjuvant chemotherapy with or without bevacizumab in patients with resected non-small-cell lung cancer (E1505): an open-label, multicentre, randomised, phase 3 trial.",
+    "doi": "10.1016/s1470-2045(17)30691-5",
+    "pmcid": "PMC5789803",
+    "openalex_id": "",
+    "pub_year": 2017,
+    "journal_name": "The Lancet. Oncology",
+    "journal_issn": "1470-2045",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT00324805"
+    ],
+    "authors": [
+      {
+        "name": "Heather A Wakelee",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Suzanne E Dahlberg",
+        "orcid": "0000-0001-5139-831X",
+        "position": "middle"
+      },
+      {
+        "name": "Steven M Keller",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "William J Tester",
+        "orcid": null,
+        "position": "middle"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Stanford Cancer Institute",
+        "ror": null
+      },
+      {
+        "name": "Dana-Farber Cancer Institute and Harvard T H Chan School of Public Health",
+        "ror": null
+      },
+      {
+        "name": "Montefiore Medical Center",
+        "ror": null
+      },
+      {
+        "name": "Albert Einstein Medical Center",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Institutes of Health",
+      "NCI NIH HHS",
+      "National Cancer Institute",
+      "Health Research Board",
+      "American College of Radiology Imaging Network"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5789803",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='S14']",
+        "verbatim_quote": "been reached; for Arm B it was 85·8 mos (74·9 - NA). The estimated OS hazard ratio (B/A) was 0·99 (95% CI: 0·82-1·19, p=0·90). Figure 2A illustrates OS by treatment arm for the primary analysis (ITT) population while",
+        "anchored_numbers": [
+          "0",
+          "99",
+          "95",
+          "82",
+          "1",
+          "19"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.99,
+        "ci_low": 0.82,
+        "ci_high": 1.19,
+        "decimals": 2,
+        "ratio_kind": "HR",
+        "ci_level": 0.95,
+        "reported_p": 0.9,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "alpha": 0.05
+      },
+      "counterfactual_summary": "The printed overall survival HR 0.99 with interval 0.82 to 1.19 gives a geometric midpoint of 0.988 (derived), with a rounding range of 0.983 to 0.993 (derived) that contains 0.99. The implied symmetric Wald p-value is 0.916 (derived), with a range of 0.87 to 0.96 (derived) across rounding of the point and bounds, which contains the printed p of 0.90. The printed p-value and interval agree on the decision that the interval includes 1.",
+      "falsification_checks": {
+        "methods_quote": "Cox proportional hazards models stratified on the randomisation stratification factors"
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5789803",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='S14']",
+        "verbatim_quote": "similar results and are displayed in Figure 4B . The estimated DFS hazard ratio (B/A) was 0·99 (95% CI: 0·86-1·15, p=0·95). For DFS, the forest plot of hazard rations for various subgroups is displayed in Figure 5",
+        "anchored_numbers": [
+          "0",
+          "99",
+          "95",
+          "86",
+          "1",
+          "15"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.99,
+        "ci_low": 0.86,
+        "ci_high": 1.15,
+        "decimals": 2,
+        "ratio_kind": "HR",
+        "ci_level": 0.95,
+        "reported_p": 0.95,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "alpha": 0.05
+      },
+      "counterfactual_summary": "The printed disease-free survival HR 0.99 with interval 0.86 to 1.15 gives a geometric midpoint of 0.994 (derived), with a rounding range of 0.989 to 0.999 (derived) that contains 0.99. The implied symmetric Wald p-value is 0.892 (derived), and across rounding of the printed point and bounds it spans 0.83 to 0.95 (derived). The printed p of 0.95 sits just above that maximum, so the difference is recorded as a discrepancy against the Wald approximation, which is not the stratified Cox test the paper names. The decision that the interval includes 1 agrees with the printed p.",
+      "falsification_checks": {
+        "methods_quote": "Cox proportional hazards models stratified on the randomisation stratification factors"
+      }
+    },
+    {
+      "id": "chk-3",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5789803",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T1']",
+        "verbatim_quote": "(Chemo) n=749 Arm B (Chemo + Bev) n=752 Age (Median) Years 61 (IQR 55,67) 61(IQR 54,67) Sex Male 375/749 (50%) 371/752 (49%) Female 374/749 (50%) 381/752 (51%) Race White 642/746 (86%) 660/746 (88%) Black",
+        "anchored_numbers": [
+          "375",
+          "749",
+          "50"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            375,
+            371
+          ],
+          [
+            374,
+            381
+          ]
+        ],
+        "reported_row_totals": [
+          746,
+          755
+        ],
+        "reported_col_totals": [
+          749,
+          752
+        ],
+        "stated_subject_n": 1501
+      },
+      "counterfactual_summary": "The sex-by-arm cells of Table 1 reproduce the male total of 746 printed in the Results text, the arm denominators 749 and 752 printed in Table 1, a derived female total of 755, and a grand total of 1501 (derived by summation). The audit derived chi-square p-values of 0.777 (uncorrected), 0.817 (Yates) and 0.796 (Fisher, two-sided) for this comparison (derived). The paper prints no p-value for sex by arm, so these were not compared with a printed value.",
+      "falsification_checks": {
+        "methods_quote": "All reported P values are two-sided"
+      }
+    },
+    {
+      "id": "chk-4",
+      "check_type": "registry_diff",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5789803",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='S7']",
+        "verbatim_quote": "two-sided, and CIs are at the 95% level. R version 2.10.0 was used for statistical analyses. This study is registered with ClinicalTrials.gov, NCT00324805 . Role of the funding source Funding for this trial was provided by the National"
+      },
+      "params": {
+        "nct_source_id": "ctgov_nct00324805",
+        "paper_claims": {
+          "primary_outcomes": [
+            "Overall Survival"
+          ],
+          "analyzed_enrollment": 1501,
+          "discloses_retrospective_registration": false
+        }
+      },
+      "counterfactual_summary": "The cached registry record lists overall survival as the single primary outcome and an actual enrollment of 1501, matching the paper's 1501 randomized patients and the ITT analysis. The registry first-posted date (2006-05-10) precedes the paper's stated activation date (June 1, 2007), and the registry start date is 2007-07-19 (registry fields). The cached record has no amendment or change-history field (text search of the cached JSON). The paper itself discloses a 2009 amendment that added pemetrexed to the chemotherapy options.",
+      "falsification_checks": {
+        "amendment_disclosure_searched": "Searched the cached ClinicalTrials.gov v2 record for amendment and change-history fields; none were present. Searched the paper text for amendment language; the paper discloses a 2009 amendment adding pemetrexed, and it reports the primary endpoint as overall survival in both the abstract and the methods.",
+        "methods_quote": "This study is registered with ClinicalTrials.gov"
+      }
+    }
+  ]
+}
