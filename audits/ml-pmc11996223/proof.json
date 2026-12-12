@@ -1,0 +1,174 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc11996223",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This audit recomputed three printed values from the tumor-purity and FEV1 results of a 2025 paper on multi-omics network inference. The printed weak-feature counts of 1 and 54 sum to the printed 55, and the printed correlations for troponin T and C-reactive protein are consistent with the printed p-value bound of 0.001 at the reported sample size of 461. These checks cover only the printed values, not the simulation results, the FDR-based counts, or the method's claims.",
+  "work_meta": {
+    "title": "A generalized higher-order correlation analysis framework for multi-omics network inference.",
+    "doi": "10.1371/journal.pcbi.1011842",
+    "pmcid": "PMC11996223",
+    "openalex_id": "",
+    "pub_year": 2025,
+    "journal_name": "PLoS computational biology",
+    "journal_issn": "1553-734X",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT00608764"
+    ],
+    "authors": [
+      {
+        "name": "Weixuan Liu",
+        "orcid": "0009-0005-0222-1784",
+        "position": "first"
+      },
+      {
+        "name": "Katherine A Pratte",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Peter J Castaldi",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Craig Hersh",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Katerina J Kechris",
+        "orcid": "0000-0002-3725-5459",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Colorado Anschutz Medical Campus",
+        "ror": null
+      },
+      {
+        "name": "Department of Biostatistics, National Jewish Health, Denver, Colorado, United States of America",
+        "ror": null
+      },
+      {
+        "name": "Brigham and Women's Hospital",
+        "ror": null
+      },
+      {
+        "name": "Division of Pulmonary Medicine, Department of Medicine, National Jewish Health, Denver, Colorado, United State",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Heart, Lung, and Blood Institute",
+      "National Institutes of Health",
+      "NHLBI NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Jie Li",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      },
+      {
+        "name": "Mark Alber",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/sub-article[2]/front-stub/contrib-group/contrib[1]"
+      },
+      {
+        "name": "Christoph Kaleta",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/sub-article[4]/front-stub/contrib-group/contrib[1]"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11996223",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec020']",
+        "verbatim_quote": "correlation between any of the molecular features and tumor purity are 0.76 and 0.45 respectively. In the SGTCCA-Net network, there are 55 molecular features with weak correlation with respect to tumor purity (FDR-adjusted > 0.05), while for SmCCNet there are 105 such molecular"
+      },
+      "params": {
+        "table": [
+          [
+            1,
+            54
+          ]
+        ],
+        "reported_row_totals": [
+          55
+        ]
+      },
+      "counterfactual_summary": "The printed subset counts 1 (of 136 features) and 54 (of 164 features) sum to 55, the printed count of weak features in the SGTCCA-Net network. Replacing 54 with 53 or 55 would give sums of 54 or 56 and would fail the margin check. The derived network size 136 + 164 = 300 is also the sum of the Table 3 profile counts 128 + 125 + 47 = 300.",
+      "falsification_checks": {
+        "methods_quote": "After matching subjects with all available molecular profiles and phenotype data, we obtained a cohort of 105 subjects."
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11996223",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec020']",
+        "verbatim_quote": "the SmCCNet network, only 14 of them are significantly associated with FEV 1 (FDR < 0.05). In particular, Troponin T ( ρ = - 0 . 278 , p < 1 0 - 3 ) and C-reactive protein ( ρ = - 0 . 190 , p < 1 0 - 3 ) have"
+      },
+      "params": {
+        "test_type": "r",
+        "stat": -0.278,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 459,
+        "tails": 2,
+        "p_decimals": 3
+      },
+      "counterfactual_summary": "With N = 461 (printed) and df = N - 2 = 459, the recomputed two-sided p for rho = -0.278 is 1.26e-09. Across the rounding interval of the printed value (|rho| from 0.2775 to 0.2785) it lies between 1.17e-09 and 1.35e-09. If three covariate degrees of freedom were removed (df = 456), the p range is 1.33e-09 to 1.53e-09. Each value satisfies p < 0.001.",
+      "falsification_checks": {
+        "methods_quote": "To adjust for covariates, we regressed out effects from sex, age, and clinical center for each molecular feature."
+      }
+    },
+    {
+      "id": "chk-3",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11996223",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec020']",
+        "verbatim_quote": "the SmCCNet network, only 14 of them are significantly associated with FEV 1 (FDR < 0.05). In particular, Troponin T ( ρ = - 0 . 278 , p < 1 0 - 3 ) and C-reactive protein ( ρ = - 0 . 190 , p < 1 0 - 3 ) have"
+      },
+      "params": {
+        "test_type": "r",
+        "stat": -0.19,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 459,
+        "tails": 2,
+        "p_decimals": 3
+      },
+      "counterfactual_summary": "With df = 459, the recomputed two-sided p for rho = -0.190 is 4.03e-05. Across the rounding interval (|rho| from 0.1895 to 0.1905) it lies between 3.84e-05 and 4.22e-05. With df = 456 the p is 4.07e-05 to 4.48e-05. At df = 459 the printed bound p < 0.001 would hold for any |rho| above 0.153.",
+      "falsification_checks": {
+        "methods_quote": "To adjust for covariates, we regressed out effects from sex, age, and clinical center for each molecular feature."
+      }
+    }
+  ]
+}
