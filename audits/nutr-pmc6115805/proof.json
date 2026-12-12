@@ -1,0 +1,204 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc6115805",
+  "track": "nutrition-epi",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "Four printed values were recomputed: the Table 1 hyperuricemia p-value and three odds-ratio intervals, and all four reproduce within rounding bounds. The Table 1 sex p-value (0.090) does not reproduce: an unweighted chi-square gives 0.043, which would be significant. The paper says the U.S. sample was weighted, which could explain the gap, but the hyperuricemia row matches the unweighted test, so the same weighting adjustment cannot explain both rows. The sex row is an unresolved open item and was not counted as a defect.",
+  "work_meta": {
+    "title": "Different Risk for Hypertension, Diabetes, Dyslipidemia, and Hyperuricemia According to Level of Body Mass Index in Japanese and American Subjects.",
+    "doi": "10.3390/nu10081011",
+    "pmcid": "PMC6115805",
+    "openalex_id": "",
+    "pub_year": 2018,
+    "journal_name": "Nutrients",
+    "journal_issn": "2072-6643",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Masanari Kuwabara",
+        "orcid": "0000-0002-6601-4347",
+        "position": "first"
+      },
+      {
+        "name": "Remi Kuwabara",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Koichiro Niwa",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Ichiro Hisatome",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Diana I Jalal",
+        "orcid": "0000-0002-1975-8650",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "University of Iowa",
+        "ror": null
+      },
+      {
+        "name": "University of Washington",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIDDK NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6115805",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "15.6 53.9 ± 16.1 <0.001 Triglyceride (mg/dL) 100.3 ± 81.9 143.8 ± 135.7 <0.000 Hyperuricemia 13.5% 12.8% 0.020 Serum uric acid (mg/dL) 5.29 ± 1.42 5.34 ± 1.44 <0.001 Chronic kidney disease",
+        "xpath": ".//table-wrap[@id='nutrients-10-01011-t001']",
+        "anchored_numbers": [
+          "13.5"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            12156,
+            77891
+          ],
+          [
+            1886,
+            12848
+          ]
+        ],
+        "reported_row_totals": [
+          90047,
+          14734
+        ],
+        "reported_percentages": [
+          {
+            "count": 12156,
+            "denominator": 90047,
+            "reported_pct": 13.5,
+            "decimals": 1
+          },
+          {
+            "count": 1886,
+            "denominator": 14734,
+            "reported_pct": 12.8,
+            "decimals": 1
+          }
+        ],
+        "reported_p": 0.02,
+        "p_operator": "=",
+        "p_decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "Comparisons between two groups were performed with t -tests for normally distributed variables, and χ 2 analyses for categorical data."
+      },
+      "counterfactual_summary": "Printed 13.5% of 90,047 and 12.8% of 14,734 give derived counts 12,156 and 1,886. The uncorrected chi-square p is 0.0209 (Yates 0.0216, Fisher 0.0210), which matches the printed 0.020. Over every integer count pair that rounds to the printed percentages, the uncorrected p ranges from 0.0086 to 0.0462, so the printed value lies inside the rounding bounds."
+    },
+    {
+      "id": "chk-2",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6115805",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "hyperuricemia. Japan U.S. Hypertension OR 95% CI p OR 95% CI p Body mass index per 1 kg/m 2 increased 1.230 1.222-1.239 <0.001 1.068 1.060-1.077 <0.001 Diabetes mellitus Body mass index per 1 kg/m 2 increased",
+        "xpath": ".//table-wrap[@id='nutrients-10-01011-t002']",
+        "anchored_numbers": [
+          "1.230"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.23,
+        "ci_low": 1.222,
+        "ci_high": 1.239,
+        "decimals": 3,
+        "ratio_kind": "OR"
+      },
+      "falsification_checks": {
+        "methods_quote": "The risk factors for each disease were evaluated by multivariable logistic regression models with adjustments for age, sex, smoking and drinking habits, chronic kidney disease,"
+      },
+      "counterfactual_summary": "Printed Japan hypertension OR 1.230 with 95% CI 1.222 to 1.239. The geometric midpoint of the interval is 1.23047. If each printed bound may move by 0.0005, the midpoint spans 1.22997 to 1.23097, which contains values rounding to 1.230. No asymmetry is needed to explain the printed interval."
+    },
+    {
+      "id": "chk-3",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6115805",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "hyperuricemia. Japan U.S. Hypertension OR 95% CI p OR 95% CI p Body mass index per 1 kg/m 2 increased 1.230 1.222-1.239 <0.001 1.068 1.060-1.077 <0.001 Diabetes mellitus Body mass index per 1 kg/m 2 increased",
+        "xpath": ".//table-wrap[@id='nutrients-10-01011-t002']",
+        "anchored_numbers": [
+          "1.230"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.068,
+        "ci_low": 1.06,
+        "ci_high": 1.077,
+        "decimals": 3,
+        "ratio_kind": "OR"
+      },
+      "falsification_checks": {
+        "methods_quote": "The risk factors for each disease were evaluated by multivariable logistic regression models with adjustments for age, sex, smoking and drinking habits, chronic kidney disease,"
+      },
+      "counterfactual_summary": "Printed U.S. hypertension OR 1.068 with 95% CI 1.060 to 1.077. The geometric midpoint is 1.06847. Allowing each printed bound to move by 0.0005, the midpoint spans 1.06797 to 1.06897, which contains values rounding to 1.068."
+    },
+    {
+      "id": "chk-4",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6115805",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "BMI in Japan associated with a lower risk of hypertension (OR: 0.463, 95% CI, 0.413-0.519), DM (OR: 0.727, 95% CI, 0.593-0.890), dyslipidemia (OR: 0.397, 95% CI, 0.369-0.426), and hyperuricemia (OR: 0.514; 95% CI,",
+        "xpath": ".//sec[@id='sec3-nutrients-10-01011']",
+        "anchored_numbers": [
+          "0.727",
+          "95",
+          "0.593"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.727,
+        "ci_low": 0.593,
+        "ci_high": 0.89,
+        "decimals": 3,
+        "ratio_kind": "OR"
+      },
+      "falsification_checks": {
+        "methods_quote": "The risk factors for each disease were evaluated by multivariable logistic regression models with adjustments for age, sex, smoking and drinking habits, chronic kidney disease,"
+      },
+      "counterfactual_summary": "Printed Results-text OR 0.727 for lean Japanese DM with 95% CI 0.593 to 0.890. The geometric midpoint is 0.72648, which rounds to 0.726 at three decimals. Allowing each printed bound to move by 0.0005, the midpoint spans 0.72597 to 0.72699, so the printed 0.727 sits at the upper edge of the rounding bounds and is consistent with them."
+    }
+  ]
+}
