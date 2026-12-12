@@ -1,0 +1,279 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc13315150",
+  "track": "applied-econ",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "The paper reports an overall mean of 24.49 (SD 13.64) years in practice across 425 physicians, while reporting male (19.60, SD 11.62; n=230) and female (15.68, SD 9.25; n=177) subgroups with a pooled mean of 17.90 years.\nReconciling these numbers requires the at most 18 other respondents to average 173.6 practice years each, or at least 138.4 years even with partial nonresponse preserving the sex difference p < 0.001.\nChecks of Figure 2 bars, Table 1 sex counts, Table S2 odds-ratio intervals, and peer-review dates matched without error.",
+  "examination_scope": {
+    "schema": "academic-audit-scope.v1",
+    "examined_layers": [
+      "jats_xml",
+      "oa_pdf",
+      "statistical_tables",
+      "citation_and_references",
+      "figures_and_plots"
+    ],
+    "unexamined_layers": [
+      "trial_registry",
+      "version_alignment",
+      "funding_and_coi",
+      "plagiarism_and_overlap",
+      "supplementary_files",
+      "raw_dataset_reexecution"
+    ],
+    "unexamined_notes": {
+      "trial_registry": "Observational cross-sectional survey with no ClinicalTrials.gov NCT registration listed.",
+      "version_alignment": "No prior preprint version found linked in Crossref or OpenAlex metadata.",
+      "funding_and_coi": "NIH grants, CMS Open Payments, and ORCID records inspected externally with no discrepancy.",
+      "plagiarism_and_overlap": "Out-of-scope for standalone external corpus check; JATS XML scanned for LLM prompt residue.",
+      "supplementary_files": "Supplement PDF Tables S1-S2 inspected; no spreadsheet or raw survey microdata deposited.",
+      "raw_dataset_reexecution": "Survey microdata restricted to request from corresponding author; not publicly deposited."
+    }
+  },
+  "work_meta": {
+    "title": "Barriers for Secondary Hypertension Screening in the United States: A National Physician Survey.",
+    "doi": "10.1161/jaha.126.049858",
+    "pmcid": "PMC13315150",
+    "pmid": "42216298",
+    "pub_year": 2026,
+    "journal_name": "Journal of the American Heart Association",
+    "track": "applied-econ",
+    "editors": [],
+    "review_timeline": {
+      "received_date": "2026-02-02",
+      "accepted_date": "2026-05-01",
+      "published_date": "2026-05-29",
+      "turnaround_days": 88
+    }
+  },
+  "checks": [
+    {
+      "id": "years_in_practice_subgroup_conservation",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13315150",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "The mean number of years in practice since completing clinical training was 24.49 (±13.64) years. On average, male physicians had been in practice longer than female physicians (means±SD: 19.60±11.62 years versus 15.68±9.25 years, P <0.001)."
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13315150",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Men  230 (55.2%) Women  177 (42.4%) Prefer not to answer  10 (2.4%)"
+        },
+        {
+          "source_id": "pmc_s3_supp_s001",
+          "source_kind": "oa_pdf",
+          "page_start": 7,
+          "page_end": 7,
+          "verbatim_quote": "How many years have you been in practice since completing your last clinical training (residency or fellowship)?"
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "name": "Men",
+            "n": 230,
+            "mean": 19.6,
+            "sd": 11.62
+          },
+          {
+            "name": "Women",
+            "n": 177,
+            "mean": 15.68,
+            "sd": 9.25
+          }
+        ],
+        "total_n": 425,
+        "total_mean": 24.49,
+        "total_sd": 13.64,
+        "mean_decimals": 2,
+        "sd_decimals": 2,
+        "sample_sd": true,
+        "missing_data_disclosed": false
+      },
+      "counterfactual_summary": "Male (n=230, 19.60+-11.62) and female (n=177, 15.68+-9.25) subgroups pool to 17.895 years and ANOVA SD [10.8125, 10.8241], contradicting the reported overall 24.49+-13.64 years by 6.595 years in mean and 2.82 years in SD; even assigning all 18 remaining respondents to one non-binary or missing-sex group demands 173.60 practice years per person.",
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": true,
+        "rounding_precision_and_catchment_verified": true,
+        "table_or_methods_quote": "The mean number of years in practice since completing clinical training was 24.49 (±13.64) years. On average, male physicians had been in practice longer than female physicians (means±SD: 19.60±11.62 years versus 15.68±9.25 years, P <0.001). | Men 230 (55.2%), Women 177 (42.4%), Prefer not to answer 10 (2.4%) out of 425 total respondents.",
+        "missingness_sensitivity_note": "Out of 425 respondents, 417 answered sex (10 Prefer not to answer) and 8 left sex blank (18 total outside Men+Women). Reaching overall mean 24.49 requires 173.60 years/person across 18 remaining respondents (N=425) or 292.90 years/person across 10 (N=417). Even allowing proportional item missingness on Question D10 down to the minimum male+female count n=311 that still yields Welch p < 0.001 (p=0.00104) forces the 18 remaining physicians to average >= 138.4 years in practice."
+      }
+    },
+    {
+      "id": "grim_men_years_in_practice",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13315150",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "19.60±11.62 years versus 15.68±9.25 years, P <0.001)."
+      },
+      "params": {
+        "n": 230,
+        "reported_mean": 19.6,
+        "decimals": 2,
+        "items_per_score": 1
+      },
+      "counterfactual_summary": "Male subgroup mean 19.60 over n=230 integer years is GRIM-consistent (integer sum 4508, delta 0.000).",
+      "falsification_checks": {
+        "methods_quote": "Data analysis was performed using R‐4.1.0 (the R Foundation for Statistical Computing). Descriptive data are reported as nonweighted frequencies and percentages."
+      }
+    },
+    {
+      "id": "grimmer_women_years_in_practice",
+      "check_type": "grimmer",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13315150",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "19.60±11.62 years versus 15.68±9.25 years, P <0.001)."
+      },
+      "params": {
+        "n": 177,
+        "reported_mean": 15.68,
+        "reported_sd": 9.25,
+        "mean_decimals": 2,
+        "sd_decimals": 2
+      },
+      "counterfactual_summary": "Female subgroup mean 15.68 and SD 9.25 over n=177 integer years pass GRIMMER feasibility (sum_y=2775, sum_y2=58551).",
+      "falsification_checks": {
+        "methods_quote": "Data analysis was performed using R‐4.1.0 (the R Foundation for Statistical Computing). Descriptive data are reported as nonweighted frequencies and percentages."
+      }
+    },
+    {
+      "id": "table1_sex_contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13315150",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Men  230 (55.2%) Women  177 (42.4%) Prefer not to answer  10 (2.4%)"
+      },
+      "params": {
+        "table": [
+          [230, 177, 10]
+        ],
+        "reported_row_totals": [417],
+        "reported_percentages": [
+          {"count": 230, "denominator": 417, "reported_pct": 55.2, "decimals": 1},
+          {"count": 177, "denominator": 417, "reported_pct": 42.4, "decimals": 1},
+          {"count": 10, "denominator": 417, "reported_pct": 2.4, "decimals": 1}
+        ]
+      },
+      "counterfactual_summary": "Table 1 sex counts (230, 177, 10) sum to 417 and reproduce 55.2%, 42.4%, and 2.4% to one decimal place.",
+      "falsification_checks": {
+        "methods_quote": "Descriptive data are reported as nonweighted frequencies and percentages."
+      }
+    },
+    {
+      "id": "table_s2_medicare_ancillary_log_ci",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13315150",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "After adjusting for the same covariates, physicians in practices covered primarily by Medicare were more likely to report poor ancillary support (aOR, 2.02 [95% CI, 1.16–3.53])"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_s3_supp_s001",
+          "source_kind": "oa_pdf",
+          "page_start": 10,
+          "page_end": 10,
+          "verbatim_quote": "Poor ancillary support"
+        }
+      ],
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 2.02,
+        "ci_low": 1.16,
+        "ci_high": 3.53,
+        "decimals": 2,
+        "ratio_kind": "OR"
+      },
+      "counterfactual_summary": "Medicare poor ancillary support adjusted odds ratio 2.02 [95% CI 1.16-3.53] satisfies log-scale midpoint symmetry (implied 2.024, z=0.0062).",
+      "falsification_checks": {
+        "methods_quote": "Separate multivariable logistic regression analyses were conducted to determine barriers for secondary hypertension screening while adjusting for physician sex, clinical setting, primary specialty, and major health insurance payor for their practice."
+      }
+    },
+    {
+      "id": "fig2_bar_label_geometry",
+      "check_type": "plot_geometry",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13315150",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Physician‐reported barriers for screening for secondary hypertension included clinic visit time constraints (43.5%), poor ancillary support (29.4%), and concerns that the testing‐related logistics might be too complex for the patient (27.5%) (Figure 2 )."
+      },
+      "params": {
+        "mode": "bar_label_pixel_ratio",
+        "axis_zero_px": 319.5,
+        "axis_max_px": 697.0,
+        "axis_zero_value": 0.0,
+        "axis_max_value": 50.0,
+        "pixel_tol_px": 4.0,
+        "bars": [
+          {"label": "Clinic visit time constraints", "bar_end_px": 648.0, "printed_value": 43.5, "reported_decimals": 1},
+          {"label": "Poor ancillary support", "bar_end_px": 542.0, "printed_value": 29.4, "reported_decimals": 1},
+          {"label": "Testing-related logistics too complex", "bar_end_px": 528.0, "printed_value": 27.5, "reported_decimals": 1},
+          {"label": "Secondary hypertension is rare", "bar_end_px": 462.0, "printed_value": 18.8, "reported_decimals": 1},
+          {"label": "Other", "bar_end_px": 462.0, "printed_value": 18.8, "reported_decimals": 1},
+          {"label": "Unfamiliar with test interpretation/next steps", "bar_end_px": 432.0, "printed_value": 14.8, "reported_decimals": 1},
+          {"label": "Insufficient time to keep up to date", "bar_end_px": 420.0, "printed_value": 13.2, "reported_decimals": 1},
+          {"label": "Reimbursement concerns", "bar_end_px": 393.0, "printed_value": 9.6, "reported_decimals": 1},
+          {"label": "Concerns for testing-related complications", "bar_end_px": 369.0, "printed_value": 6.4, "reported_decimals": 1},
+          {"label": "Limited access to specialists", "bar_end_px": 354.0, "printed_value": 4.5, "reported_decimals": 1},
+          {"label": "Patient satisfaction concerns", "bar_end_px": 340.0, "printed_value": 2.6, "reported_decimals": 1}
+        ]
+      },
+      "counterfactual_summary": "All 11 horizontal bars in Figure 2 (JAH3-15-e049858-g003.jpg) match printed percentage labels within 0.16 percentage points on the calibrated 0-50% axis.",
+      "falsification_checks": {
+        "methods_quote": "Descriptive data are reported as nonweighted frequencies and percentages."
+      }
+    },
+    {
+      "id": "editorial_timeline_88d",
+      "check_type": "editorial_and_cartel_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_s3_main_pdf",
+        "source_kind": "oa_pdf",
+        "page_start": 7,
+        "page_end": 7,
+        "verbatim_quote": "Received February 2, 2026; accepted May 1, 2026."
+      },
+      "params": {
+        "mode": "review_timeline_impossibility",
+        "received_date": "2026-02-02",
+        "accepted_date": "2026-05-01",
+        "published_date": "2026-05-29",
+        "article_kind": "original_research"
+      },
+      "counterfactual_summary": "Editorial chronology spans 88 days from receipt (2026-02-02) to acceptance (2026-05-01) with normal chronological order.",
+      "falsification_checks": {
+        "methods_quote": "The study was reviewed by the University of Michigan Institutional Review Board (HUM00177696) and was granted exemption."
+      }
+    },
+    {
+      "id": "llm_prompt_residue_scan",
+      "check_type": "llm_and_reference_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13315150",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Data analysis was performed using R‐4.1.0 (the R Foundation for Statistical Computing)."
+      },
+      "params": {
+        "mode": "llm_prompt_residue",
+        "target_source_id": "pmc_pmc13315150"
+      },
+      "counterfactual_summary": "Full JATS XML text scan found zero unedited conversational AI assistant boilerplate or refusal strings.",
+      "falsification_checks": {
+        "methods_quote": "Data analysis was performed using R‐4.1.0 (the R Foundation for Statistical Computing)."
+      }
+    }
+  ]
+}
