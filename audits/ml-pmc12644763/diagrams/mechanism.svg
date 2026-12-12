@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760">
+  <rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+  <rect x="24" y="20" width="1072" height="64" rx="8" fill="#0f172a"/>
+  <text x="44" y="47" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#f8fafc">PMC12644763 Forensic Pipeline Audit (Pre-Split Duplication Leakage vs Declared Methods)</text>
+  <text x="44" y="69" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#cbd5e1">DOI: 10.1038/s41467-025-65365-z | Repo: zhuli19031218/SepsisFormer | Method: Weighted 5-NN Sandbox &amp; Commit Split Audit</text>
+
+  <!-- Panel A: Stated vs Executed Split Pipeline -->
+  <rect x="24" y="102" width="1072" height="252" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="42" y="130" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#0f172a">A. Declared Methods Split Order vs Executed GitHub Code (dataloader.py &amp; train.py)</text>
+
+  <!-- Row 1: Declared Methods (Leak-Free) -->
+  <text x="42" y="168" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#065f46">Declared Methods (Clean):</text>
+  <rect x="220" y="148" width="210" height="38" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="325" y="171" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#064e3b">1. Unique Subjects (N=4,191 / 7,791)</text>
+  <line x1="430" y1="167" x2="462" y2="167" stroke="#059669" stroke-width="2"/>
+  <polygon points="460,162 470,167 460,172" fill="#059669"/>
+  <rect x="470" y="148" width="200" height="38" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="570" y="171" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#064e3b">2. Partition 70% Train / 30% Test</text>
+  <line x1="670" y1="167" x2="702" y2="167" stroke="#059669" stroke-width="2"/>
+  <polygon points="700,162 710,167 700,172" fill="#059669"/>
+  <rect x="710" y="148" width="205" height="38" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="812" y="171" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#064e3b">3. Oversample Train Only</text>
+  <line x1="915" y1="167" x2="942" y2="167" stroke="#059669" stroke-width="2"/>
+  <polygon points="940,162 950,167 940,172" fill="#059669"/>
+  <rect x="950" y="148" width="128" height="38" rx="6" fill="#0f766e"/>
+  <text x="1014" y="171" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff">0% Leak | AUC 0.62</text>
+
+  <!-- Row 2: Executed Repo (Leaked) -->
+  <text x="42" y="232" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#991b1b">Executed Code (Leaked):</text>
+  <rect x="220" y="212" width="210" height="38" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="325" y="230" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#7f1d1d">1. Clone Mortality 3x-4x FIRST</text>
+  <text x="325" y="244" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#991b1b">(mimic4_smote 6,465; c1 12,537)</text>
+  <line x1="430" y1="231" x2="462" y2="231" stroke="#dc2626" stroke-width="2"/>
+  <polygon points="460,226 470,231 460,236" fill="#dc2626"/>
+  <rect x="470" y="212" width="200" height="38" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="570" y="230" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#7f1d1d">2. Shuffle &amp; Split 70 / 30</text>
+  <text x="570" y="244" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#991b1b">(seed=256 in dataloader.py)</text>
+  <line x1="670" y1="231" x2="702" y2="231" stroke="#dc2626" stroke-width="2"/>
+  <polygon points="700,226 710,231 700,236" fill="#dc2626"/>
+  <rect x="710" y="212" width="205" height="38" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="812" y="230" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#7f1d1d">3. Pick Best Test AUC Epoch</text>
+  <text x="812" y="244" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#991b1b">(train.py saves best_auc on test)</text>
+  <line x1="915" y1="231" x2="942" y2="231" stroke="#dc2626" stroke-width="2"/>
+  <polygon points="940,226 950,231 940,236" fill="#dc2626"/>
+  <rect x="950" y="212" width="128" height="38" rx="6" fill="#b91c1c"/>
+  <text x="1014" y="229" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#ffffff">93-97% Pos Leak</text>
+  <text x="1014" y="243" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#fee2e2">AUC Inflated 0.93</text>
+
+  <rect x="42" y="272" width="1036" height="64" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1"/>
+  <text x="58" y="294" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#92400e">Direct Bit-for-Bit Proof Inside Committed result_0426 Run Files:</text>
+  <text x="58" y="313" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#78350f">Both original_pre_pyh_train_features.csv and original_pre_pyh_test_features.csv match np.random.seed(256).permutation() row-for-row.</text>
+  <text x="58" y="328" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#78350f">Cohort 2 (MIMIC-IV) shares 957 / 1,032 (92.7%) positive test cases verbatim in train; Cohort 1 (MIMIC-III+eICU) shares 1,841 / 1,889 (97.5%).</text>
+
+  <!-- Panel B: AUC Collapse Comparison -->
+  <rect x="24" y="372" width="536" height="356" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="42" y="400" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#0f172a">B. Sandboxed ROC AUC Collapse Under Clean Splitting</text>
+
+  <!-- Axis 0.4 to 1.0 mapped to x=150..520 (width 370 px -> 616.67 px/unit) -->
+  <line x1="150" y1="620" x2="520" y2="620" stroke="#94a3b8" stroke-width="1"/>
+  <text x="150" y="636" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#475569">0.40</text>
+  <text x="273" y="636" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#475569">0.60</text>
+  <text x="397" y="636" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#475569">0.80</text>
+  <text x="520" y="636" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#475569">1.00</text>
+  <line x1="273" y1="422" x2="273" y2="620" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="397" y1="422" x2="397" y2="620" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- Group 1: Cohort 2 MIMIC-IV 36f -->
+  <text x="42" y="438" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Cohort 2 (MIMIC-IV, 36 markers)</text>
+  <rect x="150" y="446" width="327" height="20" fill="#dc2626"/>
+  <text x="484" y="460" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#b91c1c">0.9332 (Leaked)</text>
+  <rect x="150" y="470" width="137" height="20" fill="#0f766e"/>
+  <text x="294" y="484" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">0.6229 (Clean, -0.310)</text>
+  <text x="42" y="504" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#475569">Paper abstract target: 0.9301 | Clean L2-Logistic baseline: 0.7574</text>
+
+  <!-- Group 2: Cohort 1 MIMIC-III+eICU 8f -->
+  <text x="42" y="534" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Cohort 1 (MIMIC-III+eICU, 8 markers)</text>
+  <rect x="150" y="542" width="326" height="20" fill="#dc2626"/>
+  <text x="483" y="556" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#b91c1c">0.9285 (Leaked)</text>
+  <rect x="150" y="566" width="99" height="20" fill="#0f766e"/>
+  <text x="256" y="580" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">0.5613 (Clean, -0.367)</text>
+  <text x="42" y="600" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#475569">Only 48 / 1,889 test deaths unseen in train | Clean L2-Logistic: 0.6315</text>
+
+  <rect x="42" y="654" width="498" height="56" rx="6" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="54" y="674" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Additional Pre-Split Artifacts Found in Repo:</text>
+  <text x="54" y="692" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#334155">mimic3_smote_36 (132/581 test dups), local-smote (13/101), SMART ChiMerge fit on full dt_s.</text>
+
+  <!-- Panel C: Clean Controls & Scope -->
+  <rect x="576" y="372" width="520" height="356" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="594" y="400" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#0f172a">C. Verified Clean Controls &amp; Editorial Observations</text>
+
+  <rect x="594" y="418" width="484" height="122" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="610" y="438" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#065f46">Five Clean Controls Pass (REPRODUCED_CLEAN)</text>
+  <text x="610" y="456" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#064e3b">1. Prospective risk groups (Fig. 4e): 5+12+13+10 = 40 (12.5%, 30%, 32.5%, 25%).</text>
+  <text x="610" y="472" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#064e3b">2. Prospective CIS1 vs CIS2 mortality (Fig. 4g): 9/27 (33.3%) vs 7/13 (53.8%).</text>
+  <text x="610" y="488" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#064e3b">3. Cohort 2 heparin split (Par21): 946 + 3,245 = 4,191 patients.</text>
+  <text x="610" y="504" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#064e3b">4. Moderate heparin Cox estimate (Par22): HR 0.60, 95% CI [0.48, 0.75].</text>
+  <text x="610" y="520" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#064e3b">5. NSFC and provincial public grants match zero-COI declaration cleanly.</text>
+
+  <rect x="594" y="552" width="484" height="158" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="610" y="574" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#0f172a">Cross-Audit &amp; Secondary Notes</text>
+  <text x="610" y="593" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#334155">- Prior Nature Communications finding prec-pmc6555800 also triggered</text>
+  <text x="610" y="608" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#334155">  PREPROCESSING_DATA_LEAKAGE from duplicated observations across comparisons.</text>
+  <text x="610" y="627" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#334155">- Cohort 1 size prints as 7,789 in paper vs 7,791 rows in mimic3_eICU_8.csv and 7,793</text>
+  <text x="610" y="642" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#334155">  in SourceData_Figure2e.xlsx; Par22 calls Danger HR 0.33 [0.10, 1.07] (p=0.07)</text>
+  <text x="610" y="657" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#334155">  statistically significant despite p &gt; 0.05 and CI crossing 1.0.</text>
+  <text x="610" y="676" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#334155">- Cohort 2 and Cohort 3 were fine-tuned on 70% of pre-duplicated CSVs, so reported AUCs</text>
+  <text x="610" y="691" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#334155">  do not reflect unobserved external validation performance.</text>
+
+  <text x="560" y="747" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748b">Audit ID: ml-pmc12644763 | Overall Verdict: FINDING_CONFIRMED (2 PREPROCESSING_DATA_LEAKAGE checks, 5 clean controls) | Pure SVG 1.1</text>
+</svg>
