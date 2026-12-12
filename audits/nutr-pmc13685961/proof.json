@@ -1,0 +1,157 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc13685961",
+  "track": "nutrition-epi",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "The chi-square tests, regression coefficients, and one hazard ratio in this Lp(a) study in South Asian groups were recomputed from the printed counts and estimates, and they reproduce within rounding. The UK Biobank row for Lp(a) of 125 nmol/L or more does not match the full group sizes, but all its percentages reproduce if about 80 percent of each group had a measured Lp(a), so it was noted and not counted.",
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13685961",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(7.3) 0.669 55.1 (8.7) 56.7 (8.5) 52.3 (8.2) 50.2 (8.7) 49.1 (7.0) 55.4 (8.4) <0.001 Female 1,040 (50.2) 452 (47.1) 280 (53.4) 303 (53.0) 5 (27.8) 0.011 3,121 (45.6) 2052 (49.4) 587 (39.3) 80 (30.9)",
+        "xpath": ".//table-wrap[@id='tbl1']"
+      },
+      "params": {
+        "table": [
+          [
+            452,
+            507
+          ],
+          [
+            280,
+            244
+          ],
+          [
+            303,
+            269
+          ],
+          [
+            5,
+            13
+          ]
+        ],
+        "reported_row_totals": [
+          959,
+          524,
+          572,
+          18
+        ],
+        "reported_p": 0.011,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05,
+        "stated_subject_n": 2073
+      },
+      "falsification_checks": {
+        "methods_quote": "Statistical analysis Baseline characteristics were reported by country of origin in MASALA and UKB. Categorical variables were compared by chi-square tests, and continuous variables were compared using ANOVA or Kruskal-Wallis tests, as appropriate."
+      },
+      "counterfactual_summary": "Printed female counts by country (MASALA, n = 2,073) give an uncorrected chi-square of 11.18 on 3 df, p = 0.0108, which rounds to the printed 0.011. Derived from printed counts only."
+    },
+    {
+      "id": "chk-2",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13685961",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(41.8%) reported a family history of MI, whereas among 443 participants with an Lp(a) >50 mg/dL, 193 (43.6%) reported a family history of MI ( P = 0.51). No significant association was found between Lp(a) level and family history",
+        "xpath": ".//sec[@id='sec2']"
+      },
+      "params": {
+        "table": [
+          [
+            737,
+            1025
+          ],
+          [
+            193,
+            250
+          ]
+        ],
+        "reported_p": 0.51,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "alpha": 0.05,
+        "stated_subject_n": 2208
+      },
+      "falsification_checks": {
+        "methods_quote": "Statistical analysis Baseline characteristics were reported by country of origin in MASALA and UKB. Categorical variables were compared by chi-square tests, and continuous variables were compared using ANOVA or Kruskal-Wallis tests, as appropriate."
+      },
+      "counterfactual_summary": "Using 443 participants with Lp(a) above 50 mg/dL (as printed in the family-history paragraph) gives chi-square 0.439, p = 0.508, which rounds to the printed 0.51. Using 444 instead gives p = 0.531, so the printed p matches the 443 figure only."
+    },
+    {
+      "id": "chk-3",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13685961",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.001 0.005 -0.01, 0.01 0.82 FFQ energy adjusted poly fat (g) 1,112 0.01 0.01 -0.01, 0.02 0.50 Vegetarian diet (yes/no) 877 0.10 0.05 0.002, 0.20 0.045 Dietary Quality AHEI-2010 Component Score 877 -0.0004 0.004",
+        "xpath": ".//table-wrap[@id='tbl2']"
+      },
+      "params": {
+        "beta": 0.1,
+        "se": 0.05,
+        "ci_low": 0.002,
+        "ci_high": 0.2,
+        "reported_p": 0.045,
+        "sample_n": 877,
+        "ci_level": 0.95
+      },
+      "falsification_checks": {
+        "methods_quote": "evaluating Lp(a) levels among nonstatin users with additional stratification by sex. In MASALA, linear regression models evaluated the association between nongenetic factors and log-transformed Lp(a) levels. Furthermore, the association"
+      },
+      "counterfactual_summary": "Printed beta 0.10 and SE 0.05 give a 95 percent interval of 0.002 to 0.198 and two-sided p of 0.0455, both consistent with the printed interval and p after rounding. Derived."
+    },
+    {
+      "id": "chk-4",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13685961",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "-0.00001, 0.000003 0.27 Exercise (MET min/wk) 2,196 0.00001 0.00001 -0.00002, 0.00003 0.72 Years in the United States 2,115 -0.04 0.02 -0.07, -0.006 0.020 Multivariable models were adjusted for age, gender, hypertension,",
+        "xpath": ".//table-wrap[@id='tbl2']"
+      },
+      "params": {
+        "beta": -0.04,
+        "se": 0.02,
+        "ci_low": -0.07,
+        "ci_high": -0.006,
+        "reported_p": 0.02,
+        "sample_n": 2115,
+        "ci_level": 0.95
+      },
+      "falsification_checks": {
+        "methods_quote": "evaluating Lp(a) levels among nonstatin users with additional stratification by sex. In MASALA, linear regression models evaluated the association between nongenetic factors and log-transformed Lp(a) levels. Furthermore, the association"
+      },
+      "counterfactual_summary": "Taking the printed rounded beta and SE (-0.04, 0.02) directly gives a 95 percent interval of about -0.079 to -0.001, which does not match the printed interval. A grid search over unrounded values finds pairs that reproduce the printed interval and round to the printed beta and SE: beta between -0.0407 and -0.0353 with SE between 0.0150 and 0.0177. The printed row is therefore consistent within rounding bounds. Derived."
+    },
+    {
+      "id": "chk-5",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13685961",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "with a South Asian country of origin, higher Lp(a) was associated with increased risk of MI (HR per SD: 1.14; 95% CI: 0.99-1.31), CVD (HR per SD: 1.20; 95% CI: 0.93-1.53), and composite ASCVD (HR per",
+        "xpath": ".//sec[@id='sec2']"
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.14,
+        "ci_low": 0.99,
+        "ci_high": 1.31,
+        "decimals": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "(per standard deviation) and incident MI, ischemic stroke, CVD, and composite ASCVD events was evaluated using Cox proportional hazards models. For this analysis, participants with a prior history of ASCVD were excluded. Analyses were"
+      },
+      "counterfactual_summary": "The geometric midpoint of the printed 95 percent interval is 1.139, which rounds to the printed hazard ratio 1.14. Implied log-scale standard error 0.071 gives a two-sided p of about 0.069, which is not printed in the paper. Derived from printed values; the figure image was not used."
+    }
+  ]
+}
