@@ -1,6 +1,6 @@
 # Academic audit catalog
 
-Verified audits: 519 (138 confirmed findings, 381 clean controls) | Open cohort works in queue: 39318
+Verified audits: 519 (138 confirmed findings, 381 clean controls) | Open cohort works in queue: 39328
 
 ## Published machine-verified audits
 
@@ -564,7 +564,7 @@ Verified audits: 519 (138 confirmed findings, 381 clean controls) | Open cohort 
 | 32 | `psyc-pmc4799853` | `psych-behavior` | 49.8 (14.8/6.2/28.8) | `PMC4799853` | finding:same_author(John E Morley->nutr-pmc8597989), cluster:team(1) | SARC-F: a symptom score to predict persons with sarcopenia at risk for poor functional out |
 | 33 | `nutr-pmc8071067` | `nutrition-epi` | 49.7 (9.8/8.4/31.5) | `PMC8071067` | finding:same_author(Shu Wen Ng->appl-pmc3639863), finding:same_author(Shu Wen Ng->appl-pmc5852833) | Changes in beverage purchases following the announcement and implementation of South Afric |
 | 34 | `psyc-pmc10917684` | `psych-behavior` | 49.7 (20.3/3.3/26.0) | `PMC10917684` | finding:same_author(Li-Huei Tsai->clin-pmc9714926), finding:same_institution(Massachusetts Institute ->clin-pmc9714926) | Multisensory gamma stimulation promotes glymphatic clearance of amyloid. |
-| 35 | `psyc-pmc8933171` | `psych-behavior` | 49.5 (12.8/6.4/30.3) | `PMC8933171` | finding:same_author(Hui Li->psyc-pmc10376566), finding:same_institution(Zhejiang University->ml-pmc13012505) | How does working from home affect developer productivity? — A case study of Baidu during t |
+| 35 | `psyc-pmc8933171` | `psych-behavior` | 49.5 (12.8/6.4/30.2) | `PMC8933171` | finding:same_author(Hui Li->psyc-pmc10376566), finding:same_institution(Zhejiang University->ml-pmc13012505) | How does working from home affect developer productivity? — A case study of Baidu during t |
 | 36 | `psyc-pmc524249` | `psych-behavior` | 49.4 (11.2/11.2/27.0) | `PMC524249` | finding:same_journal(PLoS Biology->clin-pmc4699702), finding:same_journal(PLoS Biology->psyc-pmc5333800) | Representation of Attended Versus Remembered Locations in Prefrontal Cortex |
 | 37 | `alzh-pmc4477963` | `alzheimers-neuro` | 49.3 (22.1/8.1/19.1) | `PMC4477963` | finding:same_institution(Washington University in->appl-pmc5940825), finding:same_institution(Washington University in->psyc-pmc12960516) | TREM2 Lipid Sensing Sustains the Microglial Response in an Alzheimer’s Disease Model |
 | 38 | `psyc-pmc6160326` | `psych-behavior` | 49.3 (13.1/4.7/31.5) | `PMC6160326` | finding:same_team(William Menegas & Naoshi->psyc-pmc5271609), finding:same_author(William Menegas->psyc-pmc5271609) | Dopamine neurons projecting to the posterior striatum reinforce avoidance of threatening s |
