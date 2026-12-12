@@ -1,0 +1,313 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc11108784",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "Four deterministic checks were run on the printed tables of this cardiac MRI screening paper: two recomputed frequency-weighted F1 averages from the per-class values in Table 2 and two cohort-by-sex count tables from Table 1. All four agree with the printed totals within their rounding bounds. The checks do not test the diagnostic accuracy, AUC values, or confidence intervals reported in the paper.",
+  "work_meta": {
+    "title": "Screening and diagnosis of cardiovascular disease using artificial intelligence-enabled cardiac magnetic resonance imaging.",
+    "doi": "10.1038/s41591-024-02971-2",
+    "pmcid": "PMC11108784",
+    "openalex_id": "",
+    "pub_year": 2024,
+    "journal_name": "Nature medicine",
+    "journal_issn": "1078-8956",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Yan-Ran Joyce Wang",
+        "orcid": "0000-0002-1369-3892",
+        "position": "first"
+      },
+      {
+        "name": "Kai Yang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Yi Wen",
+        "orcid": "0000-0002-0829-1995",
+        "position": "middle"
+      },
+      {
+        "name": "Pengcheng Wang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Shihua Zhao",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "University of Southern California",
+        "ror": null
+      },
+      {
+        "name": "Duke University",
+        "ror": null
+      },
+      {
+        "name": "Stony Brook University",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-table2-ai-frequency-weighted-f1",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11108784",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.814 0.983 10 PAH 30 0.983 0.061 0.929 0.931 11 Ebstein’s anomaly 20 0.950 0.519 0.842 0.974 Frequency-weighted F 1 0.931 0.734 0.872 0.927 Accuracy 0.932 0.746 0.868 0.928 Time cost (in total) 1.94 min",
+        "xpath": ".//table-wrap[@id='Tab2']"
+      },
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "HCM",
+            "n": 100,
+            "mean": 0.971
+          },
+          {
+            "label": "DCM",
+            "n": 100,
+            "mean": 0.914
+          },
+          {
+            "label": "CAD",
+            "n": 80,
+            "mean": 0.962
+          },
+          {
+            "label": "LVNC",
+            "n": 30,
+            "mean": 0.877
+          },
+          {
+            "label": "RCM",
+            "n": 30,
+            "mean": 0.933
+          },
+          {
+            "label": "CAM",
+            "n": 30,
+            "mean": 0.947
+          },
+          {
+            "label": "HHD",
+            "n": 30,
+            "mean": 0.833
+          },
+          {
+            "label": "Myocarditis",
+            "n": 20,
+            "mean": 0.857
+          },
+          {
+            "label": "ARVC",
+            "n": 30,
+            "mean": 0.897
+          },
+          {
+            "label": "PAH",
+            "n": 30,
+            "mean": 0.983
+          },
+          {
+            "label": "Ebstein's anomaly",
+            "n": 20,
+            "mean": 0.95
+          }
+        ],
+        "total_n": 500,
+        "total_mean": 0.931,
+        "mean_decimals": 3,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "settings of class imbalance. For an aggregate measure of model performance, we computed the class frequency-weighted mean for the F 1 score and the AUC 73 . The cutoff value was set to 0.5 for screening; the CVD"
+      },
+      "counterfactual_summary": "No counterfactual is needed for a clean result. The eleven printed AI-model per-class F1 values, weighted by the printed class sizes (total 500), give a weighted mean of 0.93140 (derived), inside the printed 0.931 interval of [0.9305, 0.9315). Each printed per-class value carries at most 0.0005 rounding error, so the weighted mean can move by at most 0.0005 in either direction, giving a range of 0.93090 to 0.93190 (derived bound). That range overlaps the printed value."
+    },
+    {
+      "id": "chk-table2-physician-gt10-frequency-weighted-f1",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11108784",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.814 0.983 10 PAH 30 0.983 0.061 0.929 0.931 11 Ebstein’s anomaly 20 0.950 0.519 0.842 0.974 Frequency-weighted F 1 0.931 0.734 0.872 0.927 Accuracy 0.932 0.746 0.868 0.928 Time cost (in total) 1.94 min",
+        "xpath": ".//table-wrap[@id='Tab2']"
+      },
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "HCM",
+            "n": 100,
+            "mean": 0.962
+          },
+          {
+            "label": "DCM",
+            "n": 100,
+            "mean": 0.94
+          },
+          {
+            "label": "CAD",
+            "n": 80,
+            "mean": 0.969
+          },
+          {
+            "label": "LVNC",
+            "n": 30,
+            "mean": 0.885
+          },
+          {
+            "label": "RCM",
+            "n": 30,
+            "mean": 0.8
+          },
+          {
+            "label": "CAM",
+            "n": 30,
+            "mean": 0.931
+          },
+          {
+            "label": "HHD",
+            "n": 30,
+            "mean": 0.896
+          },
+          {
+            "label": "Myocarditis",
+            "n": 20,
+            "mean": 0.683
+          },
+          {
+            "label": "ARVC",
+            "n": 30,
+            "mean": 0.983
+          },
+          {
+            "label": "PAH",
+            "n": 30,
+            "mean": 0.931
+          },
+          {
+            "label": "Ebstein's anomaly",
+            "n": 20,
+            "mean": 0.974
+          }
+        ],
+        "total_n": 500,
+        "total_mean": 0.927,
+        "mean_decimals": 3,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "settings of class imbalance. For an aggregate measure of model performance, we computed the class frequency-weighted mean for the F 1 score and the AUC 73 . The cutoff value was set to 0.5 for screening; the CVD"
+      },
+      "counterfactual_summary": "No counterfactual is needed for a clean result. The eleven printed physician (more than 10 years) per-class F1 values, weighted by the printed class sizes (total 500), give a weighted mean of 0.92728 (derived), inside the printed 0.927 interval of [0.9265, 0.9275). With per-value rounding at most 0.0005, the possible range is 0.92678 to 0.92778 (derived bound), which overlaps the printed value."
+    },
+    {
+      "id": "chk-table1-primary-sex-by-cohort-counts",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11108784",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "cohort 1,250 700 (56%) 550 (44%) 37 ± 14 (10-78) 403 230 (57%) 173 (43%) 41 ± 16 (6-79) 1,653 CVD cohort 6,650 4,680 (70%) 1,970 (30%) 47 ± 15 (2-86) 1,416 998 (71%) 418 (29%) 48 ± 16 (1-88) 8,066 1 HCM",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "6",
+          "650"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            700,
+            550
+          ],
+          [
+            4680,
+            1970
+          ]
+        ],
+        "reported_row_totals": [
+          1250,
+          6650
+        ],
+        "reported_col_totals": [
+          5380,
+          2520
+        ],
+        "stated_subject_n": 7900
+      },
+      "falsification_checks": {
+        "methods_quote": "study design We curated a nationwide, large representative CMR dataset of 9,719 individuals (6,608 male and 3,111 female) from eight medical centers across China. The dataset was divided into the"
+      },
+      "counterfactual_summary": "No counterfactual is needed for a clean result. The primary-dataset cohort-by-sex counts sum to 1,250 normal and 6,650 CVD subjects, to 5,380 male and 2,520 female subjects, and to 7,900 overall (all derived, exact integers). The printed row and column totals match these sums with zero difference."
+    },
+    {
+      "id": "chk-table1-external-sex-by-cohort-counts",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11108784",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "cohort 1,250 700 (56%) 550 (44%) 37 ± 14 (10-78) 403 230 (57%) 173 (43%) 41 ± 16 (6-79) 1,653 CVD cohort 6,650 4,680 (70%) 1,970 (30%) 47 ± 15 (2-86) 1,416 998 (71%) 418 (29%) 48 ± 16 (1-88) 8,066 1 HCM",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "6",
+          "650"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            230,
+            173
+          ],
+          [
+            998,
+            418
+          ]
+        ],
+        "reported_row_totals": [
+          403,
+          1416
+        ],
+        "reported_col_totals": [
+          1228,
+          591
+        ],
+        "stated_subject_n": 1819
+      },
+      "falsification_checks": {
+        "methods_quote": "study design We curated a nationwide, large representative CMR dataset of 9,719 individuals (6,608 male and 3,111 female) from eight medical centers across China. The dataset was divided into the"
+      },
+      "counterfactual_summary": "No counterfactual is needed for a clean result. The external-dataset counts sum to 403 normal and 1,416 CVD subjects, to 1,228 male and 591 female subjects, and to 1,819 overall (all derived, exact integers), matching the printed totals with zero difference. The printed percentage label 71% for the 998 male CVD subjects is not counted here; 998 divided by 1,416 is 70.48 percent (derived), which rounds to 70 percent."
+    }
+  ]
+}
