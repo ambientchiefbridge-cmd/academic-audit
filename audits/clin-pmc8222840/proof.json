@@ -1,0 +1,302 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc8222840",
+  "track": "clinical-trials",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "The audit checked printed percentages, test statistics and a regression interval in this pilot randomized trial of an HIV and alcohol intervention in South Africa. Five counted checks, covering three baseline percentage rows, the ART adherence interaction interval and the abstract subgroup F-test, agree with the printed values within rounding. Two minor items are noted and not counted: a six-month urine-test percentage that fits 24 tested participants rather than the arm size of 27, and one non-significant F-test p-value that differs by 0.011.",
+  "work_meta": {
+    "title": "Project Khanya: results from a pilot randomized type 1 hybrid effectiveness-implementation trial of a peer-delivered behavioural intervention for ART adherence and substance use in HIV care in South Africa.",
+    "doi": "10.1002/jia2.25720",
+    "pmcid": "PMC8222840",
+    "openalex_id": "",
+    "pub_year": 2021,
+    "journal_name": "Journal of the International AIDS Society",
+    "journal_issn": "1758-2652",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT03529409"
+    ],
+    "authors": [
+      {
+        "name": "Jessica F Magidson",
+        "orcid": "0000-0002-3513-3255",
+        "position": "first"
+      },
+      {
+        "name": "John A Joska",
+        "orcid": "0000-0003-4260-1181",
+        "position": "middle"
+      },
+      {
+        "name": "Jennifer M Belus",
+        "orcid": "0000-0003-4091-4889",
+        "position": "middle"
+      },
+      {
+        "name": "Lena S Andersen",
+        "orcid": "0000-0002-9643-4502",
+        "position": "middle"
+      },
+      {
+        "name": "Steven A Safren",
+        "orcid": "0000-0002-0121-0806",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Maryland",
+        "ror": null
+      },
+      {
+        "name": "University of Miami",
+        "ror": null
+      },
+      {
+        "name": "Massachusetts General Hospital/Harvard Medical School",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Institute of Mental Health",
+      "National Institute on Drug Abuse",
+      "NIMH NIH HHS",
+      "NIDA NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-t3-art-adherence-interaction-ci",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8222840",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "intended by the peer). There was a significant treatment‐by‐time interaction for ART adherence (estimate = -0.287 [95% CI = -0.507, -0.066]), revealing a 6.4 percentage point increase in ART adherence in Khanya , and a 22.3 percentage",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "0.287",
+          "95",
+          "0.507",
+          "0.066"
+        ]
+      },
+      "params": {
+        "beta": -0.287,
+        "se": 0.11,
+        "t_stat": -2.61,
+        "ci_low": -0.507,
+        "ci_high": -0.066,
+        "reported_p": 0.01,
+        "df_resid": 300
+      },
+      "falsification_checks": {
+        "methods_quote": "data were treated as missing at random. All analyses were run using SAS version 9.4 [ 52 ]. Presented models were adjusted for baseline age and gender, determined a priori [ 30 ], and observed baseline differences in theoretically relevant factors"
+      },
+      "counterfactual_summary": "The printed interaction estimate -0.287 with SE 0.110 gives t = -2.61, which matches the printed t (derived from the printed values). The printed CI midpoint is -0.2865 (derived), consistent with the estimate. The kernel with df 300 expects the CI to be -0.5035 to -0.0705 (derived), within the 0.03 tolerance of the printed -0.507 and -0.066. The printed half-width of 0.2205 implies a t multiplier of about 2.00 (derived), which is consistent with about 60 residual degrees of freedom. The article does not print the residual degrees of freedom for this model, so that value is an inference. Two-sided p at 60 degrees of freedom is 0.0114 (derived), consistent with the printed 0.01."
+    },
+    {
+      "id": "chk-abstract-subgroup-f-p",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8222840",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "was a greater reduction in alcohol use quantity in Khanya compared to ETAU over six months ( F (2,31) = 3.28, p = 0.05). Conclusions Results of this pilot trial provide initial evidence of the feasibility and",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "2",
+          "31",
+          "3.28",
+          "0.05"
+        ]
+      },
+      "params": {
+        "test_type": "f",
+        "stat": 3.28,
+        "reported_p": 0.05,
+        "p_operator": "=",
+        "df1": 2,
+        "df2": 31,
+        "tails": 2,
+        "alpha": 0.05,
+        "p_decimals": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "data were treated as missing at random. All analyses were run using SAS version 9.4 [ 52 ]. Presented models were adjusted for baseline age and gender, determined a priori [ 30 ], and observed baseline differences in theoretically relevant factors"
+      },
+      "counterfactual_summary": "The printed subgroup F(2, 31) = 3.28 gives an upper-tail p of 0.0510 (derived). This is within the two-decimal rounding of the printed 0.05 (derived). The kernel reports no decision flip at alpha 0.05. The value is above 0.05 at three-decimal precision, and the Results section describes it as marginally significant while the abstract does not."
+    },
+    {
+      "id": "chk-t1-suppressed-viral-load-2x2",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8222840",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "HIV characteristics Years since HIV diagnosis, M (SD) 6.27 (4.87) 7.14 (5.97) 5.43 (3.39) % Suppressed viral load (<400 copies/mL) (n) 63.9 (39) 50.0 (15) 77.4 (24) CD4 count 376 (253) 330 (210) 420 (285) % Days adherent via Wisepill over two weeks, M (SD)",
+        "xpath": ".//table-wrap[@id='jia225720-tbl-0001']",
+        "anchored_numbers": [
+          "400",
+          "63.9",
+          "39",
+          "50.0",
+          "15",
+          "77.4"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            15,
+            15
+          ],
+          [
+            24,
+            7
+          ]
+        ],
+        "reported_row_totals": [
+          30,
+          31
+        ],
+        "reported_percentages": [
+          {
+            "count": 15,
+            "denominator": 30,
+            "reported_pct": 50.0,
+            "decimals": 1
+          },
+          {
+            "count": 24,
+            "denominator": 31,
+            "reported_pct": 77.4,
+            "decimals": 1
+          }
+        ],
+        "stated_subject_n": 61
+      },
+      "falsification_checks": {
+        "methods_quote": "data were treated as missing at random. All analyses were run using SAS version 9.4 [ 52 ]. Presented models were adjusted for baseline age and gender, determined a priori [ 30 ], and observed baseline differences in theoretically relevant factors"
+      },
+      "counterfactual_summary": "Table 1 arm sizes are 30 (Khanya) and 31 (ETAU), which sum to the printed N = 61. The printed suppressed counts 15 and 24 give 50.0 and 77.4 percent, both matching the printed values (derived). The negative counts 15 and 7 were derived by subtraction. The total 39 of 61 gives 63.9 percent (derived), matching the printed 63.9. No p-value is printed for this row. A derived Fisher exact p of 0.034 is not used as a check and is noted only as a derived baseline imbalance that the article adjusts for."
+    },
+    {
+      "id": "chk-t1-female-2x2",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8222840",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "= 61) Khanya ( n = 30) ETAU ( n = 31) Age, M (SD) 37.00 (9.63) 39.80 (10.47) 34.29 (7.99) % Female (n) 54.1 (33) 43.3 (13) 64.5 (20) % Graduated high school or above (n) 23.0 (14) 26.7 (8) 19.4 (6) % Casual or full‐time employment",
+        "xpath": ".//table-wrap[@id='jia225720-tbl-0001']",
+        "anchored_numbers": [
+          "54.1",
+          "33",
+          "43.3",
+          "13",
+          "64.5",
+          "20"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            13,
+            17
+          ],
+          [
+            20,
+            11
+          ]
+        ],
+        "reported_row_totals": [
+          30,
+          31
+        ],
+        "reported_percentages": [
+          {
+            "count": 13,
+            "denominator": 30,
+            "reported_pct": 43.3,
+            "decimals": 1
+          },
+          {
+            "count": 20,
+            "denominator": 31,
+            "reported_pct": 64.5,
+            "decimals": 1
+          }
+        ],
+        "stated_subject_n": 61
+      },
+      "falsification_checks": {
+        "methods_quote": "data were treated as missing at random. All analyses were run using SAS version 9.4 [ 52 ]. Presented models were adjusted for baseline age and gender, determined a priori [ 30 ], and observed baseline differences in theoretically relevant factors"
+      },
+      "counterfactual_summary": "The printed female counts 13 of 30 (Khanya) and 20 of 31 (ETAU) give 43.3 and 64.5 percent, both matching the printed values (derived). The total 33 of 61 gives 54.1 percent (derived), matching the printed 54.1. The non-female counts 17 and 11 were derived by subtraction. No p-value is printed."
+    },
+    {
+      "id": "chk-t1-urine-positive-2x2",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8222840",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "49.3 (29.7) % On second‐line (n) b 26.7 (16) 24.1 (7) 29.0 (9) Substance use characteristics % Positive alcohol urine test (n) 88.5 (54) 86.7 (26) 90.3 (28) % PEth unhealthy drinking (n) 83.6 (51) 90.0 (27) 77.4 (24) WHO‐ASSIST alcohol score, M (SD)",
+        "xpath": ".//table-wrap[@id='jia225720-tbl-0001']",
+        "anchored_numbers": [
+          "88.5",
+          "54",
+          "86.7",
+          "26",
+          "90.3",
+          "28"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            26,
+            4
+          ],
+          [
+            28,
+            3
+          ]
+        ],
+        "reported_row_totals": [
+          30,
+          31
+        ],
+        "reported_percentages": [
+          {
+            "count": 26,
+            "denominator": 30,
+            "reported_pct": 86.7,
+            "decimals": 1
+          },
+          {
+            "count": 28,
+            "denominator": 31,
+            "reported_pct": 90.3,
+            "decimals": 1
+          }
+        ],
+        "stated_subject_n": 61
+      },
+      "falsification_checks": {
+        "methods_quote": "data were treated as missing at random. All analyses were run using SAS version 9.4 [ 52 ]. Presented models were adjusted for baseline age and gender, determined a priori [ 30 ], and observed baseline differences in theoretically relevant factors"
+      },
+      "counterfactual_summary": "The printed positive alcohol urine counts 26 of 30 and 28 of 31 give 86.7 and 90.3 percent, both matching the printed values (derived). The total 54 of 61 gives 88.5 percent (derived), matching the printed 88.5. The negative counts 4 and 3 were derived by subtraction."
+    }
+  ]
+}
