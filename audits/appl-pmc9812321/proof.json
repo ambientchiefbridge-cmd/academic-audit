@@ -1,0 +1,188 @@
+{
+  "schema": "audit-proof.v1",
+  "work_id": "appl-pmc9812321",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "verdict_codes": [
+    "REPRODUCED_CLEAN"
+  ],
+  "audited_at": "2026-12-11T23:12:00-06:00",
+  "auditor_model": "antigravity-hourly",
+  "bundle_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "work_meta": {
+    "work_id": "appl-pmc9812321",
+    "pmcid": "PMC9812321",
+    "doi": "10.1371/journal.pone.0279283",
+    "openalex_id": "https://openalex.org/W4313543627",
+    "title": "Did Massachusetts COVID-19 vaccine lottery increase vaccine uptake?",
+    "journal": "PLOS ONE",
+    "publication_date": "2023-01-04",
+    "authors": [
+      {
+        "name": "Yeunkyung Kim",
+        "orcid": "0000-0002-0501-6170",
+        "institutions": [
+          "Department of Healthcare Administration and Policy, University of Nevada, Las Vegas, Nevada, United States of America"
+        ]
+      },
+      {
+        "name": "Jihye Kim",
+        "orcid": null,
+        "institutions": [
+          "Department of Epidemiology and Biostatistics, University of Nevada, Las Vegas, Nevada, United States of America"
+        ]
+      },
+      {
+        "name": "Yue Li",
+        "orcid": null,
+        "institutions": [
+          "Department of Public Health Sciences, Division of Health Policy and Outcomes Research, University of Rochester Medical Center, Rochester, New York, United States of America"
+        ]
+      }
+    ],
+    "editors": [
+      {
+        "name": "Jennifer Annette Campbell",
+        "orcid": null,
+        "role": "handling_editor",
+        "institutions": [
+          "Medical College of Wisconsin, UNITED STATES"
+        ]
+      }
+    ],
+    "review_timeline": {
+      "received_date": "2022-04-04",
+      "accepted_date": "2022-12-02",
+      "published_date": "2023-01-04",
+      "turnaround_days": 242
+    },
+    "nct_ids": [],
+    "data_deposit_urls": [
+      "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0279283.s001&type=supplementary"
+    ]
+  },
+  "checks": [
+    {
+      "id": "chk-reexecution-table3-did-nb",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9812321",
+        "xpath": "/pmc-articleset/article/body/sec[3]/p[3]",
+        "char_start": 0,
+        "char_end": 579,
+        "verbatim_quote": "Table 3 shows the results of multivariable state-day level DID estimates of Massachusetts COVID-19 vaccine lottery on the number of vaccinations. After controlling for state-level covariates and day effects, Massachusetts COVID-19 vaccine lottery was not associated with a significant increase in the number of adults aged 18 to 64 who were fully vaccinated or received at least one dose of the vaccine, compared with other adjacent states [Full dose, IRR: 1.04, 95% confidence interval (CI): 0.97 to 1.11, P > 0.05; At least one dose, IRR: 0.99, 95% CI: 0.93 to 1.06, P > 0.05]."
+      },
+      "params": {
+        "script": "repro.py",
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "full_dose_did_irr",
+        "published_target": 1.04,
+        "tolerance": 0.005,
+        "datasets": [
+          {
+            "filename": "data/ma_lottery_state_day_did.csv",
+            "sha256": "564e08951b7954fa406413f6c93cca927f00d5e126ce40dabbdf1ca811fd5d43"
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "The effect of Massachusetts lottery program on the daily cumulative number of vaccinations was estimated using a negative binomial regression model with exposure of the number of state population and a log link function. All results are reported as incidence rate ratios (IRRs). Data were analyzed using Stata version 16 (StataCorp) [ 14 ]. A two-sided p < 0.05 was considered statistically significant."
+      }
+    },
+    {
+      "id": "chk-table3-regression-ci-full-did",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9812321",
+        "xpath": "/pmc-articleset/article/body/sec[3]/p[3]",
+        "char_start": 0,
+        "char_end": 579,
+        "verbatim_quote": "Table 3 shows the results of multivariable state-day level DID estimates of Massachusetts COVID-19 vaccine lottery on the number of vaccinations. After controlling for state-level covariates and day effects, Massachusetts COVID-19 vaccine lottery was not associated with a significant increase in the number of adults aged 18 to 64 who were fully vaccinated or received at least one dose of the vaccine, compared with other adjacent states [Full dose, IRR: 1.04, 95% confidence interval (CI): 0.97 to 1.11, P > 0.05; At least one dose, IRR: 0.99, 95% CI: 0.93 to 1.06, P > 0.05]."
+      },
+      "params": {
+        "beta": 0.039221,
+        "ci_low": -0.030459,
+        "ci_high": 0.10436,
+        "df_resid": 732,
+        "ci_level": 0.95
+      },
+      "falsification_checks": {
+        "methods_quote": "The effect of Massachusetts lottery program on the daily cumulative number of vaccinations was estimated using a negative binomial regression model with exposure of the number of state population and a log link function."
+      }
+    },
+    {
+      "id": "chk-table3-regression-ci-onedose-did",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9812321",
+        "xpath": "/pmc-articleset/article/body/sec[3]/p[3]",
+        "char_start": 0,
+        "char_end": 579,
+        "verbatim_quote": "Table 3 shows the results of multivariable state-day level DID estimates of Massachusetts COVID-19 vaccine lottery on the number of vaccinations. After controlling for state-level covariates and day effects, Massachusetts COVID-19 vaccine lottery was not associated with a significant increase in the number of adults aged 18 to 64 who were fully vaccinated or received at least one dose of the vaccine, compared with other adjacent states [Full dose, IRR: 1.04, 95% confidence interval (CI): 0.97 to 1.11, P > 0.05; At least one dose, IRR: 0.99, 95% CI: 0.93 to 1.06, P > 0.05]."
+      },
+      "params": {
+        "beta": -0.01005,
+        "ci_low": -0.072571,
+        "ci_high": 0.058269,
+        "df_resid": 732,
+        "ci_level": 0.95
+      },
+      "falsification_checks": {
+        "methods_quote": "The effect of Massachusetts lottery program on the daily cumulative number of vaccinations was estimated using a negative binomial regression model with exposure of the number of state population and a log link function."
+      }
+    },
+    {
+      "id": "chk-table2-state-days-contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9812321",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p[2]",
+        "char_start": 1048,
+        "char_end": 1241,
+        "verbatim_quote": "Each of the five states contributed 148 days (March 6 to July 31) of a daily report on cumulative number of people who received vaccine, thus comprising 740 state-days as the total sample size."
+      },
+      "params": {
+        "table": [
+          [
+            101,
+            47
+          ],
+          [
+            101,
+            47
+          ],
+          [
+            101,
+            47
+          ],
+          [
+            101,
+            47
+          ],
+          [
+            101,
+            47
+          ]
+        ],
+        "reported_row_totals": [
+          148,
+          148,
+          148,
+          148,
+          148
+        ],
+        "reported_col_totals": [
+          505,
+          235
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Each of the five states contributed 148 days (March 6 to July 31) of a daily report on cumulative number of people who received vaccine, thus comprising 740 state-days as the total sample size."
+      }
+    }
+  ]
+}
