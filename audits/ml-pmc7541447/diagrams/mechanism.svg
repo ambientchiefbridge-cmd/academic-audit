@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760">
+  <rect x="0" y="0" width="1120" height="760" fill="#f8fafc"/>
+  <rect x="24" y="20" width="1072" height="64" rx="8" fill="#0f172a"/>
+  <text x="44" y="47" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" fill="#f8fafc">PMC7541447 Forensic Verification Summary (REPRODUCED_CLEAN)</text>
+  <text x="44" y="69" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#cbd5e1">DOI: 10.1038/s41467-020-18677-1 | Sources: GEO GSE149225 (244,000 rows), Springer MOESM4, GitHub lrsoenksen/CL_RNA_SynthBio</text>
+
+  <!-- Panel A: Data Pipeline & Evaluation Split Integrity -->
+  <rect x="24" y="102" width="1072" height="236" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="42" y="130" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#0f172a">A. Verified Flow-Seq Corpus Filtration and Leak-Free Model Splits</text>
+
+  <rect x="42" y="150" width="218" height="58" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="151" y="172" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">1. Designed Oligo Library</text>
+  <text x="151" y="189" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#1e40af">244,000 Trigger-Switch Constructs</text>
+  <text x="151" y="202" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#3b82f6">(GSE149225 CSV verified)</text>
+
+  <line x1="260" y1="179" x2="294" y2="179" stroke="#2563eb" stroke-width="2"/>
+  <polygon points="292,174 302,179 292,184" fill="#2563eb"/>
+
+  <rect x="302" y="150" width="252" height="58" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="428" y="172" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#065f46">2. QC2 Filter (Count &gt;= 10)</text>
+  <text x="428" y="189" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#064e3b">91,534 Paired ON/OFF Switches</text>
+  <text x="428" y="202" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#047857">(40,824 viral + 47,005 TF + 3,705 rand)</text>
+
+  <line x1="554" y1="179" x2="588" y2="179" stroke="#059669" stroke-width="2"/>
+  <polygon points="586,174 596,179 586,184" fill="#059669"/>
+
+  <rect x="596" y="150" width="246" height="58" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="719" y="172" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#065f46">3. Clean Splits (No Pre-Split Cloning)</text>
+  <text x="719" y="189" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#064e3b">75/25 Base (61,785 train) &amp; 10-Fold CV</text>
+  <text x="719" y="202" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#047857">(val_loss early stop inside train)</text>
+
+  <line x1="842" y1="179" x2="876" y2="179" stroke="#059669" stroke-width="2"/>
+  <polygon points="874,174 884,179 874,184" fill="#059669"/>
+
+  <rect x="884" y="150" width="194" height="58" rx="6" fill="#0f766e"/>
+  <text x="981" y="172" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#ffffff">4. Held-Out Validation</text>
+  <text x="981" y="189" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#ecfdf5">23 Viral LOOCV (0.82-0.98)</text>
+  <text x="981" y="202" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#d1fae5">168 Ext AUROC: 0.8122</text>
+
+  <rect x="42" y="226" width="1036" height="94" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="58" y="248" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Direct Verification of Flow-Seq Arithmetic &amp; Notebook Execution Logs:</text>
+  <text x="58" y="268" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#334155">- All 5 QC tiers in GSE149225 (QC1: 110,931; QC2: 91,534; QC3: 43,044; QC4: 19,983; QC5: 1,137) match Table S1 identically.</text>
+  <text x="58" y="286" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#334155">- Across 135,793 scored switches in GEO, weighted bin mean reproduces ON to 0.0 error and ON - OFF = ON_OFF to 5e-8 error.</text>
+  <text x="58" y="304" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#334155">- Keras logs confirm uninflated sample sizes: 61,785 = 0.9 x 0.75 x 91,534 (base) and 74,142 = 0.9 x 0.9 x 91,534 (10-fold CV).</text>
+
+  <!-- Panel B: Recomputed R2 & ROC Metrics -->
+  <rect x="24" y="354" width="536" height="374" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="42" y="382" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#0f172a">B. Recomputed Model R2 and External 168-Switch AUROC</text>
+
+  <!-- Axis 0.0 to 1.0 mapped to x=190..515 (width 325 px) -->
+  <line x1="190" y1="628" x2="515" y2="628" stroke="#94a3b8" stroke-width="1"/>
+  <text x="190" y="644" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#475569">0.00</text>
+  <text x="271" y="644" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#475569">0.25</text>
+  <text x="352" y="644" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#475569">0.50</text>
+  <text x="434" y="644" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#475569">0.75</text>
+  <text x="515" y="644" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#475569">1.00</text>
+  <line x1="271" y1="402" x2="271" y2="628" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="352" y1="402" x2="352" y2="628" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="434" y1="402" x2="434" y2="628" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <text x="42" y="416" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">10-Fold MLP Regression R2 (Fig. 3d vs Fig. S9 91,534)</text>
+  <text x="42" y="438" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#334155">OneHot ON (rep 0.70)</text>
+  <rect x="190" y="425" width="228" height="17" fill="#0f766e"/>
+  <text x="424" y="438" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">0.702 (S9: 0.7002)</text>
+
+  <text x="42" y="462" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#334155">OneHot OFF (rep 0.53)</text>
+  <rect x="190" y="449" width="171" height="17" fill="#0f766e"/>
+  <text x="367" y="462" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">0.526 (S9: 0.5223)</text>
+
+  <text x="42" y="486" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#334155">OneHot ON/OFF (0.43)</text>
+  <rect x="190" y="473" width="138" height="17" fill="#0f766e"/>
+  <text x="334" y="486" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#0f766e">0.426 (S9: 0.4262)</text>
+
+  <text x="42" y="510" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#334155">Rational ON/OFF (0.20)</text>
+  <rect x="190" y="497" width="64" height="17" fill="#64748b"/>
+  <text x="260" y="510" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#475569">0.198 (Best MFE: 0.042)</text>
+
+  <text x="42" y="544" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">External 168-Switch Validation AUROC (Fig. 3g)</text>
+  <text x="42" y="566" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#334155">MLP OneHot (rep 0.81)</text>
+  <rect x="190" y="553" width="264" height="17" fill="#0284c7"/>
+  <text x="460" y="566" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#0369a1">0.8122</text>
+
+  <text x="42" y="590" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#334155">MLP Hybrid (rep 0.79)</text>
+  <rect x="190" y="577" width="257" height="17" fill="#0284c7"/>
+  <text x="453" y="590" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#0369a1">0.7920</text>
+
+  <text x="42" y="614" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#334155">MLP Rational (rep 0.70)</text>
+  <rect x="190" y="601" width="226" height="17" fill="#64748b"/>
+  <text x="422" y="614" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#475569">0.6953</text>
+
+  <rect x="42" y="660" width="498" height="52" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+  <text x="54" y="680" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#065f46">Ablation Integrity Note (Par60 / Fig. S14 / Fig. S15):</text>
+  <text x="54" y="698" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#064e3b">QuantileTransform &amp; resampling did not inflate main scores; raw models beat transformed (0.700 vs 0.688).</text>
+
+  <!-- Panel C: Kernel Checks & Falsification -->
+  <rect x="576" y="354" width="520" height="374" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="594" y="382" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#0f172a">C. Deterministic Kernel Checks &amp; Falsification Notes</text>
+
+  <rect x="594" y="398" width="484" height="162" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="610" y="420" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#065f46">Six Kernel Checks Pass Cleanly (REPRODUCED_CLEAN)</text>
+  <text x="610" y="440" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#064e3b">1. reexecution_sandbox: 10-fold OneHot ON R2 = 0.702 vs target 0.70 (delta 0.002).</text>
+  <text x="610" y="458" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#064e3b">2. reexecution_sandbox: External 168-switch AUROC = 0.8122 vs 0.81 (delta 0.0022).</text>
+  <text x="610" y="476" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#064e3b">3. contingency: QC2 origins 40,824 viral + 47,005 TF + 3,705 random = 91,534.</text>
+  <text x="610" y="494" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#064e3b">4. nhst (Fig. 2d CFPS): log10(ON/OFF) t(14) = 7.818, p = 1.79e-6 (&lt; 0.0001).</text>
+  <text x="610" y="512" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#064e3b">5. nhst (Par15): 10-fold paired Hybrid vs OneHot R2_OFF t(9) = 2.689, p = 0.0248 (&lt; 0.05).</text>
+  <text x="610" y="530" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#064e3b">6. funding_coi: DTRA HDTRA1-14-1-0006 &amp; non-profit grants match zero-COI disclosure.</text>
+  <text x="610" y="548" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#047857">VIS4Map MFE match (Fig. 5b, n=500): 25.01% vs 3.13% random (t = 73.75); Green20 r = 0.8567.</text>
+
+  <rect x="594" y="572" width="484" height="140" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="610" y="594" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#0f172a">Transparency &amp; Minor Calibration Notes</text>
+  <text x="610" y="614" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#334155">- Notebooks define R2 as Pearson r^2; on Fig. S9 (91,534), Pearson r^2 (0.700/0.522/0.426)</text>
+  <text x="610" y="630" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#334155">  and sklearn 1 - SS_res/SS_tot (0.696/0.477/0.425) both match headline ranges closely.</text>
+  <text x="610" y="649" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#334155">- Minor labeling/version diffs: Fig. S1e swaps Pearson (0.998) vs Spearman (0.981) labels;</text>
+  <text x="610" y="665" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#334155">  Par65 lists top 8.3% at ON/OFF &gt;= 0.7 vs 7.68% (7,034/91,534) in GEO QC2 data.</text>
+  <text x="610" y="684" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#334155">- None of the prior Nature Communications leakage, P-mismatch, or margin defects recur.</text>
+  <text x="610" y="700" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#475569">Cross-audit checks against ml-pmc12644763, prec-pmc6555800, and clin-pmc10984970: 0 hits.</text>
+
+  <text x="560" y="747" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#64748b">Audit ID: ml-pmc7541447 | Overall Verdict: REPRODUCED_CLEAN (6 verified deterministic checks) | Pure SVG 1.1</text>
+</svg>
