@@ -2,8 +2,8 @@
   "schema_version": "academic-audit-evidence-guide-export/1",
   "target_exchange_schema": "0.3-draft",
   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "generated_at_utc": "2026-12-12T08:08:56Z",
-  "record_count": 549,
+  "generated_at_utc": "2026-12-12T08:23:32Z",
+  "record_count": 550,
   "entries": [
     {
       "idempotency_key": "academic-audit-alzh-pmc2667382-d5bb9ce36a82e3e9",
@@ -31552,6 +31552,100 @@
               "role": "method_output",
               "uri": "https://academicaudit.site/audits/prec-pmc6408961/",
               "text": "Completed deterministic verification checks within stated scope (Examined: JATS full-text XML, published statistics and tables, trial registry alignment. Not in scope: preprint-to-journal version alignment, citation and reference integrity, funding and competing-interest disclosures, textual overlap and paraphrasing, supplementary spreadsheets and files.)."
+            }
+          ]
+        },
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "idempotency_key": "academic-audit-prec-pmc6555800-f11453833df12ed9",
+      "work_id": "prec-pmc6555800",
+      "report_url": "https://academicaudit.site/audits/prec-pmc6555800/",
+      "record": {
+        "schema_version": "0.3-draft",
+        "source_record_id": "academic-audit:prec-pmc6555800",
+        "targets": [
+          {
+            "id": "paper",
+            "kind": "work",
+            "doi": "10.1038/s41467-019-10491-8",
+            "pmid": "31175312",
+            "pmcid": "PMC6555800"
+          }
+        ],
+        "check": {
+          "family": "computational_reproducibility",
+          "method": {
+            "name": "Academic Audit Deterministic Forensic Kernel",
+            "uri": "https://academicaudit.site/methods/"
+          },
+          "target_refs": [
+            "paper"
+          ],
+          "coverage": "Examined: JATS full-text XML, published statistics and tables, trial registry alignment, deposited raw data and code rerun. Not in scope: preprint-to-journal version alignment, citation and reference integrity, funding and competing-interest disclosures, textual overlap and paraphrasing, supplementary spreadsheets and files."
+        },
+        "provenance": {
+          "mode": "automated",
+          "producer": {
+            "name": "Academic Audit",
+            "url": "https://academicaudit.site/"
+          },
+          "performed_at": "2026-12-12",
+          "components": [
+            {
+              "kind": "tool",
+              "name": "academic-audit-verifier",
+              "version": "1.0.0",
+              "version_status": "reported"
+            },
+            {
+              "kind": "model",
+              "name": "antigravity-hourly",
+              "version": null,
+              "version_status": "reported"
+            }
+          ]
+        },
+        "execution": {
+          "status": "completed"
+        },
+        "result": {
+          "outcome": "flags_reported",
+          "summary": "This audit found that a reported p-value crosses the statistical significance threshold opposite to what the paper's own test statistic gives and preprocessing or feature selection leaks test-set information into training. All 14 of 14 floating-point 2^-ddCt values in Figure 5e (UC-MSCs co-cultured with SLE PBMCs +/- anti-IFN-gamma, Patient IDs 81-87 in Supplementary Table 3) match exact 6-to-7-significant-digit values from. In Figure 5h (AG490 JAK2/STAT inhibition on Patient IDs 89-95), 6 of 7 floats in MSCs + IFN-gamma + AG490 match Figure 5c (HC serum rows 1-2 and SLE serum rows 2-5 from Pa",
+          "findings": [
+            {
+              "id": "chk-fig5e-qpcr-leakage",
+              "code": "PREPROCESSING_DATA_LEAKAGE",
+              "check_type": "reexecution_sandbox"
+            },
+            {
+              "id": "chk-fig5h-ag490-leakage",
+              "code": "PREPROCESSING_DATA_LEAKAGE",
+              "check_type": "reexecution_sandbox"
+            },
+            {
+              "id": "chk-fig5b-omnibus-anova-f",
+              "code": "DECISION_P_MISMATCH",
+              "check_type": "nhst"
+            },
+            {
+              "id": "chk-fig3u-cd86-posthoc",
+              "code": "DECISION_P_MISMATCH",
+              "check_type": "nhst"
+            },
+            {
+              "id": "chk-nct01741857-registry-diff",
+              "code": "REGISTERED_ENDPOINT_DIVERGENCE",
+              "check_type": "registry_diff"
+            }
+          ],
+          "evidence": [
+            {
+              "status": "available",
+              "role": "method_output",
+              "uri": "https://academicaudit.site/audits/prec-pmc6555800/",
+              "text": "Deterministic base-branch forensic kernel verification bundle (work_id=prec-pmc6555800, payload_sha256=f11453833df12ed9)."
             }
           ]
         },
