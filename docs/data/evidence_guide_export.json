@@ -2,7 +2,7 @@
   "schema_version": "academic-audit-evidence-guide-export/1",
   "target_exchange_schema": "0.3-draft",
   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "generated_at_utc": "2026-12-12T05:39:59Z",
+  "generated_at_utc": "2026-12-12T06:15:27Z",
   "record_count": 527,
   "entries": [
     {
@@ -3510,7 +3510,7 @@
       }
     },
     {
-      "idempotency_key": "academic-audit-appl-pmc5711033-9759b5462458b2e4",
+      "idempotency_key": "academic-audit-appl-pmc5711033-55e73b7516541650",
       "work_id": "appl-pmc5711033",
       "report_url": "https://academicaudit.site/audits/appl-pmc5711033/",
       "record": {
@@ -3521,11 +3521,12 @@
             "id": "paper",
             "kind": "work",
             "doi": "10.1371/journal.pgen.1007081",
+            "pmid": "29149188",
             "pmcid": "PMC5711033"
           }
         ],
         "check": {
-          "family": "statistical_consistency",
+          "family": "computational_reproducibility",
           "method": {
             "name": "Academic Audit Deterministic Forensic Kernel",
             "uri": "https://academicaudit.site/methods/"
@@ -3533,7 +3534,7 @@
           "target_refs": [
             "paper"
           ],
-          "coverage": "Examined: JATS full-text XML, published statistics and tables, citation and reference integrity. Not in scope: trial registry alignment, preprint-to-journal version alignment, funding and competing-interest disclosures, textual overlap and paraphrasing, supplementary spreadsheets and files."
+          "coverage": "Examined: JATS full-text XML, published statistics and tables, deposited raw data and code rerun. Not in scope: trial registry alignment, preprint-to-journal version alignment, citation and reference integrity, funding and competing-interest disclosures, textual overlap and paraphrasing."
         },
         "provenance": {
           "mode": "automated",
@@ -3541,7 +3542,7 @@
             "name": "Academic Audit",
             "url": "https://academicaudit.site/"
           },
-          "performed_at": "2026-12-10",
+          "performed_at": "2026-12-12",
           "components": [
             {
               "kind": "tool",
@@ -3551,7 +3552,7 @@
             },
             {
               "kind": "model",
-              "name": "antigravity-batch50",
+              "name": "antigravity-hourly",
               "version": null,
               "version_status": "reported"
             }
@@ -3561,15 +3562,31 @@
           "status": "completed"
         },
         "result": {
-          "outcome": "no_flags_reported",
-          "summary": "Hemani, Tilling, and Davey Smith (2017) introduces the MR Steiger directionality method with simulations and a 458-pair methylation-expression example in PLoS Genetics. The reported empirical odds ratio (0.61, 95% CI 0.36 to 1.03) is symmetric on the log scale and mathematically consistent, and the simulation parameter grid count (432) matches its stated factor dimensions. All 48 checked DOI references match canonical OpenAlex records with zero mismatches.",
-          "findings": [],
+          "outcome": "flags_reported",
+          "summary": "This audit found that re-running the stated methods on the deposited dataset fails to reproduce the headline statistic without undocumented exclusions. The published interval (1.08-37.11) is labeled '5%-95% quantiles', whereas the true 5% and 95% quantiles of reliability R across the 458 deduplicated QTL pairs are 1.1944 and 26.5458. Across all 458 inferred pairs, Methylation->Expression effects are negative in 193/276 (69.93%) versus 108/182 (59.34%) for Expression->Methylation, yielding a direct negative-effect OR of 1.5923 (95% CI. 2 other checks in the same paper reproduced cleanly.",
+          "findings": [
+            {
+              "id": "chk-reliability-quantiles-5-95",
+              "code": "UNDECLARED_SUBSET_DEPENDENCE",
+              "check_type": "reexecution_sandbox"
+            },
+            {
+              "id": "chk-negative-effect-or-subset-inversion",
+              "code": "UNDECLARED_SUBSET_DEPENDENCE",
+              "check_type": "reexecution_sandbox"
+            },
+            {
+              "id": "chk-fig4a-sensitivity-r-double-sqrt",
+              "code": "UNDECLARED_SUBSET_DEPENDENCE",
+              "check_type": "reexecution_sandbox"
+            }
+          ],
           "evidence": [
             {
               "status": "available",
               "role": "method_output",
               "uri": "https://academicaudit.site/audits/appl-pmc5711033/",
-              "text": "Completed deterministic verification checks within stated scope (Examined: JATS full-text XML, published statistics and tables, citation and reference integrity. Not in scope: trial registry alignment, preprint-to-journal version alignment, funding and competing-interest disclosures, textual overlap and paraphrasing, supplementary spreadsheets and files.)."
+              "text": "Deterministic base-branch forensic kernel verification bundle (work_id=appl-pmc5711033, payload_sha256=55e73b7516541650)."
             }
           ]
         },
