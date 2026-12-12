@@ -1,0 +1,195 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc12425186",
+  "track": "clinical-trials",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "Four checks recomputed ward counts, the public-feedback sales coefficient and its interval, the sexual and reproductive health coefficient, and the mean and standard deviation of a binary survey item in this cluster-randomized trial of a non-financial incentive in Tanzania. These values reconcile within printed rounding. A participant-flow count and one private-feedback interval midpoint do not reconcile exactly, and they are reported without being counted as findings.",
+  "work_meta": {
+    "title": "Boosting health provider performance with non-financial incentives: A cluster-randomized controlled trial in Tanzania.",
+    "doi": "10.1371/journal.pone.0330989",
+    "pmcid": "PMC12425186",
+    "openalex_id": "",
+    "pub_year": 2025,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT05357144",
+      "NCT05525533"
+    ],
+    "authors": [
+      {
+        "name": "Calvin Chiu",
+        "orcid": "0000-0001-5092-6870",
+        "position": "first"
+      },
+      {
+        "name": "Agatha Mnyippembe",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Lila A Sheira",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Laura Packel",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Jenny X Liu",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Institute for Health and Aging",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NICHD NIH HHS",
+      "NIMH NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Iftikhar Ahmed Khan",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-t1-ward-count-conservation",
+      "check_type": "economics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12425186",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pone.0330989.t001']",
+        "verbatim_quote": "Group 1 (N = 12 wards) No feedback No feedback Private feedback Group 2 (N = 15 wards) No feedback Private feedback",
+        "anchored_numbers": [
+          "12",
+          "15"
+        ]
+      },
+      "params": {
+        "mode": "cross_table_sample_conservation",
+        "table_a_n": 41,
+        "table_b_n": 41,
+        "table_a_label": "Table 1 ward counts by group, 12 + 15 + 14 (sum computed by auditor)",
+        "table_b_label": "Results text, 150 drug shops across 41 wards (printed)",
+        "discloses_sample_restriction": true
+      },
+      "falsification_checks": {
+        "methods_quote": "Table 1 shows the original design for the study: 41 wards from the parent study were randomized to Groups 1, 2 and 3 respectively"
+      },
+      "counterfactual_summary": "The three Table 1 group ward counts (12, 15, 14) sum to 41 (derived), equal to the 41 wards named in the Results text and the Methods; the relative difference is 0.0 (derived). The count is exact, but the kernel tolerance for this mode is 15 percent, so this check would not detect a difference of a few wards. The check does not address shop-level flow, which is reported as an unresolved discrepancy."
+    },
+    {
+      "id": "chk-t3-public-products-ci-midpoint",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12425186",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pone.0330989.t003']",
+        "verbatim_quote": "- - • Private 47 [24%] (-18, 113) 0.17 [2%] (-1.87, 2.24) 7.58 [46%] (-2.92, 18) • Public 113** [58%] (38, 189) 1.55 [16%] (-0.73, 3.82) 16* [96%] (0.64, 31) Outcome mean 194 9.90 16.61 Intraclass correlation",
+        "anchored_numbers": [
+          "113",
+          "38",
+          "189"
+        ]
+      },
+      "params": {
+        "beta": 113,
+        "ci_low": 38,
+        "ci_high": 189,
+        "se": 38.195122,
+        "df_resid": 143,
+        "ci_level": 0.95,
+        "ci_tol": 1.0
+      },
+      "falsification_checks": {
+        "methods_quote": "We clustered standard errors at the shop level"
+      },
+      "counterfactual_summary": "The printed coefficient 113 and interval (38, 189) give a midpoint of 113.5, so beta minus midpoint is -0.5 (derived), inside the 1.0 tolerance that integer printing of three numbers allows. The standard error 38.1951 is derived from the interval width with a t critical value on 143 degrees of freedom (144 shops minus one), an approximation because the paper's own clustered standard error is not printed. It gives z = 2.958 and two-sided p = 0.0036 (derived, t distribution on 143 degrees of freedom), consistent with the double star. The printed percentage 58 percent equals 113 divided by the outcome mean 194 (derived 58.2 percent). The check tests midpoint symmetry and star consistency, not the reported standard error."
+    },
+    {
+      "id": "chk-t3-public-srh-ci-midpoint",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12425186",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pone.0330989.t003']",
+        "verbatim_quote": "(-1.87, 2.24) 7.58 [46%] (-2.92, 18) • Public 113** [58%] (38, 189) 1.55 [16%] (-0.73, 3.82) 16* [96%] (0.64, 31) Outcome mean 194 9.90 16.61 Intraclass correlation coefficient (ICC) 0.350 0.160 0.339 R2",
+        "anchored_numbers": [
+          "16",
+          "0.64",
+          "31"
+        ]
+      },
+      "params": {
+        "beta": 16,
+        "ci_low": 0.64,
+        "ci_high": 31,
+        "se": 7.679496,
+        "df_resid": 143,
+        "ci_level": 0.95,
+        "ci_tol": 0.76
+      },
+      "falsification_checks": {
+        "methods_quote": "We clustered standard errors at the shop level"
+      },
+      "counterfactual_summary": "The printed coefficient 16 and interval (0.64, 31) give a midpoint of 15.82, so beta minus midpoint is 0.18 (derived). The tolerance of 0.76 is the rounding allowance of 0.7525 (derived): half a unit for the integer coefficient, plus the average of half a unit for the integer upper bound and 0.005 for the two-decimal lower bound. The interval-implied standard error 7.6795 (derived, t critical value on 143 degrees of freedom) gives z = 2.083 and two-sided p = 0.0390 (derived, t distribution on 143 degrees of freedom), consistent with the single star. The derived percentage of 96 percent (16 divided by 16.61, 96.3 percent derived) matches the printed value. The check tests midpoint symmetry and star consistency, not the reported standard error."
+    },
+    {
+      "id": "chk-t2-gift-item-grimmer",
+      "check_type": "grimmer",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12425186",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pone.0330989.t002']",
+        "verbatim_quote": "• Self-assessment: willingness to return a favor (0-10) # 9.10 10.00 1.34 4.00 10.00 141 • Gift in exchange for help (0-15,000 TZS) 0.94 1.00 0.25 0.00 1.00 141 • As proportion of cost 100.19 100.00 39.65 0.00 150.00 131 Altruism • Self-assessment: willingness",
+        "anchored_numbers": [
+          "0",
+          "15",
+          "000",
+          "0.94",
+          "1.00",
+          "0.25"
+        ]
+      },
+      "params": {
+        "n": 141,
+        "reported_mean": "0.94",
+        "reported_sd": "0.25",
+        "mean_decimals": 2,
+        "sd_decimals": 2,
+        "items_per_score": 1,
+        "sample_sd": true,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "methods_quote": "Table 2 also shows descriptive statistics on shopkeeper pro-social motivation and concern for their social image"
+      },
+      "counterfactual_summary": "Treating the item as a 0/1 indicator, which the printed minimum 0 and maximum 1 are consistent with, a sum of 132 ones among 141 respondents gives a mean of 0.9362 and a sample SD of 0.2453 (derived), which round to the printed 0.94 and 0.25. Among integer sums from 0 to 141, only 132 reproduce both printed values (derived). The check does not apply if the item takes non-integer values."
+    }
+  ]
+}
