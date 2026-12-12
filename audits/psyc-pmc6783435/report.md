@@ -1,0 +1,47 @@
+# Audit Report: International meta-analysis of PTSD genome-wide association studies identifies sex- and ancestry-specific genetic risk loci.
+
+- Work ID: `psyc-pmc6783435`
+- Track: `psych-behavior`
+- DOI: `10.1038/s41467-019-12576-w`
+- PMCID: `PMC6783435`
+- Journal: Nature communications
+
+## Target Work & Canonical Source Anchors
+
+The canonical source is the JATS XML record for PMC6783435, retrieved from the NCBI efetch endpoint and pinned by SHA-256 in `source_snapshot.json` (`ca5dbae88c4e2b9cf1cf04c494d21a94068fe89e084b628ffd27f9025dea1535`). The precheck counted four tables, three figures, seven supplementary files and three linked GitHub repositories. The editorial metadata in the record lists a received date of 2019-07-25, an accepted date of 2019-09-18 and a publication date of 2019-10-08, which is a 55-day turnaround. The paper reports a genome-wide meta-analysis of PTSD in subjects of European ancestry (EUA) and African ancestry (AFA), with sex-stratified analyses, and it reports LD-score and GCTA heritability estimates.
+
+Three tables were parsed from the JATS record for this audit. Table 1 gives LD-score heritability estimates by sample and sex, Table 2 compares EUA and AFA heritability with GCTA, and Table 3 lists the leading markers of the genome-wide significant loci together with Beta, SE, odds ratio, 95% CI, P-value and sample counts. Table 4 gives functional annotation and was not used for a counted check. The precheck found no retracted references, no registered trial identifiers and no fabrication or fragility leads. Every value in this report comes either from the printed tables and text (printed), from arithmetic on those printed values (derived), or from the figure images, which were not used for any counted value.
+
+## Audited Claims & Verbatim Quotes
+
+The audited claim is the set of odds ratios and 95% confidence intervals printed for the six leading markers in Table 3. The Table 3 row for each marker was located with `desk.py quote`, and each check cites that verified locator. The methods sentence that governs how these odds ratios were produced reads: "Summary statistics on the linear scale (from GEMMA and BGenie) were converted to a logistic scale prior to meta-analysis (for formula see 75 )." The text also states: "The six leading markers show odds ratios of 1.12-1.33 and no significant heterogeneity across studies (Table 3 )." That sentence gives the range of the printed odds ratios as 1.12 to 1.33, but three of the six printed odds ratios in Table 3 are below 1 (0.76, 0.87 and 0.88), so the range covers only the three markers with odds ratios above 1. This is recorded as a wording discrepancy and was not counted as a defect.
+
+## Deterministic Forensic Verification
+
+Six checks of the `table_ratio_and_subgroup` kernel, mode `log_ratio_ci_midpoint`, were run on the Table 3 odds-ratio rows, one per marker: rs34517852 (OR 1.12, 1.08-1.16), rs9364611 (0.88, 0.85-0.92), rs571848662 (0.87, 0.83-0.91), rs148757321 (1.18, 1.11-1.26), rs115539978 (1.33, 1.20-1.47) and rs142174523 (0.76, 0.69-0.84). Each check takes the printed odds ratio and its printed bounds at two decimals. All six returned REPRODUCED_CLEAN with no anomalies. The kernel reports the log-scale midpoint of the printed bounds, which is derived, and an asymmetry z-score, which is derived. For the first marker, the midpoint is 1.119 and the asymmetry z is 0.035. The largest asymmetry z across the six rows is 0.2419, for rs9364611.
+
+The printed Beta and SE columns give a second, independent comparison. Exponentiating the printed Beta gives 1.1163 for rs34517852, 0.8834 for rs9364611, 0.8702 for rs571848662, 1.1829 for rs148757321, 1.3284 for rs115539978 and 0.7581 for rs142174523 (all derived). Each rounds to the printed odds ratio. Treating each printed value as a rounded number (half-step 0.0005 for Beta and 0.005 for SE, OR and CI bounds), a grid search at the printed Beta finds SE values that reproduce the printed odds ratio and both printed bounds at once: 0.0174 to 0.0192 for rs34517852, 0.0179 to 0.0227 for rs9364611, 0.0211 to 0.0250 for rs571848662, 0.0302 to 0.0342 for rs148757321, 0.0499 to 0.0534 for rs115539978 and 0.0493 to 0.0517 for rs142174523 (all derived). Each range lies within the printed SE rounding interval, so the printed SE values are consistent with the printed odds ratios and intervals.
+
+The printed P-values fall inside the ranges implied by the printed Beta and SE values under rounding. Taking the Beta and SE rounding boxes together, the two-sided Wald P-value range is 1.75e-13 to 1.19e-5 for rs34517852 against a printed P of 3.1e-9, and the corresponding ranges contain the printed P-values of the other five markers (all derived). These P-value comparisons were not counted as separate checks.
+
+Table 1 was checked for internal sums (derived). The PGC2 row equals the sum of the PGC1.5 and UK Biobank rows for cases (12,823 + 10,389 = 23,212) and for controls (35,648 + 115,799 = 151,447). The same additive relation holds for men (6,364 + 3,544 = 9,908 cases; 23,905 + 51,700 = 75,605 controls) and for women (6,128 + 6,845 = 12,973 cases; 9,528 + 64,099 = 73,627 controls). The UK Biobank row for all subjects is read from the parsed table as the row (10,389 cases) that follows the Men heading, because its counts close the PGC2 sums exactly. The men and women PGC2 rows sum to 22,881 cases and 149,232 controls, against 23,212 and 151,447 overall. That difference is not explained in the table footnotes and was not counted. The sums are not a kernel verdict.
+
+## Counterfactual Mechanism & Sensitivity Analysis
+
+![Mechanism diagram](diagrams/mechanism.svg)
+
+The mechanism diagram summarizes the path from the printed Beta and SE values to the printed odds ratio and interval. The check does not depend on a counterfactual value, because all six checks are clean. The sensitivity question is how far the printed odds ratios sit from their log-scale midpoints. The absolute deviations are 0.001 for rs34517852, 0.004 for rs9364611, 0.001 for rs571848662, 0.003 for rs148757321, 0.002 for rs115539978 and 0.001 for rs142174523 (all derived), and the largest, 0.004, is below the half-step of 0.005 at two decimals. The asymmetry statistic is also below the threshold of 0.35 that the kernel applies before it flags an asymmetric interval.
+
+Several values were examined and not counted. For the Table 3 effective sample size column, the printed value for rs34517852 is 30,274, while the simple formula 4/(1/12,080 + 1/33,446) gives 35,499 (derived). The ratio of the printed value to the formula is 0.853. A meta-analytic effective sample size is not defined by that formula, and the asterisk on the printed value states that the marker was not imputed in UK Biobank, so this difference is not counted as a discrepancy. The same comparison for rs9364611 gives 80,509 (derived) against a printed 70,332.
+
+For the sex difference in UK Biobank heritability, the text reports a z of 0.23 and a P of 0.41 (printed). Using the printed 30% prevalence estimates for men (0.15, CI 0.05-0.24) and women (0.19, CI 0.13-0.25), the half-widths of the printed intervals give standard errors of 0.0485 and 0.0306 (derived), and the difference of 0.04 gives z = 0.70 and a one-sided P of 0.243 (derived). The printed z is therefore not reproduced from the printed intervals. The method for this test is not described in the paper, and the intervals ignore covariance and rounding, so this discrepancy was not counted.
+
+## Falsification Checks & Alternative Explanations
+
+Each check carries the methods sentence on log-scale conversion as its `methods_quote` falsification field. The alternative explanation for a clean midpoint check is that the paper uses an asymmetric interval method. The kernel tests this against the printed bounds and found no asymmetry large enough to flag, with the largest asymmetry z at 0.2419. A second alternative is that the printed odds ratios were rounded from a different scale. The Beta and SE comparison rules this out for all six rows, because the printed odds ratio lies within the rounding interval of the exponentiated Beta.
+
+Two wording and table-consistency observations are recorded but not counted. The sentence on odds ratios of 1.12 to 1.33 omits the three markers with odds ratios below 1, as noted above. Table 3 counts for the men-only meta-analysis (6,263 cases and 22,971 controls) do not equal either the PGC2 men total (9,908 and 75,605) or the PGC1.5 men total (6,364 and 23,905) in Table 1. The table footnotes do not explain this difference, so it was not counted.
+
+## Limitations & Scope of Verdict
+
+The verdict covers six odds-ratio rows in Table 3 and the printed arithmetic relating their odds ratios, intervals, Beta and SE values. It does not cover the genetic correlation estimates, the functional annotation in Table 4, the Manhattan and regional plots, or the supplementary tables, which were not available as parsed text. No figure image values were used in any counted result. The rounding analysis assumes the printed values were rounded to the stated number of decimals and uses the point Beta value. The UK Biobank sex-difference z-score and the effective sample size column were recorded as discrepancies and were not counted, because the method behind each is not described in the paper. The REPRODUCED_CLEAN verdict means that the six checked odds-ratio rows are internally consistent within rounding; it makes no claim about the underlying data or analysis.
