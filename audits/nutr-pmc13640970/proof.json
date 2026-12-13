@@ -1,0 +1,199 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc13640970",
+  "track": "nutrition-epi",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "Four statistics from the cell-based polygenic risk score paper were recomputed from printed values: one correlation (r = 0.284 with 48 donors) and three ADNI odds ratios with 95% confidence intervals. All four reproduce within printed rounding. One ADNI odds ratio with a strongly asymmetric interval and several tail p-values that differ from simple Wald values were not counted, because the paper does not name its interval method.",
+  "work_meta": {
+    "title": "Cell-based polygenic risk scores predict clinical progression and prioritize network-based therapeutic targets in Alzheimer's disease.",
+    "doi": "10.1002/alz.71895",
+    "pmcid": "PMC13640970",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+    "journal_issn": "1552-5260",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Nathan Sahelijo",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Priya Rajagopalan",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Lu Qian",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Rufuto Rahman",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Gyungah R Jun",
+        "orcid": "0000-0002-3230-8697",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Boston University Chobanian and Avedisian School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "Boston University",
+        "ror": null
+      },
+      {
+        "name": "Boston University Alzheimer's Disease Research Center",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Institutes of Health (NIH)",
+      "NIA NIH HHS",
+      "National Institute on Aging"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13640970",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "significant eigengene-diagnosis correlation ( r = -0.090 to 0.051, p = 0.54-0.83), whereas Oli‐M50 showed a non‐significant trend ( r = 0.284, p = 0.050) (Table S3 ). Genome‐wide PRS (gwPRS) and cbPRSs were computed for 1414 ADNI participants and",
+        "xpath": ".//sec[@id='alz71895-sec-0200']",
+        "anchored_numbers": [
+          "0.284",
+          "0.050"
+        ]
+      },
+      "params": {
+        "test_type": "r",
+        "stat": 0.284,
+        "df1": 46,
+        "tails": 2,
+        "reported_p": 0.05,
+        "p_operator": "=",
+        "p_decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "modules reflect underlying AD diagnosis rather than cell‐type-specific co‐expression structure, we correlated donor‐level module eigengenes (aggregated across nuclei per donor) with AD/CN status across the 48 discovery donors (24 AD, 24 CN). Ast‐M2, Ast‐M10, and Oli‐M45 showed no significant eigengene-diagnosis correlation"
+      },
+      "counterfactual_summary": "Rounding the printed r by plus or minus 0.0005 gives a recomputed two-tailed p between 0.05002 and 0.05086, and both values match the printed 0.050 at three decimals. A one-tailed reading would give a p near 0.025, which does not match the printed value, so the two-tailed reading is the one that reproduces."
+    },
+    {
+      "id": "chk-2",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13640970",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.608 0.65 (0.45, 0.93) 0.020 0.92 (0.26, 3.07) 0.894 Memory score 1.08 (0.67, 1.74) 0.745 0.41 (0.25, 0.66) 3.01 × 10 -4 3.76 (0.45, 55.18) 0.250 Executive function score 0.67 (0.41, 1.05) 0.084 0.68",
+        "xpath": ".//table-wrap[@id='alz71895-tbl-0002']",
+        "anchored_numbers": [
+          "0.41",
+          "0.25",
+          "0.66"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.41,
+        "ci_low": 0.25,
+        "ci_high": 0.66,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "ci_level": 0.95,
+        "reported_p": 0.000301,
+        "p_operator": "=",
+        "p_decimals": 6
+      },
+      "falsification_checks": {
+        "methods_quote": "memory composite scores. Endophenotypes were rank‐transformed after adjusting for age and sex. Associations were evaluated by logistic regression with binary risk status as outcome and additional adjustment for intracranial volume on MRI measures. Stratified analyses by"
+      },
+      "counterfactual_summary": "Shifting each printed value by its plus or minus 0.005 rounding bound leaves the verdict unchanged at every corner, with the log-scale asymmetry statistic between 0.003 and 0.141. The Wald p from the printed values is 3.18e-4, with a rounding range of 1.73e-4 to 5.55e-4 that contains the printed 3.01e-4."
+    },
+    {
+      "id": "chk-3",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13640970",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "AD OR (95% CI) p OR (95% CI) pi OR (95% CI) p Ast‐M2 Global Amyloid 1.61 (1.07, 2.49) 0.027 3.72 (2.52, 5.78) 4.21 × 10 -10 1.63 (0.49, 6.84) 0.441 Temporal FDG 0.77 (0.4, 1.43) 0.418 0.69 (0.48, 0.97)",
+        "xpath": ".//table-wrap[@id='alz71895-tbl-0002']",
+        "anchored_numbers": [
+          "3.72",
+          "2.52",
+          "5.78"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 3.72,
+        "ci_low": 2.52,
+        "ci_high": 5.78,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "ci_level": 0.95,
+        "reported_p": 4.21e-10,
+        "p_operator": "=",
+        "p_decimals": 12
+      },
+      "falsification_checks": {
+        "methods_quote": "memory composite scores. Endophenotypes were rank‐transformed after adjusting for age and sex. Associations were evaluated by logistic regression with binary risk status as outcome and additional adjustment for intracranial volume on MRI measures. Stratified analyses by"
+      },
+      "counterfactual_summary": "Rounding bounds leave the verdict unchanged, with the log-scale asymmetry statistic between 0.108 and 0.134. The Wald p from the printed values is 5.53e-10 (rounding range 4.63e-10 to 6.58e-10). The printed 4.21e-10 lies below that range, so only the interval symmetry and the decision are counted for this row, not the p-value magnitude."
+    },
+    {
+      "id": "chk-4",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13640970",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(0.81, 2.21) 0.265 1.11 (0.84, 1.49) 4.54E‐01 0.07 (0, 0.43) 0.032 Oli‐M45 Global amyloid 1.99 (1.29, 3.19) 0.003 3.72 (2.5, 5.85) 1.12 × 10 -9 1.37 (0.29, 8.93) 0.699 Temporal FDG 0.86 (0.47, 1.52)",
+        "xpath": ".//table-wrap[@id='alz71895-tbl-0002']",
+        "anchored_numbers": [
+          "1.99",
+          "1.29",
+          "3.19"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.99,
+        "ci_low": 1.29,
+        "ci_high": 3.19,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "ci_level": 0.95,
+        "reported_p": 0.003,
+        "p_operator": "=",
+        "p_decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "memory composite scores. Endophenotypes were rank‐transformed after adjusting for age and sex. Associations were evaluated by logistic regression with binary risk status as outcome and additional adjustment for intracranial volume on MRI measures. Stratified analyses by"
+      },
+      "counterfactual_summary": "Rounding bounds leave the verdict unchanged, with the log-scale asymmetry statistic between 0.060 and 0.106. The Wald p from the printed values is 0.00289, with a rounding range of 0.00263 to 0.00317 that contains the printed 0.003."
+    }
+  ]
+}
