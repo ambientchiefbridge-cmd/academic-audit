@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Forensic mechanisms reproduced for Gerkin et al. 2021 PMC7799216">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 10; }
+      .title { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 12px; fill: #475569; }
+      .ctitle { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 14px; font-weight: 700; fill: #1e293b; }
+      .label { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 11.5px; fill: #334155; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; fill: #0f172a; }
+      .bad { fill: #dc2626; }
+      .good { fill: #0f766e; }
+      .muted { fill: #64748b; }
+      .badge-red { fill: #fee2e2; stroke: #ef4444; stroke-width: 1; }
+      .badge-teal { fill: #ccfbf1; stroke: #0d9488; stroke-width: 1; }
+      .badge-amber { fill: #fef3c7; stroke: #d97706; stroke-width: 1; }
+      .grid { stroke: #e2e8f0; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="960" height="540" class="bg"/>
+  <text x="28" y="34" class="title">PMC7799216 (Gerkin et al., 2021): Verified Discrepancies Across Primary Dataset and Supplements</text>
+  <text x="28" y="54" class="sub">Reproduced offline against GCCR/GCCR002 commit d717674e (n = 15,747), JATS XML, and OUP supplementary DOCX</text>
+
+  <!-- Panel A: Fig 4 Recovered Smell -->
+  <rect x="24" y="76" width="294" height="438" class="card" rx="10"/>
+  <text x="40" y="102" class="ctitle">1. Fig. 4 Recovered Smell P-Value</text>
+  <text x="40" y="120" class="sub">Contingency table conservation</text>
+  <rect x="40" y="134" width="262" height="24" rx="5" class="badge-red"/>
+  <text x="171" y="150" text-anchor="middle" class="mono bad">VERDICT: CONTINGENCY_MARGIN_IMPOSSIBILITY</text>
+
+  <text x="40" y="182" class="label">Exact 2x2 counts from Fig. 4 &amp; data-clean.csv:</text>
+  <rect x="40" y="192" width="262" height="72" fill="#f1f5f9" stroke="#cbd5e1" rx="6"/>
+  <text x="52" y="212" class="mono">C19+ (n=3,147): 1,286 / 1,861 (40.86%)</text>
+  <text x="52" y="232" class="mono">C19- (n=  408):   136 /   272 (33.33%)</text>
+  <text x="52" y="252" class="mono">Unadjusted chi2 = 8.5351</text>
+
+  <text x="40" y="290" class="label">Log10 p-value comparison (bar height):</text>
+  <line x1="40" y1="302" x2="302" y2="302" class="grid"/>
+  <text x="40" y="324" class="mono">Reported P = 4.9e-10</text>
+  <rect x="40" y="330" width="235" height="18" class="bad" rx="3"/>
+  <text x="40" y="370" class="mono">Yates chi2 = 0.00413</text>
+  <rect x="40" y="376" width="60" height="18" class="good" rx="3"/>
+  <text x="40" y="416" class="mono">Fisher exact = 0.00369</text>
+  <rect x="40" y="422" width="62" height="18" class="good" rx="3"/>
+
+  <text x="40" y="466" class="label">Discrepancy factor: 8.44 x 10^6 fold too small.</text>
+  <text x="40" y="484" class="sub">Intact Smell (3.8e-31) and Persistent Smell</text>
+  <text x="40" y="499" class="sub">(5e-5) from same table reproduce cleanly.</text>
+
+  <!-- Panel B: Table S3 Preregistered Cohort Drift -->
+  <rect x="333" y="76" width="294" height="438" class="card" rx="10"/>
+  <text x="349" y="102" class="ctitle">2. Table S3 Cohort Filter Drift</text>
+  <text x="349" y="120" class="sub">Declared Apr 19-Jul 3 vs Full Tranche</text>
+  <rect x="349" y="134" width="262" height="24" rx="5" class="badge-red"/>
+  <text x="480" y="150" text-anchor="middle" class="mono bad">VERDICT: UNDECLARED_SUBSET_DEPENDENCE</text>
+
+  <text x="349" y="182" class="label">Smell Change Delta (Lab+ minus Clinical+):</text>
+  <rect x="349" y="192" width="262" height="90" fill="#f1f5f9" stroke="#cbd5e1" rx="6"/>
+  <text x="361" y="212" class="mono">Declared (Completion_day &gt; 109):</text>
+  <text x="361" y="228" class="mono">  n = 2,894 vs 1,815 (4,709 total)</text>
+  <text x="361" y="248" class="mono">Unfiltered Full Cohort (all dates):</text>
+  <text x="361" y="264" class="mono">  n = 4,148 vs 4,125 (8,273 total)</text>
+
+  <text x="349" y="308" class="mono">Published Table S3 Delta = -4.40</text>
+  <rect x="349" y="315" width="166" height="18" class="muted" rx="3"/>
+  <text x="349" y="354" class="mono">Full-cohort rerun Delta = -4.40</text>
+  <rect x="349" y="361" width="166" height="18" class="bad" rx="3"/>
+  <text x="349" y="400" class="mono">Declared prereg rerun Delta = -5.26</text>
+  <rect x="349" y="407" width="199" height="18" class="good" rx="3"/>
+
+  <text x="349" y="460" class="label">Table S3 also printed sigma = 0 for Smell and</text>
+  <text x="349" y="476" class="label">Taste because gccr002.py L782 checks d &gt; 0</text>
+  <text x="349" y="492" class="sub">on negative effect sizes (D = -0.15, -0.10).</text>
+
+  <!-- Panel C: Table S4 Tailedness & During vs Change -->
+  <rect x="642" y="76" width="294" height="438" class="card" rx="10"/>
+  <text x="658" y="102" class="ctitle">3. Legacy One-Sided MWU Default</text>
+  <text x="658" y="120" class="sub">scipy 1.5.0 unstated alternative=None</text>
+  <rect x="658" y="134" width="262" height="24" rx="5" class="badge-amber"/>
+  <text x="789" y="150" text-anchor="middle" class="mono" style="fill:#92400e;">REPRODUCED IN SANDBOX (54/54 S4 CELLS)</text>
+
+  <text x="658" y="182" class="label">Table S4 Recovered Smell, Taste Recovery:</text>
+  <rect x="658" y="192" width="262" height="72" fill="#f1f5f9" stroke="#cbd5e1" rx="6"/>
+  <text x="670" y="212" class="mono">C19+ (n=1,286): 54.53 +/- 29.98 (55 +/- 30)</text>
+  <text x="670" y="232" class="mono">C19- (n=  136): 49.73 +/- 31.08 (50 +/- 31)</text>
+  <text x="670" y="252" class="mono">Alpha threshold = 0.05 (dashed line)</text>
+
+  <line x1="803" y1="294" x2="803" y2="410" stroke="#0f172a" stroke-dasharray="4 3" stroke-width="1.5"/>
+  <text x="807" y="302" class="mono">p=0.05</text>
+
+  <text x="658" y="318" class="mono">One-sided printed: p = 0.043 (0.0435)</text>
+  <rect x="658" y="325" width="126" height="18" class="bad" rx="3"/>
+
+  <text x="658" y="366" class="mono">Two-sided MWU: p = 0.0869 (non-sig.)</text>
+  <rect x="658" y="373" width="252" height="18" class="good" rx="3"/>
+
+  <text x="658" y="424" class="mono">Welch t two-sided: p = 0.0876</text>
+  <text x="658" y="458" class="label">Sec. 3.1 also prints during_illness P-values</text>
+  <text x="658" y="474" class="label">(1.1e-59, 7e-24, 4.6e-5) beside change</text>
+  <text x="658" y="490" class="sub">means (-82.5, -71.6, -36.8) instead of change P.</text>
+</svg>
