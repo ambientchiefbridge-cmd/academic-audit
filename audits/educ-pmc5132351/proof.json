@@ -1,0 +1,374 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "educ-pmc5132351",
+  "track": "education-policy",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Hanauer et al. (2016) report 323 undergraduate participants in Methods, Table 1, and the factor analysis, with no exclusions or additional respondents disclosed. However, all five regression models report residual degrees of freedom requiring 333 or 334 observations: F(9, 323) = 37.357 in the nine-predictor model (expected df2 = 313) and df2 = 331 to 332 in the four simple regressions (expected df2 = 321). Exact F-to-R-squared identities confirm these regressions were run on 333 to 334 cases rather than 323. Bartlett's test, Cronbach's alpha, and simple regression internals match the published figures.",
+  "affected_elements": [
+    "Methods: Participants",
+    "Table 1",
+    "Results: Predicting Persistence",
+    "Table 4",
+    "Table 5"
+  ],
+  "work_meta": {
+    "title": "A Measure of College Student Persistence in the Sciences (PITS)",
+    "doi": "10.1187/cbe.15-09-0185",
+    "pmcid": "PMC5132351",
+    "openalex_id": "",
+    "pub_year": 2016,
+    "journal_name": "CBE life sciences education",
+    "journal_issn": "1931-7913",
+    "subfield": "Education Policy & Equity",
+    "stratum": "community_added",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Hanauer DI",
+        "orcid": null,
+        "position": "first",
+        "is_corresponding": false,
+        "institutions": []
+      },
+      {
+        "name": "Graham MJ",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Yale Center for Teaching and Learning, Yale University, New Haven, CT 06510.",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Hatfull GF",
+        "orcid": null,
+        "position": "last",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Department of Biological Sciences, University of Pittsburgh, Pittsburgh, PA 15260.",
+            "ror": null
+          }
+        ]
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Yale Center for Teaching and Learning, Yale University, New Haven, CT 06510.",
+        "ror": null
+      },
+      {
+        "name": "Department of Biological Sciences, University of Pittsburgh, Pittsburgh, PA 15260.",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [
+      {
+        "name": "Peggy Brickman",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2016-01-01",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_mult_reg_df",
+      "check_type": "nhst",
+      "claimed_verdict": "DF_SAMPLE_SIZE_MISMATCH",
+      "affected_elements": [
+        "Results: Predicting Persistence",
+        "Table 4"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc5132351",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "required ratio for this type of analysis. The regression model was statistically significant ( F (9, 323) = 37.357, p < 0.0001) and accounted for ∼50% of the variance of the intent to become a research scientist ( R 2",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "9",
+          "323",
+          "37.357",
+          "0.0001"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5132351",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "the PITS survey to predict the intent to become a research scientist. METHODS Participants The participants in this study were 323 undergraduate students enrolled in nine different biology laboratory courses at the same research university situated",
+          "xpath": ".//body"
+        },
+        {
+          "source_id": "pmc_pmc5132351",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "TABLE 1. Demographic characteristics of participants ( n = 323) Characteristic n % Gender Male 112 35 Female 211 65 Class First year 191 59 Sophomore",
+          "xpath": ".//table-wrap[@id='T1']"
+        }
+      ],
+      "params": {
+        "test_type": "F",
+        "stat": 37.357,
+        "df1": 9,
+        "df2": 323,
+        "reported_p": 0.0001,
+        "p_operator": "<",
+        "p_decimals": 4,
+        "stated_total_n": 323,
+        "num_groups_or_params": 10
+      },
+      "counterfactual_summary": "With 9 predictors and a constant term (Table 4 Constant = -0.514), n = 323 requires residual df2 = 313, not df2 = 323; the reported df2 = 323 implies N = 333 (+10 undeclared observations) and matches R^2 = 9*37.357 / (9*37.357 + 323) = 0.51002 (vs 0.51788 at df2 = 313).",
+      "falsification_checks": {
+        "model_adjustment_checked": "Table 4 reports an unadjusted standard OLS multiple regression with 9 predictor items plus an explicit intercept row (Constant B = -0.514, SE = 0.313, t = -1.62, p = 0.104), confirming 10 model parameters (df2 = N - 10) and no origin-constrained regression.",
+        "methods_quote": "the PITS survey to predict the intent to become a research scientist. METHODS Participants The participants in this study were 323 undergraduate students enrolled in nine different biology laboratory courses at the same research university situated",
+        "exclusions_searched": "Methods, Table 1 (n = 323 across Gender 112+211, Class 191+34+12+86, and Race/ethnicity 168+29+6+2+8+3+107), and the factor analysis (323 students, 9:1 participant-to-variable ratio across 36 items) all establish n = 323 with no mention of an additional 10-11 participants."
+      }
+    },
+    {
+      "id": "chk_po_content_df",
+      "check_type": "nhst",
+      "claimed_verdict": "DF_SAMPLE_SIZE_MISMATCH",
+      "affected_elements": [
+        "Results: Predicting Persistence",
+        "Table 5"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc5132351",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "of these variables a significant regression equation was found: project ownership-content: F (1, 332) = 43.05, p < 0.0001; project ownership-emotion: F (1, 332) = 64.3, p < 0.0001; self-efficacy: F (1, 331) = 22.92,",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "1",
+          "332",
+          "43.05",
+          "0.0001"
+        ]
+      },
+      "params": {
+        "test_type": "F",
+        "stat": 43.05,
+        "df1": 1,
+        "df2": 332,
+        "reported_p": 0.0001,
+        "p_operator": "<",
+        "p_decimals": 4,
+        "stated_total_n": 323,
+        "num_groups_or_params": 2
+      },
+      "counterfactual_summary": "A simple linear regression with intercept on n = 323 yields residual df2 = 321; the reported F(1, 332) = 43.05 implies N = 334 (+11 observations above the stated sample size of 323).",
+      "falsification_checks": {
+        "model_adjustment_checked": "Table 5 explicitly fits a simple linear regression with a constant (Constant B = 1.46, SE = 0.25, t = 5.75) and one predictor (Project ownership-content), so df2 = N - 2.",
+        "methods_quote": "the PITS survey to predict the intent to become a research scientist. METHODS Participants The participants in this study were 323 undergraduate students enrolled in nine different biology laboratory courses at the same research university situated",
+        "exclusions_searched": "Searched full article text and Tables 1-5; no source of 11 additional respondents beyond n = 323 (such as partial surveys excluded from PCFA) is disclosed anywhere in the paper."
+      }
+    },
+    {
+      "id": "chk_po_emotion_df",
+      "check_type": "nhst",
+      "claimed_verdict": "DF_SAMPLE_SIZE_MISMATCH",
+      "affected_elements": [
+        "Results: Predicting Persistence",
+        "Table 5"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc5132351",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "ownership-content: F (1, 332) = 43.05, p < 0.0001; project ownership-emotion: F (1, 332) = 64.3, p < 0.0001; self-efficacy: F (1, 331) = 22.92, p < 0.0001); and networking: F (1, 332) = 73.85, p < 0.0001).",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "64.3",
+          "0.0001"
+        ]
+      },
+      "params": {
+        "test_type": "F",
+        "stat": 64.3,
+        "df1": 1,
+        "df2": 332,
+        "reported_p": 0.0001,
+        "p_operator": "<",
+        "p_decimals": 4,
+        "stated_total_n": 323,
+        "num_groups_or_params": 2
+      },
+      "counterfactual_summary": "The simple linear regression for project ownership-emotion reports F(1, 332) = 64.3, requiring N = 334 observations against the stated n = 323 cohort (expected df2 = 321; discrepancy = +11 observations).",
+      "falsification_checks": {
+        "model_adjustment_checked": "Table 5 fits a 2-parameter simple OLS model (Constant B = 1.53, SE = 0.20, plus Project ownership-emotion B = 0.48, SE = 0.06), fixing df2 = N - 2.",
+        "methods_quote": "the PITS survey to predict the intent to become a research scientist. METHODS Participants The participants in this study were 323 undergraduate students enrolled in nine different biology laboratory courses at the same research university situated",
+        "exclusions_searched": "No subgroup, supplementary cohort, or incomplete-survey retention for regression analyses is disclosed in Methods, Results, or Table 5."
+      }
+    },
+    {
+      "id": "chk_self_eff_df",
+      "check_type": "nhst",
+      "claimed_verdict": "DF_SAMPLE_SIZE_MISMATCH",
+      "affected_elements": [
+        "Results: Predicting Persistence",
+        "Table 5"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc5132351",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.0001; project ownership-emotion: F (1, 332) = 64.3, p < 0.0001; self-efficacy: F (1, 331) = 22.92, p < 0.0001); and networking: F (1, 332) = 73.85, p < 0.0001). Project ownership-content explained",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "22.92",
+          "0.0001"
+        ]
+      },
+      "params": {
+        "test_type": "F",
+        "stat": 22.92,
+        "df1": 1,
+        "df2": 331,
+        "reported_p": 0.0001,
+        "p_operator": "<",
+        "p_decimals": 4,
+        "stated_total_n": 323,
+        "num_groups_or_params": 2
+      },
+      "counterfactual_summary": "The simple linear regression for self-efficacy reports F(1, 331) = 22.92, implying N = 333 observations (+10 over stated n = 323, expected df2 = 321) and differing by 1 observation from the other three Table 5 regressions (N = 334).",
+      "falsification_checks": {
+        "model_adjustment_checked": "Table 5 fits a 2-parameter simple OLS model (Constant B = 1.29, SE = 0.38, plus Self-efficacy B = 0.44, SE = 0.09), fixing df2 = N - 2.",
+        "methods_quote": "the PITS survey to predict the intent to become a research scientist. METHODS Participants The participants in this study were 323 undergraduate students enrolled in nine different biology laboratory courses at the same research university situated",
+        "exclusions_searched": "Neither the 10 extra observations above n = 323 nor the 1-case difference between self-efficacy (df2 = 331) and the other simple regressions (df2 = 332) is explained in the text."
+      }
+    },
+    {
+      "id": "chk_networking_df",
+      "check_type": "nhst",
+      "claimed_verdict": "DF_SAMPLE_SIZE_MISMATCH",
+      "affected_elements": [
+        "Results: Predicting Persistence",
+        "Table 5"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc5132351",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "64.3, p < 0.0001; self-efficacy: F (1, 331) = 22.92, p < 0.0001); and networking: F (1, 332) = 73.85, p < 0.0001). Project ownership-content explained ∼11% of the variance in the outcome variable",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "73.85",
+          "0.0001"
+        ]
+      },
+      "params": {
+        "test_type": "F",
+        "stat": 73.85,
+        "df1": 1,
+        "df2": 332,
+        "reported_p": 0.0001,
+        "p_operator": "<",
+        "p_decimals": 4,
+        "stated_total_n": 323,
+        "num_groups_or_params": 2
+      },
+      "counterfactual_summary": "The simple linear regression for networking reports F(1, 332) = 73.85, implying N = 334 observations against the stated n = 323 cohort (expected df2 = 321; discrepancy = +11 observations).",
+      "falsification_checks": {
+        "model_adjustment_checked": "Table 5 fits a 2-parameter simple OLS model (Constant B = 1.35, SE = 0.21, plus Networking B = 0.55, SE = 0.06), fixing df2 = N - 2.",
+        "methods_quote": "the PITS survey to predict the intent to become a research scientist. METHODS Participants The participants in this study were 323 undergraduate students enrolled in nine different biology laboratory courses at the same research university situated",
+        "exclusions_searched": "No attrition, partial-survey inclusion, or additional cohort is disclosed in Methods, Results, or Table 5."
+      }
+    },
+    {
+      "id": "chk_bartlett_chi2_clean",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affected_elements": [
+        "Results: Psychometric Properties"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc5132351",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Bartlett’s test indicated that the data were suitable for a factor analysis ( x 2 [630] = 9918.9, p < 0.0001). Because the sample was composed of students from nine different laboratory courses,",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "9918.9"
+        ]
+      },
+      "params": {
+        "test_type": "chi2",
+        "stat": 9918.9,
+        "df1": 630,
+        "reported_p": 0.0001,
+        "p_operator": "<",
+        "p_decimals": 4
+      },
+      "counterfactual_summary": "Bartlett's sphericity test (chi2 = 9918.9 at df = 630, matching 36*35/2 = 630 off-diagonal correlation entries across the 36 PITS items) yields p < 1e-300, consistent with the reported p < 0.0001.",
+      "falsification_checks": {
+        "methods_quote": "The PITS survey has 36 rating scales organized into the following six components:"
+      }
+    },
+    {
+      "id": "chk_t5_networking_reg_clean",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affected_elements": [
+        "Table 5",
+        "Results: Predicting Persistence"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc5132351",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "intent to become a research scientist Constant 1.35 0.21 6.39 0.0001 Networking 0.55 0.06 0.42 8.59 0.0001 See Table 4 footnote for abbreviation definitions.",
+        "xpath": ".//table-wrap[@id='T5']",
+        "anchored_numbers": [
+          "8.59"
+        ]
+      },
+      "params": {
+        "beta": 0.55,
+        "se": 0.06,
+        "t_stat": 8.59,
+        "f_stat": 73.85,
+        "df_resid": 332,
+        "reported_p": 0.0001,
+        "reported_r": 0.42,
+        "reported_r2": 0.18,
+        "sample_n": 334
+      },
+      "counterfactual_summary": "Within Table 5, Networking's t = 8.59 (t^2 = 73.79 vs F = 73.85), standardized Beta = 0.42 (Beta^2 = 0.1764 vs R^2 = 0.18), and implied R^2 = 8.59^2 / (8.59^2 + 332) = 0.1818 are internally consistent at N = 334 (df2 = 332), ruling out a simple typographical copy error of N = 323.",
+      "falsification_checks": {
+        "methods_quote": "All of the simple regression analyses for the averaged constructs (project ownership-content, project ownership-emotion, networking, and self-efficacy) showed a significant role for the variables in predicting the intent to become a research scientist."
+      }
+    },
+    {
+      "id": "chk_cronbach_alpha_clean",
+      "check_type": "clinical_psych_algebra",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affected_elements": [
+        "Abstract",
+        "Results: Psychometric Properties"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc5132351",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "of the PITS survey items were included, a high degree of internal consistency was observed (Cronbach’s α = 0.96). Item-total correlations were calculated but no item was found to reduce the reliability",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "0.96"
+        ]
+      },
+      "params": {
+        "mode": "cronbach_alpha_bounds",
+        "item_count_k": 36,
+        "reported_alpha": 0.96
+      },
+      "counterfactual_summary": "Overall PITS internal consistency (alpha = 0.96 across k = 36 items, implying mean inter-item correlation r_bar = 0.400) satisfies closed-form Cronbach's alpha bounds, as do all six subscale alphas (0.85 to 0.96).",
+      "falsification_checks": {
+        "methods_quote": "The PITS survey has 36 rating scales organized into the following six components:"
+      }
+    }
+  ]
+}

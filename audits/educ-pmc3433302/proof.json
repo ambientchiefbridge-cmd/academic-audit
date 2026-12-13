@@ -1,0 +1,367 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "educ-pmc3433302",
+  "track": "education-policy",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "In this audit of Stanger-Hall (2012), seven checks of subgroup scores and statistical tests reproduced cleanly, while two subgroup aggregation checks on final exam scores failed arithmetic conservation.\nIn Table 6, the constructed-response female subgroup final exam mean and standard error (64.18 +/- 0.78) duplicate the overall female row in Table 4, yielding a weighted mean of 63.14% rather than 64.18% and falling below both female sub-scores (68.23% and 66.83%).\nIn Table 4, the pooled male final exam standard error (0.39, implied SD 4.63) is less than half the mathematical minimum pooled SD (10.84, implied SE 0.91) required by the two male subgroups.",
+  "work_meta": {
+    "title": "Multiple-choice exams: an obstacle for higher-level thinking in introductory science classes",
+    "doi": "10.1187/cbe.11-11-0100",
+    "pmcid": "PMC3433302",
+    "openalex_id": "",
+    "pub_year": 2012,
+    "journal_name": "CBE life sciences education",
+    "journal_issn": "1931-7913",
+    "subfield": "STEM & Higher-Ed Pedagogy",
+    "stratum": "community_added",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Stanger-Hall KF",
+        "orcid": "0000-0002-6941-4178",
+        "position": "first",
+        "is_corresponding": false,
+        "institutions": []
+      }
+    ],
+    "institutions": [],
+    "funders": [],
+    "editors": [
+      {
+        "name": "Eric H. Chudler",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2012-01-01",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_01_female_fe_subgroup",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "counterfactual_summary": "Pooling MC female (n=117, mean=62.56, SEM=1.0, implied SD=10.8167) and MC+SA female (n=65, mean=64.18, SEM=0.78, implied SD=6.2886) yields a weighted mean of 63.139% and pooled SD in [9.4591, 9.4695], contradicting Table 4 Female (n=182, mean=64.18, SEM=0.78, implied SD=10.5228). Algebraic inversion ((182*64.18 - 117*62.56)/65) yields 67.096% (67.10%) for MC+SA female, placing it between its CR (68.23%) and MC (66.83%) sub-scores.",
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "name": "MC female",
+            "n": 117,
+            "mean": 62.56,
+            "sd": 10.8167
+          },
+          {
+            "name": "MC+SA female",
+            "n": 65,
+            "mean": 64.18,
+            "sd": 6.2886
+          }
+        ],
+        "total_n": 182,
+        "total_mean": 64.18,
+        "total_sd": 10.5228,
+        "mean_decimals": 2,
+        "sd_decimals": 2,
+        "sample_sd": true,
+        "missing_data_disclosed": false
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc3433302",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.066 69.63 ± 1.40 68.17 ± 1.51 69.94 ± 1.4 1.037 ± 0.17 MC + SA female (65) 3.32 ± 0.053 64.18 ± 0.78 68.23 ± 1.5 66.83 ± 1.22 1.003 ± 0.025 a GPA (mean ± SEM) is based on smaller sample sizes",
+        "xpath": ".//table-wrap[@id='T6']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc3433302",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "67.10 ± 0.39 63.95 ± 1.13 67.80 ± 0.93 69.19 ± 0.95 64.88 ± 1.14 Female (182) 3.29 ± 0.029 64.18 ± 0.78 64.34 ± 0.97 64.14 ± 0.82 66.05 ± 0.86 60.14 ± 0.93 a GPA (mean ± SEM) is based on smaller",
+          "xpath": ".//table-wrap[@id='T4']"
+        },
+        {
+          "source_id": "pmc_pmc3433302",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "MC/CR ratio MC male (78) 3.31 ± 0.017 65.05 ± 1.16 60.54 ± 1.54 66.05 ± 1.16 1.129 ± 0.02 MC female (117) 3.34 ± 0.034 62.56 ± 1.0 62.18 ± 1.22 62.64 ± 1.04 1.036 ± 0.21 MC + SA male (63) 3.16 ± 0.066",
+          "xpath": ".//table-wrap[@id='T6']"
+        }
+      ],
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "Confirmed zero missingness: 117 + 65 = 182 matches Female N=182, and Female CR (64.34%) and Female MC (64.14%) conserve N=182, weighted means, and pooled SDs cleanly.",
+        "rounding_precision_and_catchment_verified": "2-decimal mean rounding allows at most +/-0.01% discrepancy, whereas the observed discrepancy is 1.041% (104x tolerance); even 1-decimal SEM rounding on 1.0 (+/-0.05) leaves pooled SD <= 9.87 vs reported 10.5228.",
+        "table_or_methods_quote": "For all variables we report means and standard error of the mean (mean ± SEM)."
+      }
+    },
+    {
+      "id": "chk_02_male_fe_subgroup",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "counterfactual_summary": "Pooling MC male (n=78, mean=65.05, SEM=1.16, implied SD=10.2448) and MC+SA male (n=63, mean=69.63, SEM=1.40, implied SD=11.1122) reproduces Male FE mean (67.096% vs 67.10%), but requires pooled SD in [10.8399, 10.8517] (implied SEM ~ 0.913), more than double Table 4 Male FE SEM=0.39 (implied SD=4.6310).",
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "name": "MC male",
+            "n": 78,
+            "mean": 65.05,
+            "sd": 10.2448
+          },
+          {
+            "name": "MC+SA male",
+            "n": 63,
+            "mean": 69.63,
+            "sd": 11.1122
+          }
+        ],
+        "total_n": 141,
+        "total_mean": 67.1,
+        "total_sd": 4.631,
+        "mean_decimals": 2,
+        "sd_decimals": 2,
+        "sample_sd": true,
+        "missing_data_disclosed": false
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc3433302",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.035 67.34 ± 0.13 67.27 ± 1.00 67.35 ± 0.87 68.76 ± 0.89 64.40 ± 1.05 Male (141) 3.25 ± 0.039 67.10 ± 0.39 63.95 ± 1.13 67.80 ± 0.93 69.19 ± 0.95 64.88 ± 1.14 Female (182) 3.29 ± 0.029 64.18 ± 0.78",
+        "xpath": ".//table-wrap[@id='T4']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc3433302",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "MC/CR ratio MC male (78) 3.31 ± 0.017 65.05 ± 1.16 60.54 ± 1.54 66.05 ± 1.16 1.129 ± 0.02 MC female (117) 3.34 ± 0.034 62.56 ± 1.0 62.18 ± 1.22 62.64 ± 1.04 1.036 ± 0.21 MC + SA male (63) 3.16 ± 0.066",
+          "xpath": ".//table-wrap[@id='T6']"
+        },
+        {
+          "source_id": "pmc_pmc3433302",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "± 0.034 62.56 ± 1.0 62.18 ± 1.22 62.64 ± 1.04 1.036 ± 0.21 MC + SA male (63) 3.16 ± 0.066 69.63 ± 1.40 68.17 ± 1.51 69.94 ± 1.4 1.037 ± 0.17 MC + SA female (65) 3.32 ± 0.053 64.18 ± 0.78 68.23",
+          "xpath": ".//table-wrap[@id='T6']"
+        }
+      ],
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "Confirmed zero missingness: 78 + 63 = 141 matches Male N=141, weighted mean matches (67.096% vs 67.10%), and Male CR total (63.95 +/- 1.13) conserves both mean and pooled SD cleanly.",
+        "rounding_precision_and_catchment_verified": "2-decimal SEM rounding on 0.39 (+/-0.005) implies SD in [4.57, 4.69], whereas ANOVA within+between decomposition requires SD in [10.8399, 10.8517] (SEM ~ 0.913).",
+        "table_or_methods_quote": "For all variables we report means and standard error of the mean (mean ± SEM)."
+      }
+    },
+    {
+      "id": "chk_03_female_cr_subgroup",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "Female CR total (n=182, mean=64.34%, SEM=0.97, implied SD=13.0860) matches the weighted mean (64.341%) and pooled ANOVA SD range [13.1001, 13.1120] of MC female (n=117, 62.18 +/- 1.22) and MC+SA female (n=65, 68.23 +/- 1.5).",
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "name": "MC female",
+            "n": 117,
+            "mean": 62.18,
+            "sd": 13.1963
+          },
+          {
+            "name": "MC+SA female",
+            "n": 65,
+            "mean": 68.23,
+            "sd": 12.0934
+          }
+        ],
+        "total_n": 182,
+        "total_mean": 64.34,
+        "total_sd": 13.086,
+        "mean_decimals": 2,
+        "sd_decimals": 2,
+        "sample_sd": true,
+        "missing_data_disclosed": false
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc3433302",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "67.10 ± 0.39 63.95 ± 1.13 67.80 ± 0.93 69.19 ± 0.95 64.88 ± 1.14 Female (182) 3.29 ± 0.029 64.18 ± 0.78 64.34 ± 0.97 64.14 ± 0.82 66.05 ± 0.86 60.14 ± 0.93 a GPA (mean ± SEM) is based on smaller",
+        "xpath": ".//table-wrap[@id='T4']"
+      },
+      "falsification_checks": {
+        "methods_quote": "For all variables we report means and standard error of the mean (mean ± SEM)."
+      }
+    },
+    {
+      "id": "chk_04_female_mc_subgroup",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "Female MC total (n=182, mean=64.14%, SEM=0.82, implied SD=11.0624) matches the weighted mean (64.136%) and pooled ANOVA SD range [10.9196, 10.9311] of MC female (n=117, 62.64 +/- 1.04) and MC+SA female (n=65, 66.83 +/- 1.22).",
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "name": "MC female",
+            "n": 117,
+            "mean": 62.64,
+            "sd": 11.2493
+          },
+          {
+            "name": "MC+SA female",
+            "n": 65,
+            "mean": 66.83,
+            "sd": 9.8359
+          }
+        ],
+        "total_n": 182,
+        "total_mean": 64.14,
+        "total_sd": 11.0624,
+        "mean_decimals": 2,
+        "sd_decimals": 2,
+        "sample_sd": true,
+        "missing_data_disclosed": false
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc3433302",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "67.10 ± 0.39 63.95 ± 1.13 67.80 ± 0.93 69.19 ± 0.95 64.88 ± 1.14 Female (182) 3.29 ± 0.029 64.18 ± 0.78 64.34 ± 0.97 64.14 ± 0.82 66.05 ± 0.86 60.14 ± 0.93 a GPA (mean ± SEM) is based on smaller",
+        "xpath": ".//table-wrap[@id='T4']"
+      },
+      "falsification_checks": {
+        "methods_quote": "For all variables we report means and standard error of the mean (mean ± SEM)."
+      }
+    },
+    {
+      "id": "chk_05_male_cr_subgroup",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "Male CR total (n=141, mean=63.95%, SEM=1.13, implied SD=13.4180) matches the weighted mean (63.949%) and pooled ANOVA SD range [13.4046, 13.4170] of MC male (n=78, 60.54 +/- 1.54) and MC+SA male (n=63, 68.17 +/- 1.51).",
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "name": "MC male",
+            "n": 78,
+            "mean": 60.54,
+            "sd": 13.6009
+          },
+          {
+            "name": "MC+SA male",
+            "n": 63,
+            "mean": 68.17,
+            "sd": 11.9853
+          }
+        ],
+        "total_n": 141,
+        "total_mean": 63.95,
+        "total_sd": 13.418,
+        "mean_decimals": 2,
+        "sd_decimals": 2,
+        "sample_sd": true,
+        "missing_data_disclosed": false
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc3433302",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.035 67.34 ± 0.13 67.27 ± 1.00 67.35 ± 0.87 68.76 ± 0.89 64.40 ± 1.05 Male (141) 3.25 ± 0.039 67.10 ± 0.39 63.95 ± 1.13 67.80 ± 0.93 69.19 ± 0.95 64.88 ± 1.14 Female (182) 3.29 ± 0.029 64.18 ± 0.78",
+        "xpath": ".//table-wrap[@id='T4']"
+      },
+      "falsification_checks": {
+        "methods_quote": "For all variables we report means and standard error of the mean (mean ± SEM)."
+      }
+    },
+    {
+      "id": "chk_06_exam_pref_chi2",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "Pearson chi2 = 2.117 with df = 2 yields analytical p = 0.34697588, matching reported p = 0.347.",
+      "params": {
+        "test_type": "chi2",
+        "stat": 2.117,
+        "df1": 2,
+        "reported_p": 0.347,
+        "p_operator": "=",
+        "p_decimals": 3
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc3433302",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "MC+SA, and 6% preferred SA only. This was not significantly different from the MC class (χ 2 = 2.117, p = 0.347). ANCOVA for GPA, Gender, and Exam Format. To control for the influence of previous",
+        "xpath": ".//body"
+      },
+      "falsification_checks": {
+        "methods_quote": "I applied a Pearson χ 2 test, using the data from the MC class to calculate the expected values for the MC+SA class."
+      }
+    },
+    {
+      "id": "chk_07_attitudes_pre_chi2",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "Pearson chi2 = 12.131 with df = 2 yields analytical p = 0.00232160, matching reported p(2) = 0.0023.",
+      "params": {
+        "test_type": "chi2",
+        "stat": 12.131,
+        "df1": 2,
+        "reported_p": 0.0023,
+        "p_operator": "=",
+        "p_decimals": 4
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc3433302",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "learning on all learning levels” significantly more than the students in the MC section (χ 2 = 12.131, p (2) = 0.0023). In the MC section, 57.3% of students agreed or strongly agreed that they",
+        "xpath": ".//body"
+      },
+      "falsification_checks": {
+        "methods_quote": "All reported statistical results are based on two-tailed tests and significance levels of p < 0.05."
+      }
+    },
+    {
+      "id": "chk_08_attitudes_post_chi2",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "Pearson chi2 = 0.196 with df = 2 yields analytical p = 0.90664890, matching reported p(2) = 0.907.",
+      "params": {
+        "test_type": "chi2",
+        "stat": 0.196,
+        "df1": 2,
+        "reported_p": 0.907,
+        "p_operator": "=",
+        "p_decimals": 3
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc3433302",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.001). At the end of the semester, students in both sections responded very similarly (χ 2 = 0.196, p (2) = 0.907), with an overall lower value rating for learning on all learning levels. To",
+        "xpath": ".//body"
+      },
+      "falsification_checks": {
+        "methods_quote": "All reported statistical results are based on two-tailed tests and significance levels of p < 0.05."
+      }
+    },
+    {
+      "id": "chk_09_spearman_rho",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "Correlation stat = 0.263 with df = 333 (N = 335) yields analytical p = 0.00000105, consistent with reported p < 0.001.",
+      "params": {
+        "test_type": "r",
+        "stat": 0.263,
+        "df1": 333,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "tails": 2,
+        "p_decimals": 3
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc3433302",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "critical-thinking ability and how they valued learning on all learning levels (Spearman's rho = 0.263, p < 0.001, N = 335). Figure 3. Student attitudes toward higher-level thinking skills. Students",
+        "xpath": ".//body"
+      },
+      "falsification_checks": {
+        "methods_quote": "I used a Spearman correlation to assess a possible relationship between the change in value ratings"
+      }
+    }
+  ]
+}
