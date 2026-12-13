@@ -1,0 +1,357 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "educ-ej1008875",
+  "track": "education-policy",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "We verified 11 deterministic checks across Tables 3 through 12 of Kesan and Caliskan (2013), an experiment comparing Geometer's Sketchpad instruction against traditional geometry teaching among 42 Turkish 7th-grade students.\nIn Table 7 (experimental group retention versus post-test), z = 1.900 gives a two-tailed p-value of 0.0574 instead of the printed p = 0.125, leaving the non-significant decision above 0.05 unchanged.\nIn Table 8 (control group retention versus post-test), printed counts n = 6 and n = 13 cannot yield the printed mean ranks 8.64 and 10.79 under half-integer ranking (6 x 8.64 = 51.84 versus 60.50; 13 x 10.79 = 140.27 versus 129.50) because the table retained Table 7's counts instead of n = 7 and n = 12.\nAll eight remaining rank-mean, Wilcoxon z-test, and text-integrity checks reproduced cleanly.",
+  "work_meta": {
+    "title": "The Effect of Learning Geometry Topics of 7th Grade in Primary Education with Dynamic Geometer's Sketchpad Geometry Software to Success and Retention",
+    "doi": "",
+    "pmcid": "",
+    "openalex_id": "",
+    "pub_year": 2013,
+    "journal_name": "Turkish Online Journal of Educational Technology - TOJET",
+    "journal_issn": "1303-6521",
+    "subfield": "Educational Psychology & Learning Sciences",
+    "stratum": "community_added",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Cenk Kesan",
+        "orcid": null,
+        "position": "first",
+        "is_corresponding": false,
+        "institutions": []
+      },
+      {
+        "name": "Sevdane Caliskan",
+        "orcid": null,
+        "position": "last",
+        "is_corresponding": false,
+        "institutions": []
+      }
+    ],
+    "institutions": [],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2013-01-01",
+      "turnaround_days": null
+    }
+  },
+  "examination_scope": {
+    "schema": "academic-audit-scope.v1",
+    "examined_layers": [
+      "oa_pdf",
+      "statistical_tables",
+      "citation_and_references"
+    ],
+    "unexamined_layers": [
+      "trial_registry",
+      "version_alignment",
+      "funding_and_coi",
+      "plagiarism_and_overlap",
+      "supplementary_files",
+      "raw_dataset_reexecution",
+      "figures_and_plots"
+    ],
+    "unexamined_notes": {
+      "trial_registry": "Classroom quasi-experimental education study; no clinical trial registry record is claimed or applicable.",
+      "version_alignment": "No preprint or master's thesis source file is linked in source_snapshot.json for cross-version diffing.",
+      "funding_and_coi": "No funding or competing-interest disclosure appears in the PDF; external registries were not queried.",
+      "plagiarism_and_overlap": "Cross-document similarity screening against external ERIC PDFs or theses was not executed.",
+      "supplementary_files": "No supplementary student worksheets or Iteman item-analysis files were deposited with the article.",
+      "raw_dataset_reexecution": "Individual SFBS and Geometry Achievement scores (n = 42) were not published, precluding raw-data re-execution.",
+      "figures_and_plots": "The PDF contains no empirical plots or photographic figures; all quantitative findings appear in tables."
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_table7_exp_wilcoxon_nhst",
+      "check_type": "nhst",
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "claim_description": "Table 7 experimental group Wilcoxon Signed-Ranks comparison between post-test and 1-month retention test (z = 1.900, p = 0.125, p > 0.05).",
+      "counterfactual_summary": "For two-tailed z = 1.900, exact normal tail probability is 2 * (1 - Phi(1.900)) = 0.05743312 versus reported p = 0.125 (delta = 0.06756688). Even recomputing from Table 7's printed rank sums (T- = 48.00, T+ = 142.00, N_eff = 19 non-zero pairs after 2 ties) without ties gives |z| = 1.89138 and asymptotic p = 0.05857 (exact permutation p = 0.06021), and any tie adjustment strictly decreases Var(T) and increases |z| toward 1.900 (e.g., sum(t^3 - t) in 264..270 yields z = 1.900 and p = 0.0574). Achieving two-tailed p = 0.125 would require |z| = 1.53412. Both 0.05743 and 0.125 remain >= 0.05, so decision_flip is false.",
+      "source_locator": {
+        "source_id": "pdf_educ-ej1008875",
+        "source_kind": "oa_pdf",
+        "page_start": 5,
+        "page_end": 5,
+        "verbatim_quote": "Table 7: The comparison of the scores of post-test and retention test of the experimental group Retention Test- Post Test n Mean Total z p Level of Significance Negative Sequence 6 8,00 48,00 1,900 0,125 p> 0,05 The difference is not significant Positive Sequence 13 10,92 142,00 Equal 2 - - Total 21",
+        "anchored_numbers": [
+          "1,900",
+          "0,125",
+          "48,00",
+          "142,00",
+          "21"
+        ]
+      },
+      "params": {
+        "test_type": "z",
+        "stat": 1.9,
+        "reported_p": 0.125,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "tails": 2,
+        "alpha": 0.05
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "tailedness_verified": true,
+        "methods_quote": "SPSS 13.0 and Iteman program was used to analyze the data. Because the number of the subjects is less than 30, non-parametric statistics were used."
+      }
+    },
+    {
+      "id": "chk_table8_ctrl_neg_rank_mean",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "claim_description": "Table 8 control group Wilcoxon Signed-Ranks Negative Sequence reports n = 6 with Mean Rank = 8.64 and Rank Total = 60.50.",
+      "counterfactual_summary": "Under standard SPSS midrank scoring, every rank (and average over t >= 1 tied absolute differences k..k+t-1, equal to k + (t - 1)/2) is an exact integer or half-integer (items_per_score = 2). With n = 6, every valid mean rank must be an integer multiple of 1/12, yielding closest feasible 2-decimal values 103/12 = 8.5833 (8.58) and 104/12 = 8.6667 (8.67), ruling out 8.64 by 0.02667 rank units. Printed values also violate n * Mean = Total (6 * 8.64 = 51.84 vs 60.50; 60.50 / 6 = 10.0833). Inverting Total / Mean gives 60.50 / 8.64286 = 7, showing Table 8 carried over n = 6 from Table 7 in place of n = 7.",
+      "source_locator": {
+        "source_id": "pdf_educ-ej1008875",
+        "source_kind": "oa_pdf",
+        "page_start": 6,
+        "page_end": 6,
+        "verbatim_quote": "Table 8: The comparison of the scores of post-test and retention test of the control group Retention Test- Post Test n Mean Total z p Level of Significance Negative Sequence 6 8,64 60,50 1,402 0,161 p> 0,05 The difference is not significant Positive Sequence 13 10,79 129,50 Equal 2 - - Total 21",
+        "anchored_numbers": [
+          "6",
+          "8,64",
+          "60,50",
+          "1,402",
+          "0,161"
+        ]
+      },
+      "params": {
+        "n": 6,
+        "reported_mean": "8.64",
+        "decimals": 2,
+        "items_per_score": 2
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": true,
+        "unweighted_sample_confirmed": true,
+        "items_quote": "SPSS 13.0 and Iteman program was used to analyze the data. Because the number of the subjects is less than 30, non-parametric statistics were used."
+      }
+    },
+    {
+      "id": "chk_table8_ctrl_pos_rank_mean",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "claim_description": "Table 8 control group Wilcoxon Signed-Ranks Positive Sequence reports n = 13 with Mean Rank = 10.79 and Rank Total = 129.50.",
+      "counterfactual_summary": "Under half-integer midrank granularity (items_per_score = 2), n = 13 restricts feasible mean ranks to multiples of 1/26, whose nearest 2-decimal values around 10.79 are 280/26 = 10.7692 (10.77) and 281/26 = 10.8077 (10.81), excluding 10.79 by 0.01769 rank units. Directly multiplying printed cells gives 13 * 10.79 = 140.27 vs Total = 129.50 (129.50 / 13 = 9.9615). Meanwhile, 129.50 / 10.79167 = 12 (with 7 + 12 + 2 ties = 21 total subjects), proving n = 13 was carried over from Table 7 instead of n = 12.",
+      "source_locator": {
+        "source_id": "pdf_educ-ej1008875",
+        "source_kind": "oa_pdf",
+        "page_start": 6,
+        "page_end": 6,
+        "verbatim_quote": "Table 8: The comparison of the scores of post-test and retention test of the control group Retention Test- Post Test n Mean Total z p Level of Significance Negative Sequence 6 8,64 60,50 1,402 0,161 p> 0,05 The difference is not significant Positive Sequence 13 10,79 129,50 Equal 2 - - Total 21",
+        "anchored_numbers": [
+          "13",
+          "10,79",
+          "129,50",
+          "21"
+        ]
+      },
+      "params": {
+        "n": 13,
+        "reported_mean": "10.79",
+        "decimals": 2,
+        "items_per_score": 2
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": true,
+        "unweighted_sample_confirmed": true,
+        "items_quote": "SPSS 13.0 and Iteman program was used to analyze the data. Because the number of the subjects is less than 30, non-parametric statistics were used."
+      }
+    },
+    {
+      "id": "chk_table8_ctrl_wilcoxon_nhst",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "claim_description": "Table 8 control group Wilcoxon Signed-Ranks z-test (z = 1.402, p = 0.161).",
+      "counterfactual_summary": "For z = 1.402 (two-tailed), recomputed asymptotic p = 0.160915 (abs delta = 0.000085), matching printed p = 0.161 and showing SPSS computed z and p from the real rank sums (60.50 and 129.50) even though n = 6 and n = 13 were mistyped.",
+      "source_locator": {
+        "source_id": "pdf_educ-ej1008875",
+        "source_kind": "oa_pdf",
+        "page_start": 6,
+        "page_end": 6,
+        "verbatim_quote": "Table 8: The comparison of the scores of post-test and retention test of the control group Retention Test- Post Test n Mean Total z p Level of Significance Negative Sequence 6 8,64 60,50 1,402 0,161 p> 0,05 The difference is not significant Positive Sequence 13 10,79 129,50 Equal 2 - - Total 21"
+      },
+      "params": {
+        "test_type": "z",
+        "stat": 1.402,
+        "reported_p": 0.161,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "tails": 2,
+        "alpha": 0.05
+      },
+      "falsification_checks": {
+        "methods_quote": "SPSS 13.0 and Iteman program was used to analyze the data. Because the number of the subjects is less than 30, non-parametric statistics were used."
+      }
+    },
+    {
+      "id": "chk_table7_exp_neg_rank_mean",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "claim_description": "Table 7 experimental group Negative Sequence rank mean (n = 6, Mean = 8.00, Total = 48.00).",
+      "counterfactual_summary": "Integer rank sum 48.00 divided by n = 6 equals 8.0000 exactly (double sum 96 / 12 = 8.00).",
+      "source_locator": {
+        "source_id": "pdf_educ-ej1008875",
+        "source_kind": "oa_pdf",
+        "page_start": 5,
+        "page_end": 5,
+        "verbatim_quote": "Table 7: The comparison of the scores of post-test and retention test of the experimental group Retention Test- Post Test n Mean Total z p Level of Significance Negative Sequence 6 8,00 48,00 1,900 0,125 p> 0,05 The difference is not significant Positive Sequence 13 10,92 142,00 Equal 2 - - Total 21"
+      },
+      "params": {
+        "n": 6,
+        "reported_mean": "8.00",
+        "decimals": 2,
+        "items_per_score": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "SPSS 13.0 and Iteman program was used to analyze the data. Because the number of the subjects is less than 30, non-parametric statistics were used."
+      }
+    },
+    {
+      "id": "chk_table7_exp_pos_rank_mean",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "claim_description": "Table 7 experimental group Positive Sequence rank mean (n = 13, Mean = 10.92, Total = 142.00).",
+      "counterfactual_summary": "Rank sum 142.00 divided by n = 13 equals 10.9231 (rounded 10.92), matching integer double sum 284 / 26 = 10.9231.",
+      "source_locator": {
+        "source_id": "pdf_educ-ej1008875",
+        "source_kind": "oa_pdf",
+        "page_start": 5,
+        "page_end": 5,
+        "verbatim_quote": "Table 7: The comparison of the scores of post-test and retention test of the experimental group Retention Test- Post Test n Mean Total z p Level of Significance Negative Sequence 6 8,00 48,00 1,900 0,125 p> 0,05 The difference is not significant Positive Sequence 13 10,92 142,00 Equal 2 - - Total 21"
+      },
+      "params": {
+        "n": 13,
+        "reported_mean": "10.92",
+        "decimals": 2,
+        "items_per_score": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "SPSS 13.0 and Iteman program was used to analyze the data. Because the number of the subjects is less than 30, non-parametric statistics were used."
+      }
+    },
+    {
+      "id": "chk_table5_posttest_exp_rank_mean",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "claim_description": "Table 5 post-test Mann-Whitney U experimental group rank mean (n = 21, Mean = 25.71, Total = 540.00).",
+      "counterfactual_summary": "Rank sum 540.00 divided by n = 21 equals 25.7143 (rounded 25.71), and 540.00 + 363.00 = 903.00 = 42 * 43 / 2 with U = 132.00.",
+      "source_locator": {
+        "source_id": "pdf_educ-ej1008875",
+        "source_kind": "oa_pdf",
+        "page_start": 5,
+        "page_end": 5,
+        "verbatim_quote": "Table 5: The comparison of geometry achievement test scores of students in experimental and control group after the application Group n Mean Total U p Level of Significance Experimental Group 21 25,71 540,00 132,00 0,025 p <0,05 The difference is significant Control Group 21 17,29 363,00"
+      },
+      "params": {
+        "n": 21,
+        "reported_mean": "25.71",
+        "decimals": 2,
+        "items_per_score": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "SPSS 13.0 and Iteman program was used to analyze the data. Because the number of the subjects is less than 30, non-parametric statistics were used."
+      }
+    },
+    {
+      "id": "chk_table6_retention_exp_rank_mean",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "claim_description": "Table 6 retention Mann-Whitney U experimental group rank mean (n = 21, Mean = 25.74).",
+      "counterfactual_summary": "Half-integer GRIM reproduces Mean = 25.74 at double rank sum 1081 (Total = 540.50; 540.50 / 21 = 25.7381), confirming that printed Total = 540.00 in Table 6 is a -0.50 copy-paste typo from Table 5 because 540.50 + 362.50 = 903.00 and U = 441 + 231 - 540.50 = 131.50.",
+      "source_locator": {
+        "source_id": "pdf_educ-ej1008875",
+        "source_kind": "oa_pdf",
+        "page_start": 5,
+        "page_end": 5,
+        "verbatim_quote": "Table 6: The comparison of retention test scores of the students in experimental and control group 1 month after the application Group n Mean Total U p Level of Significance Experimental Group 21 25,74 540,00 131,50 0,025 p <0,05 The difference is significant Control Group 21 17,26 362,50"
+      },
+      "params": {
+        "n": 21,
+        "reported_mean": "25.74",
+        "decimals": 2,
+        "items_per_score": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "SPSS 13.0 and Iteman program was used to analyze the data. Because the number of the subjects is less than 30, non-parametric statistics were used."
+      }
+    },
+    {
+      "id": "chk_table10_ctrl_gender_post_female",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "claim_description": "Table 10 control group post-test gender comparison female rank mean (n = 13, Mean = 12.77, Total = 166.00).",
+      "counterfactual_summary": "Rank sum 166.00 / 13 = 12.7692 (rounded 12.77), confirming numeric accuracy for control group (n = 13, 8) despite the misprinted row label 'The Experimental Group'.",
+      "source_locator": {
+        "source_id": "pdf_educ-ej1008875",
+        "source_kind": "oa_pdf",
+        "page_start": 6,
+        "page_end": 6,
+        "verbatim_quote": "Table 10: The comparison of the scores of post-test, geometry achievement test, in terms of gender in control group The Experimental Group n Mean Total U p Level of Significance Female 13 12,77 166,00 29,00 0,094 p >0,05 The difference is not significant Male 8 8,13 65,00"
+      },
+      "params": {
+        "n": 13,
+        "reported_mean": "12.77",
+        "decimals": 2,
+        "items_per_score": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "SPSS 13.0 and Iteman program was used to analyze the data. Because the number of the subjects is less than 30, non-parametric statistics were used."
+      }
+    },
+    {
+      "id": "chk_table12_ctrl_gender_ret_female",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "claim_description": "Table 12 control group retention gender comparison female rank mean (n = 13, Mean = 11.65, Total = 151.50).",
+      "counterfactual_summary": "Half-integer rank sum 151.50 / 13 = 11.6538 (rounded 11.65), confirming numeric consistency for control group (n = 13, 8) despite the misprinted row label 'Experimental Group' and repeated Table 11 numbers (11.93, 8.67) in the surrounding paragraph.",
+      "source_locator": {
+        "source_id": "pdf_educ-ej1008875",
+        "source_kind": "oa_pdf",
+        "page_start": 7,
+        "page_end": 7,
+        "verbatim_quote": "Table 12: The comparison of retention test scores in terms of gender in control group Experimental Group n Mean Total U p Level of Significance Female 13 11,65 151,50 43,50 0,535 p >0,05 The difference is not significant Male 8 9,94 79,50"
+      },
+      "params": {
+        "n": 13,
+        "reported_mean": "11.65",
+        "decimals": 2,
+        "items_per_score": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "SPSS 13.0 and Iteman program was used to analyze the data. Because the number of the subjects is less than 30, non-parametric statistics were used."
+      }
+    },
+    {
+      "id": "chk_llm_prompt_residue",
+      "check_type": "llm_and_reference_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "claim_description": "Full-text screening of EJ1008875.pdf for unedited conversational LLM prompt or refusal strings.",
+      "counterfactual_summary": "Zero LLM prompt or refusal substrings matched across all 8 extracted pages.",
+      "source_locator": {
+        "source_id": "pdf_educ-ej1008875",
+        "source_kind": "oa_pdf",
+        "page_start": 1,
+        "page_end": 1,
+        "verbatim_quote": "In the experimental group, dynamic geometer's sketchpad geometry software adapted to Computer assisted instruction; and in the control group, traditional teaching method was used."
+      },
+      "params": {
+        "mode": "llm_prompt_residue",
+        "target_source_id": "pdf_educ-ej1008875",
+        "paper_title": "The Effect of Learning Geometry Topics of 7th Grade in Primary Education with Dynamic Geometer's Sketchpad Geometry Software to Success and Retention"
+      },
+      "falsification_checks": {
+        "methods_quote": "In the experimental group, dynamic geometer's sketchpad geometry software adapted to Computer assisted instruction; and in the control group, traditional teaching method was used."
+      }
+    }
+  ]
+}
