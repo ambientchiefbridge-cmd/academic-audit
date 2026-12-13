@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" role="img" aria-label="Forensic verification summary for ml-pmc9249733">
+  <rect x="0" y="0" width="920" height="420" fill="#f8fafc"/>
+  <text x="460" y="34" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#0f172a" text-anchor="middle">ml-pmc9249733: Two Confirmed Quantitative Discrepancies (PMC9249733)</text>
+
+  <!-- Left Panel: NHST Pearson Decision Mismatch & Main-Text vs Fig 5A Drift -->
+  <rect x="24" y="54" width="424" height="340" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="236" y="80" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">1. Novel Variants (n = 29): Fig. 5A vs. Results Prose</text>
+
+  <text x="44" y="110" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155">UniRep LDA Specificity Pearson r = 0.34 (df = 27, 2-sided)</text>
+  <rect x="44" y="122" width="380" height="58" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="56" y="142" font-family="Arial, sans-serif" font-size="12" fill="#991b1b">Results prose claim: listed among "significant correlations"</text>
+  <text x="56" y="160" font-family="Arial, sans-serif" font-size="12" fill="#0f172a">Exact t-test: t(27) = 1.8786, p = 0.0711 (&gt; 0.05, non-significant)</text>
+  <text x="56" y="175" font-family="Arial, sans-serif" font-size="11" fill="#475569">Raw CSV/code unrounded: r = 0.3422, t(27) = 1.8925, p = 0.0692</text>
+
+  <text x="44" y="206" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155">UniRep LDA Spearman rho &amp; p Contradiction</text>
+  <line x1="44" y1="216" x2="424" y2="216" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="44" y="236" font-family="Arial, sans-serif" font-size="11" fill="#475569">Affinity (n=29):</text>
+  <text x="150" y="236" font-family="Arial, sans-serif" font-size="11" fill="#b91c1c">Text: rho=0.46, p=0.01</text>
+  <text x="290" y="236" font-family="Arial, sans-serif" font-size="11" fill="#15803d">Fig 5A/Code: 0.42, p=0.022</text>
+
+  <text x="44" y="258" font-family="Arial, sans-serif" font-size="11" fill="#475569">OVA Spec (n=29):</text>
+  <text x="150" y="258" font-family="Arial, sans-serif" font-size="11" fill="#b91c1c">Text: rho=0.43, p=0.02</text>
+  <text x="290" y="258" font-family="Arial, sans-serif" font-size="11" fill="#15803d">Fig 5A/Code: 0.37, p=0.047</text>
+
+  <rect x="44" y="278" width="380" height="96" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="56" y="298" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Control &amp; Cross-Check Summary (Fig. 5B &amp; Fig. 4D)</text>
+  <text x="56" y="317" font-family="Arial, sans-serif" font-size="11" fill="#334155">PhysChem Fig. 5B OVA: rho=0.45, r=0.49 (exact p=0.0072 &lt; 0.05)</text>
+  <text x="56" y="335" font-family="Arial, sans-serif" font-size="11" fill="#334155">Pareto IgG Fig. 4D: 15/41 (37%), 13/15 (87%), 21/23 (91%) clean</text>
+  <text x="56" y="353" font-family="Arial, sans-serif" font-size="11" fill="#334155">Pareto IgG correlations: scripts slice 0:42 (+WT) vs. 41 text</text>
+
+  <!-- Right Panel: Sandbox Leave-One-Out PhysChem pI Omission -->
+  <rect x="472" y="54" width="424" height="340" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="684" y="80" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">2. LOO PhysChem: 26 Methods Features vs. 25-Feature Code Bug</text>
+
+  <rect x="492" y="98" width="384" height="62" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="504" y="117" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e40af">Declared Methods Pipeline (Sec. 4, 26 descriptors incl. pI)</text>
+  <text x="504" y="134" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">20 AA counts + 4 chemical classes + hydropathy + ExPASy pI</text>
+  <text x="504" y="150" font-family="Arial, sans-serif" font-size="11" fill="#b91c1c">Site 50E OVA LOO rho = 0.5735 | Site 54R OVA rho = 0.4078 (p=0.093 ns)</text>
+
+  <line x1="684" y1="160" x2="684" y2="188" stroke="#dc2626" stroke-width="2"/>
+  <polygon points="678,184 690,184 684,193" fill="#dc2626"/>
+  <text x="698" y="179" font-family="Arial, sans-serif" font-size="10" fill="#dc2626">holdout_utils.py:201 inplace=True returns None (drops pI)</text>
+
+  <rect x="492" y="194" width="384" height="62" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="504" y="213" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#92400e">Counterfactual 25-Feature Subset (omits pI, matches Fig. S10)</text>
+  <text x="504" y="230" font-family="Arial, sans-serif" font-size="11" fill="#1e293b">20 AA counts + 4 chemical classes + hydropathy (no feature 25 pI)</text>
+  <text x="504" y="246" font-family="Arial, sans-serif" font-size="11" fill="#0f172a">Site 50E OVA LOO rho = 0.7034 (0.70**) | Site 54R rho = 0.4904 (0.49*, p=0.039)</text>
+
+  <!-- Bar comparison inside right panel -->
+  <text x="492" y="280" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#334155">Spearman rho in Sandboxed Re-Execution (Supplementary Fig. 10)</text>
+  <text x="492" y="304" font-family="Arial, sans-serif" font-size="11" fill="#334155">50E (26 feat):</text>
+  <rect x="595" y="293" width="160" height="14" fill="#3b82f6"/>
+  <text x="762" y="304" font-family="Arial, sans-serif" font-size="11" fill="#0f172a">0.574 (Methods)</text>
+
+  <text x="492" y="326" font-family="Arial, sans-serif" font-size="11" fill="#334155">50E (25 feat):</text>
+  <rect x="595" y="315" width="196" height="14" fill="#d97706"/>
+  <text x="798" y="326" font-family="Arial, sans-serif" font-size="11" fill="#0f172a">0.703 (Fig S10D)</text>
+
+  <text x="492" y="352" font-family="Arial, sans-serif" font-size="11" fill="#334155">54R (26 feat):</text>
+  <rect x="595" y="341" width="114" height="14" fill="#64748b"/>
+  <text x="716" y="352" font-family="Arial, sans-serif" font-size="11" fill="#0f172a">0.408 (p=0.093 ns)</text>
+
+  <text x="492" y="374" font-family="Arial, sans-serif" font-size="11" fill="#334155">54R (25 feat):</text>
+  <rect x="595" y="363" width="137" height="14" fill="#dc2626"/>
+  <text x="739" y="374" font-family="Arial, sans-serif" font-size="11" fill="#0f172a">0.490 (Fig S10B*)</text>
+</svg>
