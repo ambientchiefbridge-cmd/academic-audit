@@ -1,0 +1,160 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc13531305",
+  "track": "nutrition-epi",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This audit checked three printed items from a cohort study of COVID-19 and new-onset pulmonary hypertension: a subdistribution hazard ratio in Table 3, a hazard ratio in Table 4, and race counts in Table 1. Each checked interval has a geometric midpoint inside the rounding interval of its printed ratio, and the race categories sum to the printed group sizes. Several printed percentages, one missing significance marker, and matched-control counts in Table 2 are recorded but not counted. The checks are arithmetic only and do not assess confounding or the model.",
+  "work_meta": {
+    "title": "Elevated risk of first-time pulmonary hypertension among COVID-19 survivors: a 4.5-year longitudinal study.",
+    "doi": "10.1183/23120541.01768-2025",
+    "pmcid": "PMC13531305",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "ERJ open research",
+    "journal_issn": "2312-0541",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Sagar Changela",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Roham Hadidchi",
+        "orcid": "0009-0007-2231-0172",
+        "position": "middle"
+      },
+      {
+        "name": "Japji Madan",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Sonya S Henry",
+        "orcid": "0000-0002-6471-4569",
+        "position": "middle"
+      },
+      {
+        "name": "Tim Q Duong",
+        "orcid": "0000-0001-6403-2827",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Albert Einstein College of Medicine and Montefiore Medical Center",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_shr_unmatched_hosp_ci_midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 5.21,
+        "ci_low": 4.77,
+        "ci_high": 5.69,
+        "decimals": 2,
+        "ratio_kind": "sHR",
+        "ci_level": 0.95
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13531305",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Unmatched data 1:2 propensity score matched data COVID-19 hospitalised versus COVID-negative 5.21 (4.77-5.69) 1.41 (1.27-1.57) COVID-19 non-hospitalised versus COVID-negative 1.58 (1.42-1.76) 1.42 (1.25-1.61)",
+        "xpath": ".//table-wrap[@id='TB3']",
+        "anchored_numbers": [
+          "5.21",
+          "4.77",
+          "5.69"
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Univariate Fine-Gray competing risk regression for pulmonary hypertension incidence on unmatched and propensity"
+      },
+      "counterfactual_summary": "For sHR 5.21 with 95% CI 4.77 to 5.69 (Table 3, hospitalised versus COVID-negative, unmatched), the geometric midpoint is sqrt(4.77 x 5.69) = 5.2097, inside the rounding interval [5.205, 5.215) of the printed ratio. Moving each printed CI endpoint by up to 0.005 gives a midpoint range of [5.2047, 5.2148]. The printed ratio sits at position 0.500 on the log-scale interval. The implied log-scale standard error is 0.0450 and the Wald z is 36.69 (derived; not printed)."
+    },
+    {
+      "id": "chk_hr_troponin_ci_midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.61,
+        "ci_low": 1.05,
+        "ci_high": 2.48,
+        "decimals": 2,
+        "ratio_kind": "HR",
+        "ci_level": 0.95
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13531305",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Troponin (>0.04 ng·mL -1 ) 559/3024 (18.5) 1.61 * (1.05-2.48)",
+        "xpath": ".//table-wrap[@id='TB4']",
+        "anchored_numbers": [
+          "1.61",
+          "1.05",
+          "2.48"
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Hazard ratios were adjusted for age, race, sex, ethnicity and all the comorbidities listed in table 1."
+      },
+      "counterfactual_summary": "For adjusted HR 1.61 with 95% CI 1.05 to 2.48 (Table 4, troponin, hospitalised COVID-19), the geometric midpoint is sqrt(1.05 x 2.48) = 1.6137, inside the rounding interval [1.605, 1.615) of the printed ratio. Moving each printed CI endpoint by up to 0.005 gives a midpoint range of [1.6082, 1.6192]. The printed ratio sits at position 0.497 on the log-scale interval. The implied log-scale standard error is 0.2193 and the Wald z is 2.17 with two-sided p 0.0299 (derived; not printed)."
+    },
+    {
+      "id": "chk_race_row_totals_table1_AB",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "table": [
+          [
+            2035,
+            5388,
+            537,
+            7761
+          ],
+          [
+            4545,
+            13437,
+            2189,
+            23569
+          ]
+        ],
+        "reported_row_totals": [
+          15721,
+          43740
+        ]
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13531305",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Race and ethnicity Non-Hispanic White 2035 (12.94) 4545 (10.39) 118 094 (13.56) 0.02 0.1 0.08 Black 5388 (34.27) 13 437 (30.72) 232 402 (26.69)",
+        "xpath": ".//table-wrap[@id='TB1']",
+        "anchored_numbers": [
+          "2035",
+          "12.94"
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Data are presented as n, mean± sd or n (%), unless otherwise stated."
+      },
+      "counterfactual_summary": "The four race categories in Table 1 for the hospitalised (A) and non-hospitalised (B) columns sum to the printed group sizes 15721 and 43740 (derived row sums 15721 and 43740). All eight printed percentages for these two columns reproduce at printed precision when recomputed as count divided by group size (A: [12.94, 34.27, 3.42, 49.37]; B: [10.39, 30.72, 5.0, 53.88])."
+    }
+  ]
+}
