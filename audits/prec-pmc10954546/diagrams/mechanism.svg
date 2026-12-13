@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" role="img" aria-label="Mechanism comparing declared Spearman n=1440 protocol against executed Pearson n=606 tumor-only code in Fig. 2h">
+  <rect x="0" y="0" width="920" height="420" fill="#f8fafc"/>
+  <text x="460" y="34" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Figure 2h Mechanism: Declared Methods vs. Executed Figure2.r Code</text>
+  <text x="460" y="56" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#475569">Han et al., Nature 2024 (PMC10954546) | Dataset: Fig2k_scatterData.rds vs. Fig2k_VlnPlotData-v1.rds</text>
+
+  <!-- Left box: Declared protocol -->
+  <rect x="30" y="80" width="405" height="295" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+  <rect x="30" y="80" width="405" height="38" rx="10" fill="#0284c7"/>
+  <text x="232" y="104" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Declared Protocol (Caption, Methods, MOESM2/3)</text>
+
+  <text x="48" y="145" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Reported Cell Cohort (Fig. 2h caption):</text>
+  <text x="58" y="166" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#334155">1,440 KACs total across normal lung and tumor</text>
+  <text x="58" y="185" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#334155">606 tumor + 834 non-tumor (103 adj, 298 int, 433 dist)</text>
+  <text x="58" y="204" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#334155">MOESM2 p. 6: "No data were excluded from this study"</text>
+
+  <text x="48" y="236" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. Declared Correlation Estimator:</text>
+  <text x="58" y="257" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#334155">Spearman rank correlation (R, cor.test Spearman)</text>
+
+  <rect x="48" y="276" width="368" height="82" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="60" y="298" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">Spearman Output on Plotted Tumor KACs (n = 606):</text>
+  <text x="60" y="320" font-family="monospace" font-size="12" fill="#1e40af">KAC vs KRAS:     rho = +0.5193  (P = 3.80e-43)</text>
+  <text x="60" y="340" font-family="monospace" font-size="12" fill="#1e40af">KAC vs Alveolar: rho = -0.7765  (P = 3.00e-123)</text>
+
+  <!-- Arrow -->
+  <line x1="440" y1="228" x2="480" y2="228" stroke="#dc2626" stroke-width="3"/>
+  <polygon points="480,222 492,228 480,234" fill="#dc2626"/>
+  <text x="462" y="214" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#b91c1c">DRIFT</text>
+
+  <!-- Right box: Actual Code -->
+  <rect x="495" y="80" width="395" height="295" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <rect x="495" y="80" width="395" height="38" rx="10" fill="#dc2626"/>
+  <text x="692" y="104" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Actual Executed Code (Figure2.r L203-231)</text>
+
+  <text x="513" y="145" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Tumor-Only Input RDS (Fig2k_scatterData.rds):</text>
+  <text x="523" y="166" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#334155">Contains 5,934 tumor cells (100% Field.x == "tumor")</text>
+  <text x="523" y="185" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#991b1b">Drops 834 normal KACs (57.9%) -&gt; n = 606 KACs left</text>
+  <text x="523" y="204" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#334155">Fig2k_VlnPlotData-v1.rds omits ownKRAS column</text>
+
+  <text x="513" y="236" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. Substituted Linear Estimator:</text>
+  <text x="523" y="257" font-family="monospace" font-size="11.5" fill="#991b1b">geom_smooth(method=lm) + stat_cor(method="pearson")</text>
+
+  <rect x="513" y="276" width="359" height="82" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="525" y="298" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#991b1b">Printed Figure 2h Output (Exact Pearson Match):</text>
+  <text x="525" y="320" font-family="monospace" font-size="12" fill="#7f1d1d">KAC vs KRAS:     r = +0.4549 -&gt; "R = 0.45"  (+0.0644 shift)</text>
+  <text x="525" y="340" font-family="monospace" font-size="12" fill="#7f1d1d">KAC vs Alveolar: r = -0.7745 -&gt; "R = -0.77" (P = 3.01e-122)</text>
+
+  <text x="460" y="400" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#64748b">All non-scatter controls verified cleanly: Fig. 2d Kruskal-Wallis P = 2.39e-4; Fig. 2e Fisher P = 3.16e-140; ED Fig. 9f MW P = 1.21e-8.</text>
+</svg>
