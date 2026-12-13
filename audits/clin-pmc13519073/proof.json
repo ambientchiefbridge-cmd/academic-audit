@@ -1,0 +1,243 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc13519073",
+  "track": "clinical-trials",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "The audit checked the arithmetic of the baseline and adverse event tables, the response rate, and the registry record for this phase I nivolumab and transarterial chemoembolization trial, and the counted values reconcile. One discussion sentence gives 22 percent of patients with BCLC stage C disease, which no count of 19 patients produces, while Table 1 lists 5 of 19 (26.3 percent). Because the sentence does not state its denominator and 4 of 18 gives 22.2 percent, that value is reported as an observation and not counted.",
+  "work_meta": {
+    "title": "A multicenter pilot study of nivolumab with drug-eluting bead transarterial chemoembolization in patients with liver-limited hepatocellular carcinoma.",
+    "doi": "10.1016/j.esmogo.2026.100402",
+    "pmcid": "PMC13519073",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "ESMO gastrointestinal oncology",
+    "journal_issn": "2949-8198",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT03143270"
+    ],
+    "authors": [
+      {
+        "name": "J J Harding",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "O M Fitzpatrick",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "J F Chou",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "H Yarmohammadi",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "G K Abou-Alfa",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Memorial Sloan Kettering Cancer Center",
+        "ror": null
+      },
+      {
+        "name": "Weill Cornell Medical College",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_grim_orr_21pct",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13519073",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "patient received corticosteroids to treat immune-related AEs. Antitumor activity and outcomes Among 19 assessable patients, the ORR was 21% [95% confidence interval (CI) 6% to 44%] with 4 patients achieving partial response (PR; Figure",
+        "xpath": ".//sec[@id='sec3']"
+      },
+      "params": {
+        "n": 19,
+        "reported_mean": "0.21",
+        "decimals": 2,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "methods_quote": "Patient demographic and disease characteristics were summarized using descriptive statistics: frequency and percentage for categorical values",
+        "denominator_note": "The text calls the 19 patients assessable and separately reports one non-assessable patient; the printed 21 percent equals 4 of 19 and is reproduced with denominator 19 only."
+      },
+      "counterfactual_summary": "Four of 19 is 21.05 percent, which rounds to the printed 21 percent. Four of 18 would be 22.2 percent, so the printed value is reproduced only with denominator 19."
+    },
+    {
+      "id": "chk_contingency_t1_sex_cohort",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13519073",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "19) Age at enrollment, years median (range) 69 (66, 72) 66 (63, 76) 67 (54, 78) 67 (54, 78) Sex Female 0 (0%) 1 (33.3%) 3 (23.1%) 4 (21.1%) Male 3 (100%) 2 (66.7%) 10 (76.9%) 15 (78.9%) HCC etiology HBV 1 (33.3%) 0 (0%) 1 (7.7%) 2 (10.5%) HCV 2",
+        "xpath": ".//table-wrap[@id='tbl1']"
+      },
+      "params": {
+        "table": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            3,
+            2,
+            10
+          ]
+        ],
+        "reported_row_totals": [
+          4,
+          15
+        ],
+        "reported_col_totals": [
+          3,
+          3,
+          13
+        ],
+        "stated_subject_n": 19
+      },
+      "falsification_checks": {
+        "methods_quote": "Patient demographic and disease characteristics were summarized using descriptive statistics: frequency and percentage for categorical values"
+      },
+      "counterfactual_summary": "Female and male counts of 4 and 15 sum to 19 and match the cohort sizes 3, 3 and 13. The male share overall is 15 of 19 (78.9 percent), as printed."
+    },
+    {
+      "id": "chk_contingency_t3_liver_ae",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13519073",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Treatment-related liver-specific adverse events Event Grade 1 Grade 2 Grade 3 Grade 4 Total Ascites 0 (0%) 0 (0%) 0 (0%) 0 (0%) 0 (0%) ALT increased 3 (9.1%) 3 (9.1%) 5 (15.2%) 0 (0%) 11 (33.3%) Alkaline phosphatase increased 0 (0%) 5 (15.2%)",
+        "xpath": ".//table-wrap[@id='tbl3']"
+      },
+      "params": {
+        "table": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            3,
+            5,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            6,
+            1
+          ],
+          [
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "reported_row_totals": [
+          0,
+          11,
+          5,
+          10,
+          4,
+          0,
+          1,
+          2
+        ],
+        "reported_col_totals": [
+          5,
+          16,
+          11,
+          1
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Patient demographic and disease characteristics were summarized using descriptive statistics: frequency and percentage for categorical values"
+      },
+      "counterfactual_summary": "Grade columns sum to 5, 16, 11 and 1, and row totals sum to 33, matching the printed table totals. The grade 3 or higher count for ALT in this table is 5, which is discussed under the unverified text counts."
+    },
+    {
+      "id": "chk_registry_primary_enrollment",
+      "check_type": "registry_diff",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13519073",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "and Supplementary Figure S1 , available at https://doi.org/10.1016/j.esmogo.2026.100402 ). The primary objective was to assess safety and tolerability. Secondary objectives were to determine the best objective response rate (ORR) to combination",
+        "xpath": ".//sec[@id='sec2']"
+      },
+      "params": {
+        "nct_source_id": "ctgov_nct03143270",
+        "paper_claims": {
+          "published_primary_outcomes": [
+            "Number of participants with treatment-related adverse events as assessed by CTCAE v4.0"
+          ],
+          "analyzed_n": 19,
+          "disclosed_in_paper": false
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Patient demographic and disease characteristics were summarized using descriptive statistics: frequency and percentage for categorical values",
+        "amendment_disclosure_searched": "Registry primary outcome matches the paper's safety primary objective (token overlap 1.0). The registry lists no secondary outcomes to compare."
+      },
+      "counterfactual_summary": "Registered actual enrollment is 20 and the paper analyzes 19, a ratio of 0.95, inside the 25 percent tolerance of the kernel. The one-patient difference is reported in the report and was not counted."
+    }
+  ]
+}
