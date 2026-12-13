@@ -1,0 +1,307 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc10972757",
+  "track": "ml-compbio",
+  "target": {
+    "pmcid": "PMC10972757",
+    "doi": "10.1038/s41586-024-07171-z",
+    "title": "Spatially organized cellular communities form the developing human heart",
+    "journal": "Nature",
+    "publication_date": "2024-03-13",
+    "openalex_id": "W4392747569"
+  },
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "The Nature article reports 258,237 MERFISH cells after adaptive filtering and cites Supplementary Table 12, while stating in its Reporting Summary that no data was excluded. Yet the exhaustive 13-community breakdown in Fig. 2e totals only 228,635 cells (matching Supplementary Table 12 and the authors' analysis notebook), leaving 29,602 cells (11.5%) missing. In the ventricular analysis, ~180,000 cell zones drop to 152,720 cells (a 27,280-cell gap). Local author notebooks trace these gaps to undocumented removal of non-cardiac regions and whole Leiden clusters. Mouse knockout wall-thickness source data reproduce cleanly.",
+  "checks": [
+    {
+      "id": "sc_main_258k_vs_228k",
+      "check_type": "supplement_conservation",
+      "description": "Overall MERFISH denominator check: Main text Par5 claims 258,237 cells referencing Supplementary Table 12, whereas Fig. 2e / Extended Data Fig. 5d-e (Par61) enumerate all 13 cellular communities totaling 228,635 cells (gap of 29,602 cells, 11.46%), with Reporting Summary MOESM2 p. 2 declaring no data exclusions.",
+      "source_locator": {
+        "source_id": "pmc_xml",
+        "source_kind": "jats_xml",
+        "xpath": "//p[@id='Par5']",
+        "verbatim_quote": "After cell segmentation and adaptive filtering, we obtained 108.2 million transcripts from 258,237 cells across three experiments (Extended Data Fig. 2a and Supplementary Table 12 ).",
+        "anchored_numbers": [
+          "108.2",
+          "258,237",
+          "12"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_xml",
+          "source_kind": "jats_xml",
+          "xpath": "//p[@id='Par61']",
+          "verbatim_quote": "The sample sizes for the violin plot in Fig. 2e are listed as follows: from top to bottom, n = 9,106, 7,661, 19,901, 3,791, 4,003, 60,810, 28,263, 16,369, 6,956, 21,087, 17,940, 5,135 and 27,613 cells.",
+          "anchored_numbers": [
+            "9,106",
+            "7,661",
+            "19,901",
+            "60,810",
+            "28,263",
+            "27,613"
+          ]
+        },
+        {
+          "source_id": "moesm2_reporting_summary",
+          "source_kind": "oa_pdf",
+          "page_start": 2,
+          "page_end": 2,
+          "verbatim_quote": "Data exclusions No data was excluded."
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 258237,
+        "supplement_subgroup_ns": [
+          9106,
+          7661,
+          19901,
+          3791,
+          4003,
+          60810,
+          28263,
+          16369,
+          6956,
+          21087,
+          17940,
+          5135,
+          27613
+        ],
+        "declared_missing_or_excluded": 0,
+        "subgroup_labels": [
+          "CC_1",
+          "CC_2",
+          "CC_3",
+          "CC_4",
+          "CC_5",
+          "CC_6",
+          "CC_7",
+          "CC_8",
+          "CC_9",
+          "CC_10",
+          "CC_11",
+          "CC_12",
+          "CC_13"
+        ],
+        "partition_confirmed": true
+      },
+      "claimed_verdict": "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY",
+      "falsification_checks": {
+        "supplement_footnotes_checked": "Checked Fig. 2e legend, Extended Data Fig. 5d-e legends, Extended Data Fig. 2g (227,185 sum omitting 1,562 adFibro), Methods Par61, Supplementary Table 12 (228,635 rows, 101,244,086 transcripts), Supplementary Table 13 (258,218 cells, 107,529,674 transcripts), MOESM1 (53 pp.), MOESM3 (42 pp.), and Reporting Summary MOESM2 p. 2 ('No data was excluded.').",
+        "missing_data_or_covariate_rule_checked": "Confirmed locally via ChiLab-UCSD/Heart_MERFISH_analysis (4f0cebb457d8ae3666ed1874def487a9c6653d45) MERFISH_analysis.ipynb ([228635 rows x 6 columns]: R77_4C4=72,962, R78_4C12=75,782, R78_4C15=79,891) and Table 12 (228,635 rows) that 228,635 is the full analyzed MERFISH atlas after undisclosed exclusion of 11,963 manual 'Remove' region cells plus Leiden clusters 21, 27, 34 and vCM subclusters 5, 10.",
+        "methods_quote": "We performed Leiden clustering utilizing a resolution of 2 because the additional clusters gained at higher resolutions either did not have differentially expressed genes or were related to technical imaging artefacts."
+      }
+    },
+    {
+      "id": "sc_ventricle_180k_vs_152k",
+      "check_type": "supplement_conservation",
+      "description": "Ventricular MERFISH denominator check: Extended Data Fig. 9b legend (Par74) states ~180,000 ventricular cell zones were clustered into 9 ventricular cellular communities, whereas Extended Data Fig. 9d-e (Par61) enumerate all 9 communities summing to 152,720 cells (gap of 27,280 cells, 15.16%), with MOESM2 declaring no data exclusions.",
+      "source_locator": {
+        "source_id": "pmc_xml",
+        "source_kind": "jats_xml",
+        "xpath": "//p[@id='Par74']",
+        "verbatim_quote": "~180,000 ventricular cell zones were clustered into specific ventricular cellular communities as shown by UMAP and colored by community.",
+        "anchored_numbers": [
+          "180,000"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_xml",
+          "source_kind": "jats_xml",
+          "xpath": "//p[@id='Par61']",
+          "verbatim_quote": "Extended Data Fig. 9d : from left to right, n = 9,723, 18,908, 21,203, 8,042, 47,906, 16,225, 5,814, 6,307 and 18,592 cells.",
+          "anchored_numbers": [
+            "9,723",
+            "18,908",
+            "21,203",
+            "8,042",
+            "47,906",
+            "16,225",
+            "5,814",
+            "6,307",
+            "18,592"
+          ]
+        },
+        {
+          "source_id": "moesm2_reporting_summary",
+          "source_kind": "oa_pdf",
+          "page_start": 2,
+          "page_end": 2,
+          "verbatim_quote": "Data exclusions No data was excluded."
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 180000,
+        "supplement_subgroup_ns": [
+          9723,
+          18908,
+          21203,
+          8042,
+          47906,
+          16225,
+          5814,
+          6307,
+          18592
+        ],
+        "declared_missing_or_excluded": 0,
+        "subgroup_labels": [
+          "Ventricular_CC_1",
+          "Ventricular_CC_2",
+          "Ventricular_CC_3",
+          "Ventricular_CC_4",
+          "Ventricular_CC_5",
+          "Ventricular_CC_6",
+          "Ventricular_CC_7",
+          "Ventricular_CC_8",
+          "Ventricular_CC_9"
+        ],
+        "partition_confirmed": true
+      },
+      "claimed_verdict": "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY",
+      "falsification_checks": {
+        "supplement_footnotes_checked": "Checked Extended Data Fig. 9 legend (Par74), Par61 (Extended Data Fig. 9d and 9e forward and reverse sample lists), MOESM1, MOESM3, and Reporting Summary MOESM2 p. 2; zero excluded ventricular cluster counts or filtering denominators are reported.",
+        "missing_data_or_covariate_rule_checked": "Confirmed locally in ChiLab-UCSD/Heart_MERFISH_analysis MERFISH_ventricle_community_analysis.ipynb (L209-L255) that after subsetting to ventricular cells (186,257 non-atrial rows in *_atria_2.csv), 10 of 59 Leiden res=5 subclusters (27, 39, 42, 43, 48, 50, 51, 52, 55, 58) were mapped to 'Remove' and filtered out before zone clustering, shrinking the analyzed ventricular count to 152,720.",
+        "methods_quote": "To investigate the cellular populations in the ventricle specifically (both 13 p.c.w. and 15 p.c.w.), we manually defined the ventricular region, subsetted the MERFISH dataset to those cells populating the ventricle and performed Leiden clustering using a similar strategy to that used in the overall clustering (resolution of 5)."
+      }
+    },
+    {
+      "id": "clean_timeline",
+      "check_type": "editorial_and_cartel_forensics",
+      "description": "Peer review chronology check on JATS pub-history metadata (received 2022-11-21, accepted 2024-02-07, published 2024-03-13; 443 days).",
+      "source_locator": {
+        "source_id": "pmc_xml",
+        "source_kind": "jats_xml",
+        "xpath": "//article-title",
+        "verbatim_quote": "Spatially organized cellular communities form the developing human heart"
+      },
+      "params": {
+        "mode": "review_timeline_impossibility",
+        "received_date": "2022-11-21",
+        "accepted_date": "2024-02-07",
+        "published_date": "2024-03-13",
+        "article_kind": "empirical"
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "methods_quote": "Nature thanks Carlos Talavera-López, Eva van Rooij and the other, anonymous, reviewer(s) for their contribution to the peer review of this work."
+      }
+    },
+    {
+      "id": "clean_llm_residue",
+      "check_type": "llm_and_reference_forensics",
+      "description": "Full JATS XML text screen for unedited LLM assistant prompt or refusal boilerplate across PMC10972757 (0 unquoted hits).",
+      "source_locator": {
+        "source_id": "pmc_xml",
+        "source_kind": "jats_xml",
+        "xpath": "//article-title",
+        "verbatim_quote": "Spatially organized cellular communities form the developing human heart"
+      },
+      "params": {
+        "mode": "llm_prompt_residue",
+        "target_source_id": "pmc_xml",
+        "paper_title": "Spatially organized cellular communities form the developing human heart"
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "methods_quote": "Spatially organized cellular communities form the developing human heart"
+      }
+    },
+    {
+      "id": "clean_moesm5_fig5f",
+      "check_type": "spreadsheet_forensics",
+      "description": "Spreadsheet XML and microdata integrity screen on Fig. 5f Source Data (41586_2024_7171_MOESM5_ESM.xlsx, 24 rows for E17.5 WT vs KO wall thickness).",
+      "source_locator": {
+        "source_id": "pmc_xml",
+        "source_kind": "jats_xml",
+        "xpath": "//p[@id='Par5']",
+        "verbatim_quote": "After cell segmentation and adaptive filtering, we obtained 108.2 million transcripts from 258,237 cells across three experiments (Extended Data Fig. 2a and Supplementary Table 12 ).",
+        "anchored_numbers": [
+          "108.2",
+          "258,237",
+          "12"
+        ]
+      },
+      "params": {
+        "dataset_source_id": "moesm5_source_data",
+        "filename": "41586_2024_7171_MOESM5_ESM.xlsx",
+        "has_header": true
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "methods_quote": "For the migration distance, ventricular wall thickness and qPCR results, we used a one-way analysis of variance using R (v.4.2.0; https://www.r-project.org/ )."
+      }
+    },
+    {
+      "id": "clean_moesm6_ed12b",
+      "check_type": "spreadsheet_forensics",
+      "description": "Spreadsheet XML and microdata integrity screen on Extended Data Fig. 12b Source Data (41586_2024_7171_MOESM6_ESM.xlsx, 96 rows across E12.5-P1).",
+      "source_locator": {
+        "source_id": "pmc_xml",
+        "source_kind": "jats_xml",
+        "xpath": "//p[@id='Par5']",
+        "verbatim_quote": "After cell segmentation and adaptive filtering, we obtained 108.2 million transcripts from 258,237 cells across three experiments (Extended Data Fig. 2a and Supplementary Table 12 ).",
+        "anchored_numbers": [
+          "108.2",
+          "258,237",
+          "12"
+        ]
+      },
+      "params": {
+        "dataset_source_id": "moesm6_source_data",
+        "filename": "41586_2024_7171_MOESM6_ESM.xlsx",
+        "has_header": true
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "methods_quote": "For the migration distance, ventricular wall thickness and qPCR results, we used a one-way analysis of variance using R (v.4.2.0; https://www.r-project.org/ )."
+      }
+    }
+  ],
+  "examination_scope": {
+    "schema": "academic-audit-scope.v1",
+    "examined_layers": [
+      "jats_xml",
+      "oa_pdf",
+      "citation_and_references",
+      "supplementary_files"
+    ],
+    "unexamined_layers": [
+      "statistical_tables",
+      "trial_registry",
+      "version_alignment",
+      "funding_and_coi",
+      "plagiarism_and_overlap",
+      "raw_dataset_reexecution",
+      "figures_and_plots"
+    ],
+    "examined_labels": [
+      "JATS full-text XML",
+      "open-access PDF text",
+      "citation and reference integrity",
+      "supplementary spreadsheets and files"
+    ],
+    "unexamined_labels": [
+      "published statistics and tables",
+      "trial registry alignment",
+      "preprint-to-journal version alignment",
+      "funding and competing-interest disclosures",
+      "textual overlap and paraphrasing",
+      "deposited raw data and code rerun",
+      "figure panels and plot geometry"
+    ],
+    "scope_summary": "Examined: JATS full-text XML, open-access PDF text, citation and reference integrity, supplementary spreadsheets and files. Not in scope: published statistics and tables, trial registry alignment, preprint-to-journal version alignment, funding and competing-interest disclosures, textual overlap and paraphrasing.",
+    "unexamined_notes": {
+      "statistical_tables": "Supplementary Table 12/13 audited locally via MOESM4_ESM.zip (>25 MB public URL cap).",
+      "raw_dataset_reexecution": "Raw MERFISH spatial expression matrices (.h5ad / Dryad images) not re-run locally.",
+      "figures_and_plots": "Figures 2, 5, Extended Data 2, 9, and 12 visually inspected; no pixel clone kernel run.",
+      "funding_and_coi": "NSF 2135720 checked against Shaochen Chen externally; not bundled in snapshot.",
+      "trial_registry": "Observational developmental tissue atlas; not a clinical trial.",
+      "version_alignment": "No preprint snapshot compared against final published JATS XML.",
+      "plagiarism_and_overlap": "External corpus overlap not run beyond full-text LLM residue check."
+    }
+  }
+}
