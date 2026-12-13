@@ -1,0 +1,211 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "psyc-pmc9241245",
+  "track": "psych-behavior",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "The audit recomputed the log-scale confidence-interval midpoints and the implied Wald p-values for the odds ratios in Tables 2 to 4 of this polygenic risk score paper. Four rows were checked: the Hispanic/Latino top 2% contrast, the European per-SD odds ratio, the Warfarin top 2% row, and the Taiwan Biobank Batch 3 top 2% row. All four reproduce within the printed rounding, and no CI-versus-p decision contradiction was found.",
+  "work_meta": {
+    "title": "Development and validation of a trans-ancestry polygenic risk score for type 2 diabetes in diverse populations.",
+    "doi": "10.1186/s13073-022-01074-2",
+    "pmcid": "PMC9241245",
+    "openalex_id": "",
+    "pub_year": 2022,
+    "journal_name": "Genome medicine",
+    "journal_issn": "1756-994X",
+    "subfield": "Psychology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Tian Ge",
+        "orcid": "0000-0003-4785-4444",
+        "position": "first"
+      },
+      {
+        "name": "Marguerite R Irvin",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Amit Patki",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Vinodh Srinivasasainagendra",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Elizabeth W Karlson",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Massachusetts General Hospital",
+        "ror": null
+      },
+      {
+        "name": "Broad Institute of MIT and Harvard",
+        "ror": null
+      },
+      {
+        "name": "Brigham and Women's Hospital",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NHLBI NIH HHS",
+      "NHGRI NIH HHS",
+      "NICHD NIH HHS",
+      "National Human Genome Research Institute",
+      "NIDDK NIH HHS",
+      "NIGMS NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_hispanic_top2_ci_p",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9241245",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Americans. Hispanic individuals with high PRS had a substantially increased risk of T2D, with an OR of 6.87 (95% CI: 3.11-15.15; P value = 1.81E-06) when contrasting the top 2% of the PRS with the remaining 98% of the distribution (Table 2",
+        "xpath": ".//sec[@id='Sec14']",
+        "anchored_numbers": [
+          "6.87",
+          "95",
+          "3.11",
+          "15.15",
+          "1",
+          "06"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 6.87,
+        "ci_low": 3.11,
+        "ci_high": 15.15,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "ci_level": 0.95,
+        "reported_p": 1.81e-06,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "falsification_checks": {
+        "methods_quote": "the proportion of variation in the T2D case-control status explained by the PRS on the liability scale"
+      },
+      "counterfactual_summary": "Printed: OR 6.87 (95% CI 3.11 to 15.15), P = 1.81E-06, top 2% versus remaining 98% in the Hispanic/Latino sample. Derived: log-scale midpoint 6.864 and implied Wald p 1.833e-06. Sampled rounding bounds on the ratio and endpoints give p between 1.78e-06 and 1.89e-06, which contains the printed value. No CI-versus-p contradiction."
+    },
+    {
+      "id": "chk_eur_per_sd_midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9241245",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "explained 9.2% of the variation in the T2D status on the liability scale, with an AUC of 0.66 and OR/SD of 1.96 (95% confidence interval [CI] 1.91-2.02), after adjusting for age, sex, top 10 genetic PCs and eMERGE study sites",
+        "xpath": ".//sec[@id='Sec14']",
+        "anchored_numbers": [
+          "1.96",
+          "95",
+          "1.91",
+          "2.02"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.96,
+        "ci_low": 1.91,
+        "ci_high": 2.02,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "ci_level": 0.95,
+        "alpha": 0.05
+      },
+      "falsification_checks": {
+        "methods_quote": "the proportion of variation in the T2D case-control status explained by the PRS on the liability scale"
+      },
+      "counterfactual_summary": "Printed: OR per SD 1.96 (95% CI 1.91 to 2.02), European eMERGE samples. Derived: log-scale midpoint 1.964 against the printed 1.96, a difference of 0.004 that is within the 0.005 rounding half-step. No asymmetry flag was raised."
+    },
+    {
+      "id": "chk_warfarin_top2_ci_decision",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9241245",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Warfarin 1.5% 0.57 1.37 (1.13, 1.65) 2.70 (0.80, 9.09) 1.09E-01 0.01 0.98 0.07 0.87",
+        "xpath": ".//table-wrap[@id='Tab3']",
+        "anchored_numbers": [
+          "2.70",
+          "0.80",
+          "9.09"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 2.7,
+        "ci_low": 0.8,
+        "ci_high": 9.09,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "ci_level": 0.95,
+        "reported_p": 0.109,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "falsification_checks": {
+        "methods_quote": "the proportion of variation in the T2D case-control status explained by the PRS on the liability scale"
+      },
+      "counterfactual_summary": "Printed: top 2% OR 2.70 (95% CI 0.80 to 9.09), P = 1.09E-01, Warfarin cohort (Table 3). Derived: log-scale midpoint 2.697, implied Wald p 0.1091, sampled rounding range 0.108 to 0.111. The CI includes 1 and the printed p is above 0.05, so the decision is consistent."
+    },
+    {
+      "id": "chk_twb_batch3_top2_ci_p",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9241245",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Batch 3 15.3% 0.70 2.16 (1.96, 2.38) 4.35 (2.89, 6.53) 1.43E-12 0.06 0.98 0.36 0.87",
+        "xpath": ".//table-wrap[@id='Tab4']",
+        "anchored_numbers": [
+          "4.35",
+          "2.89",
+          "6.53"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 4.35,
+        "ci_low": 2.89,
+        "ci_high": 6.53,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "ci_level": 0.95,
+        "reported_p": 1.43e-12,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "falsification_checks": {
+        "methods_quote": "the proportion of variation in the T2D case-control status explained by the PRS on the liability scale"
+      },
+      "counterfactual_summary": "Printed: top 2% OR 4.35 (95% CI 2.89 to 6.53), P = 1.43E-12, Taiwan Biobank Batch 3 (Table 4). Derived: log-scale midpoint 4.344, implied Wald p 1.551e-12, sampled rounding range 1.32e-12 to 1.81e-12, which contains the printed value. No CI-versus-p contradiction."
+    }
+  ]
+}
