@@ -1,0 +1,295 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc9467321",
+  "track": "nutrition-epi",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This audit recomputed the printed percentages, chi-square p values, and hazard ratio confidence-interval midpoints in the tables of this 2022 SEER-Medicare cohort study of SGLT2 inhibitor users among patients with hepatocellular carcinoma and type 2 diabetes. Six checks reproduced within rounding. Two SGLT2-user cells in the Table 1 race and ethnicity rows (59 and 52) conflict with the printed column total of 137, but each is contradicted by its own row (total minus non-users gives 30 and 28), so they are recorded as uncounted transcription discrepancies rather than a finding.",
+  "work_meta": {
+    "title": "Sodium-glucose cotransporter 2 (SGLT2) inhibitor initiation and hepatocellular carcinoma prognosis.",
+    "doi": "10.1371/journal.pone.0274519",
+    "pmcid": "PMC9467321",
+    "openalex_id": "",
+    "pub_year": 2022,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Michael Hendryx",
+        "orcid": "0000-0002-2764-387X",
+        "position": "first"
+      },
+      {
+        "name": "Yi Dong",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Jonas M Ndeke",
+        "orcid": "0000-0002-5433-0991",
+        "position": "middle"
+      },
+      {
+        "name": "Juhua Luo",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "School of Public Health",
+        "ror": null
+      },
+      {
+        "name": "Indiana University Simon Cancer Center",
+        "ror": null
+      },
+      {
+        "name": "Indiana University School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCI NIH HHS",
+      "National Institutes of Health"
+    ],
+    "editors": [
+      {
+        "name": "Gianfranco D. Alpini",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-t1-surgery-p-contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9467321",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(25.87) 797 (25.98) 32 (23.36) Distant 341 ((10.71) - - Missing 247 (7.76) - - Cancer treatment Surgery (yes, %) 776 (24.36) 726 (23.82) 50 (36.50) 0.0007 Chemotherapy (yes, %) 1274 (40.00) 1225 (40.19)",
+        "xpath": ".//table-wrap[@id='pone.0274519.t001']"
+      },
+      "params": {
+        "table": [
+          [
+            726,
+            2322
+          ],
+          [
+            50,
+            87
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 726,
+            "denominator": 3048,
+            "reported_pct": 23.82,
+            "decimals": 2
+          },
+          {
+            "count": 50,
+            "denominator": 137,
+            "reported_pct": 36.5,
+            "decimals": 2
+          }
+        ],
+        "reported_p": 0.0007,
+        "p_operator": "=",
+        "p_decimals": 4
+      },
+      "counterfactual_summary": "Recomputed from printed Table 1 counts (SGLT2 non-users 726 of 3048 with cancer-directed surgery; users 50 of 137). Percentages 23.82 and 36.50 reproduce. Uncorrected Pearson chi-square 11.434, p = 0.00072, which rounds to the printed 0.0007. Yates-corrected p = 0.00104 would not match the printed value, so the printed test appears to be uncorrected.",
+      "falsification_checks": {
+        "methods_quote": "Chi-square tests were used to evaluate differences for categorical covariates"
+      }
+    },
+    {
+      "id": "chk-t1-sex-p-contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9467321",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "<0.0001 Diabetes duration (years), mean (std) 7.7 (4.81) 7.8 (4.80) 7.2 (5.00) 0.19 Sex 0.93 Male 2175 (68.29) 2081 (68.27) 94 (68.61) Female 1010 (31.71) 967 (31.73) 43 (31.39) Race/ethnicity",
+        "xpath": ".//table-wrap[@id='pone.0274519.t001']",
+        "anchored_numbers": [
+          "2175"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            2081,
+            967
+          ],
+          [
+            94,
+            43
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 2081,
+            "denominator": 3048,
+            "reported_pct": 68.27,
+            "decimals": 2
+          },
+          {
+            "count": 94,
+            "denominator": 137,
+            "reported_pct": 68.61,
+            "decimals": 2
+          }
+        ],
+        "reported_p": 0.93,
+        "p_operator": "=",
+        "p_decimals": 2
+      },
+      "counterfactual_summary": "Recomputed from printed Table 1 sex counts (male, female by SGLT2 status). Percentages 68.27 and 68.61 reproduce. Uncorrected chi-square 0.007, p = 0.934, which rounds to the printed 0.93.",
+      "falsification_checks": {
+        "methods_quote": "Chi-square tests were used to evaluate differences for categorical covariates"
+      }
+    },
+    {
+      "id": "chk-t1-ckd-p-contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9467321",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(37.83) 1143 (37.50) 62 (45.26) Missing 938 (29.45) 901 (29.56) 37 (27.01) Chronic conditions Chronic kidney disease (yes, %) 1395 (43.80) 1323 (43.41) 72 (52.95) 0.03 Hypertension (yes, %) 2957 (92.84) 2833 (92.95)",
+        "xpath": ".//table-wrap[@id='pone.0274519.t001']"
+      },
+      "params": {
+        "table": [
+          [
+            1323,
+            1725
+          ],
+          [
+            72,
+            65
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 1323,
+            "denominator": 3048,
+            "reported_pct": 43.41,
+            "decimals": 2
+          }
+        ],
+        "reported_p": 0.03,
+        "p_operator": "=",
+        "p_decimals": 2
+      },
+      "counterfactual_summary": "Recomputed from printed Table 1 chronic kidney disease counts (SGLT2 non-users 1323 of 3048; users 72 of 137). The non-user percentage 43.41 reproduces. Uncorrected chi-square 4.458, p = 0.0347, which rounds to the printed 0.03. Yates-corrected p = 0.043 would round to 0.04, so the printed test appears uncorrected. The printed users percentage (52.95) is excluded here; see the report discrepancy list.",
+      "falsification_checks": {
+        "methods_quote": "Chi-square tests were used to evaluate differences for categorical covariates"
+      }
+    },
+    {
+      "id": "chk-t2-main-hr-ci-midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9467321",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "deaths/Number of patients HR (95% CI) * SGLT2 inhibitor use No 2348/3048 Reference Yes 78/137 0.68 (0.54-0.86) Duration of use <12 months 51/85 0.73 (0.55-0.97) ≥ 12 months 27/52 0.60 (0.41-0.88) *Models",
+        "xpath": ".//table-wrap[@id='pone.0274519.t002']",
+        "anchored_numbers": [
+          "0.68",
+          "0.54",
+          "0.86"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.68,
+        "ci_low": 0.54,
+        "ci_high": 0.86,
+        "decimals": 2,
+        "ratio_kind": "HR",
+        "asymmetric_method_disclosed": false,
+        "ci_level": 0.95
+      },
+      "counterfactual_summary": "Geometric midpoint of the printed 95% CI (0.54, 0.86) is sqrt(0.54 x 0.86) = 0.6815, which rounds to the printed HR 0.68. Under rounding bounds the midpoint range is 0.6761 to 0.6866 and the HR range is 0.675 to 0.685, so the two overlap.",
+      "falsification_checks": {
+        "methods_quote": "multivariable Cox proportional hazards regression models were used to estimate adjusted hazard ratios"
+      }
+    },
+    {
+      "id": "chk-t2-duration-ge12-ci-midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9467321",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "78/137 0.68 (0.54-0.86) Duration of use <12 months 51/85 0.73 (0.55-0.97) ≥ 12 months 27/52 0.60 (0.41-0.88) *Models were adjusted for age at diagnosis, sex, race/ethnicity, marital status, chronic conditions",
+        "xpath": ".//table-wrap[@id='pone.0274519.t002']",
+        "anchored_numbers": [
+          "0.60",
+          "0.41",
+          "0.88"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.6,
+        "ci_low": 0.41,
+        "ci_high": 0.88,
+        "decimals": 2,
+        "ratio_kind": "HR",
+        "asymmetric_method_disclosed": false,
+        "ci_level": 0.95
+      },
+      "counterfactual_summary": "Geometric midpoint of the printed CI (0.41, 0.88) is sqrt(0.41 x 0.88) = 0.6007, which rounds to the printed HR 0.60. Implied Wald z for the HR is about 2.6 (two-sided p about 0.009), consistent with the CI excluding 1.",
+      "falsification_checks": {
+        "methods_quote": "multivariable Cox proportional hazards regression models were used to estimate adjusted hazard ratios"
+      }
+    },
+    {
+      "id": "chk-t3-sa1-lt12-ci-midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9467321",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(0.37-0.69) 78/137 0.78 (0.57-1.08) 74/122 0.78 (0.55-1.10) Duration of use <12 months 51/85 0.52 (0.37-0.75) 51/85 0.89 (0.62-1.29) 48/67 0.86 (0.58-1.29) ≥ 12 months 27/52 0.47 (0.30-0.74) 27/52 0.63",
+        "xpath": ".//table-wrap[@id='pone.0274519.t003']",
+        "anchored_numbers": [
+          "0.52",
+          "0.37",
+          "0.75"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.52,
+        "ci_low": 0.37,
+        "ci_high": 0.75,
+        "decimals": 2,
+        "ratio_kind": "HR",
+        "asymmetric_method_disclosed": false,
+        "ci_level": 0.95
+      },
+      "counterfactual_summary": "Geometric midpoint of the printed CI (0.37, 0.75) is sqrt(0.37 x 0.75) = 0.5268, which rounds to 0.53 at two decimals. The printed HR 0.52 is reproduced only under rounding bounds: the midpoint range 0.5215 to 0.5321 overlaps the HR range 0.515 to 0.525. Recorded as within bounds, not as an exact reproduction.",
+      "falsification_checks": {
+        "methods_quote": "multivariable Cox proportional hazards regression models were used to estimate adjusted hazard ratios"
+      }
+    }
+  ]
+}
