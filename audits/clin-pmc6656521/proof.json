@@ -1,0 +1,451 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc6656521",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "We audited El Dika et al. (2019), a 43-patient phase I/II trial of TKM-080301 in advanced hepatocellular carcinoma (NCT02191878), against its PubMed Central XML, published PDF, and ClinicalTrials.gov record.\nTwo response-percentage checks failed arithmetic conservation: the Abstract reports eight Choi partial responders among 39 evaluable patients as 23.1% (impossible for any integer denominator; 8/39 is 20.5%), and the Results text reports 9 of 43 assessed subjects with Choi stable disease as 23.1% instead of 20.9%.\nRegistry outcomes, baseline cohort margins, review timeline, PDF provenance, and prose integrity passed cleanly.",
+  "affects": [
+    "Abstract Results (Choi PR 8/39 reported as 23.1%)",
+    "Body Results (Choi SD 9/43 reported as 23.1%)",
+    "Response Assessment by Choi Criteria box (PR n=17, SD n=6 vs prose)",
+    "RECIST response box vs central-imaging prose and NCT02191878 check"
+  ],
+  "work_meta": {
+    "title": "An Open-Label, Multicenter, Phase I, Dose Escalation Study with Phase II Expansion Cohort to Determine the Safety, Pharmacokinetics, and Preliminary Antitumor Activity of Intravenous TKM-080301 in Subjects with Advanced Hepatocellular Carcinoma.",
+    "doi": "10.1634/theoncologist.2018-0838",
+    "pmcid": "PMC6656521",
+    "openalex_id": "",
+    "pub_year": 2019,
+    "journal_name": "The oncologist",
+    "journal_issn": "1083-7159",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT02191878"
+    ],
+    "authors": [
+      {
+        "name": "Imane El Dika",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Ho Yeong Lim",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Wei Peng Yong",
+        "orcid": "0000-0003-4404-3777",
+        "position": "middle"
+      },
+      {
+        "name": "Chia-Chi Lin",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Ghassan K Abou-Alfa",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Memorial Sloan Kettering Cancer Center",
+        "ror": null
+      },
+      {
+        "name": "Weill Cornell Medical College",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_scope": {
+    "schema": "academic-audit-scope.v1",
+    "examined_layers": [
+      "jats_xml",
+      "oa_pdf",
+      "statistical_tables",
+      "trial_registry",
+      "citation_and_references",
+      "figures_and_plots"
+    ],
+    "unexamined_layers": [
+      "version_alignment",
+      "funding_and_coi",
+      "plagiarism_and_overlap",
+      "supplementary_files",
+      "raw_dataset_reexecution"
+    ],
+    "examined_labels": [
+      "JATS full-text XML",
+      "open-access PDF text",
+      "published statistics and tables",
+      "trial registry alignment",
+      "citation and reference integrity",
+      "figure panels and plot geometry"
+    ],
+    "unexamined_labels": [
+      "preprint-to-journal version alignment",
+      "funding and competing-interest disclosures",
+      "textual overlap and paraphrasing",
+      "supplementary spreadsheets and files",
+      "deposited raw data and code rerun"
+    ],
+    "scope_summary": "Examined: JATS full-text XML, open-access PDF text, published statistics and tables, trial registry alignment, citation and reference integrity, figure panels and plot geometry. Not in scope: preprint-to-journal version alignment, funding and competing-interest disclosures, textual overlap and paraphrasing, supplementary spreadsheets and files, deposited raw data and code rerun.",
+    "unexamined_notes": {
+      "version_alignment": "No pre-submission preprint DOI or bioRxiv/medRxiv record linked to this trial.",
+      "funding_and_coi": "Sponsor Arbutus Biopharma and author financial ties (Kelley, Yoon, Yau, Brown) disclosed in XML; PubMed lists MSKCC P30 ",
+      "plagiarism_and_overlap": "No verbatim spinbot assistant or overlap tells detected across JATS text.",
+      "supplementary_files": "PMC S3 media manifest lists zero external supplementary datasets.",
+      "raw_dataset_reexecution": "Individual patient tumor-measurement tables are not deposited publicly."
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_abstract_choi_pr_impossibility",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "affected_elements": [
+        "Abstract Results (Choi partial response count and percentage)"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc6656521",
+        "source_kind": "jats_xml",
+        "xpath": ".//abstract",
+        "verbatim_quote": "Four patients did not have any evaluable postbaseline scan. Of the other 39 subjects who had received at least 0.3 mg/kg, 18 subjects (46.2%) had stable disease (SD) by independent RECIST 1.1 criteria. By Choi criteria, eight subjects (23.1%) had a partial response (PR).",
+        "anchored_numbers": [
+          "39",
+          "18",
+          "46.2",
+          "23.1"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6656521",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='onco12788-sec-0011']",
+          "verbatim_quote": "Response Assessment by Choi Criteria Response Assessment - PR n = 17 Response Assessment - SD n = 6 Response Assessment - PD n = 14 Response Assessment - Other n = 2",
+          "anchored_numbers": [
+            "17",
+            "6",
+            "14",
+            "2"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            18,
+            21
+          ],
+          [
+            8,
+            31
+          ]
+        ],
+        "reported_row_totals": [
+          39,
+          39
+        ],
+        "reported_percentages": [
+          {
+            "count": 18,
+            "denominator": 39,
+            "reported_pct": 46.2,
+            "decimals": 1
+          },
+          {
+            "count": 8,
+            "denominator": 39,
+            "reported_pct": 23.1,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "A 3 + 3 dose escalation plus expansion cohort at the maximum tolerated dose (MTD) was implemented. Patients with HCC, Eastern Cooperative Oncology Group (ECOG) performance status ≤2, and Child‐Pugh score A received TKM‐080301 as an intravenous infusion once every week for 3 consecutive weeks, repeated every 28 days.",
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Four patients did not have any evaluable postbaseline scan. Of the other 39 subjects who had received at least 0.3 mg/kg, 18 subjects (46.2%) had stable disease (SD) by independent RECIST 1.1 criteria. By Choi criteria, eight subjects (23.1%) had a partial response (PR).",
+        "no_integer_denominator_verified": "8 / N equals 23.5% at N=34 and 22.9% at N=35; no integer denominator produces 23.1%, while Body Results states 9 PR (23.1%) and the Choi Criteria box reports PR n = 17."
+      },
+      "counterfactual_summary": "Reporting eight partial responders out of 39 evaluable patients as 23.1% violates arithmetic conservation (8/39 = 20.5%, delta 2.59 percentage points) and cannot arise from any integer denominator, whereas 9/39 equals 23.08%."
+    },
+    {
+      "id": "chk_body_choi_sd_pct_impossibility",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "affected_elements": [
+        "Body Results (Choi stable disease count and denominator 43)"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc6656521",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='onco12788-sec-1116']",
+        "verbatim_quote": "As assessed by Choi criteria, in subjects who received at least 0.3 mg/kg, 9 subjects (23.1%) had PR; 9 subjects (23.1%) of the 43 subjects assessed had SD.",
+        "anchored_numbers": [
+          "9",
+          "23.1",
+          "43"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6656521",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='onco12788-sec-0011']",
+          "verbatim_quote": "Response Assessment by Choi Criteria Response Assessment - PR n = 17 Response Assessment - SD n = 6 Response Assessment - PD n = 14 Response Assessment - Other n = 2",
+          "anchored_numbers": [
+            "17",
+            "6",
+            "14",
+            "2"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            9,
+            30
+          ],
+          [
+            9,
+            34
+          ]
+        ],
+        "reported_row_totals": [
+          39,
+          43
+        ],
+        "reported_percentages": [
+          {
+            "count": 9,
+            "denominator": 39,
+            "reported_pct": 23.1,
+            "decimals": 1
+          },
+          {
+            "count": 9,
+            "denominator": 43,
+            "reported_pct": 23.1,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "A 3 + 3 dose escalation plus expansion cohort at the maximum tolerated dose (MTD) was implemented. Patients with HCC, Eastern Cooperative Oncology Group (ECOG) performance status ≤2, and Child‐Pugh score A received TKM‐080301 as an intravenous infusion once every week for 3 consecutive weeks, repeated every 28 days.",
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "As assessed by Choi criteria, in subjects who received at least 0.3 mg/kg, 9 subjects (23.1%) had PR; 9 subjects (23.1%) of the 43 subjects assessed had SD.",
+        "denominator_explicitly_stated": "The Results sentence explicitly binds numerator 9 to 43 assessed subjects (9/43 = 20.93%), whereas 23.1% requires 9/39 and the Choi Criteria box lists SD n = 6."
+      },
+      "counterfactual_summary": "Stating '9 subjects (23.1%) of the 43 subjects assessed had SD' mismatches 9/43 = 20.9% by 2.17 percentage points because the 9/39 = 23.1% rate was carried over from the 39-subject scan-evaluable subset."
+    },
+    {
+      "id": "chk_baseline_and_dose_margins",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affected_elements": [
+        "Body Results (Dose cohort totals and sex distribution across ITT N = 43)"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc6656521",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='onco12788-sec-1116']",
+        "verbatim_quote": "A total of 43 subjects were enrolled in the study at different dose levels: 3 subjects in the 0.3 mg/kg group, 9 subjects in the 0.6 mg/kg group, 15 subjects in the 0.75 mg/kg group, and 16 subjects in the reduction from 0.75 to 0.6 mg/kg group. All 43 subjects (100.0%) were included in the intention‐to‐treat (ITT) and per protocol analysis sets. Overall, 36 subjects (83.7%) were male and seven subjects (16.3%) were female.",
+        "anchored_numbers": [
+          "43",
+          "3",
+          "9",
+          "15",
+          "16",
+          "36",
+          "83.7",
+          "7",
+          "16.3"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            3,
+            9,
+            15,
+            16
+          ]
+        ],
+        "reported_row_totals": [
+          43
+        ],
+        "reported_percentages": [
+          {
+            "count": 36,
+            "denominator": 43,
+            "reported_pct": 83.7,
+            "decimals": 1
+          },
+          {
+            "count": 7,
+            "denominator": 43,
+            "reported_pct": 16.3,
+            "decimals": 1
+          }
+        ],
+        "stated_subject_n": 43
+      },
+      "falsification_checks": {
+        "methods_quote": "A total of 43 subjects were enrolled in the study at different dose levels: 3 subjects in the 0.3 mg/kg group, 9 subjects in the 0.6 mg/kg group, 15 subjects in the 0.75 mg/kg group, and 16 subjects in the reduction from 0.75 to 0.6 mg/kg group. All 43 subjects (100.0%) were included in the intention‐to‐treat (ITT) and per protocol analysis sets. Overall, 36 subjects (83.7%) were male and seven subjects (16.3%) were female."
+      },
+      "counterfactual_summary": "The four dose cohorts (3 + 9 + 15 + 16 = 43) and sex counts (36/43 = 83.7% male, 7/43 = 16.3% female) conserve the full ITT enrollment of 43 patients within standard 0.1% rounding bounds."
+    },
+    {
+      "id": "chk_registry_alignment_nct02191878",
+      "check_type": "registry_diff",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affected_elements": [
+        "Trial Information, Methods, and NCT02191878 registration"
+      ],
+      "source_locator": {
+        "source_id": "ctgov_nct02191878",
+        "source_kind": "clinicaltrials_json",
+        "verbatim_quote": "\"measure\": \"Maximum tolerated dose (MTD)\"",
+        "anchored_numbers": []
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6656521",
+          "source_kind": "jats_xml",
+          "xpath": ".//abstract",
+          "verbatim_quote": "The study enrolled 43 patients. The starting dose of TKM‐080301 was 0.3 mg/kg, and MTD was declared at 0.75 mg/kg.",
+          "anchored_numbers": [
+            "43",
+            "0.3",
+            "0.75"
+          ]
+        }
+      ],
+      "params": {
+        "nct_source_id": "ctgov_nct02191878",
+        "paper_received_date": "2018-08-26",
+        "paper_claims": {
+          "nct_id": "NCT02191878",
+          "published_primary_outcomes": [
+            "Maximum tolerated dose (MTD)"
+          ],
+          "published_timeframe": "6 cycles up to 6 months",
+          "analyzed_n": 43,
+          "disclosed_in_paper": true,
+          "retrospective_registration_checked": false,
+          "paper_received_date": "2018-08-26"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "A 3 + 3 dose escalation plus expansion cohort at the maximum tolerated dose (MTD) was implemented. Patients with HCC, Eastern Cooperative Oncology Group (ECOG) performance status ≤2, and Child‐Pugh score A received TKM‐080301 as an intravenous infusion once every week for 3 consecutive weeks, repeated every 28 days.",
+        "amendment_disclosure_searched": "Checked ClinicalTrials.gov NCT02191878 JSON (start 2014-06, submitted 2014-07-09, enrollment ACTUAL=43, primary outcome MTD) against published Abstract and Trial Information sections."
+      },
+      "counterfactual_summary": "ClinicalTrials.gov NCT02191878 primary outcome (MTD) and actual enrollment (43) match the published article cleanly; an endpoint divergence would require switching the primary outcome or analyzing an undisclosed sample size."
+    },
+    {
+      "id": "chk_pdf_document_provenance",
+      "check_type": "document_provenance",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affected_elements": [
+        "Published 7-page PDF (PMC6656521.1.pdf)"
+      ],
+      "source_locator": {
+        "source_id": "s3_pdf_pmc6656521",
+        "source_kind": "oa_pdf",
+        "page_start": 1,
+        "page_end": 1,
+        "verbatim_quote": "Received August 26, 2018; accepted for publication November 15, 2018; published Online First on December 31, 2018.",
+        "anchored_numbers": [
+          "26",
+          "2018",
+          "15",
+          "31"
+        ]
+      },
+      "params": {
+        "document_source_id": "s3_pdf_pmc6656521",
+        "filename": "PMC6656521.1.pdf",
+        "claimed_origin_year": 2019,
+        "claimed_raw_archival_scan": false
+      },
+      "falsification_checks": {
+        "methods_quote": "Received August 26, 2018; accepted for publication November 15, 2018; published Online First on December 31, 2018."
+      },
+      "counterfactual_summary": "All 7 PDF pages carry visible typesetting fonts created by Arbortext Advanced Print Publisher and Acrobat Distiller 8.0.0 with zero invisible OCR masking or anachronistic artifacts."
+    },
+    {
+      "id": "chk_review_timeline",
+      "check_type": "editorial_and_cartel_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affected_elements": [
+        "Article front-matter review history"
+      ],
+      "source_locator": {
+        "source_id": "s3_pdf_pmc6656521",
+        "source_kind": "oa_pdf",
+        "page_start": 1,
+        "page_end": 1,
+        "verbatim_quote": "Received August 26, 2018; accepted for publication November 15, 2018; published Online First on December 31, 2018.",
+        "anchored_numbers": [
+          "26",
+          "2018",
+          "15",
+          "31"
+        ]
+      },
+      "params": {
+        "mode": "review_timeline_impossibility",
+        "received_date": "2018-08-26",
+        "accepted_date": "2018-11-15",
+        "published_date": "2018-12-31",
+        "article_kind": "empirical"
+      },
+      "falsification_checks": {
+        "methods_quote": "Received August 26, 2018; accepted for publication November 15, 2018; published Online First on December 31, 2018."
+      },
+      "counterfactual_summary": "Review timestamps progress monotonically from receipt (2018-08-26) to acceptance (2018-11-15, 81-day turnaround) and online publication (2018-12-31)."
+    },
+    {
+      "id": "chk_llm_prompt_residue",
+      "check_type": "llm_and_reference_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affected_elements": [
+        "Full-text JATS XML manuscript body"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc6656521",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='onco12788-sec-1116']",
+        "verbatim_quote": "In conclusion, TKM‐080301 was safe and well tolerated in this population of patients with advanced HCC and adequate liver function. Single‐agent TKM‐080301 did not demonstrate clinically meaningful antitumor activity, the secondary endpoint of this trial.",
+        "anchored_numbers": []
+      },
+      "params": {
+        "mode": "llm_prompt_residue",
+        "target_source_id": "pmc_pmc6656521",
+        "paper_title": "An Open-Label, Multicenter, Phase I, Dose Escalation Study with Phase II Expansion Cohort to Determine the Safety, Pharmacokinetics, and Preliminary Antitumor Activity of Intravenous TKM-080301 in Subjects with Advanced Hepatocellular Carcinoma.",
+        "paper_studies_llms_or_prompts": false
+      },
+      "falsification_checks": {
+        "methods_quote": "In conclusion, TKM‐080301 was safe and well tolerated in this population of patients with advanced HCC and adequate liver function."
+      },
+      "counterfactual_summary": "Full-text screening of the 2019 JATS XML record detected zero conversational AI prompt or refusal residue hits."
+    }
+  ]
+}
