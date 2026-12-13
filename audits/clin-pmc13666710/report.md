@@ -1,0 +1,59 @@
+# Audit Report: Metabolic Phenotyping Identifies Distinct Urinary Anti-Adhesion Phenotypes and Differential Responses to Cranberry Juice Intake in Healthy Women.
+
+- Work ID: `clin-pmc13666710`
+- Track: `clinical-trials`
+- DOI: `10.3390/nu18193250`
+- PMCID: `PMC13666710`
+- Journal: Nutrients
+
+## Target Work & Canonical Source Anchors
+
+The target is a Nutrients article (DOI 10.3390/nu18193250; PMCID PMC13666710) reporting a screening trial of healthy women that enrolled 152 participants and was registered as NCT05065008. The canonical anchors are the PMC JATS full-text record and the ClinicalTrials.gov record listed at the top of this report, with the SHA-256 digests recorded in the source snapshot. The article states that two participants withdrew before the juice period, so 150 completed the 4-day juice intake, and that 36 baseline urine samples (18 high and 18 low baseline anti-adhesion activity, AAI) were analysed by mass spectrometry. Every number checked here is a printed value taken from the JATS full text (the body text or Tables 2 and 4). No figure image was read, and the supplementary file was not used. The checks therefore rely only on counts and percentages printed in the article.
+
+## Audited Claims & Verbatim Quotes
+
+Claim A (results text, positive-responder comparison). The verbatim source passage reads: "responders in UTI-susceptible women was significantly higher than that in non-susceptible women (34.2% vs. 18.9%, χ 2 test, p = 0.034). The urinary AAI changes following cranberry intake have not been reported" (printed values: 34.2% and 18.9%, chi-square p = 0.034).
+
+Claim B (group counts used for the comparison). The verbatim source passage reads: "because the coefficient of variation in the anti-adhesion assay was determined to be ≤10%. The 76 UTI-susceptible participants were subdivided into 26 positive responders and 50 non-responders ( Figure 3 A). The 74 UTI non-susceptible participants consisted of 14 positive responders". The companion sentence reads: "participants were subdivided into 26 positive responders and 50 non-responders ( Figure 3 A). The 74 UTI non-susceptible participants consisted of 14 positive responders and 60 non-positive responders ( Figure 3 B). Both histograms showed a near-normal distribution. The percentage of positive".
+
+Claim C (methods). The verbatim methods passage reads: "exported for downstream multivariate analysis. 2.10. Statistical and Multivariate Analysis The ratio of positive responders between UTI-susceptible and non-susceptible participants was compared using the Chi-square test. A p < 0.05 was considered significant. Metabolomic data were analyzed using SIMCA (version"
+
+Claim D (demographics, Table 2). The table caption reads: "nutrients-18-03250-t002_Table 2 Table 2 Demographics of participants in the metabolic phenotyping trial ( n = 152). Characterization Group Number of Participants % of Participants Age (year) 21-35" The age-group percentage passage reads: "ethnic backgrounds. However, the age distribution was skewed toward the younger end, with 55.9% of participants in the 21-35 age group, reflecting the demographics of a college campus. This trial focused exclusively on P-type"
+
+Claim E (baseline AAI range, Results). The verbatim passage reads: "participant. The baseline AAI among 152 participants showed a near-normal distribution, with values ranging from 84 to 170, as shown in the histogram in Figure 2 A. Participants with low baseline AAI are susceptible" The Methods passage for the metabolomics subsets reads: "metabolome in participants with low and high inherent AAI, 36 baseline urine samples were selected: 18 with high baseline AAI (133-164) and 18 with low baseline AAI (80-128). These samples were analyzed on a Thermo Q-Exactive Orbitrap mass spectrometer with Vanquish"
+
+Claim F (metabolite annotation counts, Results). The verbatim passages read: "discriminant features in positive ionization were tentatively annotated using database searching. Six annotated metabolites correlated with high AAI, and the remaining five features correlated with low AAI ( Table 4 ). Annotating compounds in untargeted metabolomics remains a major challenge. It" and "future trials. 3.5. Annotation of Discriminant Urinary Metabolites Contributed to Inherent AAI Five out of 65 discriminant features in negative ionization and seven out of 100 discriminant features in positive ionization were tentatively annotated using database searching. Six annotated metabolites correlated"
+
+Claims A to D were recomputed. Claims E and F were compared against each other and against Table 4, and the mismatches are listed below without being counted as checks.
+
+## Deterministic Forensic Verification
+
+Check chk-1 (contingency, 2x2 chi-square). Inputs were the printed counts 26 of 76 and 14 of 74 positive responders, giving the table [[26, 50], [14, 60]] with N = 150, row totals 76 and 74, and column totals 40 and 110. Printed values: 34.2%, 18.9%, p = 0.034. Derived values: 26/76 = 34.2105%, 14/74 = 18.9189%, uncorrected Pearson chi-square (df 1) = 4.4832, p = 0.03423. The printed p = 0.034 corresponds to a rounding interval of [0.0335, 0.0345), which corresponds to chi-square values in (4.4698, 4.5200]; the derived chi-square lies inside that interval. The Yates-corrected p (derived, 0.05327) falls outside the printed interval, so the printed value corresponds to the uncorrected test. Outcome: REPRODUCED_CLEAN.
+
+Check chk-2 (contingency, age-group percentages). Inputs were the printed counts 85, 32 and 35 out of 152 (Table 2). Printed percentages 55.9, 21.1 and 23.0. Derived values: 55.921%, 21.053%, 23.026%; counts sum to 152. Each printed value is the rounded derived value (rounding intervals [55.85, 55.95), [21.05, 21.15), [22.95, 23.05)). The derived 21.053% lies 0.003 points above its lower boundary, so that agreement is narrow but holds. Outcome: REPRODUCED_CLEAN.
+
+Derived BMI percentages from Table 2 were also computed by hand (107/152 = 70.395%, 45/152 = 29.605%, printed 70.4 and 29.6). Race counts (91, 30, 9, 19, 3) sum to 152. These were not counted as separate checks.
+
+Printed values that were not counted, because no check type reproduces them from the printed material: the Table 4 counts and threshold entries, the baseline AAI range, the Table 3 OPLS model statistics (R2X, R2Y, Q2, which require the peak-intensity matrix), and the Table 1 concentrations (mean and SD of triplicate tests without per-replicate values).
+
+## Counterfactual Mechanism & Sensitivity Analysis
+
+![Mechanism diagram](diagrams/mechanism.svg)
+
+The diagram shows the comparison that the chi-square check tests: the split of participants into susceptible and non-susceptible groups, the positive-responder count in each group, and the statistic that links them. Derived sensitivity values, all computed from the printed counts and not from a figure: Holding each group total fixed, the single-count alternatives give these uncorrected p-values (derived): 27 of 76 gives p = 0.0225; 25 of 76 gives p = 0.0511, above the 0.05 threshold; 13 of 74 gives p = 0.0202; 15 of 74 gives p = 0.0555, also above the threshold. The significance decision therefore depends on the exact printed counts, and the printed result is reproduced only for those counts. The Fisher exact two-sided p (derived) is 0.0425 and the one-sided p is 0.0262. None of these figures are printed in the article; they are reported here only to bound the sensitivity of the printed test. The mechanism diagram is a schematic and carries no numbers beyond the printed counts.
+
+## Falsification Checks & Alternative Explanations
+
+The methods passage for the chi-square test does not state whether a continuity correction was applied, and it does not name the test as Pearson or Fisher. The printed p = 0.034 matches the uncorrected Pearson test (derived p = 0.03423). The Yates-corrected value (derived p = 0.05327) and the Fisher exact two-sided value (derived p = 0.0425) do not match the printed value. The reproduction therefore supports the uncorrected Pearson reading, and the methods text does not disambiguate it.
+
+Alternative explanations considered: (a) the printed counts were rounded or transcribed from a different analysis set; the counts are internally consistent (76 + 74 = 150; 26 + 14 = 40 positive responders; 40 + 110 = 150), so no transcription inconsistency is visible in the 2x2 table. (b) The denominators differ from the analysis set; the printed percentages match the printed denominators. (c) The age-group and BMI percentages could reflect a different denominator; they match 152, the enrolled count printed in Table 2.
+
+Printed inconsistencies noted but not counted as checks. The Results text states "Five out of 65 discriminant features in negative ionization and seven out of 100 discriminant features in positive ionization" were annotated, and "Six annotated metabolites correlated with high AAI, and the remaining five features correlated with low AAI." The annotation total in that text is therefore 11 or 12 depending on the sentence, while Table 4 lists 13 rows: 7 labelled High AAI and 6 labelled Low AAI. By adduct notation, Table 4 has 6 negative-mode rows and 7 positive-mode rows, whereas the text gives 5 negative-mode features. One Table 4 row (retention time 6.71 min, m/z 222.0791, OPLS-regression, p = -0.050, p(corr) = -0.495) has an absolute p(corr) below the 0.5 threshold printed in the Table 4 footnote. The Results text gives the baseline AAI range across 152 participants as 84 to 170, while the Methods text gives the low-baseline subset range as 80 to 128; the value 80 lies below the stated overall minimum of 84. The Methods text states that the sample size was set by a power analysis (alpha 0.05, beta 0.20, two-sample t-test, Cohen's d 0.5), but no per-group sample size from that calculation is printed, so the calculation was not reproduced. The 77 and 75 baseline participants in the two AAI groups become 76 and 74 among the 150 completers, which is arithmetically consistent with one withdrawal in each group, but the article does not state this.
+
+## Limitations & Scope of Verdict
+
+The verdict REPRODUCED_CLEAN covers only the two checks chk-1 and chk-2, which recompute the positive-responder chi-square p-value and the Table 2 age-group percentages from printed counts. It does not cover the metabolomics results. The OPLS-DA and OPLS regression statistics in Table 3 and the feature loadings in Table 4 depend on the peak-intensity matrix, which is not printed, so they could not be recomputed deterministically. The 200-time permutation test and the 7-fold cross-validation results are described in Methods but their outputs are not printed in the article text that was available. The mismatches listed under the falsification section are not verdict-altering in this audit because no check type reproduces them; they are reported so that a reader can see them, and they do not establish that any value was wrong.
+
+The supplementary file was not used. No raw participant-level data were available, so the chi-square test was reproduced from the group counts only. Only printed numbers from the body text and Tables 2 and 4 were used. No value was read off a figure image. The Table 1 polyphenol concentrations (mean and SD of triplicate measurements) could not be checked because no per-replicate values are printed.
+
+The rounding bounds stated above are the intervals implied by the printed precision (one decimal for percentages, three decimals for p, integers for counts). The derived values were computed in the audit and are labelled as derived throughout. Printed values are labelled as printed. The scope of this verdict is limited to the printed arithmetic of the two checks and does not assess the study design, the classification threshold of 131, the responder threshold of 10, or the causal interpretation in the Discussion.
