@@ -1,0 +1,175 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "psyc-pmc6154967",
+  "track": "psych-behavior",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This audit recomputed an odds ratio, a sex-split mean and SD, and a correlation p-value bound from this sleep regularity study in older adults. All three reproduce from the printed values. Several Table 1 category rows sum to one or two fewer participants than the printed group size, and two printed Table 1 p-values differ from a chi-square test on the printed cells; because undisclosed missing categories, a different test, or the article's later correction could explain these, they are described in the report but not counted as findings.",
+  "affects": [
+    "Table 1 race/ethnicity counts (irregular sleepers)",
+    "Table 1 highest-education counts (irregular and regular sleepers)",
+    "Table 1 employment-status counts (irregular and regular sleepers)",
+    "Results: CES-D odds ratio for irregular sleepers",
+    "Results: sex-split SRI means and SDs",
+    "Results: SRI and sleep midpoint correlation"
+  ],
+  "work_meta": {
+    "title": "Validation of the Sleep Regularity Index in Older Adults and Associations with Cardiometabolic Risk.",
+    "doi": "10.1038/s41598-018-32402-5",
+    "pmcid": "PMC6154967",
+    "openalex_id": "",
+    "pub_year": 2018,
+    "journal_name": "Scientific reports",
+    "journal_issn": "2045-2322",
+    "subfield": "Psychology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Jessica R Lunsford-Avery",
+        "orcid": "0000-0003-0264-6991",
+        "position": "first"
+      },
+      {
+        "name": "Matthew M Engelhard",
+        "orcid": "0000-0003-4112-9639",
+        "position": "middle"
+      },
+      {
+        "name": "Ann Marie Navar",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Scott H Kollins",
+        "orcid": "0000-0001-6847-6935",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Duke University Medical Center",
+        "ror": null
+      },
+      {
+        "name": "Duke Clinical Research Institute",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NHLBI NIH HHS",
+      "U.S. Department of Health &amp; Human Services | NIH | National Heart, Lung, and Blood Institute",
+      "U.S. Department of Health & Human Services | NIH | National Heart, Lung, and Blood Institute (NHLBI)",
+      "U.S. Department of Health &amp; Human Services | NIH | National Institute of Mental Health",
+      "NIMH NIH HHS",
+      "U.S. Department of Health & Human Services | NIH | National Institute of Mental Health (NIMH)"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_ces_d_cutoff_or_ci_midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Verify that the printed odds ratio 2.53 (95% CI 1.67 to 3.84) for exceeding the CES-D cutoff lies at the log-scale midpoint of its interval.",
+      "source_locator": {
+        "source_id": "pmc_pmc6154967",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "the standard cutoff for predicted depression (p < 10 -5 ). Indeed, irregular sleepers had 2.53 increased odds of exceeding the CES-D cutoff (95% CI 1.67-3.84) compared to regular sleepers. See Fig. 5",
+        "xpath": ".//sec[@id='Sec11']"
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 2.53,
+        "ci_low": 1.67,
+        "ci_high": 3.84,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "ci_level": 0.95
+      },
+      "counterfactual_summary": "The log-scale midpoint of the printed interval is sqrt(1.67 x 3.84) = 2.532 (derived), with asymmetry z = 0.0044 (derived). Rounding bounds on that midpoint from the printed interval ends are 2.530 to 2.535 (derived), which contain 2.53. The Wald p implied by the printed interval is 1.24e-05 (derived); the printed p < 10^-5 belongs to the group association, whose test is not named, so this value was not counted against it.",
+      "falsification_checks": {
+        "methods_quote": "Numeric clinical variables have also been compared between irregular sleepers, defined as participants with SRI values in the first quintile, and regular sleepers, defined as participants with SRI values in the fifth quintile"
+      }
+    },
+    {
+      "id": "chk_sex_split_sd_conservation",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Verify that the printed sex-split SRI means and SDs (women 72.4 +/- 13.9, n = 1063; men 70.7 +/- 15.2) reproduce the printed overall mean 71.6 and SD 14.5 for n = 1978.",
+      "source_locator": {
+        "source_id": "pmc_pmc6154967",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "differences in demographic variables between irregular and regular sleepers. Regarding demographics, SRI trended toward being higher in women (mean 72.4 ± 13.9) than in men (mean 70.7 ± 15.2) (p = 0.021) and decreasing with age (r =",
+        "xpath": ".//sec[@id='Sec11']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6154967",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Validation of the SRI in the MESA sample Associations between SRI and demographic variables SRI values ranged from 6.2 to 97.0 (mean 71.6 ± 14.5), and were negatively skewed (median = 74.7) and non-normal (p < 10 -4 ).",
+          "xpath": ".//sec[@id='Sec11']"
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 1063,
+            "mean": 72.4,
+            "sd": 13.9
+          },
+          {
+            "n": 915,
+            "mean": 70.7,
+            "sd": 15.2
+          }
+        ],
+        "total_n": 1978,
+        "total_mean": 71.6,
+        "total_sd": 14.5,
+        "mean_decimals": 1,
+        "sd_decimals": 1,
+        "sample_sd": true,
+        "missing_data_disclosed": false
+      },
+      "counterfactual_summary": "The male subgroup size 915 is derived (1978 minus 1063). The weighted mean is 71.61 (derived), consistent with the printed 71.6. The pooled SD from within-group and between-group sums of squares is 14.54 (derived), and the feasible range under the printed rounding is 14.48 to 14.59 (derived), which contains the printed 14.5. The check uses the printed means and SDs as given; it does not test the printed sex comparison p-value.",
+      "falsification_checks": {
+        "methods_quote": "Note that the central tendency of non-normal and ordinal variables (including SRI) has been assessed using the median rather than the mean."
+      }
+    },
+    {
+      "id": "chk_sri_midpoint_r_bound",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Verify that the printed correlation between SRI and sleep midpoint (r = -0.227, n = 1978) carries a two-sided p below 10^-23.",
+      "source_locator": {
+        "source_id": "pmc_pmc6154967",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "activity SRI was not significantly correlated with TST (r = -0.051, p = 0.022, Fig. 1 ), but was negatively correlated with sleep midpoint (r = -0.227, p < 10 -23 ; Supplementary Fig. S2 ), meaning that those with less regular sleep",
+        "xpath": ".//sec[@id='Sec11']"
+      },
+      "params": {
+        "test_type": "r",
+        "stat": -0.227,
+        "df1": 1976,
+        "tails": 2,
+        "reported_p": 1e-23,
+        "p_operator": "<",
+        "p_decimals": 23,
+        "stated_total_n": 1978,
+        "num_groups_or_params": 2
+      },
+      "counterfactual_summary": "For r = -0.227 with df = 1976, the exact two-sided p is about 1.5 x 10^-24 (log10 p = -23.81, derived). Across the rounding interval of r (-0.2265 to -0.2275), log10 p runs from -23.70 to -23.91 (derived). The printed bound p < 10^-23 holds at the point estimate and across that interval. The tool reports recomputed_p as 0.0 because of floating-point rounding to eight places; the comparison was made on log10 values.",
+      "falsification_checks": {
+        "methods_quote": "between pairs of actigraphy-derived values (sleep indices and physical activity) have been reported as raw Pearson correlations to illustrate direct, mathematical relationships between these calculated quantities."
+      }
+    }
+  ]
+}
