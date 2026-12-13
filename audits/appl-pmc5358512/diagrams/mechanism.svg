@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480" role="img" aria-label="NOS2 RT-qPCR primer orientation defect in Fourgeaud et al. 2016 PMC5358512">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .title { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 17px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 12px; fill: #475569; }
+      .ctitle { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 13.5px; font-weight: 700; fill: #1e293b; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; fill: #0f172a; }
+      .label { font-family: system-ui, -apple-system, Segoe UI, sans-serif; font-size: 11.5px; fill: #334155; }
+      .bad { fill: #dc2626; }
+      .good { fill: #0f766e; }
+      .badge-red { fill: #fee2e2; stroke: #ef4444; stroke-width: 1; }
+      .badge-green { fill: #ccfbf1; stroke: #0d9488; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="920" height="480" class="bg"/>
+  <text x="26" y="34" class="title">PMC5358512 (Fourgeaud et al., 2016): NOS2 RT-qPCR Primer Orientation Mismatch</text>
+  <text x="26" y="54" class="sub">Extended Data Table 2 (NIHMS765141-supplement-supp_dataset.docx) checked against Mus musculus Ensembl cDNA transcripts</text>
+
+  <!-- Top Card: Nos2 Transcript Geometry -->
+  <rect x="26" y="72" width="868" height="196" rx="10" class="card"/>
+  <text x="44" y="98" class="ctitle">Mus musculus Nos2 mRNA (ENSMUST00000018610 / NM_010927, 27 exons, 4,192 nt, + strand)</text>
+  <rect x="650" y="80" width="228" height="24" rx="5" class="badge-red"/>
+  <text x="764" y="96" text-anchor="middle" class="mono bad">NUCLEOTIDE_REAGENT_MISMATCH</text>
+
+  <!-- mRNA track -->
+  <rect x="64" y="150" width="790" height="12" rx="4" fill="#cbd5e1"/>
+  <text x="44" y="160" class="mono">5'</text>
+  <text x="862" y="160" class="mono">3'</text>
+  <rect x="370" y="144" width="120" height="24" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="430" y="160" text-anchor="middle" class="mono">Exon 15 (1941..2045)</text>
+  <rect x="655" y="144" width="136" height="24" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="723" y="160" text-anchor="middle" class="mono">Exon 26 (3396..3590)</text>
+
+  <!-- Forward Primer -->
+  <path d="M 412 134 L 468 134" stroke="#0f766e" stroke-width="3"/>
+  <polygon points="468,129 478,134 468,139" fill="#0f766e"/>
+  <text x="430" y="122" text-anchor="middle" class="mono good">Forward (+): GCAAGCACCTTGGAAGAGGA (pos 1965..1984)</text>
+
+  <!-- Printed Reverse Primer SAME STRAND -->
+  <path d="M 690 134 L 748 134" stroke="#dc2626" stroke-width="3"/>
+  <polygon points="748,129 758,134 748,139" fill="#dc2626"/>
+  <text x="716" y="122" text-anchor="middle" class="mono bad">Printed Reverse (+ same strand): CTGAACTTGAGCGAGGAGCAG (pos 3543..3563)</text>
+
+  <!-- Required antisense vs actual -->
+  <text x="64" y="196" class="label">Expected antisense orientation for PCR: revcomp(CTGAACTTGAGCGAGGAGCAG) = 5'-CTGCTCCTCGCTCAAGTTCAG-3' (0 matches in Nos2 cDNA/gDNA; min 8/21 mismatches at pos 2666).</text>
+  <text x="64" y="216" class="label">Observed match: the published Reverse sequence matches the same sense (+) strand 1,578 nt downstream of Forward (11,664 nt apart on genomic DNA).</text>
+  <text x="64" y="238" class="sub">Impact: Parallel (+ / +) same-strand oligonucleotides cannot exponentially amplify Nos2 cDNA as reported for Fig. 4a and Extended Data Fig. 8c.</text>
+
+  <!-- Bottom Left: All 9 Primer Pairs Summary -->
+  <rect x="26" y="286" width="520" height="170" rx="10" class="card"/>
+  <text x="44" y="312" class="ctitle">Extended Data Table 2: All 9 Primer Pairs Verified in repro.py</text>
+  <text x="44" y="336" class="mono good">CD11b (Itgam) 75 bp [+]   | CD11c (Itgax) 154 bp [+]  | C1Qa (C1qa) 134 bp [+]</text>
+  <text x="44" y="356" class="mono good">IL1beta (Il1b) 177 bp [+] | TNFalpha (Tnf) 186 bp [+] | IL6 (Il6) 146 bp [+]</text>
+  <text x="44" y="376" class="mono good">IL10 (Il10) 82 bp [+]     | CyclophilinA (Ppia) 167 bp [+]</text>
+  <text x="44" y="400" class="mono bad">NOS2 (Nos2) Amplicon: NONE (fwd pos 1965, antisense rc_rev = -1, same-strand raw = 3543)</text>
+  <rect x="44" y="416" width="484" height="24" rx="5" class="badge-green"/>
+  <text x="286" y="432" text-anchor="middle" class="mono good">8 of 9 primer pairs reproduce exact canonical mouse amplicons (75-186 bp)</text>
+
+  <!-- Bottom Right: Clean Controls -->
+  <rect x="564" y="286" width="330" height="170" rx="10" class="card"/>
+  <text x="582" y="312" class="ctitle">Additional Clean Controls (PMC5358512)</text>
+  <text x="582" y="338" class="label">1. Source Data PDF XObjects &amp; masks: Clean (11 PNGs)</text>
+  <text x="582" y="360" class="label">2. OB cellular density (t = 3.7165, df = 10): p = 0.0040</text>
+  <text x="582" y="382" class="label">3. Fig. 2b Mann-Whitney (n=6 vs 6): p = 0.0022</text>
+  <text x="582" y="404" class="label">4. Editorial timeline &amp; LLM screening: Clean (0 hits)</text>
+  <text x="582" y="432" class="sub">Funder links in NINDS/HHMI/NCI checked independently.</text>
+</svg>
