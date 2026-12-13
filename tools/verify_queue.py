@@ -41,6 +41,24 @@ def normalize_doi(doi: str) -> str:
     return clean.lower()
 
 
+def serialize_works_json(payload: dict[str, Any]) -> str:
+    """Serialize works catalog as valid JSON with one compact work object per line."""
+    header = (
+        "{\n"
+        f'  "schema": {json.dumps(payload.get("schema", "academic-audit-works.v1"), ensure_ascii=False)},\n'
+        f'  "generated_at_utc": {json.dumps(payload.get("generated_at_utc", ""), ensure_ascii=False)},\n'
+        '  "works": [\n'
+    )
+    works = list(payload.get("works") or [])
+    if not works:
+        return header + "  ]\n}\n"
+    lines = [
+        "    " + json.dumps(w, ensure_ascii=False, separators=(",", ":"))
+        for w in works
+    ]
+    return header + ",\n".join(lines) + "\n  ]\n}\n"
+
+
 def is_public_https_url(url: str) -> bool:
     raw = str(url or "").strip()
     if not raw:

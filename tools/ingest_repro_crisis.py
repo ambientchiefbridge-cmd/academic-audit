@@ -39,7 +39,7 @@ from priority_scorer import (  # noqa: E402
     is_non_empirical_work,
 )
 from safety_and_redact import scan_text  # noqa: E402
-from verify_queue import PMCID_RE, WORK_ID_RE, normalize_doi  # noqa: E402
+from verify_queue import PMCID_RE, WORK_ID_RE, normalize_doi, serialize_works_json  # noqa: E402
 
 ORCID_FULL_RE = re.compile(r"^\d{4}-\d{4}-\d{4}-\d{3}[0-9X]$")
 OA_PMCID_TAIL_RE = re.compile(r"(?:PMC)?(\d{4,10})/?$", re.IGNORECASE)
@@ -478,7 +478,7 @@ def run_ingestion(
         "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "works": final_works,
     }
-    serialized = (json.dumps(payload, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    serialized = serialize_works_json(payload).encode("utf-8")
     if max_catalog_bytes > 0 and len(serialized) > max_catalog_bytes:
         raise RuntimeError(
             f"Refusing to exceed max_catalog_bytes ({len(serialized):,} > {max_catalog_bytes:,}); existing works untouched."

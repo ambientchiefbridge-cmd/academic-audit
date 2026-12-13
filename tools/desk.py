@@ -107,7 +107,7 @@ from verify_audit import (  # noqa: E402
     _load_taxonomy,
     verify_audit,
 )
-from verify_queue import is_public_https_url, normalize_doi, verify_queue_additions  # noqa: E402
+from verify_queue import is_public_https_url, normalize_doi, serialize_works_json, verify_queue_additions  # noqa: E402
 from verify_rebuttal import verify_rebuttal  # noqa: E402
 
 UPSTREAM_REPO = os.environ.get("ACADEMIC_AUDIT_UPSTREAM", "ambientchiefbridge-cmd/academic-audit")
@@ -3403,7 +3403,7 @@ def cmd_enqueue(args: argparse.Namespace) -> int:
             print(f"  - {e}")
         return 1
 
-    works_path.write_text(json.dumps(updated_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    works_path.write_text(serialize_works_json(updated_data), encoding="utf-8", newline="\n")
     print(f"ENQUEUED {len(added)} work(s) into catalog/works.json:")
     for w in added:
         print(f"  - {w['id']} ({w['track']}) | PMCID={w.get('pmcid') or '-'} | {str(w.get('title') or '')[:90]}")
@@ -3451,7 +3451,7 @@ def cmd_submit_queue(args: argparse.Namespace) -> int:
     is_owner = bool(login) and login.lower() == owner.lower()
 
     _run(["git", "checkout", "-B", branch, base_ref])
-    works_path.write_text(json.dumps(merged_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    works_path.write_text(serialize_works_json(merged_data), encoding="utf-8", newline="\n")
     _run(["git", "add", "catalog/works.json"])
     diff = _run(["git", "diff", "--cached", "--name-only"]).stdout.strip()
     if not diff:
