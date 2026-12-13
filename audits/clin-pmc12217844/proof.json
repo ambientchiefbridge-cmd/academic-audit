@@ -1,0 +1,213 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc12217844",
+  "track": "clinical-trials",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This audit recomputed the vaccine uptake counts, the uptake odds ratio and its interval, and the vaccine knowledge means from the printed tables of this randomized trial of a COVID-19 vaccine messaging app. All four checks reproduce within rounding. Several other printed values, including a knowledge p-value that its printed interval does not imply and a completion percentage whose denominator is not stated, do not reproduce and are reported without being counted.",
+  "work_meta": {
+    "title": "Tough talks COVID-19 (TT-C) digital health intervention: multistate randomized controlled trial.",
+    "doi": "10.1038/s41598-025-05386-2",
+    "pmcid": "PMC12217844",
+    "openalex_id": "",
+    "pub_year": 2025,
+    "journal_name": "Scientific reports",
+    "journal_issn": "2045-2322",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT05490329"
+    ],
+    "authors": [
+      {
+        "name": "Henna Budhwani",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Marie C D Stoner",
+        "orcid": "0000-0002-7189-8669",
+        "position": "middle"
+      },
+      {
+        "name": "Jacob B Stocks",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Erica Browne",
+        "orcid": "0000-0003-2069-6589",
+        "position": "middle"
+      },
+      {
+        "name": "Lisa B Hightow-Weidman",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Institute on Digital Health and Innovation",
+        "ror": null
+      },
+      {
+        "name": "Duke Global Health Institute",
+        "ror": null
+      },
+      {
+        "name": "University of North Carolina at Chapel Hill (UNC)",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIMHD NIH HHS",
+      "National Institute on Minority Health and Disparities"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-t2-uptake-contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12217844",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab2']",
+        "verbatim_quote": "survey. Outcomes Intervention Control N = 154 N = 172 Vaccine uptake by Month 3 Yes, n (%) 13 (8.4) 8 (4.7) No, n (%) 141 (91.6) 164 (95.4) Vaccine Hesitancy (range 1-5) n (%) 150 (97.4) 169",
+        "anchored_numbers": [
+          "13",
+          "8.4",
+          "8",
+          "4.7",
+          "154",
+          "172"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            13,
+            8
+          ],
+          [
+            141,
+            164
+          ]
+        ],
+        "reported_col_totals": [
+          154,
+          172
+        ],
+        "reported_percentages": [
+          {
+            "count": 13,
+            "denominator": 154,
+            "reported_pct": 8.4,
+            "decimals": 1
+          },
+          {
+            "count": 8,
+            "denominator": 172,
+            "reported_pct": 4.7,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "To estimate the odds ratio for effect of treatment arm on the probability of vaccination uptake (yes/no), we used a logistic regression model, controlling for state."
+      },
+      "counterfactual_summary": "Column totals 154 and 172 match the printed Table 2 N values. Derived percentages are 8.44 (13/154) and 4.65 (8/172), which round to the printed 8.4 and 4.7. The printed 4.7 sits close to its rounding boundary: a control count of 7 or 9 would give 4.07 or 5.23 and would not reproduce it. The kernel reports no anomaly. No fitted Fisher p is compared with a printed value, because the printed p (0.174) is from the state-adjusted model."
+    },
+    {
+      "id": "chk-t3-uptake-or-ci-midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12217844",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab3']",
+        "verbatim_quote": "136** N = 187** OR (95% CI) OR (95% CI) OR (95% CI) OR (95% CI) Vaccine uptake (yes vs. no) 1.88 (0.76, 4.69) 1.89 (0.76, 4.71) 2.85 (0.70, 11.59) 1.29 (0.37, 4.46) Diff (95% CI) Diff (95% CI) Diff (95% CI) Diff (95% CI) Vaccine Hesitancy Score -0.19 (-0.34 , -0.03)",
+        "anchored_numbers": [
+          "1.88",
+          "0.76",
+          "4.69"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.88,
+        "ci_low": 0.76,
+        "ci_high": 4.69,
+        "decimals": 2,
+        "ratio_kind": "OR"
+      },
+      "falsification_checks": {
+        "methods_quote": "To estimate the odds ratio for effect of treatment arm on the probability of vaccination uptake (yes/no), we used a logistic regression model, controlling for state."
+      },
+      "counterfactual_summary": "The log-scale midpoint of the printed endpoints is 1.888 (derived). Under rounding bounds of plus or minus 0.005 on each endpoint the midpoint ranges from 1.881 to 1.895 (derived), and the printed 1.88 needs a value in [1.875, 1.885); the two windows overlap on [1.881, 1.885). The crude Table 2 odds ratio is 1.890 with Wald interval 0.762 to 4.691 (derived), so the printed 1.88 is the state-adjusted estimate and cannot be recomputed from printed data. A printed 1.89 would have matched the midpoint directly."
+    },
+    {
+      "id": "chk-t2-knowledge-intervention-grim",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12217844",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab2']",
+        "verbatim_quote": "1-4) n (%) 143 (92.9) 168 (97.7) median (IQR) 3.00 (2.00, 3.00) 2.00 (2.00, 3.00) mean (SD) 3.03 (1.17) 2.54 (1.41) Vaccine-related Conspiracy Beliefs (range 1-4)",
+        "anchored_numbers": [
+          "143",
+          "3.03",
+          "1.17"
+        ]
+      },
+      "params": {
+        "n": 143,
+        "reported_mean": "3.03",
+        "decimals": 2,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 4
+      },
+      "falsification_checks": {
+        "methods_quote": "Vaccine knowledge was a continuous sum of four items with True/False/Don’t Know responses for each item and a total score ranging from 0 to 4"
+      },
+      "counterfactual_summary": "The knowledge total is an integer sum of four 0/1 items. The integer total 433 over n = 143 gives 3.028 (derived), which rounds to the printed 3.03; 434 over 143 gives 3.035, which also rounds to 3.03. The mean is therefore arithmetically reachable. The printed n = 143 is the non-missing count in the same Table 2 row."
+    },
+    {
+      "id": "chk-t2-knowledge-control-grim",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12217844",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab2']",
+        "verbatim_quote": "143 (92.9) 168 (97.7) median (IQR) 3.00 (2.00, 3.00) 2.00 (2.00, 3.00) mean (SD) 3.03 (1.17) 2.54 (1.41) Vaccine-related Conspiracy Beliefs (range 1-4) n (%) 139 (90.3) 161 (93.6)",
+        "anchored_numbers": [
+          "168",
+          "2.54",
+          "1.41"
+        ]
+      },
+      "params": {
+        "n": 168,
+        "reported_mean": "2.54",
+        "decimals": 2,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 4
+      },
+      "falsification_checks": {
+        "methods_quote": "Vaccine knowledge was a continuous sum of four items with True/False/Don’t Know responses for each item and a total score ranging from 0 to 4"
+      },
+      "counterfactual_summary": "The integer total 427 over n = 168 gives 2.542 (derived), which rounds to the printed 2.54, so the printed control mean is arithmetically reachable. The control knowledge range in Table 2 is printed as 1-4 while the Methods state 0 to 4; the GRIM check uses the Methods range, and the difference does not change the result."
+    }
+  ]
+}
