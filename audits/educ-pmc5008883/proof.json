@@ -1,0 +1,306 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "educ-pmc5008883",
+  "track": "education-policy",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Auditing Haeger and Fresquez (2016) confirmed that five duration t-tests, the regression models in Table 3, the mentoring scale correlation matrix in Table 4, and item-level survey means in Table 6 pass arithmetic consistency checks. However, the Results text claims a statistically significant difference (p < 0.05) for mentors helping students focus their research questions based on t = -1.62 with 93 degrees of freedom. That statistic yields a two-tailed p-value of 0.1086 (and a one-tailed p-value of 0.0543), which fails to cross the 0.05 threshold and contradicts Table 6, where the same item is marked non-significant.",
+  "affected_elements": [
+    "Findings (Duration of Mentored Research Experiences)",
+    "Table 6"
+  ],
+  "work_meta": {
+    "title": "Mentoring for Inclusion: The Impact of Mentoring on Undergraduate Researchers in the Sciences",
+    "doi": "10.1187/cbe.16-01-0016",
+    "pmcid": "PMC5008883",
+    "openalex_id": "",
+    "pub_year": 2016,
+    "journal_name": "CBE life sciences education",
+    "journal_issn": "1931-7913",
+    "subfield": "STEM & Higher-Ed Pedagogy",
+    "stratum": "community_added",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Haeger H",
+        "orcid": "0000-0002-9078-8270",
+        "position": "first",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Undergraduate Research Opportunity Center (UROC), California State University, Monterey Bay, Seaside, CA 93955 hhaeger@csumb.edu.",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Fresquez C",
+        "orcid": null,
+        "position": "last",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Undergraduate Research Opportunity Center (UROC), California State University, Monterey Bay, Seaside, CA 93955.",
+            "ror": null
+          }
+        ]
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Undergraduate Research Opportunity Center (UROC), California State University, Monterey Bay, Seaside, CA 93955 hhaeger@csumb.edu.",
+        "ror": null
+      },
+      {
+        "name": "Undergraduate Research Opportunity Center (UROC), California State University, Monterey Bay, Seaside, CA 93955.",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [
+      {
+        "name": "Pat Marsteller",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2016-01-01",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_duration_focus_question_p_mismatch",
+      "check_type": "nhst",
+      "claimed_verdict": "DECISION_P_MISMATCH",
+      "affected_elements": [
+        "Findings (Duration of Mentored Research Experiences)",
+        "Table 6"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc5008883",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "develop challenging and rigorous research projects ( t = -2.19, df = 93, p < 0.05, d = 0.47) and facilitated students developing and focusing their research questions ( t = -1.62, df = 93, p < 0.05, d = 0.36). Qualitative analysis supports this finding, with",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5008883",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "and professional skills. 33 3.94 62 4.45 0.47 * Mentors helped you figure out for yourself how to focus your research question. 33 3.21 62 3.77 0.36 - Satisfaction with the amount of time spent doing meaningful science",
+          "xpath": ".//table-wrap[@id='T6']"
+        }
+      ],
+      "params": {
+        "test_type": "t",
+        "stat": -1.62,
+        "reported_p": 0.05,
+        "p_operator": "<",
+        "df1": 93,
+        "tails": 2,
+        "alpha": 0.05,
+        "p_decimals": 2,
+        "stated_total_n": 95,
+        "num_groups_or_params": 2
+      },
+      "counterfactual_summary": "Under Student's t(df = 93), t = -1.62 gives two-tailed p = 0.108618 (non-significant at alpha = 0.05), contradicting the Results prose claim of p < 0.05 and matching Table 6's non-significant marker ('-'). Achieving p < 0.05 at df = 93 would require |t| >= 1.9858 (implied Cohen's d >= 0.428 for N1 = 33, N2 = 62).",
+      "falsification_checks": {
+        "model_adjustment_checked": "Methods describes unadjusted mean comparisons between one-term (N = 33) and extended-term (N = 62) mentored research groups (df = 33 + 62 - 2 = 93). No covariate adjustment or multiple-testing correction is declared, and any Bonferroni/Holm adjustment across Table 6's 12 items would further increase p above 0.1086. Welch's unequal-variance t-test reduces df <= 93, also increasing p.",
+        "tailedness_verified": "Checked both two-tailed and one-tailed intervals across rounding bounds [-1.625, -1.615] at df = 93: at t = -1.625, minimum two-tailed p = 0.10755 and minimum one-tailed p = 0.05377, both strictly above alpha = 0.05. Even at infinite degrees of freedom (z = -1.62), two-tailed p = 0.10523 and one-tailed p = 0.05262 exceed 0.05. Table 6 itself marks this item non-significant ('-').",
+        "methods_quote": "Mean comparisons were also conducted between students who had a one-term (summer or semester) mentored research experience and students who had a prolonged (more than one term) mentored research experience to explore the impact of length of time being mentored on student development."
+      }
+    },
+    {
+      "id": "chk_duration_research_involvement_clean",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affected_elements": [
+        "Findings (Duration of Mentored Research Experiences)",
+        "Table 5"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc5008883",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "90, p < 0.10, d = 0.37) and the students’ level of involvement and independence in research (research involvement; t = -2.41, df = 64, p < 0.05, d = 0.62). Table 5. Length of time in research: student outcome",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5008883",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Research-specific gains 31 3.74 61 3.99 0.37 - Professional and academic gains 33 3.73 62 3.98 0.32 - Research involvement 24 3.99 42 4.43 0.62 * a Mean gains score: 1 = low; 5 = high. * p < 0.05.",
+          "xpath": ".//table-wrap[@id='T5']"
+        }
+      ],
+      "params": {
+        "test_type": "t",
+        "stat": -2.41,
+        "reported_p": 0.05,
+        "p_operator": "<",
+        "df1": 64,
+        "tails": 2,
+        "alpha": 0.05,
+        "p_decimals": 2,
+        "stated_total_n": 66,
+        "num_groups_or_params": 2
+      },
+      "counterfactual_summary": "For the Research involvement scale in Table 5 (N1 = 24, N2 = 42, df = 64), t = -2.41 reproduces two-tailed p = 0.018838 (< 0.05) and Cohen's d = 0.6167 (rounds to 0.62), consistent with the reported p < 0.05 and d = 0.62.",
+      "falsification_checks": {
+        "methods_quote": "Mean comparisons were also conducted between students who had a one-term (summer or semester) mentored research experience and students who had a prolonged (more than one term) mentored research experience to explore the impact of length of time being mentored on student development."
+      }
+    },
+    {
+      "id": "chk_duration_meaningful_time_clean",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affected_elements": [
+        "Findings (Duration of Mentored Research Experiences)",
+        "Table 6"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc5008883",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "competent as researchers in their fields ( t = -2.14, df = 93, p < 0.05, d = 0.54), and were more satisfied with the amount of time spent doing meaningful research ( t = -2.47, df = 93, p < 0.05, d = 0.53). Students who were mentored for more than one term",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5008883",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "helped you figure out for yourself how to focus your research question. 33 3.21 62 3.77 0.36 - Satisfaction with the amount of time spent doing meaningful science research 33 4.00 62 4.50 0.53 * Confidence about ability to work effectively in a professional environment",
+          "xpath": ".//table-wrap[@id='T6']"
+        }
+      ],
+      "params": {
+        "test_type": "t",
+        "stat": -2.47,
+        "reported_p": 0.05,
+        "p_operator": "<",
+        "df1": 93,
+        "tails": 2,
+        "alpha": 0.05,
+        "p_decimals": 2,
+        "stated_total_n": 95,
+        "num_groups_or_params": 2
+      },
+      "counterfactual_summary": "For satisfaction with time spent doing meaningful research (N1 = 33, N2 = 62, df = 93), t = -2.47 reproduces two-tailed p = 0.015335 (< 0.05) and Cohen's d = 0.5322 (rounds to 0.53), consistent with the reported p < 0.05 and Table 6.",
+      "falsification_checks": {
+        "methods_quote": "Mean comparisons were also conducted between students who had a one-term (summer or semester) mentored research experience and students who had a prolonged (more than one term) mentored research experience to explore the impact of length of time being mentored on student development."
+      }
+    },
+    {
+      "id": "chk_table3_logistic_chi2_clean",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affected_elements": [
+        "Table 3"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc5008883",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.09* - 0.83 0.13 (0.04) 0.43 (0.35) 0.37 adjusted R 2 0.62 adjusted R 2 F = 16.25 ( 10 ) Chi-square = 181.55 ( 9 )** a Linear regression. b Logistic regression. c rf = reference group. * p < 0.01. **",
+        "xpath": ".//table-wrap[@id='T3']"
+      },
+      "params": {
+        "test_type": "chi2",
+        "stat": 181.55,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 9,
+        "tails": 2,
+        "alpha": 0.05,
+        "p_decimals": 3
+      },
+      "counterfactual_summary": "In Table 3, the omnibus logistic regression model statistic Chi-square = 181.55 on df = 9 yields p = 2.40e-34, reproducing the reported **p < 0.001 significance level.",
+      "falsification_checks": {
+        "methods_quote": "A linear regression was conducted on graduating GPA, and a logistic regression was conducted on graduation rates."
+      }
+    },
+    {
+      "id": "chk_table3_gpa_ur_regression_clean",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affected_elements": [
+        "Table 3"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc5008883",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "- 0.04 (0.04) 0.75 (0.35) Prior academic performance 0.47** - 0.09 0.56 (0.04) 0.92 (0.41) Participation in mentored research (rf like peers with no participation in research) c 0.09* - 0.83 0.13 (0.04) 0.43 (0.35) 0.37 adjusted R",
+        "xpath": ".//table-wrap[@id='T3']"
+      },
+      "params": {
+        "beta": 0.13,
+        "se": 0.04,
+        "df_resid": 250,
+        "reported_p": 0.01
+      },
+      "counterfactual_summary": "In Table 3 (Graduating GPA, n = 261, k = 10 predictors, df_resid = 250), the unstandardized coefficient B = 0.13 with SE = 0.04 for participation in mentored research implies t = 3.25 and two-tailed p = 0.001313, consistent with the reported *p < 0.01.",
+      "falsification_checks": {
+        "methods_quote": "A linear regression was conducted on graduating GPA, and a logistic regression was conducted on graduation rates."
+      }
+    },
+    {
+      "id": "chk_table4_mentoring_psd_clean",
+      "check_type": "correlation_matrix_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affected_elements": [
+        "Table 4"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc5008883",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Socioemotional mentoring Culturally relevant mentoring 1 0.365 ** 0.620 ** Instrumental mentoring 0.365 ** 1 0.506 ** Socioemotional mentoring 0.620 ** 0.506 ** 1 Research-specific gains 0.211* 0.574",
+        "xpath": ".//table-wrap[@id='T4']"
+      },
+      "params": {
+        "mode": "psd_feasibility",
+        "corr_matrix": [
+          [1.0, 0.365, 0.62],
+          [0.365, 1.0, 0.506],
+          [0.62, 0.506, 1.0]
+        ],
+        "decimals": 3,
+        "labels": [
+          "Culturally relevant mentoring",
+          "Instrumental mentoring",
+          "Socioemotional mentoring"
+        ]
+      },
+      "counterfactual_summary": "The 3x3 mentoring-scale Pearson correlation matrix in Table 4 is positive definite with eigenvalues [0.35155, 0.64725, 2.00120], confirming mathematical feasibility without rounding perturbation.",
+      "falsification_checks": {
+        "methods_quote": "Correlations between the types of mentoring and student outcomes were used to explore students’ relationships with their research mentors."
+      }
+    },
+    {
+      "id": "chk_table6_grim_focus_question_clean",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affected_elements": [
+        "Table 6"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc5008883",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "and professional skills. 33 3.94 62 4.45 0.47 * Mentors helped you figure out for yourself how to focus your research question. 33 3.21 62 3.77 0.36 - Satisfaction with the amount of time spent doing meaningful science",
+        "xpath": ".//table-wrap[@id='T6']"
+      },
+      "params": {
+        "n": 33,
+        "reported_mean": "3.21",
+        "decimals": 2,
+        "items_per_score": 1,
+        "scale_min": 1,
+        "scale_max": 5
+      },
+      "counterfactual_summary": "For the one-term UR subgroup (N = 33) on the single 1-5 Likert item in Table 6, the reported mean 3.21 is arithmetically feasible and corresponds uniquely to an integer response sum of 106 (106 / 33 = 3.2121).",
+      "falsification_checks": {
+        "methods_quote": "Mean comparisons were also conducted between students who had a one-term (summer or semester) mentored research experience and students who had a prolonged (more than one term) mentored research experience to explore the impact of length of time being mentored on student development."
+      }
+    }
+  ]
+}

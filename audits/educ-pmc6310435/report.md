@@ -1,0 +1,67 @@
+# Audit Report: The nature of science identity and its role as the driver of student choices
+
+- Work ID: `educ-pmc6310435`
+- Track: `education-policy`
+- DOI: `10.1186/s40594-018-0140-5`
+- PMCID: `PMC6310435`
+- Journal: International journal of STEM education (2018)
+
+## Target Work & Canonical Source Anchors
+
+This audit examines Vincent-Ruz and Schunn (2018), a quantitative survey study investigating the internal structure and predictive validity of science identity among 1,322 seventh- and ninth-grade students across 19 US urban public schools in the ALES15 dataset (funded by National Science Foundation award DRL-1348468; received 2018-04-04, accepted 2018-10-08, published 2018-11-30). Students completed fall surveys measuring science identity (one perceived personal item and three perceived external items on a four-point Likert scale), three attitudinal scales (fascination, values, and competency beliefs), demographics, and choice preferences for optional science experiences. Early in the spring semester, students completed a follow-up survey measuring actual formal (school-related) and informal (home-related) optional science experiences.
+
+Canonical source anchors verified against SHA-256:
+- `pmc_pmc6310435` (`jats_xml`): `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6310435&retmode=xml` (SHA-256: `3352f4b3699eead2277b87cf12815ea7cfd7c7062847cf5e367e5d6cf22575a9`)
+- Associated PMC Open Access media and supplement files inspected in `.desk/cache/educ-pmc6310435/`: `40594_2018_140_Tab3_HTML.jpg` (Table 3), `40594_2018_140_Fig1_HTML.jpg` (Figure 1), and `40594_2018_140_MOESM1_ESM.docx` (Additional file 1).
+
+## Audited Claims & Verbatim Quotes
+
+All primary numerical claims were extracted verbatim from `pmc_pmc6310435` using `tools/desk.py quote`:
+
+> "Sample sizes varied across measures due to student absence across data collection points. The primary sample of this study consisted of 1322 students." (`.//sec[@id='Sec8']`)
+
+> "If treated as a coherent scale, the reliability is high (Cronbach’s alpha = .84, Polychoric alpha, which does not assume the Likert scale is an interval scale, = .88)." (`.//sec[@id='Sec8']`)
+
+> "Table 2 Mean, SD, and EFA factor loadings of the science identity scale Survey items Mean SD Factor loading I am a science person 2.3 0.9 0.66 My family sees me as a science person 2.2 0.9 0.85 My friends see me as a science person 2.0 0.8 0.87 My teachers see me as a science person 2.3 0.9 0.63 Total 2.2 0.7" (`.//table-wrap[@id='Tab2']`)
+
+> "The scale (α = 0.63) was computed as a mean across four items, each involving a four-point Likert scale (e.g. 'I can do the science activities I get in class' 4 = YES!, 3 = yes, 2 = no, 1 = NO!)." (`.//sec[@id='Sec8']`)
+
+> "The same clean separation occurred with factor analyses conducted separately within each grade, sex, and race/ethnicity (see Additional file 1)." (`.//sec[@id='Sec18']`)
+
+> "Table 4 Means, SD, and Pearson correlation coefficients among the attitudinal predictors and the optional science learning measures ... Identity 2.1 0.7 | Perceived Personal 2.1 0.9 0.81 | Perceived External 2.1 0.7 0.97 0.65 | Fascination 2.5 0.6 0.54 0.48 0.51 | Values 2.7 0.6 0.48 0.42 0.45 0.52 | Competency beliefs 2.9 0.5 0.47 0.46 0.42 0.50 0.44 | Choice preferences 2.4 0.6 0.44 0.40 0.41 0.48 0.38 0.35 | Formal science experiences 1.9 0.7 0.23 0.21 0.21 0.20 0.20 0.18 0.32 | Informal science experiences 2.3 0.7 0.30 0.27 0.28 0.32 0.26 0.23 0.61 0.35" (`.//table-wrap[@id='Tab4']`)
+
+> "Table 6 Multiple regressions comparing perceived personal vs. perceived external science identity factors. All models include fascination, values, and competency beliefs as covariates ... Perceived personal 0.10 < .001 0.06 0.090 0.20 < .001 | Perceived external 0.14 0.002 0.10 < .001 0.11 0.001 | R 2 0.28 0.14 0.23 | Max VIF 1.97 1.97 1.97" (`.//table-wrap[@id='Tab6']`)
+
+> "Most importantly, the standardized beta loadings for personal and recognized science identity are of similar size, arguing against a mediated relationship of personal science identity through recognized science identity." (`.//sec[@id='Sec18']`)
+
+## Deterministic Forensic Verification
+
+Six deterministic checks in `proof.json` evaluate the internal algebraic consistency of Table 2, Table 4, Table 6, and the Science identity reliability claim:
+
+1. **Table 4 Correlation Matrix PSD Feasibility (`chk_table4_psd` — `REPRODUCED_CLEAN`)**: The 9x9 Pearson correlation matrix in Table 4 is positive semi-definite with minimum raw eigenvalue `+0.001927`, zero infeasible 3x3 principal minors, and zero required rounding perturbation. Moreover, all correlations involving overall `Identity` match the exact 1:3 composite weighting $I = 0.25 P + 0.75 E$ ($\text{SD}(I) = 0.6927$ vs `0.7`, $r(I,P) = 0.8175$ vs `0.81`, $r(I,E) = 0.9691$ vs `0.97`, and all six outcome/covariate correlations match to within `0.003`).
+2. **Table 2 Science Identity GRIM (`chk_table2_science_id_grim` — `REPRODUCED_CLEAN`)**: The Table 2 total mean `2.2` on a 4-item, 1-to-4 scale is arithmetically feasible for integer sample size `N = 1,322` at one-decimal rounding.
+3. **Science Identity Cronbach's Alpha (`chk_par24_cronbach_alpha` — `REPRODUCED_CLEAN`)**: Using Table 2 item SDs (`0.9`, `0.9`, `0.8`, `0.9`) and total scale SD (`0.7`), the variance identity yields standardized $\alpha = 0.8112$ (corresponding to mean inter-item $r = 0.5179$), consistent with the reported $\alpha = 0.84$ within one-decimal SD rounding bounds (`0.80` to `0.87`).
+4. **Table 6 Choice Preferences OLS Reconstruction (`chk_table6_choice_ols` — `REPRODUCED_CLEAN`)**: Closed-form OLS reconstruction ($\hat{\beta} = R_{XX}^{-1} r_{Xy}$, $R^2 = r_{Xy}^\top R_{XX}^{-1} r_{Xy}$) from Table 4's 5-predictor submatrix yields point standardized slopes `0.1167` (`Perceived personal`, rounding box `[0.0904, 0.1416]`) and `0.1193` (`Perceived external`, rounding box `[0.0926, 0.1446]`), with $R^2 = 0.2904$ (`[0.2820, 0.2991]`) and max VIF `1.953`. The reported values (`0.10`, `0.14`, $R^2 = 0.28$, max VIF `1.97`) fall inside rounding tolerance.
+5. **Table 6 Formal Science Experiences OLS Reconstruction (`chk_table6_formal_ols` — `CORRELATION_MATRIX_OR_OLS_IMPOSSIBILITY`)**: Closed-form OLS from Table 4 produces $R^2 = 0.0685$ (feasible rounding interval `[0.0647, 0.0724]`), less than half the reported $R^2 = 0.14$. The reconstructed standardized slope for `Perceived external` is `0.0716` (`[0.0493, 0.0927]`), below the reported `0.10` (`beta_tol = 0.0051`).
+6. **Table 6 Informal Science Experiences OLS Reconstruction (`chk_table6_informal_ols` — `CORRELATION_MATRIX_OR_OLS_IMPOSSIBILITY`)**: Closed-form OLS from Table 4 produces $R^2 = 0.1315$ (`[0.1262, 0.1369]`) compared with the reported $R^2 = 0.23$. The reconstructed standardized slope for `Perceived personal` is `0.0781` (`[0.0545, 0.1005]`), whereas Table 6 reports `0.20` (more than 2.5 times larger than the correlation-matrix OLS estimate), alongside `0.0880` (`[0.0642, 0.1106]`) vs `0.11` for `Perceived external`.
+
+## Counterfactual Mechanism & Sensitivity Analysis
+
+![Mechanism diagram](diagrams/mechanism.svg)
+
+Table 6 explicitly specifies five predictors: `Perceived personal`, `Perceived external`, `Fascination`, `Values`, and `Competency beliefs`. All five predictors and all three outcomes appear in Table 4. While Model 1 (`Choice preferences`) reproduces closely from Table 4 ($R^2 = 0.2904$ vs `0.28`), Models 2 and 3 exhibit large upward jumps in $R^2$ (`+0.072` and `+0.099`) and selective inflation of `Perceived external` (`0.0716 -> 0.10` in Formal) and `Perceived personal` (`0.0781 -> 0.20` in Informal). For Table 4 correlations to reproduce Table 6's `Informal` regression under the stated 5-predictor model, $r(\text{Perceived personal}, \text{Informal})$ would need to exceed `0.36` rather than the reported `0.27`, or $r(\text{Fascination}, \text{Informal})$ would need to drop far below its reported `0.32`.
+
+Furthermore, an internal standard-error and degrees-of-freedom check inside Table 6—independent of Table 4's outcomes—shows parameter contradictions that hold even if unstated covariates were present. Because the text identifies Table 6 coefficients as "standardized beta loadings," each slope satisfies $\text{SE}(\hat{\beta}_j) = \sqrt{(1 - R^2)\,\text{VIF}_j / \text{df}_{\text{resid}}}$, implying $\text{df}_{\text{resid}} = t_j^2 (1 - R^2) \text{VIF}_j / \beta_j^2$. Since $r(\text{Personal}, \text{External}) = 0.65$, both predictors must have $\text{VIF} \ge (1 - 0.65^2)^{-1} = 1.732$ (and `1.712` even at `r = 0.645`), while Table 6 caps $\text{Max VIF} = 1.97$. In `Choice preferences` ($R^2 = 0.28$), `Perceived personal` ($\beta = 0.10, p < .001 \implies |t| \ge 3.2905$) requires $\text{df}_{\text{resid}} \ge 1,350$ ($\ge 1,205$ at extreme rounding $\beta = 0.1049, R^2 = 0.2849$), whereas in the exact same model `Perceived external` ($\beta = 0.14, p = 0.002 \implies |t| \le 3.175$) requires $\text{df}_{\text{resid}} \le 789$ ($\le 791$ at extreme rounding). In `Formal science experiences` ($R^2 = 0.14$), `Perceived external` ($\beta = 0.10, p < .001$) requires $\text{df}_{\text{resid}} \ge 1,819$ at Table 4's VIF (`1.953`), or $\ge 1,441$ under extreme two-decimal rounding and minimum pairwise VIF (`1.712`), exceeding the study's entire primary cohort of `N = 1,322` even before spring-semester attrition.
+
+## Falsification Checks & Alternative Explanations
+
+We tested four benign alternative explanations before confirming the discrepancies:
+
+1. **Unstated demographic controls in Table 6**: Table 5 explicitly notes "controlling for sex and race/ethnicity," whereas Table 6's caption and accompanying prose list only attitudinal covariates (`Fascination`, `Values`, `Competency beliefs`). Even if Table 6 silently included `sex` and `race/ethnicity` (consistent with Table 5's similar $R^2$ increments and Table 6's `Max VIF = 1.97` vs Table 4's `1.953`), demographic covariates cannot resolve the internal Table 6 contradictions where $\beta = 0.10$ has $p < .001$ while $\beta = 0.14$ in the same model has $p = 0.002$ (`df >= 1,205` vs `<= 791`), or where `Formal` `Perceived external` ($\beta = 0.10, p < .001$) requires `df >= 1,441 > 1,322`. Moreover, in Table 5 `Formal science experiences` (`controlling for sex and race/ethnicity`), optimizing over all $\pm 0.005$ rounding perturbations of Table 4 and Table 5 and arbitrary orthogonal covariates $Z$ subject to $R^2 \le 0.135$ yields a minimum mathematically possible $\text{Max VIF} = 1.8390$, exceeding Table 5's reported `1.74` (unless spring-wave attrition altered predictor intercorrelations).
+2. **Wave-to-wave attrition and pairwise deletion**: Methods state that sample sizes varied due to student absence across fall and spring collection points. However, Table 4's correlations with `Formal` and `Informal` already come from respondents with spring measurements, and fall attitudinal item missingness averaged `0.2%` (max `4.8%`). Further, the internal `Choice preferences` contradiction in Table 6 occurs within a single fall-measured model where both `Personal` and `External` share the exact same sample size `N`.
+3. **One-tailed vs. two-tailed p-values or unstandardized coefficients**: Under one-tailed testing ($|t| \ge 3.090$ for $p < .001$), `Formal` `Perceived external` ($\beta = 0.10$) still requires $\text{df}_{\text{resid}} \ge 1,603 > 1,322$ at Table 4's VIF (`1.953`), and `Choice preferences` still yields disjoint $\text{df}_{\text{resid}}$ intervals (`>= 1,062` vs `<= 691`). Regarding scaling, the text explicitly calls Table 6 estimates "standardized beta loadings"; moreover, $\text{SD}(\text{Perceived external}) = 0.7$ equals $\text{SD}(\text{Formal}) = 0.7$, so unstandardized and standardized slopes coincide for `Formal` `Perceived external`.
+4. **Subgroup EFA and Competency Beliefs item consistency (`Table 3` and `Additional file 1`)**: Although Methods describe Competency beliefs ($\alpha = 0.63$) as a 4-item scale quoting `"I can do the science activities I get in class"` (`T40_CB01`), Table 3 (`40594_2018_140_Tab3_HTML.jpg`) omits that item and displays only 3 Competency Beliefs items. Meanwhile, `Additional file 1` (`40594_2018_140_MOESM1_ESM.docx`) includes all four `T40_CB*` items and shows `T40_CB01` loading negatively (`-0.15` to `-0.32`), a 5-factor solution in 7th grade, `T40_CB06` cross-loading onto Science identity (`0.32` in Boys, `0.35` in Minority students, and `0.39` in 9th grade vs `0.26` on Competency), and Competency Beliefs $\alpha$ dropping to `0.25` (Girls), `0.20` (Boys), `0.26` (White), `-0.06` (Minority), and `0.35` (9th grade)—diverging from the main text's claim of clean 4-factor separation across all subgroups.
+
+## Limitations & Scope of Verdict
+
+This audit is limited to deterministic algebraic, psychometric, and correlation-matrix verification using the published JATS XML article (`PMC6310435`) and its associated PMC Open Access table image and supplemental `.docx` file. Raw participant-level ALES15 survey data were not included with the article (`"available upon request by contacting the Activation Lab team"`), so exact listwise sample sizes per regression model, demographic covariate correlations with spring outcomes, and item coding for `T40_CB01` cannot be independently re-executed on microdata. All findings describe strictly observable mathematical and textual discrepancies in the published record.

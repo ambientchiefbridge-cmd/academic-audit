@@ -1,0 +1,601 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "educ-pmc4461157",
+  "track": "education-policy",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Auditing Devine et al. (2013) reveals systematic chi-square p-value doubling and two structural inconsistencies. Eight 1-df chi-square p-values across reading, 2D score, and discrepancy bins equal twice the exact p-value, flipping four alpha = 0.05 significance decisions (reported p = 0.051 to 0.081 vs. exact p = 0.025 to 0.040). For the 100-110 maths and 130-140 reading bin (N = 23), Figure 2 percentages (1.7% of 526 boys, 2.9% of 478 girls) give chi2 = 1.66 (p = 0.198), contradicting the reported chi2 = 7.6 (p = 0.002). The ANOVA also reports df2 = 998 for N = 1004 (expected 1002).",
+  "work_meta": {
+    "title": "Gender differences in developmental dyscalculia depend on diagnostic criteria",
+    "doi": "10.1016/j.learninstruc.2013.02.004",
+    "pmcid": "PMC4461157",
+    "openalex_id": "",
+    "pub_year": 2013,
+    "journal_name": "Learning and instruction",
+    "journal_issn": "1873-3263",
+    "subfield": "Educational Psychology & Learning Sciences",
+    "stratum": "community_added",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Devine A",
+        "orcid": "0000-0002-7928-3079",
+        "position": "first",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Department of Psychology, University of Cambridge, UK.",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Soltész F",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Department of Psychology, University of Cambridge, UK.",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Nobes A",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Department of Psychology, University of Cambridge, UK.",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Goswami U",
+        "orcid": "0000-0001-7858-2336",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Department of Psychology, University of Cambridge, UK.",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Szűcs D",
+        "orcid": "0000-0002-9477-0801",
+        "position": "last",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Department of Psychology, University of Cambridge, UK.",
+            "ror": null
+          }
+        ]
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Department of Psychology, University of Cambridge, UK.",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Medical Research Council"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2013-10-01",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "reading_upper_bin_chi2",
+      "check_type": "nhst",
+      "description": "Verify 1-df chi-square p-value for gender comparison in the upper reading bin (130-140, N = 64).",
+      "source_locator": {
+        "source_id": "pmc_pmc4461157",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec3']",
+        "verbatim_quote": "at the upper end of the reading scores distribution, χ 2 (1, N = 83) = 5.6, p = 0.036 and χ 2 (1, N = 64) = 5, p = 0.051. None of the bins differed significantly between boys and",
+        "anchored_numbers": [
+          "2",
+          "1",
+          "64",
+          "5",
+          "0.051"
+        ]
+      },
+      "params": {
+        "test_type": "chi2",
+        "stat": 5.0,
+        "df1": 1,
+        "reported_p": 0.051,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "claimed_verdict": "DECISION_P_MISMATCH",
+      "counterfactual_summary": "Exact chi2(1) = 5.0 yields p = 0.02535 (< 0.05, matching the significance asterisk in Fig. 2B), whereas the text reports p = 0.051 = round(2 * 0.02535, 3).",
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "scores along the distributions were sorted into seven bins, and bin counts were compared by two-sample chi-square tests. The tests were adjusted for unequal sample sizes between boys and girls. The two-dimensional (mathematics × reading) distribution of scores",
+        "tailedness_verified": "1-df chi-square is inherently non-directional/two-tailed; doubling 0.02535 yields 0.05069 (0.051), whereas 7-bin Bonferroni would yield 0.177 and no correction is disclosed in Methods."
+      }
+    },
+    {
+      "id": "2d_bin_90_100m_130_140r_chi2",
+      "check_type": "nhst",
+      "description": "Verify 1-df chi-square p-value for gender comparison in the 90-100 maths by 130-140 reading bin (N = 8).",
+      "source_locator": {
+        "source_id": "pmc_pmc4461157",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec3']",
+        "verbatim_quote": "with average mathematics (90-100, 100-110) and with high reading scores (130-140), χ 2 (1, N = 8) = 4.7, p = 0.06, χ 2 (1, N = 23) = 7.6, p = 0.002, and there was a trend for more boys with slightly higher",
+        "anchored_numbers": [
+          "8",
+          "4.7",
+          "0.06"
+        ]
+      },
+      "params": {
+        "test_type": "chi2",
+        "stat": 4.7,
+        "df1": 1,
+        "reported_p": 0.06,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "alpha": 0.05
+      },
+      "claimed_verdict": "DECISION_P_MISMATCH",
+      "counterfactual_summary": "Exact chi2(1) = 4.7 yields p = 0.03016 (< 0.05), whereas the text reports p = 0.06 ('a trend'), which equals 2 * 0.03016 = 0.06033.",
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "scores along the distributions were sorted into seven bins, and bin counts were compared by two-sample chi-square tests. The tests were adjusted for unequal sample sizes between boys and girls. The two-dimensional (mathematics × reading) distribution of scores",
+        "tailedness_verified": "Doubling the 1-df chi-square p-value (2 * 0.03016) gives 0.060; 49-bin Bonferroni would yield 1.00 and no correction is described in Section 2.4.1."
+      }
+    },
+    {
+      "id": "2d_bin_100_110m_130_140r_contingency",
+      "check_type": "contingency",
+      "description": "Verify 2x2 contingency test for the 100-110 maths by 130-140 reading cell (Fig. 2C: 1.7% of 526 boys = 9; Fig. 2D: 2.9% of 478 girls = 14; N = 23).",
+      "source_locator": {
+        "source_id": "pmc_pmc4461157",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec3']",
+        "verbatim_quote": "(90-100, 100-110) and with high reading scores (130-140), χ 2 (1, N = 8) = 4.7, p = 0.06, χ 2 (1, N = 23) = 7.6, p = 0.002, and there was a trend for more boys with slightly higher than average (110-120) reading and",
+        "anchored_numbers": [
+          "23",
+          "7.6",
+          "0.002"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc4461157",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='sec2.1']",
+          "verbatim_quote": "2.1 Sample We tested 1004 children (526 boys and 478 girls) ages 7 years 4 months-10 years 1 month attending Year 3 ( N = 806 mean age = 8:1) and Year",
+          "anchored_numbers": [
+            "1004",
+            "526",
+            "478"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc4461157",
+          "source_kind": "jats_xml",
+          "xpath": ".//fig[@id='fig2']",
+          "verbatim_quote": "values). Reading and mathematics score distributions separately for boys (C) and for girls (D). The colour scale represents % of boys and girls (% of children within boys and girls, separately). Frequency bins with significant gender"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            9,
+            517
+          ],
+          [
+            14,
+            464
+          ]
+        ],
+        "reported_row_totals": [
+          526,
+          478
+        ],
+        "reported_percentages": [
+          {
+            "count": 9,
+            "denominator": 526,
+            "reported_pct": 1.7,
+            "decimals": 1
+          },
+          {
+            "count": 14,
+            "denominator": 478,
+            "reported_pct": 2.9,
+            "decimals": 1
+          }
+        ],
+        "reported_p": 0.002,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "claimed_verdict": "DECISION_P_MISMATCH",
+      "counterfactual_summary": "Reconstructed counts (9/526 boys = 1.71%; 14/478 girls = 2.93%; total 23) yield Pearson chi2 = 1.659 (p = 0.1977), Yates p = 0.2815, Fisher p = 0.2120, and 1-sample proportion chi2 = 1.621 (p = 0.2029), contradicting chi2 = 7.6, p = 0.002.",
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "scores along the distributions were sorted into seven bins, and bin counts were compared by two-sample chi-square tests. The tests were adjusted for unequal sample sizes between boys and girls. The two-dimensional (mathematics × reading) distribution of scores",
+        "tailedness_verified": "All two-sided tests (Pearson, Yates, Fisher exact, and unequal-N proportion chi2) give p >= 0.1977, non-significant at alpha = 0.05; no split of N = 23 matches 1.7% and 2.9% while giving chi2 = 7.6."
+      }
+    },
+    {
+      "id": "2d_bin_130_140m_110_120r_chi2",
+      "check_type": "nhst",
+      "description": "Verify 1-df chi-square p-value for gender comparison in the 130-140 maths by 110-120 reading bin (N = 5).",
+      "source_locator": {
+        "source_id": "pmc_pmc4461157",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec3']",
+        "verbatim_quote": "slightly higher than average (110-120) reading and high mathematics scores (130-140), χ 2 (1, N = 5) = 4.5, p = 0.068. The mathematics - reading discrepancy scores were normally distributed ( Fig. 3 A, p = 0.2",
+        "anchored_numbers": [
+          "5",
+          "4.5",
+          "0.068"
+        ]
+      },
+      "params": {
+        "test_type": "chi2",
+        "stat": 4.5,
+        "df1": 1,
+        "reported_p": 0.068,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "claimed_verdict": "DECISION_P_MISMATCH",
+      "counterfactual_summary": "Exact chi2(1) = 4.5 yields p = 0.03389 (< 0.05), whereas the text reports p = 0.068 ('a trend'), matching 2 * 0.03389 = 0.06779 (Fisher exact on 5 vs. 0 would be 0.0631).",
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "scores along the distributions were sorted into seven bins, and bin counts were compared by two-sample chi-square tests. The tests were adjusted for unequal sample sizes between boys and girls. The two-dimensional (mathematics × reading) distribution of scores",
+        "tailedness_verified": "Exact 1-df chi-square p for the reported chi2 = 4.5 is 0.03389; doubling gives 0.06779 (0.068), distinct from Fisher exact 0.0631 and Yates 0.0914."
+      }
+    },
+    {
+      "id": "discrepancy_gt_22_chi2",
+      "check_type": "nhst",
+      "description": "Verify 1-df chi-square p-value for gender comparison at maths-minus-reading discrepancy > 22 (1.5 SD, N = 28).",
+      "source_locator": {
+        "source_id": "pmc_pmc4461157",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec3']",
+        "verbatim_quote": "except for a discrepancy of maths-reading of 1.5 SD which approached significance, χ 2 (1, N = 28) = 4.2, p = 0.081. This indicates that there were more girls with better reading than mathematics performance",
+        "anchored_numbers": [
+          "28",
+          "4.2",
+          "0.081"
+        ]
+      },
+      "params": {
+        "test_type": "chi2",
+        "stat": 4.2,
+        "df1": 1,
+        "reported_p": 0.081,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "claimed_verdict": "DECISION_P_MISMATCH",
+      "counterfactual_summary": "Exact chi2(1) = 4.2 yields p = 0.04042 (< 0.05), whereas the text reports p = 0.081 ('approached significance'), which equals 2 * 0.04042 = 0.08085.",
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "scores along the distributions were sorted into seven bins, and bin counts were compared by two-sample chi-square tests. The tests were adjusted for unequal sample sizes between boys and girls. The two-dimensional (mathematics × reading) distribution of scores",
+        "tailedness_verified": "No multiplicity adjustment is disclosed across the 4 discrepancy cutoffs (a 4-way Bonferroni would give 0.162); doubling 0.04042 gives 0.08085 (0.081)."
+      }
+    },
+    {
+      "id": "domain_x_gender_anova_df",
+      "check_type": "nhst",
+      "description": "Verify ANOVA error degrees of freedom (df2 = 998) for the domain x gender and discrepancy-by-gender ANOVA against stated N = 1004.",
+      "source_locator": {
+        "source_id": "pmc_pmc4461157",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec3']",
+        "verbatim_quote": "reading discrepancy scores differed between girls and boys (girls: -4.98(0.7), boys: 0.29(0.7); F (1,998) = 25.2, p < 0.001; see Fig. 3 A). Scores for the different subtests of the mathematics tests are shown in Fig.",
+        "anchored_numbers": [
+          "1",
+          "998",
+          "25.2",
+          "0.001"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc4461157",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='sec2.1']",
+          "verbatim_quote": "2.1 Sample We tested 1004 children (526 boys and 478 girls) ages 7 years 4 months-10 years 1 month attending Year 3 ( N = 806 mean age = 8:1) and Year",
+          "anchored_numbers": [
+            "1004",
+            "526",
+            "478"
+          ]
+        }
+      ],
+      "params": {
+        "test_type": "f",
+        "stat": 25.2,
+        "df1": 1,
+        "df2": 998,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "p_decimals": 3,
+        "stated_total_n": 1004,
+        "num_groups_or_params": 2
+      },
+      "claimed_verdict": "DF_SAMPLE_SIZE_MISMATCH",
+      "counterfactual_summary": "With 2 gender groups and N = 1004 (526 boys, 478 girls), expected error df2 = N - 2 = 1002; reported df2 = 998 implies N = 1000 with 4 unaccounted-for observations.",
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "distribution (across gender and domain). Mathematics and reading scores as dependant variables were entered into a repeated measures analysis of variance (ANOVA) with gender (boy or girl) as a between-subject factor and with domain (mathematics",
+        "exclusions_searched": "Full-text JATS XML searched for missing, absent, exclude, drop, attrition, remove, and 1000 (0 matches); Abstract states all 1004 children completed both assessments."
+      }
+    },
+    {
+      "id": "reading_lower_bin_chi2",
+      "check_type": "nhst",
+      "description": "Verify 1-df chi-square p-value for gender comparison in the lower reading bin (70-80, N = 83).",
+      "source_locator": {
+        "source_id": "pmc_pmc4461157",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec3']",
+        "verbatim_quote": "end and more girls than boys at the upper end of the reading scores distribution, χ 2 (1, N = 83) = 5.6, p = 0.036 and χ 2 (1, N = 64) = 5, p = 0.051. None of the bins differed significantly between boys and",
+        "anchored_numbers": [
+          "83",
+          "5.6",
+          "0.036"
+        ]
+      },
+      "params": {
+        "test_type": "chi2",
+        "stat": 5.6,
+        "df1": 1,
+        "reported_p": 0.036,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "counterfactual_summary": "Exact chi2(1) = 5.6 yields p = 0.01796, half of the reported p = 0.036 (2 * 0.01796 = 0.03592), without flipping significance at alpha = 0.05.",
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "scores along the distributions were sorted into seven bins, and bin counts were compared by two-sample chi-square tests. The tests were adjusted for unequal sample sizes between boys and girls. The two-dimensional (mathematics × reading) distribution of scores",
+        "tailedness_verified": "Reported p = 0.036 equals twice the exact 1-df chi-square p = 0.01796; no 2-test correction is disclosed for the 7-bin comparison."
+      }
+    },
+    {
+      "id": "discrepancy_shift_left_chi2",
+      "check_type": "nhst",
+      "description": "Verify 1-df chi-square p-value for negative maths-reading discrepancy shift (N = 533).",
+      "source_locator": {
+        "source_id": "pmc_pmc4461157",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec3']",
+        "verbatim_quote": "than mathematics scores while more boys had higher mathematics than reading scores, χ 2 (1, N = 533) = 6.81 and χ 2 (1, N = 442) = 6.82, p = 0.018 for both. As depicted in Fig. 3 B, the domain × gender",
+        "anchored_numbers": [
+          "533",
+          "6.81"
+        ]
+      },
+      "params": {
+        "test_type": "chi2",
+        "stat": 6.81,
+        "df1": 1,
+        "reported_p": 0.018,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "counterfactual_summary": "Exact chi2(1) = 6.81 yields p = 0.00906, half of the reported p = 0.018 (2 * 0.00906 = 0.01813), without flipping at alpha = 0.05 (though crossing alpha = 0.01).",
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "scores along the distributions were sorted into seven bins, and bin counts were compared by two-sample chi-square tests. The tests were adjusted for unequal sample sizes between boys and girls. The two-dimensional (mathematics × reading) distribution of scores",
+        "tailedness_verified": "Exact 1-df chi-square p = 0.00906; doubling gives 0.01813 (reported 0.018)."
+      }
+    },
+    {
+      "id": "discrepancy_shift_right_chi2",
+      "check_type": "nhst",
+      "description": "Verify 1-df chi-square p-value for positive maths-reading discrepancy shift (N = 442).",
+      "source_locator": {
+        "source_id": "pmc_pmc4461157",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec3']",
+        "verbatim_quote": "than mathematics scores while more boys had higher mathematics than reading scores, χ 2 (1, N = 533) = 6.81 and χ 2 (1, N = 442) = 6.82, p = 0.018 for both. As depicted in Fig. 3 B, the domain × gender",
+        "anchored_numbers": [
+          "442",
+          "6.82",
+          "0.018"
+        ]
+      },
+      "params": {
+        "test_type": "chi2",
+        "stat": 6.82,
+        "df1": 1,
+        "reported_p": 0.018,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "counterfactual_summary": "Exact chi2(1) = 6.82 yields p = 0.00901, half of the reported p = 0.018 (2 * 0.00901 = 0.01803), without flipping at alpha = 0.05 (though crossing alpha = 0.01).",
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "scores along the distributions were sorted into seven bins, and bin counts were compared by two-sample chi-square tests. The tests were adjusted for unequal sample sizes between boys and girls. The two-dimensional (mathematics × reading) distribution of scores",
+        "tailedness_verified": "Exact 1-df chi-square p = 0.00901; doubling gives 0.01803 (reported 0.018)."
+      }
+    },
+    {
+      "id": "discrepancy_lt_minus15_chi2",
+      "check_type": "nhst",
+      "description": "Verify 1-df chi-square p-value for maths-minus-reading discrepancy < -15 (1 SD, N = 173).",
+      "source_locator": {
+        "source_id": "pmc_pmc4461157",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec3']",
+        "verbatim_quote": "cutoff combinations of the discrepancy scores, χ 2 (1, N = 76) = 11.7, p = 0.0012, χ 2 (1, N = 173) = 4.8, p = 0.046, χ 2 (1, N = 82) = 24.6, p < 0.001, except for a discrepancy of maths-reading of 1.5 SD which",
+        "anchored_numbers": [
+          "173",
+          "4.8",
+          "0.046"
+        ]
+      },
+      "params": {
+        "test_type": "chi2",
+        "stat": 4.8,
+        "df1": 1,
+        "reported_p": 0.046,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "counterfactual_summary": "Exact chi2(1) = 4.8 yields p = 0.02846 vs. reported p = 0.046 (delta = 0.01754), remaining significant at alpha = 0.05.",
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "scores along the distributions were sorted into seven bins, and bin counts were compared by two-sample chi-square tests. The tests were adjusted for unequal sample sizes between boys and girls. The two-dimensional (mathematics × reading) distribution of scores",
+        "tailedness_verified": "1-df chi-square exact p = 0.02846; reported p = 0.046 diverges beyond rounding tolerance without flipping alpha = 0.05."
+      }
+    },
+    {
+      "id": "maths_mann_whitney_z_clean",
+      "check_type": "nhst",
+      "description": "Verify two-tailed normal-approximation p-value for Mann-Whitney Z = 1.95 on mathematics score distributions.",
+      "source_locator": {
+        "source_id": "pmc_pmc4461157",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec3']",
+        "verbatim_quote": "0.001), and the distribution of mathematics scores differed marginally between boys and girls ( Z = 1.95, p = 0.051; the test was adjusted for unequal sample sizes). According to follow-up comparisons, the",
+        "anchored_numbers": [
+          "1.95",
+          "0.051"
+        ]
+      },
+      "params": {
+        "test_type": "z",
+        "stat": 1.95,
+        "reported_p": 0.051,
+        "p_operator": "=",
+        "tails": 2,
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "Two-tailed normal p for Z = 1.95 is 0.05118, matching the reported p = 0.051 within 3-decimal rounding.",
+      "falsification_checks": {
+        "methods_quote": "The distributions of mathematics and reading scores were compared to each other by the Mann-Whitney U test."
+      }
+    },
+    {
+      "id": "reading_mann_whitney_z_clean",
+      "check_type": "nhst",
+      "description": "Verify two-tailed normal-approximation p-value for Mann-Whitney Z = -3.31 on reading score distributions.",
+      "source_locator": {
+        "source_id": "pmc_pmc4461157",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec3']",
+        "verbatim_quote": "However, the distribution of reading scores differed significantly between boys and girls ( Z = -3.31, p < 0.001), and the distribution of mathematics scores differed marginally between boys and girls (",
+        "anchored_numbers": [
+          "3.31",
+          "0.001"
+        ]
+      },
+      "params": {
+        "test_type": "z",
+        "stat": -3.31,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "tails": 2,
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "Two-tailed normal p for Z = -3.31 is 0.00093, consistent with reported p < 0.001.",
+      "falsification_checks": {
+        "methods_quote": "The distributions of mathematics and reading scores were compared to each other by the Mann-Whitney U test."
+      }
+    },
+    {
+      "id": "maths_reading_corr_clean",
+      "check_type": "nhst",
+      "description": "Verify Pearson correlation r = 0.626 (N = 1004, df = 1002) between mathematics and reading scores.",
+      "source_locator": {
+        "source_id": "pmc_pmc4461157",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec3']",
+        "verbatim_quote": "and gender differences Mathematics scores were positively correlated with reading scores ( r = 0.626, p < 0.001) and this correlation remained when controlling for gender ( r = 0.632, p < 0.001). Fig. 2",
+        "anchored_numbers": [
+          "0.626",
+          "0.001"
+        ]
+      },
+      "params": {
+        "test_type": "r",
+        "stat": 0.626,
+        "df1": 1002,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "tails": 2,
+        "p_decimals": 3,
+        "alpha": 0.05,
+        "stated_total_n": 1004,
+        "num_groups_or_params": 2
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "Pearson r = 0.626 with df = 1002 gives t = 25.43, p < 0.001, reproducing the reported bound.",
+      "falsification_checks": {
+        "methods_quote": "The relationship of mathematics and reading performance was tested by Pearson's correlations."
+      }
+    },
+    {
+      "id": "discrepancy_gt_15_chi2_clean",
+      "check_type": "nhst",
+      "description": "Verify 1-df chi-square p-value bound for maths-minus-reading discrepancy > 15 (1 SD, N = 82).",
+      "source_locator": {
+        "source_id": "pmc_pmc4461157",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec3']",
+        "verbatim_quote": "discrepancy scores, χ 2 (1, N = 76) = 11.7, p = 0.0012, χ 2 (1, N = 173) = 4.8, p = 0.046, χ 2 (1, N = 82) = 24.6, p < 0.001, except for a discrepancy of maths-reading of 1.5 SD which",
+        "anchored_numbers": [
+          "82",
+          "24.6",
+          "0.001"
+        ]
+      },
+      "params": {
+        "test_type": "chi2",
+        "stat": 24.6,
+        "df1": 1,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "counterfactual_summary": "Exact chi2(1) = 24.6 yields p = 7.06e-7, consistent with the reported bound p < 0.001.",
+      "falsification_checks": {
+        "methods_quote": "scores along the distributions were sorted into seven bins, and bin counts were compared by two-sample chi-square tests. The tests were adjusted for unequal sample sizes between boys and girls. The two-dimensional (mathematics × reading) distribution of scores"
+      }
+    }
+  ]
+}

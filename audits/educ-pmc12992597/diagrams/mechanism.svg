@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 10; }
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: Arial, Helvetica, sans-serif; font-size: 12px; fill: #475569; }
+      .sec { font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: 700; fill: #1e293b; }
+      .lbl { font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; fill: #334155; }
+      .lbl-bold { font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+      .mono { font-family: 'Courier New', monospace; font-size: 11px; fill: #0f172a; }
+      .bad { fill: #dc2626; }
+      .bad-bg { fill: #fef2f2; stroke: #fca5a5; stroke-width: 1.2; }
+      .ok { fill: #0f766e; }
+      .ok-bg { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1.2; }
+      .warn-bg { fill: #fffbeb; stroke: #fcd34d; stroke-width: 1.2; }
+      .axis { stroke: #64748b; stroke-width: 1.5; }
+      .arrow { stroke: #475569; stroke-width: 1.6; fill: none; }
+      .dash { stroke: #dc2626; stroke-width: 1.8; stroke-dasharray: 5,4; }
+    </style>
+    <marker id="ah" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#475569"/>
+    </marker>
+    <marker id="ah-red" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="960" height="540"/>
+
+  <!-- Header -->
+  <text class="title" x="28" y="34">Forensic Audit: educ-pmc12992597 (npj Science of Learning, 2026)</text>
+  <text class="subtitle" x="28" y="54">Bounded SVDS Exclusion-Ceiling Violation, CONSORT Group-Count Swap, and Cross-Source Reporting Conflicts</text>
+
+  <!-- Panel A: SVDS Bounded Distribution Infeasibility -->
+  <rect class="card" x="24" y="72" width="444" height="444" rx="10"/>
+  <text class="sec" x="42" y="98">A. SVDS Bounded-Moment Infeasibility (Methods vs. Table 2 &amp; Figs.)</text>
+  <text class="lbl" x="42" y="116">20-item 5-pt Likert SVDS [20, 100]; Methods excludes SVDS &gt; 60 -> [20, 60]</text>
+
+  <!-- Scale bar -->
+  <line class="axis" x1="56" y1="154" x2="436" y2="154"/>
+  <rect x="56" y="142" width="190" height="24" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1"/>
+  <rect x="246" y="142" width="190" height="24" fill="#fee2e2" stroke="#f87171" stroke-width="1"/>
+  <line class="dash" x1="246" y1="132" x2="246" y2="178"/>
+  <text class="mono" x="50" y="182">20 (min)</text>
+  <text class="lbl-bold bad" x="218" y="130">Cutoff = 60</text>
+  <text class="mono" x="394" y="182">100 (max)</text>
+  <text class="lbl" x="92" y="158">Permitted [20, 60]</text>
+  <text class="lbl bad" x="268" y="158">Excluded (&gt; 60) yet seen in Fig. 3d/S1</text>
+
+  <!-- Short Video MILP comparison -->
+  <rect class="bad-bg" x="42" y="198" width="408" height="106" rx="6"/>
+  <text class="lbl-bold" x="56" y="218">Short Video Arm (n = 28): Table 2 SVDS = 52.64 +- 16.31</text>
+  <text class="lbl" x="56" y="236">Bhatia-Davis Max SD on [20, 60]:</text>
+  <rect x="245" y="226" width="142" height="14" fill="#0d9488" rx="2"/>
+  <text class="mono" x="393" y="237">15.79</text>
+  <text class="lbl bad" x="56" y="258">Table 2 Reported SD:</text>
+  <rect x="245" y="248" width="156" height="14" fill="#dc2626" rx="2"/>
+  <text class="mono bad" x="406" y="259">16.31</text>
+  <text class="lbl bad" x="56" y="280">Deficit: +0.522 SD units above theoretical ceiling (p(infeasible) = 1)</text>
+  <text class="lbl" x="56" y="296">Certificate: BHATIA_DAVIS_VARIANCE_BOUND_VIOLATED</text>
+
+  <!-- Long Video MILP comparison -->
+  <rect class="bad-bg" x="42" y="316" width="408" height="114" rx="6"/>
+  <text class="lbl-bold" x="56" y="336">Long Video Arm (n = 29): Table 2 SVDS = 54.69 +- 13.61</text>
+  <text class="lbl" x="56" y="354">Exact MILP Max SD on [20, 60]:</text>
+  <rect x="245" y="344" width="128" height="14" fill="#0d9488" rx="2"/>
+  <text class="mono" x="379" y="355">13.55</text>
+  <text class="lbl bad" x="56" y="376">Table 2 Reported SD:</text>
+  <rect x="245" y="366" width="136" height="14" fill="#dc2626" rx="2"/>
+  <text class="mono bad" x="387" y="377">13.61</text>
+  <text class="lbl bad" x="56" y="398">Deficit: +0.064 SD units above exact MILP max (13.5465)</text>
+  <text class="lbl" x="56" y="414">Corroborated by Fig. 3d (~10 points &gt; 60, max ~75) &amp; Fig. S1 (max ~82)</text>
+
+  <!-- Clean checks summary strip -->
+  <rect class="ok-bg" x="42" y="442" width="408" height="60" rx="6"/>
+  <text class="lbl-bold ok" x="56" y="462">Other Deterministic Checks Reproduced Cleanly:</text>
+  <text class="lbl" x="56" y="479">- NHST (t = -6.209, -2.998; r = 0.379), Sex chi2 (0.856, p = 0.355)</text>
+  <text class="lbl" x="56" y="494">- Age weighted pooling (20.95 +- 2.25) &amp; Carlisle-Stouffer (p = 0.711)</text>
+
+  <!-- Panel B: CONSORT Swap & Cross-Source Conflicts -->
+  <rect class="card" x="492" y="72" width="444" height="444" rx="10"/>
+  <text class="sec" x="510" y="98">B. CONSORT Sample-Size Swap &amp; Cross-Table Conflicts</text>
+
+  <!-- Top box -->
+  <rect x="594" y="114" width="240" height="36" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" rx="6"/>
+  <text class="lbl-bold" x="626" y="130">Screened: N = 175 (-99 excl.)</text>
+  <text class="lbl" x="644" y="144">Randomized: N = 76</text>
+
+  <line class="arrow" x1="654" y1="150" x2="594" y2="176" marker-end="url(#ah)"/>
+  <line class="arrow" x1="774" y1="150" x2="834" y2="176" marker-end="url(#ah)"/>
+
+  <!-- Left arm (Fig 4 Long) -->
+  <rect x="510" y="180" width="194" height="86" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" rx="6"/>
+  <text class="lbl-bold" x="522" y="198">Fig. 4: Long Video (n = 38)</text>
+  <text class="lbl" x="522" y="216">- 5 withdrew (scheduling)</text>
+  <text class="lbl" x="522" y="232">- 5 excluded (motion/task)</text>
+  <text class="lbl-bold" x="522" y="252">Fig. 4 GLM Final: n = 28</text>
+
+  <!-- Right arm (Fig 4 Short) -->
+  <rect x="724" y="180" width="194" height="86" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" rx="6"/>
+  <text class="lbl-bold" x="736" y="198">Fig. 4: Short Video (n = 38)</text>
+  <text class="lbl" x="736" y="216">- 6 withdrew (scheduling)</text>
+  <text class="lbl" x="736" y="232">- 3 excluded (head motion)</text>
+  <text class="lbl-bold" x="736" y="252">Fig. 4 GLM Final: n = 29</text>
+
+  <!-- Swap conflict box -->
+  <rect class="bad-bg" x="510" y="282" width="408" height="88" rx="6"/>
+  <text class="lbl-bold bad" x="524" y="302">Group-Size Swap vs. Table 2, Methods &amp; Correlation df</text>
+  <text class="lbl" x="524" y="320">Table 2 &amp; Methods report: Short video (n = 28) | Long video (n = 29)</text>
+  <text class="lbl" x="524" y="337">Correlation p-values match: Short df = 26 (n=28) | Long df = 27 (n=29)</text>
+  <text class="lbl bad" x="524" y="355">Conservation violation: 38 - 9 = 29 != 28 (Short); 38 - 10 = 28 != 29 (Long)</text>
+
+  <!-- Secondary structural conflicts -->
+  <rect class="warn-bg" x="510" y="384" width="408" height="118" rx="6"/>
+  <text class="lbl-bold" x="524" y="404">Additional Cross-Source &amp; Labeling Discrepancies Documented</text>
+  <text class="lbl" x="524" y="424">1. Results &amp; Fig. 3c vs. Table S1 (MOESM1.pdf p. 3):</text>
+  <text class="lbl" x="534" y="440">Main text attributes r = 0.379 (p = 0.047) to Caudate-Claustrum FC;</text>
+  <text class="lbl" x="534" y="456">Table S1 lists Claustrum-Caudate = 0.35 (ns) and Claustrum-MTG = 0.38*.</text>
+  <text class="lbl" x="524" y="476">2. Table 1 Brodmann Areas &amp; Caption Polarity:</text>
+  <text class="lbl" x="534" y="492">Caudate listed as BA 21 and MTG as BA 11; caption says "&gt;" with negative t.</text>
+</svg>

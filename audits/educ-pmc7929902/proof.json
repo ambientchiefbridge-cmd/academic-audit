@@ -1,0 +1,284 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "educ-pmc7929902",
+  "track": "education-policy",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "We ran six deterministic checks on this 2021 bibliometric study of 1,557 flipped-classroom publications.\nIn the Lotka's law chi-square test across 12 author-productivity categories (chi-square = 24.99024), the paper used a 28.30 critical value (0.5% at 12 degrees of freedom) instead of the 5% cutoff (19.68 at 11 degrees of freedom, exact p = 0.0091), reversing the reported fit conclusion.\nIn Table 7, the 14 language counts sum to 1,575 instead of the printed total of 1,573, with Japanese listed twice.\nTables 2 and 4, the 86-day review timeline, and text screening reproduced cleanly.",
+  "work_meta": {
+    "title": "Flipped classroom in the second decade of the Millenia: a Bibliometrics analysis with Lotka's law",
+    "doi": "10.1007/s10639-021-10457-8",
+    "pmcid": "PMC7929902",
+    "openalex_id": "",
+    "pub_year": 2021,
+    "journal_name": "Education and information technologies",
+    "journal_issn": "1573-7608",
+    "subfield": "STEM & Higher-Ed Pedagogy",
+    "stratum": "community_added",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Kushairi N",
+        "orcid": "0000-0001-7551-3378",
+        "position": "first",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "School of Education, Universiti Utara Malaysia, 06010 UUM Sintok, Kedah Malaysia.",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Ahmi A",
+        "orcid": "0000-0002-8488-6966",
+        "position": "last",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Tunku Puteri Intan Safinaz School of Accountancy, Universiti Utara Malaysia, 06010 UUM Sintok, Kedah Malaysia.",
+            "ror": null
+          }
+        ]
+      }
+    ],
+    "institutions": [
+      {
+        "name": "School of Education, Universiti Utara Malaysia, 06010 UUM Sintok, Kedah Malaysia.",
+        "ror": null
+      },
+      {
+        "name": "Tunku Puteri Intan Safinaz School of Accountancy, Universiti Utara Malaysia, 06010 UUM Sintok, Kedah Malaysia.",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": "2020-11-07",
+      "accepted_date": "2021-02-01",
+      "published_date": "2021-03-04",
+      "turnaround_days": 86
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "nhst",
+      "claimed_verdict": "DECISION_P_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc7929902",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "13 1 1 0 0.00348 0.00370 17 1 0 1 0.35653 0.88490 Total 3593 3665 -1487 1332.11676 24.99024 The calculated value of chi-square obtained is 24.99024, and the critical value at 5% level of significance is 28.30. In comparison, it is found that the calculated value of Chi-square is less than the critical",
+        "xpath": ".//sec[@id='Sec3']",
+        "anchored_numbers": [
+          "24.99024",
+          "5",
+          "28.30"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7929902",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Publications (Fi) Expected No. of Publications (Pi) Fi-Pi (Fi-Pi) 2 X 2 = (Fi-Pi) 2 /Pi 1 3132 3132 0 0.00000 0.00000 2 340 350 -10 98.56118 0.28166 3 65 97 -32 1029.93026 10.60772 4 28 39 -11",
+          "xpath": ".//table-wrap[@id='Tab16']",
+          "anchored_numbers": [
+            "3132"
+          ]
+        }
+      ],
+      "params": {
+        "test_type": "chi2",
+        "stat": 24.99024,
+        "df1": 11,
+        "reported_p": 0.05,
+        "p_operator": ">",
+        "p_decimals": 2,
+        "alpha": 0.05
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": "Tested all plausible degrees of freedom (df = 9, 10, 11, 12), proper probability normalization so expected counts sum to 3593 (chi2 = 24.05259, p = 0.01251 at df=11 and p = 0.00746 at df=10), and Cochran tail-pooling for expected counts < 5 (pooling x >= 7 gives chi2 = 21.42208, p = 0.00154 at df=6 and p = 0.00067 at df=5). Every specification yields p < 0.05 and rejects Lotka's law. The printed critical value 28.30 corresponds to chi2(alpha=0.005, df=12) = 28.2995 rather than alpha = 0.05.",
+        "methods_quote": "The calculated value of chi-square obtained is 24.99024, and the critical value at 5% level of significance is 28.30.",
+        "tailedness_verified": "Pearson chi-square goodness-of-fit test is strictly upper-tail; stats.chi2.sf(24.99024, 11) = 0.009147."
+      },
+      "counterfactual_summary": "For k = 12 publication-count categories in Table 16 (df = 11), X^2 = 24.99024 gives exact p = 0.009147 (critical value 19.6751 at alpha = 0.05), rejecting Lotka's law opposite to the published non-rejection using 28.30 (chi2 at alpha = 0.005, df = 12)."
+    },
+    {
+      "id": "chk-2",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc7929902",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "7 Languages used for publications Language Total Publications (TP) Percentage (%) English 1502 96.47 Spanish 31 1.99 Chinese 8 0.51 Russian 6 0.39 Italian 5 0.32 German 4 0.26 Portuguese",
+        "xpath": ".//table-wrap[@id='Tab7']",
+        "anchored_numbers": [
+          "1502"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7929902",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "3 0.19 Croatian 2 0.13 Japanese 2 0.13 Japanese 2 0.13 Korean 2 0.13 Finnish 1 0.06 Total 1573 100.00 *17 documents have been prepared in dual languages",
+          "xpath": ".//table-wrap[@id='Tab7']",
+          "anchored_numbers": [
+            "1573"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [1502],
+          [31],
+          [8],
+          [6],
+          [5],
+          [4],
+          [4],
+          [3],
+          [3],
+          [2],
+          [2],
+          [2],
+          [2],
+          [1]
+        ],
+        "reported_col_totals": [1573],
+        "reported_percentages": [
+          {
+            "count": 1502,
+            "denominator": 1573,
+            "reported_pct": 96.47,
+            "decimals": 2
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "Checked Table 7 footnote ('*17 documents have been prepared in dual languages'). On N = 1557 documents, 17 dual-language documents yield 1574 total language entries, which matches neither the sum of the 14 printed rows (1575) nor the printed Total (1573). Additionally, 'Japanese (2, 0.13)' appears twice consecutively and percentages computed on 1557 sum to 101.16% against the printed 100.00%.",
+        "missing_data_footnote_quote": "*17 documents have been prepared in dual languages"
+      },
+      "counterfactual_summary": "The 14 language counts in Table 7 sum to 1,575 rather than the printed total of 1,573 (or 1,574 implied by 1,557 + 17 dual-language documents), Japanese appears twice, and the reported percentages sum to 101.16%."
+    },
+    {
+      "id": "chk-3",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7929902",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Table 2 Document type Document Type Total Publications (TP) Percentage (%) Article 825 52.99 Conference Paper 521 33.46 Book Chapter 111 7.13 Review 43 2.76 Editorial 12 0.77 Note",
+        "xpath": ".//table-wrap[@id='Tab2']",
+        "anchored_numbers": [
+          "825"
+        ]
+      },
+      "params": {
+        "table": [
+          [825],
+          [521],
+          [111],
+          [43],
+          [12],
+          [11],
+          [7],
+          [6],
+          [5],
+          [1],
+          [1],
+          [14]
+        ],
+        "reported_col_totals": [1557],
+        "reported_percentages": [
+          {"count": 825, "denominator": 1557, "reported_pct": 52.99, "decimals": 2},
+          {"count": 521, "denominator": 1557, "reported_pct": 33.46, "decimals": 2},
+          {"count": 111, "denominator": 1557, "reported_pct": 7.13, "decimals": 2},
+          {"count": 43, "denominator": 1557, "reported_pct": 2.76, "decimals": 2}
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "This query produced a total of 1557 documents. A series of data cleaning done showed no duplicate of the documents; hence the similar number of documents was retained after the process."
+      },
+      "counterfactual_summary": "All 12 document-type counts in Table 2 sum exactly to 1,557 and every reported percentage matches count / 1,557 to two decimal places."
+    },
+    {
+      "id": "chk-4",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7929902",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Table 4 Source type Source Type Total Publications (TP) Percentage (%) Journals 921 59.15 Conference Proceedings 457 29.35 Books 107 6.87 Book Series 72 4.62 Total 1557 100.00",
+        "xpath": ".//table-wrap[@id='Tab4']",
+        "anchored_numbers": [
+          "921"
+        ]
+      },
+      "params": {
+        "table": [
+          [921],
+          [457],
+          [107],
+          [72]
+        ],
+        "reported_col_totals": [1557],
+        "reported_percentages": [
+          {"count": 921, "denominator": 1557, "reported_pct": 59.15, "decimals": 2},
+          {"count": 457, "denominator": 1557, "reported_pct": 29.35, "decimals": 2},
+          {"count": 107, "denominator": 1557, "reported_pct": 6.87, "decimals": 2},
+          {"count": 72, "denominator": 1557, "reported_pct": 4.62, "decimals": 2}
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "This query produced a total of 1557 documents. A series of data cleaning done showed no duplicate of the documents; hence the similar number of documents was retained after the process."
+      },
+      "counterfactual_summary": "All 4 source-type counts in Table 4 sum to 1,557 and all percentages match count / 1,557 to two decimal places."
+    },
+    {
+      "id": "chk-5",
+      "check_type": "editorial_and_cartel_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7929902",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "PMC7929902 PMC7929902.1 7929902 7929902 33686330 10.1007/s10639-021-10457-8 10457 1 Article Flipped classroom in the second decade of the Millenia: a Bibliometrics analysis with Lotka’s law http://orcid.org/0000-0001-7551-3378 Kushairi Norliza"
+      },
+      "params": {
+        "mode": "review_timeline_impossibility",
+        "received_date": "2020-11-07",
+        "accepted_date": "2021-02-01",
+        "published_date": "2021-03-04",
+        "article_kind": "empirical"
+      },
+      "falsification_checks": {
+        "methods_quote": "The data were extracted from the Scopus database as of 9 December 2019."
+      },
+      "counterfactual_summary": "JATS review chronology (received 2020-11-07, accepted 2021-02-01, published 2021-03-04; 86-day turnaround) exhibits no inversions or rapid-acceptance anomalies."
+    },
+    {
+      "id": "chk-6",
+      "check_type": "llm_and_reference_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7929902",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "direction for future research for the field. Using a bibliometric approach, we observe a sample of 1557 documents from the Scopus database to identify research activity on the flipped classroom. The keywords",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "1557"
+        ]
+      },
+      "params": {
+        "mode": "llm_prompt_residue",
+        "target_source_id": "pmc_pmc7929902",
+        "paper_title": "Flipped classroom in the second decade of the Millenia: a Bibliometrics analysis with Lotka's law",
+        "paper_studies_llms_or_prompts": false
+      },
+      "falsification_checks": {
+        "methods_quote": "Using a bibliometric approach, we observe a sample of 1557 documents from the Scopus database to identify research activity on the flipped classroom."
+      },
+      "counterfactual_summary": "Full-text screening of the JATS XML detected zero unedited conversational AI prompt or refusal boilerplate patterns."
+    }
+  ]
+}

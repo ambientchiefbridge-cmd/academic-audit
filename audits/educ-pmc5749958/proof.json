@@ -1,0 +1,423 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "educ-pmc5749958",
+  "track": "education-policy",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "All seven ANOVA F-tests printed in the main text report the between-group mean square in place of denominator degrees of freedom, including a value of 4,524 for a subgroup of 102 students. Recomputing p-values from the printed F(1, df2) tuples flips two headline significance claims for self-efficacy and classroom belonging from below 0.05 to above 0.14. Cross-checking the supplemental tables and raw Excel deposit confirms the true residual degrees of freedom (80 to 283) and recovers the printed p-values, while two mediation chi-square tests reproduce cleanly.",
+  "work_meta": {
+    "title": "Enhancing Diversity in Undergraduate Science: Self-Efficacy Drives Performance Gains with Active Learning",
+    "doi": "10.1187/cbe.16-12-0344",
+    "pmcid": "PMC5749958",
+    "openalex_id": "",
+    "pub_year": 2017,
+    "journal_name": "CBE life sciences education",
+    "journal_issn": "1931-7913",
+    "subfield": "Education Policy & Equity",
+    "stratum": "community_added",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Ballen CJ",
+        "orcid": "0000-0002-4693-6117",
+        "position": "first",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Department of Ecology & Evolutionary Biology, Cornell University, Ithaca, NY 14853 balle027@umn.edu.",
+            "ror": null
+          },
+          {
+            "name": "Department of Biology Teaching and Learning, University of Minnesota, Minneapolis, MN 55455.",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Wieman C",
+        "orcid": "0000-0003-1449-9319",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Graduate School of Education, Stanford University, Stanford, CA 94305.",
+            "ror": null
+          },
+          {
+            "name": "Department of Physics, Stanford University, Stanford, CA 94305.",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Salehi S",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Graduate School of Education, Stanford University, Stanford, CA 94305.",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Searle JB",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Department of Ecology & Evolutionary Biology, Cornell University, Ithaca, NY 14853.",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Zamudio KR",
+        "orcid": "0000-0001-5107-6206",
+        "position": "last",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Department of Ecology & Evolutionary Biology, Cornell University, Ithaca, NY 14853.",
+            "ror": null
+          }
+        ]
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Department of Ecology & Evolutionary Biology, Cornell University, Ithaca, NY 14853 balle027@umn.edu.",
+        "ror": null
+      },
+      {
+        "name": "Department of Biology Teaching and Learning, University of Minnesota, Minneapolis, MN 55455.",
+        "ror": null
+      },
+      {
+        "name": "Graduate School of Education, Stanford University, Stanford, CA 94305.",
+        "ror": null
+      },
+      {
+        "name": "Department of Physics, Stanford University, Stanford, CA 94305.",
+        "ror": null
+      },
+      {
+        "name": "Department of Ecology & Evolutionary Biology, Cornell University, Ithaca, NY 14853.",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [
+      {
+        "name": "Erin L. Dolan",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2017-01-01",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "nhst_self_efficacy_df_ms_swap",
+      "check_type": "nhst",
+      "claimed_verdict": "DECISION_P_MISMATCH",
+      "params": {
+        "test_type": "f",
+        "stat": 6.55,
+        "df1": 1,
+        "df2": 1.73,
+        "reported_p": 0.011,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc5749958",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Abilities? Reported self-efficacy increased from 2014 to 2015 equally for all demographic groups ( F (1, 1.73) = 6.55, p = 0.011; Figure 2 and Supplemental Tables S2, S4, and S5). Classroom social belonging (Supplemental",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "1",
+          "1.73",
+          "6.55",
+          "0.011"
+        ]
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": "Checked Supplemental Table S2 and reproduced the Type III GLM from the deposited .xlsx workbook (N = 258, 6 model parameters, df2 = 251, MS = 1.7284, F = 6.5225, p = 0.0112). The main text printed the rounded Mean Square (1.73) in the df2 position instead of 251 (and F = 6.55 vs 6.523 in Table S2).",
+        "methods_quote": "We first used univariate general linear models to compare metrics of student achievement and well-being across the two semesters: learning gains (semester grade and gain in KAI), science self-efficacy, and social belonging in the classroom.",
+        "tailedness_verified": "F-test upper-tail distribution is inherently one-sided; no two-tailed doubling applies, and no multiplicity adjustment is stated for this primary test."
+      },
+      "counterfactual_summary": "Evaluating F(1, 1.73) = 6.55 yields p = 0.14373 (> 0.05), opposite to the printed p = 0.011; replacing the misprinted Mean Square (1.73) with the true residual df2 = 251 recovers p = 0.01108."
+    },
+    {
+      "id": "nhst_social_belonging_df_ms_swap",
+      "check_type": "nhst",
+      "claimed_verdict": "DECISION_P_MISMATCH",
+      "params": {
+        "test_type": "f",
+        "stat": 4.2,
+        "df1": 1,
+        "df2": 2.47,
+        "reported_p": 0.041,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc5749958",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Classroom social belonging (Supplemental Tables S3 and S4) also increased significantly with ALP ( F (1, 2.47) = 4.20, p = 0.041), but only for non-URM students (Supplemental Tables S3 and S6). However, there was no semester",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "1",
+          "2.47",
+          "4.20",
+          "0.041"
+        ]
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": "Checked Supplemental Table S3 and reproduced the Type III GLM from the deposited .xlsx workbook (N = 277, 5 model parameters, df2 = 271, MS = 2.4717, F = 4.2023, p = 0.0413). The main text printed the rounded Mean Square (2.47) in the df2 position instead of 271. Using the true three classroom items (columns 1, 2, and 4) rather than =AVERAGE(X:Z) gives F(1, 271) = 4.0228, p = 0.0459.",
+        "methods_quote": "We combined three social belonging survey items, because they were specific to the classroom environment, and compared students’ responses on the fourth item alone, because it gauged students’ perceptions about the institution more broadly.",
+        "tailedness_verified": "F-test upper-tail distribution is inherently one-sided; no multiplicity adjustment is stated for this omnibus GLM factor."
+      },
+      "counterfactual_summary": "Evaluating F(1, 2.47) = 4.20 yields p = 0.15215 (> 0.05), opposite to the printed p = 0.041; using the true residual df2 = 271 recovers p = 0.04139."
+    },
+    {
+      "id": "nhst_diversity_commitment_df_ms_swap",
+      "check_type": "nhst",
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "params": {
+        "test_type": "f",
+        "stat": 0.173,
+        "df1": 1,
+        "df2": 0.18,
+        "reported_p": 0.678,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc5749958",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "the degree to which students believed that Cornell demonstrates a commitment to diversity ( F (1, 0.18) = 0.173, p = 0.678). This suggests that it is the classroom environment that changed and not the general perceptions",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "1",
+          "0.18",
+          "0.173",
+          "0.678"
+        ]
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": "Reproduced Type III GLM from the Inclusion sheet of the deposited .xlsx workbook (semesters 0 and 2, N = 289, df2 = 283), yielding MS = 0.1859, F = 0.1726, p = 0.6781. The main text printed the truncated/rounded Mean Square (0.18) as df2, whereas Supplemental Table S3 reports MS = 0.071, F = 0.102, p = 0.750 from Performance and confidence column 4.",
+        "methods_quote": "and compared students’ responses on the fourth item alone, because it gauged students’ perceptions about the institution more broadly.",
+        "tailedness_verified": "F-test upper-tail distribution is inherently one-sided; both printed and recomputed p-values remain non-significant (> 0.05)."
+      },
+      "counterfactual_summary": "Evaluating F(1, 0.18) = 0.173 yields p = 0.86343 (a 0.18543 upward drift from printed p = 0.678); using the true Inclusion-sheet residual df2 = 283 recovers p = 0.67777."
+    },
+    {
+      "id": "nhst_baseline_urm_sat_math_df",
+      "check_type": "nhst",
+      "claimed_verdict": "DF_SAMPLE_SIZE_MISMATCH",
+      "params": {
+        "test_type": "f",
+        "stat": 1.064,
+        "df1": 1,
+        "df2": 4524,
+        "reported_p": 0.305,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05,
+        "stated_total_n": 102,
+        "num_groups_or_params": 2
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc5749958",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "SAT scores (for non-URM students F (1, 26) = 0.007 p = 0.933; for URM students F (1, 4524) = 1.064 p = 0.305) and prelecture KAI scores (for non-URM students F (1, 26.20 ) = 2.13 p = 0.145; for URM students",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "4524",
+          "1.064",
+          "0.305"
+        ]
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": "One-way ANOVA comparing Fall 2014 vs Fall 2015 URM incoming SAT math scores from the deposited .xlsx workbook yields N = 84 (33 in 2014, 51 in 2015), df2 = 82, MS_between = 4524.1215, F = 1.0645, p = 0.3052. The main text printed MS_between (4524) instead of df2 = 82.",
+        "methods_quote": "An ANOVA showed that incoming math SAT scores (for non-URM students F (1, 26) = 0.007 p = 0.933; for URM students F (1, 4524) = 1.064 p = 0.305) and prelecture KAI scores (for non-URM students F (1, 26.20 ) = 2.13 p = 0.145; for URM students F (1, 3.52) = 0.237 p = 0.628) did not differ significantly between semesters",
+        "exclusions_searched": "Four students declined study consent; Figure 1 reports total URM N = 60 + 42 = 102 (and full course N = 217 + 204 = 421). No subgroup or pooled cohort has 4,526 students; 4,524 is the SAT-scale between-semester Mean Square."
+      },
+      "counterfactual_summary": "Reported df2 = 4,524 exceeds the URM subgroup (N = 102, expected df2 <= 100) and the entire study cohort (N = 421); using the true non-missing SAT Math sample (N = 84, df2 = 82) and F = 1.0645 reproduces p = 0.3052 with MS_between = 4,524.12."
+    },
+    {
+      "id": "nhst_baseline_nonurm_sat_math_df",
+      "check_type": "nhst",
+      "claimed_verdict": "DF_SAMPLE_SIZE_MISMATCH",
+      "params": {
+        "test_type": "f",
+        "stat": 0.007,
+        "df1": 1,
+        "df2": 26,
+        "reported_p": 0.933,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05,
+        "stated_total_n": 319,
+        "num_groups_or_params": 2
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc5749958",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "SAT scores (for non-URM students F (1, 26) = 0.007 p = 0.933; for URM students F (1, 4524) = 1.064 p = 0.305) and prelecture KAI scores (for non-URM students F (1, 26.20 ) = 2.13 p = 0.145; for URM students",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "1",
+          "26",
+          "0.007",
+          "0.933"
+        ]
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": "One-way ANOVA comparing Fall 2014 vs Fall 2015 non-URM incoming SAT math scores in the deposited .xlsx workbook yields N = 242 (126 in 2014, 116 in 2015), df2 = 240, MS_between = 26.6011, F = 0.0070, p = 0.9333. The main text printed the truncated MS_between (26) instead of df2 = 240.",
+        "methods_quote": "An ANOVA showed that incoming math SAT scores (for non-URM students F (1, 26) = 0.007 p = 0.933; for URM students F (1, 4524) = 1.064 p = 0.305)",
+        "exclusions_searched": "Figure 1 gives non-URM N = 157 + 162 = 319 (242 with recorded SAT Math scores in the Excel workbook). No exclusion reduces non-URM enrollment from 319 to 28."
+      },
+      "counterfactual_summary": "Reported df2 = 26 contradicts the non-URM subgroup size (N = 319 total, N = 242 with SAT Math, true df2 = 240); 26 matches the truncated MS_between = 26.6011."
+    },
+    {
+      "id": "nhst_baseline_nonurm_prekai_df",
+      "check_type": "nhst",
+      "claimed_verdict": "DF_SAMPLE_SIZE_MISMATCH",
+      "params": {
+        "test_type": "f",
+        "stat": 2.13,
+        "df1": 1,
+        "df2": 26.2,
+        "reported_p": 0.145,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05,
+        "stated_total_n": 196,
+        "num_groups_or_params": 2
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc5749958",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "scores (for non-URM students F (1, 26.20 ) = 2.13 p = 0.145; for URM students F (1, 3.52) = 0.237 p = 0.628) did not differ significantly between semesters, indicating that incoming student populations",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "1",
+          "26.20",
+          "2.13",
+          "0.145"
+        ]
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": "One-way ANOVA on non-URM pre-course KAI scores in the deposited .xlsx workbook yields N = 276 (135 in 2014, 141 in 2015), df2 = 274, MS_between = 26.2033, F = 2.1312, p = 0.1455. The main text printed MS_between (26.20) in the df2 position instead of 274.",
+        "methods_quote": "We were interested in testing higher-order learning gains and thinking skills of URM students ( N = 58) and non-URM students ( N = 196) who completed the pre- and postcourse KAI.",
+        "exclusions_searched": "Methods reports N = 196 non-URM students completing both pre- and post-course KAI (and 276 completing pre-course KAI in the Excel deposit); neither sample yields df2 = 26.20, nor is a Welch/Satterthwaite fractional df correction mentioned."
+      },
+      "counterfactual_summary": "Fractional df2 = 26.20 contradicts non-URM KAI sample size (N = 196 paired, N = 276 pre-KAI, true df2 = 274) and yields p = 0.15633 rather than 0.145; using df2 = 274 recovers p = 0.14559."
+    },
+    {
+      "id": "nhst_baseline_urm_prekai_df",
+      "check_type": "nhst",
+      "claimed_verdict": "DF_SAMPLE_SIZE_MISMATCH",
+      "params": {
+        "test_type": "f",
+        "stat": 0.237,
+        "df1": 1,
+        "df2": 3.52,
+        "reported_p": 0.628,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05,
+        "stated_total_n": 58,
+        "num_groups_or_params": 2
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc5749958",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "scores (for non-URM students F (1, 26.20 ) = 2.13 p = 0.145; for URM students F (1, 3.52) = 0.237 p = 0.628) did not differ significantly between semesters, indicating that incoming student populations",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "1",
+          "3.52",
+          "0.237",
+          "0.628"
+        ]
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": "One-way ANOVA on URM pre-course KAI scores in the deposited .xlsx workbook yields N = 82 (32 in 2014, 50 in 2015), df2 = 80, MS_between = 3.5244, F = 0.2369, p = 0.6278. The main text printed MS_between (3.52) in the df2 position instead of 80.",
+        "methods_quote": "We were interested in testing higher-order learning gains and thinking skills of URM students ( N = 58) and non-URM students ( N = 196) who completed the pre- and postcourse KAI.",
+        "exclusions_searched": "Methods reports N = 58 URM students completing both pre- and post-course KAI (and 82 completing pre-course KAI in the Excel deposit); neither sample yields df2 = 3.52."
+      },
+      "counterfactual_summary": "Fractional df2 = 3.52 contradicts URM KAI sample size (N = 58 paired, N = 82 pre-KAI, true df2 = 80) and yields p = 0.65512 rather than 0.628; using df2 = 80 recovers p = 0.62771."
+    },
+    {
+      "id": "nhst_mediation_grades_chi2_clean",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "test_type": "chi2",
+        "stat": 6.17,
+        "df1": 4,
+        "reported_p": 0.19,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "alpha": 0.05
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc5749958",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "self-efficacy. For grades, the inclusion of the direct effect did not improve the fit ( χ 2 (4) = 6.17, p = 0.19); for KAI, the full mediation with no direct effect fitted the data significantly better (χ",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "6.17",
+          "0.19"
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Using separate full-mediation analyses, we tested the effects of pedagogy and student characteristics (gender and incoming preparation) on student performance, and whether performance gains were mediated by changes in scientific self-efficacy."
+      },
+      "counterfactual_summary": "Evaluating chi2(4) = 6.17 yields exact p = 0.186807, which rounds cleanly to the printed p = 0.19 at two decimal places."
+    },
+    {
+      "id": "nhst_mediation_kai_chi2_clean",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "test_type": "chi2",
+        "stat": 13.7,
+        "df1": 4,
+        "reported_p": 0.008,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc5749958",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "KAI, the full mediation with no direct effect fitted the data significantly better (χ 2 (4) = 13.7, p = 0.008). Therefore, full mediation is a better fit and more parsimonious model. For both grades and",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "13.7",
+          "0.008"
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "The partial model included both this indirect mediating effect of covariates on performance plus the direct effect of covariates. For both grades and KAI, adding the direct effect of any of the covariates on performance did not improve the prediction compared with only having the indirect mediating effect of self-efficacy."
+      },
+      "counterfactual_summary": "Evaluating chi2(4) = 13.7 yields exact p = 0.008317, which rounds cleanly to the printed p = 0.008 at three decimal places."
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "educ-pmc3105915",
+  "track": "education-policy",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This audit examined the 2011 CBE Life Sciences Education review article by Wei and Woodin using four deterministic forensic checks on its full-text XML record. The reported Brandeis Project Laboratory underrepresented-minority participation rate of 40% (27 of 67 students) is arithmetically exact under granularity bounds, and full-text scanning detected zero unedited language-model boilerplate. Cross-checking the 20-entry bibliography against the editorial acknowledgment to Sarah Elgin showed four shared genomics references (20%), below concentration thresholds, and no publication chronology anomalies appeared. All audited statistics and citation records reproduced cleanly with zero confirmed discrepancies.",
+  "work_meta": {
+    "title": "Undergraduate research experiences in biology: alternatives to the apprenticeship model",
+    "doi": "10.1187/cbe.11-03-0028",
+    "pmcid": "PMC3105915",
+    "openalex_id": "",
+    "pub_year": 2011,
+    "journal_name": "CBE life sciences education",
+    "journal_issn": "1931-7913",
+    "subfield": "STEM & Higher-Ed Pedagogy",
+    "stratum": "community_added",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Wei CA",
+        "orcid": null,
+        "position": "first",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "National Science Foundation, Arlington, VA 22230, USA. cwei@nsf.gov",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Woodin T",
+        "orcid": null,
+        "position": "last",
+        "is_corresponding": false,
+        "institutions": []
+      }
+    ],
+    "institutions": [
+      {
+        "name": "National Science Foundation, Arlington, VA 22230, USA. cwei@nsf.gov",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2011-01-01",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-grim-urm-participation",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "n": 67,
+        "reported_mean": "0.40",
+        "decimals": 2,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc3105915",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "minorities to scientific research in the classroom. For example, in Project Laboratory courses, participation by underrepresented minorities was unexpectedly high, 40% (27 of 67 students) across multiple courses (James Morris, personal communication) compared with approximately",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "40",
+          "27",
+          "67"
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "minorities to scientific research in the classroom. For example, in Project Laboratory courses, participation by underrepresented minorities was unexpectedly high, 40% (27 of 67 students) across multiple courses (James Morris, personal communication) compared with approximately",
+        "unit_scale_verified": "Binary underrepresented-minority indicator on {0, 1} across N = 67 unweighted students in Brandeis Project Laboratory courses.",
+        "rounding_checked": "Exact ratio 27 / 67 = 0.402985 rounds to 0.40 (40%) under both ROUND_HALF_UP and ROUND_HALF_EVEN."
+      },
+      "counterfactual_summary": "With N = 67 unweighted students on a binary {0, 1} indicator, the integer sum 27 yields 27 / 67 = 0.402985, which rounds to 0.40 (40%) with absolute delta 0.002985; adjacent integer sums 26 and 28 yield 0.3881 and 0.4179."
+    },
+    {
+      "id": "chk-llm-prompt-residue",
+      "check_type": "llm_and_reference_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "llm_prompt_residue",
+        "target_source_id": "pmc_pmc3105915",
+        "paper_title": "Undergraduate Research Experiences in Biology: Alternatives to the Apprenticeship Model",
+        "paper_studies_llms_or_prompts": false
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc3105915",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "scientific process to students early, and integrate it into all undergraduate biology courses.” We review a representative sampling of recent innovations integrating scientific research experiences within the biology curriculum. Most (but not all) of the examples given are drawn from the recent literature and from projects",
+        "xpath": ".//body"
+      },
+      "falsification_checks": {
+        "methods_quote": "scientific process to students early, and integrate it into all undergraduate biology courses.” We review a representative sampling of recent innovations integrating scientific research experiences within the biology curriculum. Most (but not all) of the examples given are drawn from the recent literature and from projects",
+        "full_text_scan_scope": "All body, table, acknowledgment, and bibliography text nodes extracted from PMC3105915_fullText.xml (2011).",
+        "llm_study_guard_verified": "Pedagogy review article does not study language models (llm_study_guard_triggered = false); total_pattern_hits = 0."
+      },
+      "counterfactual_summary": "Full-text screening of PMC3105915 produced 0 conversational language-model pattern hits and 0 unquoted boilerplate excerpts, consistent with the 2011 JATS publication record."
+    },
+    {
+      "id": "chk-editorial-citation-concentration",
+      "check_type": "editorial_and_cartel_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "editor_or_reviewer_citation_stuffing",
+        "reference_records": [
+          {"ref_id": "B1", "authors": ["AAAS"], "title": "Vision and Change in Undergraduate Biology Education: A Call to Action"},
+          {"ref_id": "B2", "authors": ["AAAS"], "title": "Transforming Undergraduate Education in STEM: Making and Measuring Impacts"},
+          {"ref_id": "B3", "authors": ["Bell"], "title": "Using research to teach an Introduction to Biological Thinking"},
+          {"ref_id": "B4", "authors": ["Cejda", "Hensel"], "title": "Undergraduate Research at Community Colleges"},
+          {"ref_id": "B5", "authors": ["Cummins"], "title": "Community-based participatory research in Indian country"},
+          {"ref_id": "B6", "authors": ["Healey", "Jenkins"], "title": "Developing Undergraduate Research and Inquiry"},
+          {"ref_id": "B7", "authors": ["Junge", "Quinones", "Kakietek", "Teodorescu", "Marsteller"], "title": "Promoting undergraduate interest, preparedness, and professional pursuit in the sciences"},
+          {"ref_id": "B8", "authors": ["Karukstis", "Elgren"], "title": "Developing and Sustaining a Research-Supportive Curriculum"},
+          {"ref_id": "B9", "authors": ["Laursen"], "title": "Undergraduate Research in the Sciences"},
+          {"ref_id": "B10", "authors": ["Leung", "Elgin"], "title": "Evolution of distinct genomic domain in Drosophila"},
+          {"ref_id": "B11", "authors": ["Lopatto"], "title": "Science in Solution: The Impact of Undergraduate Research on Student Learning"},
+          {"ref_id": "B12", "authors": ["Lopatto", "Elgin"], "title": "Undergraduate research: Genomics Education Partnership"},
+          {"ref_id": "B13", "authors": ["Montero Rojas"], "title": "Molecular differentiation and diversity of cassava"},
+          {"ref_id": "B14", "authors": ["National Research Council"], "title": "Transforming Undergraduate Education for Future Research Biologists"},
+          {"ref_id": "B15", "authors": ["National Research Council"], "title": "A New Biology for the 21st Century"},
+          {"ref_id": "B16", "authors": ["Pope", "Elgin"], "title": "Expanding the diversity of mycobacteriophages"},
+          {"ref_id": "B17", "authors": ["Russell", "Hancock", "McCullough"], "title": "Benefits of undergraduate research experiences"},
+          {"ref_id": "B18", "authors": ["Shaffer", "Elgin"], "title": "The Genomics Education Partnership"},
+          {"ref_id": "B19", "authors": ["Woodin", "Smith", "Allen"], "title": "Transforming undergraduate biology education for all students"},
+          {"ref_id": "B20", "authors": ["Woodin", "Carter", "Fletcher"], "title": "Vision and change in biology undergraduate education"}
+        ],
+        "target_author_surnames": ["Wei", "Woodin"],
+        "handling_editor_surnames": ["Elgin"],
+        "min_stuffed_refs": 6,
+        "min_stuffed_fraction": 0.25
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc3105915",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "We thank Sarah Elgin for her insightful and quick editing. Any opinion, findings, and conclusions or recommendations expressed in this material are those",
+        "xpath": ".//ack"
+      },
+      "falsification_checks": {
+        "methods_quote": "We thank Sarah Elgin for her insightful and quick editing. Any opinion, findings, and conclusions or recommendations expressed in this material are those",
+        "all_20_references_verified": "All 10 DOI-bearing references checked in OpenAlex and remaining 10 references verified; Sarah Elgin appears on B10, B12, B16, and B18 (4 of 20 = 20.0%).",
+        "domain_relevance_checked": "Sarah Elgin leads the Genomics Education Partnership profiled in Table 1 and co-authored the HHMI SEA phage paper (Pope et al., 2011)."
+      },
+      "counterfactual_summary": "Sarah Elgin, acknowledged for editing, co-authored 4 of 20 references (20.0%: B10, B12, B16, B18), below both concentration thresholds (at least 6 references and at least 25.0%); all 4 references directly document genomics initiatives reviewed in Table 1."
+    },
+    {
+      "id": "chk-review-timeline",
+      "check_type": "editorial_and_cartel_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "review_timeline_impossibility",
+        "published_date": "2011-01-01",
+        "article_kind": "review",
+        "is_invited_or_editorial": true
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc3105915",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "PMC3105915 PMC3105915.1 3105915 3105915 21633057 10.1187/cbe.11-03-0028 CBE-11-03-0028 1 Features From the National Science Foundation Undergraduate Research Experiences in Biology: Alternatives to the Apprenticeship Model Wei"
+      },
+      "falsification_checks": {
+        "methods_quote": "PMC3105915 PMC3105915.1 3105915 3105915 21633057 10.1187/cbe.11-03-0028 CBE-11-03-0028 1 Features From the National Science Foundation Undergraduate Research Experiences in Biology: Alternatives to the Apprenticeship Model Wei",
+        "article_category_verified": "JATS article-categories classifies the paper under Features / From the National Science Foundation (Summer 2011, Vol. 10, Issue 2, pp. 123-131).",
+        "chronology_fields_checked": "JATS pub-history records pmc-release 2011-06-01 and pmc-live 2011-06-02 with zero inverted received/accepted dates."
+      },
+      "counterfactual_summary": "JATS metadata classifies this article as a Summer 2011 Features column from the National Science Foundation (pmc-release 2011-06-01), with zero chronology inversions or anomalous turnaround stamps."
+    }
+  ]
+}
