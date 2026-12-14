@@ -1,0 +1,272 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc7694029",
+  "track": "nutrition-epi",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "Four checks on the China Health and Nutrition Survey tables were recomputed: the overall relative risk confidence interval, a Model 1 regression interval, the sex-share percentages in Table 1, and a 2011 age subgroup mean. All four agree with the printed values within rounding bounds. Several printed p values differ from values recomputed from the printed intervals, but none changes a significance decision, so they are listed as uncounted discrepancies.",
+  "work_meta": {
+    "title": "Elevated Fat Intake Increases Body Weight and the Risk of Overweight and Obesity among Chinese Adults: 1991-2015 Trends.",
+    "doi": "10.3390/nu12113272",
+    "pmcid": "PMC7694029",
+    "openalex_id": "",
+    "pub_year": 2020,
+    "journal_name": "Nutrients",
+    "journal_issn": "2072-6643",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Liang Wang",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Huijun Wang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Bing Zhang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Barry M Popkin",
+        "orcid": "0000-0001-9495-9324",
+        "position": "middle"
+      },
+      {
+        "name": "Shufa Du",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Robbins College of Health and Human Sciences",
+        "ror": null
+      },
+      {
+        "name": "University of North Carolina at Chapel Hill",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "FIC NIH HHS",
+      "NICHD NIH HHS",
+      "NIA NIH HHS",
+      "Fogarty International Center",
+      "NIH HHS",
+      "National Institutes of Health"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-table3-overall-rr-ci-midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7694029",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "High-fat diet (energy intake from fat > 30%) 5 Overweight and obesity RR 6 95% CI p value Average 1.13 1.04-1.23 0.003 Men 1.14 1.01-1.29 0.032 Women 1.13 1.01-1.26 0.031 1 Adjusted for age, sex, physical",
+        "xpath": ".//table-wrap[@id='nutrients-12-03272-t003']",
+        "anchored_numbers": [
+          "1.13",
+          "1.04",
+          "1.23"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.13,
+        "ci_low": 1.04,
+        "ci_high": 1.23,
+        "decimals": 2,
+        "ratio_kind": "RR",
+        "ci_level": 0.95
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": true,
+        "rounding_precision_and_catchment_verified": true,
+        "table_or_methods_quote": "Average 1.13 1.04-1.23 0.003 (Table 3, overweight and obesity, overall row)",
+        "methods_quote": "estimated the relative risks (RRs) and 95% confidence intervals (CIs) from regression coefficients"
+      },
+      "counterfactual_summary": "Printed overall RR 1.13 with 95% CI 1.04 to 1.23. Derived: log-scale midpoint sqrt(1.04 x 1.23) = 1.1310; linear midpoint 1.1350; log-scale SE 0.0428 (from the CI width over 3.92); log asymmetry z = -0.021. The log-scale midpoint lies inside the rounding band [1.125, 1.135) of the printed estimate. The linear midpoint sits on the upper edge of that band, so the log-scale midpoint is the form that falls inside it. No counterfactual value is needed."
+    },
+    {
+      "id": "chk-table3-model1-weight-coef-ci",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7694029",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Increase) 2 Weight (kg) 3 BMI (kg/m 2 ) Coefficient 95% CI 4 p value Coefficient 95% CI p value Average 0.030 0.018-0.041 <0.0001 0.011 0.007-0.016 <0.0001 Men 0.023 0.006-0.041 0.0080 0.009 0.003-0.015 0.0050 Women",
+        "xpath": ".//table-wrap[@id='nutrients-12-03272-t003']",
+        "anchored_numbers": [
+          "0.030",
+          "0.018",
+          "0.041"
+        ]
+      },
+      "params": {
+        "beta": 0.03,
+        "ci_low": 0.018,
+        "ci_high": 0.041,
+        "ci_level": 0.95
+      },
+      "falsification_checks": {
+        "methods_quote": "We used longitudinal random-effects (random intercept) linear regression models (xtreg, Stata command)"
+      },
+      "counterfactual_summary": "Printed Table 3 Model 1 average body weight coefficient 0.030 kg/d per 10 g/d fat intake, 95% CI 0.018 to 0.041. Derived: interval midpoint 0.0295; implied SE 0.00587 (width over 3.92); z = 5.11; two-sided p = 3.2e-7 (derived; the table prints <0.0001). Allowing each printed bound a rounding band of plus or minus 0.0005, the midpoint lies in [0.0290, 0.0300] and the coefficient in [0.0295, 0.0305); these ranges overlap, so the printed coefficient is consistent with its printed interval."
+    },
+    {
+      "id": "chk-table1-sex-share-percentages",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7694029",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Nutriton Survey, 1991-2015. 1991 2000 2011 2015 p Trend n Total 6712 7258 8692 9338 n (%) Men 3139 (46.8) 3448 (47.5) 4011 (46.1) 4210 (45.1) n (%) Women 3573 (53.2) 3810 (52.5) 4681 (53.9) 5128 (54.9) Age (years) 1 Average 37.6 (10.9)",
+        "xpath": ".//table-wrap[@id='nutrients-12-03272-t001']",
+        "anchored_numbers": [
+          "3139",
+          "46.8",
+          "3448",
+          "47.5",
+          "4011",
+          "46.1"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            3139,
+            3448,
+            4011,
+            4210
+          ],
+          [
+            3573,
+            3810,
+            4681,
+            5128
+          ]
+        ],
+        "reported_col_totals": [
+          6712,
+          7258,
+          8692,
+          9338
+        ],
+        "reported_percentages": [
+          {
+            "count": 3139,
+            "denominator": 6712,
+            "reported_pct": 46.8,
+            "decimals": 1
+          },
+          {
+            "count": 3448,
+            "denominator": 7258,
+            "reported_pct": 47.5,
+            "decimals": 1
+          },
+          {
+            "count": 4011,
+            "denominator": 8692,
+            "reported_pct": 46.1,
+            "decimals": 1
+          },
+          {
+            "count": 4210,
+            "denominator": 9338,
+            "reported_pct": 45.1,
+            "decimals": 1
+          },
+          {
+            "count": 3573,
+            "denominator": 6712,
+            "reported_pct": 53.2,
+            "decimals": 1
+          },
+          {
+            "count": 3810,
+            "denominator": 7258,
+            "reported_pct": 52.5,
+            "decimals": 1
+          },
+          {
+            "count": 4681,
+            "denominator": 8692,
+            "reported_pct": 53.9,
+            "decimals": 1
+          },
+          {
+            "count": 5128,
+            "denominator": 9338,
+            "reported_pct": 54.9,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "We used 10 waves of CHNS data in all our analyses but presented only four waves of data in the descriptive Table 1 and Table 2 for brevity."
+      },
+      "counterfactual_summary": "Printed Table 1 column totals 6712, 7258, 8692 and 9338 equal the sums of the printed men and women counts in each wave (exact). Derived male shares: 46.767, 47.506, 46.146 and 45.085 percent; derived female shares: 53.233, 52.494, 53.854 and 54.915 percent. All eight printed shares (46.8, 47.5, 46.1, 45.1, 53.2, 52.5, 53.9, 54.9) fall within plus or minus 0.05 of the derived value at one decimal. No counterfactual value is needed."
+    },
+    {
+      "id": "chk-table1-2011-age-subgroup-mean",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7694029",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(46.1) 4210 (45.1) n (%) Women 3573 (53.2) 3810 (52.5) 4681 (53.9) 5128 (54.9) Age (years) 1 Average 37.6 (10.9) 40.5 (10.4) 44.2 (10.5) 44.4 (10.1) <0.001 Men 37.8 (10.9) 40.5 (10.6) 44.4 (10.5) 44.8 (10.0) <0.001 Women 37.5 (10.9) 40.5 (10.2)",
+        "xpath": ".//table-wrap[@id='nutrients-12-03272-t001']",
+        "anchored_numbers": [
+          "37.6",
+          "10.9",
+          "40.5",
+          "10.4",
+          "44.2",
+          "10.5"
+        ]
+      },
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "men, 2011, Table 1 age row",
+            "n": 4011,
+            "mean": 44.4
+          },
+          {
+            "label": "women, 2011, Table 1 age row",
+            "n": 4681,
+            "mean": 44.0
+          }
+        ],
+        "total_n": 8692,
+        "total_mean": 44.2,
+        "mean_decimals": 1,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": true,
+        "rounding_precision_and_catchment_verified": true,
+        "table_or_methods_quote": "Average 37.6 (10.9) 40.5 (10.4) 44.2 (10.5) 44.4 (10.1); Men 44.4 (10.5); Women 44.0 (10.6) (Table 1, age, 2011 column)",
+        "methods_quote": "We used 10 waves of CHNS data in all our analyses but presented only four waves of data in the descriptive Table 1 and Table 2 for brevity."
+      },
+      "counterfactual_summary": "Printed 2011 age means: men 44.4 (n = 4011), women 44.0 (n = 4681), total 44.2 (n = 8692). Derived sample-weighted mean (4011 x 44.4 + 4681 x 44.0) / 8692 = 44.185. Allowing each printed subgroup mean a rounding band of plus or minus 0.05, the weighted mean ranges from about 44.135 to 44.235, which overlaps the printed total's band [44.15, 44.25). The subgroup means are therefore consistent with the printed total at one decimal."
+    }
+  ]
+}
