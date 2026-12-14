@@ -1,0 +1,278 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc7053743",
+  "track": "nutrition-epi",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "The audit checked the patient counts in Table 1 of a 2020 study that predicts ICU admission from emergency department triage data. For each hospital and admission group, the sex and triage counts add up to the printed group totals. The printed percentages reproduce from those counts, with one integer value within the stated rounding tolerance. No inconsistency was confirmed, and the model performance figures were not checked.",
+  "work_meta": {
+    "title": "Predicting Intensive Care Unit admission among patients presenting to the emergency department using machine learning and natural language processing.",
+    "doi": "10.1371/journal.pone.0229331",
+    "pmcid": "PMC7053743",
+    "openalex_id": "",
+    "pub_year": 2020,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Marta Fernandes",
+        "orcid": "0000-0002-7203-2832",
+        "position": "first"
+      },
+      {
+        "name": "Rúben Mendes",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Susana M Vieira",
+        "orcid": "0000-0001-7961-1004",
+        "position": "middle"
+      },
+      {
+        "name": "Francisca Leite",
+        "orcid": "0000-0003-2550-2616",
+        "position": "middle"
+      },
+      {
+        "name": "Leo Anthony Celi",
+        "orcid": "0000-0001-6712-6626",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Massachusetts Institute of Technology",
+        "ror": null
+      },
+      {
+        "name": "Beth Israel Deaconess Medical Center",
+        "ror": null
+      },
+      {
+        "name": "Institute for Data",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Fundação para a Ciência e a Tecnologia",
+      "Programa Operacional Regional de Lisboa by FEDER",
+      "NIBIB NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Ivan Olier",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_bidmc_icu_sex_n",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7053743",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pone.0229331.t001']",
+        "verbatim_quote": "ICU admission No ICU admission Age (years old) 65 (19-93) 50 (19-93) 65 (18-101) 58 (18-108) Female gender 1594 (47) 62502 (53) 757 (42) 130145 (56) Male gender 1832 (53) 54721 (47) 1027 (58) 103903 (44) Vital signs Respiratory rate (breaths/min) 19 (6-40) 17 (0-40) 18 (6-40) 17 (0-40) Heart rate"
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 3426,
+        "supplement_subgroup_ns": [
+          1594,
+          1832
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "counterfactual_summary": "BIDMC ICU-admission column, sex partition: Female 1594 plus male 1832 gives 3426, equal to the printed ICU-admission outcome N with zero gap. Changing the female count by +1 or -1 gives a gap of 1 and the kernel flags an anomaly.",
+      "falsification_checks": {
+        "methods_quote": "Israel Deaconess Medical Center emergency department data. The table shows number of patients. The figures in parentheses are the column percentages within each categorical variable for the respective outcome of admission. For continuous variables"
+      }
+    },
+    {
+      "id": "chk_bidmc_icu_esi_n",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7053743",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pone.0229331.t001']",
+        "verbatim_quote": "Arterial Blood Pressure (mmHg) 90 (35-222) 97 (34-204) 96 (37-173) 99 (27-211) Triage priorities Emergent (ESI-1, MTS-1) 1231 (36) 7173 (6) 174 (10) 1189 (1) Very urgent (ESI-2, MTS-2) 1766 (52) 39540 (34) 950 (53) 40266 (17) Urgent (ESI-3, MTS-3) 429 (12) 70510 (60) 660 (37) 192593 (82) Outcome 3426 (2.8) 117223 (97.2) 1784 (0.8) 234048 (99.2) The table shows number of patients."
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 3426,
+        "supplement_subgroup_ns": [
+          1231,
+          1766,
+          429
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "counterfactual_summary": "BIDMC ICU-admission column, triage partition: Triage counts 1231 plus 1766 plus 429 give 3426, equal to the printed N with zero gap. Changing the first count by +1 or -1 gives a gap of 1 and the kernel flags an anomaly.",
+      "falsification_checks": {
+        "methods_quote": "Israel Deaconess Medical Center emergency department data. The table shows number of patients. The figures in parentheses are the column percentages within each categorical variable for the respective outcome of admission. For continuous variables"
+      }
+    },
+    {
+      "id": "chk_bidmc_noicu_sex_n",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7053743",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pone.0229331.t001']",
+        "verbatim_quote": "ICU admission No ICU admission Age (years old) 65 (19-93) 50 (19-93) 65 (18-101) 58 (18-108) Female gender 1594 (47) 62502 (53) 757 (42) 130145 (56) Male gender 1832 (53) 54721 (47) 1027 (58) 103903 (44) Vital signs Respiratory rate (breaths/min) 19 (6-40) 17 (0-40) 18 (6-40) 17 (0-40) Heart rate"
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 117223,
+        "supplement_subgroup_ns": [
+          62502,
+          54721
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "counterfactual_summary": "BIDMC no-ICU column, sex partition: Female 62502 plus male 54721 gives 117223, equal to the printed no-ICU outcome N with zero gap. Changing the female count by +1 or -1 gives a gap of 1.",
+      "falsification_checks": {
+        "methods_quote": "Israel Deaconess Medical Center emergency department data. The table shows number of patients. The figures in parentheses are the column percentages within each categorical variable for the respective outcome of admission. For continuous variables"
+      }
+    },
+    {
+      "id": "chk_bidmc_noicu_esi_n",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7053743",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pone.0229331.t001']",
+        "verbatim_quote": "Arterial Blood Pressure (mmHg) 90 (35-222) 97 (34-204) 96 (37-173) 99 (27-211) Triage priorities Emergent (ESI-1, MTS-1) 1231 (36) 7173 (6) 174 (10) 1189 (1) Very urgent (ESI-2, MTS-2) 1766 (52) 39540 (34) 950 (53) 40266 (17) Urgent (ESI-3, MTS-3) 429 (12) 70510 (60) 660 (37) 192593 (82) Outcome 3426 (2.8) 117223 (97.2) 1784 (0.8) 234048 (99.2) The table shows number of patients."
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 117223,
+        "supplement_subgroup_ns": [
+          7173,
+          39540,
+          70510
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "counterfactual_summary": "BIDMC no-ICU column, triage partition: Triage counts 7173 plus 39540 plus 70510 give 117223, equal to the printed N with zero gap. Changing the first count by +1 or -1 gives a gap of 1.",
+      "falsification_checks": {
+        "methods_quote": "Israel Deaconess Medical Center emergency department data. The table shows number of patients. The figures in parentheses are the column percentages within each categorical variable for the respective outcome of admission. For continuous variables"
+      }
+    },
+    {
+      "id": "chk_hba_icu_sex_n",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7053743",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pone.0229331.t001']",
+        "verbatim_quote": "ICU admission No ICU admission Age (years old) 65 (19-93) 50 (19-93) 65 (18-101) 58 (18-108) Female gender 1594 (47) 62502 (53) 757 (42) 130145 (56) Male gender 1832 (53) 54721 (47) 1027 (58) 103903 (44) Vital signs Respiratory rate (breaths/min) 19 (6-40) 17 (0-40) 18 (6-40) 17 (0-40) Heart rate"
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 1784,
+        "supplement_subgroup_ns": [
+          757,
+          1027
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "counterfactual_summary": "HBA ICU-admission column, sex partition: Female 757 plus male 1027 gives 1784, equal to the printed ICU-admission outcome N with zero gap. Changing the female count by +1 or -1 gives a gap of 1.",
+      "falsification_checks": {
+        "methods_quote": "Israel Deaconess Medical Center emergency department data. The table shows number of patients. The figures in parentheses are the column percentages within each categorical variable for the respective outcome of admission. For continuous variables"
+      }
+    },
+    {
+      "id": "chk_hba_icu_esi_n",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7053743",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pone.0229331.t001']",
+        "verbatim_quote": "Arterial Blood Pressure (mmHg) 90 (35-222) 97 (34-204) 96 (37-173) 99 (27-211) Triage priorities Emergent (ESI-1, MTS-1) 1231 (36) 7173 (6) 174 (10) 1189 (1) Very urgent (ESI-2, MTS-2) 1766 (52) 39540 (34) 950 (53) 40266 (17) Urgent (ESI-3, MTS-3) 429 (12) 70510 (60) 660 (37) 192593 (82) Outcome 3426 (2.8) 117223 (97.2) 1784 (0.8) 234048 (99.2) The table shows number of patients."
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 1784,
+        "supplement_subgroup_ns": [
+          174,
+          950,
+          660
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "counterfactual_summary": "HBA ICU-admission column, triage partition: Triage counts 174 plus 950 plus 660 give 1784, equal to the printed N with zero gap. Changing the first count by +1 or -1 gives a gap of 1.",
+      "falsification_checks": {
+        "methods_quote": "Israel Deaconess Medical Center emergency department data. The table shows number of patients. The figures in parentheses are the column percentages within each categorical variable for the respective outcome of admission. For continuous variables"
+      }
+    },
+    {
+      "id": "chk_hba_noicu_sex_n",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7053743",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pone.0229331.t001']",
+        "verbatim_quote": "ICU admission No ICU admission Age (years old) 65 (19-93) 50 (19-93) 65 (18-101) 58 (18-108) Female gender 1594 (47) 62502 (53) 757 (42) 130145 (56) Male gender 1832 (53) 54721 (47) 1027 (58) 103903 (44) Vital signs Respiratory rate (breaths/min) 19 (6-40) 17 (0-40) 18 (6-40) 17 (0-40) Heart rate"
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 234048,
+        "supplement_subgroup_ns": [
+          130145,
+          103903
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "counterfactual_summary": "HBA no-ICU column, sex partition: Female 130145 plus male 103903 gives 234048, equal to the printed no-ICU outcome N with zero gap. Changing the female count by +1 or -1 gives a gap of 1.",
+      "falsification_checks": {
+        "methods_quote": "Israel Deaconess Medical Center emergency department data. The table shows number of patients. The figures in parentheses are the column percentages within each categorical variable for the respective outcome of admission. For continuous variables"
+      }
+    },
+    {
+      "id": "chk_hba_noicu_esi_n",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7053743",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pone.0229331.t001']",
+        "verbatim_quote": "Arterial Blood Pressure (mmHg) 90 (35-222) 97 (34-204) 96 (37-173) 99 (27-211) Triage priorities Emergent (ESI-1, MTS-1) 1231 (36) 7173 (6) 174 (10) 1189 (1) Very urgent (ESI-2, MTS-2) 1766 (52) 39540 (34) 950 (53) 40266 (17) Urgent (ESI-3, MTS-3) 429 (12) 70510 (60) 660 (37) 192593 (82) Outcome 3426 (2.8) 117223 (97.2) 1784 (0.8) 234048 (99.2) The table shows number of patients."
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 234048,
+        "supplement_subgroup_ns": [
+          1189,
+          40266,
+          192593
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "counterfactual_summary": "HBA no-ICU column, triage partition: Triage counts 1189 plus 40266 plus 192593 give 234048, equal to the printed N with zero gap. Changing the first count by +1 or -1 gives a gap of 1.",
+      "falsification_checks": {
+        "methods_quote": "Israel Deaconess Medical Center emergency department data. The table shows number of patients. The figures in parentheses are the column percentages within each categorical variable for the respective outcome of admission. For continuous variables"
+      }
+    }
+  ]
+}
