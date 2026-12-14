@@ -1,0 +1,45 @@
+# Audit Report: Tralokinumab plus topical corticosteroids for the treatment of moderate-to-severe atopic dermatitis: results from the double-blind, randomized, multicentre, placebo-controlled phase III ECZTRA 3 trial.
+
+- Work ID: `clin-pmc7986183`
+- Track: `clinical-trials`
+- DOI: `10.1111/bjd.19573`
+- PMCID: `PMC7986183`
+- Journal: The British Journal of Dermatology
+
+## Target Work & Canonical Source Anchors
+
+The canonical source is the PMC JATS XML for PMC7986183. The trial is a double-blind, placebo-controlled phase III study (ECZTRA 3, registry NCT03363854) of subcutaneous tralokinumab 300 mg every two weeks plus as-needed topical corticosteroids, in adults with moderate-to-severe atopic dermatitis. In the initial 16-week period, 380 patients were randomized 2:1 (253 tralokinumab, 127 placebo); the full analysis set has 252 and 126 patients. Responders were rerandomized to tralokinumab every two or four weeks for a further 16 weeks. The cached registry record for NCT03363854 lists enrollment of 380 (actual) and primary outcomes of IGA 0/1 and EASI 75 at week 16, matching the paper. The registry start date (22 February 2018) precedes the paper's stated enrollment window (19 March to 14 November 2018); this was noted and not counted. Three other registry identifiers cited in the paper (NCT02347176, NCT03131648 and NCT03160885) were flagged by the precheck for registration timing; they belong to other trials and were not analysed here.
+
+## Audited Claims & Verbatim Quotes
+
+Each check in `proof.json` carries a verbatim quote from the JATS XML. The quoted claims are the week-16 IGA 0/1 and EASI 75 response results, the week-16 SCORAD and DLQI differences, and the week-16 pruritus responder result, each with the printed percentages, differences, intervals and P values. The representative quote is the Results sentence beginning "An IGA score of 0/1 was achieved by 38" with the printed 26 and 2 percent comparison and the printed 12.4 percent difference with its interval and P value; the exact verbatim text, in the source's middle-dot decimal form, is stored in `proof.json`. Table cell values were used as printed counts and were not quoted directly, because the extraction tool did not match table markup. These counts are labelled as printed in the checks below.
+
+## Deterministic Forensic Verification
+
+Six checks were run and all reproduced at printed precision. Printed values are the counts, percentages, means, standard errors, differences, intervals and P values as they appear in the text or Table 2. Derived values are computed from them.
+
+Checks 1 to 3 (contingency) compare printed week-16 percentages with the printed counts. The crude proportions are 33/126 = 26.19 percent (printed 26.2) and 98/252 = 38.89 percent (printed 38.9) for IGA 0/1; 45/126 = 35.71 percent (printed 35.7) and 141/252 = 55.95 percent (printed 56.0) for EASI 75; and 43/126 = 34.13 percent (printed 34.1) and 113/249 = 45.38 percent (printed 45.4) for the pruritus responder endpoint. Row totals in each table reconcile with the printed group sizes.
+
+Checks 4 and 5 (regression_consistency) use the printed adjusted means and standard errors for SCORAD and DLQI at week 16. The difference of means is -10.9 for SCORAD (printed -10.9) and -2.9 for DLQI (printed -2.9). The standard errors of the differences are 2.19 and 0.68, derived as the root sum of squares of the printed standard errors. The derived 95 percent intervals are -15.19 to -6.61 (printed -15.2 to -6.6) and -4.24 to -1.56 (printed -4.3 to -1.6). The DLQI bounds differ from the printed ones by at most 0.06, within a tolerance of 0.1 that reflects the one-decimal rounding of the two printed means, which bounds their difference to -3.00 to -2.80. The printed P values are below 0.001, consistent with derived z values of -4.97 and -4.25.
+
+Check 6 (regression_consistency) takes the printed EASI 75 risk difference of 20.2 with interval 9.8 to 30.6. The interval midpoint is 20.2. The standard error implied by the interval width is 5.31 (20.8 divided by 3.92), giving z of about 3.8 and p of about 0.0001, consistent with the printed P < 0.001. The check accepts bounds within 0.05 of the algebraic interval, which is half the last printed digit. These are consistency checks on printed quantities, not reproductions of the stratified estimator.
+
+Several other values were recomputed and were not counted as checks. The printed DLQI week-2 difference of -1.7 differs from the difference of the printed means (-8.9 minus -7.3 = -1.6), but the printed means admit a difference between -1.70 and -1.50 under their rounding, so -1.7 is reachable and the row is consistent. The IGA P value of 0.015 is not reproduced by a Wald test on the printed interval, which gives p = 0.011 (derived); the Cochran-Mantel-Haenszel test and the Mantel-Haenszel interval method are not fully specified in the cached text, so this is not counted.
+
+## Counterfactual Mechanism & Sensitivity Analysis
+
+![Forest plot of printed risk differences](diagrams/mechanism.svg)
+
+The figure shows the three printed week-16 risk differences in percentage points with their printed intervals. These values are as printed and were not re-estimated. The printed estimates are stratified Mantel-Haenszel estimates (Table 2, footnote b, stratified by region and baseline IGA). The crude differences from the printed counts differ slightly: the IGA crude difference is 12.70 (printed 12.4), the EASI 50 crude difference is 21.43 (printed 21.3) and the EASI 90 crude difference is 11.51 (printed 11.4). These differences are consistent with the disclosed stratification and were not counted. No counterfactual value was derived, and no value was adjusted to match a printed figure. The rounding bounds used are the admissible ranges given the printed precision of each value.
+
+## Falsification Checks & Alternative Explanations
+
+The methods quotes for the mixed-model checks and the Cochran-Mantel-Haenszel checks are recorded in `proof.json`. The mixed-model statement is that continuous endpoints were analysed using a linear mixed model for repeated measurements. The Cochran-Mantel-Haenszel statement is that the binary response difference was stratified by region. The crude-versus-stratified differences above are the main alternative explanation for the small differences between printed and crude values, and the paper discloses that explanation.
+
+The following printed cells did not reconcile with their own row and are recorded here as discrepancies that were not counted as findings. First, in Table 2, the week-16 POEM difference is printed as -0.4. The printed adjusted means of -7.8 and -11.8 give -4.0, and the printed interval of -5.6 to -2.4 has midpoint -4.0. The point estimate cell is inconsistent with the other cells in its row, and it is treated as a single-cell typo. Second, the week-1 pruritus NRS difference is printed as -0.2 with interval -0.6 to -0.1 and P = 0.14. The printed means of -1.3 and -1.5 with standard errors 0.13 and 0.09 give a difference of -0.2, with a derived 95 percent interval of about -0.51 to 0.11. Under printed rounding the printed upper bound of -0.1 cannot be reproduced; the admissible maximum is about 0.00. The printed P of 0.14 is consistent with the means and standard errors (derived range about 0.05 to 0.54). The interval cell therefore conflicts with the same row, and the interval excludes zero while P = 0.14. It is recorded as a single-cell interval discrepancy, not counted. Third, the Table 4 group sizes of 69 and 69 for rerandomized tralokinumab responders sum to 138, whereas the text states 134 were rerandomized; the table's column definitions are not given, so the mapping is ambiguous and this was not counted.
+
+Alternative explanations the paper itself raises, including the rescue-medication handling in the composite estimand and the placebo-responder design during continuation, are not tested by these checks.
+
+## Limitations & Scope of Verdict
+
+The verdict covers six recomputable checks from printed values in the JATS XML text and Table 2: three response-proportion checks, two mixed-model difference checks and one interval check. It does not cover the stratified Cochran-Mantel-Haenszel test or the Mantel-Haenszel interval, which require stratum-level counts not present in the cached text, nor the supplementary tables (Methods S1 and Tables S1 to S11), which were not available. The Wald-style standard errors used for risk differences are consistency checks on printed quantities, not reproductions of the estimator. The continuation-period percentages, with their intervals, were not recomputed because their denominators are not printed. The verdict is REPRODUCED_CLEAN in the sense that the printed values checked are internally consistent at printed precision, apart from the discrepancies recorded above, which were not counted. It makes no statement about the efficacy or safety of tralokinumab. Figure 1 through Figure 5 images were not read, and no value was taken from them.
