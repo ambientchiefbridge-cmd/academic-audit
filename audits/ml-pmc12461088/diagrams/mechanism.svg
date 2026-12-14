@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 448" width="920" height="448" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="920" height="448" fill="#f8fafc"/>
+  <rect x="16" y="16" width="888" height="416" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="36" y="46" font-size="16" font-weight="bold" fill="#0f172a">PMC12461088 Verification Summary: Clean Primary Results and Code Implementation Caveats</text>
+  <text x="36" y="66" font-size="11.5" fill="#475569">Peterson et al. (2025) Imaging Neuroscience | HCP-Aging fMRI (472 subjects) and 100-node BA Network Simulations</text>
+
+  <!-- Left panel: Deterministic Kernel Checks -->
+  <rect x="36" y="84" width="424" height="278" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+  <text x="52" y="106" font-size="13.5" font-weight="bold" fill="#166534">1. Deterministic Kernel Checks (15 / 15 Clean)</text>
+
+  <rect x="52" y="118" width="392" height="54" rx="4" fill="#ffffff" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="64" y="136" font-size="11.5" font-weight="bold" fill="#14532d">NHST &amp; Statistical Sweep: 791 Tests Screened</text>
+  <text x="64" y="152" font-size="10.5" fill="#1e293b">243 T(df), 456 Table 3 T(49), 92 Z, and 6 Fig 7 Spearman tests check clean;</text>
+  <text x="64" y="166" font-size="10.5" fill="#1e293b">p-curve passes right-skew; zero decision flips across main and supp tables.</text>
+
+  <rect x="52" y="180" width="392" height="54" rx="4" fill="#ffffff" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="64" y="198" font-size="11.5" font-weight="bold" fill="#14532d">Cohort Conservation &amp; Simulation Topology</text>
+  <text x="64" y="214" font-size="10.5" fill="#1e293b">236 discovery + 236 replication = 472 HCP-A subjects (matches TSVs);</text>
+  <text x="64" y="228" font-size="10.5" fill="#1e293b">5x20 BA net (k=4, 700 intra+186 extra) = 886 directed edges (8.95%).</text>
+
+  <rect x="52" y="242" width="392" height="52" rx="4" fill="#ffffff" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="64" y="260" font-size="11.5" font-weight="bold" fill="#14532d">Notebook Output Consistency &amp; Figures 1-9</text>
+  <text x="64" y="276" font-size="10.5" fill="#1e293b">Saved outputs in empiricalAnalyses &amp; simulationAnalyses match Tables 1-3;</text>
+  <text x="64" y="290" font-size="10.5" fill="#1e293b">96 refs (0 retracted), 705-day timeline, and all 9 figures verified clean.</text>
+
+  <rect x="52" y="302" width="392" height="48" rx="4" fill="#ffffff" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="64" y="320" font-size="11.5" font-weight="bold" fill="#14532d">Pinned Repository Tree &amp; Federal Grant Metadata</text>
+  <text x="64" y="336" font-size="10.5" fill="#1e293b">73-entry ColeLab/ReliableFC_release tree (04236b39) + NSF 2219323 clean.</text>
+
+  <!-- Right panel: Code & Methodological Caveats -->
+  <rect x="476" y="84" width="408" height="278" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="492" y="106" font-size="13.5" font-weight="bold" fill="#0f172a">2. Code Inspection &amp; Statistical Nuances</text>
+
+  <rect x="492" y="118" width="376" height="62" rx="4" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+  <text x="504" y="136" font-size="11.5" font-weight="bold" fill="#92400e">1. Meng Z Passed N=236 Subjects for 64,620 Edges</text>
+  <text x="504" y="152" font-size="10.5" fill="#78350f">Table 1 row 5 (r=0.572 vs 0.543) uses N=236 (Z=1.59, p=.112) rather than</text>
+  <text x="504" y="167" font-size="10.5" fill="#78350f">edge DOF; N=64,620 gives Z=26.5 without adjusting for 360-node dependence.</text>
+
+  <rect x="492" y="188" width="376" height="62" rx="4" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+  <text x="504" y="206" font-size="11.5" font-weight="bold" fill="#92400e">2. Stacked CV Fold Mask in predictIndivDiffs</text>
+  <text x="504" y="222" font-size="10.5" fill="#78350f">kFoldsSubjs ORs 3 splits (188-191 train vs 212-213 stated; 213 repeated test</text>
+  <text x="504" y="237" font-size="10.5" fill="#78350f">subjects overwritten). Train/test stay disjoint within each fold (zero leakage).</text>
+
+  <rect x="492" y="258" width="376" height="50" rx="4" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+  <text x="504" y="276" font-size="11.5" font-weight="bold" fill="#92400e">3. Refactored getRestData.py &amp; empFC_wrapper.py</text>
+  <text x="504" y="292" font-size="10.5" fill="#78350f">getRestData ignores runsList (returns all 4 runs); notebook Cell 6/8 outputs</text>
+  <text x="504" y="304" font-size="10.5" fill="#78350f">confirm analyzed runs actually separated sessions (partialCorr r=0.108).</text>
+
+  <rect x="492" y="314" width="376" height="36" rx="4" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+  <text x="504" y="330" font-size="11" font-weight="bold" fill="#92400e">4. Minor Typos (No Decision Flips)</text>
+  <text x="504" y="344" font-size="10" fill="#78350f">Table S1 r9 T(531)=4.03 exact p=.000064 vs &lt;.00001; Table 1 r10 "mean delta delta r".</text>
+
+  <!-- Footer -->
+  <text x="36" y="384" font-size="11" fill="#334155">Scope: JATS XML, S3 supp PDF (15 pp.), pinned GitHub tree (73 files), NSF 2219323, OpenAlex metadata, bioRxiv v1 XML, Figs 1-9.</text>
+  <text x="36" y="402" font-size="11" fill="#334155">HCP-Aging MRI time series require NIMH Data Archive access; raw GitHub blobs unfetchable via TLS on host (--live-fetch uses API tree).</text>
+  <text x="36" y="418" font-size="10.5" fill="#64748b">ml-pmc12461088 | DOI: 10.1162/imag.a.162 | Audited 2026-12-14 CST (verdict: reproduced clean with documented caveats)</text>
+</svg>
