@@ -210,6 +210,7 @@ from network_graph import build_network_graph, extract_network_hub_rows  # noqa:
 from plain_summary import resolve_plain_summary  # noqa: E402
 from priority_scorer import score_catalog_works, summarize_adaptive_priors  # noqa: E402
 from render_social_cards import render_audit_social_card, render_site_social_cards  # noqa: E402
+from render_wordclouds import render_site_wordclouds  # noqa: E402
 from scope_metadata import infer_examination_scope  # noqa: E402
 from syndicate_checks import build_evidence_guide_records  # noqa: E402
 
@@ -544,6 +545,19 @@ table.ledger-summary td.sum-val {{ font: 400 14px/1.3 var(--mono); text-align: r
 .sum-val.is-finding {{ color: var(--crimson); }}
 .sum-val.is-clean {{ color: var(--forest); }}
 .summary-note {{ font-size: 13px; line-height: 1.45; color: var(--muted); margin: 9px 0 0; }}
+.wordcloud-band {{ margin: 22px 0 18px; }}
+.wc-grid {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }}
+.wc-card {{ background: #ffffff; border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px 14px; display: flex; flex-direction: column; }}
+.wc-head {{ display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--rule); padding-bottom: 7px; margin-bottom: 6px; }}
+.wc-head h2 {{ margin: 0; border: 0; padding: 0; font-size: 18px; line-height: 1.25; }}
+.wc-head a {{ font: 600 13px/1.2 var(--mono); white-space: nowrap; text-decoration: none; }}
+.wc-head a:hover {{ text-decoration: underline; }}
+.wc-meta {{ font: 12px/1.4 var(--mono); color: var(--muted); margin: 0 0 10px; }}
+.wc-img {{ width: 100%; height: auto; display: block; border: 1px solid #e5e2d8; border-radius: 6px; background: #ffffff; aspect-ratio: 1600 / 840; }}
+.wc-top {{ margin-top: 10px; font-size: 13.5px; }}
+.wc-top summary {{ font: 600 13px/1.3 var(--mono); color: var(--link); cursor: pointer; }}
+.wc-top table.ledger-summary {{ margin-top: 8px; }}
+.wc-top td {{ font-size: 13px; padding: 5px 0; }}
 .prompt-sheet {{ background: var(--paper-tint); border: 1px solid var(--rule); padding: 18px 20px; }}
 .sheet-title {{ font: 700 16px/1.25 var(--serif); margin: 0 0 8px; color: var(--ink); }}
 .sheet-copy {{ font-size: 13.5px; line-height: 1.45; color: var(--muted); margin: 0 0 10px; }}
@@ -736,7 +750,7 @@ code {{ font: 12.5px var(--mono); background: transparent; padding: 0; }}
 footer {{ max-width: 1380px; margin: 12px auto 0; padding: 14px clamp(16px, 2.5vw, 34px) 28px; border-top: 1px solid var(--ink); font: 12.5px/1.5 var(--mono); color: var(--muted); }}
 footer a {{ color: var(--link); }}
 @media (max-width: 1020px) {{
-  .lead-grid, .dual-ledger, .network-workspace, .network-workspace.is-compact, .tip-grid {{ grid-template-columns: 1fr; }}
+  .lead-grid, .dual-ledger, .wc-grid, .network-workspace, .network-workspace.is-compact, .tip-grid {{ grid-template-columns: 1fr; }}
   .lead-grid {{ gap: 22px; }}
   .col-left {{ padding: 20px 0 22px; border-right: 0; border-bottom: 2px solid var(--ink); }}
   .col-right {{ padding: 20px 0 8px; }}
@@ -3248,6 +3262,54 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     )
     net_embedded_json = net_graph_json_str.replace("</", "<\\/")
 
+    assets_dir = docs_dir / "assets"
+    assets_dir.mkdir(parents=True, exist_ok=True)
+    wc_meta = render_site_wordclouds(records, assets_dir)
+
+    def _wc_card_html(title: str, link_href: str, link_label: str, info: dict[str, Any], noun_pl: str) -> str:
+        top_items = info.get("top_items") or []
+        top_names = ", ".join(x["label"] for x in top_items[:5])
+        alt_txt = f"Word cloud of {noun_pl} on confirmed-discrepancy papers" + (f", led by {top_names}." if top_names else ".")
+        top_rows = "".join(
+            f'<tr><td><a href="audits/index.html?q={urllib.parse.quote(x["label"])}">{html.escape(x["label"])}</a></td>'
+            f'<td class="sum-val is-finding">{int(x["finding_count"])} / {int(x["audited_count"])}</td></tr>'
+            for x in top_items
+        )
+        top_block = (
+            f'<details class="wc-top"><summary>Top {len(top_items)} {noun_pl} by confirmed findings</summary>'
+            f'<table class="ledger-summary" aria-label="Top {html.escape(noun_pl)} by confirmed findings">'
+            f'<tbody>{top_rows}</tbody></table></details>'
+            if top_rows
+            else ""
+        )
+        return (
+            f'<article class="wc-card">'
+            f'<div class="wc-head"><h2>{html.escape(title)}</h2>'
+            f'<a href="{link_href}">{html.escape(link_label)} &rarr;</a></div>'
+            f'<p class="wc-meta">{int(info["finding_papers"]):,} confirmed-discrepancy papers &middot; '
+            f'{int(info["total_mentions"]):,} {noun_pl[:-1]} mentions &middot; '
+            f'{int(info["unique_entities"]):,} unique ({int(info["multi_paper_entities"]):,} on 2+ papers; size = paper count)</p>'
+            f'<img class="wc-img" src="assets/{html.escape(info["filename"])}?v={html.escape(info["sha8"])}" '
+            f'width="1600" height="840" loading="eager" alt="{html.escape(alt_txt, quote=True)}">'
+            f'{top_block}'
+            f'</article>'
+        )
+
+    wc_authors_html = _wc_card_html(
+        "Authors on confirmed-discrepancy papers",
+        "authors/index.html",
+        "All authors",
+        wc_meta["authors"],
+        "authors",
+    )
+    wc_insts_html = _wc_card_html(
+        "Institutions on confirmed-discrepancy papers",
+        "institutions/index.html",
+        "All institutions",
+        wc_meta["institutions"],
+        "institutions",
+    )
+
     index_body = f"""<section class="universal-lookup" aria-label="Look up any academic paper">
   <div class="intro">
     <p class="eyebrow">Open research verification</p>
@@ -3281,6 +3343,12 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     </table>
     <p class="summary-note">The stratified random sample ({random_n} papers) excludes nominated and roster papers ({non_random_n}) so targeted picks do not skew cohort rates.</p>
   </details>
+</section>
+<section class="wordcloud-band" aria-label="Author and institution word clouds">
+  <div class="wc-grid">
+    {wc_authors_html}
+    {wc_insts_html}
+  </div>
 </section>
 <section class="network-home-band" aria-labelledby="network-home-heading">
   <div class="col-head">
@@ -4763,8 +4831,6 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         newline="\n",
     )
 
-    assets_dir = docs_dir / "assets"
-    assets_dir.mkdir(parents=True, exist_ok=True)
     for filename in ("academic.css", "portico.svg"):
         source = Path(__file__).parent / "site_assets" / filename
         (assets_dir / filename).write_bytes(source.read_bytes())
