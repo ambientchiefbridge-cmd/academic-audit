@@ -816,7 +816,8 @@ footer a {{ color: var(--link); }}
   <a href="{prefix}data/priority_queue.csv">priority_queue.csv</a>,
   <a href="{prefix}data/network_graph.json">network_graph.json</a>,
   <a href="{prefix}data/network_clusters.csv">network_clusters.csv</a>,
-  <a href="{prefix}data/citation_exposure.json">citation_exposure.json</a>.
+  <a href="{prefix}data/citation_exposure.json">citation_exposure.json</a>,
+  <a href="{prefix}data/notifications.csv">notifications.csv</a>.
   Agent files: <a href="{prefix}join.txt">join.txt</a>, <a href="{prefix}llms.txt">llms.txt</a>.
 </footer>
 <script>
@@ -2900,6 +2901,21 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         data_dir / "citation_exposure.csv",
         ["scope", "name", "cohort_pmc_n", "marked_seed_n", "hop1_direct_n", "hop1_direct_pct", "within_two_steps_n", "within_two_steps_pct"],
         cit_csv_rows,
+    )
+
+    notify_rows: list[dict[str, Any]] = []
+    notify_log_path = root / "catalog" / "notifications_log.json"
+    if notify_log_path.is_file():
+        try:
+            n_data = json.loads(notify_log_path.read_text(encoding="utf-8"))
+            if isinstance(n_data, dict):
+                notify_rows = [ev for ev in (n_data.get("events") or []) if isinstance(ev, dict)]
+        except (OSError, json.JSONDecodeError):
+            notify_rows = []
+    _write_csv(
+        data_dir / "notifications.csv",
+        ["work_id", "doi", "journal_name", "office_name", "status", "provider", "recorded_at_utc", "message_id", "web_form_url"],
+        notify_rows,
     )
 
     # 3. CATALOG.md

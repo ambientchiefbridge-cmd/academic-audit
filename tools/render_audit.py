@@ -559,6 +559,21 @@ def _build_side_by_side_exhibits(
     )
 
 
+def _load_latest_notification(root: Path, work_id: str) -> dict[str, Any] | None:
+    log_path = root / "catalog" / "notifications_log.json"
+    if not log_path.is_file():
+        return None
+    try:
+        data = json.loads(log_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    latest: dict[str, Any] | None = None
+    for ev in data.get("events") or []:
+        if isinstance(ev, dict) and str(ev.get("work_id") or "") == work_id:
+            latest = ev
+    return latest
+
+
 def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
     bundle_dir = root / "audits" / work_id
     proof = json.loads((bundle_dir / "proof.json").read_text(encoding="utf-8"))
@@ -652,6 +667,28 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
                     + " &middot; ".join(rel_bits)
                     + "</div>"
                 )
+
+    notify_strip_html = ""
+    latest_notice = _load_latest_notification(root, work_id)
+    if latest_notice:
+        n_status = str(latest_notice.get("status") or "").strip()
+        n_office = str(latest_notice.get("office_name") or "").strip() or "Editorial office"
+        n_date = str(latest_notice.get("recorded_at_utc") or "")[:10]
+        n_form = str(latest_notice.get("web_form_url") or "").strip()
+        if n_status == "sent":
+            date_suffix = f" on {html.escape(n_date)}" if len(n_date) == 10 else ""
+            notify_strip_html = (
+                '<div class="notify-strip" aria-label="Editorial notification">'
+                f'<span class="scope-key">Editorial notice:</span> Sent to {html.escape(n_office)}{date_suffix}'
+                "</div>"
+            )
+        elif n_status == "manual_form_only" and n_form.startswith("https://"):
+            notify_strip_html = (
+                '<div class="notify-strip" aria-label="Editorial notification">'
+                '<span class="scope-key">Editorial notice:</span> '
+                f'<a href="{html.escape(n_form, quote=True)}" rel="noopener noreferrer">{html.escape(n_office)} integrity portal</a>'
+                "</div>"
+            )
 
     editors = work_meta.get("editors") or []
     editor_str = ", ".join(str(e.get("name") or "") for e in editors if e.get("name")) or "Not listed in JATS XML"
@@ -882,7 +919,7 @@ main {{ max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 4
 .plain-summary.is-clean .plain-summary-label {{ color: var(--forest); }}
 .plain-summary p {{ margin: 0 0 8px; font: 16.5px/1.58 var(--serif); color: var(--ink); }}
 .plain-summary p:last-child {{ margin-bottom: 0; }}
-.scope-strip, .version-strip {{ margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }}
+.scope-strip, .version-strip, .notify-strip {{ margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }}
 .scope-row {{ margin: 0 0 5px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }}
 .scope-row:last-child {{ margin-bottom: 0; }}
 .scope-key {{ font-weight: 700; color: var(--ink); margin-right: 3px; }}
@@ -964,6 +1001,7 @@ footer {{ max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 2
   </section>
   {scope_strip_html}
   {version_strip_html}
+  {notify_strip_html}
 </header>
 {rebuttal_html}
 {exhibits_html}

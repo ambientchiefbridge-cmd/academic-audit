@@ -32,6 +32,15 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_ID: ${{ github.event.workflow_run.id }}
           REPO: ${{ github.repository }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_EMAIL_API_TOKEN: ${{ secrets.CLOUDFLARE_EMAIL_API_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          NOTIFY_FROM_ADDRESS: ${{ secrets.NOTIFY_FROM_ADDRESS }}
+          NOTIFY_REPLY_TO: ${{ secrets.NOTIFY_REPLY_TO }}
         run: |
           python3 - <<'PY'
           import json, os, re, shutil, subprocess, sys, urllib.request
@@ -218,12 +227,37 @@ jobs:
                   ["python3", "tools/ingest_repro_crisis.py", "--expand-only", "--audit-id", wid, "--max-total", "6"],
                   check=False,
               )
+              notify_proc = subprocess.run(
+                  ["python3", "tools/notify_journal.py", "send", wid, "--ci"],
+                  text=True, capture_output=True, check=False,
+              )
+              notify_result = {}
+              for line in reversed((notify_proc.stdout or "").splitlines()):
+                  line = line.strip()
+                  if line.startswith("{"):
+                      try:
+                          notify_result = json.loads(line)
+                      except Exception:
+                          notify_result = {}
+                      break
+              if notify_result.get("log_written"):
+                  if "tools" not in sys.path:
+                      sys.path.insert(0, "tools")
+                  from render_audit import render_audit
+                  render_audit(Path("."), wid)
+              n_status = str(notify_result.get("status") or "")
+              if n_status and n_status != "skipped_not_qualifying":
+                  n_detail = str(notify_result.get("office_name") or notify_result.get("reason") or notify_result.get("error") or "")
+                  subprocess.run(
+                      ["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", f"Editorial notification status for `{wid}`: `{n_status}`" + (f" ({n_detail})" if n_detail else "")],
+                      check=False,
+                  )
           subprocess.run(["python3", "tools/render_site.py"], check=True)
-          diff = subprocess.check_output(["git", "status", "--porcelain", "CATALOG.md", "catalog/works.json", "docs/"], text=True).strip()
+          diff = subprocess.check_output(["git", "status", "--porcelain", "CATALOG.md", "catalog/works.json", "catalog/notifications_log.json", "docs/"], text=True).strip()
           if diff:
               subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
               subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
-              subprocess.run(["git", "add", "CATALOG.md", "catalog/works.json", "docs/"], check=True)
+              subprocess.run(["git", "add", "CATALOG.md", "catalog/works.json", "catalog/notifications_log.json", "docs/"], check=True)
               subprocess.run(["git", "commit", "-m", f"Rebuild adaptive priority queue and Pages rollups for {wid}"], check=True)
               subprocess.run(["git", "push", "origin", "main"], check=True)
               subprocess.run(["gh", "api", "-X", "POST", f"repos/{repo}/pages/builds"], check=False)
