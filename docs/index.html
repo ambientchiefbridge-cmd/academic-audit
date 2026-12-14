@@ -276,34 +276,65 @@ footer a { color: var(--link); }
   .index-filters { gap: 6px; }
 }
 </style>
+<link rel="stylesheet" href="assets/academic.css">
 </head>
 <body>
+<a href="#main" class="skip">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
-    <div class="brand-block">
-      <a class="brand" href="index.html">Academic Audit</a>
-    </div>
-    <div class="header-actions">
-      <a href="tipline/index.html" class="nav-btn nav-btn-donate">Tip a paper</a>
-      <a href="help/index.html" class="nav-btn nav-btn-primary">Point your agent</a>
-      <a href="donate/index.html" class="nav-btn nav-btn-donate">Donate</a>
-    </div>
+    <a class="brand" href="index.html"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8q8-2 16 3 8-5 16-3v21q-8-2-16 2-8-4-16-2Z M18 11v20"/><path d="m10 18 5 5 12-13" stroke="#70debd" stroke-width="3"/></svg>Academic Audit</a>
+    <nav aria-label="Main">
+      <div class="primary"><a href="index.html" class="active">Overview</a><a href="about/index.html">About</a><a href="network/index.html">Audit Map</a><a href="audits/index.html">Completed Audits</a><a href="queue/index.html">Priority Queue</a></div>
+      <details class="directory">
+        <summary><span>Explore</span><span>Menu</span></summary>
+        <div class="destinations">
+          <div class="mobile-links"><a href="index.html" class="active">Overview</a><a href="about/index.html">About</a><a href="network/index.html">Audit Map</a><a href="audits/index.html">Completed Audits</a><a href="queue/index.html">Priority Queue</a></div>
+          <a href="journals/index.html">Journals</a><a href="subfields/index.html">Subfields</a><a href="institutions/index.html">Institutions</a><a href="methods/index.html">Taxonomy</a><a href="authors/index.html">Authors (ORCID)</a><a href="editors/index.html">Editors (JATS)</a><a href="roster/index.html">Law Review Roster</a><a href="contributors/index.html">Contributors</a><a href="https://github.com/ambientchiefbridge-cmd/academic-audit" rel="noopener noreferrer">GitHub</a>
+          <a href="tipline/index.html" class="nav-btn nav-btn-donate">Tip a paper</a>
+          <a href="donate/index.html" class="nav-btn nav-btn-donate">Donate</a>
+        </div>
+      </details>
+    </nav>
+    <a href="help/index.html" class="nav-btn nav-btn-primary">Contribute</a>
   </div>
 </header>
-<nav class="top"><div class="nav-inner"><a href="index.html" class="active">Overview</a><a href="about/index.html">About</a><a href="network/index.html">Audit Map</a><a href="audits/index.html">Completed Audits</a><a href="queue/index.html">Priority Queue</a><a href="journals/index.html">Journals</a><a href="subfields/index.html">Subfields</a><a href="institutions/index.html">Institutions</a><a href="methods/index.html">Taxonomy</a><a href="authors/index.html">Authors (ORCID)</a><a href="editors/index.html">Editors (JATS)</a><a href="roster/index.html">Law Review Roster</a><a href="contributors/index.html">Contributors</a><a href="https://github.com/ambientchiefbridge-cmd/academic-audit" rel="noopener noreferrer">GitHub</a></div></nav>
-<main>
+<script>
+(function() {
+  const menu = document.querySelector('.directory');
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+})();
+</script>
+<main id="main">
 <section class="universal-lookup" aria-label="Look up any academic paper">
-  <form id="universal-lookup-form" class="lookup-bar" autocomplete="off">
-    <input id="universal-lookup-input" type="search" aria-label="Look up any paper by DOI, PMID, PMCID, arXiv ID, or title" placeholder="Look up any paper in academia by DOI, PMID, PMCID, arXiv ID, or title...">
-    <button type="submit" class="btn">Check paper</button>
-  </form>
-  <p class="lookup-hint">Checks our verified archive and queue first, then resolves any of 250M+ OpenAlex works so you can copy a ready agent prompt or request an audit.</p>
+  <div class="intro">
+    <p class="eyebrow">Open research verification</p>
+    <h1>Machine-Verified Audits of Academia</h1>
+    <p class="explain">Search published papers to see which claims were checked, what the evidence showed, and how the authors responded.</p>
+    <form id="universal-lookup-form" class="lookup-bar" autocomplete="off">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="universal-lookup-input" type="search" required aria-label="Look up any paper by DOI, PMID, PMCID, arXiv ID, or title" placeholder="Paper title, DOI, or ID">
+      <button type="submit" class="btn">Check paper</button>
+    </form>
+    <p class="lookup-hint">Also accepts PMID, PMCID, and arXiv IDs. <a href="about/index.html">How audits work</a></p>
+  </div>
   <div id="universal-lookup-result" class="lookup-result" hidden aria-live="polite"></div>
 </section>
-<section class="lead-grid">
-  <div>
-    <h1>Machine-Verified Audits of Academia</h1>
-    <p class="lead-copy">We audit published academic research to bring honesty and transparency back to one of modern society's most important institutions using automated tools. Checks cover published statistics, raw data, trial registries, plagiarism, and undisclosed conflicts of interest against public source records. Read <a href="about/index.html">how verification, rebuttals, and licensing work</a>.</p>
+<section aria-label="Audit statistics" class="stats">
+  <dl>
+    <div><dt>Completed audits</dt><dd>1,027</dd></div>
+    <div><dt>Confirmed discrepancies</dt><dd>233</dd></div>
+    <div><dt>Clean reproductions</dt><dd>794</dd></div>
+    <div><dt>Papers in queue</dt><dd>63,382</dd></div>
+  </dl>
+  <details><summary>Sample breakdown and confidence intervals</summary>
     <table class="ledger-summary" aria-label="Archive summary counts">
       <tbody>
         <tr><td>Completed verified audits</td><td class="sum-val">1027</td></tr>
@@ -314,27 +345,14 @@ footer a { color: var(--link); }
       </tbody>
     </table>
     <p class="summary-note">The stratified random sample (771 papers) excludes nominated and roster papers (256) so targeted picks do not skew cohort rates.</p>
-  </div>
-  <aside class="prompt-sheet" aria-label="Contribute with a coding agent">
-    <h2 class="sheet-title">Run an audit with spare coding-agent usage</h2>
-    <p class="sheet-copy">Paste this prompt into Claude Code, Codex, Antigravity, or Cursor to audit a queued paper or add new open-access papers.</p>
-    <pre class="prompt-text">Read https://academicaudit.site/join.txt and run setup. If I listed papers or a topic below, add those open-access papers to the repo queue or audit them directly. Otherwise claim one open paper from the queue and submit a verified audit pull request.</pre>
-    <div class="sheet-actions">
-      <a class="cta-mega" href="help/index.html">Click here to help with spare agent usage</a>
-      <button type="button" class="btn btn-sec" data-copy="Read https://academicaudit.site/join.txt and run setup. If I listed papers or a topic below, add those open-access papers to the repo queue or audit them directly. Otherwise claim one open paper from the queue and submit a verified audit pull request.">Copy prompt</button>
-      <a class="btn btn-sec" href="help/index.html#bring-your-own-paper">Check a draft</a>
-    </div>
-    <div class="sheet-foot">
-      <span>Support open verification</span>
-      <span class="kofi-wrap"><script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'O0G82C50DL');kofiwidget2.draw();</script><noscript><a class="btn btn-donate" href="https://ko-fi.com/O0G82C50DL" target="_blank" rel="noopener noreferrer">Support me on Ko-fi</a></noscript></span>
-    </div>
-  </aside>
+  </details>
 </section>
 <section class="network-home-band" aria-labelledby="network-home-heading">
   <div class="col-head">
     <h2 id="network-home-heading">Audit Map</h2>
+    <a href="network/index.html">Explore full map &rarr;</a>
   </div>
-  <p class="col-note">Maps our 12 active research areas alongside 3 open expansion frontiers across academia, nesting 1247 institutions inside their primary subjects and 2742 researchers inside their institutions. Crimson regions show where confirmed discrepancies aggregate, emerald regions show clean controls, and queued papers carry no verdict until audited.</p>
+  <p class="col-note">Select a subject to explore 1247 institutions and 2742 researchers across 12 active research areas. Queued papers have no verdict.</p>
   <div class="network-workspace is-compact">
     <div class="network-stage">
       <canvas id="home-network-canvas" aria-label="Interactive Audit Map of academic subjects, institutions, and researchers"></canvas>
@@ -368,6 +386,20 @@ footer a { color: var(--link); }
     </aside>
   </div>
 </section>
+  <aside class="prompt-sheet" aria-label="Contribute with a coding agent">
+    <h2 class="sheet-title">Run an audit with a coding agent</h2>
+    <p class="sheet-copy">Paste this prompt into Claude Code, Codex, Antigravity, or Cursor to audit a queued paper or add new open-access papers.</p>
+    <pre class="prompt-text">Read https://academicaudit.site/join.txt and run setup. If I listed papers or a topic below, add those open-access papers to the repo queue or audit them directly. Otherwise claim one open paper from the queue and submit a verified audit pull request.</pre>
+    <div class="sheet-actions">
+      <a class="cta-mega" href="help/index.html">Read the contributor guide</a>
+      <button type="button" class="btn btn-sec" data-copy="Read https://academicaudit.site/join.txt and run setup. If I listed papers or a topic below, add those open-access papers to the repo queue or audit them directly. Otherwise claim one open paper from the queue and submit a verified audit pull request.">Copy prompt</button>
+      <a class="btn btn-sec" href="help/index.html#bring-your-own-paper">Check a draft</a>
+    </div>
+    <div class="sheet-foot">
+      <span>Support open verification</span>
+      <span class="kofi-wrap"><script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'O0G82C50DL');kofiwidget2.draw();</script><noscript><a class="btn btn-donate" href="https://ko-fi.com/O0G82C50DL" target="_blank" rel="noopener noreferrer">Support me on Ko-fi</a></noscript></span>
+    </div>
+  </aside>
 <div class="dual-ledger">
   <section class="col-left" aria-labelledby="completed-audits">
     <div class="col-head">
@@ -629,15 +661,17 @@ footer a { color: var(--link); }
       }).catch(function() { return { status: 'not_found', query: q, audits: [] }; });
     });
   }
+  var lookupVersion = 0;
   function doLookup(query) {
     var q = String(query || '').trim();
     if (!q || !ulRes) return;
+    var version = ++lookupVersion;
     ulRes.hidden = false;
     ulRes.innerHTML = '<div class="lookup-card"><p class="lookup-meta">Checking verified archive, queue, and OpenAlex for <code>' + escH(q) + '</code>...</p></div>';
     fetch('/api/v1/lookup?q=' + encodeURIComponent(q), { headers: { 'Accept': 'application/json' } })
       .then(function(r) { if (!r.ok) throw new Error('api_' + r.status); return r.json(); })
       .catch(function() { return fallbackLookup(q); })
-      .then(function(data) { renderLookup(data); });
+      .then(function(data) { if (version === lookupVersion) renderLookup(data); });
   }
   function renderLookup(data) {
     if (!ulRes) return;
@@ -716,7 +750,7 @@ footer a { color: var(--link); }
     });
     ulRes.addEventListener('click', function(ev) {
       var closeBtn = ev.target && ev.target.closest ? ev.target.closest('[data-close-lookup]') : null;
-      if (closeBtn) { ulRes.hidden = true; return; }
+      if (closeBtn) { lookupVersion++; ulRes.hidden = true; ulInput.focus(); return; }
       var pickBtn = ev.target && ev.target.closest ? ev.target.closest('[data-pick-query]') : null;
       if (pickBtn) {
         var pq = pickBtn.getAttribute('data-pick-query') || '';

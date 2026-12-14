@@ -486,7 +486,8 @@ def _base_html(
         cls = ' class="active"' if name == active_nav else ""
         nav_parts.append(f'<a href="{prefix}{href}"{cls}>{name}</a>')
     nav_parts.append(f'<a href="{REPO_URL}" rel="noopener noreferrer">GitHub</a>')
-    nav_html = "".join(nav_parts)
+    primary_nav = "".join(nav_parts[:5])
+    extra_nav = "".join(nav_parts[5:])
     help_cls = ' class="nav-btn nav-btn-primary active"' if active_nav == "How you can help" else ' class="nav-btn nav-btn-primary"'
     tipline_cls = ' class="nav-btn nav-btn-donate active"' if active_nav == "Anonymous Tipline" else ' class="nav-btn nav-btn-donate"'
     donate_cls = ' class="nav-btn nav-btn-donate active"' if active_nav == "Donate" else ' class="nav-btn nav-btn-donate"'
@@ -747,22 +748,43 @@ footer a {{ color: var(--link); }}
   .index-filters {{ gap: 6px; }}
 }}
 </style>
+<link rel="stylesheet" href="{prefix}assets/academic.css">
 </head>
 <body>
+<a href="#main" class="skip">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
-    <div class="brand-block">
-      <a class="brand" href="{prefix}index.html">Academic Audit</a>
-    </div>
-    <div class="header-actions">
-      <a href="{prefix}tipline/index.html"{tipline_cls}>Tip a paper</a>
-      <a href="{prefix}help/index.html"{help_cls}>Point your agent</a>
-      <a href="{prefix}donate/index.html"{donate_cls}>Donate</a>
-    </div>
+    <a class="brand" href="{prefix}index.html"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8q8-2 16 3 8-5 16-3v21q-8-2-16 2-8-4-16-2Z M18 11v20"/><path d="m10 18 5 5 12-13" stroke="#70debd" stroke-width="3"/></svg>Academic Audit</a>
+    <nav aria-label="Main">
+      <div class="primary">{primary_nav}</div>
+      <details class="directory">
+        <summary><span>Explore</span><span>Menu</span></summary>
+        <div class="destinations">
+          <div class="mobile-links">{primary_nav}</div>
+          {extra_nav}
+          <a href="{prefix}tipline/index.html"{tipline_cls}>Tip a paper</a>
+          <a href="{prefix}donate/index.html"{donate_cls}>Donate</a>
+        </div>
+      </details>
+    </nav>
+    <a href="{prefix}help/index.html"{help_cls}>Contribute</a>
   </div>
 </header>
-<nav class="top"><div class="nav-inner">{nav_html}</div></nav>
-<main>
+<script>
+(function() {{
+  const menu = document.querySelector('.directory');
+  document.addEventListener('click', event => {{
+    if (!menu.contains(event.target)) menu.open = false;
+  }});
+  document.addEventListener('keydown', event => {{
+    if (event.key === 'Escape' && menu.open) {{
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }}
+  }});
+}})();
+</script>
+<main id="main">
 {body}
 </main>
 <footer>
@@ -3227,17 +3249,27 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     net_embedded_json = net_graph_json_str.replace("</", "<\\/")
 
     index_body = f"""<section class="universal-lookup" aria-label="Look up any academic paper">
-  <form id="universal-lookup-form" class="lookup-bar" autocomplete="off">
-    <input id="universal-lookup-input" type="search" aria-label="Look up any paper by DOI, PMID, PMCID, arXiv ID, or title" placeholder="Look up any paper in academia by DOI, PMID, PMCID, arXiv ID, or title...">
-    <button type="submit" class="btn">Check paper</button>
-  </form>
-  <p class="lookup-hint">Checks our verified archive and queue first, then resolves any of 250M+ OpenAlex works so you can copy a ready agent prompt or request an audit.</p>
+  <div class="intro">
+    <p class="eyebrow">Open research verification</p>
+    <h1>Machine-Verified Audits of Academia</h1>
+    <p class="explain">Search published papers to see which claims were checked, what the evidence showed, and how the authors responded.</p>
+    <form id="universal-lookup-form" class="lookup-bar" autocomplete="off">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="universal-lookup-input" type="search" required aria-label="Look up any paper by DOI, PMID, PMCID, arXiv ID, or title" placeholder="Paper title, DOI, or ID">
+      <button type="submit" class="btn">Check paper</button>
+    </form>
+    <p class="lookup-hint">Also accepts PMID, PMCID, and arXiv IDs. <a href="about/index.html">How audits work</a></p>
+  </div>
   <div id="universal-lookup-result" class="lookup-result" hidden aria-live="polite"></div>
 </section>
-<section class="lead-grid">
-  <div>
-    <h1>Machine-Verified Audits of Academia</h1>
-    <p class="lead-copy">We audit published academic research to bring honesty and transparency back to one of modern society's most important institutions using automated tools. Checks cover published statistics, raw data, trial registries, plagiarism, and undisclosed conflicts of interest against public source records. Read <a href="about/index.html">how verification, rebuttals, and licensing work</a>.</p>
+<section aria-label="Audit statistics" class="stats">
+  <dl>
+    <div><dt>Completed audits</dt><dd>{total_n:,}</dd></div>
+    <div><dt>Confirmed discrepancies</dt><dd>{finding_n:,}</dd></div>
+    <div><dt>Clean reproductions</dt><dd>{clean_n:,}</dd></div>
+    <div><dt>Papers in queue</dt><dd>{len(ranked_open_ft):,}</dd></div>
+  </dl>
+  <details><summary>Sample breakdown and confidence intervals</summary>
     <table class="ledger-summary" aria-label="Archive summary counts">
       <tbody>
         <tr><td>Completed verified audits</td><td class="sum-val">{total_n}</td></tr>
@@ -3248,27 +3280,14 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
       </tbody>
     </table>
     <p class="summary-note">The stratified random sample ({random_n} papers) excludes nominated and roster papers ({non_random_n}) so targeted picks do not skew cohort rates.</p>
-  </div>
-  <aside class="prompt-sheet" aria-label="Contribute with a coding agent">
-    <h2 class="sheet-title">Run an audit with spare coding-agent usage</h2>
-    <p class="sheet-copy">Paste this prompt into Claude Code, Codex, Antigravity, or Cursor to audit a queued paper or add new open-access papers.</p>
-    <pre class="prompt-text">{html.escape(queue_prompt)}</pre>
-    <div class="sheet-actions">
-      <a class="cta-mega" href="help/index.html">Click here to help with spare agent usage</a>
-      <button type="button" class="btn btn-sec" data-copy="{html.escape(queue_prompt, quote=True)}">Copy prompt</button>
-      <a class="btn btn-sec" href="help/index.html#bring-your-own-paper">Check a draft</a>
-    </div>
-    <div class="sheet-foot">
-      <span>Support open verification</span>
-      {kofi_widget_html}
-    </div>
-  </aside>
+  </details>
 </section>
 <section class="network-home-band" aria-labelledby="network-home-heading">
   <div class="col-head">
     <h2 id="network-home-heading">Audit Map</h2>
+    <a href="network/index.html">Explore full map &rarr;</a>
   </div>
-  <p class="col-note">Maps our {n_active_areas} active research areas alongside {n_frontier_areas} open expansion frontiers across academia, nesting {net_summary['institution_nodes']} institutions inside their primary subjects and {net_summary['researcher_nodes']} researchers inside their institutions. Crimson regions show where confirmed discrepancies aggregate, emerald regions show clean controls, and queued papers carry no verdict until audited.</p>
+  <p class="col-note">Select a subject to explore {net_summary['institution_nodes']} institutions and {net_summary['researcher_nodes']} researchers across {n_active_areas} active research areas. Queued papers have no verdict.</p>
   <div class="network-workspace is-compact">
     <div class="network-stage">
       <canvas id="home-network-canvas" aria-label="Interactive Audit Map of academic subjects, institutions, and researchers"></canvas>
@@ -3302,6 +3321,20 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     </aside>
   </div>
 </section>
+  <aside class="prompt-sheet" aria-label="Contribute with a coding agent">
+    <h2 class="sheet-title">Run an audit with a coding agent</h2>
+    <p class="sheet-copy">Paste this prompt into Claude Code, Codex, Antigravity, or Cursor to audit a queued paper or add new open-access papers.</p>
+    <pre class="prompt-text">{html.escape(queue_prompt)}</pre>
+    <div class="sheet-actions">
+      <a class="cta-mega" href="help/index.html">Read the contributor guide</a>
+      <button type="button" class="btn btn-sec" data-copy="{html.escape(queue_prompt, quote=True)}">Copy prompt</button>
+      <a class="btn btn-sec" href="help/index.html#bring-your-own-paper">Check a draft</a>
+    </div>
+    <div class="sheet-foot">
+      <span>Support open verification</span>
+      {kofi_widget_html}
+    </div>
+  </aside>
 <div class="dual-ledger">
   <section class="col-left" aria-labelledby="completed-audits">
     <div class="col-head">
@@ -3563,15 +3596,17 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
       }}).catch(function() {{ return {{ status: 'not_found', query: q, audits: [] }}; }});
     }});
   }}
+  var lookupVersion = 0;
   function doLookup(query) {{
     var q = String(query || '').trim();
     if (!q || !ulRes) return;
+    var version = ++lookupVersion;
     ulRes.hidden = false;
     ulRes.innerHTML = '<div class="lookup-card"><p class="lookup-meta">Checking verified archive, queue, and OpenAlex for <code>' + escH(q) + '</code>...</p></div>';
     fetch('/api/v1/lookup?q=' + encodeURIComponent(q), {{ headers: {{ 'Accept': 'application/json' }} }})
       .then(function(r) {{ if (!r.ok) throw new Error('api_' + r.status); return r.json(); }})
       .catch(function() {{ return fallbackLookup(q); }})
-      .then(function(data) {{ renderLookup(data); }});
+      .then(function(data) {{ if (version === lookupVersion) renderLookup(data); }});
   }}
   function renderLookup(data) {{
     if (!ulRes) return;
@@ -3650,7 +3685,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     }});
     ulRes.addEventListener('click', function(ev) {{
       var closeBtn = ev.target && ev.target.closest ? ev.target.closest('[data-close-lookup]') : null;
-      if (closeBtn) {{ ulRes.hidden = true; return; }}
+      if (closeBtn) {{ lookupVersion++; ulRes.hidden = true; ulInput.focus(); return; }}
       var pickBtn = ev.target && ev.target.closest ? ev.target.closest('[data-pick-query]') : null;
       if (pickBtn) {{
         var pq = pickBtn.getAttribute('data-pick-query') || '';
@@ -4730,6 +4765,9 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 
     assets_dir = docs_dir / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
+    for filename in ("academic.css", "portico.svg"):
+        source = Path(__file__).parent / "site_assets" / filename
+        (assets_dir / filename).write_bytes(source.read_bytes())
     help_cta_svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" width="500" height="62" viewBox="0 0 500 62" '
         'role="img" aria-label="Click here to help with spare agent usage">\n'

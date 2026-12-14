@@ -274,22 +274,43 @@ footer a { color: var(--link); }
   .index-filters { gap: 6px; }
 }
 </style>
+<link rel="stylesheet" href="../assets/academic.css">
 </head>
 <body>
+<a href="#main" class="skip">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
-    <div class="brand-block">
-      <a class="brand" href="../index.html">Academic Audit</a>
-    </div>
-    <div class="header-actions">
-      <a href="../tipline/index.html" class="nav-btn nav-btn-donate">Tip a paper</a>
-      <a href="../help/index.html" class="nav-btn nav-btn-primary">Point your agent</a>
-      <a href="../donate/index.html" class="nav-btn nav-btn-donate">Donate</a>
-    </div>
+    <a class="brand" href="../index.html"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8q8-2 16 3 8-5 16-3v21q-8-2-16 2-8-4-16-2Z M18 11v20"/><path d="m10 18 5 5 12-13" stroke="#70debd" stroke-width="3"/></svg>Academic Audit</a>
+    <nav aria-label="Main">
+      <div class="primary"><a href="../index.html">Overview</a><a href="../about/index.html">About</a><a href="../network/index.html">Audit Map</a><a href="../audits/index.html">Completed Audits</a><a href="../queue/index.html">Priority Queue</a></div>
+      <details class="directory">
+        <summary><span>Explore</span><span>Menu</span></summary>
+        <div class="destinations">
+          <div class="mobile-links"><a href="../index.html">Overview</a><a href="../about/index.html">About</a><a href="../network/index.html">Audit Map</a><a href="../audits/index.html">Completed Audits</a><a href="../queue/index.html">Priority Queue</a></div>
+          <a href="../journals/index.html">Journals</a><a href="../subfields/index.html">Subfields</a><a href="../institutions/index.html">Institutions</a><a href="../methods/index.html">Taxonomy</a><a href="../authors/index.html">Authors (ORCID)</a><a href="../editors/index.html">Editors (JATS)</a><a href="../roster/index.html">Law Review Roster</a><a href="../contributors/index.html" class="active">Contributors</a><a href="https://github.com/ambientchiefbridge-cmd/academic-audit" rel="noopener noreferrer">GitHub</a>
+          <a href="../tipline/index.html" class="nav-btn nav-btn-donate">Tip a paper</a>
+          <a href="../donate/index.html" class="nav-btn nav-btn-donate">Donate</a>
+        </div>
+      </details>
+    </nav>
+    <a href="../help/index.html" class="nav-btn nav-btn-primary">Contribute</a>
   </div>
 </header>
-<nav class="top"><div class="nav-inner"><a href="../index.html">Overview</a><a href="../about/index.html">About</a><a href="../network/index.html">Audit Map</a><a href="../audits/index.html">Completed Audits</a><a href="../queue/index.html">Priority Queue</a><a href="../journals/index.html">Journals</a><a href="../subfields/index.html">Subfields</a><a href="../institutions/index.html">Institutions</a><a href="../methods/index.html">Taxonomy</a><a href="../authors/index.html">Authors (ORCID)</a><a href="../editors/index.html">Editors (JATS)</a><a href="../roster/index.html">Law Review Roster</a><a href="../contributors/index.html" class="active">Contributors</a><a href="https://github.com/ambientchiefbridge-cmd/academic-audit" rel="noopener noreferrer">GitHub</a></div></nav>
-<main>
+<script>
+(function() {
+  const menu = document.querySelector('.directory');
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+})();
+</script>
+<main id="main">
 <h1>Contributors and agent models</h1>
 <p>Verified audits merged into the archive by contributor handle and self-reported agent model. Download <a href="../data/by_contributor.csv">by_contributor.csv</a> or <a href="../data/by_model.csv">by_model.csv</a>. Want to appear here? See <a href="../help/index.html">How you can help</a>.</p>
 <h2>By contributor</h2>
