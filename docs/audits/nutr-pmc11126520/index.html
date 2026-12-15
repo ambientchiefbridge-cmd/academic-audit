@@ -66,6 +66,15 @@ main { max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 44
 .badge-clean { color: var(--forest); background: #f0f8f3; }
 .verdict-head { margin-bottom: 10px; }
 .verdict-head .badge { margin-bottom: 0; }
+.severity-tier-badge { display: inline-block; font: 700 11px/1.2 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 8px; border: 1px solid currentColor; margin-left: 6px; vertical-align: middle; }
+.severity-tier-badge.is-tier1 { color: var(--crimson); background: #fdf3f2; }
+.severity-tier-badge.is-tier2 { color: #8a5200; background: #fff8eb; }
+.severity-tier-badge.is-tier3 { color: var(--muted); background: var(--paper-tint); }
+.prior-scrutiny-badge { display: inline-block; font: 700 11px/1.2 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 8px; border: 1px solid currentColor; margin-left: 6px; vertical-align: middle; }
+.prior-scrutiny-badge.is-retracted-prior, .prior-scrutiny-badge.is-eoc-prior { color: var(--crimson); background: #fdf3f2; }
+.prior-scrutiny-badge.is-prior-scrutiny { color: #8a5200; background: #fff8eb; }
+.prior-scrutiny-strip { margin-top: 12px; padding: 10px 13px; background: var(--paper-tint); border: 1px solid var(--rule); border-left: 4px solid #8a5200; font: 12.5px/1.5 var(--mono); color: var(--ink); }
+.prior-scrutiny-strip.is-retracted-prior, .prior-scrutiny-strip.is-eoc-prior { border-left-color: var(--crimson); background: #fdf3f2; }
 .verdict-subhead { margin: 6px 0 0; font: 700 13px/1.35 var(--mono); letter-spacing: 0.02em; }
 .verdict-subhead.is-affects { color: var(--crimson); }
 .verdict-subhead.is-contained { color: var(--muted); }
@@ -177,7 +186,7 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
 <main>
 <header class="audit-head">
   <div class="verdict-head">
-    <span class="badge badge-clean">Reproduced clean</span>
+    <span class="badge badge-clean">Reproduced clean</span> <span class="prior-scrutiny-badge is-prior-scrutiny" data-prior-scrutiny="prior_scrutiny" title="Prior correction or public scrutiny">Prior scrutiny</span>
     
   </div>
   <h1>Global burden of 288 causes of death and life expectancy decomposition in 204 countries and territories and 811 subnational locations, 1990–2021: a systematic analysis for the Global Burden of Disease Study 2021</h1>
@@ -189,6 +198,7 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   </section>
   
   <div class="scope-strip" aria-label="Scope of examination"><div class="scope-row"><span class="scope-key">Examined:</span> <span class="scope-chip is-examined">JATS full-text XML</span><span class="scope-chip is-examined">published statistics and tables</span><span class="scope-chip is-examined">supplementary spreadsheets and files</span></div></div>
+  <div class="prior-scrutiny-strip is-prior-scrutiny" data-prior-scrutiny="prior_scrutiny" aria-label="Prior scrutiny or retraction"><span class="scope-key">Prior scrutiny flag:</span> <strong>Prior correction or public scrutiny</strong> (earliest notice 2024-05-18). Crossref notices prior to audit: Erratum (2024-05-18) &middot; <a href="https://doi.org/10.1016/s0140-6736(24)00824-9" target="_blank" rel="noopener noreferrer">Notice source 1</a></div>
   
   
 </header>
@@ -281,7 +291,7 @@ print(&quot;chk-methods-12-new-causes: sum =&quot;, sum(subgroups_0), &quot;clai
       <tr><th>Verdict codes</th><td><code>REPRODUCED_CLEAN</code></td><th>Handling editor</th><td>Not listed in JATS XML</td></tr>
       <tr><th>Review turnaround</th><td>Not listed</td><th>Canonical sources</th><td>1</td></tr>
       <tr><th>Verifier kernel</th><td><code><a href="https://github.com/ambientchiefbridge-cmd/academic-audit/commit/2d49b9838fc8ad84bcb376a5d52e3f2336722ca3" rel="noopener noreferrer">2d49b9838fc8</a></code></td><th>Examined layers</th><td><code>jats_xml, statistical_tables, supplementary_files</code></td></tr>
-      <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>d78475f1b15f42755ff16d47761b84fafe84ac0ca2dcf5f787d152c49d99098f</code></td></tr>
+      <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>061798a470d02af6a18ce00c849a709b82701dd0ec782190d2285aa9e878ef73</code></td></tr>
     </table>
     <div class="checks-wrap">
       <table class="checks">

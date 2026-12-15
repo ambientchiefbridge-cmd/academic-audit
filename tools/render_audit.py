@@ -19,6 +19,7 @@ if str(TOOLS_DIR) not in sys.path:
 from plain_summary import resolve_plain_summary  # noqa: E402
 from scope_metadata import infer_examination_scope  # noqa: E402
 from headline_impact import resolve_headline_impact, resolve_severity_tier  # noqa: E402
+from prior_scrutiny import load_prior_scrutiny_registry, resolve_prior_scrutiny  # noqa: E402
 
 PAGES_BASE_URL = "https://academicaudit.site"
 REPO_URL = "https://github.com/ambientchiefbridge-cmd/academic-audit"
@@ -1090,6 +1091,10 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
 
     impact_info = resolve_headline_impact(proof, manifest, superseded=superseded)
     tier_info = resolve_severity_tier(proof, manifest, superseded=superseded, impact_info=impact_info)
+    ps_reg = load_prior_scrutiny_registry(root)
+    ps_doi_key = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", str(work_meta.get("doi") or ""), flags=re.I).strip().lower()
+    ps_entry = ps_reg["by_work_id"].get(work_id) or ps_reg["by_doi"].get(ps_doi_key)
+    ps_info = resolve_prior_scrutiny(proof, manifest, registry_entry=ps_entry, work_meta=work_meta)
     severity_badge_html = ""
     if not is_clean and tier_info["tier"]:
         severity_badge_html = (
@@ -1097,6 +1102,30 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
             f'data-severity-tier="{html.escape(tier_info["tier"])}" '
             f'title="{html.escape(tier_info["label"], quote=True)}">'
             f'{html.escape(tier_info["short_label"])}</span>'
+        )
+    prior_badge_html = ""
+    prior_strip_html = ""
+    if ps_info["flagged"]:
+        prior_badge_html = (
+            f' <span class="prior-scrutiny-badge {html.escape(ps_info["css_class"])}" '
+            f'data-prior-scrutiny="{html.escape(ps_info["status"])}" '
+            f'title="{html.escape(ps_info["label"], quote=True)}">'
+            f'{html.escape(ps_info["short_label"])}</span>'
+        )
+        ps_date = f' (earliest notice {html.escape(ps_info["earliest_date"])})' if ps_info["earliest_date"] else ""
+        ps_links = " &middot; ".join(
+            f'<a href="{html.escape(src, quote=True)}" target="_blank" rel="noopener noreferrer">Notice source {idx + 1}</a>'
+            for idx, src in enumerate(ps_info["sources"])
+            if str(src).startswith("https://")
+        )
+        ps_links_html = f" &middot; {ps_links}" if ps_links else ""
+        prior_strip_html = (
+            f'<div class="prior-scrutiny-strip {html.escape(ps_info["css_class"])}" '
+            f'data-prior-scrutiny="{html.escape(ps_info["status"])}" aria-label="Prior scrutiny or retraction">'
+            f'<span class="scope-key">Prior scrutiny flag:</span> '
+            f'<strong>{html.escape(ps_info["label"])}</strong>{ps_date}. '
+            f'{html.escape(ps_info["summary"])}{ps_links_html}'
+            f"</div>"
         )
     headline_impact_subhead_html = ""
     if not is_clean and impact_info["status"]:
@@ -1330,6 +1359,11 @@ main {{ max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 4
 .severity-tier-badge.is-tier1 {{ color: var(--crimson); background: #fdf3f2; }}
 .severity-tier-badge.is-tier2 {{ color: #8a5200; background: #fff8eb; }}
 .severity-tier-badge.is-tier3 {{ color: var(--muted); background: var(--paper-tint); }}
+.prior-scrutiny-badge {{ display: inline-block; font: 700 11px/1.2 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 8px; border: 1px solid currentColor; margin-left: 6px; vertical-align: middle; }}
+.prior-scrutiny-badge.is-retracted-prior, .prior-scrutiny-badge.is-eoc-prior {{ color: var(--crimson); background: #fdf3f2; }}
+.prior-scrutiny-badge.is-prior-scrutiny {{ color: #8a5200; background: #fff8eb; }}
+.prior-scrutiny-strip {{ margin-top: 12px; padding: 10px 13px; background: var(--paper-tint); border: 1px solid var(--rule); border-left: 4px solid #8a5200; font: 12.5px/1.5 var(--mono); color: var(--ink); }}
+.prior-scrutiny-strip.is-retracted-prior, .prior-scrutiny-strip.is-eoc-prior {{ border-left-color: var(--crimson); background: #fdf3f2; }}
 .verdict-subhead {{ margin: 6px 0 0; font: 700 13px/1.35 var(--mono); letter-spacing: 0.02em; }}
 .verdict-subhead.is-affects {{ color: var(--crimson); }}
 .verdict-subhead.is-contained {{ color: var(--muted); }}
@@ -1441,7 +1475,7 @@ footer {{ max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 2
 <main>
 <header class="audit-head">
   <div class="verdict-head">
-    <span class="badge {badge_class}">{html.escape(verdict_eyebrow)}</span>{severity_badge_html}
+    <span class="badge {badge_class}">{html.escape(verdict_eyebrow)}</span>{severity_badge_html}{prior_badge_html}
     {headline_impact_subhead_html}
   </div>
   <h1>{html.escape(title)}</h1>
@@ -1453,6 +1487,7 @@ footer {{ max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 2
   </section>
   {what_still_stands_html}
   {scope_strip_html}
+  {prior_strip_html}
   {version_strip_html}
   {notify_strip_html}
 </header>

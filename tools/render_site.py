@@ -224,6 +224,13 @@ from headline_impact import (  # noqa: E402
     resolve_headline_impact,
     resolve_severity_tier,
 )
+from prior_scrutiny import (  # noqa: E402
+    PRIOR_SCRUTINY_LABELS,
+    VALID_PRIOR_SCRUTINY_STATUSES,
+    _clean_doi,
+    load_prior_scrutiny_registry,
+    resolve_prior_scrutiny,
+)
 
 
 def wilson_ci(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
@@ -243,6 +250,7 @@ def load_published_audits(root: Path) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
     if not audits_dir.is_dir():
         return records
+    ps_reg = load_prior_scrutiny_registry(root)
     for d in sorted(audits_dir.iterdir()):
         mf = d / "manifest.json"
         pf = d / "proof.json"
@@ -306,6 +314,8 @@ def load_published_audits(root: Path) -> list[dict[str, Any]]:
         )
         impact_info = resolve_headline_impact(proof, manifest, superseded=superseded)
         tier_info = resolve_severity_tier(proof, manifest, superseded=superseded, impact_info=impact_info)
+        ps_reg_entry = ps_reg["by_work_id"].get(d.name) or ps_reg["by_doi"].get(_clean_doi(work_meta.get("doi")))
+        ps_info = resolve_prior_scrutiny(proof, manifest, registry_entry=ps_reg_entry, work_meta=work_meta)
 
         records.append(
             {
@@ -347,6 +357,15 @@ def load_published_audits(root: Path) -> list[dict[str, Any]]:
                 "journal_issn": str(work_meta.get("journal_issn") or ""),
                 "subfield": str(work_meta.get("subfield") or "Unspecified subfield"),
                 "is_retracted": bool(work_meta.get("is_retracted", False)),
+                "prior_scrutiny_flagged": ps_info["flagged"],
+                "prior_scrutiny_status": ps_info["status"],
+                "prior_scrutiny_label": ps_info["label"],
+                "prior_scrutiny_short_label": ps_info["short_label"],
+                "prior_scrutiny_css": ps_info["css_class"],
+                "prior_scrutiny_kinds": ps_info["kinds"],
+                "prior_scrutiny_earliest_date": ps_info["earliest_date"],
+                "prior_scrutiny_summary": ps_info["summary"],
+                "prior_scrutiny_sources": ps_info["sources"],
                 "authors": work_meta.get("authors") or [],
                 "authors_truncated": bool(work_meta.get("authors_truncated", False)),
                 "institutions": work_meta.get("institutions") or [],
@@ -631,6 +650,7 @@ def _aggregate_bucket(
                     "confirmed_finding_papers": 0,
                     "clean_reproduced_papers": 0,
                     "retracted_papers": 0,
+                    "prior_scrutiny_papers": 0,
                     "tier1_findings": 0,
                     "tier2_findings": 0,
                     "tier3_findings": 0,
@@ -658,6 +678,8 @@ def _aggregate_bucket(
                 b["clean_reproduced_papers"] += 1
             if rec.get("is_retracted"):
                 b["retracted_papers"] += 1
+            if rec.get("prior_scrutiny_flagged"):
+                b["prior_scrutiny_papers"] += 1
             if isinstance(rec.get("turnaround_days"), (int, float)):
                 b["turnarounds"].append(float(rec["turnaround_days"]))
 
@@ -675,6 +697,7 @@ def _aggregate_bucket(
             "confirmed_finding_papers": k,
             "clean_reproduced_papers": b["clean_reproduced_papers"],
             "retracted_papers": b["retracted_papers"],
+            "prior_scrutiny_papers": b["prior_scrutiny_papers"],
             "finding_rate": round(k / n, 4) if n else 0.0,
             "wilson_ci95_low": lo,
             "wilson_ci95_high": hi,
@@ -885,6 +908,10 @@ table.docket tbody tr:hover {{ background: var(--paper-tint); }}
 .tier-mark.is-tier1 {{ color: var(--crimson); background: #fdf3f2; }}
 .tier-mark.is-tier2 {{ color: #8a5200; background: #fff8eb; }}
 .tier-mark.is-tier3 {{ color: var(--muted); background: var(--paper-tint); }}
+.prior-mark {{ display: inline-block; font: 700 10px/1.2 var(--mono); letter-spacing: 0.03em; padding: 1px 5px; border: 1px solid currentColor; margin: 0 0 4px; text-transform: uppercase; }}
+.prior-mark.is-retracted-prior {{ color: var(--crimson); background: #fdf3f2; }}
+.prior-mark.is-eoc-prior {{ color: #8a5200; background: #fff8eb; }}
+.prior-mark.is-prior-scrutiny {{ color: var(--ink); background: var(--paper-tint); }}
 .mono-id {{ font: 12px/1.3 var(--mono); color: var(--link); text-decoration: none; word-break: break-word; }}
 .mono-id:hover {{ text-decoration: underline; }}
 .entry-track {{ font: 11px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }}
@@ -2840,7 +2867,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 
     std_fields = [
         "key", "label", "audited_papers", "confirmed_finding_papers", "clean_reproduced_papers",
-        "retracted_papers", "finding_rate", "wilson_ci95_low", "wilson_ci95_high", "median_turnaround_days",
+        "retracted_papers", "prior_scrutiny_papers", "finding_rate", "wilson_ci95_low", "wilson_ci95_high", "median_turnaround_days",
         "tier1_findings", "tier2_findings", "tier3_findings", "affects_headline_papers",
         "dominant_model", "dominant_model_share", "dominant_stratum", "dominant_stratum_share",
     ]
@@ -3546,6 +3573,11 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         tier_short = str(r.get("severity_tier_short_label") or "")
         tier_label = str(r.get("severity_tier_label") or "")
         tier_css = str(r.get("severity_tier_css") or "")
+        prior_flagged = bool(r.get("prior_scrutiny_flagged"))
+        prior_status = str(r.get("prior_scrutiny_status") or "")
+        prior_short = str(r.get("prior_scrutiny_short_label") or "")
+        prior_label = str(r.get("prior_scrutiny_label") or "")
+        prior_css = str(r.get("prior_scrutiny_css") or "")
         tier_mark_html = (
             f'<span class="tier-mark {html.escape(tier_css)}" title="{html.escape(tier_label, quote=True)}">'
             f'{html.escape(tier_short)}</span>'
@@ -3558,16 +3590,25 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             if is_finding and impact_short
             else ""
         )
+        prior_mark_html = (
+            f'<span class="prior-mark {html.escape(prior_css)}" title="{html.escape(prior_label, quote=True)}">'
+            f'{html.escape(prior_short)}</span>'
+            if prior_flagged and prior_short
+            else ""
+        )
         return (
             f'<tr data-track="{trk}" data-verdict="{verd}" data-codes="{codes_attr}" '
             f'data-finding-codes="{fcodes_attr}" data-families="{fams_attr}" '
             f'data-severity-tier="{html.escape(tier_val)}" '
             f'data-headline-impact="{html.escape(impact_status)}" '
+            f'data-prior-scrutiny="{html.escape(prior_status)}" '
+            f'data-prior-scrutiny-flagged="{"1" if prior_flagged else "0"}" '
             f'data-author-keys="{akeys_attr}" data-inst-keys="{ikeys_attr}" '
             f'data-search-meta="{search_meta_attr}"{hide_attr}>'
             f'<td><span class="status-mark {status_cls}">{status_lbl}</span>'
             f'{tier_mark_html}'
             f'{impact_mark_html}'
+            f'{prior_mark_html}'
             f'<a class="mono-id" href="{href}">{wid}</a>'
             f'<div class="entry-track">{trk}</div></td>'
             f'<td><a class="entry-title" href="{href}">{html.escape(r["title"])}</a>'
@@ -3590,7 +3631,17 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     family_counts: dict[str, int] = defaultdict(int)
     impact_counts: dict[str, int] = defaultdict(int)
     tier_counts: dict[str, int] = defaultdict(int)
+    prior_counts: dict[str, int] = defaultdict(int)
+    prior_any_n = 0
+    prior_none_n = 0
     for r in records:
+        if r.get("prior_scrutiny_flagged"):
+            prior_any_n += 1
+            ps_st = str(r.get("prior_scrutiny_status") or "")
+            if ps_st:
+                prior_counts[ps_st] += 1
+        else:
+            prior_none_n += 1
         if r["effective_verdict"] != "FINDING_CONFIRMED":
             continue
         t_st = str(r.get("severity_tier") or "")
@@ -3615,6 +3666,15 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         for imp_k in VALID_HEADLINE_IMPACTS
         if impact_counts.get(imp_k, 0) > 0
     ]
+    prior_opt_parts = [
+        f'<option value="prior:any">Any prior retraction, EOC, or scrutiny ({prior_any_n})</option>'
+    ] + [
+        f'<option value="prior:{html.escape(pk)}">{html.escape(PRIOR_SCRUTINY_LABELS[pk])} ({prior_counts[pk]})</option>'
+        for pk in VALID_PRIOR_SCRUTINY_STATUSES
+        if prior_counts.get(pk, 0) > 0
+    ] + [
+        f'<option value="prior:none">No prior scrutiny documented ({prior_none_n})</option>'
+    ]
     fam_opt_parts = [
         f'<option value="family:{html.escape(fk)}">{html.escape(flbl)} ({family_counts[fk]})</option>'
         for fk, flbl in FAMILY_LABELS
@@ -3632,6 +3692,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         f'</optgroup>'
         + (f'<optgroup label="Severity tier">{"".join(tier_opt_parts)}</optgroup>' if tier_opt_parts else "")
         + (f'<optgroup label="Headline finding impact">{"".join(impact_opt_parts)}</optgroup>' if impact_opt_parts else "")
+        + f'<optgroup label="Prior scrutiny status">{"".join(prior_opt_parts)}</optgroup>'
         + (f'<optgroup label="Discrepancy category">{"".join(fam_opt_parts)}</optgroup>' if fam_opt_parts else "")
         + (f'<optgroup label="Specific discrepancy kind">{"".join(code_opt_parts)}</optgroup>' if code_opt_parts else "")
     )
@@ -3905,6 +3966,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         <tr><td>&nbsp;&nbsp;Tier 2 (table / statistical arithmetic)</td><td class="sum-val">{tier_counts.get('tier2_table_arithmetic', 0)}</td></tr>
         <tr><td>&nbsp;&nbsp;Tier 3 (minor rounding / NHST drift)</td><td class="sum-val">{tier_counts.get('tier3_minor_rounding', 0)}</td></tr>
         <tr><td>Clean reproduction controls</td><td class="sum-val is-clean">{clean_n}</td></tr>
+        <tr><td>Prior retraction, EOC, or scrutiny</td><td class="sum-val">{prior_any_n}</td></tr>
         <tr><td>Stratified random cohort (N={random_n})</td><td class="sum-val">{random_find_n}/{random_n} ({random_pct:.1f}%, 95% CI {100.0 * r_ci_lo:.1f}%&ndash;{100.0 * r_ci_hi:.1f}%)</td></tr>
         <tr><td>Open full-text queue</td><td class="sum-val">{len(ranked_open_ft):,} of {len(open_backlog):,} cataloged</td></tr>
       </tbody>
@@ -4038,6 +4100,9 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   function matchesVerdictFilter(row, val) {{
     if (!val) return true;
     if (val === 'FINDING_CONFIRMED' || val === 'REPRODUCED_CLEAN') return row.getAttribute('data-verdict') === val;
+    if (val === 'prior:any') return row.getAttribute('data-prior-scrutiny-flagged') === '1';
+    if (val === 'prior:none') return row.getAttribute('data-prior-scrutiny-flagged') !== '1';
+    if (val.indexOf('prior:') === 0) return row.getAttribute('data-prior-scrutiny') === val.slice(6);
     if (val.indexOf('tier:') === 0) return row.getAttribute('data-severity-tier') === val.slice(5);
     if (val.indexOf('impact:') === 0) return row.getAttribute('data-headline-impact') === val.slice(7);
     if (val.indexOf('family:') === 0) return (' ' + (row.getAttribute('data-families') || '') + ' ').indexOf(' ' + val.slice(7) + ' ') !== -1;
@@ -4407,6 +4472,9 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   function matchesVerdictFilter(row, val) {{
     if (!val) return true;
     if (val === 'FINDING_CONFIRMED' || val === 'REPRODUCED_CLEAN') return row.getAttribute('data-verdict') === val;
+    if (val === 'prior:any') return row.getAttribute('data-prior-scrutiny-flagged') === '1';
+    if (val === 'prior:none') return row.getAttribute('data-prior-scrutiny-flagged') !== '1';
+    if (val.indexOf('prior:') === 0) return row.getAttribute('data-prior-scrutiny') === val.slice(6);
     if (val.indexOf('tier:') === 0) return row.getAttribute('data-severity-tier') === val.slice(5);
     if (val.indexOf('impact:') === 0) return row.getAttribute('data-headline-impact') === val.slice(7);
     if (val.indexOf('family:') === 0) return (' ' + (row.getAttribute('data-families') || '') + ' ').indexOf(' ' + val.slice(7) + ' ') !== -1;
@@ -4468,10 +4536,13 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     var params = new URLSearchParams(window.location.search || '');
     var flt = params.get('filter') || '';
     var tier = params.get('tier') || '';
+    var prior = params.get('prior') || '';
     var kind = params.get('kind') || '';
     var fam = params.get('family') || '';
     if (!flt && tier) {{
       flt = 'tier:' + tier;
+    }} else if (!flt && prior) {{
+      flt = 'prior:' + prior;
     }} else if (!flt && kind) {{
       flt = (kind === 'REPRODUCED_CLEAN' || kind === 'FINDING_CONFIRMED') ? kind : ('code:' + kind);
     }} else if (!flt && fam) {{

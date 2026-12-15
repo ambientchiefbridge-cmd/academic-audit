@@ -91,6 +91,7 @@ from plain_summary import validate_plain_summary  # noqa: E402
 from safety_and_redact import scan_directory  # noqa: E402
 from scope_metadata import GIT_SHA40_RE, validate_examination_scope  # noqa: E402
 from headline_impact import validate_headline_impact, validate_severity_tier  # noqa: E402
+from prior_scrutiny import validate_prior_scrutiny  # noqa: E402
 from timestamp_proof import compute_bundle_payload_sha256, sha256_file, verify_tsr  # noqa: E402
 from verify_queue import is_public_https_url  # noqa: E402
 
@@ -1676,6 +1677,10 @@ def _run_gate_b(root: Path, bundle_dir: Path) -> tuple[bool, list[str]]:
         ):
             errors.append(f"Gate B: {t_err}")
 
+    if "prior_scrutiny" in proof:
+        for ps_err in validate_prior_scrutiny(proof.get("prior_scrutiny")):
+            errors.append(f"Gate B: {ps_err}")
+
     if "examination_scope" in proof:
         snap_b: dict[str, Any] = {}
         snap_b_path = bundle_dir / "source_snapshot.json"
@@ -1827,6 +1832,9 @@ def _run_gate_c(
                 overall_verdict=str(mf.get("overall_verdict") or ""),
             ):
                 errors.append(f"Gate C: manifest.json {t_err}")
+        if "prior_scrutiny" in mf:
+            for ps_err in validate_prior_scrutiny(mf.get("prior_scrutiny")):
+                errors.append(f"Gate C: manifest.json {ps_err}")
         if "verifier_git_commit" in mf and str(mf.get("verifier_git_commit") or "").strip():
             v_sha = str(mf.get("verifier_git_commit") or "").strip()
             if not GIT_SHA40_RE.fullmatch(v_sha):

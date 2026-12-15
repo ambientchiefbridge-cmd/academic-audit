@@ -92,6 +92,15 @@ from forensics.version_diff import resolve_work_versions  # noqa: E402
 from plain_summary import resolve_plain_summary  # noqa: E402
 from scope_metadata import get_verifier_git_commit, infer_examination_scope  # noqa: E402
 from headline_impact import VALID_HEADLINE_IMPACTS, VALID_SEVERITY_TIERS, resolve_headline_impact, resolve_severity_tier  # noqa: E402
+from prior_scrutiny import (  # noqa: E402
+    VALID_PRIOR_SCRUTINY_KINDS,
+    VALID_PRIOR_SCRUTINY_STATUSES,
+    extract_jats_prior_notices,
+    fetch_crossref_updated_by,
+    load_prior_scrutiny_registry,
+    parse_crossref_updated_by,
+    resolve_prior_scrutiny,
+)
 from sync_requests import sync_requests  # noqa: E402
 from sync_tips import sync_tips  # noqa: E402
 from priority_scorer import score_catalog_works, summarize_adaptive_priors  # noqa: E402
@@ -1406,6 +1415,7 @@ def cmd_schema(args: argparse.Namespace) -> int:
         "plain_summary": "1 to 5 plain-English sentences (<= 650 chars, no placeholders or markdown headings)",
         "headline_finding_impact": f"Optional proof.json enum in {list(VALID_HEADLINE_IMPACTS)} stating whether the discrepancy affects the paper's headline finding",
         "severity_tier": f"Optional proof.json enum in {list(VALID_SEVERITY_TIERS)} (resolved automatically in manifest.json and HTML)",
+        "prior_scrutiny": f"Optional proof.json object documenting prior retraction, EOC, or public scrutiny (status in {list(VALID_PRIOR_SCRUTINY_STATUSES)}, kinds subset of {list(VALID_PRIOR_SCRUTINY_KINDS)})",
         "line_endings": "LF (\\n) only in report.md",
         "diagram_requirement": "At least one local diagrams/*.svg referenced in report.md (no <script> or on* attributes)",
     }
@@ -2683,6 +2693,33 @@ def cmd_precheck(args: argparse.Namespace) -> int:
     citation_integrity_leads: dict[str, Any] = {"references_checked": 0, "retracted_references": []}
     external_registry_checks: dict[str, Any] = {}
     version_links_pre: dict[str, Any] = {}
+    prior_scrutiny_leads: dict[str, Any] = extract_jats_prior_notices(raw.decode("utf-8", errors="replace") if raw else "")
+    if not os.environ.get("ACADEMIC_AUDIT_OFFLINE"):
+        if ref_dois:
+            citation_integrity_leads = screen_reference_retractions(ref_dois, jats_xml_bytes=raw, timeout=8)
+        if target_doi:
+            cr_upd = fetch_crossref_updated_by(target_doi, timeout=6)
+            cr_prior = parse_crossref_updated_by(cr_upd)
+            if cr_prior["kinds"]:
+                for k in cr_prior["kinds"]:
+                    if k not in prior_scrutiny_leads["kinds"]:
+                        prior_scrutiny_leads["kinds"].append(k)
+                for s in cr_prior["sources"]:
+                    if s not in prior_scrutiny_leads["sources"]:
+                        prior_scrutiny_leads["sources"].append(s)
+                if cr_prior["earliest_date"]:
+                    prior_scrutiny_leads["earliest_date"] = cr_prior["earliest_date"]
+                if cr_prior["summary"]:
+                    prior_scrutiny_leads["summary"] = cr_prior["summary"]
+    if bool(target_work.get("is_retracted")) and "retraction" not in prior_scrutiny_leads["kinds"]:
+        prior_scrutiny_leads["kinds"].append("retraction")
+    if str(target_work.get("stratum") or "") == "nominated" and "nominated_under_suspicion" not in prior_scrutiny_leads["kinds"]:
+        prior_scrutiny_leads["kinds"].append("nominated_under_suspicion")
+    if prior_scrutiny_leads["kinds"]:
+        print(
+            f"PRIOR_SCRUTINY_NOTICE ({wid}): kinds={prior_scrutiny_leads['kinds']} "
+            f"earliest={prior_scrutiny_leads.get('earliest_date', '')} summary={prior_scrutiny_leads.get('summary', '')}"
+        )
     if not os.environ.get("ACADEMIC_AUDIT_OFFLINE"):
         if ref_dois:
             citation_integrity_leads = screen_reference_retractions(ref_dois, jats_xml_bytes=raw, timeout=8)
@@ -2735,6 +2772,7 @@ def cmd_precheck(args: argparse.Namespace) -> int:
         "linked_code_repos": linked_code_repos,
         "wave2_leads": wave2_leads,
         "seeded_rng_leads": seeded_rng_leads,
+        "prior_scrutiny_leads": prior_scrutiny_leads,
     }
     out_path = cache_dir / "precheck_leads.json"
     out_path.write_text(json.dumps(leads, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -2906,6 +2944,9 @@ def cmd_manifest(args: argparse.Namespace) -> int:
     exam_scope = infer_examination_scope(proof, snap)
     impact_info = resolve_headline_impact(proof, existing_mf)
     tier_info = resolve_severity_tier(proof, existing_mf, impact_info=impact_info)
+    ps_reg = load_prior_scrutiny_registry(ROOT)
+    ps_entry = ps_reg["by_work_id"].get(args.work_id)
+    ps_info = resolve_prior_scrutiny(proof, existing_mf, registry_entry=ps_entry, work_meta=work_meta)
     verifier_commit = get_verifier_git_commit(ROOT) or str(existing_mf.get("verifier_git_commit") or "")
     mf = {
         "schema": "academic-audit-manifest.v1",
@@ -2931,6 +2972,14 @@ def cmd_manifest(args: argparse.Namespace) -> int:
             mf["headline_finding_note"] = impact_info["note"]
     if tier_info["tier"]:
         mf["severity_tier"] = tier_info["tier"]
+    if ps_info["flagged"]:
+        mf["prior_scrutiny"] = {
+            "status": ps_info["status"],
+            "kinds": ps_info["kinds"],
+            "earliest_date": ps_info["earliest_date"],
+            "summary": ps_info["summary"],
+            "sources": ps_info["sources"],
+        }
     if str(proof.get("overall_verdict") or "").strip().upper() == "REPRODUCED_CLEAN":
         rpt_path = bdir / "report.md"
         if rpt_path.is_file():
