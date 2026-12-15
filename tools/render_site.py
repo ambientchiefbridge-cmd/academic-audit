@@ -5585,7 +5585,9 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         },
     )
     for rec in records:
-        render_audit_social_card(docs_dir, rec)
+        card_path = docs_dir / "assets" / "audits" / f"{rec['work_id']}.png"
+        if not card_path.is_file() or rec.get("superseded_by_rebuttal"):
+            render_audit_social_card(docs_dir, rec)
 
     (docs_dir / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\n\nSitemap: {PAGES_BASE_URL}/sitemap.xml\n",

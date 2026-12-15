@@ -5,6 +5,10 @@ on:
     workflows: ["Verify Audit PR"]
     types: [completed]
 
+concurrency:
+  group: auto-merge-main
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pull-requests: write
@@ -48,6 +52,25 @@ jobs:
 
           repo = os.environ["REPO"]
           run_id = os.environ["RUN_ID"]
+
+          def _publish_site_rollups(commit_msg: str, add_paths: list[str]) -> None:
+              subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+              subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+              for attempt in range(1, 4):
+                  subprocess.run(["git", "fetch", "origin", "main"], check=True)
+                  subprocess.run(["git", "reset", "--hard", "origin/main"], check=True)
+                  subprocess.run(["python3", "tools/render_site.py"], check=True)
+                  diff = subprocess.check_output(["git", "status", "--porcelain", *add_paths], text=True).strip()
+                  if not diff:
+                      return
+                  subprocess.run(["git", "add", *add_paths], check=True)
+                  subprocess.run(["git", "commit", "-m", commit_msg], check=True)
+                  push_proc = subprocess.run(["git", "push", "origin", "main"], check=False)
+                  if push_proc.returncode == 0:
+                      subprocess.run(["gh", "api", "-X", "POST", f"repos/{repo}/pages/builds"], check=False)
+                      return
+                  print(f"Push attempt {attempt} conflicted with concurrent main update; retrying...")
+              raise RuntimeError("Failed to push rebuilt site rollups after 3 attempts")
 
           run_json = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/actions/runs/{run_id}"], text=True))
           head_sha = str(run_json.get("head_sha") or "").strip()
@@ -109,16 +132,10 @@ jobs:
                   check=False,
               )
 
-              subprocess.run(["git", "pull", "--ff-only", "origin", "main"], check=True)
-              subprocess.run(["python3", "tools/render_site.py"], check=True)
-              diff = subprocess.check_output(["git", "status", "--porcelain", "CATALOG.md", "docs/"], text=True).strip()
-              if diff:
-                  subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
-                  subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
-                  subprocess.run(["git", "add", "CATALOG.md", "docs/"], check=True)
-                  subprocess.run(["git", "commit", "-m", "Rebuild adaptive priority queue and Pages rollups for queue addition"], check=True)
-                  subprocess.run(["git", "push", "origin", "main"], check=True)
-                  subprocess.run(["gh", "api", "-X", "POST", f"repos/{repo}/pages/builds"], check=False)
+              _publish_site_rollups(
+                  "Rebuild adaptive priority queue and Pages rollups for queue addition",
+                  ["CATALOG.md", "docs/"],
+              )
               sys.exit(0)
 
           audit_ids = set()
@@ -252,13 +269,8 @@ jobs:
                       ["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", f"Editorial notification status for `{wid}`: `{n_status}`" + (f" ({n_detail})" if n_detail else "")],
                       check=False,
                   )
-          subprocess.run(["python3", "tools/render_site.py"], check=True)
-          diff = subprocess.check_output(["git", "status", "--porcelain", "CATALOG.md", "catalog/works.json", "catalog/notifications_log.json", "docs/"], text=True).strip()
-          if diff:
-              subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
-              subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
-              subprocess.run(["git", "add", "CATALOG.md", "catalog/works.json", "catalog/notifications_log.json", "docs/"], check=True)
-              subprocess.run(["git", "commit", "-m", f"Rebuild adaptive priority queue and Pages rollups for {wid}"], check=True)
-              subprocess.run(["git", "push", "origin", "main"], check=True)
-              subprocess.run(["gh", "api", "-X", "POST", f"repos/{repo}/pages/builds"], check=False)
+          _publish_site_rollups(
+              f"Rebuild adaptive priority queue and Pages rollups for {wid}",
+              ["CATALOG.md", "catalog/works.json", "catalog/notifications_log.json", "docs/"],
+          )
           PY

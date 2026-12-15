@@ -1175,7 +1175,7 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
     social_title = f"{verdict_label}: {title}"
     flat_summary = " ".join(summary_lines)
     social_desc = flat_summary if len(flat_summary) <= 240 else flat_summary[:237].rsplit(" ", 1)[0] + "..."
-    social_img_url = f"{PAGES_BASE_URL}/assets/audits/{work_id}.png?v=1"
+    social_img_url = f"{PAGES_BASE_URL}/assets/audits/{work_id}.png?v=2"
     social_img_alt = f"Academic Audit {verdict_label} card for {work_id}: {title}"
 
     canonical_url = f"{PAGES_BASE_URL}/audits/{work_id}/"
