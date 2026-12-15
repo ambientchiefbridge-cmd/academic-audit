@@ -1,0 +1,196 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc12687902",
+  "track": "nutrition-epi",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "Four deterministic checks verified the global male-to-female incidence and mortality ratios and 95% uncertainty intervals, the percentage partition of global cancer DALYs into YLLs and YLDs, and the Level 4 additive decomposition of eye cancer cases in Table 2. All four checks reproduced cleanly, while two Table 1 typesetting errors are noted without counting as statistical findings.",
+  "work_meta": {
+    "title": "The global, regional, and national burden of cancer, 1990–2023, with forecasts to 2050: a systematic analysis for the Global Burden of Disease Study 2023",
+    "doi": "10.1016/s0140-6736(25)01635-6",
+    "pmcid": "PMC12687902",
+    "openalex_id": "W4414590999",
+    "pub_year": 2025,
+    "journal_name": "The Lancet",
+    "journal_issn": "0140-6736",
+    "subfield": "Global Health & Epidemiology",
+    "stratum": "community_added",
+    "cited_by_count": 786,
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Lisa M Force",
+        "orcid": "0000-0003-3014-9204",
+        "position": "first"
+      },
+      {
+        "name": "Jonathan Kocarnik",
+        "orcid": "0000-0001-8084-1608",
+        "position": "middle"
+      },
+      {
+        "name": "Miranda L May",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Kayleigh Bhangdia",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Andrew Crist",
+        "orcid": null,
+        "position": "middle"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "St. Jude Children's Research Hospital",
+        "ror": "02r3e0967"
+      },
+      {
+        "name": "University of Washington",
+        "ror": "00cvxb145"
+      },
+      {
+        "name": "Institute for Health Metrics and Evaluation",
+        "ror": "02684h094"
+      },
+      {
+        "name": "Amity University",
+        "ror": "02n9z0v62"
+      },
+      {
+        "name": "Al-Zaytoonah University of Jordan",
+        "ror": "04a5b0p13"
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2025-09-25",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-ratio-cases-mf",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12687902",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "cancer deaths in males and 4.61 million (4.17-5.00) cancer deaths in females ( appendix 2 tables 2 - 3 ). The male-to-female ratio for cancer cases was 1.07 (1.00-1.14) and for cancer deaths 1.25 (1.14-1.36) ( appendix 2 table 4 ). The cancer types contributing the greatest",
+        "xpath": ".//sec[@id='S16']",
+        "anchored_numbers": ["1.07", "1.00", "1.14"]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.07,
+        "ci_low": 1.00,
+        "ci_high": 1.14,
+        "decimals": 2,
+        "ratio_kind": "RR",
+        "ci_level": 0.95,
+        "asymmetric_method_disclosed": true
+      },
+      "falsification_checks": {
+        "methods_quote": "At each modelling step described above, parameter uncertainty was incorporated by randomly drawing 250 samples from parameter distributions and propagating this uncertainty forward through each subsequent step of the analysis. Final estimates calculated the 2·5th and 97·5th percentile values of the posterior distribution as the 95% UI."
+      },
+      "counterfactual_summary": "The 95% UI is explicitly derived from 250 posterior draws (2.5th to 97.5th percentiles). Even under log-scale symmetry, sqrt(1.00 * 1.14) = 1.0677 lies inside [1.065, 1.075] for printed 1.07."
+    },
+    {
+      "id": "chk-ratio-deaths-mf",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12687902",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "cancer deaths in males and 4.61 million (4.17-5.00) cancer deaths in females ( appendix 2 tables 2 - 3 ). The male-to-female ratio for cancer cases was 1.07 (1.00-1.14) and for cancer deaths 1.25 (1.14-1.36) ( appendix 2 table 4 ). The cancer types contributing the greatest",
+        "xpath": ".//sec[@id='S16']",
+        "anchored_numbers": ["1.25", "1.14", "1.36"]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.25,
+        "ci_low": 1.14,
+        "ci_high": 1.36,
+        "decimals": 2,
+        "ratio_kind": "RR",
+        "ci_level": 0.95,
+        "asymmetric_method_disclosed": true
+      },
+      "falsification_checks": {
+        "methods_quote": "At each modelling step described above, parameter uncertainty was incorporated by randomly drawing 250 samples from parameter distributions and propagating this uncertainty forward through each subsequent step of the analysis. Final estimates calculated the 2·5th and 97·5th percentile values of the posterior distribution as the 95% UI."
+      },
+      "counterfactual_summary": "The 95% UI is explicitly percentile-based from 250 posterior draws. Its log-scale geometric midpoint sqrt(1.14 * 1.36) = 1.2451 also sits within the rounding interval [1.245, 1.255] for 1.25."
+    },
+    {
+      "id": "chk-daly-yll-yld-share",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12687902",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Premature mortality comprised the majority of the 271 million (255-285) global cancer DALYs in 2023 ( table 1 ), with 97.0% (95.9-97.8; 263 million [247-277]) of DALYs due to YLLs and 3.0% (2.2-4.1; 8.27 million [5.95-11.4]) due to YLDs ( appendix",
+        "xpath": ".//sec[@id='S16']",
+        "anchored_numbers": ["97.0", "3.0"]
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 100,
+        "supplement_subgroup_ns": [97, 3],
+        "subgroup_labels": ["YLL share (%)", "YLD share (%)"],
+        "declared_missing_or_excluded": 0,
+        "partition_confirmed": true
+      },
+      "falsification_checks": {
+        "methods_quote": "Finally, DALYs were calculated as the sum of YLDs and YLLs."
+      },
+      "counterfactual_summary": "Global cancer DALYs in 2023 decompose cleanly into 97.0% YLLs (263 million) and 3.0% YLDs (8.27 million), summing to 100.0% (271.27 million vs printed 271 million)."
+    },
+    {
+      "id": "chk-t2-eye-cancer-partition",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12687902",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "86.4 (50.8 to 131.6) 4.3 (3.6 to 5.4) 0.9 (-18.1 to 25.2) 263 (230 to 311) 82.9 (61.9 to 100.1) 3.0 (2.6 to 3.5) -6.4 (-16.8 to 1.9) 9,110 (7,920 to 10,900) 41.7 (23.5 to 57.9) 107.4 (93.1 to 128.5) -16.1 (-26.7 to -7.4) Eye cancer 20.9 (15.4 to 29.4) 34.4 (-8.4 to 102.3) 0.3 (0.2 to 0.4) -19.8 (-42.0 to 15.5) 10.1 (7.22 to 14.2) 8.3 (-46.1 to 88.5) 0.1 (0.1 to 0.2) -34.5 (-65.2 to 13.2) 489 (294 to 810) -12.7 (-65.5 to 102.8) 6.7 (3.7 to 11.7) -33.8 (-73.9",
+        "xpath": ".//table-wrap[@id='T2']",
+        "anchored_numbers": ["20.9"]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12687902",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "to 0.2) -34.5 (-65.2 to 13.2) 489 (294 to 810) -12.7 (-65.5 to 102.8) 6.7 (3.7 to 11.7) -33.8 (-73.9 to 53.9) Retinoblastoma 5.4 (3.02 to 9.58) -2.9 (-65.7 to 184.0) 0.1 (0.0 to 0.1) -9.6 (-68.1 to 164.2) 3.25 (1.28 to 7.1) -31.6 (-80.6",
+          "xpath": ".//table-wrap[@id='T2']",
+          "anchored_numbers": ["5.4"]
+        },
+        {
+          "source_id": "pmc_pmc12687902",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0.0 (0.0 to 0.1) -36.3 (-82.0 to 138.5) 285 (113 to 622) -31.2 (-80.5 to 156.8) 4.4 (1.7 to 9.5) -35.9 (-81.8 to 139.6) Other eye cancers 15.5 (11.5 to 22.6) 55.2 (3.2 to 144.6) 0.2 (0.1 to 0.3) -23.8 (-49.0 to 19.4) 6.81 (5.39 to 8.81) 50.1 (21.5 to 79.6) 0.1 (0.1",
+          "xpath": ".//table-wrap[@id='T2']",
+          "anchored_numbers": ["15.5"]
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 209,
+        "supplement_subgroup_ns": [54, 155],
+        "subgroup_labels": ["Retinoblastoma (x0.1k)", "Other eye cancers (x0.1k)"],
+        "declared_missing_or_excluded": 0,
+        "partition_confirmed": true
+      },
+      "falsification_checks": {
+        "methods_quote": "Italicised cancer types are Level 4 causes."
+      },
+      "counterfactual_summary": "In Table 2 (counts in thousands, scaled by 10 to tenths of a thousand), Eye cancer incident cases (20.9 thousand = 209 units) equal the exact sum of Level 4 causes Retinoblastoma (5.4 thousand = 54) and Other eye cancers (15.5 thousand = 155)."
+    }
+  ]
+}

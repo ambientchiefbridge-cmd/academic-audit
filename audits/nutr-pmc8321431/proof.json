@@ -1,0 +1,373 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc8321431",
+  "track": "nutrition-epi",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Seven deterministic checks were run on tables and Results counts in this nationwide Swedish COVID-19 cardiovascular study. The primary SCCS incidence rate ratios and multivariable matched-cohort odds ratios for COVID-19 reproduce cleanly. Three secondary arithmetic and reporting discrepancies were confirmed: in Table 2, the univariable odds ratio for middle-income birth country (5.76, 95% CI 1.54-21.63) is printed with p=0.094 where the Wald p is 0.0094; in the Results text, 134 men of 254 stroke cases is printed as 43% instead of 53%; and in Table 4, the stroke-free Education counts sum to 424 409 rather than the printed column total 424 406.",
+  "what_still_stands": "The primary SCCS incidence rate ratios for acute myocardial infarction (Table 1) and ischaemic stroke (Table 3) and the primary multivariable matched-cohort odds ratios for COVID-19 exposure (Table 2 OR 3.41, 95% CI 1.58-7.36, p=0.0017; Table 4 OR 3.63, 95% CI 1.69-7.80, p=0.0009) reproduce cleanly across printed counts, log-interval midpoints, and p-values; the confirmed errors affect a secondary univariable covariate p-value in Table 2, the male percentage in the stroke SCCS summary sentence, and a 3-person discrepancy in the No-stroke Education column sum in Table 4.",
+  "work_meta": {
+    "title": "Risk of acute myocardial infarction and ischaemic stroke following COVID-19 in Sweden: a self-controlled case series and matched cohort study",
+    "doi": "10.1016/s0140-6736(21)00896-5",
+    "pmcid": "PMC8321431",
+    "openalex_id": "W3185635616",
+    "pub_year": 2021,
+    "journal_name": "The Lancet",
+    "journal_issn": "0140-6736",
+    "subfield": "Global Health & Epidemiology",
+    "stratum": "community_added",
+    "cited_by_count": 571,
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Ioannis Katsoularis",
+        "orcid": "0009-0009-8239-2442",
+        "position": "first"
+      },
+      {
+        "name": "Osvaldo Fonseca‐Rodríguez",
+        "orcid": "0000-0002-0253-5928",
+        "position": "middle"
+      },
+      {
+        "name": "Paddy Farrington",
+        "orcid": "0000-0002-7148-2612",
+        "position": "middle"
+      },
+      {
+        "name": "Krister Lindmark",
+        "orcid": "0000-0002-5756-7791",
+        "position": "middle"
+      },
+      {
+        "name": "Anne-Marie Connolly-Andersen",
+        "orcid": "0000-0001-9215-4047",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Umeå University",
+        "ror": "05kb8h459"
+      },
+      {
+        "name": "The Open University",
+        "ror": "05mzfcs16"
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2021-07-29",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-t2-middle-income-p-flip",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc8321431",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "ncome country 45 128 (99·99%) 6 (0·01%) 5·76 (1·54-21·63; p=0·094) 1·71 (0·23-12·97; p=0·60) Low-income country 20 870 (100%) 1 (0%) 1·30 (0·13-12·58; p=0·82) 0·98 (0·06-17·32; p=0·99) D",
+        "xpath": ".//table-wrap[@id='tbl2']",
+        "anchored_numbers": [
+          "5·76",
+          "1·54",
+          "21·63",
+          "0·094"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 5.76,
+        "ci_low": 1.54,
+        "ci_high": 21.63,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "asymmetric_method_disclosed": false,
+        "ci_level": 0.95,
+        "reported_p": 0.094,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "alpha": 0.05
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": true,
+        "rounding_precision_and_catchment_verified": true,
+        "table_or_methods_quote": "Unadjusted and adjusted conditional logistic regressions were done, including the wCCI and relevant socioeconomic variables such as income, education level, and country of birth."
+      },
+      "counterfactual_summary": "The printed 95% CI (1.54-21.63) strictly excludes 1.0 and yields an implied Wald z=2.5976 and two-sided p=0.0094, crossing the alpha=0.05 threshold relative to the printed p=0.094 (consistent with a missing zero after the decimal point)."
+    },
+    {
+      "id": "chk-sccs-stroke-sex-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc8321431",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "iod was 79 years (IQR 68-86), with 134 (43%) men and 120 (47%) women. With day 0 excluded from the risk period (analysis 1) the risk ",
+        "xpath": ".//sec[@id='cesec70']",
+        "anchored_numbers": [
+          "134",
+          "43",
+          "120",
+          "47"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            134,
+            120
+          ]
+        ],
+        "reported_row_totals": [
+          254
+        ],
+        "reported_percentages": [
+          {
+            "count": 134,
+            "denominator": 254,
+            "reported_pct": 43,
+            "decimals": 0
+          },
+          {
+            "count": 120,
+            "denominator": 254,
+            "reported_pct": 47,
+            "decimals": 0
+          }
+        ],
+        "stated_subject_n": 254
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "In the SCCS study, there were 254 first ischaemic stroke events during the study period"
+      },
+      "counterfactual_summary": "134 men plus 120 women equal 254 total stroke cases, and 120/254 is 47.24% (47%), whereas 134/254 is 52.76% (53% at 0 decimals), not the printed 43%; 43% + 47% sums to only 90%."
+    },
+    {
+      "id": "chk-t4-education-col-sum",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc8321431",
+        "source_kind": "jats_xml",
+        "verbatim_quote": ") 0 .. .. Education Tertiary 154 519 (99·99%) 17 (0·01%) 1 (ref) 1 (ref) Secondary 173 072 (99·99%) 25 (0·01%) 1·15 (0·58-2·29; p=0·68) 1·95 (0·73-5·23; p=0·19) Primary 76 412 (99·98%) 19 (0·02%) 1·22 (0·58-2·56; p=0·59) 1·63 (0·54-4·92; p=0·39) Data missing 20 406 (4·81%) 1 (1·61%) .. .. Country of birth Sweden 324 554 (99·99%) 45 (0·01%) 1 (ref",
+        "xpath": ".//table-wrap[@id='tbl4']",
+        "anchored_numbers": [
+          "154 519",
+          "173 072",
+          "76 412",
+          "20 406"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            154519,
+            17
+          ],
+          [
+            173072,
+            25
+          ],
+          [
+            76412,
+            19
+          ],
+          [
+            20406,
+            1
+          ]
+        ],
+        "reported_col_totals": [
+          424406,
+          62
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "ble model No (n=424 406) Yes (n=62) OR (95% CI; p value) OR (95% CI; p value) COVID-19 diagnosis No 340 "
+      },
+      "counterfactual_summary": "The four Education rows in the No-stroke column (154 519 + 173 072 + 76 412 + 20 406) sum to 424 409, exceeding the printed column total No (n=424 406) by 3, whereas the other three variables in the same column sum to 424 406."
+    },
+    {
+      "id": "chk-t2-ami-covid-or-multi",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8321431",
+        "source_kind": "jats_xml",
+        "verbatim_quote": ") 24 (0·03%) 4·06 (2·27-7·25; p<0·0001) 3·41 (1·58-7·36; p=0·0017) wCCI Mean 1 (2·02) 3·53 (2·48) 1·22 (1·08-1·38; p=0·0012) 1·41 (1·18-1·68; p=0·0002) Income quintile * 1 82 972 (99·99%",
+        "xpath": ".//table-wrap[@id='tbl2']",
+        "anchored_numbers": [
+          "3·41",
+          "1·58",
+          "7·36",
+          "0·0017"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 3.41,
+        "ci_low": 1.58,
+        "ci_high": 7.36,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "asymmetric_method_disclosed": false,
+        "ci_level": 0.95,
+        "reported_p": 0.0017,
+        "p_operator": "=",
+        "p_decimals": 4,
+        "alpha": 0.05
+      },
+      "falsification_checks": {
+        "methods_quote": "Unadjusted and adjusted conditional logistic regressions were done, including the wCCI and relevant socioeconomic variables such as income, education level, and country of birth."
+      },
+      "counterfactual_summary": "The geometric midpoint of 1.58 and 7.36 is 3.410 (matching printed 3.41), and the implied Wald p is 0.00178 (consistent with printed p=0.0017)."
+    },
+    {
+      "id": "chk-t4-stroke-covid-or-multi",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8321431",
+        "source_kind": "jats_xml",
+        "verbatim_quote": ") 30 (0·04%) 4·52 (2·65-7·70; p<0·0001) 3·63 (1·69-7·80; p=0·0009) wCCI Mean 1·05 (2·06) 4·85 (3·69) 1·41 (1·25-1·59; p<0·0001) 1·46 (1·25-1·71; p<0·0001) Income quintiles * 1 83 121 (99",
+        "xpath": ".//table-wrap[@id='tbl4']",
+        "anchored_numbers": [
+          "3·63",
+          "1·69",
+          "7·80",
+          "0·0009"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 3.63,
+        "ci_low": 1.69,
+        "ci_high": 7.8,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "asymmetric_method_disclosed": false,
+        "ci_level": 0.95,
+        "reported_p": 0.0009,
+        "p_operator": "=",
+        "p_decimals": 4,
+        "alpha": 0.05
+      },
+      "falsification_checks": {
+        "methods_quote": "Unadjusted and adjusted conditional logistic regressions were done, including the wCCI and relevant socioeconomic variables such as income, education level, and country of birth."
+      },
+      "counterfactual_summary": "The geometric midpoint of 1.69 and 7.80 is 3.631 (matching printed 3.63), and the implied Wald p is 0.00095 (consistent with printed p=0.0009)."
+    },
+    {
+      "id": "chk-t1-ami-sccs-irr",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8321431",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "63) <0·0001 Risk period: days 1 to 7 12 2·89 (1·51-5·55) 0·0014 Risk period: days 8 to 14 12 2·53 (1·29-4·94) 0·0067 Risk period: days 15 to 28 12 1·60 (0·84-3·04) 0·16 Acute m",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": [
+          "2·89",
+          "1·51",
+          "5·55",
+          "0·0014"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 2.89,
+        "ci_low": 1.51,
+        "ci_high": 5.55,
+        "decimals": 2,
+        "ratio_kind": "IRR",
+        "asymmetric_method_disclosed": false,
+        "ci_level": 0.95,
+        "reported_p": 0.0014,
+        "p_operator": "=",
+        "p_decimals": 4,
+        "alpha": 0.05
+      },
+      "falsification_checks": {
+        "methods_quote": "We used the SCCS method 8 to calculate the incidence rate ratio (IRR) of acute myocardial infarction and ischaemic stroke in temporal risk periods following COVID-19 onset"
+      },
+      "counterfactual_summary": "The geometric midpoint of 1.51 and 5.55 is 2.895 (consistent with 2.89 within bound rounding), and the implied Wald p is 0.00138 (matching printed p=0.0014)."
+    },
+    {
+      "id": "chk-t2-ami-covid-counts",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8321431",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "R (95% CI; p value) COVID-19 diagnosis No 340 407 (99·99%) 25 (0·01%) 1 (ref) 1 (ref) Yes 83 913 (99·97%) 24 (0·03%) 4·06 (2·27-7·25; p<0·0001) 3·41 (1·58-7·36; p=0·0017) wCCI Mean 1 (2·02) 3·53 (2·48) 1·22 (1·08-1·38; p=0·0012) ",
+        "xpath": ".//table-wrap[@id='tbl2']",
+        "anchored_numbers": [
+          "340 407",
+          "25",
+          "83 913",
+          "24"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            340407,
+            25
+          ],
+          [
+            83913,
+            24
+          ]
+        ],
+        "reported_col_totals": [
+          424320,
+          49
+        ],
+        "reported_row_totals": [
+          340432,
+          83937
+        ],
+        "reported_percentages": [
+          {
+            "count": 340407,
+            "denominator": 340432,
+            "reported_pct": 99.99,
+            "decimals": 2
+          },
+          {
+            "count": 25,
+            "denominator": 340432,
+            "reported_pct": 0.01,
+            "decimals": 2
+          },
+          {
+            "count": 83913,
+            "denominator": 83937,
+            "reported_pct": 99.97,
+            "decimals": 2
+          },
+          {
+            "count": 24,
+            "denominator": 83937,
+            "reported_pct": 0.03,
+            "decimals": 2
+          }
+        ],
+        "stated_subject_n": 424369
+      },
+      "falsification_checks": {
+        "methods_quote": "For the matched cohort study, 83 937 patients with COVID-19 and 340 432 control individuals were included in the analysis."
+      },
+      "counterfactual_summary": "The Table 2 COVID-19 exposure 2x2 counts sum exactly to the printed row totals (340 432 controls and 83 937 COVID-19 cases) and column totals (424 320 without AMI and 49 with AMI), and all four row percentages reproduce at 2 decimals."
+    }
+  ]
+}

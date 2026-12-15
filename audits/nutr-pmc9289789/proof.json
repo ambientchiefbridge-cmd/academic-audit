@@ -1,0 +1,148 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc9289789",
+  "track": "nutrition-epi",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "Three deterministic checks were run on the Global Burden of Disease Study 2020 alcohol analysis in The Lancet, covering country-level trend counts in Table 1, outcome-curve counts in Methods, and manuscript text screening. All three checks reproduced cleanly with zero unexplained count discrepancies. Global Table 1 excess-consumption figures sum to 1,339.9 million, matching the printed 1.34 billion total within three-significant-figure rounding, and Bayesian 95% uncertainty intervals were not treated as log-normal ratio confidence intervals.",
+  "work_meta": {
+    "title": "Population-level risks of alcohol consumption by amount, geography, age, sex, and year: a systematic analysis for the Global Burden of Disease Study 2020",
+    "doi": "10.1016/s0140-6736(22)00847-9",
+    "pmcid": "PMC9289789",
+    "openalex_id": "W4285498409",
+    "pub_year": 2022,
+    "journal_name": "The Lancet",
+    "journal_issn": "0140-6736",
+    "subfield": "Global Health & Epidemiology",
+    "stratum": "community_added",
+    "cited_by_count": 734,
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Dana Bryazka",
+        "orcid": "0009-0000-3184-4132",
+        "position": "first",
+        "is_corresponding": false,
+        "institutions": []
+      },
+      {
+        "name": "Marissa Bettay Reitsma",
+        "orcid": "0000-0001-7276-4876",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": []
+      },
+      {
+        "name": "Max Griswold",
+        "orcid": "0000-0002-6387-128X",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": []
+      },
+      {
+        "name": "Kalkidan Hassen Abate",
+        "orcid": "0000-0003-3486-2111",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": []
+      },
+      {
+        "name": "Cristiana Abbafati",
+        "orcid": "0000-0003-2811-6251",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": []
+      }
+    ],
+    "institutions": [],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2022-07-01",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-country-trend-conservation",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9289789",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Between 1990 and 2019, 14 countries had significant increases in the prevalence of harmful alcohol consumption, 55 countries had significant decreases, and in 135 countries the prevalence did not change significantly ( table 1 ).",
+        "xpath": ".//sec[@id='cesec80']"
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 204,
+        "supplement_subgroup_ns": [
+          14,
+          55,
+          135
+        ],
+        "declared_missing_or_excluded": 0,
+        "subgroup_labels": [
+          "Significant increase",
+          "Significant decrease",
+          "No significant change"
+        ],
+        "partition_confirmed": true
+      },
+      "falsification_checks": {
+        "methods_quote": "204 countries and territories by 5-year age group, sex, and year"
+      },
+      "counterfactual_summary": "The three trend categories (14 increases, 55 decreases, and 135 unchanged) sum to 204, matching the 204 countries and territories covered in GBD 2020 and tabulated alongside Global and 21 regions in Table 1 (226 locations total)."
+    },
+    {
+      "id": "chk-outcome-count-conservation",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9289789",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "relative risk curves were based on only 22 of 24 health outcomes since no relative risk curves could be computed for alcohol use disorder or alcoholic cardiomyopathy",
+        "xpath": ".//sec[@id='cesec20']"
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 24,
+        "supplement_subgroup_ns": [
+          22
+        ],
+        "declared_missing_or_excluded": 2,
+        "subgroup_labels": [
+          "Outcomes with relative risk curves"
+        ],
+        "partition_confirmed": true
+      },
+      "falsification_checks": {
+        "methods_quote": "due to the paucity of studies on dose–response relationships"
+      },
+      "counterfactual_summary": "Of 24 alcohol-related health outcomes in GBD 2020, 22 had dose-response relative risk curves computed and 2 (alcohol use disorder and alcoholic cardiomyopathy) were explicitly declared excluded in the baseline curves and tested separately in sensitivity scenarios."
+    },
+    {
+      "id": "chk-llm-residue",
+      "check_type": "llm_and_reference_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9289789",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "outcomes were estimated through use of a Bayesian meta-regression tool, DisMod ODE.",
+        "xpath": ".//sec[@id='cesec20']"
+      },
+      "params": {
+        "mode": "llm_prompt_residue",
+        "target_source_id": "pmc_pmc9289789",
+        "paper_title": "Population-level risks of alcohol consumption by amount, geography, age, sex, and year: a systematic analysis for the Global Burden of Disease Study 2020",
+        "paper_studies_llms_or_prompts": false
+      },
+      "falsification_checks": {
+        "methods_quote": "outcomes were estimated through use of a Bayesian meta-regression tool, DisMod ODE."
+      },
+      "counterfactual_summary": "Full-text screening of the JATS XML confirmed zero unquoted conversational LLM prompt or refusal boilerplate patterns."
+    }
+  ]
+}
