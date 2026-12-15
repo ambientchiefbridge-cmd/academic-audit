@@ -1,0 +1,290 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc6319251",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "does_not_affect_headline",
+  "plain_summary": "Six deterministic checks were run on TRED-HF (PMC6319251) across Table 1 baseline sex counts, Table 2 hazard ratio bounds, Table 4 subgroup-to-overall mean changes, and ClinicalTrials.gov record NCT02859311. Three Table 4 rows violate subgroup weighted-mean conservation under the stated paired t-test design: SAQ prints 0.1 overall against subgroup means of 1.5 and 0.77 (weighted mean 1.068, reflecting an apparent scale mismatch), heart rate prints 13.2 against 13.618, and exercise time prints -0.6 against -1.144. Table 1, Table 2, and NCT02859311 reproduced cleanly.",
+  "what_still_stands": "The primary trial outcome—that 11 (44%) of 25 patients randomly assigned to phased withdrawal of heart failure therapy relapsed within 6 months versus 0 of 26 assigned to continued treatment (Kaplan-Meier event rate 45.7%, p=0.0001), and 9 (36%) of 25 relapsed during the subsequent crossover withdrawal—remains intact alongside the Table 1 baseline characteristics, Table 2 univariable hazard ratios, and Table 3 LVEF reductions.",
+  "work_meta": {
+    "title": "Withdrawal of pharmacological treatment for heart failure in patients with recovered dilated cardiomyopathy (TRED-HF): an open-label, pilot, randomised trial",
+    "doi": "10.1016/s0140-6736(18)32484-x",
+    "pmcid": "PMC6319251",
+    "openalex_id": "",
+    "pub_year": 2019,
+    "journal_name": "The Lancet",
+    "journal_issn": "0140-6736",
+    "subfield": "Clinical Trials & Interventional Medicine",
+    "stratum": "community_added",
+    "cited_by_count": 0,
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT02859311"
+    ],
+    "authors": [
+      {
+        "name": "Halliday BP",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Wassall R",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Lota AS",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Khalique Z",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Cleland JGF",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Royal Brompton and Harefield NHS Foundation Trust",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "British Heart Foundation",
+      "Wellcome Trust"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2019-01-05",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-t4-saq-weighted-mean",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6319251",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "SAQ, 0-100 49 0·1 (-0·1 to 0·3) 0·3782 20 1·5 (-2·9 to 5·9) 0·5110 29 0·77 (-1·9 to 3·4) 0·5754",
+        "xpath": ".//table-wrap[@id='tbl4']",
+        "anchored_numbers": [
+          "49",
+          "20",
+          "29"
+        ]
+      },
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 20,
+            "mean": 1.5
+          },
+          {
+            "n": 29,
+            "mean": 0.77
+          }
+        ],
+        "total_n": 49,
+        "total_mean": 0.1,
+        "mean_decimals": 1,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": true,
+        "rounding_precision_and_catchment_verified": true,
+        "table_or_methods_quote": "A maximum of 49 patients completed follow-up. Comparisons were made via paired t tests."
+      },
+      "counterfactual_summary": "For SAQ in Table 4, subgroup counts sum exactly to the overall total (20 + 29 = 49). Under paired t-test comparison of raw change, the weighted mean of 1.5 (n=20) and 0.77 (n=29) is 1.068, whereas Overall prints 0.1 (-0.1 to 0.3), a 0.968 gap exceeding the 0.1 rounding ceiling. The subgroup 95% CI widths (8.8 and 5.3) also exceed the overall CI width (0.4) by more than tenfold, matching the 0-185 SAQ scale in Table 1 rather than the 0-100 scale in Table 3."
+    },
+    {
+      "id": "chk-t4-hr-weighted-mean",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6319251",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Heart rate, bpm 49 13·2 (9·3 to 17·1) <0·0001 20 16·4 (9·1 to 23·6) 0·0003 29 11·7 (7·9 to 15·6) <0·0001",
+        "xpath": ".//table-wrap[@id='tbl4']",
+        "anchored_numbers": [
+          "49",
+          "20",
+          "29"
+        ]
+      },
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 20,
+            "mean": 16.4
+          },
+          {
+            "n": 29,
+            "mean": 11.7
+          }
+        ],
+        "total_n": 49,
+        "total_mean": 13.2,
+        "mean_decimals": 1,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": true,
+        "rounding_precision_and_catchment_verified": true,
+        "table_or_methods_quote": "A maximum of 49 patients completed follow-up. Comparisons were made via paired t tests."
+      },
+      "counterfactual_summary": "For Heart rate in Table 4, subgroup counts sum to 49 (20 + 29 = 49). The weighted mean of 16.4 (n=20) and 11.7 (n=29) is 13.618 bpm, compared with the printed Overall estimate of 13.2 bpm, a 0.418 bpm gap exceeding the 0.1 rounding ceiling."
+    },
+    {
+      "id": "chk-t4-extime-weighted-mean",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6319251",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Exercise time (s) 41 † -0·6 (-14·9 to 13·8) 0·9376 17 † -19·7 (-40·9 to 1·5) 0·0873 24 † 12·0 (-4·4 to 28·3) 0·1646",
+        "xpath": ".//table-wrap[@id='tbl4']",
+        "anchored_numbers": [
+          "41",
+          "17",
+          "24"
+        ]
+      },
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 17,
+            "mean": -19.7
+          },
+          {
+            "n": 24,
+            "mean": 12.0
+          }
+        ],
+        "total_n": 41,
+        "total_mean": -0.6,
+        "mean_decimals": 1,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": true,
+        "rounding_precision_and_catchment_verified": true,
+        "table_or_methods_quote": "Eight patients were unable to complete the cardiopulmonary exercise test because of musculoskeletal pain or injury. Comparisons were made via paired t tests."
+      },
+      "counterfactual_summary": "For Exercise time in Table 4, subgroup counts sum to 41 (17 + 24 = 41), with 8 patients missing CPET per footnote. The weighted mean of -19.7 s (n=17) and 12.0 s (n=24) is -1.144 s, compared with the printed Overall value of -0.6 s, a 0.544 s gap exceeding the 0.1 rounding ceiling."
+    },
+    {
+      "id": "chk-t1-sex-by-arm",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6319251",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Men 16 (64%) 18 (69%)",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": [
+          "16",
+          "64",
+          "18",
+          "69"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            16,
+            9
+          ],
+          [
+            18,
+            8
+          ]
+        ],
+        "reported_row_totals": [
+          25,
+          26
+        ],
+        "reported_percentages": [
+          {
+            "count": 16,
+            "denominator": 25,
+            "reported_pct": 64,
+            "decimals": 0
+          },
+          {
+            "count": 18,
+            "denominator": 26,
+            "reported_pct": 69,
+            "decimals": 0
+          }
+        ],
+        "stated_subject_n": 51
+      },
+      "falsification_checks": {
+        "methods_quote": "25 patients were randomly assigned to the treatment withdrawal group and 26 to the continued treatment group."
+      },
+      "counterfactual_summary": "Table 1 sex counts reproduce 16/25 (64%) in the withdrawal group and 18/26 (69%, exact 69.23%) in the continued treatment group, summing to n=51."
+    },
+    {
+      "id": "chk-t2-hr-men",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6319251",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Men 33 11 0·64 (0·26 to 1·53)",
+        "xpath": ".//table-wrap[@id='tbl2']"
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.64,
+        "ci_low": 0.26,
+        "ci_high": 1.53,
+        "decimals": 2,
+        "ratio_kind": "HR",
+        "ci_level": 0.95,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "In a prespecified exploratory analysis, we used Cox proportional hazards models to investigate whether any characteristics predicted occurrence of the primary outcome among those who underwent treatment withdrawal, including those in the crossover phase."
+      },
+      "counterfactual_summary": "The geometric midpoint of the printed 95% CI (0.26 to 1.53) is 0.631, within rounding tolerance of the printed hazard ratio 0.64 (asymmetry z = 0.033)."
+    },
+    {
+      "id": "chk-registry-nct02859311",
+      "check_type": "registry_diff",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6319251",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "The trial is registered on ClinicalTrials.gov , number NCT02859311 , and the trial protocol is included in the appendix",
+        "xpath": ".//sec[@id='cesec20']"
+      },
+      "params": {
+        "nct_source_id": "ctgov_nct02859311",
+        "paper_claims": {
+          "published_primary_outcomes": [
+            "relapse of dilated cardiomyopathy within 6 months defined by reduction in LVEF, increase in LVEDV, rise in NT-pro-BNP, or clinical evidence of heart failure"
+          ],
+          "analyzed_n": 51,
+          "disclosed_in_paper": true
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The primary endpoint was a relapse of dilated cardiomyopathy within 6 months"
+      },
+      "counterfactual_summary": "NCT02859311 was submitted on 2016-04-14, 7 days before the paper's 2016-04-21 enrollment start (listed in CT.gov as 2016-04, retrospective_days=13), with planned enrollment 50 vs 51 enrolled and matching 6-month heart failure relapse primary outcome."
+    }
+  ]
+}

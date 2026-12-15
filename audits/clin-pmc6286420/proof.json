@@ -1,0 +1,228 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc6286420",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Confirmed defects affect Table 4 unadjusted alcohol OR bounds, the 36-month intervention header count (2281 vs 2810), and one Table 1 control percentage; primary outcomes stand.",
+  "plain_summary": "Three arithmetic errors are confirmed in the INCLUSIVE trial tables: Table 4 prints unadjusted alcohol odds ratio 0.75 (95% CI 0.58 to 0.79; p=0.0290) whose geometric midpoint is 0.677, Tables 2-4 print 2281 intervention students despite up to 2810 intervention responses in Table 4 and 5960 total respondents in the Abstract, and Table 1 prints 566 (11.2%) where 566/3301 is 17.1%. Primary outcomes and adjusted Table 4 odds ratios reproduce cleanly.",
+  "what_still_stands": "Both co-primary outcomes at 36 months (GBS bullying score adjusted difference -0.03, 95% CI -0.06 to -0.001, p=0.0441; ESYTC aggression score -0.13, 95% CI -0.43 to 0.18, p=0.4199), the adjusted odds ratio for having ever drunk alcohol (0.72, 95% CI 0.56 to 0.92; p=0.0094), all other Table 4 adjusted odds ratios, and school-level baseline balance across the 40 randomised schools stand intact.",
+  "work_meta": {
+    "title": "Effects of the Learning Together intervention on bullying and aggression in English secondary schools (INCLUSIVE): a cluster randomised controlled trial",
+    "doi": "10.1016/s0140-6736(18)31782-3",
+    "pmcid": "PMC6286420",
+    "openalex_id": "",
+    "pub_year": 2018,
+    "journal_name": "The Lancet",
+    "journal_issn": "0140-6736",
+    "subfield": "Clinical Trials & Interventional Medicine",
+    "stratum": "community_added",
+    "cited_by_count": 0,
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      { "name": "Bonell C", "orcid": null, "position": "first" },
+      { "name": "Allen E", "orcid": null, "position": "middle" },
+      { "name": "Warren E", "orcid": null, "position": "middle" },
+      { "name": "McGowan J", "orcid": null, "position": "middle" },
+      { "name": "Bevilacqua L", "orcid": null, "position": "middle" },
+      { "name": "Jamal F", "orcid": null, "position": "middle" },
+      { "name": "Legood R", "orcid": null, "position": "middle" },
+      { "name": "Wiggins M", "orcid": null, "position": "middle" },
+      { "name": "Opondo C", "orcid": null, "position": "middle" },
+      { "name": "Mathiot A", "orcid": null, "position": "middle" },
+      { "name": "Sturgess J", "orcid": null, "position": "middle" },
+      { "name": "Fletcher A", "orcid": null, "position": "middle" },
+      { "name": "Sadique Z", "orcid": null, "position": "middle" },
+      { "name": "Elbourne D", "orcid": null, "position": "middle" },
+      { "name": "Christie D", "orcid": null, "position": "middle" },
+      { "name": "Bond L", "orcid": null, "position": "middle" },
+      { "name": "Scott S", "orcid": null, "position": "middle" },
+      { "name": "Viner RM", "orcid": null, "position": "last" }
+    ],
+    "institutions": [],
+    "funders": [
+      "National Institute for Health Research",
+      "Educational Endowment Foundation"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2018-12-08",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-t4-alcohol-unadj-or-ci",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6286420",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Ever drunk alcohol? No 1677 (56·43%) 1735 (62·43%) 1·00 0·0290 1·00 0·0094 .. 0·0082 Yes 1295 (43·57%) 1044 (37·57%) 0·75 (0·58 to 0·79) .. 0·72 (0·56 to 0·92) .. -0·03 (-0·06 to -0·01) ..",
+        "xpath": ".//table-wrap[@id='tbl4']"
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.75,
+        "ci_low": 0.58,
+        "ci_high": 0.79,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "ci_level": 0.95,
+        "reported_p": 0.029,
+        "p_operator": "=",
+        "p_decimals": 4,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": true,
+        "rounding_precision_and_catchment_verified": true,
+        "table_or_methods_quote": "For binary and ordinal outcomes, we calculated unadjusted and adjusted odds ratios."
+      },
+      "counterfactual_summary": "The geometric midpoint of 0.58 and 0.79 is 0.677 (asymmetry z = 1.3008), incompatible with the printed OR 0.75 and with p = 0.0290 (implied Wald p = 0.000263). Solving 0.75^2 / 0.58 gives 0.970, and 0.75 (0.58 to 0.97) yields implied Wald p = 0.0283, consistent with a digit-transposition typo from 0.97 to 0.79."
+    },
+    {
+      "id": "chk-t4-header-n-2281-vs-2810",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6286420",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Control group (3087 students) * Intervention group (2281 students) *",
+        "xpath": ".//table-wrap[@id='tbl4']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6286420",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Contact with police in past 12 months No 2626 (86·52%) 2485 (88·43%) 1·00 0·0403 1·00 0·0269 .. 0·0222 Yes 409 (13·48%) 325 (11·57%) 0·75 (0·57 to 0·99) .. 0·74 (0·56 to 0·97)",
+          "xpath": ".//table-wrap[@id='tbl4']"
+        }
+      ],
+      "params": {
+        "table": [
+          [2626, 409],
+          [2485, 325]
+        ],
+        "reported_row_totals": [3087, 2281],
+        "stated_subject_n": 5368
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "* Shows the number of students who responded at this survey; actual number of responses to each question varies, but item non-response is similar across arms."
+      },
+      "counterfactual_summary": "The Table 4 column header reports 2281 intervention respondents (3087 + 2281 = 5368), yet 2485 + 325 = 2810 intervention students answered the police-contact item (plus 2754, 2779, 2753, and 2799 on four other Table 4 items), and the Abstract reports 5960 total 36-month respondents (5960 - 3087 = 2873)."
+    },
+    {
+      "id": "chk-t1-parent-work-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6286420",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "At least one parent in work No 298 (8·7%) 233 (7·2%) Yes 2437 (74·0%) 2381 (73·4%) Don't know 566 (11·2%) 632 (19·5%)",
+        "xpath": ".//table-wrap[@id='tbl1']"
+      },
+      "params": {
+        "table": [
+          [298, 2437, 566],
+          [233, 2381, 632]
+        ],
+        "reported_percentages": [
+          { "count": 298, "denominator": 3301, "reported_pct": 8.7, "decimals": 1 },
+          { "count": 2437, "denominator": 3301, "reported_pct": 74.0, "decimals": 1 },
+          { "count": 566, "denominator": 3301, "reported_pct": 11.2, "decimals": 1 }
+        ],
+        "stated_subject_n": 6667
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "† The number of students who responded at this survey; actual number of responses to each question varies, but item non-response was similar in each group."
+      },
+      "counterfactual_summary": "In the Table 1 control column (n=3347), the three parent-work counts sum to 3301 (298 + 2437 + 566), giving 9.0%, 73.8%, and 17.1% (or 16.9% of 3347), whereas the printed percentages (8.7%, 74.0%, 11.2%) sum to 93.9% and 566/0.112 = 5054 exceeds the control arm size."
+    },
+    {
+      "id": "chk-t4-smoked-adj-or-clean",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6286420",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Ever smoked regularly No 2293 (77·70%) 2318 (84·17%) 1·00 0·0011 1·00 0·0009 .. 0·0006 Yes 658 (22·30%) 436 (15·83%) 0·59 (0·43 to 0·81) .. 0·58 (0·43 to 0·80) .. -0·03 (-0·05 to -0·01) ..",
+        "xpath": ".//table-wrap[@id='tbl4']"
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.58,
+        "ci_low": 0.43,
+        "ci_high": 0.80,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "ci_level": 0.95,
+        "reported_p": 0.0009,
+        "p_operator": "=",
+        "p_decimals": 4,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "For binary and ordinal outcomes, we calculated unadjusted and adjusted odds ratios."
+      },
+      "counterfactual_summary": "The geometric midpoint of 0.43 and 0.80 is 0.587 (asymmetry z = 0.0705), within rounding tolerance of adjusted OR 0.58 and consistent with p = 0.0009."
+    },
+    {
+      "id": "chk-t4-alcohol-adj-or-clean",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6286420",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Ever drunk alcohol? No 1677 (56·43%) 1735 (62·43%) 1·00 0·0290 1·00 0·0094 .. 0·0082 Yes 1295 (43·57%) 1044 (37·57%) 0·75 (0·58 to 0·79) .. 0·72 (0·56 to 0·92) .. -0·03 (-0·06 to -0·01) ..",
+        "xpath": ".//table-wrap[@id='tbl4']"
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.72,
+        "ci_low": 0.56,
+        "ci_high": 0.92,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "ci_level": 0.95,
+        "reported_p": 0.0094,
+        "p_operator": "=",
+        "p_decimals": 4,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "For binary and ordinal outcomes, we calculated unadjusted and adjusted odds ratios."
+      },
+      "counterfactual_summary": "The adjusted alcohol OR 0.72 (95% CI 0.56 to 0.92) has geometric midpoint 0.718 (asymmetry z = 0.0244) and implied Wald p = 0.0095, matching the printed p = 0.0094."
+    },
+    {
+      "id": "chk-t1-school-baseline-carlisle",
+      "check_type": "baseline_carlisle",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6286420",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Mean value added score 1003 (24·8) 1004 (20·4) Mean proportion of students on free school mean (%) 36 (18·0) 35 (22·0) Mean school size 1122 (322·7) 1046 (323·3) Mean IDACI score 0·26 (0·2) 0·24 (0·2)",
+        "xpath": ".//table-wrap[@id='tbl1']"
+      },
+      "params": {
+        "variables": [
+          { "name": "Value_added", "n1": 20, "mean1": 1003, "sd1": 24.8, "n2": 20, "mean2": 1004, "sd2": 20.4 },
+          { "name": "Free_school_meals", "n1": 20, "mean1": 36, "sd1": 18.0, "n2": 20, "mean2": 35, "sd2": 22.0 },
+          { "name": "School_size", "n1": 20, "mean1": 1122, "sd1": 322.7, "n2": 20, "mean2": 1046, "sd2": 323.3 },
+          { "name": "IDACI", "n1": 20, "mean1": 0.26, "sd1": 0.2, "n2": 20, "mean2": 0.24, "sd2": 0.2 }
+        ],
+        "max_corr": 0.5
+      },
+      "falsification_checks": {
+        "methods_quote": "We randomly allocated schools (1:1) to the intervention group (Learning Together) or the control group (standard practice) immediately after baseline surveys."
+      },
+      "counterfactual_summary": "Across the four school-level continuous baseline measures (20 schools per arm), the correlation-adjusted Carlisle-Stouffer Z is -0.9227 (two-sided p = 0.3562), consistent with normal cluster randomisation."
+    }
+  ]
+}

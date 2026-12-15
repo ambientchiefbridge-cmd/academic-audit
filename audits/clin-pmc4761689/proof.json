@@ -1,0 +1,177 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc4761689",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Two deterministic arithmetic errors were confirmed in the ASCEND paper. In Results, the unadjusted odds ratio for 4-week screening participation under general practice endorsement is printed as 1.06 (95% CI 0.99-1.04), placing the point estimate outside its own confidence interval. In Tables 1 and 2, the Trial 1 control header prints n=78 791 whereas the five non-missing deprivation quintile counts sum to 78 971, a digit transposition corroborated by the printed 16.0% most-deprived share (12 660/78 971 = 16.03% vs 12 660/78 791 = 16.07%).",
+  "what_still_stands": "The four cluster-randomised trials' primary adjusted analyses are unaffected: gist and narrative leaflets in Trials 1 and 2 did not alter uptake or socioeconomic gradient, general practice endorsement in Trial 3 increased overall uptake (adjusted OR 1.07, 95% CI 1.04-1.10, p<0.0001), and the enhanced reminder letter in Trial 4 increased overall uptake (1.07, 1.03-1.11, p=0.001) and reduced the socioeconomic gradient (interaction p=0.005).",
+  "work_meta": {
+    "title": "Effects of evidence-based strategies to reduce the socioeconomic gradient of uptake in the English NHS Bowel Cancer Screening Programme (ASCEND): four cluster-randomised controlled trials",
+    "doi": "10.1016/s0140-6736(15)01154-x",
+    "pmcid": "PMC4761689",
+    "openalex_id": "",
+    "pub_year": 2016,
+    "journal_name": "The Lancet",
+    "journal_issn": "0140-6736",
+    "subfield": "Clinical Trials & Interventional Medicine",
+    "stratum": "community_added",
+    "cited_by_count": 0,
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {"name": "Wardle J", "orcid": null, "position": "first"},
+      {"name": "von Wagner C", "orcid": null, "position": "middle"},
+      {"name": "Kralj-Hans I", "orcid": null, "position": "middle"},
+      {"name": "Halloran SP", "orcid": null, "position": "middle"},
+      {"name": "Smith SG", "orcid": null, "position": "middle"},
+      {"name": "McGregor LM", "orcid": null, "position": "middle"},
+      {"name": "Vart G", "orcid": null, "position": "middle"},
+      {"name": "Howe R", "orcid": null, "position": "middle"},
+      {"name": "Snowball J", "orcid": null, "position": "middle"},
+      {"name": "Handley G", "orcid": null, "position": "middle"},
+      {"name": "Logan RF", "orcid": null, "position": "middle"},
+      {"name": "Rainbow S", "orcid": null, "position": "middle"},
+      {"name": "Smith S", "orcid": null, "position": "middle"},
+      {"name": "Thomas MC", "orcid": null, "position": "middle"},
+      {"name": "Counsell N", "orcid": null, "position": "middle"},
+      {"name": "Morris S", "orcid": null, "position": "middle"},
+      {"name": "Duffy SW", "orcid": null, "position": "middle"},
+      {"name": "Hackshaw A", "orcid": null, "position": "middle"},
+      {"name": "Moss S", "orcid": null, "position": "middle"},
+      {"name": "Atkin W", "orcid": null, "position": "middle"},
+      {"name": "Raine R", "orcid": null, "position": "last"}
+    ],
+    "institutions": [],
+    "funders": [
+      "National Institute for Health Research"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2016-02-20",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-or-4wk-outside-ci",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc4761689",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "associated with general practice endorsement (before the reminder could have been received) was 1·06 (95% CI 0·99-1·04), which was higher than that for overall uptake (1·03, 0·95-1·11; appendix ). Similarly, the",
+        "xpath": ".//sec[@id='cesec120']",
+        "anchored_numbers": ["1", "06", "95", "0", "99", "04"]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.06,
+        "ci_low": 0.99,
+        "ci_high": 1.04,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "ci_level": 0.95,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": true,
+        "rounding_precision_and_catchment_verified": true,
+        "table_or_methods_quote": "Odds ratios (ORs), p values, and 95% CIs were calculated with conservative variance estimation to allow for the potential clustering effects, and were controlled for hub, age, sex, and screening round."
+      },
+      "counterfactual_summary": "The printed unadjusted OR of 1.06 lies strictly above the printed upper 95% CI bound of 1.04 even with +/-0.005 rounding tolerance (1.055 > 1.045), and the log-scale midpoint of [0.99, 1.04] is 1.015 (asymmetry z = 3.4754). If 1.04 were a typographic error for 1.14, the geometric midpoint sqrt(0.99 * 1.14) = 1.062 would round to 1.06; conversely, if 1.06 were 1.01, it would be lower than the 1.03 overall estimate it is compared against."
+    },
+    {
+      "id": "chk-t1-trial1-imd-header",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc4761689",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "385 (17·5%) 22 450 (17·1%) 23 007 (17·2%) 14 679 (18·8%) 16 853 (18·6%) 5 (most deprived) 12 374 (14·7%) 12 660 (16·0%) 11 722 (16·0%) 12 127 (15·9%) 19 174 (14·6%) 19 540 (14·6%) 14 441 (18·5%)",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": ["12", "374", "14", "7", "12", "660", "16", "0"]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc4761689",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "population Trial 1 Trial 2 Trial 3 Trial 4 Standard information and gist leaflet (n=84 283) Standard information (n=78 791) Standard information and narrative leaflet (n=73 450) Standard information (n=76 421) GP endorsed",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": ["78", "791"]
+        }
+      ],
+      "params": {
+        "table": [
+          [19055, 19787, 18320, 14747, 12374],
+          [18554, 18295, 15993, 13469, 12660]
+        ],
+        "reported_row_totals": [84283, 78791],
+        "reported_percentages": [
+          {"count": 12374, "denominator": 84283, "reported_pct": 14.7, "decimals": 1},
+          {"count": 12660, "denominator": 78791, "reported_pct": 16.0, "decimals": 1, "check_any_integer_denominator": true}
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Score missing 138 133 272 274 547 562 328 411"
+      },
+      "counterfactual_summary": "The five non-missing IMD quintile counts in Trial 1 Control (18 554 + 18 295 + 15 993 + 13 469 + 12 660) sum to 78 971, contradicting the printed header n=78 791 in Tables 1 and 2 by 180. Adding 133 missing IMD scores to 78 971 gives 79 104, which equals the Sex, Screening episode, and Hub sums (and 84 421 + 79 104 = 163 525 reported in the Abstract). Furthermore, 12 660 / 78 791 = 16.068% (rounds to 16.1%), whereas 12 660 / 78 971 = 16.031% (rounds to the printed 16.0%), confirming a digit transposition from 78 971 to 78 791."
+    },
+    {
+      "id": "chk-t3-trial4-overall",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc4761689",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "letter) Overall uptake 1·03 (0·99-1·06) p=0·15 1·00 (0·96-1·03) p=0·80 1·07 (1·04-1·10) p<0·0001 1·07 (1·03-1·11) p=0·001 1 (least deprived) 1·06 (1·01-1·11) 0·98 (0·93-1·04) 1·04 (0·99-1·08) 1·00 (0·94-1·06) 2 1·02",
+        "xpath": ".//table-wrap[@id='tbl3']",
+        "anchored_numbers": ["1", "07", "03", "11", "0", "001"]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.07,
+        "ci_low": 1.03,
+        "ci_high": 1.11,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "ci_level": 0.95,
+        "reported_p": 0.001,
+        "p_decimals": 3,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "The primary outcome was analysed by logistic regression. Odds ratios (ORs), p values, and 95% CIs were calculated with conservative variance estimation to allow for the potential clustering effects"
+      },
+      "counterfactual_summary": "Trial 4 overall adjusted OR 1.07 (95% CI 1.03-1.11) has a log-scale midpoint of 1.069 (asymmetry z = 0.0366) and an implied Wald p of 0.00039, consistent with the printed estimate and p=0.001."
+    },
+    {
+      "id": "chk-t3-trial2-q5",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc4761689",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(0·94-1·06) 1·09 (1·04-1·15) 1·09 (1·02-1·17) 5 (most deprived) 1·04 (0·96-1·12) p interaction =0·68 0·92 (0·86-0·98) p interaction =0·11 1·07 (1·01-1·13) p interaction =0·49 1·11 (1·04-1·20) p interaction =0·005",
+        "xpath": ".//table-wrap[@id='tbl3']",
+        "anchored_numbers": ["0", "92", "86", "98"]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.92,
+        "ci_low": 0.86,
+        "ci_high": 0.98,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "ci_level": 0.95,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "The primary outcome was analysed by logistic regression. Odds ratios (ORs), p values, and 95% CIs were calculated with conservative variance estimation to allow for the potential clustering effects"
+      },
+      "counterfactual_summary": "Trial 2 most-deprived quintile adjusted OR 0.92 (95% CI 0.86-0.98) has a log-scale midpoint of 0.918 (asymmetry z = 0.064), reproducing cleanly within rounding."
+    }
+  ]
+}

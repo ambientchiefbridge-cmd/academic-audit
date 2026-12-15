@@ -1,0 +1,188 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc4956910",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Three deterministic inconsistencies were confirmed in the HubBLe trial. In Table 1, the HAL group's count of no previous treatment (124 of 161) is printed as 70% instead of 77%. In Table 2, self-reported recurrence is printed as 37/130 (29%) and 34/124 (29%), whereas 37/130 is 28.46% (28%) and 34/124 is 27.42% (27%). In Results, the 1-year Vaizey incontinence score difference is printed as 0.5 (95% CI -0.7 to -1.8), placing the point estimate outside its own inverted interval.",
+  "what_still_stands": "The primary outcome comparing 12-month recurrence after rubber band ligation versus haemorrhoidal artery ligation (87/176 [49%] vs 48/161 [30%]; adjusted OR 2.23, 95% CI 1.42-3.51, p=0.0005), the short-term postoperative pain differences at days 1 and 7, and the economic finding that HAL costs £1027 more per patient (SE £124, 95% CI 782-1272) and is not cost-effective remain intact.",
+  "work_meta": {
+    "title": "Haemorrhoidal artery ligation versus rubber band ligation for the management of symptomatic second-degree and third-degree haemorrhoids (HubBLe): a multicentre, open-label, randomised controlled trial",
+    "doi": "10.1016/s0140-6736(16)30584-0",
+    "pmcid": "PMC4956910",
+    "openalex_id": "",
+    "pub_year": 2016,
+    "journal_name": "The Lancet",
+    "journal_issn": "0140-6736",
+    "subfield": "Clinical Trials & Interventional Medicine",
+    "stratum": "community_added",
+    "cited_by_count": 0,
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {"name": "Brown SR", "orcid": null, "position": "first"},
+      {"name": "Tiernan JP", "orcid": null, "position": "middle"},
+      {"name": "Watson AJM", "orcid": null, "position": "middle"},
+      {"name": "Biggs K", "orcid": null, "position": "middle"},
+      {"name": "Shephard N", "orcid": null, "position": "middle"},
+      {"name": "Wailoo AJ", "orcid": null, "position": "middle"},
+      {"name": "Bradburn M", "orcid": null, "position": "middle"},
+      {"name": "Alshreef A", "orcid": null, "position": "middle"},
+      {"name": "Hind D", "orcid": null, "position": "middle"},
+      {"name": "HubBLe Study team", "orcid": null, "position": "last"}
+    ],
+    "institutions": [],
+    "funders": [
+      "National Institute for Health Research Health Technology Assessment programme"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2016-07-23",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-t1-prev-tx-hal",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc4956910",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(65%) 92 (57%) III (%) 60 (34%) 68 (42%) Missing 1 (0·6%) 1 (0·6%) Previous treatment No (%) 124 (70%) 124 (70%) Yes (%) 52 (30%) 36 (22%) Missing 0 1 (0·6%) Procedure information Number of patients",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": ["124", "70", "52", "30", "36", "22"]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc4956910",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1 Baseline demographic data by randomised group RBL (n=176) HAL (n=161) Sex Male 99 (56%) 85 (53%) Female 77 (44%) 76 (47%) Age, years Mean (SD) 49·0 (12·9) 48·5",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": ["176", "161"]
+        }
+      ],
+      "params": {
+        "table": [
+          [124, 52, 0],
+          [124, 36, 1]
+        ],
+        "reported_row_totals": [176, 161],
+        "reported_percentages": [
+          {"count": 124, "denominator": 176, "reported_pct": 70, "decimals": 0},
+          {"count": 124, "denominator": 161, "reported_pct": 70, "decimals": 0}
+        ],
+        "stated_subject_n": 337
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Data are n (%) or median (IQR). RBL=rubber band ligation. HAL=haemorrhoidal artery ligation."
+      },
+      "counterfactual_summary": "In the RBL arm (n=176), 124/176 = 70.45% (rounds to 70%). In the HAL arm (n=161, with 124 + 36 + 1 = 161), 124/161 = 77.02% (rounds to 77%), yet Table 1 prints 124 (70%) in the HAL column, duplicating the 70% figure from RBL despite a smaller arm denominator (36/161 = 22.36% = 22% and 1/161 = 0.6% are computed using 161)."
+    },
+    {
+      "id": "chk-t2-self-reported-rec",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc4956910",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "HAL (n=161) Recurrence 87 (49%) 48 (30%) Criteria for recurrence * Self-reported recurrence 37/130 (29% † ) 34/124 (29% † ) Subsequent procedure for haemorrhoids 57 (32%) 23 (14%) RBL 31 (18%) 14",
+        "xpath": ".//table-wrap[@id='tbl2']",
+        "anchored_numbers": ["37", "130", "29", "34", "124"]
+      },
+      "params": {
+        "table": [
+          [37, 93],
+          [34, 90]
+        ],
+        "reported_row_totals": [130, 124],
+        "reported_percentages": [
+          {"count": 37, "denominator": 130, "reported_pct": 29, "decimals": 0},
+          {"count": 34, "denominator": 124, "reported_pct": 29, "decimals": 0}
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Denominator is the number of patients returning the questionnaire (or form)."
+      },
+      "counterfactual_summary": "Table 2 prints self-reported recurrence as 37/130 (29%) for RBL and 34/124 (29%) for HAL, with footnote dagger defining the denominator as patients returning the questionnaire. Exact proportions are 37/130 = 28.46% (rounds to 28%) and 34/124 = 27.42% (rounds to 27%). Achieving 29% would require denominators of 126-129 for 37 and 116-119 for 34."
+    },
+    {
+      "id": "chk-vaizey-1y-ci",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REGRESSION_CI_STAT_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc4956910",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(95% CI -1·3 to 1·0; p=0·86). The improvement was maintained at 1 year, with a difference of 0·5 (95% CI -0·7 to -1·8; p=0·38). Patients rated their current pain due to haemorrhoids at baseline and at four timepoints",
+        "xpath": ".//sec[@id='cesec90']",
+        "anchored_numbers": ["0", "5", "95", "7", "1", "8", "38"]
+      },
+      "params": {
+        "beta": 0.5,
+        "ci_low": -0.7,
+        "ci_high": -1.8,
+        "reported_p": 0.38
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "methods_quote": "All confidence intervals were two-sided 95% intervals comparing HAL to RBL and all statistical hypotheses were two-sided tests."
+      },
+      "counterfactual_summary": "The printed Vaizey faecal incontinence score difference at 1 year is 0.5 (95% CI -0.7 to -1.8). The upper bound (-1.8) is less than the lower bound (-0.7), and the positive point estimate 0.5 lies strictly outside [-1.8, -0.7]. Replacing -1.8 with +1.8 gives midpoint (-0.7 + 1.8)/2 = 0.55, matching 0.5."
+    },
+    {
+      "id": "chk-primary-rec-or",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc4956910",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(49%) in the RBL group compared with 48 (30%) in the HAL group (adjusted odds ratio [aOR] 2·23, 95% CI 1·42-3·51, ICC=0·000; p=0·0005). The breakdown of recurrences, overall and by criteria is presented",
+        "xpath": ".//sec[@id='cesec90']",
+        "anchored_numbers": ["2", "23", "95", "1", "42", "3", "51", "0", "0005"]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 2.23,
+        "ci_low": 1.42,
+        "ci_high": 3.51,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "ci_level": 0.95,
+        "reported_p": 0.0005,
+        "p_decimals": 4,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "We did the analysis of recurrence using a random intercept logistic regression model in which covariates were treatment allocation, sex, age at surgery, and history of previous intervention as fixed effects"
+      },
+      "counterfactual_summary": "Primary 12-month recurrence adjusted OR 2.23 (95% CI 1.42-3.51) has a log-scale midpoint of 2.233 (asymmetry z = 0.0049) and implied Wald p = 0.00049, matching printed p = 0.0005."
+    },
+    {
+      "id": "chk-t4-cost-diff",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc4956910",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "and QALYs for HAL versus RBL RBL HAL Mean difference (SE) 95% CI p value Costs (£) 723 1750 1027 (124) 782-1272 <0·0001 QALYs 0·919 0·924 0·01 (0·01) -0·02-0·04 0·4890 RBL=rubber band ligation.",
+        "xpath": ".//table-wrap[@id='tbl4']",
+        "anchored_numbers": ["1027", "124", "782", "1272"]
+      },
+      "params": {
+        "beta": 1027,
+        "se": 124,
+        "ci_low": 782,
+        "ci_high": 1272,
+        "df_resid": 335,
+        "ci_tol": 5.0
+      },
+      "falsification_checks": {
+        "methods_quote": "We did a cost-utility analysis in terms of incremental cost per quality-adjusted life-years (QALYs) gained."
+      },
+      "counterfactual_summary": "Table 4 mean cost difference £1027 (SE £124) implies a 95% t-interval of [783.1, 1270.9], consistent with the printed 782-1272."
+    }
+  ]
+}

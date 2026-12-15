@@ -1,0 +1,201 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc6182127",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The error is confined to a Results narrative count (33 vs 23 aged 6-12 years) and an Abstract p-value typo; Table 1 counts, primary efficacy outcomes, and NCT02523131 registration reproduce cleanly.",
+  "plain_summary": "The Results text reports age subgroups summing to 96 (44 aged >=22, 19 aged 13-21, and 33 aged 6-12 years) against 86 randomised patients, contradicting Table 1 (23 aged 6-12 years). Additionally, the Abstract prints p=0.0013 for time below 3.9 mmol/L while Table 2 and Results print p=0.0130. Table 1 counts, baseline balance, and NCT02523131 registration reproduce cleanly.",
+  "what_still_stands": "All Table 1 baseline counts and percentages (46 closed-loop, 40 control; 23 aged 6-12 years, 19 aged 13-21 years, 44 aged >=22 years; total 86), baseline randomization balance across continuous measures, prospective NCT02523131 registration matching the primary target-range endpoint, and all Table 2 efficacy estimates (primary time-in-range 65% vs 54%, difference 10.8 percentage points, 95% CI 8.2 to 13.5, p<0.0001) stand intact.",
+  "work_meta": {
+    "title": "Closed-loop insulin delivery in suboptimally controlled type 1 diabetes: a multicentre, 12-week randomised trial",
+    "doi": "10.1016/s0140-6736(18)31947-0",
+    "pmcid": "PMC6182127",
+    "openalex_id": "",
+    "pub_year": 2018,
+    "journal_name": "The Lancet",
+    "journal_issn": "0140-6736",
+    "subfield": "Clinical Trials & Interventional Medicine",
+    "stratum": "community_added",
+    "cited_by_count": 0,
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT02523131"
+    ],
+    "authors": [
+      { "name": "Tauschmann M", "orcid": null, "position": "first" },
+      { "name": "Thabit H", "orcid": null, "position": "middle" },
+      { "name": "Bally L", "orcid": null, "position": "middle" },
+      { "name": "Allen JM", "orcid": null, "position": "middle" },
+      { "name": "Hartnell S", "orcid": null, "position": "middle" },
+      { "name": "Wilinska ME", "orcid": null, "position": "middle" },
+      { "name": "Ruan Y", "orcid": null, "position": "middle" },
+      { "name": "Sibayan J", "orcid": null, "position": "middle" },
+      { "name": "Kollman C", "orcid": null, "position": "middle" },
+      { "name": "Cheng P", "orcid": null, "position": "middle" },
+      { "name": "Beck RW", "orcid": null, "position": "middle" },
+      { "name": "Acerini CL", "orcid": null, "position": "middle" },
+      { "name": "Evans ML", "orcid": null, "position": "middle" },
+      { "name": "Dunger DB", "orcid": null, "position": "middle" },
+      { "name": "Elleri D", "orcid": null, "position": "middle" },
+      { "name": "Campbell F", "orcid": null, "position": "middle" },
+      { "name": "Bergenstal RM", "orcid": null, "position": "middle" },
+      { "name": "Criego A", "orcid": null, "position": "middle" },
+      { "name": "Shah VN", "orcid": null, "position": "middle" },
+      { "name": "Leelarathna L", "orcid": null, "position": "middle" },
+      { "name": "Hovorka R", "orcid": null, "position": "middle" },
+      { "name": "APCam11 Consortium", "orcid": null, "position": "last" }
+    ],
+    "institutions": [],
+    "funders": [
+      "JDRF",
+      "NIHR",
+      "Wellcome Trust"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2018-10-13",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-results-age-sum-mismatch",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6182127",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "46 participants were assigned to the closed-loop group and 40 participants to the control group. Of those enrolled, 44 participants were aged 22 years or older, 19 were aged 13-21 years, and 33 were aged 6-12 years.",
+        "xpath": ".//sec[@id='cesec100']"
+      },
+      "params": {
+        "table": [
+          [44, 19, 33]
+        ],
+        "reported_row_totals": [86],
+        "stated_subject_n": 86
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Age subgroup, years 6-12 11 (24%) 12 (30%) 13-21 11 (24%) 8 (20%) 22-39 18 (39%) 14 (35%) >=40 6 (13%) 6 (15%)"
+      },
+      "counterfactual_summary": "The Results narrative reports 44 + 19 + 33 = 96 participants across the three age brackets against 86 randomised participants (10 excess). Table 1 shows 11 + 12 = 23 participants aged 6-12 years, 11 + 8 = 19 aged 13-21 years, and 32 + 12 = 44 aged 22 years or older (sum 86), confirming 33 is a transcription error for 23."
+    },
+    {
+      "id": "chk-t1-age-subgroup-clean",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6182127",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Age subgroup, years 6-12 11 (24%) 12 (30%) 13-21 11 (24%) 8 (20%) 22-39 18 (39%) 14 (35%) ≥40 6 (13%) 6 (15%)",
+        "xpath": ".//table-wrap[@id='tbl1']"
+      },
+      "params": {
+        "table": [
+          [11, 11, 18, 6],
+          [12, 8, 14, 6]
+        ],
+        "reported_row_totals": [46, 40],
+        "reported_percentages": [
+          { "count": 11, "denominator": 46, "reported_pct": 24, "decimals": 0 },
+          { "count": 12, "denominator": 40, "reported_pct": 30, "decimals": 0 },
+          { "count": 11, "denominator": 46, "reported_pct": 24, "decimals": 0 },
+          { "count": 8, "denominator": 40, "reported_pct": 20, "decimals": 0 },
+          { "count": 18, "denominator": 46, "reported_pct": 39, "decimals": 0 },
+          { "count": 14, "denominator": 40, "reported_pct": 35, "decimals": 0 },
+          { "count": 6, "denominator": 46, "reported_pct": 13, "decimals": 0 },
+          { "count": 6, "denominator": 40, "reported_pct": 15, "decimals": 0 }
+        ],
+        "stated_subject_n": 86
+      },
+      "falsification_checks": {
+        "methods_quote": "86 eligible participants were randomly assigned to treatment (figure 1). 46 participants were assigned to the closed-loop group and 40 participants to the control group."
+      },
+      "counterfactual_summary": "Table 1 age-subgroup counts sum to 46 (closed-loop) and 40 (control), total 86, and all eight printed percentages reproduce at 0 decimals."
+    },
+    {
+      "id": "chk-t1-sex-clean",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6182127",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Sex Female 22 (48%) 22 (55%) Male 24 (52%) 18 (45%)",
+        "xpath": ".//table-wrap[@id='tbl1']"
+      },
+      "params": {
+        "table": [
+          [22, 24],
+          [22, 18]
+        ],
+        "reported_row_totals": [46, 40],
+        "reported_percentages": [
+          { "count": 22, "denominator": 46, "reported_pct": 48, "decimals": 0 },
+          { "count": 24, "denominator": 46, "reported_pct": 52, "decimals": 0 },
+          { "count": 22, "denominator": 40, "reported_pct": 55, "decimals": 0 },
+          { "count": 18, "denominator": 40, "reported_pct": 45, "decimals": 0 }
+        ],
+        "stated_subject_n": 86
+      },
+      "falsification_checks": {
+        "methods_quote": "46 participants were assigned to the closed-loop group and 40 participants to the control group."
+      },
+      "counterfactual_summary": "Table 1 sex counts sum to 46 and 40, and all four percentages reproduce at 0 decimals."
+    },
+    {
+      "id": "chk-t1-baseline-carlisle",
+      "check_type": "baseline_carlisle",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6182127",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Total insulin dose, U/kg per day 0·76 (0·25) 0·69 (0·18) Glycated haemoglobin at screening Percentage 8·3% (0·6) 8·2% (0·5) mmol/mol of non-glycated haemoglobin 68 (7) 66 (6)",
+        "xpath": ".//table-wrap[@id='tbl1']"
+      },
+      "params": {
+        "variables": [
+          { "name": "BMI_adult", "n1": 24, "mean1": 28, "sd1": 4, "n2": 21, "mean2": 27, "sd2": 3 },
+          { "name": "BMI_z_youth", "n1": 22, "mean1": 0.70, "sd1": 0.92, "n2": 19, "mean2": 0.69, "sd2": 0.86 },
+          { "name": "Total_insulin_dose", "n1": 46, "mean1": 0.76, "sd1": 0.25, "n2": 40, "mean2": 0.69, "sd2": 0.18 },
+          { "name": "HbA1c_pct", "n1": 46, "mean1": 8.3, "sd1": 0.6, "n2": 40, "mean2": 8.2, "sd2": 0.5 },
+          { "name": "HbA1c_mmol", "n1": 46, "mean1": 68, "sd1": 7, "n2": 40, "mean2": 66, "sd2": 6 }
+        ],
+        "max_corr": 0.5
+      },
+      "falsification_checks": {
+        "methods_quote": "Eligible participants who met criteria after the run-in period (see below) were randomly assigned using central randomisation software (SAS, version 9.4) to the use of day-and-night hybrid closed-loop or sensor-augmented pump therapy."
+      },
+      "counterfactual_summary": "Across five continuous Table 1 baseline variables, the correlation-adjusted Carlisle-Stouffer Z is 0.2183 (two-sided p = 0.8272), showing no baseline uniformity or imbalance anomaly."
+    },
+    {
+      "id": "chk-registry-nct02523131",
+      "check_type": "registry_diff",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6182127",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "This study is registered with ClinicalTrials.gov , number NCT02523131 .",
+        "xpath": ".//sec[@id='cesec80']"
+      },
+      "params": {
+        "nct_source_id": "ctgov_nct02523131",
+        "paper_claims": {
+          "published_primary_outcomes": [
+            "Time spent in the target glucose range of 3.9 to 10.0 mmol/L (70 to 180 mg/dL) based on sensor glucose levels during 12-week phase"
+          ],
+          "analyzed_n": 86,
+          "discloses_retrospective_registration": false,
+          "retrospective_registration_checked": true
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The primary endpoint was the between-group difference in the proportion of time spent in the target glucose range of 3·9–10·0 mmol/L (70–180 mg/dL) based on sensor-measured glucose concentrations during the 12-week free-living phase."
+      },
+      "counterfactual_summary": "NCT02523131 was submitted on 2015-08-09 ahead of the May 2016 trial start, the registered primary outcome (time in target range 3.9 to 10.0 mmol/L over 12 weeks) matches the paper, and analyzed N (86) matches the planned 84 within 2.4%."
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc6495367",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "does_not_affect_headline",
+  "what_still_stands": "The trial's primary health-related quality-of-life result (null EQ-5D difference 0.01, 95% CI -0.01 to 0.03, p=0.23), 74.2% drop-free intraocular pressure control in the selective laser trabeculoplasty group at 36 months, zero glaucoma surgeries vs 11 in the eye-drops group, and overall patient-level adverse event (71.8% vs 73.3%) and serious adverse event (18.8% vs 18.0%) rates stand unaffected by the two arithmetic errors in Table 6.",
+  "plain_summary": "Two deterministic contingency checks confirmed arithmetic errors in Table 6 (Adverse events) of the LiGHT trial. First, total adverse events are printed as 2096, whereas the two arms report 1196 and 906 events (sum 2102) and the 12 Total subcategory rows also sum to 2102. Second, 'Other systemic' serious adverse events in the eye-drop group (n=362) are printed as 50 (15.3%), whereas 50/362 is 13.8%. Baseline Table 1 sex counts and Table 3 baseline quality-of-life scores reproduce cleanly. The localized Table 6 errors do not affect the trial's headline efficacy or safety conclusions.",
+  "work_meta": {
+    "title": "Selective laser trabeculoplasty versus eye drops for first-line treatment of ocular hypertension and glaucoma (LiGHT): a multicentre randomised controlled trial",
+    "doi": "10.1016/s0140-6736(18)32213-x",
+    "pmcid": "PMC6495367",
+    "openalex_id": "",
+    "pub_year": 2019,
+    "journal_name": "The Lancet",
+    "journal_issn": "0140-6736",
+    "subfield": "Clinical Trials & Interventional Medicine",
+    "stratum": "community_added",
+    "cited_by_count": 0,
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Gazzard G",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Konstantakopoulou E",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Garway-Heath D",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Garg A",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Vickerstaff V",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Hunter R",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Ambler G",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Bunce C",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Wormald R",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Nathwani N",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Barton K",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Rubin G",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Buszewicz M",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "LiGHT Trial Study Group",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2019-04-13",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-t6-ae-event-sum",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6495367",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "patients (%) Number of events Number of patients (%) Number of events Number of patients (%) Adverse events 1196 260 (71·8%) 906 261 (73·3%) 2096 521 (72·6%) Ocular Aesthetic side effects of medication *",
+        "xpath": ".//table-wrap[@id='tbl6']",
+        "anchored_numbers": [
+          "1196"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            1196,
+            906
+          ]
+        ],
+        "reported_row_totals": [
+          2096
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "depression, somnolence or tiredness, nightmares, taste disturbance, generalised skin rash. §§ Unrelated events, such as headaches, pain, falls. ¶¶ Includes central retinal artery occlusion, choroidal neovascularisation,"
+      },
+      "counterfactual_summary": "Summing eye-drop events (1196) and SLT events (906) yields 2102, not the printed total 2096 (deficit of 6 events). Summing the 12 individual Total-column subcategory rows (129+51+2+3+1203+1+6+173+47+14+235+238) likewise equals 2102, confirming 2096 is a table-total arithmetic error."
+    },
+    {
+      "id": "chk-t6-sae-other-systemic",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6495367",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(2·1%) Cancer 9 8 (2·2%) 15 13 (3·6%) 24 21 (2·9%) Death 2 2 (0·5%) 8 8 (2·2%) 10 10 (1·4%) Other systemic 66 50 (15·3%) 61 43 (12·1%) 127 93 (13%) SLT=selective laser trabeculoplasty. IOP=intraocular",
+        "xpath": ".//table-wrap[@id='tbl6']",
+        "anchored_numbers": [
+          "66"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            50,
+            312
+          ],
+          [
+            43,
+            313
+          ]
+        ],
+        "reported_row_totals": [
+          362,
+          356
+        ],
+        "reported_percentages": [
+          {
+            "count": 50,
+            "denominator": 362,
+            "reported_pct": 15.3,
+            "decimals": 1
+          },
+          {
+            "count": 43,
+            "denominator": 356,
+            "reported_pct": 12.1,
+            "decimals": 1
+          },
+          {
+            "count": 93,
+            "denominator": 718,
+            "reported_pct": 13,
+            "decimals": 0
+          }
+        ],
+        "stated_subject_n": 718
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "depression, somnolence or tiredness, nightmares, taste disturbance, generalised skin rash. §§ Unrelated events, such as headaches, pain, falls. ¶¶ Includes central retinal artery occlusion, choroidal neovascularisation,"
+      },
+      "counterfactual_summary": "With n=362 in the eye-drop group, 50/362 equals 13.81% (13.8%), not the printed 15.3% (1.49 percentage points high). The SLT rate (43/356 = 12.08% -> 12.1%) and Total rate (93/718 = 12.95% -> 13%, where 50+43=93 and 362+356=718) confirm 362 is the intended denominator."
+    },
+    {
+      "id": "chk-t1-sex",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6495367",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(12·1%) York Hospital 18 (5.0%) 19 (5·3%) Mean age (years, SD) 62·7 (11·6%) 63·4 (12·0%) Sex Male 197 (54·4%) 200 (56·2%) Female 165 (45·6%) 156 (43·8%) Ethnicity * Asian 28 (7·7%) 23 (6·5%) Black 69",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": [
+          "197",
+          "54",
+          "4"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            197,
+            165
+          ],
+          [
+            200,
+            156
+          ]
+        ],
+        "reported_row_totals": [
+          362,
+          356
+        ],
+        "reported_percentages": [
+          {
+            "count": 197,
+            "denominator": 362,
+            "reported_pct": 54.4,
+            "decimals": 1
+          },
+          {
+            "count": 165,
+            "denominator": 362,
+            "reported_pct": 45.6,
+            "decimals": 1
+          },
+          {
+            "count": 200,
+            "denominator": 356,
+            "reported_pct": 56.2,
+            "decimals": 1
+          },
+          {
+            "count": 156,
+            "denominator": 356,
+            "reported_pct": 43.8,
+            "decimals": 1
+          }
+        ],
+        "stated_subject_n": 718
+      },
+      "falsification_checks": {
+        "methods_quote": "secondary outcomes were analysed using similar regression methods to those described above. All analyses were performed on an intention-to-treat basis with participants analysed according to the group to which they were allocated. All analyses"
+      },
+      "counterfactual_summary": "Baseline Table 1 sex counts sum to 362 (eye drops) and 356 (SLT), and all four percentages reproduce at 1 decimal."
+    },
+    {
+      "id": "chk-t3-baseline-carlisle",
+      "check_type": "baseline_carlisle",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6495367",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Baseline questionnaire scores Eye drops (n=362) SLT (n=355) EQ-5D * 0·92 (0·13) 0·91 (0·13) Glaucoma Utility Index * † 0·89 (0·11) 0·89 (0·12) Glaucoma Symptom Scale † ‡ 83·3 (16·6) 81·4 (17·2) Symptom subscale",
+        "xpath": ".//table-wrap[@id='tbl3']"
+      },
+      "params": {
+        "variables": [
+          {
+            "name": "EQ-5D",
+            "n1": 362,
+            "mean1": 0.92,
+            "sd1": 0.13,
+            "n2": 355,
+            "mean2": 0.91,
+            "sd2": 0.13
+          },
+          {
+            "name": "GUI",
+            "n1": 362,
+            "mean1": 0.89,
+            "sd1": 0.11,
+            "n2": 355,
+            "mean2": 0.89,
+            "sd2": 0.12
+          },
+          {
+            "name": "GSS",
+            "n1": 362,
+            "mean1": 83.3,
+            "sd1": 16.6,
+            "n2": 355,
+            "mean2": 81.4,
+            "sd2": 17.2
+          },
+          {
+            "name": "GQL-15",
+            "n1": 362,
+            "mean1": 18.7,
+            "sd1": 5.6,
+            "n2": 355,
+            "mean2": 18.9,
+            "sd2": 6.6
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "secondary outcomes were analysed using similar regression methods to those described above. All analyses were performed on an intention-to-treat basis with participants analysed according to the group to which they were allocated. All analyses"
+      },
+      "counterfactual_summary": "Correlation-adjusted Carlisle-Stouffer Z across the four baseline questionnaire scores is -1.514 (two-sided p=0.130), showing no baseline uniformity anomaly."
+    }
+  ]
+}
