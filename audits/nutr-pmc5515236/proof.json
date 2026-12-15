@@ -1,0 +1,113 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc5515236",
+  "track": "nutrition-epi",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "In Table 4 of the UN MMEIG maternal mortality study, the four listed country-year counts (2025, 364, 206, and 1038) sum to 3633 rather than the printed total of 3634.\nIn addition, Table 6 displays misaligned regional labels for 2030 projections (listing Sub-Saharan Africa at 3,900 deaths and Eastern Asia at 162,000 deaths), though the 2015 Sub-Saharan Africa share (201,000 of 303,000 deaths, 66.3%) reproduces cleanly.",
+  "what_still_stands": "The historical 1990-2015 global, regional, and country-level Bayesian maternal mortality ratio (MMR) estimates, 80% uncertainty intervals, and relative declines reported in the Abstract and Results—including the global MMR decline from 385 to 216 per 100,000 live births (43.9% decline; 303,000 deaths in 2015) and Sub-Saharan Africa's 2015 share of 201,000 of 303,000 deaths (66.3%)—are mathematically consistent; the confirmed arithmetic discrepancy in Table 4 (3,633 vs 3,634 country-years) and the regional row-label misalignment in Table 6 affect summary database tallying and the 2030 projection display rather than the core 1990-2015 historical BMat estimates.",
+  "work_meta": {
+    "title": "Global, regional, and national levels and trends in maternal mortality between 1990 and 2015, with scenario-based projections to 2030: a systematic analysis by the UN Maternal Mortality Estimation Inter-Agency Group",
+    "doi": "10.1016/s0140-6736(15)00838-7",
+    "pmcid": "PMC5515236",
+    "openalex_id": "",
+    "pub_year": 2016,
+    "journal_name": "The Lancet",
+    "journal_issn": "0140-6736",
+    "subfield": "Global Health & Epidemiology",
+    "stratum": "community_added",
+    "cited_by_count": 0,
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {"name": "Alkema L", "orcid": null, "position": "first"},
+      {"name": "Chou D", "orcid": null, "position": "middle"},
+      {"name": "Hogan D", "orcid": null, "position": "middle"},
+      {"name": "Zhang S", "orcid": null, "position": "middle"},
+      {"name": "Moller AB", "orcid": null, "position": "middle"},
+      {"name": "Gemmill A", "orcid": null, "position": "middle"},
+      {"name": "Fat DM", "orcid": null, "position": "middle"},
+      {"name": "Boerma T", "orcid": null, "position": "middle"},
+      {"name": "Temmerman M", "orcid": null, "position": "middle"},
+      {"name": "Mathers C", "orcid": null, "position": "middle"},
+      {"name": "Say L", "orcid": null, "position": "middle"},
+      {"name": "United Nations Maternal Mortality Estimation Inter-Agency Group collaborators and technical advisory group", "orcid": null, "position": "last"}
+    ],
+    "institutions": [],
+    "funders": [
+      "National University of Singapore",
+      "NICHD",
+      "USAID",
+      "HRP"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2016-01-30",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-t4-country-years-sum",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc5515236",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "data inputs used in the maternal mortality model. Source type # records # country-years A. VR 2025 years of reporting 2025 B. Specialized studies 224 studies 364 C. Other sources - reporting on maternal mortality",
+        "xpath": ".//table-wrap[@id='T4']",
+        "anchored_numbers": [
+          "2025",
+          "364"
+        ]
+      },
+      "params": {
+        "table": [
+          [2025, 224, 178, 181],
+          [2025, 364, 206, 1038]
+        ],
+        "reported_row_totals": [2608, 3634]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "206 D. Other sources - reporting on pregnancy-related mortality 181 reports/studies 1038 All 2608 records 3634",
+        "methods_quote": "resulting in a database with 2608 records that refer to 3634 country-years of information in total, from 1985 until 2015 (see table 4)."
+      },
+      "counterfactual_summary": "In Table 4, the four # records rows sum exactly to 2025+224+178+181 = 2608, whereas the four # country-years rows sum to 2025+364+206+1038 = 3633, leaving an unexplained 1-unit gap against the printed total 3634."
+    },
+    {
+      "id": "chk-r-ssa-share-2015",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5515236",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "maternal deaths in 2015 occurred in Sub-Saharan Africa (66.3%) corresponding to a total of 201,000 (188,000 to 240,000)) maternal deaths for that region. Estimates for all years can be downloaded from http://www.who.int/reproductivehealth/publications/monitoring/maternal-mortality-2015/en/",
+        "xpath": ".//sec[@id='S17']",
+        "anchored_numbers": [
+          "201",
+          "000"
+        ]
+      },
+      "params": {
+        "table": [
+          [201000, 102000]
+        ],
+        "reported_row_totals": [303000],
+        "reported_percentages": [
+          {
+            "count": 201000,
+            "denominator": 303000,
+            "reported_pct": 66.3,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Point estimates for maternal mortality indicators are based on posterior medians or equivalently, 50th percentiles of posterior distributions."
+      },
+      "counterfactual_summary": "Sub-Saharan Africa's 2015 maternal deaths (201,000) divided by the global total (303,000) equals 66.34%, matching the printed 66.3% at 1 decimal."
+    }
+  ]
+}
