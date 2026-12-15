@@ -409,6 +409,15 @@ def verify_trial_registry_alignment(
             "post_received_update": False,
         }
 
+    allowed = {"published_primary_outcomes","published_timeframe","analyzed_n","disclosed_in_paper",
+               "retrospective_registration_checked","paper_received_date","registration_id","nct_id",
+               "disclosures","analysis_population","secondary_outcomes","excluded_participants",
+               "analytic_deviations_disclosed","complete_primary_list"}
+    unknown = set(paper_claims) - allowed
+    if unknown:
+        raise ValueError(f"Unknown paper_claims fields {sorted(unknown)}")
+    if not isinstance(paper_claims.get("published_primary_outcomes", []), list):
+        raise ValueError("Expected an outcome list")
     pub_outcomes = [str(x).strip() for x in (paper_claims.get("published_primary_outcomes") or []) if str(x).strip()]
     pub_timeframe = str(paper_claims.get("published_timeframe") or "").strip()
     analyzed_n = paper_claims.get("analyzed_n")
@@ -419,12 +428,28 @@ def verify_trial_registry_alignment(
     divergences: list[dict[str, Any]] = []
 
     # 1. Current registry primary outcome measure lexical overlap check
-    best_overlap = 1.0
+    comparisons = []
+    if reg_measures and pub_outcomes:
+        comparisons.append("outcomes")
+    if reg_n and analyzed_n:
+        comparisons.append("enrollment")
+    if reg_timeframes and pub_timeframe:
+        comparisons.append("timeframe")
+    if check_retrospective and timeline.get("retrospective_days") is not None:
+        comparisons.append("registration_date")
+    if not comparisons:
+        raise ValueError("No comparable registry claims")
+    best_overlap = None
+    unmatched_registered = []
     if reg_measures and pub_outcomes:
         reg_sets = [_token_set(m) for m in reg_measures]
         pub_sets = [_token_set(m) for m in pub_outcomes]
         overlaps = [max(_jaccard(ps, rs) for rs in reg_sets) for ps in pub_sets]
-        best_overlap = min(overlaps) if overlaps else 1.0
+        best_overlap = min(overlaps)
+        unmatched_registered = [reg_measures[j] for j, rs in enumerate(reg_sets)
+                                if max(_jaccard(ps, rs) for ps in pub_sets) < .25]
+        if unmatched_registered and paper_claims.get("complete_primary_list"):
+            divergences.append({"kind":"unmatched_registered_outcome", "measures":unmatched_registered})
         if best_overlap < 0.25:
             divergences.append(
                 {
@@ -508,7 +533,14 @@ def verify_trial_registry_alignment(
                     }
                 )
 
-    confirmed_divergence = bool(divergences) and (not disclosed)
+    explanations = paper_claims.get("disclosures") or {}
+    # A general amendment statement cannot dispose of unrelated differences.
+    if not isinstance(explanations, dict):
+        raise ValueError("Supply one quoted disclosure per difference")
+    unresolved = [d for d in divergences
+                  if len(str(explanations.get(d.get("subkind", d["kind"])) or "").strip()) < 15]
+    confirmed_divergence = bool(unresolved)
+    needs_review = confirmed_divergence and (disclosed or bool(explanations))
     return {
         "check_type": "registry_diff",
         "nct_id": nct_id,
@@ -521,9 +553,14 @@ def verify_trial_registry_alignment(
         "disclosed_in_paper": disclosed,
         "timeline": timeline,
         "historical_snapshot": historical_parsed,
-        "outcome_token_overlap": round(best_overlap, 4),
+        "outcome_token_overlap": round(best_overlap, 4) if best_overlap is not None else None,
+        "unmatched_registered_outcomes": unmatched_registered,
+        "unresolved": unresolved, "comparisons": comparisons,
+        "history_checked": bool(historical_parsed and historical_parsed.get("primary_outcomes")),
+        "history_available": bool(historical_snapshot_bytes),
         "enrollment_ratio": round(enrollment_ratio, 4) if enrollment_ratio is not None else None,
         "divergences": divergences,
         "feasible": not confirmed_divergence,
-        "verdict_code": "REGISTERED_ENDPOINT_DIVERGENCE" if confirmed_divergence else "REPRODUCED_CLEAN",
+        "verdict_code": "INCONCLUSIVE" if needs_review else (
+            "REGISTERED_ENDPOINT_DIVERGENCE" if confirmed_divergence else "REPRODUCED_CLEAN"),
     }

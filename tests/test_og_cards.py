@@ -50,7 +50,7 @@ class TestAuditSocialCards(unittest.TestCase):
 
         self.assertEqual(
             _format_finding_badge_line({"verdict_codes": ["REPRODUCED_CLEAN"]}, True),
-            "Clean deterministic reproduction",
+            "Selected checks passed",
         )
         self.assertEqual(
             _format_finding_badge_line(
@@ -100,7 +100,7 @@ class TestAuditSocialCards(unittest.TestCase):
                             "overall_verdict": "FINDING_CONFIRMED",
                             "plain_summary": f"Summary for {wid}.",
                             "work_meta": meta,
-                            "checks": [{"id": "c1", "claimed_verdict": "DECISION_P_MISMATCH"}],
+                            "checks": [{"id": "c1", "check_type":"nhst", "claimed_verdict": "DECISION_P_MISMATCH"}],
                         }
                     ),
                     encoding="utf-8",
@@ -147,7 +147,7 @@ class TestAuditSocialCards(unittest.TestCase):
             reb_dir = root / "audits" / "educ-sup1" / "rebuttals" / "reb-1"
             reb_dir.mkdir(parents=True, exist_ok=True)
             (reb_dir / "rebuttal.json").write_text(
-                json.dumps({"rebuttal_id": "reb-1", "claimed_outcome": "AUDIT_SUPERSEDED_BY_COUNTERPROOF"}),
+                json.dumps({"rebuttal_id": "reb-1", "rebuttal_type":"counter_proof", "evidence":{"target_check_id":"c1","check_type":"nhst"}, "claimed_outcome": "AUDIT_SUPERSEDED_BY_COUNTERPROOF"}),
                 encoding="utf-8",
             )
             (reb_dir / "rebuttal.md").write_text("Counterproof.\n", encoding="utf-8")

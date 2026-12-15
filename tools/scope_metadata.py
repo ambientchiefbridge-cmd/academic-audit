@@ -13,13 +13,14 @@ CANONICAL_LAYERS: dict[str, str] = {
     "authorized_text": "rights-verified text",
     "linked_external_source": "linked external article (not redistributed)",
     "statistical_tables": "published statistics and tables",
-    "trial_registry": "trial registry alignment",
+    "summary_reexecution": "rerun using reported summaries",
+    "trial_registry": "registry comparison",
     "version_alignment": "preprint-to-journal version alignment",
     "citation_and_references": "citation and reference integrity",
     "funding_and_coi": "funding and competing-interest disclosures",
     "plagiarism_and_overlap": "textual overlap and paraphrasing",
     "supplementary_files": "supplementary spreadsheets and files",
-    "raw_dataset_reexecution": "deposited raw data and code rerun",
+    "raw_dataset_reexecution": "rerun with supplied data files",
     "linked_code_repository": "linked code repository",
     "figures_and_plots": "figure panels and plot geometry",
 }
@@ -41,7 +42,7 @@ SOURCE_KIND_TO_LAYER: dict[str, str] = {
     "oa_pdf": "oa_pdf",
     "authorized_text": "authorized_text",
     "linked_external_source": "linked_external_source",
-    "clinicaltrials_json": "trial_registry",
+
     "caselaw_opinion_json": "citation_and_references",
     "repo_code_file": "linked_code_repository",
     "repo_tree_json": "linked_code_repository",
@@ -69,14 +70,15 @@ CHECK_TYPE_TO_LAYER: dict[str, str] = {
     "spinbot_plagiarism": "plagiarism_and_overlap",
     "law_review_overlap": "plagiarism_and_overlap",
     "spreadsheet_forensics": "supplementary_files",
-    "supplement_conservation": "supplementary_files",
+    "supplement_conservation": "statistical_tables",
+    "claim_consistency": "statistical_tables",
     "reexecution_sandbox": "raw_dataset_reexecution",
     "paper_code_drift": "linked_code_repository",
     "subpanel_duplication": "figures_and_plots",
     "plot_geometry": "figures_and_plots",
     "document_provenance": "figures_and_plots",
     "pdf_vector_forensics": "figures_and_plots",
-    "bio_reagent_forensics": "supplementary_files",
+    "bio_reagent_forensics": "statistical_tables",
     "clinical_psych_algebra": "statistical_tables",
     "stem_metrics_forensics": "statistical_tables",
     "archival_humanities_forensics": "plagiarism_and_overlap",
@@ -108,7 +110,17 @@ def _derive_examined_layer_set(
         if not isinstance(chk, dict):
             continue
         ctype = str(chk.get("check_type") or "").strip().lower()
-        if ctype == "structural_isomorphism":
+        params = chk.get("params") or {}
+        if ctype == "reexecution_sandbox" and not params.get("datasets"):
+            examined.add("summary_reexecution")
+        elif ctype == "supplement_conservation":
+            ids = {loc.get("source_id") for loc in [chk.get("source_locator") or {}, *(chk.get("additional_locators") or [])]}
+            actual = [s for s in (snapshot or {}).get("sources", []) if s.get("id") in ids]
+            examined.add("statistical_tables")
+            if any(s.get("kind") in ("public_url_blob", "oa_pdf", "authorized_text")
+                   and re.search("supp|appendix|table_s", str(s.get("id")) + str(s.get("url")), re.I) for s in actual):
+                examined.add("supplementary_files")
+        elif ctype == "structural_isomorphism":
             params = chk.get("params") or {}
             mode = str(params.get("mode") or "retracted_citation_dependency").strip().lower()
             if mode == "retracted_citation_dependency" or "citation" in mode:
@@ -166,6 +178,7 @@ def infer_examination_scope(
     out: dict[str, Any] = {
         "schema": "academic-audit-scope.v1",
         "examined_layers": examined_layers,
+        "source_kinds_available": sorted({s.get("kind","") for s in (snapshot or {}).get("sources",[])}),
         "unexamined_layers": unexamined_layers,
         "examined_labels": examined_labels,
         "unexamined_labels": unexamined_labels,

@@ -205,6 +205,7 @@ class TestGatesAndRebuttal(unittest.TestCase):
             "rebuttal_type": "counter_proof",
             "claimed_outcome": "AUDIT_SUPERSEDED_BY_COUNTERPROOF",
             "evidence": {
+                "target_check_id":"chk-grim-1", "correction_basis":"Four-item scale in the codebook",
                 "check_type": "grim",
                 "params": {"n": 18, "reported_mean": "3.47", "decimals": 2, "items_per_score": 4, "scale_min": 1, "scale_max": 5},
             },

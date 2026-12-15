@@ -485,9 +485,16 @@ def _run_kernel_check(
             else:
                 anchored_quotes.append(str(extra_loc.get("verbatim_quote") or ""))
 
+    from inventory import check_bindings
+    errors.extend(f"Gate A: {check.get('id')} {msg}" for msg in check_bindings(check))
     # 2. Execute deterministic base-branch kernel verifier
     try:
-        if ctype == "grim":
+        if ctype == "claim_consistency":
+            from forensics.claim_consistency import compare
+            if params.get("mode") not in ("split", "join") and len(set(anchored_quotes)) < 2:
+                errors.append("Gate A: require two distinct anchored sources or cells for a claim comparison")
+            res = compare(sources=sources, **params)
+        elif ctype == "grim":
             res = verify_grim(**params)
         elif ctype == "grimmer":
             res = verify_grimmer(**params)
@@ -506,12 +513,23 @@ def _run_kernel_check(
             hist_bytes = sources.get(hist_sid) if hist_sid else None
             if hist_sid and hist_bytes is None:
                 return {}, errors + [f"Gate A: registry_diff missing historical_source_id {hist_sid!r} in sources"]
+            for explanation in (params.get("paper_claims", {}).get("disclosures") or {}).values():
+                if not any(explanation in q for q in anchored_quotes):
+                    errors.append("Gate A: each registry explanation requires an anchored quotation")
             res = verify_trial_registry_alignment(
                 nct_json,
                 params.get("paper_claims") or {},
                 historical_snapshot_bytes=hist_bytes,
                 paper_received_date=str(params.get("paper_received_date") or ""),
             )
+            for version in ("first_public_source_id", "last_precompletion_source_id", "protocol_source_id", "sap_source_id"):
+                if params.get(version):
+                    other = verify_trial_registry_alignment(json.loads(sources[params[version]]), params["paper_claims"])
+                    if other.get("nct_id") != res.get("nct_id"):
+                        raise ValueError("Mismatched registration identifiers")
+                    res.setdefault("versions", {})[version] = other
+                    if other["verdict_code"] != "REPRODUCED_CLEAN":
+                        res["verdict_code"] = "INCONCLUSIVE"
         elif ctype == "spreadsheet_forensics":
             ss_mode = str(params.get("mode") or "full").strip().lower()
             if ss_mode == "joule_law" and not str(params.get("dataset_source_id") or "").strip():
@@ -1567,6 +1585,8 @@ def _run_kernel_check(
 
     claimed = str(check.get("claimed_verdict") or "").strip()
     actual = str(res.get("verdict_code") or "").strip()
+    if actual in ("", "INCONCLUSIVE", "REJECTED"):
+        errors.append(f"Gate A: check {check.get('id')} did not establish a comparison")
     if claimed and claimed != actual:
         errors.append(
             f"Gate A: check {check.get('id')} claimed verdict {claimed!r}, but kernel computed {actual!r}"
@@ -1609,6 +1629,14 @@ def _run_gate_a(
         errors.append("Gate A: proof.json must contain at least one forensic check")
         return False, errors, meta
 
+    if any(not isinstance(c, dict) for c in checks):
+        return False, errors + ["Gate A: check must be an object"], meta
+    ids = {str(c.get("id") or "").strip() for c in checks}
+    if "" in ids or len(ids) != len(checks):
+        errors.append("Gate A: distinct nonempty check IDs required")
+    fingerprints = {json.dumps([c.get(k) for k in ("check_type","params","source_locator","additional_locators")],sort_keys=True) for c in checks}
+    if len(fingerprints) != len(checks):
+        errors.append("Gate A: duplicate comparison")
     computed_codes: list[str] = []
     proof_track = str(proof.get("track") or "").strip().lower()
     for chk in checks:
@@ -1621,7 +1649,7 @@ def _run_gate_a(
             track=proof_track,
         )
         errors.extend(chk_errs)
-        if res:
+        if res and not chk_errs:
             meta["kernel_results"].append({"id": chk.get("id"), "result": res})
             computed_codes.append(str(res.get("verdict_code") or ""))
 
@@ -1636,7 +1664,7 @@ def _run_gate_a(
     elif overall == "REPRODUCED_CLEAN":
         if defect_codes:
             errors.append(f"Gate A: overall_verdict is REPRODUCED_CLEAN but kernel found defects: {defect_codes}")
-        if len(checks) < 2:
+        if len(computed_codes) < 2:
             errors.append("Gate A: REPRODUCED_CLEAN control bundle requires at least 2 verified checks")
     else:
         errors.append(f"Gate A: invalid overall_verdict {overall!r}; must be FINDING_CONFIRMED or REPRODUCED_CLEAN")
@@ -1726,6 +1754,8 @@ def _run_gate_b(root: Path, bundle_dir: Path) -> tuple[bool, list[str]]:
     if len(words) < MIN_PROSE_WORDS:
         errors.append(f"Gate B: report.md prose word count is {len(words)}, minimum is {MIN_PROSE_WORDS}")
 
+    from inventory import validate_inventory
+    errors.extend("Gate B: "+msg for msg in validate_inventory(proof, md_text))
     md_lower = md_text.lower()
     for heading in REQUIRED_SECTIONS:
         if heading.lower() not in md_lower:
@@ -1899,6 +1929,11 @@ def verify_audit(
     ok_b, errs_b = _run_gate_b(root=root, bundle_dir=bundle_dir)
     ok_c, errs_c = _run_gate_c(root=root, work_id=work_id, bundle_dir=bundle_dir, skip_timestamp=skip_timestamp)
 
+    if not skip_timestamp and ok_a and ok_b:
+        from inventory import publication_requirements
+        current = json.loads((bundle_dir/"proof.json").read_bytes())
+        errs_b.extend("Gate B: "+msg for msg in publication_requirements(current))
+        ok_b = not errs_b
     all_errors = errs_a + errs_b + errs_c
     return (ok_a and ok_b and ok_c), all_errors, meta_a
 

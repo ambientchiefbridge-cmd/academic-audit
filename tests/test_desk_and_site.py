@@ -691,8 +691,8 @@ class TestSiteAndActorRollups(unittest.TestCase):
             (bdir / "manifest.json").write_text(json.dumps(mf, indent=2) + "\n", encoding="utf-8", newline="\n")
 
             ok, errors, meta = verify_audit(tmp, wid, live_fetch=True, skip_timestamp=True)
-            self.assertTrue(ok, f"Expected linked_external_source to pass, got errors={errors}")
-            self.assertEqual(meta.get("verdict"), "REPRODUCED_CLEAN")
+            self.assertFalse(ok)
+            self.assertTrue(any("external link alone" in e for e in errors))
 
             # Reject oversized quote (>600 chars) on linked_external_source
             bad_proof = json.loads(json.dumps(proof))

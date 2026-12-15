@@ -720,7 +720,7 @@ def verify_quote_anchor(canonical_bytes: bytes, locator: dict[str, Any]) -> tupl
                 False,
                 f"linked_external_source verbatim_quote must be 15 to 600 characters (got {len(norm_quote)})",
             )
-        norm_haystack = norm_quote
+        return False, "An external link alone cannot verify a quotation. Provide pinned source bytes."
     else:
         haystack = canonical_bytes.decode("utf-8", errors="replace")
         norm_haystack = _normalize_ws(haystack)
@@ -731,7 +731,7 @@ def verify_quote_anchor(canonical_bytes: bytes, locator: dict[str, Any]) -> tupl
 
     for num_tok in locator.get("anchored_numbers") or []:
         tok = _normalize_ws(str(num_tok))
-        if tok and tok not in norm_quote:
+        if tok and not re.search(r"(?<![\d.])"+re.escape(tok)+r"(?!\d|\.\d)", norm_quote):
             return False, f"Anchored numeric token {tok!r} not present inside verbatim_quote"
 
     return True, "OK"

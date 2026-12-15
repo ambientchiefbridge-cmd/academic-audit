@@ -127,6 +127,10 @@ class TestReproducibilityCrisisForensics(unittest.TestCase):
                 encoding="utf-8",
             )
             proof = {
+                "examination_inventory":[
+                    {"role":"primary","claim":"Distribution of reported significance tests","location":"results",
+                     "status":"discrepancy","check_id":"c1_pcurve"},
+                    *[{"role":role,"claim":role,"location":role,"status":"untested","reason":"Fixture only covers the results section"} for role in ("abstract","table","supplement")]],
                 "schema": "academic-audit-proof.v1",
                 "work_id": wid,
                 "track": "psych-behavior",

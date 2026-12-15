@@ -224,7 +224,13 @@ def sync_prior_scrutiny_registry(
 
         # Crossref updated-by signals
         if doi and doi in crossref_by_doi:
-            cr = parse_crossref_updated_by(crossref_by_doi[doi], audit_published_date=pub_date)
+            # A single updated-by edge can be misdirected. Require an independent
+            # article-level retraction or a curated record of the target DOI.
+            notices = [n for n in crossref_by_doi[doi] if
+                       str(n.get("type","")).lower() not in ("retraction","withdrawal","retracted")
+                       or any(s.get("verified_retraction_target") == doi for s in seeds if isinstance(s,dict))
+                       or "retraction" in merged_kinds]
+            cr = parse_crossref_updated_by(notices, audit_published_date=pub_date)
             for k in cr["kinds"]:
                 if k not in merged_kinds:
                     merged_kinds.append(k)

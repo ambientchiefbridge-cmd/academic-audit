@@ -205,9 +205,23 @@ def verify_nhst(
     p_decimals: int = 3,
     stated_total_n: int | None = None,
     num_groups_or_params: int | None = None,
+    stat_decimals: int | None = None,
+    alternative: str | None = None,
+    df1_decimals: int | None = None,
+    df2_decimals: int | None = None,
 ) -> dict[str, Any]:
     """Recompute exact analytical NHST p-value, detect alpha decision flips, and check df conservation."""
     tt = test_type.strip().lower()
+    if not (math.isfinite(stat) and 0 <= reported_p <= 1 and 0 < alpha < 1):
+        raise ValueError("Invalid statistic, probability or cutoff")
+    if tt == "r" and abs(stat) > 1 or tt in ("f","chi2","chisq","x2") and stat < 0:
+        raise ValueError("Statistic outside its domain")
+    if tails == 1 and tt in ("t","z","r") and alternative not in ("greater","less"):
+        raise ValueError("Declare the one-sided alternative")
+    if stat_decimals is None:
+        stat_decimals = max(0, -Decimal(str(stat)).as_tuple().exponent)
+    if not 0 <= p_decimals <= 30 or not 0 <= stat_decimals <= 30:
+        raise ValueError("Invalid precision")
     if tails not in (1, 2):
         raise ValueError("tails must be 1 or 2")
 
@@ -238,24 +252,46 @@ def verify_nhst(
     else:
         raise ValueError(f"Unsupported test_type: {test_type!r}")
 
+    if tails == 1 and ((alternative == "greater" and stat < 0) or (alternative == "less" and stat > 0)):
+        recomputed = 1 - recomputed
+    low = high = recomputed
+    if stat_decimals is not None:
+        delta = .5 * 10**(-stat_decimals)
+        samples = [stat - delta, stat + delta]
+        if abs(stat) <= delta:
+            samples.append(0.)
+        def at(x, df1, df2):
+            if tt in ("f", "chi2", "chisq", "x2"):
+                return float(stats.f.sf(max(0,x),df1,df2) if tt=="f" else stats.chi2.sf(max(0,x),df1))
+            if tt == "r":
+                x = min(1, max(-1,x))
+                x *= math.sqrt(df1 / max(1e-15, 1-x*x))
+            sf = stats.norm.sf if tt == "z" else stats.t(df1).sf
+            return float(2 * sf(abs(x)) if tails == 2 else sf(x if alternative == "greater" else -x))
+        def dfs(value, places):
+            if places is None:
+                return [value]
+            if value is None or not 0 <= places <= 12 or value <= .5*10**-places:
+                raise ValueError("Invalid rounded degrees of freedom")
+            return [value + i*.5*10**-places for i in (-1,0,1)]
+        values = [at(x,a,b) for x in samples for a in dfs(df1,df1_decimals) for b in dfs(df2,df2_decimals)]
+        low, high = min(values), max(values)
     op = p_operator.strip()
-    half_ulp = 0.5 * (10.0 ** (-p_decimals)) + 1e-9
-
+    half_ulp = 0.5 * (10.0 ** (-p_decimals)) + 1e-12
     if op == "=":
-        p_consistent = abs(recomputed - reported_p) <= half_ulp
+        p_consistent = low <= reported_p+half_ulp and high >= reported_p-half_ulp
         reported_sig = reported_p < alpha
     elif op in ("<", "<="):
-        p_consistent = recomputed <= reported_p + half_ulp
-        reported_sig = reported_p <= alpha
+        p_consistent = low < reported_p if op == "<" else low <= reported_p
+        reported_sig = reported_p < alpha or (op == "<" and reported_p == alpha)
     elif op in (">", ">="):
-        p_consistent = recomputed >= reported_p - half_ulp
-        reported_sig = False if reported_p >= alpha else True
+        p_consistent = high > reported_p if op == ">" else high >= reported_p
+        reported_sig = False
     else:
         raise ValueError(f"Unsupported p_operator: {p_operator!r}")
-
-    actual_sig = recomputed < alpha
-    decision_flip = (not p_consistent) and (reported_sig != actual_sig)
-
+    decision_flip = not p_consistent and (
+        (reported_sig and low >= alpha) or
+        (op in ("=",">",">=") and reported_p >= alpha and high < alpha))
     df_mismatch = False
     expected_df: float | None = None
     missing_obs: float | None = None
@@ -270,7 +306,7 @@ def verify_nhst(
         verdict = "DECISION_P_MISMATCH"
     elif df_mismatch:
         verdict = "DF_SAMPLE_SIZE_MISMATCH"
-    elif not p_consistent and abs(recomputed - reported_p) > max(half_ulp * 2.0, 0.005):
+    elif not p_consistent:
         verdict = "MINOR_NHST_DRIFT"
     else:
         verdict = "REPRODUCED_CLEAN"
@@ -288,6 +324,7 @@ def verify_nhst(
         "abs_p_delta": round(abs(recomputed - reported_p), 8),
         "alpha": alpha,
         "p_consistent": p_consistent,
+        "p_interval": [low, high],
         "decision_flip": decision_flip,
         "df_mismatch": df_mismatch,
         "expected_df": expected_df,
@@ -306,11 +343,20 @@ def verify_contingency(
     p_decimals: int = 3,
     alpha: float = 0.05,
     stated_subject_n: int | None = None,
+    test_method: str | None = None,
 ) -> dict[str, Any]:
     """Verify R x C table margin sums, percentage-to-integer feasibility, subject-N chi2 ceiling, and exact Fisher/chi2 p-values."""
     if not table or not all(len(row) == len(table[0]) for row in table):
         raise ValueError("table must be a non-empty rectangular integer matrix")
 
+    if not table[0] or any(type(x) != int or x < 0 for row in table for x in row):
+        raise ValueError("Expected nonnegative integer counts")
+    if not (reported_percentages or reported_row_totals or reported_col_totals or reported_p is not None or (stated_subject_n or 0)>0):
+        raise ValueError("Table lacks a reported comparator")
+    if reported_row_totals is not None and len(reported_row_totals) != len(table):
+        raise ValueError("Incomplete row totals")
+    if reported_col_totals is not None and len(reported_col_totals) != len(table[0]):
+        raise ValueError("Incomplete column totals")
     row_sums = [sum(row) for row in table]
     col_sums = [sum(table[r][c] for r in range(len(table))) for c in range(len(table[0]))]
     grand_total = sum(row_sums)
@@ -378,20 +424,26 @@ def verify_contingency(
             except ValueError:
                 pass
 
+    if reported_p is not None and (not 0<=reported_p<=1 or p_operator.strip() not in ("=","<","<=",">",">=") or not 0<alpha<1):
+        raise ValueError("Invalid probability, operator or cutoff")
+    if reported_p is not None and (not p_variants or test_method and test_method not in p_variants):
+        raise ValueError("Requested test cannot be computed on this table")
+    if test_method and reported_p is not None:
+        p_variants = {test_method: p_variants[test_method]}
     if reported_p is not None and p_variants:
         half_ulp = 0.5 * (10.0 ** (-p_decimals)) + 1e-9
         op = p_operator.strip()
         matches_any = False
         for pv in p_variants.values():
-            if op == "=" and abs(pv - reported_p) <= max(half_ulp, 0.002):
+            if op == "=" and abs(pv - reported_p) <= half_ulp:
                 matches_any = True
-            elif op in ("<", "<=") and pv <= reported_p + half_ulp:
+            elif op in ("<", "<=") and (pv < reported_p if op == "<" else pv <= reported_p):
                 matches_any = True
-            elif op in (">", ">=") and pv >= reported_p - half_ulp:
+            elif op in (">", ">=") and (pv > reported_p if op == ">" else pv >= reported_p):
                 matches_any = True
         if not matches_any:
             p_mismatch = True
-            rep_sig = reported_p < alpha if op in ("=", "<", "<=") else False
+            rep_sig = (reported_p < alpha or op == "<" and reported_p == alpha) if op in ("=", "<", "<=") else False
             all_actual_sig = all(pv < alpha for pv in p_variants.values())
             all_actual_nonsig = all(pv >= alpha for pv in p_variants.values())
             if (rep_sig and all_actual_nonsig) or ((not rep_sig) and all_actual_sig):
@@ -416,12 +468,12 @@ def verify_contingency(
                     "inflation_ratio": round(grand_total / stated_subject_n, 4),
                 }
             )
-        if chi2_uncorrected_stat is not None and chi2_uncorrected_stat > stated_subject_n + 1e-6:
+        if chi2_uncorrected_stat is not None and chi2_uncorrected_stat > stated_subject_n * (min(len(table), len(table[0])) - 1) + 1e-6:
             anomalies.append(
                 {
                     "kind": "chi2_exceeds_theoretical_subject_ceiling",
                     "computed_chi2": round(chi2_uncorrected_stat, 4),
-                    "max_possible_subject_chi2": stated_subject_n,
+                    "max_possible_subject_chi2": stated_subject_n * (min(len(table),len(table[0]))-1),
                 }
             )
 

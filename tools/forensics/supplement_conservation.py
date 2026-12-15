@@ -98,6 +98,8 @@ def verify_denominator_conservation(
     partition_confirmed: bool = True,
 ) -> dict[str, Any]:
     """Verify whether mutually exclusive supplemental subgroup/site/arm counts conserve main-text analyzed N."""
+    if not partition_confirmed:
+        raise ValueError("Subgroups do not form a verified partition")
     if int(main_text_n) <= 0 or not supplement_subgroup_ns:
         raise ValueError("main_text_n must be positive and supplement_subgroup_ns non-empty")
     sub_vals = [int(x) for x in supplement_subgroup_ns]

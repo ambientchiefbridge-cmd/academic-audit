@@ -55,7 +55,7 @@ class TestHeadlineImpact(unittest.TestCase):
                 "checks": [{"id": "c1", "claimed_verdict": "SEEDED_RNG_DATA_GENERATION"}],
             }
         )
-        self.assertEqual(res_fab["status"], "affects_headline")
+        self.assertEqual(res_fab["status"], "unclear")
 
         # 2. Primary finding explicitly intact -> does_not_affect_headline
         res_intact = resolve_headline_impact(
@@ -77,12 +77,13 @@ class TestHeadlineImpact(unittest.TestCase):
                 {
                     "overall_verdict": "FINDING_CONFIRMED",
                     "plain_summary": f"Deterministic verification flagged {code.lower()} in the record.",
-                    "checks": [{"id": "c1", "claimed_verdict": code}],
+                    "checks": [{"id": "c1", "check_type":"nhst","source_locator":{"verbatim_quote":"Primary score improved"}, "claimed_verdict": code}],
+                    "headline_evidence":{"check_id":"c1","primary_claim":"Primary score improved","reason":"The primary comparison changes sign","corrected_result":"negative","reviewed_by":"fixture"},
                 }
             )
             self.assertEqual(res_non["status"], "does_not_affect_headline", code)
 
-        # 4. Decision-flipping p mismatch without intact primary -> affects_headline
+        # 4. A threshold change alone cannot establish primary impact
         res_dec = resolve_headline_impact(
             {
                 "overall_verdict": "FINDING_CONFIRMED",
@@ -90,7 +91,7 @@ class TestHeadlineImpact(unittest.TestCase):
                 "checks": [{"id": "c1", "claimed_verdict": "DECISION_P_MISMATCH"}],
             }
         )
-        self.assertEqual(res_dec["status"], "affects_headline")
+        self.assertEqual(res_dec["status"], "unclear")
 
         # 5. Secondary Table 1 / adverse-event typo with sibling clean check -> does_not_affect_headline
         res_sec = resolve_headline_impact(
@@ -203,7 +204,8 @@ class TestHeadlineImpact(unittest.TestCase):
                     "overall_verdict": verdict,
                     "plain_summary": ps,
                     "work_meta": meta,
-                    "checks": [{"id": "c1", "claimed_verdict": code}],
+                    "checks": [{"id": "c1", "check_type":"nhst","source_locator":{"verbatim_quote":"Primary score improved"}, "claimed_verdict": code}],
+                    "headline_evidence":{"check_id":"c1","primary_claim":"Primary score improved","reason":"The primary comparison changes sign","corrected_result":"negative","reviewed_by":"fixture"},
                 }
                 if stands:
                     proof["what_still_stands"] = stands
@@ -230,7 +232,7 @@ class TestHeadlineImpact(unittest.TestCase):
                     rdir = ad / "rebuttals" / "reb-1"
                     rdir.mkdir(parents=True, exist_ok=True)
                     (rdir / "rebuttal.json").write_text(
-                        json.dumps({"rebuttal_id": "reb-1", "claimed_outcome": "AUDIT_SUPERSEDED_BY_COUNTERPROOF"}),
+                        json.dumps({"rebuttal_id": "reb-1", "rebuttal_type":"counter_proof", "evidence":{"target_check_id":"c1","check_type":"nhst"}, "claimed_outcome": "AUDIT_SUPERSEDED_BY_COUNTERPROOF"}),
                         encoding="utf-8",
                     )
                     (rdir / "rebuttal.md").write_text("Counter-proof verified.\n", encoding="utf-8")

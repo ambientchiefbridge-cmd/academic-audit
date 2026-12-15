@@ -221,11 +221,20 @@ def resolve_headline_impact(
         return _make_result("", "", "none")
 
     mf = manifest or {}
-    for container in (proof, mf):
-        raw_val = container.get("headline_finding_impact")
-        if isinstance(raw_val, str) and raw_val.strip() in VALID_HEADLINE_IMPACTS:
-            raw_note = proof.get("headline_finding_note") or mf.get("headline_finding_note") or ""
-            return _make_result(raw_val.strip(), str(raw_note), "explicit")
+    # A category or an automatically generated manifest is not evidence of impact.
+    raw_val = proof.get("headline_finding_impact")
+    evidence = proof.get("headline_evidence") or {}
+    if raw_val == "affects_headline":
+        cid = evidence.get("check_id")
+        supported = any(c.get("id") == cid and c.get("claimed_verdict") not in (None,"","REPRODUCED_CLEAN")
+                        for c in proof.get("checks", []))
+        quotes = [loc.get("verbatim_quote","") for c in proof.get("checks",[]) if c.get("id")==cid
+                  for loc in [c.get("source_locator") or {},*c.get("additional_locators",[])]]
+        if not (cid and supported and any(evidence.get("primary_claim","") in q for q in quotes) and all(str(evidence.get(k, "")).strip() for k in
+                                          ("primary_claim","corrected_result","reason","reviewed_by"))):
+            return _make_result("unclear", "Main result requires a documented impact review.", "unconfirmed")
+    if raw_val in VALID_HEADLINE_IMPACTS:
+        return _make_result(raw_val, str(proof.get("headline_finding_note") or ""), "explicit")
 
     checks = [c for c in (proof.get("checks") or []) if isinstance(c, dict)]
     finding_codes = {
@@ -243,15 +252,15 @@ def resolve_headline_impact(
     intact_primary = bool(_PRIMARY_INTACT_RE.search(combined_prose))
 
     if finding_codes & FABRICATION_OR_TAMPER_CODES:
-        return _make_result("affects_headline", "", "inferred")
+        return _make_result("unclear", "", "unconfirmed")
     if intact_primary and not overturned_primary:
         return _make_result("does_not_affect_headline", "", "inferred")
     if finding_codes and finding_codes <= NON_HEADLINE_ONLY_CODES:
         return _make_result("does_not_affect_headline", "", "inferred")
     if finding_codes & DIRECT_HEADLINE_CODES:
-        return _make_result("affects_headline", "", "inferred")
+        return _make_result("unclear", "", "unconfirmed")
     if overturned_primary:
-        return _make_result("affects_headline", "", "inferred")
+        return _make_result("unclear", "", "unconfirmed")
     if has_clean_sibling and _SECONDARY_TABLE_RE.search(plain_summary):
         return _make_result("does_not_affect_headline", "", "inferred")
     return _make_result("unclear", "", "inferred")

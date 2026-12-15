@@ -101,23 +101,31 @@ def verify_meta_analysis_recalculation(
     if len(studies) < 2:
         raise ValueError("meta_analysis_recalculation requires at least 2 studies")
 
+    if model not in ("random", "fixed"):
+        raise ValueError("Only fixed inverse variance and random DerSimonian-Laird are supported")
+    overlap = {}
+    for key in ("trial_id", "cohort_id", "control_id"):
+        ids = [s[key] for s in studies if s.get(key)]
+        repeated = sorted({v for v in ids if ids.count(v) > 1})
+        if repeated:
+            overlap[key] = repeated
     fe = _pool_effects(studies, model="fixed")
     re_res = _pool_effects(studies, model="random")
     primary = fe if str(model).lower() == "fixed" else re_res
 
     issues: list[dict[str, Any]] = []
-    # Conservative guard: only flag if reported pooled effect disagrees with BOTH fixed and random effects!
+    # Compare the specified method. An alternate method is only a sensitivity analysis.
     diff_fe = abs(float(reported_pooled_effect) - fe["pooled_effect"])
     diff_re = abs(float(reported_pooled_effect) - re_res["pooled_effect"])
-    min_diff = min(diff_fe, diff_re)
-    if min_diff > max(float(effect_tol), 0.15 * max(fe["pooled_se"], re_res["pooled_se"])):
+    chosen_diff = diff_fe if model == "fixed" else diff_re
+    if chosen_diff > max(float(effect_tol), 0.15 * primary["pooled_se"]):
         issues.append(
             {
                 "kind": "pooled_effect_recalculation_mismatch",
                 "reported_pooled_effect": float(reported_pooled_effect),
                 "recomputed_fixed": round(fe["pooled_effect"], 5),
                 "recomputed_random_dl": round(re_res["pooled_effect"], 5),
-                "min_abs_diff": round(min_diff, 5),
+                "declared_model_abs_diff": round(chosen_diff, 5),
             }
         )
 
@@ -126,7 +134,7 @@ def verify_meta_analysis_recalculation(
         rep_sig = (float(reported_ci_low) > nv) or (float(reported_ci_high) < nv)
         fe_sig = (fe["ci_low"] > nv) or (fe["ci_high"] < nv)
         re_sig = (re_res["ci_low"] > nv) or (re_res["ci_high"] < nv)
-        if rep_sig and (not fe_sig) and (not re_sig):
+        if rep_sig != (fe_sig if model == "fixed" else re_sig):
             issues.append(
                 {
                     "kind": "pooled_ci_significance_flip",
@@ -163,18 +171,34 @@ def verify_meta_analysis_recalculation(
             if orig_sig and not cf_sig:
                 issues.append({"kind": "retracted_study_removal_flips_pooled_significance", **retracted_counterfactual})
 
+    leave_one_out = []
+    for idx,s in enumerate(studies):
+        if s.get("event_direction") and s["event_direction"] != studies[0].get("event_direction"):
+            raise ValueError("Harmonize event direction before pooling")
+        if s.get("weight_pct") is not None:
+            variances = [(float(st["se"]) if st.get("se") is not None else
+                         (st["ci_high"]-st["ci_low"])/3.919927969080108)**2 for st in studies]
+            weights = [1/(v+(primary["tau2"] if model=="random" else 0)) for v in variances]
+            if abs(100*weights[idx]/sum(weights)-s["weight_pct"]) > .5*10**-s.get("weight_decimals",1)+1e-10:
+                issues.append({"kind":"weight_mismatch","index":idx})
+        if len(studies)>2 and overlap:
+            leave_one_out.append(_pool_effects(studies[:idx]+studies[idx+1:],model)["pooled_effect"])
     confirmed = bool(issues)
     return {
         "check_type": "clinical_psych_algebra",
         "mode": "meta_analysis_recalculation",
+        "sensitivity_removing_each_study":leave_one_out,
         "study_count": len(studies),
         "model": model,
         "recomputed_fixed": {k: round(v, 5) for k, v in fe.items()},
         "recomputed_random_dl": {k: round(v, 5) for k, v in re_res.items()},
         "retracted_counterfactual": retracted_counterfactual,
+        "possible_overlap": overlap,
+        "independence_checked": all(s.get("trial_id") for s in studies),
         "issues": issues,
         "feasible": not confirmed,
-        "verdict_code": "META_ANALYSIS_OR_SURVIVAL_IMPOSSIBILITY" if confirmed else "REPRODUCED_CLEAN",
+        "verdict_code": "INCONCLUSIVE" if overlap else (
+            "META_ANALYSIS_OR_SURVIVAL_IMPOSSIBILITY" if confirmed else "REPRODUCED_CLEAN"),
     }
 
 

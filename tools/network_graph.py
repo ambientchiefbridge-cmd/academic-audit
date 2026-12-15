@@ -1064,7 +1064,7 @@ def build_network_graph(
         wid = str(rec["work_id"])
         nid = f"art:{wid}"
         eff = str(rec.get("effective_verdict") or "")
-        status = "finding" if eff == "FINDING_CONFIRMED" else "clean"
+        status = "finding" if eff == "FINDING_CONFIRMED" else ("clean" if eff=="REPRODUCED_CLEAN" else "review")
         codes = [c for c in (rec.get("verdict_codes") or []) if c != "REPRODUCED_CLEAN"] if status == "finding" else list(rec.get("verdict_codes") or [])
         nodes.append(
             {

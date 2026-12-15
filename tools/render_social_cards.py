@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 W2, H2 = 2400, 1260
 W1, H1 = 1200, 630
-AUDIT_CARD_STYLE_VER = "3"
+AUDIT_CARD_STYLE_VER = "4"
 
 FONT_CANDIDATES: dict[str, tuple[str, ...]] = {
     "sans": (
@@ -498,7 +498,7 @@ def _extract_lead_author_line(record: dict[str, Any]) -> str:
 
 def _format_finding_badge_line(record: dict[str, Any], is_clean: bool) -> str:
     if is_clean:
-        return "Clean deterministic reproduction"
+        return "Selected checks passed"
     seen: list[str] = []
     for raw in record.get("verdict_codes") or []:
         c = str(raw or "").strip()
@@ -531,7 +531,9 @@ def render_audit_social_card(docs_dir: Path, record: dict[str, Any]) -> Path:
     accent = "#16a34a" if is_clean else "#dc2626"
     pill_fill = "#15803d" if is_clean else "#b91c1c"
     pill_outline = "#86efac" if is_clean else "#fca5a5"
-    verdict_label = "REPRODUCED CLEAN" if is_clean else "FINDING CONFIRMED"
+    if verdict=="REVIEW_REQUIRED":
+        accent, pill_fill, pill_outline = "#f59e0b", "#92400e", "#fcd34d"
+    verdict_label = "SELECTED CHECKS PASSED" if is_clean else ("REVIEW REQUIRED" if verdict=="REVIEW_REQUIRED" else "FINDING CONFIRMED")
 
     img = Image.new("RGB", (W2, H2), "#091526")
     draw = ImageDraw.Draw(img)
@@ -613,7 +615,10 @@ def render_audit_social_card(docs_dir: Path, record: dict[str, Any]) -> Path:
 
     finding_color = "#86efac" if is_clean else "#ffd166"
     max_finding_w = (2292 - dom_w - 48) - 122
-    finding_line = _truncate_text(draw, _format_finding_badge_line(record, is_clean), f_finding, max_finding_w)
+    detail = "Reassessment pending review" if verdict=="REVIEW_REQUIRED" else _format_finding_badge_line(record,is_clean)
+    if record.get("is_retracted"):
+        detail = "Retracted · " + detail
+    finding_line = _truncate_text(draw, detail, f_finding, max_finding_w)
     draw.text((122, 984), finding_line, font=f_finding, fill=finding_color)
 
     return _save_card(img, docs_dir / "assets" / "audits" / f"{wid}.png")

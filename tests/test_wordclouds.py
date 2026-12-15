@@ -241,7 +241,8 @@ class WordCloudTests(unittest.TestCase):
                     "track": "clinical-trials",
                     "overall_verdict": verdict,
                     "work_meta": meta,
-                    "checks": [{"id": "c1", "claimed_verdict": code}],
+                    "checks": [{"id": "c1", "check_type":"nhst","source_locator":{"verbatim_quote":"Primary score improved"}, "claimed_verdict": code}],
+                    "headline_evidence":{"check_id":"c1","primary_claim":"Primary score improved","reason":"The primary comparison changes sign","corrected_result":"negative","reviewed_by":"fixture"},
                 }
                 if impact:
                     proof_obj["headline_finding_impact"] = impact

@@ -75,7 +75,11 @@ python tools/desk.py release <work-id> paywalled_supplement
    - Describe only observable numbers, verbatim source quotes, and deterministic code outputs.
    - Never allege intent, misconduct, or personal character. Gate C rejects words such as `fraud`, `fraudster`, `lied`, `cheated`, `dishonest`, `corrupt`, `incompetent`, `shame`, `intentional fabrication`, `deliberate manipulation`, `malicious`, `criminal`, `charlatan`, and `grifter`.
 
-## Forensic Kernel Check Types (41)
+## Forensic Kernel Check Types (42)
+
+Read [REASSESSMENT.md](REASSESSMENT.md) for claim inventory, cell bindings, registry history, counter-proof and headline requirements.
+
+- Matched claims, multiplicity, designs, endpoints, subgroup interactions, splits and joins use `claim_consistency`.
 
 Run `python tools/desk.py schema <check_type>` for full `params`, `modes`, examples, and `required_falsification_fields`:
 

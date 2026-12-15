@@ -945,9 +945,23 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
         except (OSError, json.JSONDecodeError):
             manifest = {}
 
-    plain_summary = resolve_plain_summary(proof, manifest)
+    from assessment import effective, metadata
+    rebuttals = _load_rebuttals(bundle_dir)
+    view, replay, superseded = effective(root,work_id,proof,manifest,rebuttals)
+    verdict = view["overall_verdict"]
+    plain_summary = resolve_plain_summary(view, manifest)
+    replay_html = ""
+    if replay.get("edition"):
+        ed = replay["edition"]
+        primary = metadata(replay,view)["primary_result"]
+        replay_html = (
+            f'<section class="scope-strip"><strong>Reassessment · {ed}</strong> · '
+            f'{replay["verified"]} of {replay["total"]} original checks reproduced with matching evidence. '
+            f'{len(replay["additions"])} additional checks. Primary result {html.escape(primary)}. '
+            f'<a href="../../data/replay-{ed}/{html.escape(work_id)}.json">Check results and source status</a> · '
+            f'<a href="../../methods/#reassessment">How to interpret this</a></section>')
     summary_lines = [ln.strip() for ln in plain_summary.splitlines() if ln.strip()]
-    scope_info = manifest.get("examination_scope") if isinstance(manifest.get("examination_scope"), dict) else infer_examination_scope(proof, snapshot)
+    scope_info = infer_examination_scope(view, snapshot)
     examined_labels = list(scope_info.get("examined_labels") or [])
     examined_layers = list(scope_info.get("examined_layers") or [])
     verifier_commit = str(manifest.get("verifier_git_commit") or "").strip()
@@ -1054,8 +1068,6 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
             f"<td><code>{cv}</code></td><td>{quote}</td><td>{summary}</td></tr>"
         )
 
-    rebuttals = _load_rebuttals(bundle_dir)
-    superseded = any(r.get("claimed_outcome") == "AUDIT_SUPERSEDED_BY_COUNTERPROOF" for r in rebuttals)
     rebuttal_html = ""
     if rebuttals:
         cards = []
@@ -1078,20 +1090,25 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
     body_html = _markdown_to_html(cleaned_md, bundle_dir)
     exhibits_html = _build_side_by_side_exhibits(proof, snapshot=snapshot, cache_dir=root / ".desk" / "cache" / work_id)
 
-    is_clean = verdict == "REPRODUCED_CLEAN" or superseded
+    is_clean = verdict == "REPRODUCED_CLEAN"
+    pending = verdict == "REVIEW_REQUIRED"
     badge_class = "badge-clean" if is_clean else "badge-finding"
-    if superseded:
+    if pending:
+        badge_class = "badge-review"
+        verdict_eyebrow = "Review required"
+        summary_heading = "What needs review"
+    elif superseded:
         verdict_eyebrow = "Superseded by counter-proof"
         summary_heading = "What this audit verified"
     elif is_clean:
-        verdict_eyebrow = "Reproduced clean"
+        verdict_eyebrow = "Selected checks passed"
         summary_heading = "What this audit verified"
     else:
         verdict_eyebrow = "Confirmed discrepancy"
         summary_heading = "What this finding means"
 
-    impact_info = resolve_headline_impact(proof, manifest, superseded=superseded)
-    tier_info = resolve_severity_tier(proof, manifest, superseded=superseded, impact_info=impact_info)
+    impact_info = resolve_headline_impact(view, manifest, superseded=superseded)
+    tier_info = resolve_severity_tier(view, manifest, superseded=superseded, impact_info=impact_info)
     ps_reg = load_prior_scrutiny_registry(root)
     ps_doi_key = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", str(work_meta.get("doi") or ""), flags=re.I).strip().lower()
     ps_entry = ps_reg["by_work_id"].get(work_id) or ps_reg["by_doi"].get(ps_doi_key)
@@ -1172,7 +1189,7 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
         )
     citation_html = " &middot; ".join(cite_parts)
 
-    verdict_label = "Reproduced Clean" if is_clean else "Finding Confirmed"
+    verdict_label = "Selected checks passed" if is_clean else ("Review required" if pending else "Finding Confirmed")
     social_title = f"{verdict_label}: {title}"
     flat_summary = " ".join(summary_lines)
     social_desc = flat_summary if len(flat_summary) <= 240 else flat_summary[:237].rsplit(" ", 1)[0] + "..."
@@ -1356,6 +1373,7 @@ main {{ max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 4
 .badge {{ display: inline-block; font: 700 11.5px/1.2 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 8px; border: 1px solid currentColor; margin-bottom: 10px; }}
 .badge-finding {{ color: var(--crimson); background: #fdf3f2; }}
 .badge-clean {{ color: var(--forest); background: #f0f8f3; }}
+.badge-review {{ background:#f5e6c0; color:#6c4602; }}
 .verdict-head {{ margin-bottom: 10px; }}
 .verdict-head .badge {{ margin-bottom: 0; }}
 .severity-tier-badge {{ display: inline-block; font: 700 11px/1.2 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 8px; border: 1px solid currentColor; margin-left: 6px; vertical-align: middle; }}
@@ -1410,6 +1428,7 @@ main {{ max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 4
 .scope-chip {{ display: inline-block; padding: 1px 6px; border: 1px solid var(--rule); font-size: 11.5px; line-height: 1.35; }}
 .scope-chip.is-examined {{ color: var(--forest); background: #f0f8f3; border-color: #b7d8c4; }}
 .scope-chip.is-affected {{ color: var(--crimson); background: #fdf3f2; border-color: #e6b8b5; }}
+article.audit-body {{ overflow-wrap:anywhere; }}
 article.audit-body h2 {{ font: 700 20px/1.25 var(--serif); color: var(--ink); margin: 28px 0 10px; padding-bottom: 5px; border-bottom: 1px solid var(--rule); }}
 article.audit-body h3 {{ font: 700 17px/1.3 var(--serif); color: var(--ink); margin: 20px 0 8px; }}
 article.audit-body p {{ margin: 0 0 14px; }}
@@ -1488,6 +1507,7 @@ footer {{ max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 2
     <div class="plain-summary-label">{html.escape(summary_heading)}</div>
     {summary_paras}
   </section>
+  {replay_html}
   {what_still_stands_html}
   {scope_strip_html}
   {prior_strip_html}
@@ -1495,6 +1515,7 @@ footer {{ max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 2
   {notify_strip_html}
 </header>
 {rebuttal_html}
+{'<h2>Original audit and calculations</h2>' if replay else ""}
 {interactive_lab_html}
 {exhibits_html}
 <article class="audit-body">

@@ -220,6 +220,10 @@ def check_qualification(
     proof_meta = proof.get("work_meta") if isinstance(proof.get("work_meta"), dict) else {}
     work_meta = _merge_work_meta(proof_meta, catalog_work)
 
+    from assessment import lookup
+    replay = lookup(root,wid,manifest)
+    if replay and (replay.get("effective") != "FINDING_CONFIRMED" or replay.get("additions") or replay.get("verified")!=replay.get("total")):
+        return False, "reassessment_requires_editorial_review", ctx
     ctx["proof"] = proof
     ctx["manifest"] = manifest
     ctx["work_meta"] = work_meta

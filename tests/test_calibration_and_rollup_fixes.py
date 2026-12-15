@@ -302,7 +302,8 @@ class TestCalibrationAndRollupFixes(unittest.TestCase):
                             "headline_finding_impact": imp,
                             "plain_summary": f"Observed deterministic discrepancy in {wid}.",
                             "work_meta": wm,
-                            "checks": [{"id": "c1", "claimed_verdict": vcode}],
+                            "checks": [{"id": "c1", "check_type":"nhst","source_locator":{"verbatim_quote":"Primary score improved"}, "claimed_verdict": vcode}],
+                    "headline_evidence":{"check_id":"c1","primary_claim":"Primary score improved","reason":"The primary comparison changes sign","corrected_result":"negative","reviewed_by":"fixture"},
                         }
                     ) + "\n",
                     encoding="utf-8",

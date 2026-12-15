@@ -154,6 +154,8 @@ def verify_subgroup_weighted_mean_conservation(
     missing_data_disclosed: bool = False,
 ) -> dict[str, Any]:
     """Verify exact N conservation, weighted mean conservation, and ANOVA within+between pooled SD identity."""
+    if missing_data_disclosed:
+        raise ValueError("Use complete-case counts and matching totals or record an inconclusive comparison")
     if not subgroups or len(subgroups) < 2:
         raise ValueError("subgroup_weighted_mean_conservation requires at least 2 subgroups")
 

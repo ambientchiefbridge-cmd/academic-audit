@@ -92,6 +92,8 @@ def _infer_family(proof: dict[str, Any]) -> str:
 
 
 def build_evidence_guide_records(root: Path) -> dict[str, Any]:
+    from prior_scrutiny import load_prior_scrutiny_registry
+    registry = load_prior_scrutiny_registry(root)
     """Build Evidence Guide 0.3-draft exchange records for all published audits with public work identifiers."""
     audits_dir = root / "audits"
     records: list[dict[str, Any]] = []
@@ -123,24 +125,13 @@ def build_evidence_guide_records(root: Path) -> dict[str, Any]:
             performed_date = published_at[:10] if len(published_at) >= 10 else datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
             rebuttals_dir = d / "rebuttals"
-            superseded = False
-            if rebuttals_dir.is_dir():
-                for rd in sorted(rebuttals_dir.iterdir()):
-                    rj = rd / "rebuttal.json"
-                    if rd.is_dir() and rj.is_file():
-                        try:
-                            if json.loads(rj.read_text(encoding="utf-8")).get("claimed_outcome") == "AUDIT_SUPERSEDED_BY_COUNTERPROOF":
-                                superseded = True
-                        except (OSError, json.JSONDecodeError):
-                            continue
-
-            raw_verdict = str(proof.get("overall_verdict") or manifest.get("overall_verdict") or "")
-            effective_verdict = "REPRODUCED_CLEAN" if superseded else raw_verdict
-            scope_info = (
-                manifest.get("examination_scope")
-                if isinstance(manifest.get("examination_scope"), dict)
-                else infer_examination_scope(proof, snapshot)
-            )
+            rebuttals = [json.loads(f.read_bytes()) for f in rebuttals_dir.glob("*/rebuttal.json")]
+            from assessment import effective
+            proof, item, superseded = effective(root, work_id, proof, manifest, rebuttals)
+            effective_verdict = proof["overall_verdict"]
+            if effective_verdict == "REVIEW_REQUIRED":
+                continue
+            scope_info = infer_examination_scope(proof, snapshot)
             plain_summary = resolve_plain_summary(proof, manifest)
             # Keep summary compact and free of raw article quotes per Evidence Guide disclosure rules
             summary_clean = " ".join(plain_summary.split())[:600]
@@ -198,7 +189,13 @@ def build_evidence_guide_records(root: Path) -> dict[str, Any]:
                     f"({scope_info.get('scope_summary', '')})."
                 )
 
+            from prior_scrutiny import resolve_prior_scrutiny
+            status = resolve_prior_scrutiny(proof,manifest,registry_entry=registry["by_work_id"].get(work_id),
+                                            work_meta=proof.get("work_meta") or {})
             record = {
+                "publication_status": status["status"],
+                "is_retracted": status["status"]=="retracted_prior" or bool((proof.get("work_meta") or {}).get("is_retracted")),
+                "check_ids": [c.get("id") for c in proof.get("checks",[])],
                 "schema_version": "0.3-draft",
                 "source_record_id": f"academic-audit:{work_id}",
                 "targets": [target_obj],

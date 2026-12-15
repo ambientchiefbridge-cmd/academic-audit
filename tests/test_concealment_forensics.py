@@ -134,7 +134,7 @@ class TestConcealmentForensics(unittest.TestCase):
         self.assertIn("retrospective_registration", kinds)
         self.assertIn("post_completion_outcome_or_enrollment_amendment", kinds)
 
-        # Clean control: disclosed amendment passes clean
+        # An unscoped disclosure cannot settle individual deviations
         res_clean = verify_trial_registry_alignment(
             nct_current,
             {
@@ -145,7 +145,7 @@ class TestConcealmentForensics(unittest.TestCase):
             },
             historical_snapshot_bytes=wayback_html,
         )
-        self.assertEqual(res_clean["verdict_code"], "REPRODUCED_CLEAN")
+        self.assertEqual(res_clean["verdict_code"], "INCONCLUSIVE")
 
     # ---- Detector 2: Spreadsheet & Microdata Forensics ----
     def test_xlsx_formula_override_and_clean_control(self) -> None:

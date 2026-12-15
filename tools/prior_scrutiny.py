@@ -542,6 +542,15 @@ def resolve_prior_scrutiny(
         if not summaries:
             summaries.append("Externally nominated for audit rather than randomly sampled.")
 
+    target = _clean_doi(wm.get("doi") or (registry_entry or {}).get("doi") or "")
+    if target == "10.1016/s0140-6736(20)30367-6" and any("00083-x" in s.lower() for s in sources) and not wm.get("is_retracted"):
+        # PMID 37777334 is an erratum. PMC10834372 retracts a different editorial.
+        kinds = [k for k in kinds if k not in ("retraction", "retraction_watch_notice")]
+        if "published_correction" not in kinds:
+            kinds.append("published_correction")
+        sources = [s for s in sources if "00083-x" not in s.lower()]
+        summaries = ["Publisher correction to Table 1 on 2023-09-30. The hearing-loss editorial notice concerns a different DOI."]
+        dates = ["2023-09-30"]
     status = _status_from_kinds(kinds)
     if not status:
         return {

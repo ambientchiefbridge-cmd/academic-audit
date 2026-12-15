@@ -84,6 +84,8 @@ def verify_rebuttal(
     if len(re.findall(r"[A-Za-z0-9'-]+", md_text)) < 80:
         errors.append("rebuttal.md must contain at least 80 words of factual explanation")
 
+    if outcome == "AUDIT_SUPERSEDED_BY_COUNTERPROOF" and rtype != "counter_proof":
+        errors.append("Only a targeted counter-proof can resolve a check")
     # Type-specific deterministic checks
     evidence = rdata.get("evidence") or {}
     if rtype in ("erratum_issued", "retraction_logged"):
@@ -95,6 +97,12 @@ def verify_rebuttal(
     elif rtype == "counter_proof":
         cp_kind = str(evidence.get("check_type") or "").lower()
         params = evidence.get("params") or {}
+        parent = json.loads((parent_dir/"proof.json").read_bytes()) if (parent_dir/"proof.json").is_file() else {}
+        target = next((c for c in parent.get("checks",[]) if c.get("id") == evidence.get("target_check_id")), None)
+        if not target or target.get("check_type") != cp_kind or target.get("claimed_verdict") in ("REPRODUCED_CLEAN",None):
+            errors.append("counter_proof requires a target_check_id for an existing discrepancy of this type")
+        elif not evidence.get("correction_basis") or params == target.get("params"):
+            errors.append("counter_proof requires changed inputs and a documented correction_basis")
         if cp_kind == "grim":
             res = verify_grim(**params)
             if not res.get("feasible"):

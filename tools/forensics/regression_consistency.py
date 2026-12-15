@@ -12,7 +12,7 @@ def verify_regression_parameter(
     beta: float | None = None,
     t_stat: float | None = None,
     f_stat: float | None = None,
-    df_resid: float = 300.0,
+    df_resid: float | None = None,
     se: float | None = None,
     ci_low: float | None = None,
     ci_high: float | None = None,
@@ -21,15 +21,60 @@ def verify_regression_parameter(
     reported_r2: float | None = None,
     sample_n: int | None = None,
     ci_level: float = 0.95,
+    reference: str = "t",
+    beta_decimals: int | None = None,
+    se_decimals: int | None = None,
+    stat_decimals: int | None = None,
+    p_decimals: int | None = None,
     ci_tol: float = 0.03,
     r2_tol: float = 0.03,
     f_rel_tol: float = 0.15,
 ) -> dict[str, Any]:
     """Verify point-estimate CI containment, SE/t/CI algebraic consistency, F-vs-CI consistency, and t-vs-R2 conservation."""
-    if df_resid <= 0:
-        raise ValueError("df_resid must be positive")
+    if not 0 < ci_level < 1 or reference not in ("t", "normal"):
+        raise ValueError("Use a fractional CI level and declare t or normal reference")
+    if df_resid is not None and df_resid <= 0 or se is not None and se <= 0:
+        raise ValueError("df_resid and se must be positive")
+    if any(x is not None and not math.isfinite(x) for x in
+           (beta, t_stat, se, ci_low, ci_high, reported_p, df_resid, f_stat, reported_r, reported_r2)):
+        raise ValueError("Regression values must be finite")
+    if reported_p is not None and not 0 <= reported_p <= 1:
+        raise ValueError("Invalid probability")
+    def half(value, decimals):
+        from decimal import Decimal
+        places = -Decimal(str(value)).as_tuple().exponent if decimals is None else decimals
+        return .5 * 10 ** (-max(0, places))
     anomalies: list[dict[str, Any]] = []
-    t_crit = float(stats.t.ppf(0.5 + ci_level / 2.0, df_resid))
+    comparisons = []
+    skipped = []
+    dist = stats.norm if reference == "normal" else stats.t(df_resid) if df_resid else None
+    t_crit = float(dist.ppf(.5 + ci_level / 2)) if dist else None
+    bounds = None
+    if beta is not None and se is not None:
+        db, ds = half(beta, beta_decimals), half(se, se_decimals)
+        if se > ds:
+            ratios = [(beta + x*db)/(se + y*ds) for x in (-1,1) for y in (-1,1)]
+            bounds = min(ratios), max(ratios)
+    if t_stat is not None:
+        h = half(t_stat, stat_decimals)
+        if bounds:
+            comparisons.append("signed_statistic")
+            if bounds[1] < t_stat-h-1e-12 or bounds[0] > t_stat+h+1e-12:
+                anomalies.append({"kind":"coefficient_se_stat_mismatch", "range":bounds})
+        bounds = t_stat-h, t_stat+h
+    if reported_p is not None:
+        if dist and bounds:
+            comparisons.append("two_sided_p")
+            lo, hi = bounds
+            pmin = float(2*dist.sf(max(abs(lo), abs(hi))))
+            pmax = 1. if lo <= 0 <= hi else float(2*dist.sf(min(abs(lo), abs(hi))))
+            dp = half(reported_p, p_decimals)
+            if reported_p < pmin-dp or reported_p > pmax+dp:
+                anomalies.append({"kind":"stat_p_mismatch","range":[pmin, pmax]})
+        else:
+            skipped.append("reported_p requires a statistic and known reference distribution")
+    if beta is not None and ci_low is not None and ci_high is not None:
+        comparisons.append("containment")
 
     # 1. Point estimate containment inside reported CI
     if beta is not None and ci_low is not None and ci_high is not None:
@@ -48,7 +93,8 @@ def verify_regression_parameter(
         implied_se = abs(beta / t_stat)
 
     expected_ci: list[float] | None = None
-    if beta is not None and implied_se is not None and ci_low is not None and ci_high is not None:
+    if beta is not None and implied_se is not None and ci_low is not None and ci_high is not None and t_crit:
+        comparisons.append("standard_error_ci")
         exp_lo = beta - t_crit * implied_se
         exp_hi = beta + t_crit * implied_se
         expected_ci = [round(exp_lo, 4), round(exp_hi, 4)]
@@ -68,6 +114,7 @@ def verify_regression_parameter(
     # 3. 1-df F-stat vs scalar SE & 95% CI midpoint consistency
     implied_f_from_ci: float | None = None
     if f_stat is not None and se is not None and se > 0 and ci_low is not None and ci_high is not None:
+        comparisons.append("f_identity")
         est_beta = beta if beta is not None else 0.5 * (ci_low + ci_high)
         implied_t = est_beta / se
         implied_f_from_ci = implied_t * implied_t
@@ -87,6 +134,7 @@ def verify_regression_parameter(
     implied_r2: float | None = None
     expected_t_from_r2: float | None = None
     if t_stat is not None and sample_n is not None and sample_n > 2 and (reported_r is not None or reported_r2 is not None):
+        comparisons.append("r2_identity")
         target_r2 = reported_r2 if reported_r2 is not None else (reported_r * reported_r)
         implied_r2 = (t_stat * t_stat) / (t_stat * t_stat + (sample_n - 2))
         if target_r2 < 1.0:
@@ -103,9 +151,12 @@ def verify_regression_parameter(
                 }
             )
 
+    if not comparisons:
+        raise ValueError("No testable regression relationship. Supply CI bounds, a signed statistic with coefficient and SE, or a probability with its reference distribution.")
     feasible = not anomalies
     return {
         "check_type": "regression_consistency",
+        "comparisons": comparisons, "skipped": skipped,
         "beta": beta,
         "t_stat": t_stat,
         "f_stat": f_stat,

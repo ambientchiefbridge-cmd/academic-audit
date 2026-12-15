@@ -156,7 +156,7 @@ class TestForensicsKernel(unittest.TestCase):
                 "disclosed_in_paper": True,
             },
         )
-        self.assertEqual(disclosed["verdict_code"], "REPRODUCED_CLEAN")
+        self.assertEqual(disclosed["verdict_code"], "INCONCLUSIVE")
 
     def test_reexecution_sandbox_leakage_and_network_block(self) -> None:
         tmp = Path(tempfile.mkdtemp(prefix="aca-test-sandbox-"))

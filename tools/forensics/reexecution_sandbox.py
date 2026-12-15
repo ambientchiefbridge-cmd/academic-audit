@@ -78,6 +78,8 @@ def run_reexecution_witness(
         candidates = [bundle_dir / rel_name, bundle_dir / "data" / rel_name]
         if cache_dir is not None:
             candidates.append(cache_dir / rel_name)
+            if len(expected_sha) == 64 and all(c in "0123456789abcdef" for c in expected_sha):
+                candidates.append(cache_dir / "verified" / expected_sha)
         found = next((p for p in candidates if p.is_file()), None)
         if found is None:
             return {
@@ -228,6 +230,9 @@ def run_reexecution_witness(
         "ok": True,
         "feasible": not mechanism_verified,
         "mechanism_verified": mechanism_verified,
+        "execution": {"python": sys.version.split()[0], "command":["python","-I","_sandbox_runner.py",script_src.name],
+                      "script_sha256":_sha256_file(script_src),"stdout_sha256":hashlib.sha256(proc.stdout.encode()).hexdigest(),
+                      "datasets":[s.get("sha256") for s in spec.get("datasets") or []]},
         "declared_methods_run": declared,
         "mechanism_counterfactual_run": counterfactual,
         "published_target": pub_target,
@@ -235,5 +240,6 @@ def run_reexecution_witness(
         "counterfactual_abs_delta": round(cf_delta, 6),
         "tolerance": tol,
         "divergence_threshold": div_thresh,
-        "verdict_code": finding_code if mechanism_verified else "REPRODUCED_CLEAN",
+        "verdict_code": finding_code if mechanism_verified else (
+            "REPRODUCED_CLEAN" if decl_delta <= tol else "INCONCLUSIVE"),
     }

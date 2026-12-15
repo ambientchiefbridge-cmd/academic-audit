@@ -375,7 +375,8 @@ footer a { color: var(--link); }
 <div class="chk-stats" aria-label="Match summary">
   <div class="chk-stat"><span>Identifiers parsed</span><strong id="chk-n-parsed">0</strong></div>
   <div class="chk-stat"><span>Confirmed discrepancies</span><strong id="chk-n-finding">0</strong></div>
-  <div class="chk-stat"><span>Clean controls</span><strong id="chk-n-clean">0</strong></div>
+  <div class="chk-stat"><span>Review required</span><strong id="chk-n-review">0</strong></div>
+  <div class="chk-stat"><span>Selected checks passed</span><strong id="chk-n-clean">0</strong></div>
   <div class="chk-stat"><span>Not yet audited</span><strong id="chk-n-miss">0</strong></div>
 </div>
 
@@ -384,7 +385,8 @@ footer a { color: var(--link); }
     <span class="tip-help">Show:</span>
     <button type="button" class="btn btn-sec" data-chk-filter="all">All</button>
     <button type="button" class="btn btn-sec" data-chk-filter="finding">Confirmed discrepancies</button>
-    <button type="button" class="btn btn-sec" data-chk-filter="clean">Clean controls</button>
+    <button type="button" class="btn btn-sec" data-chk-filter="clean">Selected checks passed</button>
+    <button type="button" class="btn btn-sec" data-chk-filter="review">Review required</button>
     <button type="button" class="btn btn-sec" data-chk-filter="miss">Unaudited</button>
   </div>
   <div id="chk-results-wrap">
@@ -490,9 +492,9 @@ footer a { color: var(--link); }
     }
     const trs = filtered.map((r) => {
       const pillCls = r.bucket === "finding" ? "is-finding" : (r.bucket === "clean" ? "is-clean" : "is-miss");
-      const statusTxt = r.bucket === "finding" ? "Confirmed discrepancy" : (r.bucket === "clean" ? "Reproduced clean" : "Not yet audited");
+      const statusTxt = r.bucket === "finding" ? "Confirmed discrepancy" : (r.bucket === "clean" ? "Selected checks passed" : r.bucket === "review" ? "Review required" : "Not yet audited");
       const detail = r.audit
-        ? '<a href="' + esc(r.audit.url) + '"><strong>' + esc(r.audit.title || r.audit.id) + '</strong></a>' +
+        ? (r.audit.is_retracted ? '<strong>Retracted</strong> · ' : '') + '<a href="' + esc(r.audit.url) + '"><strong>' + esc(r.audit.title || r.audit.id) + '</strong></a>' +
           '<div class="tip-help">' + esc(r.audit.id) + (r.audit.journal ? ' &middot; ' + esc(r.audit.journal) : '') + (r.audit.year ? ' (' + esc(r.audit.year) + ')' : '') + '</div>' +
           (r.audit.summary ? '<div style="margin-top:4px;font-size:13.5px;">' + esc(r.audit.summary) + '</div>' : '')
         : '<span class="tip-help">No completed audit in catalog yet.</span>';
@@ -530,13 +532,14 @@ footer a { color: var(--link); }
         rows.push({type: id.type, value: id.value, bucket: "miss", audit: null});
       } else {
         for (const m of matches) {
-          const bucket = m.verdict === "FINDING_CONFIRMED" ? "finding" : "clean";
-          if (bucket === "finding") cFind++; else cClean++;
+          const bucket = m.verdict === "FINDING_CONFIRMED" ? "finding" : m.verdict === "REPRODUCED_CLEAN" ? "clean" : "review";
+          if (bucket === "finding") cFind++; else if (bucket==="clean") cClean++;
           rows.push({type: id.type, value: id.value, bucket: bucket, audit: m});
         }
       }
     }
     lastRows = rows;
+    document.getElementById("chk-n-review").textContent = String(rows.filter(r => r.bucket==="review").length);
     nFinding.textContent = String(cFind);
     nClean.textContent = String(cClean);
     nMiss.textContent = String(cMiss);
@@ -556,6 +559,7 @@ footer a { color: var(--link); }
   clrBtn.addEventListener("click", () => {
     inputEl.value = "";
     lastRows = [];
+    document.getElementById("chk-n-review").textContent = "0";
     nParsed.textContent = "0"; nFinding.textContent = "0"; nClean.textContent = "0"; nMiss.textContent = "0";
     csvBtn.disabled = true;
     wrapEl.innerHTML = '<p class="tip-help">Run a check above to inspect matches.</p>';
@@ -582,12 +586,12 @@ footer a { color: var(--link); }
   });
   csvBtn.addEventListener("click", () => {
     if (!lastRows.length) return;
-    const hdr = ["identifier_type", "identifier_value", "status", "work_id", "title", "journal", "year", "report_url"];
+    const hdr = ["identifier_type", "identifier_value", "status", "work_id", "title", "journal", "year", "is_retracted", "prior_scrutiny", "examined", "check_ids", "report_url"];
     const escCsv = (v) => '"' + String(v || "").replace(/"/g, '""') + '"';
     const lines = [hdr.join(",")];
     for (const r of lastRows) {
       const a = r.audit || {};
-      lines.push([r.type, r.value, r.bucket, a.id || "", a.title || "", a.journal || "", a.year || "", a.id ? "https://academicaudit.site/audits/" + a.id + "/" : ""].map(escCsv).join(","));
+      lines.push([r.type, r.value, r.bucket, a.id || "", a.title || "", a.journal || "", a.year || "", a.id ? String(a.is_retracted) : "", a.prior_scrutiny_status || "", (a.examination_scope || {}).scope_summary || "", ((a.reassessment || {}).check_ids || []).join(" "), a.id ? "https://academicaudit.site/audits/" + a.id + "/" : ""].map(escCsv).join(","));
     }
     const blob = new Blob([lines.join("\n") + "\n"], {type: "text/csv;charset=utf-8"});
     const a = document.createElement("a");

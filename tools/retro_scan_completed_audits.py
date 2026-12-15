@@ -178,6 +178,11 @@ def _find_cached_or_fetch_primary(
             except Exception:
                 xml_bytes = None
     elif pdf_url:
+        for s in snap.get("sources", []):
+            if s.get("kind") == "oa_pdf" and re.fullmatch(r"[a-f0-9]{64}", s.get("sha256") or ""):
+                cached = wcache/"verified"/s["sha256"]
+                if cached.is_file():
+                    pdf_bytes = cached.read_bytes()
         local_pdf = wcache / f"pdf_{wid}.pdf"
         if not local_pdf.is_file() and fallback_cache_root:
             for cand_dir in (fallback_cache_root / wid, ROOT / ".desk" / "cache" / wid):
@@ -275,9 +280,6 @@ def _batch_check_openalex_retractions(
                 "select": "id,doi,title,publication_year,is_retracted",
             }
         )
-        # Mark all queried DOIs as checked (default not retracted) so we don't re-query misses
-        for d in chunk:
-            cached[d] = {"checked": True, "is_retracted": False}
         try:
             raw = _http_get(f"https://api.openalex.org/works?{qs}", timeout=25, retries=1)
             results = json.loads(raw.decode("utf-8")).get("results") or []
@@ -380,6 +382,12 @@ def _scan_single_audit(
     src = _find_cached_or_fetch_primary(aud, cache_root, fallback_cache_root, from_cache)
     xml_bytes = src["xml_bytes"]
     pdf_bytes = src["pdf_bytes"]
+    import hashlib
+    pins = {s.get("sha256") for s in aud["snapshot"].get("sources", [])}
+    if xml_bytes and hashlib.sha256(xml_bytes).hexdigest() not in pins:
+        xml_bytes = None
+    if pdf_bytes and hashlib.sha256(pdf_bytes).hexdigest() not in pins:
+        pdf_bytes = None
     pmcid = src["pmcid"]
     wcache: Path = src["wcache"]
 
@@ -391,6 +399,7 @@ def _scan_single_audit(
         "pub_year": pub_year_int or None,
         "pmcid": pmcid or None,
         "prior_verdict": aud["overall_verdict"],
+        "primary_source": "matched" if xml_bytes or pdf_bytes else "unavailable_or_changed",
         "detectors_with_surface": [],
         "confirmed_anomalies": [],
         "warnings_or_leads": [],
@@ -425,6 +434,9 @@ def _scan_single_audit(
             try:
                 ct_path = wcache / f"{nid}.json"
                 if from_cache and not ct_path.is_file():
+                    continue
+                if from_cache and hashlib.sha256(ct_path.read_bytes()).hexdigest() not in pins:
+                    d1_res.setdefault("changed_sources",[]).append(nid)
                     continue
                 ct_json = fetch_clinicaltrials_study(nid, wcache)
                 tl = analyze_registry_timeline(ct_json, paper_received_date=str(jats_meta.get("received_date") or ""))
@@ -870,7 +882,7 @@ def run_retro_scan(
     incremental: bool = False,
 ) -> dict[str, Any]:
     audits = _load_completed_audits(root)
-    cache_root = root / ".desk" / "cache" / "_retro_scan"
+    cache_root = root / ".desk" / "cache"
     cache_root.mkdir(parents=True, exist_ok=True)
     # Read-only fallback cache in main checkout if running in a sibling worktree
     main_checkout = root.parent / "academic-audit" / ".desk" / "cache"
@@ -934,12 +946,30 @@ def run_retro_scan(
             all_cited_dois.append(r["doi"])
     print(f"Batch-checking {len(set(all_cited_dois))} unique bibliography DOIs against OpenAlex is_retracted...")
     oa_ret_map = _batch_check_openalex_retractions(all_cited_dois, cache_root / "_retraction", from_cache=from_cache)
-    retracted_dois_global = {d for d, v in oa_ret_map.items() if v.get("is_retracted")}
+    # Exact original-paper DOI join with Crossref's Retraction Watch distribution.
+    rw = root / ".desk" / "retractions" / "retraction_watch.csv"
+    matched = {}
+    cited = set(all_cited_dois)
+    if rw.is_file():
+        with rw.open(encoding="utf-8-sig",newline="") as stream:
+            for entry in csv.DictReader(stream):
+                doi = entry["OriginalPaperDOI"].strip().lower()
+                if doi not in cited or entry["RetractionNature"].lower() != "retraction":
+                    continue
+                def year(text):
+                    m = re.search(r"\b(19|20)\d{2}\b",text)
+                    return int(m[0]) if m else None
+                matched[doi] = {"retraction_year":year(entry["RetractionDate"]),
+                                "retraction_notice_doi":entry["RetractionDOI"].lower()}
+                oa_ret_map[doi] = {"is_retracted":True,"title":entry["Title"],
+                                   "publication_year":year(entry["OriginalPaperDate"])}
+    checked_count = len(cited) if rw.is_file() else len(cited.intersection(oa_ret_map))
+    retracted_dois_global = {d for d, v in oa_ret_map.items() if d in cited and v.get("is_retracted")}
     print(f"  Found {len(retracted_dois_global)} retracted DOI(s) cited across the archive; resolving Crossref retraction dates...")
 
     crossref_ret_info: dict[str, dict[str, Any]] = {}
     for d in sorted(retracted_dois_global):
-        crossref_ret_info[d] = _lookup_crossref_retraction_year(d, cache_root / "_retraction", from_cache=from_cache)
+        crossref_ret_info[d] = matched.get(d) or _lookup_crossref_retraction_year(d, cache_root / "_retraction", from_cache=from_cache)
 
     for rec in records:
         pub_y = int(rec.get("pub_year") or 0)
@@ -978,8 +1008,9 @@ def run_retro_scan(
                 }
                 if vres["verdict_code"] == "UNDISCLOSED_RETRACTED_CITATION_DEPENDENCY":
                     d8["retracted_citations_pre_pub"].append(hit_entry)
-                    rec["confirmed_anomalies"].append(
+                    rec["warnings_or_leads"].append(
                         {
+                            "kind": "verify_influence_and_date",
                             "detector": "D8_structural_isomorphism",
                             "verdict_code": "UNDISCLOSED_RETRACTED_CITATION_DEPENDENCY",
                             **hit_entry,
@@ -997,11 +1028,19 @@ def run_retro_scan(
 
     # ---- Cross-Corpus Pass B (Detector 5): Cross-Paper (mean, SD) Tuple Reuse Across All Audits ----
     tuple_recs = [r for r in records if len(r.get("_mean_sd_tuples") or []) >= 4]
+    # Only pairs sharing at least five possible SD matches can meet the kernel cutoff.
+    # The extractor requires two decimal places, so the maximum SD tolerance is <0.001.
+    for rec in tuple_recs:
+        from collections import Counter
+        rec["_bins"] = Counter(int(x["sd"]*1000) for x in rec["_mean_sd_tuples"])
+        rec["_near"] = {b+i for b in rec["_bins"] for i in (-1,0,1)}
     for i in range(len(tuple_recs)):
         for j in range(i + 1, len(tuple_recs)):
             ra, rb = tuple_recs[i], tuple_recs[j]
             # Skip duplicate-title co-publications
             if ra["title"][:40].lower() == rb["title"][:40].lower():
+                continue
+            if sum(ra["_bins"][b] for b in ra["_bins"].keys() & rb["_near"]) < 5:
                 continue
             res = verify_cross_paper_summary_reuse(
                 ra["_mean_sd_tuples"],
@@ -1024,6 +1063,11 @@ def run_retro_scan(
                 rb["warnings_or_leads"].append({**lead, "other_work_id": ra["work_id"]})
 
     # ---- Cross-Corpus Pass C (Detector 8): Cross-Paper Citation-Sequence & Table-Skeleton Clones ----
+    from forensics.structural_isomorphism import _norm_stub
+    for rec in records:
+        rec["_dois"] = set(rec.get("_cite_order") or [])
+        for sk in rec.get("_table_skels") or []:
+            sk["_labels"] = {_norm_stub(x) for x in sk["row_labels"]}
     for i in range(len(records)):
         for j in range(i + 1, len(records)):
             ra, rb = records[i], records[j]
@@ -1035,7 +1079,7 @@ def run_retro_scan(
                 if ya and yb and ya != yb:
                     newer, older = (ra, rb) if ya > yb else (rb, ra)
                     n_seq, o_seq = (ca, cb) if ya > yb else (cb, ca)
-                    if len(set(n_seq) & set(o_seq)) >= 7:
+                    if len(ra["_dois"] & rb["_dois"]) >= 7:
                         sres = verify_citation_sequence_isomorphism(
                             target_cited_sequence=n_seq,
                             prior_cited_sequence=o_seq,
@@ -1060,7 +1104,7 @@ def run_retro_scan(
             # Table skeleton comparison
             for ska in ra.get("_table_skels") or []:
                 for skb in rb.get("_table_skels") or []:
-                    if len(ska["row_labels"]) >= 12 and len(skb["row_labels"]) >= 12:
+                    if len(ska["_labels"] & skb["_labels"]) >= 12:
                         tres = verify_table_skeleton_clone(
                             ska["row_labels"],
                             skb["row_labels"],
@@ -1096,6 +1140,12 @@ def run_retro_scan(
         ("D8_structural_isomorphism", "8. Retracted-citation dependency, citation-sequence & table skeletons"),
     ]
     det_rollup: list[dict[str, Any]] = []
+    for row in records:
+        row["detector_status"] = {
+            dk: ("screen_signal" if any(a.get("detector")==dk for a in row["confirmed_anomalies"]+row["warnings_or_leads"])
+                 else "surface_identified" if dk in row["detectors_with_surface"] else "no_surface_or_unavailable")
+            for dk,_ in detector_meta
+        }
     for dk, dname in detector_meta:
         surf = sum(1 for r in records if dk in r["detectors_with_surface"])
         conf = sum(1 for r in records if any(c.get("detector") == dk for c in r["confirmed_anomalies"]))
@@ -1113,6 +1163,8 @@ def run_retro_scan(
 
     clean_records: list[dict[str, Any]] = []
     for r in records:
+        for sk in r.get("_table_skels") or []:
+            sk.pop("_labels",None)
         r_clean = {k: v for k, v in r.items() if not k.startswith("_")}
         clean_records.append(r_clean)
 
@@ -1132,7 +1184,10 @@ def run_retro_scan(
         "audits_scanned": len(clean_records),
         "audits_upgraded_or_confirmed": sum(1 for r in clean_records if r["confirmed_anomalies"]),
         "audits_with_leads_or_warnings": sum(1 for r in clean_records if r["warnings_or_leads"]),
-        "unique_bibliography_dois_checked": prev_dois_checked + len(set(all_cited_dois)) if reused_records else len(set(all_cited_dois)),
+        "unique_bibliography_dois_checked": checked_count,
+        "bibliography_dois_identified": len(cited),
+        "bibliography_source": "Crossref Retraction Watch, original DOI" if rw.is_file() else "OpenAlex cache",
+        "bibliography_sha256": __import__("hashlib").sha256(rw.read_bytes()).hexdigest() if rw.is_file() else None,
         "retracted_bibliography_dois_found": max(prev_ret_dois, len(all_ret_dois_merged)),
         "detectors": det_rollup,
         "audits": clean_records,
@@ -1159,10 +1214,10 @@ def run_retro_scan(
             ]
         )
         for r in clean_records:
-            post_v = "FINDING_CONFIRMED" if (r["prior_verdict"] == "FINDING_CONFIRMED" or r["confirmed_anomalies"]) else r["prior_verdict"]
+            post_v = "REVIEW_REQUIRED" if r["confirmed_anomalies"] else r["prior_verdict"]
             parts: list[str] = []
             for c in r["confirmed_anomalies"]:
-                parts.append(f"CONFIRMED:{c.get('verdict_code') or c.get('detector')}")
+                parts.append(f"SCREEN:{c.get('verdict_code') or c.get('detector')}")
             for ld in r["warnings_or_leads"][:5]:
                 parts.append(f"LEAD:{ld.get('kind')}")
             w.writerow(

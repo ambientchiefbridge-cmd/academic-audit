@@ -14,6 +14,7 @@ PLACEHOLDER_RE = re.compile(
 PLAIN_VERDICT_EXPLANATIONS: dict[str, str] = {
     "ARITHMETIC_IMPOSSIBILITY": "one or more reported averages or standard deviations cannot arise from any valid whole-number sample of the stated size",
     "BOUNDED_DISTRIBUTION_INFEASIBLE": "reported spread exceeds the mathematical maximum possible for scores inside the stated scale range",
+    "CLAIM_CONSISTENCY_MISMATCH": "matched results or analysis specifications disagree across the checked sources",
     "DECISION_P_MISMATCH": "a reported p-value crosses the statistical significance threshold opposite to what the paper's own test statistic gives",
     "MINOR_NHST_DRIFT": "a reported p-value differs from the exact value implied by the paper's test statistic without changing statistical significance",
     "DF_SAMPLE_SIZE_MISMATCH": "reported degrees of freedom do not match the paper's stated sample size and model structure",

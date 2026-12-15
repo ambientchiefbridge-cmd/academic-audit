@@ -75,7 +75,8 @@ VERDICT_CODE_LABELS: dict[str, str] = {
     "SEEDED_RNG_DATA_GENERATION": "published values reproduce a seeded pseudorandom generator stream without simulation disclosure",
     "DUPLICATE_IMAGE_REGION_DETECTED": "duplicated image region detected",
     "PRIMARY_DATA_REANALYSIS_MISMATCH": "open dataset reanalysis disagrees with text",
-    "REPRODUCED_CLEAN": "reproduced clean against source checks",
+    "REPRODUCED_CLEAN": "Selected checks passed",
+    "CLAIM_CONSISTENCY_MISMATCH": "Matched claims disagree",
 }
 
 FAMILY_LABELS: list[tuple[str, str]] = [
@@ -302,16 +303,15 @@ def load_published_audits(root: Path) -> list[dict[str, Any]]:
             except (OSError, json.JSONDecodeError):
                 snapshot = {}
 
-        superseded = any(r.get("claimed_outcome") == "AUDIT_SUPERSEDED_BY_COUNTERPROOF" for r in rebuttals)
+        from assessment import effective, metadata
         verdict = str(proof.get("overall_verdict") or manifest.get("overall_verdict") or "")
-        effective_verdict = "REPRODUCED_CLEAN" if superseded else verdict
+        proof, replay, superseded = effective(root,d.name,proof,manifest,rebuttals)
+        effective_verdict = proof["overall_verdict"]
         work_meta = proof.get("work_meta") or manifest.get("work_meta") or {}
         codes = sorted({str(c.get("claimed_verdict") or "") for c in (proof.get("checks") or []) if c.get("claimed_verdict")})
-        exam_scope = (
-            manifest.get("examination_scope")
-            if isinstance(manifest.get("examination_scope"), dict)
-            else infer_examination_scope(proof, snapshot)
-        )
+        if effective_verdict == "REVIEW_REQUIRED":
+            codes = []
+        exam_scope = infer_examination_scope(proof, snapshot)
         impact_info = resolve_headline_impact(proof, manifest, superseded=superseded)
         tier_info = resolve_severity_tier(proof, manifest, superseded=superseded, impact_info=impact_info)
         ps_reg_entry = ps_reg["by_work_id"].get(d.name) or ps_reg["by_doi"].get(_clean_doi(work_meta.get("doi")))
@@ -323,6 +323,7 @@ def load_published_audits(root: Path) -> list[dict[str, Any]]:
                 "track": str(proof.get("track") or manifest.get("track") or ""),
                 "stratum": str(work_meta.get("stratum") or manifest.get("stratum") or "stratified_random"),
                 "overall_verdict": verdict,
+                "reassessment": metadata(replay,proof),
                 "effective_verdict": effective_verdict,
                 "headline_finding_impact": impact_info["status"],
                 "headline_finding_label": impact_info["label"],
@@ -356,7 +357,7 @@ def load_published_audits(root: Path) -> list[dict[str, Any]]:
                 "journal_name": str(work_meta.get("journal_name") or "Unknown journal"),
                 "journal_issn": str(work_meta.get("journal_issn") or ""),
                 "subfield": str(work_meta.get("subfield") or "Unspecified subfield"),
-                "is_retracted": bool(work_meta.get("is_retracted", False)),
+                "is_retracted": bool(work_meta.get("is_retracted", False)) or ps_info["status"]=="retracted_prior",
                 "prior_scrutiny_flagged": ps_info["flagged"],
                 "prior_scrutiny_status": ps_info["status"],
                 "prior_scrutiny_label": ps_info["label"],
@@ -1900,7 +1901,7 @@ def _network_canvas_js(
           }
           if (n.kind === 'article') {
             interactiveSet[n.id] = true;
-            ctx.fillStyle = n.status === 'finding' ? 'rgba(239, 68, 68, 0.88)' : 'rgba(16, 185, 129, 0.78)';
+            ctx.fillStyle = n.status === 'finding' ? 'rgba(239, 68, 68, 0.88)' : n.status==='review' ? '#e2ae58' : 'rgba(16, 185, 129, 0.78)';
             ctx.beginPath();
             ctx.arc(p.x, p.y, n.status === 'finding' ? 2.0 : 1.55, 0, Math.PI * 2);
             ctx.fill();
@@ -2164,7 +2165,7 @@ def _network_canvas_js(
         if (n.kind === 'article') {
           sub = subPrefix + (n.status === 'finding'
             ? ('Confirmed discrepancy · ' + (n.journal || n.track))
-            : (n.status === 'clean' ? ('Clean control · ' + (n.journal || n.track)) : ('Queued lead · priority ' + n.priority_score)));
+            : (n.status === 'clean' ? ('Selected checks passed · ' + (n.journal || n.track)) : n.status === 'review' ? 'Review required' : ('Queued lead · priority ' + n.priority_score)));
         } else if (n.kind === 'researcher') {
           sub = (n.primary_institution_label ? (n.primary_institution_label + ' · ') : subPrefix)
             + (n.finding_count || 0) + 'F / ' + (n.clean_count || 0) + 'C · ' + (n.queued_count || 0) + ' queued';
@@ -2217,7 +2218,7 @@ def _network_canvas_js(
       html += '<table class="net-stats-list"><tbody>';
       html += '<tr><td>Verified audits</td><td class="num">' + esc(rg.audited_count) + '</td></tr>';
       html += '<tr><td>Confirmed discrepancies</td><td class="num">' + esc(rg.finding_count) + '</td></tr>';
-      html += '<tr><td>Clean controls</td><td class="num">' + esc(rg.clean_count) + '</td></tr>';
+      html += '<tr><td>Selected checks passed</td><td class="num">' + esc(rg.clean_count) + '</td></tr>';
       html += '<tr><td>Cataloged papers</td><td class="num">' + esc(rg.catalog_total.toLocaleString()) + '</td></tr>';
       html += '<tr><td>Institutions / researchers</td><td class="num">' + esc(rg.institution_count) + ' / ' + esc(rg.researcher_count) + '</td></tr>';
       html += '</tbody></table>';
@@ -2278,7 +2279,7 @@ def _network_canvas_js(
       }
       if (n.kind === 'article') {
         var eyCls = n.status === 'finding' ? 'is-finding' : (n.status === 'clean' ? 'is-clean' : 'is-queued');
-        var eyTxt = n.status === 'finding' ? 'Confirmed discrepancy' : (n.status === 'clean' ? 'Clean reproduction control' : 'Queued open-access paper');
+        var eyTxt = n.status === 'finding' ? 'Confirmed discrepancy' : (n.status === 'clean' ? 'Selected checks passed' : n.status === 'review' ? 'Review required' : 'Queued open-access paper');
         html += '<div class="net-ins-eyebrow ' + eyCls + '">' + esc(eyTxt) + '</div>';
         html += '<h3 class="net-ins-title">' + esc(n.label) + '</h3>';
         html += '<div class="net-ins-meta">' + esc(n.work_id) + ' (' + esc(n.track) + ')'
@@ -2315,7 +2316,7 @@ def _network_canvas_js(
         html += '<table class="net-stats-list"><tbody>';
         html += '<tr><td>Audited papers</td><td class="num">' + esc(n.audited_count || 0) + '</td></tr>';
         html += '<tr><td>Confirmed discrepancies</td><td class="num">' + esc(n.finding_count || 0) + '</td></tr>';
-        html += '<tr><td>Clean controls</td><td class="num">' + esc(n.clean_count || 0) + '</td></tr>';
+        html += '<tr><td>Selected checks passed</td><td class="num">' + esc(n.clean_count || 0) + '</td></tr>';
         html += '<tr><td>Open full-text queue</td><td class="num">' + esc(n.queued_count || 0) + ' (' + esc(n.mapped_queued_count || 0) + ' mapped)</td></tr>';
         html += '<tr><td>Concentration index</td><td class="num">' + esc(n.concentration_index || 0) + '</td></tr>';
         html += '</tbody></table>';
@@ -2823,7 +2824,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
     for r in records:
         if r["effective_verdict"] == "REPRODUCED_CLEAN":
             tax_counts["REPRODUCED_CLEAN"] += 1
-        else:
+        elif r["effective_verdict"] == "FINDING_CONFIRMED":
             for code in set(r["verdict_codes"]):
                 if code and code != "REPRODUCED_CLEAN":
                     tax_counts[code] += 1
@@ -3178,6 +3179,9 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
             "bundle_url": f"{REPO_URL}/tree/main/audits/{wid_r}",
             "track": rec["track"],
             "stratum": rec["stratum"],
+            "is_retracted": rec["is_retracted"],
+            "prior_scrutiny_status": rec["prior_scrutiny_status"],
+            "reassessment": rec["reassessment"],
             "overall_verdict": rec["overall_verdict"],
             "effective_verdict": rec["effective_verdict"],
             "headline_finding_impact": rec.get("headline_finding_impact") or "",
@@ -3247,7 +3251,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
                     "rebuttal_id": rev.get("rebuttal_id", ""),
                     "doi": c_doi,
                     "pmcid": c_pmc,
-                    "effective_verdict": "REPRODUCED_CLEAN" if act == "audit_superseded" else rec["effective_verdict"],
+                    "effective_verdict": rec["effective_verdict"],
                     "verdict_codes": rec["verdict_codes"],
                     "occurred_at_utc": rev.get("occurred_at_utc") or rec["published_at_utc"],
                     "payload_sha256": rec["payload_sha256"],
@@ -3291,6 +3295,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
         "head_sequence": len(change_events),
         "total_audits": len(records),
         "finding_count": sum(1 for r in records if r["effective_verdict"] == "FINDING_CONFIRMED"),
+        "review_count": sum(1 for r in records if r["effective_verdict"] == "REVIEW_REQUIRED"),
         "clean_count": sum(1 for r in records if r["effective_verdict"] == "REPRODUCED_CLEAN"),
         "audits_by_id": audits_by_id,
         "identifier_map": identifier_map,
@@ -3323,6 +3328,10 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
             "year": item["pub_year"],
             "journal": item["journal_name"],
             "verdict": item["effective_verdict"],
+            "is_retracted": item["is_retracted"],
+            "prior_scrutiny_status": item["prior_scrutiny_status"],
+            "examination_scope": item["examination_scope"],
+            "reassessment": item["reassessment"],
             "summary": " ".join(str(item.get("plain_summary") or "").split()),
             "url": f"../audits/{wid_r}/index.html",
         }
@@ -3398,6 +3407,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
     # 3. CATALOG.md
     total_n = len(records)
     finding_n = sum(1 for r in records if r["effective_verdict"] == "FINDING_CONFIRMED")
+    review_n = sum(1 for r in records if r["effective_verdict"] == "REVIEW_REQUIRED")
     clean_n = sum(1 for r in records if r["effective_verdict"] == "REPRODUCED_CLEAN")
     open_backlog = [w for w in works if w["id"] not in done_ids]
     work_by_id_map = {w["id"]: w for w in works}
@@ -3518,8 +3528,9 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
         trk = html.escape(r["track"])
         verd = html.escape(r["effective_verdict"])
         is_finding = r["effective_verdict"] == "FINDING_CONFIRMED"
-        status_cls = "status-finding" if is_finding else "status-clean"
-        status_lbl = "DISCREPANCY" if is_finding else "CLEAN"
+        pending = verd == "REVIEW_REQUIRED"
+        status_cls = "status-review" if pending else ("status-finding" if is_finding else "status-clean")
+        status_lbl = "REVIEW" if pending else ("DISCREPANCY" if is_finding else "PASSED")
         yr_s = f" ({r['pub_year']})" if r.get("pub_year") else ""
         raw_codes = list(r["verdict_codes"])
         active_finding_codes = [c for c in raw_codes if c and c != "REPRODUCED_CLEAN"] if is_finding else []
@@ -3531,7 +3542,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
                 for c in active_finding_codes
             )
         else:
-            finding_inner = html.escape(VERDICT_CODE_LABELS["REPRODUCED_CLEAN"])
+            finding_inner = "Review required" if pending else "Selected checks passed"
         summary_lines = [ln.strip() for ln in str(r.get("plain_summary") or "").splitlines() if ln.strip()]
         summary_html = "".join(f"<p>{html.escape(ln)}</p>" for ln in summary_lines)
         codes_attr = html.escape(" ".join(raw_codes).lower())
@@ -3688,7 +3699,8 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
         f'<option value="">All findings &amp; controls ({total_n})</option>'
         f'<optgroup label="Overall verdict">'
         f'<option value="FINDING_CONFIRMED">Any discrepancy confirmed ({finding_n})</option>'
-        f'<option value="REPRODUCED_CLEAN">Clean control - zero discrepancies ({clean_n})</option>'
+        f'<option value="REVIEW_REQUIRED">Review required ({review_n})</option>'
+        f'<option value="REPRODUCED_CLEAN">Selected checks passed ({clean_n})</option>'
         f'</optgroup>'
         + (f'<optgroup label="Severity tier">{"".join(tier_opt_parts)}</optgroup>' if tier_opt_parts else "")
         + (f'<optgroup label="Headline finding impact">{"".join(impact_opt_parts)}</optgroup>' if impact_opt_parts else "")
@@ -3954,24 +3966,26 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
   <dl>
     <div><dt>Completed audits</dt><dd>{total_n:,}</dd></div>
     <div><dt>Confirmed discrepancies</dt><dd>{finding_n:,}</dd></div>
-    <div><dt>Clean reproductions</dt><dd>{clean_n:,}</dd></div>
+    <div><dt><a href="audits/?filter=REVIEW_REQUIRED">Review required</a></dt><dd>{review_n:,}</dd></div>
+    <div><dt>Selected checks passed</dt><dd>{clean_n:,}</dd></div>
     <div><dt>Papers in queue</dt><dd>{len(ranked_open_ft):,}</dd></div>
   </dl>
-  <details><summary>Sample breakdown and confidence intervals</summary>
+  <details><summary>Completed audit breakdown</summary>
     <table class="ledger-summary" aria-label="Archive summary counts">
       <tbody>
         <tr><td>Completed verified audits</td><td class="sum-val">{total_n}</td></tr>
-        <tr><td>Confirmed discrepancies</td><td class="sum-val is-finding">{finding_n} ({finding_pct:.1f}%, 95% CI {100.0 * ci_lo:.1f}%&ndash;{100.0 * ci_hi:.1f}%)</td></tr>
+        <tr><td>Confirmed discrepancies</td><td class="sum-val is-finding">{finding_n} ({finding_pct:.1f}%)</td></tr>
         <tr><td>&nbsp;&nbsp;Tier 1 (headline / structural / integrity)</td><td class="sum-val is-finding">{tier_counts.get('tier1_headline_structural', 0)}</td></tr>
         <tr><td>&nbsp;&nbsp;Tier 2 (table / statistical arithmetic)</td><td class="sum-val">{tier_counts.get('tier2_table_arithmetic', 0)}</td></tr>
         <tr><td>&nbsp;&nbsp;Tier 3 (minor rounding / NHST drift)</td><td class="sum-val">{tier_counts.get('tier3_minor_rounding', 0)}</td></tr>
-        <tr><td>Clean reproduction controls</td><td class="sum-val is-clean">{clean_n}</td></tr>
+        <tr><td>Review required</td><td class="sum-val">{review_n}</td></tr>
+        <tr><td>Selected checks passed</td><td class="sum-val is-clean">{clean_n}</td></tr>
         <tr><td>Prior retraction, EOC, or scrutiny</td><td class="sum-val">{prior_any_n}</td></tr>
-        <tr><td>Stratified random cohort (N={random_n})</td><td class="sum-val">{random_find_n}/{random_n} ({random_pct:.1f}%, 95% CI {100.0 * r_ci_lo:.1f}%&ndash;{100.0 * r_ci_hi:.1f}%)</td></tr>
+        <tr><td>Catalog-tagged cohort (N={random_n})</td><td class="sum-val">{random_find_n}/{random_n} ({random_pct:.1f}%)</td></tr>
         <tr><td>Open full-text queue</td><td class="sum-val">{len(ranked_open_ft):,} of {len(open_backlog):,} cataloged</td></tr>
       </tbody>
     </table>
-    <p class="summary-note">The stratified random sample ({random_n} papers) excludes nominated and roster papers ({non_random_n}) so targeted picks do not skew cohort rates.</p>
+    <p class="summary-note"><a href="methods/#reassessment">View the archive reassessment and review queue</a>. These figures describe completed audits only. Priority selection and noncompletion limit generalization. The catalog cohort excludes {non_random_n} papers with other tags.</p>
   </details>
 </section>
 <section class="wordcloud-band" aria-label="Author and institution word clouds">
@@ -4099,7 +4113,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
   var HOME_AUDIT_LIMIT = {home_audit_limit};
   function matchesVerdictFilter(row, val) {{
     if (!val) return true;
-    if (val === 'FINDING_CONFIRMED' || val === 'REPRODUCED_CLEAN') return row.getAttribute('data-verdict') === val;
+    if (val === 'FINDING_CONFIRMED' || val === 'REVIEW_REQUIRED' || val === 'REPRODUCED_CLEAN') return row.getAttribute('data-verdict') === val;
     if (val === 'prior:any') return row.getAttribute('data-prior-scrutiny-flagged') === '1';
     if (val === 'prior:none') return row.getAttribute('data-prior-scrutiny-flagged') !== '1';
     if (val.indexOf('prior:') === 0) return row.getAttribute('data-prior-scrutiny') === val.slice(6);
@@ -4309,7 +4323,18 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
     fetch('/api/v1/lookup?q=' + encodeURIComponent(q), {{ headers: {{ 'Accept': 'application/json' }} }})
       .then(function(r) {{ if (!r.ok) throw new Error('api_' + r.status); return r.json(); }})
       .catch(function() {{ return fallbackLookup(q); }})
-      .then(function(data) {{ if (version === lookupVersion) renderLookup(data); }});
+      .then(function(data) {{
+        if (!data || version !== lookupVersion || !['audited','search_results'].includes(data.status)) return data;
+        return loadLocalIndex().then(function(idx) {{
+          if (!idx) return data;
+          ['audits','results'].forEach(function(k) {{
+            if (data[k]) data[k] = data[k].map(function(a) {{
+              return Object.assign({{}}, a, (idx.audits_by_id || {{}})[a.work_id] || {{}});
+            }});
+          }});
+          return data;
+        }});
+      }}).then(function(data) {{ if (version === lookupVersion) renderLookup(data); }});
   }}
   function renderLookup(data) {{
     if (!ulRes) return;
@@ -4322,8 +4347,9 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
       var items = (data.results || []).slice(0, 8);
       var lis = items.map(function(it) {{
         var tag = it.audit_status === 'audited'
-          ? '<span class="lookup-badge ' + (it.effective_verdict === 'REPRODUCED_CLEAN' ? 'is-clean' : 'is-finding') + '">' + (it.effective_verdict === 'REPRODUCED_CLEAN' ? 'Audited: clean' : 'Audited: discrepancy') + '</span>'
+          ? '<span class="lookup-badge ' + (it.effective_verdict === 'REPRODUCED_CLEAN' ? 'is-clean' : 'is-finding') + '">' + (it.effective_verdict === 'REPRODUCED_CLEAN' ? 'Selected checks passed' : it.effective_verdict === 'REVIEW_REQUIRED' ? 'Review required' : 'Audited: discrepancy') + '</span>'
           : (it.audit_status === 'queued' ? '<span class="lookup-badge is-queued">Queued</span>' : '<span class="lookup-badge is-ext">Unaudited</span>');
+        if (it.is_retracted) tag = '<strong>Retracted</strong> ' + tag;
         var pickVal = it.work_id || it.doi || it.openalex_id || it.title;
         return '<li><div><button type="button" class="lookup-pick" data-pick-query="' + escH(pickVal) + '">' + escH(it.title) + '</button><div class="lookup-meta">' + escH(it.journal_name || '') + (it.pub_year ? ' (' + escH(it.pub_year) + ')' : '') + (it.doi ? ' &middot; DOI: ' + escH(it.doi) : '') + '</div></div>' + tag + '</li>';
       }}).join('');
@@ -4334,7 +4360,9 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
       var a = data.audits[0];
       var isClean = a.effective_verdict === 'REPRODUCED_CLEAN';
       var bCls = isClean ? 'is-clean' : 'is-finding';
-      var bTxt = isClean ? 'Reproduced clean' : 'Confirmed discrepancy';
+      var bTxt = isClean ? 'Selected checks passed' : 'Confirmed discrepancy';
+      if (a.effective_verdict === 'REVIEW_REQUIRED') {{ bCls='is-ext'; bTxt='Review required'; }}
+      if (a.is_retracted) bTxt = 'Retracted · ' + bTxt;
       var impactNote = (!isClean && a.headline_finding_label) ? (' &middot; ' + a.headline_finding_label) : '';
       var relNote = a.match_relation === 'linked_version' ? ' (matched via linked preprint or journal version)' : '';
       var scope = a.examination_scope || {{}};
@@ -4471,7 +4499,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
   var entityLabel = '';
   function matchesVerdictFilter(row, val) {{
     if (!val) return true;
-    if (val === 'FINDING_CONFIRMED' || val === 'REPRODUCED_CLEAN') return row.getAttribute('data-verdict') === val;
+    if (val === 'FINDING_CONFIRMED' || val === 'REVIEW_REQUIRED' || val === 'REPRODUCED_CLEAN') return row.getAttribute('data-verdict') === val;
     if (val === 'prior:any') return row.getAttribute('data-prior-scrutiny-flagged') === '1';
     if (val === 'prior:none') return row.getAttribute('data-prior-scrutiny-flagged') !== '1';
     if (val.indexOf('prior:') === 0) return row.getAttribute('data-prior-scrutiny') === val.slice(6);
@@ -4546,7 +4574,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
     }} else if (!flt && prior) {{
       flt = 'prior:' + prior;
     }} else if (!flt && kind) {{
-      flt = (kind === 'REPRODUCED_CLEAN' || kind === 'FINDING_CONFIRMED') ? kind : ('code:' + kind);
+      flt = (kind === 'REPRODUCED_CLEAN' || kind === 'REVIEW_REQUIRED' || kind === 'FINDING_CONFIRMED') ? kind : ('code:' + kind);
     }} else if (!flt && fam) {{
       flt = 'family:' + fam;
     }}
@@ -4815,10 +4843,10 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
 <p>Verified audits merged into the archive by contributor handle and self-reported agent model. Download <a href="../data/by_contributor.csv">by_contributor.csv</a>, <a href="../data/by_model.csv">by_model.csv</a>, or <a href="../data/by_journal_by_model.csv">by_journal_by_model.csv</a>. Want to appear here? See <a href="../help/index.html">How you can help</a>.</p>
 <div class="note">Model finding rates vary systematically with both sampling stratum (priority-targeted vs random) and whether earlier runs suppressed small percentage errors. Tier 1 counts isolate headline-changing, structural, and integrity findings.</div>
 <h2>By contributor</h2>
-<table><thead><tr><th>GitHub handle</th><th>X handle</th><th>Verified audits</th><th>Confirmed discrepancies</th><th>Clean controls</th></tr></thead>
+<table><thead><tr><th>GitHub handle</th><th>X handle</th><th>Verified audits</th><th>Confirmed discrepancies</th><th>Selected checks passed</th></tr></thead>
 <tbody>{contrib_trs or '<tr><td colspan="5">No verified audits yet.</td></tr>'}</tbody></table>
 <h2>By agent model</h2>
-<table><thead><tr><th>Model</th><th>Verified audits</th><th>Confirmed discrepancies</th><th>Tier 1</th><th>Tier 2/3</th><th>Clean controls</th></tr></thead>
+<table><thead><tr><th>Model</th><th>Verified audits</th><th>Confirmed discrepancies</th><th>Tier 1</th><th>Tier 2/3</th><th>Selected checks passed</th></tr></thead>
 <tbody>{model_trs or '<tr><td colspan="6">No verified audits yet.</td></tr>'}</tbody></table>
 """
     (docs_dir / "contributors").mkdir(parents=True, exist_ok=True)
@@ -4879,7 +4907,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
     tax_trs = "".join(
         f"<tr><td><a href=\"../audits/index.html?kind={urllib.parse.quote(r['verdict_code'])}\">"
         f"<code>{html.escape(r['verdict_code'])}</code></a> &mdash; "
-        f"{html.escape(_verdict_short_label(r['verdict_code']) if r['verdict_code'] != 'REPRODUCED_CLEAN' else 'Clean control - zero discrepancies')}</td>"
+        f"{html.escape(_verdict_short_label(r['verdict_code']) if r['verdict_code'] != 'REPRODUCED_CLEAN' else 'Selected checks passed')}</td>"
         f"<td><a href=\"../audits/index.html?kind={urllib.parse.quote(r['verdict_code'])}\">{r['paper_count']}</a></td></tr>"
         for r in taxonomy_rows
     )
@@ -4901,19 +4929,41 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
             n_up = int(retro.get("audits_upgraded_or_confirmed") or 0)
             scanned_utc = html.escape(str(retro.get("generated_at_utc") or ""))
             retro_html = (
-                f"<h2>Adversarial concealment retro-scan ({n_tot} completed audits)</h2>"
+                f"<h2>Retrospective evidence screen ({n_tot} completed audits)</h2>"
                 f"<p>Deterministic eight-detector sweep across all {n_tot} completed audits "
-                f"(updated {scanned_utc}; {n_up} audit(s) with confirmed concealment discrepancies). "
+                f"(updated {scanned_utc}). {n_up} records contain detector signals or earlier findings. "
+                f"Coverage depends on accessible evidence. A surface indicates potential applicability. "
+                f"The citation screen matched {retro.get('retracted_bibliography_dois_found',0)} retracted DOIs among {retro.get('unique_bibliography_dois_checked',0):,} references checked against Crossref Retraction Watch. A citation alone establishes neither dependency nor error. "
                 f"<a href=\"../data/concealment_retro_scan.csv\">Download CSV</a> | "
                 f"<a href=\"../data/concealment_retro_scan.json\">Download JSON</a>.</p>"
                 f"<table><thead><tr><th>Detector</th><th>Audits scanned</th><th>Audits with surface</th>"
-                f"<th>Confirmed anomalies</th><th>Leads / warnings</th></tr></thead>"
+                f"<th>Signals including prior findings</th><th>Leads / warnings</th></tr></thead>"
                 f"<tbody>{det_trs}</tbody></table>"
             )
         except (OSError, json.JSONDecodeError):
             retro_html = ""
+    replay_html = ""
+    replay_pointer = data_dir / "replay.json"
+    if replay_pointer.is_file():
+        edition = json.loads(replay_pointer.read_bytes())["edition"]
+        prefix = f"../data/replay-{edition}/"
+        replay_dir = data_dir / ("replay-"+edition)
+        replay_records = json.loads((replay_dir/"index.json").read_bytes())["entries"]
+        n_verified = sum(r["verified"] for r in replay_records.values())
+        n_checks = sum(r["total"] for r in replay_records.values())
+        pending = sum(r["effective"]=="REVIEW_REQUIRED" for r in replay_records.values())
+        replay_html = f"""
+        <section id="reassessment"><h2>Archive reassessment · {edition}</h2>
+        <p>We reran {n_checks:,} saved checks across {len(replay_records):,} audits. {n_verified:,} returned the original classification with matching evidence.
+        {pending:,} papers required review. The original reports and timestamped files remain available on each article page.</p>
+        <p>A pass covers the selected checks. It requires two reproduced comparisons. Changed inputs, failed anchors, unavailable data and inconclusive calculations are listed separately. A new computational disagreement triggers review. A confirmed finding requires a supported discrepancy. Primary-result impact requires a linked claim and documented review.</p>
+        <p>Additional table checks changed the assessments of <a href="../audits/nutr-pmc7439969/">the D-dimer cohort</a> and <a href="../audits/educ-pmc9901295/">the educational games study</a>. Both concern supporting analyses.</p>
+        <p><a href="{prefix}index.json">Dated decisions and check IDs</a> · <a href="{prefix}review-queue.csv">Review queue by evidence type</a> · <a href="{REPO_URL}/blob/main/REASSESSMENT.md">Criteria and reproduction instructions</a></p>
+        <h3>Calibration and selection</h3><p>The arithmetic cross-check uses saved inputs without passing the original verdict to the calculation. It does not measure independently adjudicated error rates. The prospective sample is drawn separately from the historical priority queue. Its completion count starts at zero.</p>
+        <p><a href="{prefix}calibration.json">Results by family</a> · <a href="{prefix}calibration-frame.csv">Strata</a> · <a href="{prefix}independent.csv">Independent calculations</a> · <a href="{prefix}frame.csv">Prospective draws and probabilities</a></p></section>"""
     methods_body = (
-        f"<h1>Verdict taxonomy counts</h1><p>Distribution of deterministic kernel verdict codes across all verified audits. <a href=\"../data/by_taxonomy.csv\">Download CSV</a>.</p>"
+        f"<h1>Audit methods and results</h1>{replay_html}"
+        f"<h2>Verdict taxonomy counts</h2><p>Distribution of deterministic kernel verdict codes across all verified audits. <a href=\"../data/by_taxonomy.csv\">Download CSV</a>.</p>"
         f"<table><thead><tr><th>Verdict code</th><th>Audited papers</th></tr></thead><tbody>{tax_trs or '<tr><td colspan=\"2\">No records yet.</td></tr>'}</tbody></table>"
         f"{retro_html}"
     )
@@ -5443,7 +5493,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
 <div class="kpi-grid">
   <div class="kpi"><div class="val">{n_active_areas} active areas</div><div class="lbl">+ {n_frontier_areas} open frontiers ({net_summary['institution_nodes']} institutions, {net_summary['researcher_nodes']} researchers)</div></div>
   <div class="kpi"><div class="val">{net_summary['finding_articles']}</div><div class="lbl">Confirmed discrepancy articles</div></div>
-  <div class="kpi"><div class="val">{net_summary['clean_articles']}</div><div class="lbl">Clean reproduction controls</div></div>
+  <div class="kpi"><div class="val">{net_summary['clean_articles']}</div><div class="lbl">Selected checks passed</div></div>
   <div class="kpi"><div class="val">{net_summary['queued_articles']}</div><div class="lbl">Entity-linked queued candidates</div></div>
 </div>
 <div class="net-controls">
@@ -5611,13 +5661,13 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
 <p>Each audit runs deterministic Python checks directly against canonical public sources pinned by SHA-256 hash: NCBI PubMed Central JATS XML and Open Data S3 figures, open-access archival PDFs, ClinicalTrials.gov v2 JSON records, OpenAlex and Crossref metadata, CourtListener canonical caselaw opinions, pinned GitHub repository commits, and publicly deposited datasets. Automated verifiers test table margins and percentage conservation, discrete mean and standard deviation feasibility (GRIM, GRIMMER, and SPRITE MILP), analytical test-statistic and p-value agreement, regression confidence-interval algebra, synthetic dispersion and cloned summary tuples, deposited spreadsheet XML and correlation-matrix consistency, calibrated plot geometry and bar-length ratios, within-paper and cross-paper figure or sub-panel duplication, paper-versus-code configuration and logic mismatches, clinical trial endpoint changes, preprint-to-published version drift, retracted-citation and citation-to-claim accuracy, text and Bluebook footnote overlap, judicial quotation fidelity, and documented competing-interest omissions.</p>
 
 <h2>Scope and neutral reporting</h2>
-<p>Every record reports observable mathematical, documentary, or registry facts from public files. Audits do not make claims about personal intent, state of mind, or non-public records held outside the published text. Clean reproduction controls are published alongside discrepancies, and the archive tracks stratified random samples separately from nominated works so targeted checks do not distort cohort rates.</p>
+<p>Every record reports observable mathematical, documentary, or registry facts from public files. Audits do not make claims about personal intent, state of mind, or non-public records held outside the published text. The archive distinguishes selected checks that passed, confirmed discrepancies and cases requiring review. Catalog tags do not guarantee random selection. All rates describe completed records only.</p>
 
 <h2>Checkout leases and duplicate prevention</h2>
 <p>Before auditing a queued paper, contributors and coding agents check it out for 6 hours via <code>python tools/desk.py checkout &lt;work-id&gt;</code>, <code>python tools/desk.py next</code>, or the Reserve button on the <a href="../queue/index.html">Priority Queue</a>. Checkouts are stored as public GitHub <code>[CLAIM]</code> issues with lowest-issue-number tie-breaking, checked live by both the website and CLI, and closed automatically when a verified pull request merges or after 6 hours of inactivity.</p>
 
 <h2>Corrections and author rebuttals</h2>
-<p>Authors, journal editors, or independent readers can submit raw anonymized data, published errata, or deterministic counter-proofs through a <a href="{REPO_URL}/issues/new?template=rebuttal.yml" rel="noopener noreferrer">rebuttal issue</a> or pull request verified by <code>tools/verify_rebuttal.py</code>. Verified rebuttals are published directly at the top of the corresponding audit page without altering the original timestamped record. When a counter-proof resolves a discrepancy mathematically (for example, clarifying a multi-item composite scale), the effective verdict updates to clean reproduction while preserving full provenance.</p>
+<p>Authors, journal editors, or independent readers can submit raw anonymized data, published errata, or deterministic counter-proofs through a <a href="{REPO_URL}/issues/new?template=rebuttal.yml" rel="noopener noreferrer">rebuttal issue</a> or pull request verified by <code>tools/verify_rebuttal.py</code>. Verified rebuttals are published directly at the top of the corresponding audit page without altering the original timestamped record. A counter-proof resolves only the named check. Remaining findings and the minimum evidence requirement determine the current status.</p>
 
 <h2>Public lookup API and open exports</h2>
 <p>External tools, browser extensions, reference managers, and coding agents can query Academic Audit without authentication or API keys. Every public API endpoint returns CORS-open JSON:</p>
@@ -5959,7 +6009,8 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
 <div class="chk-stats" aria-label="Match summary">
   <div class="chk-stat"><span>Identifiers parsed</span><strong id="chk-n-parsed">0</strong></div>
   <div class="chk-stat"><span>Confirmed discrepancies</span><strong id="chk-n-finding">0</strong></div>
-  <div class="chk-stat"><span>Clean controls</span><strong id="chk-n-clean">0</strong></div>
+  <div class="chk-stat"><span>Review required</span><strong id="chk-n-review">0</strong></div>
+  <div class="chk-stat"><span>Selected checks passed</span><strong id="chk-n-clean">0</strong></div>
   <div class="chk-stat"><span>Not yet audited</span><strong id="chk-n-miss">0</strong></div>
 </div>
 
@@ -5968,7 +6019,8 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
     <span class="tip-help">Show:</span>
     <button type="button" class="btn btn-sec" data-chk-filter="all">All</button>
     <button type="button" class="btn btn-sec" data-chk-filter="finding">Confirmed discrepancies</button>
-    <button type="button" class="btn btn-sec" data-chk-filter="clean">Clean controls</button>
+    <button type="button" class="btn btn-sec" data-chk-filter="clean">Selected checks passed</button>
+    <button type="button" class="btn btn-sec" data-chk-filter="review">Review required</button>
     <button type="button" class="btn btn-sec" data-chk-filter="miss">Unaudited</button>
   </div>
   <div id="chk-results-wrap">
@@ -6074,9 +6126,9 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
     }}
     const trs = filtered.map((r) => {{
       const pillCls = r.bucket === "finding" ? "is-finding" : (r.bucket === "clean" ? "is-clean" : "is-miss");
-      const statusTxt = r.bucket === "finding" ? "Confirmed discrepancy" : (r.bucket === "clean" ? "Reproduced clean" : "Not yet audited");
+      const statusTxt = r.bucket === "finding" ? "Confirmed discrepancy" : (r.bucket === "clean" ? "Selected checks passed" : r.bucket === "review" ? "Review required" : "Not yet audited");
       const detail = r.audit
-        ? '<a href="' + esc(r.audit.url) + '"><strong>' + esc(r.audit.title || r.audit.id) + '</strong></a>' +
+        ? (r.audit.is_retracted ? '<strong>Retracted</strong> · ' : '') + '<a href="' + esc(r.audit.url) + '"><strong>' + esc(r.audit.title || r.audit.id) + '</strong></a>' +
           '<div class="tip-help">' + esc(r.audit.id) + (r.audit.journal ? ' &middot; ' + esc(r.audit.journal) : '') + (r.audit.year ? ' (' + esc(r.audit.year) + ')' : '') + '</div>' +
           (r.audit.summary ? '<div style="margin-top:4px;font-size:13.5px;">' + esc(r.audit.summary) + '</div>' : '')
         : '<span class="tip-help">No completed audit in catalog yet.</span>';
@@ -6114,13 +6166,14 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
         rows.push({{type: id.type, value: id.value, bucket: "miss", audit: null}});
       }} else {{
         for (const m of matches) {{
-          const bucket = m.verdict === "FINDING_CONFIRMED" ? "finding" : "clean";
-          if (bucket === "finding") cFind++; else cClean++;
+          const bucket = m.verdict === "FINDING_CONFIRMED" ? "finding" : m.verdict === "REPRODUCED_CLEAN" ? "clean" : "review";
+          if (bucket === "finding") cFind++; else if (bucket==="clean") cClean++;
           rows.push({{type: id.type, value: id.value, bucket: bucket, audit: m}});
         }}
       }}
     }}
     lastRows = rows;
+    document.getElementById("chk-n-review").textContent = String(rows.filter(r => r.bucket==="review").length);
     nFinding.textContent = String(cFind);
     nClean.textContent = String(cClean);
     nMiss.textContent = String(cMiss);
@@ -6140,6 +6193,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
   clrBtn.addEventListener("click", () => {{
     inputEl.value = "";
     lastRows = [];
+    document.getElementById("chk-n-review").textContent = "0";
     nParsed.textContent = "0"; nFinding.textContent = "0"; nClean.textContent = "0"; nMiss.textContent = "0";
     csvBtn.disabled = true;
     wrapEl.innerHTML = '<p class="tip-help">Run a check above to inspect matches.</p>';
@@ -6166,12 +6220,12 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
   }});
   csvBtn.addEventListener("click", () => {{
     if (!lastRows.length) return;
-    const hdr = ["identifier_type", "identifier_value", "status", "work_id", "title", "journal", "year", "report_url"];
+    const hdr = ["identifier_type", "identifier_value", "status", "work_id", "title", "journal", "year", "is_retracted", "prior_scrutiny", "examined", "check_ids", "report_url"];
     const escCsv = (v) => '"' + String(v || "").replace(/"/g, '""') + '"';
     const lines = [hdr.join(",")];
     for (const r of lastRows) {{
       const a = r.audit || {{}};
-      lines.push([r.type, r.value, r.bucket, a.id || "", a.title || "", a.journal || "", a.year || "", a.id ? "{PAGES_BASE_URL}/audits/" + a.id + "/" : ""].map(escCsv).join(","));
+      lines.push([r.type, r.value, r.bucket, a.id || "", a.title || "", a.journal || "", a.year || "", a.id ? String(a.is_retracted) : "", a.prior_scrutiny_status || "", (a.examination_scope || {{}}).scope_summary || "", ((a.reassessment || {{}}).check_ids || []).join(" "), a.id ? "{PAGES_BASE_URL}/audits/" + a.id + "/" : ""].map(escCsv).join(","));
     }}
     const blob = new Blob([lines.join("\\n") + "\\n"], {{type: "text/csv;charset=utf-8"}});
     const a = document.createElement("a");

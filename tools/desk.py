@@ -245,31 +245,37 @@ KERNEL_CHECK_SCHEMAS: dict[str, dict[str, Any]] = {
         "optional_params": ["mean_decimals", "sd_decimals", "items_per_score", "sample_sd"],
         "example_params": {"n": 40, "scale_min": 1, "scale_max": 5, "reported_mean": "4.80", "reported_sd": "1.20"},
     },
+    "claim_consistency": {
+        "summary": "Matched results, Holm/BH, margins, endpoints, flow, design, interactions, split groups or joins. See REASSESSMENT.md.",
+        "verdicts": ["CLAIM_CONSISTENCY_MISMATCH", "REPRODUCED_CLEAN"],
+        "required_params": ["mode", "inputs"], "optional_params": [],
+        "example_params": {"mode":"flow","inputs":{"parts":[32,18],"unit":"people","partition":True,"reported_total":50}},
+    },
     "nhst": {
         "summary": "Recompute exact analytical p-value from reported t, F, chi2, z, or r statistic and degrees of freedom.",
         "verdicts": ["DECISION_P_MISMATCH", "MINOR_NHST_DRIFT", "DF_SAMPLE_SIZE_MISMATCH", "REPRODUCED_CLEAN"],
         "required_params": ["test_type", "stat", "reported_p"],
-        "optional_params": ["p_operator", "df1", "df2", "tails", "alpha", "p_decimals", "stated_total_n", "num_groups_or_params"],
+        "optional_params": ["p_operator", "df1", "df2", "tails", "alpha", "p_decimals", "stated_total_n", "num_groups_or_params", "stat_decimals", "alternative", "df1_decimals", "df2_decimals"],
         "example_params": {"test_type": "t", "stat": 2.45, "reported_p": 0.018, "p_operator": "=", "df1": 48, "p_decimals": 3},
     },
     "contingency": {
         "summary": "Verify contingency table row/column totals, percentages, subject counts, and exact chi2/Fisher p-values.",
         "verdicts": ["CONTINGENCY_MARGIN_IMPOSSIBILITY", "DECISION_P_MISMATCH", "REPRODUCED_CLEAN"],
         "required_params": ["table"],
-        "optional_params": ["reported_row_totals", "reported_col_totals", "reported_percentages", "reported_p", "p_operator", "p_decimals", "alpha", "stated_subject_n"],
+        "optional_params": ["reported_row_totals", "reported_col_totals", "reported_percentages", "reported_p", "p_operator", "p_decimals", "alpha", "stated_subject_n", "test_method"],
         "example_params": {"table": [[18, 32], [11, 39]], "reported_row_totals": [50, 50], "reported_p": 0.12, "p_decimals": 2},
     },
     "registry_diff": {
         "summary": "Compare ClinicalTrials.gov, PROSPERO, ISRCTN, WHO ICTRP, OSF Registrations, AsPredicted, or AEA RCT records (plus optional Wayback pre-completion snapshots) against paper outcomes, enrollment, and registration timing.",
         "verdicts": ["REGISTERED_ENDPOINT_DIVERGENCE", "REPRODUCED_CLEAN"],
         "required_params": ["nct_source_id", "paper_claims"],
-        "optional_params": ["historical_source_id", "paper_received_date"],
+        "optional_params": ["historical_source_id", "paper_received_date", "first_public_source_id", "last_precompletion_source_id", "protocol_source_id", "sap_source_id"],
         "example_params": {
             "nct_source_id": "ctgov_nct01234567",
             "paper_claims": {
-                "primary_outcomes": ["HbA1c change at 12 weeks"],
-                "analyzed_enrollment": 120,
-                "discloses_retrospective_registration": False,
+                "published_primary_outcomes": ["HbA1c change at 12 weeks"],
+                "analyzed_n": 120,
+                "retrospective_registration_checked": True,
             },
             "paper_received_date": "2024-06-01",
         },
@@ -292,7 +298,7 @@ KERNEL_CHECK_SCHEMAS: dict[str, dict[str, Any]] = {
         "summary": "Check regression/OR/HR/SEM point estimate, 95% CI containment, SE/t/F algebraic bounds, and bivariate R-squared.",
         "verdicts": ["REGRESSION_CI_STAT_IMPOSSIBILITY", "REPRODUCED_CLEAN"],
         "required_params": [],
-        "optional_params": ["beta", "t_stat", "f_stat", "df_resid", "se", "ci_low", "ci_high", "reported_p", "reported_r", "reported_r2", "sample_n", "ci_level", "ci_tol", "r2_tol", "f_rel_tol"],
+        "optional_params": ["beta", "t_stat", "f_stat", "df_resid", "se", "ci_low", "ci_high", "reported_p", "reported_r", "reported_r2", "sample_n", "ci_level", "ci_tol", "r2_tol", "f_rel_tol", "reference", "beta_decimals", "se_decimals", "stat_decimals", "p_decimals"],
         "example_params": {"beta": 0.42, "se": 0.14, "ci_low": 0.15, "ci_high": 0.69, "df_resid": 180},
     },
     "synthetic_data_forensics": {
@@ -1285,6 +1291,7 @@ def _scaffold_starter_bundle(
             "overall_verdict": "REPRODUCED_CLEAN",
             "plain_summary": "[placeholder: Replace with 1 to 5 plain-English sentences (<= 650 characters) explaining what was checked and what the findings mean.]",
             "work_meta": work_meta,
+            "examination_inventory": [],
             "checks": [],
         }
         proof_path.write_text(json.dumps(starter_proof, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -1712,6 +1719,13 @@ def cmd_seal(args: argparse.Namespace) -> int:
         print(f"SEAL FAILED ({wid}): audit directory audits/{wid} not found.")
         return 1
 
+    if not rebuttal and not skip_ts and (bdir/"proof.json").is_file():
+        from inventory import publication_requirements, validate_inventory
+        proof = json.loads((bdir/"proof.json").read_bytes())
+        errors = validate_inventory(proof,"") or publication_requirements(proof)
+        if errors:
+            print("SEAL FAILED. See REASSESSMENT.md. "+" | ".join(errors))
+            return 1
     # Preserve existing contributor metadata if caller omitted flags during re-seal
     mf_path = bdir / "manifest.json"
     if not rebuttal and mf_path.is_file():
