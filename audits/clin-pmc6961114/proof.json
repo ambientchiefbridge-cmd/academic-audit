@@ -1,0 +1,304 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc6961114",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Primary breast cancer efficacy (HR 0.51, 95% CI 0.39-0.66) and Tables 1, 3, and 4 reproduce cleanly; discrepancies affect only the Abstract DCIS interval and Table 2 total percentages.",
+  "plain_summary": "Two arithmetic and interval discrepancies were confirmed in the IBIS-II long-term breast cancer prevention report. In the Abstract, the hazard ratio for oestrogen receptor-positive ductal carcinoma in situ is printed as 0.22 (0.78-0.65, p<0.0001), which has an inverted confidence interval outside the point estimate and contradicts the Results text (0.22, 0.07-0.65, p=0.0062). In Table 2, total non-breast cancers are printed as 147 (7.1%) versus 200 (9.8%) out of 1920 and 1944 women, whereas 147/1920 is 7.7% and 200/1944 is 10.3%.",
+  "what_still_stands": "The trial's primary efficacy finding stands intact: all Table 1 breast cancer hazard ratios (overall HR 0.51, 95% CI 0.39-0.66, p<0.0001; 0-5 years HR 0.39; >5 years HR 0.64), Table 2 organ-specific non-breast cancer percentages, Table 3 fracture totals, and Table 4 mortality counts and hazard ratios reproduce cleanly.",
+  "work_meta": {
+    "title": "Use of anastrozole for breast cancer prevention (IBIS-II): long-term results of a randomised controlled trial",
+    "doi": "10.1016/s0140-6736(19)32955-1",
+    "pmcid": "PMC6961114",
+    "openalex_id": "",
+    "pub_year": 2020,
+    "journal_name": "The Lancet",
+    "journal_issn": "0140-6736",
+    "subfield": "Clinical Trials & Interventional Medicine",
+    "stratum": "community_added",
+    "cited_by_count": 0,
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Cuzick J",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Sestak I",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Forbes JF",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Dowsett M",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Cawthorn S",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Mansel RE",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Loibl S",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Bonanni B",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Evans DG",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Howell A",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "IBIS-II investigators",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2020-01-11",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-abstract-dcis-erpos-hr",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6961114",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "especially in participants known to be oestrogen receptor-positive (0·22, 0·78–0·65, p<0·0001).",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "0·22",
+          "0·78",
+          "0·65",
+          "0·0001"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.22,
+        "ci_low": 0.78,
+        "ci_high": 0.65,
+        "decimals": 2,
+        "ratio_kind": "HR",
+        "ci_level": 0.95,
+        "reported_p": 0.0001,
+        "p_operator": "<",
+        "p_decimals": 4,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": true,
+        "rounding_precision_and_catchment_verified": true,
+        "table_or_methods_quote": "in particular for lesions known to be oestrogen-positive (0·22, 0·07–0·65, p=0·0062; figure 2)."
+      },
+      "counterfactual_summary": "The Abstract prints an inverted interval (ci_low 0.78 > ci_high 0.65) that excludes the point estimate 0.22, whereas the Results section prints 0.22 (0.07-0.65, p=0.0062), whose geometric midpoint is 0.213 and Wald p is 0.0077."
+    },
+    {
+      "id": "chk-t2-nonbreast-total-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6961114",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Anastrozole N=1920, n (%) Placebo, N=1944, n (%) Odds ratio (95% CI) Total 147 (7·1%) 200 (9·8%) 0·72 (0·57–0·91)",
+        "xpath": ".//table-wrap[@id='tbl2']",
+        "anchored_numbers": [
+          "1920",
+          "1944",
+          "147",
+          "7·1",
+          "200",
+          "9·8"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            147,
+            1773
+          ],
+          [
+            200,
+            1744
+          ]
+        ],
+        "reported_row_totals": [
+          1920,
+          1944
+        ],
+        "reported_percentages": [
+          {
+            "count": 147,
+            "denominator": 1920,
+            "reported_pct": 7.1,
+            "decimals": 1
+          },
+          {
+            "count": 200,
+            "denominator": 1944,
+            "reported_pct": 9.8,
+            "decimals": 1
+          }
+        ],
+        "reported_p": 0.0042,
+        "p_decimals": 4,
+        "stated_subject_n": 3864
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Overall, a 28% reduction in cancer incidence at non-breast sites occurred (147 vs 200 cases, OR 0·72, 95% CI 0·57–0·91, p=0·0042; table 2)."
+      },
+      "counterfactual_summary": "Using the printed arm totals N=1920 and N=1944 yields 147/1920 = 7.66% (7.7%) and 200/1944 = 10.29% (10.3%), differing by 0.56 and 0.49 percentage points from the printed 7.1% and 9.8%; Table 2 has no footnote explaining distinct denominators or multiple cancers per participant."
+    },
+    {
+      "id": "chk-t1-overall-breast-cancer-hr",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6961114",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Overall 85 vs 165 0·51 (0·39–0·66) <0·0001",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": [
+          "85",
+          "165",
+          "0·51",
+          "0·39",
+          "0·66"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.51,
+        "ci_low": 0.39,
+        "ci_high": 0.66,
+        "decimals": 2,
+        "ratio_kind": "HR",
+        "ci_level": 0.95,
+        "reported_p": 0.0001,
+        "p_operator": "<",
+        "p_decimals": 4,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "Analyses of the efficacy endpoints were based on hazard ratios (HRs) using Cox proportional hazard models, with corresponding 95% CIs"
+      },
+      "counterfactual_summary": "The primary overall breast cancer HR 0.51 (0.39-0.66, p<0.0001) has geometric midpoint 0.5073 and Wald p<0.0001, reproducing cleanly within rounding."
+    },
+    {
+      "id": "chk-t2-skin-cancer-contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6961114",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Skin 52 (2·7%) 85 (4·4%) 0·61 (0·42–0·88)",
+        "xpath": ".//table-wrap[@id='tbl2']",
+        "anchored_numbers": [
+          "52",
+          "2·7",
+          "85",
+          "4·4"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            52,
+            1868
+          ],
+          [
+            85,
+            1859
+          ]
+        ],
+        "reported_row_totals": [
+          1920,
+          1944
+        ],
+        "reported_percentages": [
+          {
+            "count": 52,
+            "denominator": 1920,
+            "reported_pct": 2.7,
+            "decimals": 1
+          },
+          {
+            "count": 85,
+            "denominator": 1944,
+            "reported_pct": 4.4,
+            "decimals": 1
+          }
+        ],
+        "stated_subject_n": 3864
+      },
+      "falsification_checks": {
+        "methods_quote": "Side-effects and secondary outcomes were compared between treatment groups using odds ratios (ORs) and Fisher exact significance tests."
+      },
+      "counterfactual_summary": "Skin cancer counts (52/1920 = 2.71% and 85/1944 = 4.37%) reproduce the printed 2.7% and 4.4% exactly at 1 decimal place."
+    },
+    {
+      "id": "chk-t4-all-deaths-hr",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6961114",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "All 69 (3·6%) 70 (3·6%) 0·96 (0·69–1·34)",
+        "xpath": ".//table-wrap[@id='tbl4']",
+        "anchored_numbers": [
+          "69",
+          "70",
+          "0·96",
+          "0·69",
+          "1·34"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.96,
+        "ci_low": 0.69,
+        "ci_high": 1.34,
+        "decimals": 2,
+        "ratio_kind": "HR",
+        "ci_level": 0.95,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "Analyses of the efficacy endpoints were based on hazard ratios (HRs) using Cox proportional hazard models, with corresponding 95% CIs"
+      },
+      "counterfactual_summary": "All-cause mortality HR 0.96 (0.69-1.34) has geometric midpoint 0.9616, matching the printed 0.96 within rounding."
+    }
+  ]
+}
