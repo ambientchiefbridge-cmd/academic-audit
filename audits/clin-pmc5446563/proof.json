@@ -1,0 +1,480 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc5446563",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "The WOMAN trial's primary composite endpoint, death due to bleeding, Table 1 baseline balance, and prospective registration on ClinicalTrials.gov (NCT00872469) and ISRCTN76912190 all verify cleanly. However, the printed 95% confidence interval for hysterectomy (RR 1.02, 95% CI 0.88-1.07) is arithmetically inconsistent with both the point estimate and the raw counts (358/10 032 vs 351/9985), whose Wald 95% CI is 0.88-1.17. A secondary rounding error also prints 546/9985 placebo composite events as 5.6% in Results prose versus 5.5% in Table 3 and the Summary.",
+  "what_still_stands": "The trial's primary composite endpoint (534/10 032 [5.3%] vs 546/9985 [5.5%], RR 0.97, 95% CI 0.87-1.09; p=0.65), key secondary finding of reduced death due to bleeding (155/10 036 [1.5%] vs 191/9985 [1.9%], RR 0.81, 95% CI 0.65-1.00; p=0.045), null effect on hysterectomy (358 [3.6%] vs 351 [3.5%], p=0.84), Table 1 randomization balance, and prospective registration all stand; only the printed upper 95% CI bound for hysterectomy (1.07 instead of 1.17) and the 5.6% prose rounding typo are inaccurate.",
+  "work_meta": {
+    "title": "Effect of early tranexamic acid administration on mortality, hysterectomy, and other morbidities in women with post-partum haemorrhage (WOMAN): an international, randomised, double-blind, placebo-controlled trial",
+    "doi": "10.1016/s0140-6736(17)30638-4",
+    "pmcid": "PMC5446563",
+    "openalex_id": "",
+    "pub_year": 2017,
+    "journal_name": "The Lancet",
+    "journal_issn": "0140-6736",
+    "subfield": "Clinical Trials & Interventional Medicine",
+    "stratum": "community_added",
+    "cited_by_count": 0,
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT00872469"
+    ],
+    "authors": [
+      {
+        "name": "WOMAN Trial Collaborators",
+        "orcid": null,
+        "position": "first"
+      }
+    ],
+    "institutions": [],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2017-05-27",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-rr-hysterectomy-ci",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc5446563",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "were done to control bleeding. The risk of hysterectomy was not reduced with tranexamic acid (358 [3·6%] done in the tranexamic acid group vs 351 [3·5%] in the placebo group, RR 1·02, 95% CI 0·88-1·07; p=0·84). The risk of hysterectomy",
+        "xpath": ".//sec[@id='cesec90']",
+        "anchored_numbers": [
+          "358",
+          "3",
+          "6",
+          "351",
+          "1",
+          "02",
+          "0",
+          "88",
+          "07",
+          "84"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.02,
+        "ci_low": 0.88,
+        "ci_high": 1.07,
+        "decimals": 2,
+        "ratio_kind": "RR",
+        "asymmetric_method_disclosed": false,
+        "ci_level": 0.95,
+        "reported_p": 0.84,
+        "p_operator": "=",
+        "p_decimals": 2
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": true,
+        "rounding_precision_and_catchment_verified": true,
+        "table_or_methods_quote": "For each binary outcome, we calculated risk ratios and 95% CIs and two-sided p values."
+      },
+      "counterfactual_summary": "The geometric midpoint of 0.88 and 1.07 is 0.970 (asymmetry z = 1.0004), incompatible with RR 1.02. From the printed 2x2 counts (358/10 032 vs 351/9985), the exact RR is 1.0152 and the Wald 95% CI is 0.8785 to 1.1731 (0.88-1.17), showing the printed upper bound 1.07 is a typographical substitution for 1.17."
+    },
+    {
+      "id": "chk-hysterectomy-2x2",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5446563",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "acid (358 [3·6%] patients in the tranexamic acid group vs 351 [3·5%] in the placebo group, RR 1·02, 95% CI 0·88-1·07; p=0·84). The composite primary endpoint of death from all causes or hysterectomy was not reduced",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "358",
+          "351",
+          "1",
+          "02",
+          "84"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            358,
+            9674
+          ],
+          [
+            351,
+            9634
+          ]
+        ],
+        "reported_row_totals": [
+          10032,
+          9985
+        ],
+        "reported_percentages": [
+          {
+            "count": 358,
+            "denominator": 10032,
+            "reported_pct": 3.6,
+            "decimals": 1
+          },
+          {
+            "count": 351,
+            "denominator": 9985,
+            "reported_pct": 3.5,
+            "decimals": 1
+          }
+        ],
+        "reported_p": 0.84,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "stated_subject_n": 20021
+      },
+      "falsification_checks": {
+        "methods_quote": "The primary analysis includes data for 20 021 (99·8%) women."
+      },
+      "counterfactual_summary": "Using the Table 3/4 denominator 10 032 for tranexamic acid and 9985 for placebo, 358/10 032 = 3.57% (3.6%) and 351/9985 = 3.52% (3.5%). Uncorrected chi-square p is 0.838 (0.84), matching the printed p value; using 10 036 gives p=0.843 (0.84)."
+    },
+    {
+      "id": "chk-primary-composite-table3",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5446563",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(0·76-1·06) Other or unknown 285/3606 (7·9%) 272/3652 (7·5%) 1·06 (0·90-1·24) p=0·15 * All patients 534/10 032 (5·3%) 546/9985 (5·5%) 0·97 (0·87-1·09) Two-sided p=0·65 Data are n (%) unless otherwise indicated.",
+        "xpath": ".//table-wrap[@id='tbl3']",
+        "anchored_numbers": [
+          "534",
+          "10",
+          "032",
+          "5",
+          "3",
+          "546",
+          "9985",
+          "65"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            534,
+            9498
+          ],
+          [
+            546,
+            9439
+          ]
+        ],
+        "reported_row_totals": [
+          10032,
+          9985
+        ],
+        "reported_percentages": [
+          {
+            "count": 534,
+            "denominator": 10032,
+            "reported_pct": 5.3,
+            "decimals": 1
+          },
+          {
+            "count": 546,
+            "denominator": 9985,
+            "reported_pct": 5.5,
+            "decimals": 1
+          }
+        ],
+        "reported_p": 0.65,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "stated_subject_n": 20021
+      },
+      "falsification_checks": {
+        "methods_quote": "All analyses were done on an intention-to-treat basis."
+      },
+      "counterfactual_summary": "534/10 032 = 5.32% (5.3%) and 546/9985 = 5.47% (5.5%), and uncorrected chi-square p = 0.649 (0.65), reproducing Table 3 cleanly."
+    },
+    {
+      "id": "chk-primary-prose-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc5446563",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "or hysterectomy was not reduced with tranexamic acid (534 [5·3%] tranexamic acid group vs 546 [5·6%] placebo group, RR 0·97, 95% CI 0·87-1·09; p=0·65). After adjusting for baseline risk, the risk ratio for",
+        "xpath": ".//sec[@id='cesec90']",
+        "anchored_numbers": [
+          "534",
+          "546",
+          "5",
+          "6"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            534,
+            9498
+          ],
+          [
+            546,
+            9439
+          ]
+        ],
+        "reported_row_totals": [
+          10032,
+          9985
+        ],
+        "reported_percentages": [
+          {
+            "count": 534,
+            "denominator": 10032,
+            "reported_pct": 5.3,
+            "decimals": 1
+          },
+          {
+            "count": 546,
+            "denominator": 9985,
+            "reported_pct": 5.6,
+            "decimals": 1
+          }
+        ],
+        "reported_p": 0.65,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "stated_subject_n": 20021
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "All patients 534/10 032 (5·3%) 546/9985 (5·5%) 0·97 (0·87-1·09) Two-sided p=0·65"
+      },
+      "counterfactual_summary": "546/9985 = 5.4682%, which rounds to 5.5% (as printed in the Summary and Table 3), whereas Results prose prints 5.6%."
+    },
+    {
+      "id": "chk-bleeding-death-table2",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5446563",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "death Tranexamic acid group (n=10 036) Placebo group (n=9985) RR (95% CI) p value (two-sided) Bleeding 155 (1·5%) 191 (1·9 %) 0·81 (0·65-1·00) 0·045 Pulmonary embolism 10 (0·1%) 11 (0·1) 0·90 (0·38-2·13)",
+        "xpath": ".//table-wrap[@id='tbl2']",
+        "anchored_numbers": [
+          "155",
+          "1",
+          "5",
+          "191",
+          "9",
+          "045"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            155,
+            9881
+          ],
+          [
+            191,
+            9794
+          ]
+        ],
+        "reported_row_totals": [
+          10036,
+          9985
+        ],
+        "reported_percentages": [
+          {
+            "count": 155,
+            "denominator": 10036,
+            "reported_pct": 1.5,
+            "decimals": 1
+          },
+          {
+            "count": 191,
+            "denominator": 9985,
+            "reported_pct": 1.9,
+            "decimals": 1
+          }
+        ],
+        "reported_p": 0.045,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "stated_subject_n": 20021
+      },
+      "falsification_checks": {
+        "methods_quote": "we planned to assess the effect of tranexamic acid on cause-specific mortality with death due to bleeding as the key secondary outcome."
+      },
+      "counterfactual_summary": "155/10 036 = 1.544% (1.5%), 191/9985 = 1.913% (1.9%), and uncorrected chi-square p = 0.0453 (0.045), matching Table 2."
+    },
+    {
+      "id": "chk-rr-bleeding-death",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5446563",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "death Tranexamic acid group (n=10 036) Placebo group (n=9985) RR (95% CI) p value (two-sided) Bleeding 155 (1·5%) 191 (1·9 %) 0·81 (0·65-1·00) 0·045 Pulmonary embolism 10 (0·1%) 11 (0·1) 0·90 (0·38-2·13)",
+        "xpath": ".//table-wrap[@id='tbl2']",
+        "anchored_numbers": [
+          "0",
+          "81",
+          "65",
+          "1",
+          "00",
+          "045"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.81,
+        "ci_low": 0.65,
+        "ci_high": 1.0,
+        "decimals": 2,
+        "ratio_kind": "RR",
+        "asymmetric_method_disclosed": false,
+        "ci_level": 0.95,
+        "reported_p": 0.045,
+        "p_operator": "=",
+        "p_decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "For each binary outcome, we calculated risk ratios and 95% CIs and two-sided p values."
+      },
+      "counterfactual_summary": "The log-scale midpoint of 0.65 and 1.00 is 0.806 (asymmetry z = 0.0425), overlapping the 0.81 rounding interval."
+    },
+    {
+      "id": "chk-baseline-carlisle-t1",
+      "check_type": "baseline_carlisle",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5446563",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "4 (<1%) 11 (<1%) Placenta fully delivered Yes 9089 (90%) 9016 (90%) No 962 (10%) 990 (10%) Primary cause of haemorrhage Uterine atony 6437 (64%) 6347 (63%) Placenta praevia or accreta 943 (9%) 935 (9%) Surgical trauma or tears",
+        "xpath": ".//table-wrap[@id='tbl1']"
+      },
+      "params": {
+        "variables": [
+          {
+            "name": "Delivery_in_hospital",
+            "type": "categorical",
+            "table": [
+              [
+                8869,
+                1181
+              ],
+              [
+                8756,
+                1251
+              ]
+            ]
+          },
+          {
+            "name": "Type_of_delivery",
+            "type": "categorical",
+            "table": [
+              [
+                7093,
+                2957
+              ],
+              [
+                7126,
+                2879
+              ]
+            ]
+          },
+          {
+            "name": "Time_since_delivery",
+            "type": "categorical",
+            "table": [
+              [
+                4852,
+                2678,
+                2517
+              ],
+              [
+                4733,
+                2691,
+                2574
+              ]
+            ]
+          },
+          {
+            "name": "Placenta_delivered",
+            "type": "categorical",
+            "table": [
+              [
+                9089,
+                962
+              ],
+              [
+                9016,
+                990
+              ]
+            ]
+          },
+          {
+            "name": "SBP_ge90",
+            "type": "categorical",
+            "table": [
+              [
+                8138,
+                1908
+              ],
+              [
+                8065,
+                1929
+              ]
+            ]
+          },
+          {
+            "name": "Haemodynamic_instability",
+            "type": "categorical",
+            "table": [
+              [
+                5961,
+                4090
+              ],
+              [
+                5898,
+                4110
+              ]
+            ]
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Patients were then randomly allocated to receive tranexamic acid or placebo by selection of the lowest numbered treatment pack from a box containing eight numbered packs"
+      },
+      "counterfactual_summary": "Correlation-adjusted Stouffer two-sided p is 0.6905 across 6 baseline categorical distributions, consistent with intact randomisation."
+    },
+    {
+      "id": "chk-registry-nct00872469",
+      "check_type": "registry_diff",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5446563",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "basis. This trial is registered with ISRCTN76912190 (Dec 8, 2008); ClinicalTrials.gov , number NCT00872469 ; and PACTR201007000192283. Findings Between March, 2010, and April, 2016, 20 060 women were",
+        "xpath": ".//abstract"
+      },
+      "params": {
+        "nct_source_id": "ctgov_nct00872469",
+        "paper_claims": {
+          "published_primary_outcomes": [
+            "proportion of women who die or undergo hysterectomy"
+          ],
+          "published_timeframe": "within 42 days of randomisation",
+          "analyzed_n": 20021,
+          "disclosed_in_paper": true,
+          "retrospective_registration_checked": true
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The primary outcome was a composite of death from all causes or hysterectomy within 42 days of randomisation."
+      },
+      "counterfactual_summary": "NCT00872469 was submitted 2009-03-30 (and ISRCTN76912190 registered 2008-12-08) prior to trial start in 2009-05/2010-03; registered enrollment (20 060) matches 20 060 randomised and 20 021 analyzed (ratio 0.9981), and the sample-size increase from 15 000 to 20 000 is explicitly disclosed."
+    }
+  ]
+}

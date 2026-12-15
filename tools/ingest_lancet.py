@@ -110,11 +110,10 @@ TRIAL_TITLE_RE = re.compile(
 )
 LANCET_INTERPUNCT_RE = re.compile(r"(?<=\d)\u00b7(?=\d)")
 LANCET_RATIO_CI_RE = re.compile(
-    r"\b(OR|aOR|HR|aHR|RR|aRR|IRR|(?:adjusted\s+)?(?:common\s+)?(?:odds|hazard|risk|incidence\s+rate)\s+ratio|"
-    r"relative\s+risk)\s*(?:was|were|of|=|:|\s)?\s*(\d+\.\d+)\s*"
-    r"(?:\(|\[|[,;]\s*95%\s*CI\s*[:=]?\s*\(?|,?\s*95%\s*CI\s*[:=]?\s*\(?)\s*(\d+\.\d+)\s*"
-    r"(?:[-\u2013\u2014]|to|,)\s*(\d+\.\d+)",
-    re.IGNORECASE,
+    r"\b(OR|aOR|HR|aHR|RR|aRR|IRR|(?i:(?:adjusted\s+)?(?:common\s+)?(?:odds|hazard|risk|incidence\s+rate)\s+ratio|"
+    r"relative\s+risk))(?i:\s*(?:was|were|of|=|:|\s))?\s*(\d+\.\d+)\s*"
+    r"(?i:\(|\[|[,;]\s*95%\s*CI\s*[:=]?\s*\(?|,?\s*95%\s*CI\s*[:=]?\s*\(?)\s*(\d+\.\d+)\s*"
+    r"(?i:[-\u2013\u2014]|to|,)\s*(\d+\.\d+)"
 )
 RATIO_KIND_MAP = {
     "odds ratio": "OR",
@@ -564,7 +563,11 @@ def screen_jats_xml_for_triage(
 
     llm_hits = (wave2.get("llm_residue") or {}).get("unquoted_residue_hits") or []
     tl_anom = (wave2.get("review_timeline") or {}).get("anomalies") or []
-    ratio_flagged = list(wave2.get("ratio_ci_flagged") or [])
+    ratio_flagged = [
+        x
+        for x in (wave2.get("ratio_ci_flagged") or [])
+        if re.match(r"^(?:OR|aOR|HR|aHR|RR|aRR|IRR)\b", str(x.get("quote") or "").strip())
+    ]
     seen_ratios = {str(x.get("quote") or "") for x in ratio_flagged}
     lancet_ratio_scanned = 0
     for m in LANCET_RATIO_CI_RE.finditer(full_text):

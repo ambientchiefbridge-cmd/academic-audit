@@ -194,7 +194,8 @@ class TestLancetIngest(unittest.TestCase):
             "<article><front><article-meta>"
             "<title-group><article-title>Lancet GBD UI Control</article-title></title-group>"
             "</article-meta></front><body>"
-            "<p>Modelled ratio was RR 1\u00b766 (95% UI 1\u00b733\u20132\u00b708).</p>"
+            "<p>Modelled ratio was RR 1\u00b766 (95% UI 1\u00b733\u20132\u00b708). "
+            "Threshold was 1\u00b720 or 1\u00b783 (0\u00b747\u20132\u00b747); ARR 1\u00b78 (0\u00b70 to 3\u00b71).</p>"
             "</body></article>"
         ).encode("utf-8")
         ci_res = screen_jats_xml_for_triage(interpunct_ci_xml, work_id="clin-pmc9000003", title="Lancet Ratio Test")
