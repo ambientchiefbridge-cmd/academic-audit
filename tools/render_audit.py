@@ -18,6 +18,7 @@ if str(TOOLS_DIR) not in sys.path:
 
 from plain_summary import resolve_plain_summary  # noqa: E402
 from scope_metadata import infer_examination_scope  # noqa: E402
+from headline_impact import resolve_headline_impact  # noqa: E402
 
 PAGES_BASE_URL = "https://academicaudit.site"
 REPO_URL = "https://github.com/ambientchiefbridge-cmd/academic-audit"
@@ -1087,6 +1088,20 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
         verdict_eyebrow = "Confirmed discrepancy"
         summary_heading = "What this finding means"
 
+    impact_info = resolve_headline_impact(proof, manifest, superseded=superseded)
+    headline_impact_subhead_html = ""
+    if not is_clean and impact_info["status"]:
+        impact_note_html = (
+            f' <span class="verdict-subhead-note">&middot; {html.escape(impact_info["note"])}</span>'
+            if impact_info["note"]
+            else ""
+        )
+        headline_impact_subhead_html = (
+            f'<p class="verdict-subhead {impact_info["css_class"]}" '
+            f'data-headline-impact="{html.escape(impact_info["status"])}">'
+            f'{html.escape(impact_info["label"])}{impact_note_html}</p>'
+        )
+
     summary_paras = "".join(f"<p>{html.escape(ln)}</p>" for ln in summary_lines)
     plain_box_cls = "plain-summary is-clean" if is_clean else "plain-summary"
 
@@ -1300,6 +1315,13 @@ main {{ max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 4
 .badge {{ display: inline-block; font: 700 11.5px/1.2 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 8px; border: 1px solid currentColor; margin-bottom: 10px; }}
 .badge-finding {{ color: var(--crimson); background: #fdf3f2; }}
 .badge-clean {{ color: var(--forest); background: #f0f8f3; }}
+.verdict-head {{ margin-bottom: 10px; }}
+.verdict-head .badge {{ margin-bottom: 0; }}
+.verdict-subhead {{ margin: 6px 0 0; font: 700 13px/1.35 var(--mono); letter-spacing: 0.02em; }}
+.verdict-subhead.is-affects {{ color: var(--crimson); }}
+.verdict-subhead.is-contained {{ color: var(--muted); }}
+.verdict-subhead.is-unclear {{ color: #8a5200; }}
+.verdict-subhead-note {{ font-weight: 400; color: var(--muted); }}
 .audit-head h1 {{ font: 700 clamp(24px, 3vw, 32px)/1.2 var(--serif); letter-spacing: -0.015em; margin: 0 0 10px; color: var(--ink); }}
 .citation-line {{ font: 14.5px/1.5 var(--serif); color: var(--muted); margin: 0 0 18px; }}
 .plain-summary {{ margin: 0; padding: 15px 18px; background: var(--paper-tint); border: 1px solid var(--rule); border-left: 4px solid var(--crimson); }}
@@ -1405,7 +1427,10 @@ footer {{ max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 2
 </div></nav>
 <main>
 <header class="audit-head">
-  <span class="badge {badge_class}">{html.escape(verdict_eyebrow)}</span>
+  <div class="verdict-head">
+    <span class="badge {badge_class}">{html.escape(verdict_eyebrow)}</span>
+    {headline_impact_subhead_html}
+  </div>
   <h1>{html.escape(title)}</h1>
   <p class="citation-line">{citation_html}</p>
   {action_bar_html}

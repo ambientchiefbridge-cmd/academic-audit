@@ -91,6 +91,7 @@ from forensics.table_ratio_and_subgroup import verify_log_ratio_ci_midpoint  # n
 from forensics.version_diff import resolve_work_versions  # noqa: E402
 from plain_summary import resolve_plain_summary  # noqa: E402
 from scope_metadata import get_verifier_git_commit, infer_examination_scope  # noqa: E402
+from headline_impact import VALID_HEADLINE_IMPACTS, resolve_headline_impact  # noqa: E402
 from sync_requests import sync_requests  # noqa: E402
 from sync_tips import sync_tips  # noqa: E402
 from priority_scorer import score_catalog_works, summarize_adaptive_priors  # noqa: E402
@@ -1403,6 +1404,7 @@ def cmd_schema(args: argparse.Namespace) -> int:
         "required_sections": list(REQUIRED_SECTIONS),
         "reproduced_clean_min_checks": 2,
         "plain_summary": "1 to 5 plain-English sentences (<= 650 chars, no placeholders or markdown headings)",
+        "headline_finding_impact": f"Optional proof.json enum in {list(VALID_HEADLINE_IMPACTS)} stating whether the discrepancy affects the paper's headline finding",
         "line_endings": "LF (\\n) only in report.md",
         "diagram_requirement": "At least one local diagrams/*.svg referenced in report.md (no <script> or on* attributes)",
     }
@@ -2901,6 +2903,7 @@ def cmd_manifest(args: argparse.Namespace) -> int:
             existing_mf = {}
     plain_summary = resolve_plain_summary(proof, existing_mf)
     exam_scope = infer_examination_scope(proof, snap)
+    impact_info = resolve_headline_impact(proof, existing_mf)
     verifier_commit = get_verifier_git_commit(ROOT) or str(existing_mf.get("verifier_git_commit") or "")
     mf = {
         "schema": "academic-audit-manifest.v1",
@@ -2920,6 +2923,10 @@ def cmd_manifest(args: argparse.Namespace) -> int:
         "work_meta": work_meta,
         "files": files_map,
     }
+    if impact_info["status"]:
+        mf["headline_finding_impact"] = impact_info["status"]
+        if impact_info["note"]:
+            mf["headline_finding_note"] = impact_info["note"]
     (bdir / "manifest.json").write_text(json.dumps(mf, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"Wrote manifest {bdir / 'manifest.json'}")
     return 0

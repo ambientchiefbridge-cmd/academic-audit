@@ -90,6 +90,7 @@ from forensics.version_diff import (  # noqa: E402
 from plain_summary import validate_plain_summary  # noqa: E402
 from safety_and_redact import scan_directory  # noqa: E402
 from scope_metadata import GIT_SHA40_RE, validate_examination_scope  # noqa: E402
+from headline_impact import validate_headline_impact  # noqa: E402
 from timestamp_proof import compute_bundle_payload_sha256, sha256_file, verify_tsr  # noqa: E402
 from verify_queue import is_public_https_url  # noqa: E402
 
@@ -1660,6 +1661,14 @@ def _run_gate_b(root: Path, bundle_dir: Path) -> tuple[bool, list[str]]:
         for p_err in validate_plain_summary(str(proof.get("plain_summary") or "")):
             errors.append(f"Gate B: {p_err}")
 
+    if "headline_finding_impact" in proof or "headline_finding_note" in proof:
+        for h_err in validate_headline_impact(
+            proof.get("headline_finding_impact"),
+            overall_verdict=str(proof.get("overall_verdict") or ""),
+            note=proof.get("headline_finding_note"),
+        ):
+            errors.append(f"Gate B: {h_err}")
+
     if "examination_scope" in proof:
         snap_b: dict[str, Any] = {}
         snap_b_path = bundle_dir / "source_snapshot.json"
@@ -1798,6 +1807,13 @@ def _run_gate_c(
         if "plain_summary" in mf:
             for p_err in validate_plain_summary(str(mf.get("plain_summary") or "")):
                 errors.append(f"Gate C: manifest.json {p_err}")
+        if "headline_finding_impact" in mf or "headline_finding_note" in mf:
+            for h_err in validate_headline_impact(
+                mf.get("headline_finding_impact"),
+                overall_verdict=str(mf.get("overall_verdict") or ""),
+                note=mf.get("headline_finding_note"),
+            ):
+                errors.append(f"Gate C: manifest.json {h_err}")
         if "verifier_git_commit" in mf and str(mf.get("verifier_git_commit") or "").strip():
             v_sha = str(mf.get("verifier_git_commit") or "").strip()
             if not GIT_SHA40_RE.fullmatch(v_sha):

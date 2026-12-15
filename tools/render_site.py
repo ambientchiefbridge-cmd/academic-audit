@@ -213,6 +213,7 @@ from render_social_cards import render_audit_social_card, render_site_social_car
 from render_wordclouds import render_site_wordclouds  # noqa: E402
 from scope_metadata import infer_examination_scope  # noqa: E402
 from syndicate_checks import build_evidence_guide_records  # noqa: E402
+from headline_impact import HEADLINE_IMPACT_LABELS, VALID_HEADLINE_IMPACTS, resolve_headline_impact  # noqa: E402
 
 
 def wilson_ci(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
@@ -293,6 +294,7 @@ def load_published_audits(root: Path) -> list[dict[str, Any]]:
             if isinstance(manifest.get("examination_scope"), dict)
             else infer_examination_scope(proof, snapshot)
         )
+        impact_info = resolve_headline_impact(proof, manifest, superseded=superseded)
 
         records.append(
             {
@@ -301,6 +303,10 @@ def load_published_audits(root: Path) -> list[dict[str, Any]]:
                 "stratum": str(work_meta.get("stratum") or manifest.get("stratum") or "stratified_random"),
                 "overall_verdict": verdict,
                 "effective_verdict": effective_verdict,
+                "headline_finding_impact": impact_info["status"],
+                "headline_finding_label": impact_info["label"],
+                "headline_finding_short_label": impact_info["short_label"],
+                "headline_finding_css": impact_info["css_class"],
                 "superseded_by_rebuttal": superseded,
                 "rebuttal_count": len(rebuttals),
                 "rebuttal_events": rebuttal_events,
@@ -586,6 +592,10 @@ table.docket tbody tr:hover {{ background: var(--paper-tint); }}
 .status-mark {{ display: block; font: 400 11px/1.2 var(--mono); letter-spacing: 0.04em; margin-bottom: 3px; }}
 .status-finding {{ color: var(--crimson); }}
 .status-clean {{ color: var(--forest); }}
+.impact-mark {{ display: block; font: 400 10.5px/1.25 var(--mono); margin: -1px 0 4px; }}
+.impact-mark.is-affects {{ color: var(--crimson); }}
+.impact-mark.is-contained {{ color: var(--muted); }}
+.impact-mark.is-unclear {{ color: #8a5200; }}
 .mono-id {{ font: 12px/1.3 var(--mono); color: var(--link); text-decoration: none; word-break: break-word; }}
 .mono-id:hover {{ text-decoration: underline; }}
 .entry-track {{ font: 11px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }}
@@ -2759,6 +2769,8 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             "stratum": rec["stratum"],
             "overall_verdict": rec["overall_verdict"],
             "effective_verdict": rec["effective_verdict"],
+            "headline_finding_impact": rec.get("headline_finding_impact") or "",
+            "headline_finding_label": rec.get("headline_finding_label") or "",
             "superseded_by_rebuttal": rec["superseded_by_rebuttal"],
             "rebuttal_count": rec["rebuttal_count"],
             "verdict_codes": rec["verdict_codes"],
@@ -3136,12 +3148,24 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 
         href = f"{href_prefix}{wid}/index.html"
         hide_attr = ' style="display:none;"' if hidden else ""
+        impact_status = str(r.get("headline_finding_impact") or "")
+        impact_short = str(r.get("headline_finding_short_label") or "")
+        impact_label = str(r.get("headline_finding_label") or "")
+        impact_css = str(r.get("headline_finding_css") or "")
+        impact_mark_html = (
+            f'<span class="impact-mark {html.escape(impact_css)}" title="{html.escape(impact_label, quote=True)}">'
+            f'{html.escape(impact_short)}</span>'
+            if is_finding and impact_short
+            else ""
+        )
         return (
             f'<tr data-track="{trk}" data-verdict="{verd}" data-codes="{codes_attr}" '
             f'data-finding-codes="{fcodes_attr}" data-families="{fams_attr}" '
+            f'data-headline-impact="{html.escape(impact_status)}" '
             f'data-author-keys="{akeys_attr}" data-inst-keys="{ikeys_attr}" '
             f'data-search-meta="{search_meta_attr}"{hide_attr}>'
             f'<td><span class="status-mark {status_cls}">{status_lbl}</span>'
+            f'{impact_mark_html}'
             f'<a class="mono-id" href="{href}">{wid}</a>'
             f'<div class="entry-track">{trk}</div></td>'
             f'<td><a class="entry-title" href="{href}">{html.escape(r["title"])}</a>'
@@ -3162,15 +3186,24 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     # Build discrepancy-category and specific-discrepancy-kind dropdown options across all completed audits
     code_counts: dict[str, int] = defaultdict(int)
     family_counts: dict[str, int] = defaultdict(int)
+    impact_counts: dict[str, int] = defaultdict(int)
     for r in records:
         if r["effective_verdict"] != "FINDING_CONFIRMED":
             continue
+        imp_st = str(r.get("headline_finding_impact") or "")
+        if imp_st:
+            impact_counts[imp_st] += 1
         fcodes = [c for c in r["verdict_codes"] if c and c != "REPRODUCED_CLEAN"]
         for c in set(fcodes):
             code_counts[c] += 1
         for fam in {VERDICT_CODE_FAMILY.get(c, "statistical") for c in fcodes}:
             family_counts[fam] += 1
 
+    impact_opt_parts = [
+        f'<option value="impact:{html.escape(imp_k)}">{html.escape(HEADLINE_IMPACT_LABELS[imp_k])} ({impact_counts[imp_k]})</option>'
+        for imp_k in VALID_HEADLINE_IMPACTS
+        if impact_counts.get(imp_k, 0) > 0
+    ]
     fam_opt_parts = [
         f'<option value="family:{html.escape(fk)}">{html.escape(flbl)} ({family_counts[fk]})</option>'
         for fk, flbl in FAMILY_LABELS
@@ -3186,6 +3219,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         f'<option value="FINDING_CONFIRMED">Any discrepancy confirmed ({finding_n})</option>'
         f'<option value="REPRODUCED_CLEAN">Clean control - zero discrepancies ({clean_n})</option>'
         f'</optgroup>'
+        + (f'<optgroup label="Headline finding impact">{"".join(impact_opt_parts)}</optgroup>' if impact_opt_parts else "")
         + (f'<optgroup label="Discrepancy category">{"".join(fam_opt_parts)}</optgroup>' if fam_opt_parts else "")
         + (f'<optgroup label="Specific discrepancy kind">{"".join(code_opt_parts)}</optgroup>' if code_opt_parts else "")
     )
@@ -3589,6 +3623,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   function matchesVerdictFilter(row, val) {{
     if (!val) return true;
     if (val === 'FINDING_CONFIRMED' || val === 'REPRODUCED_CLEAN') return row.getAttribute('data-verdict') === val;
+    if (val.indexOf('impact:') === 0) return row.getAttribute('data-headline-impact') === val.slice(7);
     if (val.indexOf('family:') === 0) return (' ' + (row.getAttribute('data-families') || '') + ' ').indexOf(' ' + val.slice(7) + ' ') !== -1;
     if (val.indexOf('code:') === 0) return (' ' + (row.getAttribute('data-finding-codes') || '') + ' ').indexOf(' ' + val.slice(5) + ' ') !== -1;
     return row.getAttribute('data-verdict') === val;
@@ -3819,6 +3854,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
       var isClean = a.effective_verdict === 'REPRODUCED_CLEAN';
       var bCls = isClean ? 'is-clean' : 'is-finding';
       var bTxt = isClean ? 'Reproduced clean' : 'Confirmed discrepancy';
+      var impactNote = (!isClean && a.headline_finding_label) ? (' &middot; ' + a.headline_finding_label) : '';
       var relNote = a.match_relation === 'linked_version' ? ' (matched via linked preprint or journal version)' : '';
       var scope = a.examination_scope || {{}};
       var scopeHtml = '';
@@ -3826,7 +3862,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         scopeHtml = '<div class="lookup-scope">' + scope.examined_labels.map(function(l) {{ return '<span class="lookup-chip is-examined">Examined: ' + escH(l) + '</span>'; }}).join('') + '</div>';
       }}
       ulRes.innerHTML = '<div class="lookup-card">' +
-        '<div class="lookup-card-head"><span class="lookup-badge ' + bCls + '">' + bTxt + escH(relNote) + '</span><button type="button" class="co-act" data-close-lookup="1">Close</button></div>' +
+        '<div class="lookup-card-head"><span class="lookup-badge ' + bCls + '">' + bTxt + impactNote + escH(relNote) + '</span><button type="button" class="co-act" data-close-lookup="1">Close</button></div>' +
         '<div class="lookup-title">' + escH(a.title) + '</div>' +
         '<p class="lookup-meta">' + escH(a.journal_name || '') + (a.pub_year ? ' (' + escH(a.pub_year) + ')' : '') + (a.doi ? ' &middot; DOI: ' + escH(a.doi) : '') + ' &middot; Audit ID: <code>' + escH(a.work_id) + '</code></p>' +
         '<p class="lookup-summary">' + escH(a.plain_summary || '') + '</p>' +
@@ -3955,6 +3991,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   function matchesVerdictFilter(row, val) {{
     if (!val) return true;
     if (val === 'FINDING_CONFIRMED' || val === 'REPRODUCED_CLEAN') return row.getAttribute('data-verdict') === val;
+    if (val.indexOf('impact:') === 0) return row.getAttribute('data-headline-impact') === val.slice(7);
     if (val.indexOf('family:') === 0) return (' ' + (row.getAttribute('data-families') || '') + ' ').indexOf(' ' + val.slice(7) + ' ') !== -1;
     if (val.indexOf('code:') === 0) return (' ' + (row.getAttribute('data-finding-codes') || '') + ' ').indexOf(' ' + val.slice(5) + ' ') !== -1;
     return row.getAttribute('data-verdict') === val;
