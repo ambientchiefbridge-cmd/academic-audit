@@ -1,0 +1,323 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc12979726",
+  "track": "nutrition-epi",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "does_not_affect_headline",
+  "plain_summary": "Seven deterministic checks were run on the EBCTCG pooled analysis of 155,746 women in The Lancet. Three Table 1 contingency impossibilities were confirmed in the archived JATS XML: an impossible cell count of 61 222 (21.1%) in an N=29 080 column (should be 6122), a column header N=15 295 where all rows sum to and use denominator 15 925 (also copied into Results text as 37.4% instead of 38.9%), and 6570/16 180 printed as 0.6% instead of 40.6%. ER-positive age counts and the primary Cox rate ratios (0.939, 0.963, 0.60) reproduced cleanly.",
+  "what_still_stands": "The primary findings of declining 10-year distant recurrence across 1990–2009 (annual RR 0.939 [95% CI 0.936–0.942] for ER-positive disease and 0.963 [0.960–0.967] for ER-negative disease), the adjusted rate ratios (0.60 [0.58–0.62] and 0.66 [0.63–0.70] for 2005–09 vs 1990–99), and the Table 2 Cox regression deviance reductions (80.5% and 89.8% explained by case-mix and treatment changes) stand unaffected because the confirmed errors are isolated typographical discrepancies in Table 1 and one derived percentage in Results prose (and were subsequently addressed by a Lancet erratum, DOI 10.1016/S0140-6736(25)01045-1).",
+  "work_meta": {
+    "title": "Reductions in recurrence in women with early breast cancer entering clinical trials between 1990 and 2009: a pooled analysis of 155 746 women in 151 trials",
+    "doi": "10.1016/s0140-6736(24)01745-8",
+    "pmcid": "PMC12979726",
+    "openalex_id": "W4403289059",
+    "pub_year": 2024,
+    "journal_name": "The Lancet",
+    "journal_issn": "0140-6736",
+    "subfield": "Global Health & Epidemiology",
+    "stratum": "community_added",
+    "cited_by_count": 85,
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Early Breast Cancer Trialists' Collaborative Group. Electronic address: bc.overview@ctsu.ox.ac.uk",
+        "orcid": null,
+        "position": "first"
+      }
+    ],
+    "institutions": [],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2024-10-01",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-t1-er-pos-nodes-1990-99",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc12979726",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "967 (36·6%) 5329 (33·5%) 6570 (0·6%) 3068 (34·8%) Four to nine positive nodes 18 664 (16·3%) 61 222 (21·1%) 8702 (19·1%) 3840 (9·5%) 8184 (20·0%) 3755 (23·6%) 3585 (22·2%) 844 (9·6%) Odds ratio",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": [
+          "61",
+          "222"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12979726",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "p<0·0001 .. 0·97 (0·95 to 1·00); p=0·024 Axillary nodal status Zero positive nodes 49 735 (43·3%) 10 673 (36·7%) 17 465 (38·4%) 21 597 (53·7%) 17 784 (43·4%) 6841 (43·0%) 6025 (37·2%) 4918 (55·7%)",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "10",
+            "673"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [10673, 12285, 61222]
+        ],
+        "reported_row_totals": [29080],
+        "reported_percentages": [
+          {
+            "count": 61222,
+            "denominator": 29080,
+            "reported_pct": 21.1,
+            "decimals": 1,
+            "check_any_integer_denominator": true
+          }
+        ],
+        "stated_subject_n": 29080
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": ".. .. Odds ratio between 2000-04 and 2005-09 .. 5·97 (5·74 to 6·21); p<0·0001 .. .. .. .. Odds ratios and p values are for comparisons between all time periods. * Excluding unknown."
+      },
+      "counterfactual_summary": "For ER-positive 1990-99 (N=29 080), axillary nodal counts 10 673 + 12 285 + 61 222 sum to 84 180 (excess 55 100), and 61 222 / 29 080 equals 210.53% rather than the printed 21.1%. Replacing 61 222 with 6122 restores exact column conservation (29 080), percentage (21.05% -> 21.1%), and overall sum (6122 + 8702 + 3840 = 18 664)."
+    },
+    {
+      "id": "chk-t1-er-neg-1990-99-n-mismatch",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc12979726",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(N=40 935) 1990-99 (N=15 295) 2000-04 (N=16 180) 2005-09 (N=8830) Age at diagnosis <35 years 3036 (2·6%) 640 (2·2%) 1318 (2·9%) 1078 (2·7%) 2520 (6·2%) 1113 (7·0%) 958 (5·9%) 449 (5·1%) 35-44 years",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": [
+          "15",
+          "295"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12979726",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(N=8830) Age at diagnosis <35 years 3036 (2·6%) 640 (2·2%) 1318 (2·9%) 1078 (2·7%) 2520 (6·2%) 1113 (7·0%) 958 (5·9%) 449 (5·1%) 35-44 years 17 962 (15·6%) 3560 (12·2%) 7351 (16·2%) 7051 (17·5%) 9769",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "1113",
+            "7",
+            "0"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12979726",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "47-62, vs 50 years, 43-58); 29 080 (25·3%) of women with oestrogen receptor-postive disease and 15 295 (37·4%; table 1 ) of those with oestrogen receptor-negative disease were diagnosed before",
+          "xpath": ".//sec[@id='cesec70']",
+          "anchored_numbers": [
+            "15",
+            "295"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [1113, 4044, 5210, 3903, 1655]
+        ],
+        "reported_row_totals": [15295],
+        "reported_percentages": [
+          {
+            "count": 1113,
+            "denominator": 15295,
+            "reported_pct": 7.0,
+            "decimals": 1
+          },
+          {
+            "count": 4044,
+            "denominator": 15295,
+            "reported_pct": 25.4,
+            "decimals": 1
+          },
+          {
+            "count": 5210,
+            "denominator": 15295,
+            "reported_pct": 32.7,
+            "decimals": 1
+          },
+          {
+            "count": 3903,
+            "denominator": 15295,
+            "reported_pct": 24.5,
+            "decimals": 1
+          },
+          {
+            "count": 1655,
+            "denominator": 15295,
+            "reported_pct": 10.4,
+            "decimals": 1
+          }
+        ],
+        "stated_subject_n": 15295
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": ".. .. Odds ratio between 2000-04 and 2005-09 .. 5·97 (5·74 to 6·21); p<0·0001 .. .. .. .. Odds ratios and p values are for comparisons between all time periods. * Excluding unknown."
+      },
+      "counterfactual_summary": "ER-negative 1990-99 age counts (1113+4044+5210+3903+1655) sum to 15 925, not the printed header N=15 295 (a 630-patient transposition error). All printed percentages in that column divide by 15 925, and 15 925 + 16 180 + 8830 equals the overall N=40 935."
+    },
+    {
+      "id": "chk-t1-er-neg-nodes-2000-04-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc12979726",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "nodes 46 412 (40·4%) 12 285 (42·3%) 19 328 (42·5%) 14 799 (36·8%) 14 967 (36·6%) 5329 (33·5%) 6570 (0·6%) 3068 (34·8%) Four to nine positive nodes 18 664 (16·3%) 61 222 (21·1%) 8702 (19·1%)",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": [
+          "6570"
+        ]
+      },
+      "params": {
+        "table": [
+          [6025, 6570, 3585]
+        ],
+        "reported_row_totals": [16180],
+        "reported_percentages": [
+          {
+            "count": 6570,
+            "denominator": 16180,
+            "reported_pct": 0.6,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": ".. .. Odds ratio between 2000-04 and 2005-09 .. 5·97 (5·74 to 6·21); p<0·0001 .. .. .. .. Odds ratios and p values are for comparisons between all time periods. * Excluding unknown."
+      },
+      "counterfactual_summary": "For ER-negative 2000-04 (N=16 180), nodal counts 6025 + 6570 + 3585 sum to 16 180, but 6570 / 16 180 equals 40.61% (40.6%), whereas Table 1 prints 0.6% (omitting the leading digit 4)."
+    },
+    {
+      "id": "chk-t1-er-pos-age-clean",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12979726",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(N=40 935) 1990-99 (N=15 295) 2000-04 (N=16 180) 2005-09 (N=8830) Age at diagnosis <35 years 3036 (2·6%) 640 (2·2%) 1318 (2·9%) 1078 (2·7%) 2520 (6·2%) 1113 (7·0%) 958 (5·9%) 449 (5·1%) 35-44 years",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": [
+          "3036",
+          "2",
+          "6"
+        ]
+      },
+      "params": {
+        "table": [
+          [640, 3560, 8408, 10024, 6448],
+          [1318, 7351, 14712, 14665, 7449],
+          [1078, 7051, 12877, 12525, 6705]
+        ],
+        "reported_row_totals": [29080, 45495, 40236],
+        "reported_col_totals": [3036, 17962, 35997, 37214, 20602],
+        "stated_subject_n": 114811
+      },
+      "falsification_checks": {
+        "methods_quote": "absolute risks to avoid reliance on a reference group that itself is subject to variability. 8 All p values are two-sided."
+      },
+      "counterfactual_summary": "All 15 ER-positive age-at-diagnosis counts across 1990-99, 2000-04, and 2005-09 conserve the printed period totals (29 080, 45 495, 40 236) and overall age totals (total 114 811) exactly."
+    },
+    {
+      "id": "chk-rr-cox-er-pos-annual",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12979726",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "time period (p<0·0001 for both groups). Cox regression by year of diagnosis yielded an RR of 0·939 (95% CI 0·936- 0·942) per calendar year in women with oestrogen receptor-positive tumours",
+        "xpath": ".//sec[@id='cesec70']",
+        "anchored_numbers": [
+          "0",
+          "939"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.939,
+        "ci_low": 0.936,
+        "ci_high": 0.942,
+        "decimals": 3,
+        "ratio_kind": "RR",
+        "ci_level": 0.95,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "absolute risks to avoid reliance on a reference group that itself is subject to variability. 8 All p values are two-sided."
+      },
+      "counterfactual_summary": "The geometric midpoint of [0.936, 0.942] is 0.9390, matching the printed annual ER-positive RR of 0.939 exactly."
+    },
+    {
+      "id": "chk-rr-cox-er-neg-annual",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12979726",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(95% CI 0·936- 0·942) per calendar year in women with oestrogen receptor-positive tumours and 0·963 (0·960-0·967) in the oestrogen receptor-negative group; outcomes improved more rapidly in",
+        "xpath": ".//sec[@id='cesec70']",
+        "anchored_numbers": [
+          "0",
+          "963"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.963,
+        "ci_low": 0.960,
+        "ci_high": 0.967,
+        "decimals": 3,
+        "ratio_kind": "RR",
+        "ci_level": 0.95,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "absolute risks to avoid reliance on a reference group that itself is subject to variability. 8 All p values are two-sided."
+      },
+      "counterfactual_summary": "The geometric midpoint of [0.960, 0.967] is 0.9635, compatible with the printed annual ER-negative RR of 0.963 within bound rounding."
+    },
+    {
+      "id": "chk-rr-cox-er-pos-adjusted",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12979726",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "with 1990-99, after adjusting for patient and tumour characteristics, the RR for 2005-09 was 0·60 (95% CI 0·58-0·62) for women with oestrogen receptor-positive tumours and 0·66 (0·63-0·70) for those with",
+        "xpath": ".//sec[@id='cesec70']",
+        "anchored_numbers": [
+          "0",
+          "60",
+          "95",
+          "58"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.60,
+        "ci_low": 0.58,
+        "ci_high": 0.62,
+        "decimals": 2,
+        "ratio_kind": "RR",
+        "ci_level": 0.95,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "absolute risks to avoid reliance on a reference group that itself is subject to variability. 8 All p values are two-sided."
+      },
+      "counterfactual_summary": "The geometric midpoint of [0.58, 0.62] is 0.5997, reproducing the printed adjusted ER-positive RR of 0.60 cleanly."
+    }
+  ]
+}
