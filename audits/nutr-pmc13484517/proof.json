@@ -1,0 +1,345 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc13484517",
+  "track": "nutrition-epi",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This audit recomputed the log-hazard intervals in Tables 2 and 3, two risk-ratio intervals in Table 4, and the sample-size totals in Table 1 of this cross-national study of five-year mortality among older Mexican-origin adults. All nine counted checks reproduce within rounding. One Table 4 row, the US dual-condition estimates, prints intervals that sit far off-centre from their point estimates; the paper does not state its interval method, so this was reported as an uncounted discrepancy rather than a finding.",
+  "work_meta": {
+    "title": "Aging with dual burdens: cross-national evidence on mortality among older Hispanic adults with diabetes and dementia.",
+    "doi": "10.1093/geronb/gbag130",
+    "pmcid": "PMC13484517",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "The journals of gerontology. Series B, Psychological sciences and social sciences",
+    "journal_issn": "1079-5014",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Hyeran Chung",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Alfonso Rojas-Alvarez",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Jose Eduardo Cabrero Castro",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Brian Downer",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "The University of Texas at El Paso",
+        "ror": null
+      },
+      {
+        "name": "The University of Texas Medical Branch at Galveston",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIA NIH HHS",
+      "National Institutes of Health",
+      "National Institutes of Health/National Institute on Aging",
+      "NCI NIH HHS",
+      "NIMHD NIH HHS",
+      "NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Marc A Garcia",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-t2-us-diabetes-hr-ci",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13484517",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Characteristic β SE HR [95% CI] p Panel A: United States ( N = 995) Neither condition (ref) Diabetes only 0.608 0.131 1.836 [1.421, 2.372] *** Dementia only 0.894 0.160 2.446 [1.787, 3.347] *** Dual conditions 0.976 0.203 2.653 [1.781,",
+        "xpath": ".//table-wrap[@id='gbag130-T2']",
+        "anchored_numbers": [
+          "0.608",
+          "0.131",
+          "1.836",
+          "1.421",
+          "2.372"
+        ]
+      },
+      "params": {
+        "beta": 0.608,
+        "se": 0.131,
+        "ci_low": 0.351361,
+        "ci_high": 0.863733,
+        "df_resid": 1000
+      },
+      "falsification_checks": {
+        "methods_quote": "Flexible parametric survival models (Batyrbekova et al., 2022; Lambert & Royston, 2009; Royston & Parmar, 2002) were fit rather than Cox proportional hazard models"
+      },
+      "counterfactual_summary": "Table 2 Panel A, diabetes only: printed beta 0.608 and SE 0.131 give a recomputed 95% interval on the log-hazard scale of [0.3509, 0.8651] (normal approximation, df set to 1000 because df is not printed). The printed HR interval, taken on the log scale as [0.351361, 0.863733], differs from this by less than the kernel tolerance of 0.03. No anomaly was flagged."
+    },
+    {
+      "id": "chk-t2-us-dual-hr-ci",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13484517",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "only 0.608 0.131 1.836 [1.421, 2.372] *** Dementia only 0.894 0.160 2.446 [1.787, 3.347] *** Dual conditions 0.976 0.203 2.653 [1.781, 3.952] *** Women (vs. men) -0.320 0.110 0.726 [0.585, 0.901] ** Panel B: Mexico ( N = 2,890) Neither",
+        "xpath": ".//table-wrap[@id='gbag130-T2']",
+        "anchored_numbers": [
+          "0.976",
+          "0.203",
+          "2.653",
+          "1.781",
+          "3.952"
+        ]
+      },
+      "params": {
+        "beta": 0.976,
+        "se": 0.203,
+        "ci_low": 0.577175,
+        "ci_high": 1.374222,
+        "df_resid": 1000
+      },
+      "falsification_checks": {
+        "methods_quote": "Flexible parametric survival models (Batyrbekova et al., 2022; Lambert & Royston, 2009; Royston & Parmar, 2002) were fit rather than Cox proportional hazard models"
+      },
+      "counterfactual_summary": "Table 2 Panel A, dual conditions: printed beta 0.976 and SE 0.203 give a recomputed 95% interval on the log-hazard scale of [0.5776, 1.3744] (normal approximation, df set to 1000 because df is not printed). The printed HR interval, taken on the log scale as [0.577175, 1.374222], differs from this by less than the kernel tolerance of 0.03. No anomaly was flagged."
+    },
+    {
+      "id": "chk-t2-us-women-hr-ci",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13484517",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.894 0.160 2.446 [1.787, 3.347] *** Dual conditions 0.976 0.203 2.653 [1.781, 3.952] *** Women (vs. men) -0.320 0.110 0.726 [0.585, 0.901] ** Panel B: Mexico ( N = 2,890) Neither condition (ref) Diabetes only 0.432 0.097 1.540 [1.272,",
+        "xpath": ".//table-wrap[@id='gbag130-T2']",
+        "anchored_numbers": [
+          "0.320",
+          "0.110",
+          "0.726",
+          "0.585",
+          "0.901"
+        ]
+      },
+      "params": {
+        "beta": -0.32,
+        "se": 0.11,
+        "ci_low": -0.536143,
+        "ci_high": -0.10425,
+        "df_resid": 1000
+      },
+      "falsification_checks": {
+        "methods_quote": "Flexible parametric survival models (Batyrbekova et al., 2022; Lambert & Royston, 2009; Royston & Parmar, 2002) were fit rather than Cox proportional hazard models"
+      },
+      "counterfactual_summary": "Table 2 Panel A, women vs men: printed beta -0.32 and SE 0.11 give a recomputed 95% interval on the log-hazard scale of [-0.5359, -0.1041] (normal approximation, df set to 1000 because df is not printed). The printed HR interval, taken on the log scale as [-0.536143, -0.10425], differs from this by less than the kernel tolerance of 0.03. No anomaly was flagged."
+    },
+    {
+      "id": "chk-t2-mx-dual-hr-ci",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13484517",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "only 0.432 0.097 1.540 [1.272, 1.865] *** Dementia only 0.830 0.098 2.292 [1.893, 2.776] *** Dual conditions 1.319 0.123 3.740 [2.937, 4.763] *** Women (vs. men) 0.231 0.072 1.260 [1.093, 1.451] ** Note . CI = confidence interval; H-EPESE",
+        "xpath": ".//table-wrap[@id='gbag130-T2']",
+        "anchored_numbers": [
+          "1.319",
+          "0.123",
+          "3.740",
+          "2.937",
+          "4.763"
+        ]
+      },
+      "params": {
+        "beta": 1.319,
+        "se": 0.123,
+        "ci_low": 1.077389,
+        "ci_high": 1.560878,
+        "df_resid": 1000
+      },
+      "falsification_checks": {
+        "methods_quote": "Flexible parametric survival models (Batyrbekova et al., 2022; Lambert & Royston, 2009; Royston & Parmar, 2002) were fit rather than Cox proportional hazard models"
+      },
+      "counterfactual_summary": "Table 2 Panel B, dual conditions: printed beta 1.319 and SE 0.123 give a recomputed 95% interval on the log-hazard scale of [1.0776, 1.5604] (normal approximation, df set to 1000 because df is not printed). The printed HR interval, taken on the log scale as [1.077389, 1.560878], differs from this by less than the kernel tolerance of 0.03. No anomaly was flagged."
+    },
+    {
+      "id": "chk-t3-mx-men-dual-hr-ci",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13484517",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.136 1.482 1.135 1.934 ** Dementia only 0.810 0.126 2.248 1.757 2.878 *** Dual conditions 1.292 0.153 3.639 2.695 4.913 *** Women (vs. men) 0.201 0.100 1.223 1.004 1.489 * Note . H-EPESE = Hispanic Established",
+        "xpath": ".//table-wrap[@id='gbag130-T3']",
+        "anchored_numbers": [
+          "1.292",
+          "0.153",
+          "3.639",
+          "2.695",
+          "4.913"
+        ]
+      },
+      "params": {
+        "beta": 1.292,
+        "se": 0.153,
+        "ci_low": 0.991398,
+        "ci_high": 1.591885,
+        "df_resid": 1000
+      },
+      "falsification_checks": {
+        "methods_quote": "Flexible parametric survival models (Batyrbekova et al., 2022; Lambert & Royston, 2009; Royston & Parmar, 2002) were fit rather than Cox proportional hazard models"
+      },
+      "counterfactual_summary": "Table 3 Panel B, men with dual conditions: printed beta 1.292 and SE 0.153 give a recomputed 95% interval on the log-hazard scale of [0.9918, 1.5922] (normal approximation, df set to 1000 because df is not printed). The printed HR interval, taken on the log scale as [0.991398, 1.591885], differs from this by less than the kernel tolerance of 0.03. No anomaly was flagged."
+    },
+    {
+      "id": "chk-t4-us-dementia-rr-log-midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13484517",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "[0.698, 0.769] Diabetes only 0.579 0.154 0.790 [0.525, 0.639] [0.087, 0.221] [0.708, 0.881] Dementia only 0.492 0.241 0.672 [0.415, 0.583] [0.148, 0.333] [0.561, 0.803] Dual conditions 0.366 0.367 0.500 [0.363, 0.599]",
+        "xpath": ".//table-wrap[@id='gbag130-T4']",
+        "anchored_numbers": [
+          "0.672",
+          "0.561",
+          "0.803"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.672,
+        "ci_low": 0.561,
+        "ci_high": 0.803,
+        "decimals": 3,
+        "ratio_kind": "RR",
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "Five-year survival probabilities, risk differences, and risk ratios were estimated by g-computation, averaging individual-level model-based predictions over each country"
+      },
+      "counterfactual_summary": "US dementia-only risk ratio 0.672 with printed interval [0.561, 0.803]: log-scale midpoint 0.6712 against printed 0.672, asymmetry z 0.0133; no anomaly flagged."
+    },
+    {
+      "id": "chk-t4-mx-dual-rr-log-midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13484517",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Dementia only 0.568 0.207 0.733 [0.521, 0.620] [0.152, 0.261] [0.669, 0.804] Dual conditions 0.409 0.366 0.528 [0.341, 0.491] [0.289, 0.443] [0.439, 0.635] Note . CI = confidence interval; H-EPESE = Hispanic Established Populations for the Epidemiologic",
+        "xpath": ".//table-wrap[@id='gbag130-T4']",
+        "anchored_numbers": [
+          "0.528",
+          "0.439",
+          "0.635"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.528,
+        "ci_low": 0.439,
+        "ci_high": 0.635,
+        "decimals": 3,
+        "ratio_kind": "RR",
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "Five-year survival probabilities, risk differences, and risk ratios were estimated by g-computation, averaging individual-level model-based predictions over each country"
+      },
+      "counterfactual_summary": "Mexico dual-condition risk ratio 0.528 with printed interval [0.439, 0.635]: log-scale midpoint 0.528 against printed 0.528, asymmetry z 0.0004; no anomaly flagged."
+    },
+    {
+      "id": "chk-t1-us-denominator-conservation",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13484517",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Diabetes only Dementia only Dual conditions N Mean/% SD n Mean/% SD n Mean/% SD n Mean/% SD Panel A: United States ( N = 995) 555 256 121 63 Mortality (%) 25.586 0.437 39.844 0.491 57.025 0.497 63.492 0.485 Individual factors Age (mean)",
+        "xpath": ".//table-wrap[@id='gbag130-T1']",
+        "anchored_numbers": [
+          "995",
+          "555",
+          "256",
+          "121",
+          "63"
+        ]
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 995,
+        "supplement_subgroup_ns": [
+          555,
+          256,
+          121,
+          63
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "falsification_checks": {
+        "methods_quote": "After excluding respondents who did not consent to linkage (n = 554), lacked continuous Medicare enrollment (n = 501), or were not enrolled for at least one quarter afterward (n = 10)"
+      },
+      "counterfactual_summary": "Table 1 Panel A (US): printed subgroup counts [555, 256, 121, 63] sum to 995, equal to the printed analyzed N of 995, with zero declared missing or excluded. Derived for this panel: the printed mortality percentages multiplied by each subgroup n give whole-number death counts (142, 102, 69 and 40 deaths, in subgroup order) that reproduce the printed percentages to three decimals."
+    },
+    {
+      "id": "chk-t1-mx-denominator-conservation",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13484517",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.400 23.140 0.423 31.746 0.469 Stroke (%) 13.694 0.344 17.578 0.381 23.140 0.423 34.921 0.481 Panel B: Mexico ( N = 2,890) 1,820 507 411 152 Mortality (%) 21.813 0.413 29.191 0.455 52.068 0.500 59.211 0.493 Individual factors Age (mean)",
+        "xpath": ".//table-wrap[@id='gbag130-T1']",
+        "anchored_numbers": [
+          "2,890",
+          "1,820",
+          "507",
+          "411",
+          "152"
+        ]
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 2890,
+        "supplement_subgroup_ns": [
+          1820,
+          507,
+          411,
+          152
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "falsification_checks": {
+        "methods_quote": "After excluding those with missing key variables (n = 26), the final MHAS sample includes 2,890 respondents"
+      },
+      "counterfactual_summary": "Table 1 Panel B (Mexico): printed subgroup counts [1820, 507, 411, 152] sum to 2890, equal to the printed analyzed N of 2890, with zero declared missing or excluded. Derived for this panel: the printed mortality percentages multiplied by each subgroup n give whole-number death counts (397, 148, 214 and 90 deaths, in subgroup order) that reproduce the printed percentages to three decimals."
+    }
+  ]
+}
