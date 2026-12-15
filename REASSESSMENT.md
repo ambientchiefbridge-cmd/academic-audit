@@ -14,14 +14,27 @@ The [dated ledger](docs/data/replay-2026-12-15/index.json) covers 1,923 submissi
 | Blocked | 7 | A required source was unavailable |
 | **Total** | **10,643** | **26 additional comparisons are recorded separately** |
 
-The archive now shows 1,438 papers where selected checks passed, 386 with supported discrepancies and 99 requiring review. Of the latter, 66 previously passed and 33 had findings. Two previous passes acquired independently supported table findings.
+The initial replay showed 1,438 papers where selected checks passed, 386 with supported discrepancies and 99 requiring review. Of the latter, 66 previously passed and 33 had findings. Two previous passes acquired independently supported table findings.
 
 - [D-dimer cohort](docs/data/replay-2026-12-15/nutr-pmc7439969.json) covers the incorrect printed percentage and three Pearson calculations in [Table 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC7439969/#t0015).
 - [Educational games](docs/data/replay-2026-12-15/educ-pmc9901295.json) covers two Levene tests and two correlations in [Tables 2 and 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC9901295/#tab2).
-- [Mortality totals](docs/data/replay-2026-12-15/nutr-pmc11126520.json) includes all 25 age rows for each of two annual totals. [Exposure means](docs/data/replay-2026-12-15/appl-pmc9480977.json) uses valid measurements in each site and arm. The two remaining checks of [this trial](docs/data/replay-2026-12-15/clin-pmc9170782.json) reproduce participant counts and duration while the enrollment comparison remains unresolved.
+- [Mortality totals](docs/data/replay-2026-12-15/nutr-pmc11126520.json) includes all 25 age rows for each of two annual totals. [Exposure means](docs/data/replay-2026-12-15/appl-pmc9480977.json) uses valid measurements in each site and arm. The two remaining checks of [this trial](docs/data/replay-2026-12-15/clin-pmc9170782.json) reproduce participant counts and duration and the follow-up distinguished the two registered populations.
 - The [dementia commission](https://pmc.ncbi.nlm.nih.gov/articles/PMC12695677/) received a correction. [The retraction](https://pmc.ncbi.nlm.nih.gov/articles/PMC10834372/) concerned a different article. The audit's numerical discrepancy remains separate from its publication history.
 
 A pass requires at least two supported comparisons. A disagreement prompts review unless a separately recorded resolution addresses it. The effective view filters unsupported check IDs. Passing some tests provides no assurance about unexamined claims. A new counter-proof needs the target check ID, matching family, changed inputs and correction basis. Other discrepancies stay open. Selected checks that pass can coexist with a publication retraction. Review cases are omitted from the two-state Evidence Guide export and remain available through the public reference index and audit ledger.
+
+### Completed reviews
+
+All 99 cases marked `REVIEW_REQUIRED` in the December 15 replay now have [individual decisions](docs/data/reviews-2026-12-15/index.json) and a [CSV summary](docs/data/reviews-2026-12-15/reviews.csv). The public index has **1,490 selected passes, 433 confirmed discrepancies and zero pending reviews**. Of 66 earlier passes, 52 remained passes and 14 acquired supported differences. All 33 earlier findings retained at least one discrepancy, sometimes on narrower grounds. A difference can concern a printed last digit, sample count, registration date or label. Its relevance to the main result requires separate evidence.
+
+Codex reviewed 251 flagged checks against the reports and available sources. The 40 excluded comparisons are omitted from the effective results. The others include 25 cases of compatibility under explicit rounding or model assumptions. Nine additional comparisons cover differences identified in the source review. This is an AI-assisted review. The historical replay, including its original reasons for review, remains unchanged. The wider evidence screen below includes other research leads that do not automatically change an audit decision.
+
+- Each decision records the reviewed payload and replay hashes. The current pointer binds both indexes. A changed source remains identified as changed, even when a complete passage still matches. The passage comparison omits malformed legacy number fragments. A passage match alone cannot establish numerical accuracy.
+- The [publisher copy](https://muse.jhu.edu/pub/56/article/1009317/pdf#page=2) supported the worked examples in Tables 1 and 2. The original PDF hash remains unverified. A separate unmatched editorial date passage in educ-pmc8545464 was excluded.
+- For the [shopping trial](https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1004284), the [republished paper](https://doi.org/10.1371/journal.pmed.1004357) still reports the two disputed intervals. The [reanalysis](tools/review_count_model.py) uses the public [Harvard Dataverse file](https://doi.org/10.7910/DVN/HQMFUS). It fits the arm-only Poisson model with robust covariance. The four reported arm sizes uniquely identify the groups. All means match. Both disputed interval widths must be at least 0.40 even with rounding. The maximum widths from the robust, finite-sample and log-scale alternatives are 0.236 and 0.214. Only aggregate results and the input digest are published.
+- Timing entries compare first submission on ClinicalTrials.gov with study completion for that record. They cannot establish whether another registration existed, why a submission occurred later or whether an outcome changed.
+
+Run `python tools/review_ledger.py` to validate the edition and CSV. With the reviewed file versions cached, add `--sources` to recheck all local passages and the new table anchors. The publisher-only copy requires separate examination. To reproduce the shopping analysis, download the public ZIP in tabular format and run `python tools/review_count_model.py path/to/archive.zip`. Compare the result with the model field for psyc-pmc10545115 in the ledger.
 
 ### Evidence limits
 
@@ -81,14 +94,14 @@ Registry comparisons use published_primary_outcomes, published_timeframe and ana
 
 ## Reproduction and calibration
 
-Run from a clean checkout in an isolated environment with Python, NumPy, SciPy, lxml, Pillow and pypdf. Fetch only authorized public sources. Review archived scripts before enabling execution. Use a fresh edition date for later publications. Resume only an interrupted unpublished run against unchanged inputs.
+Run from a clean checkout in an isolated environment with Python, NumPy, SciPy, lxml, Pillow and pypdf. Fetch only authorized public sources. Review archived scripts before enabling execution. Replace YYYY-MM-DD with a fresh edition date for later publications. A completed edition is immutable. Resume only an interrupted unpublished run against unchanged inputs.
 
 ```text
 python tools/cache_audit_sources.py
 git clone https://gitlab.com/crossref/retraction-watch-data.git .desk/retractions
 git -C .desk/retractions checkout b927a7f
 python tools/retro_scan_completed_audits.py --from-cache
-python tools/reassess.py --edition 2026-12-15 --run-reviewed-scripts
+python tools/reassess.py --edition YYYY-MM-DD --run-reviewed-scripts
 python tools/calibrate.py --seed academic-audit-2026-12-15-b262852d
 python tools/render_site.py --rebuild-audit-cards
 python tools/check_release.py --rebuild-articles

@@ -129,7 +129,7 @@ def build_evidence_guide_records(root: Path) -> dict[str, Any]:
             from assessment import effective
             proof, item, superseded = effective(root, work_id, proof, manifest, rebuttals)
             effective_verdict = proof["overall_verdict"]
-            if effective_verdict == "REVIEW_REQUIRED":
+            if effective_verdict in {"REVIEW_REQUIRED", "INCONCLUSIVE"}:
                 continue
             scope_info = infer_examination_scope(proof, snapshot)
             plain_summary = resolve_plain_summary(proof, manifest)

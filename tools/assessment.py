@@ -17,6 +17,25 @@ def _index(root, edition, digest):
     return json.loads(raw)["entries"]
 
 
+@lru_cache(maxsize=4)
+def _reviews(path, digest):
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != digest:
+        raise ValueError("Review ledger digest mismatch")
+    return json.loads(raw)
+
+
+def reviews(data, pointer):
+    """Only attach a completed review to the exact replay it resolves."""
+    if not pointer.get("reviews_sha256"):
+        return {}
+    path = data / ("reviews-" + pointer["edition"]) / "index.json"
+    ledger = _reviews(path, pointer["reviews_sha256"])
+    if ledger["edition"] != pointer["edition"] or ledger["replay_index_sha256"] != pointer["sha256"]:
+        raise ValueError("Review ledger refers to a different reassessment")
+    return ledger
+
+
 def lookup(root, wid, manifest):
     pointer = Path(root)/"docs"/"data"/"replay.json"
     if not pointer.is_file():
@@ -27,7 +46,14 @@ def lookup(root, wid, manifest):
         return {}
     if not entry["seal_matches"] or entry["payload_sha256"]!=manifest.get("payload_sha256"):
         return {"effective":REVIEW, "reasons":["Reassessment does not match the archived payload."]}
-    return {**entry, "edition":p["edition"]}
+    item = {**entry, "edition":p["edition"]}
+    ledger = reviews(pointer.parent, p)
+    review = ledger.get("entries", {}).get(wid)
+    if review:
+        if entry["effective"] != REVIEW or review["payload_sha256"] != entry["payload_sha256"]:
+            raise ValueError("Review no longer applies to " + wid)
+        item["review"] = {**review, "completed_at_utc":ledger["completed_at_utc"]}
+    return item
 
 
 def effective(root, wid, proof, manifest, rebuttals):
@@ -44,6 +70,18 @@ def effective(root, wid, proof, manifest, rebuttals):
         view["plain_summary"]=item["summary"]
         if view["overall_verdict"]==FIND:
             view.update(headline_finding_impact="does_not_affect_headline",severity_tier="tier2_table_arithmetic")
+    review = item.get("review")
+    if review:
+        accepted = review["accepted"]
+        checks = [{**c, "claimed_verdict":accepted[c["id"]]} for c in proof["checks"] if c["id"] in accepted]
+        for extra in item["additions"] + review["additions"]:
+            if extra["id"] in accepted:
+                checks.append({"id":extra["id"], "check_type":extra["family"], "claimed_verdict":accepted[extra["id"]]})
+        view.update(overall_verdict=review["effective"], plain_summary=review["summary"],
+                    headline_finding_impact="unclear", headline_finding_note="")
+        findings = set(accepted.values()) - {PASS}
+        view["severity_tier"] = ("tier3_minor_rounding" if findings == {"MINOR_NHST_DRIFT"}
+                                else "tier2_table_arithmetic")
     cleared = set()
     for rb in rebuttals:
         if rb.get("claimed_outcome")!="AUDIT_SUPERSEDED_BY_COUNTERPROOF" or rb.get("rebuttal_type")!="counter_proof":
@@ -69,6 +107,12 @@ def effective(root, wid, proof, manifest, rebuttals):
 
 
 def metadata(item,view):
-    return {**{k:item[k] for k in ("edition","verified","total","reasons") if k in item},
+    followup = {}
+    if item.get("review"):
+        review = item["review"]
+        followup = {"completed_at_utc":review["completed_at_utc"], "effective":review["effective"],
+                    "excluded_ids":[cid for cid,d in review["decisions"].items() if d["result"] is None],
+                    "additional_check_ids":[c["id"] for c in review["additions"]]}
+    return {**({"review":followup} if followup else {}), **{k:item[k] for k in ("edition","verified","total","reasons") if k in item},
             "check_ids":[c.get("id") for c in view.get("checks",[])],
             "primary_result":next((c["status"] for c in view.get("examination_inventory",[]) if c.get("role")=="primary"),"unassessed")}

@@ -282,6 +282,8 @@ def main():
     paths=[p.parent for p in sorted((ROOT/"audits").glob("*/manifest.json"))
            if not args.work_id or p.parent.name in args.work_id]
     out=ROOT/"docs"/"data"/("replay-"+args.edition)
+    if (out/"index.json").exists():
+        ap.error("This edition is complete. Choose a new date to preserve the replay and its reviews.")
     out.mkdir(parents=True,exist_ok=True)
     def run(p):
         dest=out/(p.name+".json")

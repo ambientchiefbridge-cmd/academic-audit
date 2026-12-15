@@ -24,18 +24,24 @@ def verify(root=ROOT):
     digest=hashlib.sha256((data/base/"index.json").read_bytes()).hexdigest()
     require(digest==pointer["sha256"],"Reassessment digest mismatch")
     index=load(base+"index.json")["entries"]
+    from review_ledger import verify as verify_reviews
+    reviewed=verify_reviews(root)
     api=load("api_checks_index.json")
     current=api["audits_by_id"]
     check={r["id"]:r for r in load("check_index.json")}
     changes=load("api_changes.json")
-    graph={r["work_id"]:r for r in load("network_graph.json")["nodes"] if r.get("status") in ("clean","finding","review")}
+    graph={r["work_id"]:r for r in load("network_graph.json")["nodes"] if r.get("status") in ("clean","finding","review","inconclusive")}
     require(set(current)==set(check)==set(graph),"Missing or extra records in public surfaces")
     require(len(changes["items"])==api["head_sequence"]==changes["head_sequence"],"Sequence count mismatch")
     events={r["work_id"]:r for r in changes["items"] if r["action"]=="audit_reassessed" and base in r["reassessment_url"]}
     require(set(events)==set(index),"Change feed missing an edition entry")
+    resolutions={r["work_id"]:r for r in changes["items"] if r["action"]=="audit_review_completed"
+                 and "reviews-"+pointer["edition"]+"/" in r["review_url"]}
+    require(set(resolutions)==set(reviewed),"Incomplete review history")
     counts=Counter()
     labels={"REPRODUCED_CLEAN":("clean","Selected checks passed"),
             "FINDING_CONFIRMED":("finding","Confirmed discrepancy"),
+            "INCONCLUSIVE":("inconclusive","Inconclusive"),
             "REVIEW_REQUIRED":("review","Review required")}
     for w,r in current.items():
         outcome=r["effective_verdict"]
@@ -55,10 +61,20 @@ def verify(root=ROOT):
         require([c["id"] for c in detail["checks"] if c["status"]=="reproduced"]==row["verified_ids"],w+" inconsistent check IDs")
         article=(docs/"audits"/w/"index.html").read_text(encoding="utf-8")
         require(label in article or r.get("superseded_by_rebuttal"),w+" incorrect page status")
+        if w in reviewed:
+            decision=reviewed[w]
+            event=resolutions[w]
+            require(event["sequence"]>events[w]["sequence"] and event["effective_verdict"]==decision["effective"],w+" bad review event")
+            require(event["check_ids"]==list(decision["accepted"]),w+" wrong event checks")
+            require("Review completed" in article and "reviews-"+pointer["edition"]+"/index.json" in article,w+" missing review")
+            require(r["reassessment"]["review"]["effective"]==decision["effective"],w+" stale review metadata")
+            if not r.get("superseded_by_rebuttal"):
+                require(outcome==decision["effective"],w+" stale review decision")
+                require(set(r["reassessment"]["check_ids"])==set(decision["accepted"]),w+" stale scope")
         require(base+w+".json" in article,w+" missing edition link")
         require((docs/"assets"/"audits"/(w+".png")).is_file(),w+" missing preview")
-    for status,count in counts.items():
-        require(count==api[status+"_count"],"Wrong aggregate "+status)
+    for status,_ in labels.values():
+        require(counts[status]==api.get(status+"_count",0),"Wrong aggregate "+status)
     return dict(counts)
 
 

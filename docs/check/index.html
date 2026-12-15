@@ -375,6 +375,7 @@ footer a { color: var(--link); }
 <div class="chk-stats" aria-label="Match summary">
   <div class="chk-stat"><span>Identifiers parsed</span><strong id="chk-n-parsed">0</strong></div>
   <div class="chk-stat"><span>Confirmed discrepancies</span><strong id="chk-n-finding">0</strong></div>
+  <div class="chk-stat"><span>Inconclusive</span><strong id="chk-n-inconclusive">0</strong></div>
   <div class="chk-stat"><span>Review required</span><strong id="chk-n-review">0</strong></div>
   <div class="chk-stat"><span>Selected checks passed</span><strong id="chk-n-clean">0</strong></div>
   <div class="chk-stat"><span>Not yet audited</span><strong id="chk-n-miss">0</strong></div>
@@ -386,6 +387,7 @@ footer a { color: var(--link); }
     <button type="button" class="btn btn-sec" data-chk-filter="all">All</button>
     <button type="button" class="btn btn-sec" data-chk-filter="finding">Confirmed discrepancies</button>
     <button type="button" class="btn btn-sec" data-chk-filter="clean">Selected checks passed</button>
+    <button type="button" class="btn btn-sec" data-chk-filter="inconclusive">Inconclusive</button>
     <button type="button" class="btn btn-sec" data-chk-filter="review">Review required</button>
     <button type="button" class="btn btn-sec" data-chk-filter="miss">Unaudited</button>
   </div>
@@ -492,7 +494,7 @@ footer a { color: var(--link); }
     }
     const trs = filtered.map((r) => {
       const pillCls = r.bucket === "finding" ? "is-finding" : (r.bucket === "clean" ? "is-clean" : "is-miss");
-      const statusTxt = r.bucket === "finding" ? "Confirmed discrepancy" : (r.bucket === "clean" ? "Selected checks passed" : r.bucket === "review" ? "Review required" : "Not yet audited");
+      const statusTxt = r.bucket === "finding" ? "Confirmed discrepancy" : (r.bucket === "clean" ? "Selected checks passed" : r.bucket === "inconclusive" ? "Inconclusive" : r.bucket === "review" ? "Review required" : "Not yet audited");
       const detail = r.audit
         ? (r.audit.is_retracted ? '<strong>Retracted</strong> · ' : '') + '<a href="' + esc(r.audit.url) + '"><strong>' + esc(r.audit.title || r.audit.id) + '</strong></a>' +
           '<div class="tip-help">' + esc(r.audit.id) + (r.audit.journal ? ' &middot; ' + esc(r.audit.journal) : '') + (r.audit.year ? ' (' + esc(r.audit.year) + ')' : '') + '</div>' +
@@ -532,13 +534,14 @@ footer a { color: var(--link); }
         rows.push({type: id.type, value: id.value, bucket: "miss", audit: null});
       } else {
         for (const m of matches) {
-          const bucket = m.verdict === "FINDING_CONFIRMED" ? "finding" : m.verdict === "REPRODUCED_CLEAN" ? "clean" : "review";
+          const bucket = m.verdict === "FINDING_CONFIRMED" ? "finding" : m.verdict === "REPRODUCED_CLEAN" ? "clean" : m.verdict === "INCONCLUSIVE" ? "inconclusive" : "review";
           if (bucket === "finding") cFind++; else if (bucket==="clean") cClean++;
           rows.push({type: id.type, value: id.value, bucket: bucket, audit: m});
         }
       }
     }
     lastRows = rows;
+    document.getElementById("chk-n-inconclusive").textContent = String(rows.filter(r => r.bucket==="inconclusive").length);
     document.getElementById("chk-n-review").textContent = String(rows.filter(r => r.bucket==="review").length);
     nFinding.textContent = String(cFind);
     nClean.textContent = String(cClean);
@@ -559,6 +562,7 @@ footer a { color: var(--link); }
   clrBtn.addEventListener("click", () => {
     inputEl.value = "";
     lastRows = [];
+    document.getElementById("chk-n-inconclusive").textContent = "0";
     document.getElementById("chk-n-review").textContent = "0";
     nParsed.textContent = "0"; nFinding.textContent = "0"; nClean.textContent = "0"; nMiss.textContent = "0";
     csvBtn.disabled = true;

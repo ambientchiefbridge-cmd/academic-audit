@@ -960,6 +960,27 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
             f'{len(replay["additions"])} additional checks. Primary result {html.escape(primary)}. '
             f'<a href="../../data/replay-{ed}/{html.escape(work_id)}.json">Check results and source status</a> · '
             f'<a href="../../methods/#reassessment">How to interpret this</a></section>')
+    if replay.get("review"):
+        followup = replay["review"]
+        n_excluded = sum(d["result"] is None for d in followup["decisions"].values())
+        source_link = ""
+        if "model" in followup:
+            source_link = (f' &middot; <a href="{REPO_URL}/blob/main/tools/review_count_model.py">Reproduce the model</a>'
+                           ' &middot; <a href="https://doi.org/10.7910/DVN/HQMFUS">Public data</a>')
+        if followup.get("publisher_url", "").startswith("https://"):
+            source_link = f' &middot; <a href="{html.escape(followup["publisher_url"], quote=True)}">Publisher copy</a>'
+        replay_html += (
+            f'<section class="scope-strip"><strong>Review completed &middot; {ed}</strong> &middot; '
+            f'{len(followup["decisions"])} flagged checks reviewed by Codex, {n_excluded} excluded. '
+            f'{len(followup["additions"])} further comparisons. '
+            f'<a href="../../methods/#completed-reviews">Review criteria</a> &middot; '
+            f'<a href="../../data/reviews-{ed}/index.json">Decision ledger</a>{source_link}'
+            '<details><summary>Individual decisions</summary><ul>' +
+            "".join(f'<li><code>{html.escape(cid)}</code> &middot; {html.escape(d["disposition"].replace("_"," "))}'
+                    f' &middot; {html.escape((d["result"] or "excluded").lower().replace("_"," "))}</li>'
+                    for cid,d in followup["decisions"].items()) +
+            "".join(f'<li>{html.escape(c["location"])} &middot; {html.escape(c["result"].lower().replace("_"," "))}</li>'
+                    for c in followup["additions"]) + '</ul></details></section>')
     summary_lines = [ln.strip() for ln in plain_summary.splitlines() if ln.strip()]
     scope_info = infer_examination_scope(view, snapshot)
     examined_labels = list(scope_info.get("examined_labels") or [])
@@ -1091,12 +1112,12 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
     exhibits_html = _build_side_by_side_exhibits(proof, snapshot=snapshot, cache_dir=root / ".desk" / "cache" / work_id)
 
     is_clean = verdict == "REPRODUCED_CLEAN"
-    pending = verdict == "REVIEW_REQUIRED"
+    pending = verdict in {"REVIEW_REQUIRED", "INCONCLUSIVE"}
     badge_class = "badge-clean" if is_clean else "badge-finding"
     if pending:
         badge_class = "badge-review"
-        verdict_eyebrow = "Review required"
-        summary_heading = "What needs review"
+        verdict_eyebrow = "Inconclusive" if verdict == "INCONCLUSIVE" else "Review required"
+        summary_heading = "Limits of the evidence" if verdict == "INCONCLUSIVE" else "What needs review"
     elif superseded:
         verdict_eyebrow = "Superseded by counter-proof"
         summary_heading = "What this audit verified"
@@ -1189,7 +1210,7 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
         )
     citation_html = " &middot; ".join(cite_parts)
 
-    verdict_label = "Selected checks passed" if is_clean else ("Review required" if pending else "Finding Confirmed")
+    verdict_label = "Selected checks passed" if is_clean else (verdict_eyebrow if pending else "Finding Confirmed")
     social_title = f"{verdict_label}: {title}"
     flat_summary = " ".join(summary_lines)
     social_desc = flat_summary if len(flat_summary) <= 240 else flat_summary[:237].rsplit(" ", 1)[0] + "..."
@@ -1508,7 +1529,7 @@ footer {{ max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 2
     {summary_paras}
   </section>
   {replay_html}
-  {what_still_stands_html}
+{'  ' + what_still_stands_html if what_still_stands_html else ''}
   {scope_strip_html}
   {prior_strip_html}
   {version_strip_html}

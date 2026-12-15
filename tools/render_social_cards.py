@@ -531,9 +531,9 @@ def render_audit_social_card(docs_dir: Path, record: dict[str, Any]) -> Path:
     accent = "#16a34a" if is_clean else "#dc2626"
     pill_fill = "#15803d" if is_clean else "#b91c1c"
     pill_outline = "#86efac" if is_clean else "#fca5a5"
-    if verdict=="REVIEW_REQUIRED":
+    if verdict in {"REVIEW_REQUIRED", "INCONCLUSIVE"}:
         accent, pill_fill, pill_outline = "#f59e0b", "#92400e", "#fcd34d"
-    verdict_label = "SELECTED CHECKS PASSED" if is_clean else ("REVIEW REQUIRED" if verdict=="REVIEW_REQUIRED" else "FINDING CONFIRMED")
+    verdict_label = "SELECTED CHECKS PASSED" if is_clean else (verdict.replace("_"," ") if verdict in {"REVIEW_REQUIRED","INCONCLUSIVE"} else "FINDING CONFIRMED")
 
     img = Image.new("RGB", (W2, H2), "#091526")
     draw = ImageDraw.Draw(img)
@@ -615,7 +615,7 @@ def render_audit_social_card(docs_dir: Path, record: dict[str, Any]) -> Path:
 
     finding_color = "#86efac" if is_clean else "#ffd166"
     max_finding_w = (2292 - dom_w - 48) - 122
-    detail = "Reassessment pending review" if verdict=="REVIEW_REQUIRED" else _format_finding_badge_line(record,is_clean)
+    detail = "Review complete / Evidence insufficient" if verdict=="INCONCLUSIVE" else "Reassessment pending review" if verdict=="REVIEW_REQUIRED" else _format_finding_badge_line(record,is_clean)
     if record.get("is_retracted"):
         detail = "Retracted · " + detail
     finding_line = _truncate_text(draw, detail, f_finding, max_finding_w)
