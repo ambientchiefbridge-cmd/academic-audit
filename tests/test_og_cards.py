@@ -15,10 +15,58 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from render_audit import render_audit  # noqa: E402
 from render_site import render_site  # noqa: E402
+from render_social_cards import (  # noqa: E402
+    AUDIT_CARD_STYLE_VER,
+    _extract_lead_author_line,
+    _format_finding_badge_line,
+)
 
 
 class TestAuditSocialCards(unittest.TestCase):
-    def test_audit_og_card_created_when_missing_preserved_when_existing_and_versioned_v2(self) -> None:
+    def test_lead_author_and_finding_label_helpers(self) -> None:
+        self.assertEqual(
+            _extract_lead_author_line({"authors": [{"name": "Alice Smith", "position": "first"}]}),
+            "Lead author: Alice Smith",
+        )
+        self.assertEqual(
+            _extract_lead_author_line(
+                {
+                    "authors": [
+                        {"name": "Wang T", "position": "first"},
+                        {"name": "Li S", "position": "last"},
+                    ]
+                }
+            ),
+            "Lead author: Wang T et al.",
+        )
+        self.assertEqual(
+            _extract_lead_author_line({"authors": [], "institutions": [{"name": "Test University"}]}),
+            "Institution: Test University",
+        )
+        self.assertEqual(
+            _extract_lead_author_line({"work_id": "clin-123"}),
+            "Audit ID: clin-123",
+        )
+
+        self.assertEqual(
+            _format_finding_badge_line({"verdict_codes": ["REPRODUCED_CLEAN"]}, True),
+            "Clean deterministic reproduction",
+        )
+        self.assertEqual(
+            _format_finding_badge_line(
+                {"verdict_codes": ["CORRELATION_MATRIX_OR_OLS_IMPOSSIBILITY", "REPRODUCED_CLEAN"]},
+                False,
+            ),
+            "Correlation / OLS mismatch",
+        )
+        multi = _format_finding_badge_line(
+            {"verdict_codes": ["DECISION_P_MISMATCH", "ARITHMETIC_IMPOSSIBILITY"]},
+            False,
+        )
+        self.assertEqual(multi, "Decision-flipping p-value error (+1 more)")
+        self.assertNotIn("_", multi)
+
+    def test_audit_og_card_created_when_missing_preserved_when_existing_and_versioned_v3(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             cat_dir = root / "catalog"
@@ -74,11 +122,11 @@ class TestAuditSocialCards(unittest.TestCase):
 
             html_txt = render_audit(root, "educ-card1").read_text(encoding="utf-8")
             self.assertIn(
-                '<meta property="og:image" content="https://academicaudit.site/assets/audits/educ-card1.png?v=2">',
+                f'<meta property="og:image" content="https://academicaudit.site/assets/audits/educ-card1.png?v={AUDIT_CARD_STYLE_VER}">',
                 html_txt,
             )
             self.assertIn(
-                '<meta name="twitter:image" content="https://academicaudit.site/assets/audits/educ-card1.png?v=2">',
+                f'<meta name="twitter:image" content="https://academicaudit.site/assets/audits/educ-card1.png?v={AUDIT_CARD_STYLE_VER}">',
                 html_txt,
             )
 
@@ -109,6 +157,12 @@ class TestAuditSocialCards(unittest.TestCase):
             self.assertNotEqual(card2.read_bytes(), sentinel)
             with Image.open(card2) as im2:
                 self.assertEqual(im2.size, (1200, 630))
+
+            # Explicit force_audit_cards=True must regenerate even untouched existing cards
+            render_site(root, force_audit_cards=True)
+            self.assertNotEqual(card1.read_bytes(), sentinel)
+            with Image.open(card1) as im1_rebuilt:
+                self.assertEqual(im1_rebuilt.size, (1200, 630))
 
 
 if __name__ == "__main__":

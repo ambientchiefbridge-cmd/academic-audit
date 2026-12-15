@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 W2, H2 = 2400, 1260
 W1, H1 = 1200, 630
+AUDIT_CARD_STYLE_VER = "3"
 
 FONT_CANDIDATES: dict[str, tuple[str, ...]] = {
     "sans": (
@@ -461,66 +462,159 @@ def _render_network_card(out_path: Path, stats: dict[str, int]) -> Path:
     return _save_card(img, out_path)
 
 
+_FINDING_CARD_LABELS: dict[str, str] = {
+    "CORRELATION_MATRIX_OR_OLS_IMPOSSIBILITY": "Correlation / OLS mismatch",
+    "ARITHMETIC_IMPOSSIBILITY": "Arithmetic impossibility",
+    "DECISION_P_MISMATCH": "Decision-flipping p-value error",
+    "MINOR_NHST_DRIFT": "Statistical reporting drift",
+    "CONTINGENCY_MARGIN_IMPOSSIBILITY": "Table count / margin error",
+    "BASELINE_DISTRIBUTION_ANOMALY": "Baseline randomization anomaly",
+    "TRIAL_REGISTRY_MISMATCH": "Trial registry discrepancy",
+    "RETROSPECTIVE_REGISTRATION": "Trial registry discrepancy",
+    "IMAGE_DUPLICATION_OR_SPLICE": "Figure / image anomaly",
+    "FIGURE_DATA_MISMATCH": "Figure / image anomaly",
+    "SEEDED_RNG_DATA_GENERATION": "Raw data anomaly",
+    "MICRODATA_ANOMALY": "Raw data anomaly",
+    "PHANTOM_OR_MISMATCHED_CITATION": "Citation discrepancy",
+    "UNDISCLOSED_FUNDING_OR_COI": "Undisclosed COI / funding",
+}
+
+
+def _extract_lead_author_line(record: dict[str, Any]) -> str:
+    authors = [a for a in (record.get("authors") or []) if isinstance(a, dict) and str(a.get("name") or "").strip()]
+    if authors:
+        first = next((a for a in authors if str(a.get("position") or "").strip().lower() == "first"), authors[0])
+        first_name = " ".join(str(first.get("name") or "").split())
+        if len(authors) > 1 or bool(record.get("authors_truncated")):
+            return f"Lead author: {first_name} et al."
+        return f"Lead author: {first_name}"
+    insts = [i for i in (record.get("institutions") or []) if isinstance(i, dict) and str(i.get("name") or "").strip()]
+    if insts:
+        inst_name = " ".join(str(insts[0].get("name") or "").split())
+        return f"Institution: {inst_name}"
+    wid = str(record.get("work_id") or "audit").strip()
+    return f"Audit ID: {wid}"
+
+
+def _format_finding_badge_line(record: dict[str, Any], is_clean: bool) -> str:
+    if is_clean:
+        return "Clean deterministic reproduction"
+    seen: list[str] = []
+    for raw in record.get("verdict_codes") or []:
+        c = str(raw or "").strip()
+        if c and c != "REPRODUCED_CLEAN" and c not in seen:
+            seen.append(c)
+    if not seen:
+        return "Verified statistical or source discrepancy"
+    primary = seen[0]
+    label = _FINDING_CARD_LABELS.get(primary)
+    if not label:
+        words = primary.replace("_", " ").capitalize()
+        for low, acr in (("Nhst", "NHST"), ("nhst", "NHST"), ("ols", "OLS"), ("coi", "COI"), ("rng", "RNG")):
+            words = words.replace(low, acr)
+        words = words.replace(" p ", " p-")
+        label = words
+    if len(seen) > 1:
+        label = f"{label} (+{len(seen) - 1} more)"
+    return label
+
+
 def render_audit_social_card(docs_dir: Path, record: dict[str, Any]) -> Path:
     """Render a 1200x630 PNG verdict card for an individual verified audit."""
     wid = str(record.get("work_id") or "audit")
     verdict = str(record.get("effective_verdict") or record.get("overall_verdict") or "FINDING_CONFIRMED")
-    track = str(record.get("track") or "")
     title = str(record.get("title") or wid)
     journal = str(record.get("journal_name") or "")
-    doi = str(record.get("doi") or "")
-    pmcid = str(record.get("pmcid") or "")
-    codes = [str(c) for c in (record.get("verdict_codes") or []) if c]
+    pub_year = record.get("pub_year")
 
     is_clean = verdict == "REPRODUCED_CLEAN"
-    accent = "#1f8a58" if is_clean else "#c93b2b"
-    pill_fill = "#16653e" if is_clean else "#8e2018"
-    pill_outline = "#53cf91" if is_clean else "#f07b72"
+    accent = "#16a34a" if is_clean else "#dc2626"
+    pill_fill = "#15803d" if is_clean else "#b91c1c"
+    pill_outline = "#86efac" if is_clean else "#fca5a5"
     verdict_label = "REPRODUCED CLEAN" if is_clean else "FINDING CONFIRMED"
 
-    img, draw = _make_base_canvas(accent)
-    f_eyebrow = _load_font("sans_semi", 32)
-    f_mono_sm = _load_font("mono", 32)
-    f_title = _load_font("sans_semi", 72)
-    f_meta_hdr = _load_font("sans", 36)
-    f_codes = _load_font("mono", 34)
-    f_foot = _load_font("sans", 30)
+    img = Image.new("RGB", (W2, H2), "#091526")
+    draw = ImageDraw.Draw(img)
 
-    # Top eyebrow pills
-    x_end = _draw_pill(draw, 152, 114, verdict_label, f_eyebrow, pill_fill, "#ffffff", outline=pill_outline, height=64)
-    if track:
-        _draw_pill(draw, x_end + 22, 114, track, f_mono_sm, "#16355d", "#cfe3f8", outline="#345f96", height=64)
-    wid_txt = _truncate_text(draw, wid, f_mono_sm, 680)
-    wid_w = int(draw.textlength(wid_txt, font=f_mono_sm))
-    draw.text((2256 - wid_w, 128), wid_txt, font=f_mono_sm, fill="#9cc2eb")
+    # Top accent strip and main full-width card frame above X's bottom-left overlay (y <= 1114)
+    draw.rectangle((0, 0, W2, 22), fill=accent)
+    draw.rounded_rectangle((44, 46, 2356, 1114), radius=28, fill="#0f2340", outline="#31588a", width=4)
+    draw.rounded_rectangle((68, 70, 86, 1090), radius=9, fill=accent)
 
-    # Paper title (up to 3 lines)
-    t_lines = _wrap_lines(draw, title, f_title, 2090, 3)
-    ty = 232
-    for ln in t_lines:
-        draw.text((152, ty), ln, font=f_title, fill="#ffffff")
-        ty += 92
+    f_brand = _load_font("sans_semi", 62)
+    f_dom_hdr = _load_font("sans_semi", 44)
+    f_pill = _load_font("sans_semi", 50)
+    f_title_lg = _load_font("sans_semi", 88)
+    f_title_md = _load_font("sans_semi", 76)
+    f_author = _load_font("sans_semi", 58)
+    f_journal = _load_font("sans_semi", 48)
+    f_finding = _load_font("sans_semi", 48)
+    f_dom_btm = _load_font("mono", 46)
 
-    # Metadata & verdict codes box
-    draw.rounded_rectangle((152, 600, 2256, 846), radius=20, fill="#09182c", outline="#284c7a", width=3)
-    id_parts = [p for p in (journal, pmcid, doi) if p]
-    meta_line = _truncate_text(draw, "  |  ".join(id_parts) if id_parts else wid, f_meta_hdr, 2020)
-    draw.text((196, 646), meta_line, font=f_meta_hdr, fill="#d4e5f7")
+    # Header row: ACADEMIC AUDIT · academicaudit.site  |  [VERDICT PILL]
+    draw.text((122, 92), "ACADEMIC AUDIT", font=f_brand, fill="#ffffff")
+    brand_w = int(draw.textlength("ACADEMIC AUDIT", font=f_brand))
+    draw.text((122 + brand_w, 106), "  \u00b7  academicaudit.site", font=f_dom_hdr, fill="#7cc8ff")
 
-    codes_str = ", ".join(codes) if codes else verdict
-    codes_line = _truncate_text(draw, f"Verdict codes: {codes_str}", f_codes, 2020)
-    draw.text((196, 738), codes_line, font=f_codes, fill="#8ec5ff")
-
-    # Footer row (safe above X.com bottom-left overlay)
-    draw.text(
-        (152, 932),
-        "Deterministic verification against canonical public sources (no personal intent alleged)",
-        font=f_foot,
-        fill="#a9c0d9",
+    pill_tw = int(draw.textlength(verdict_label, font=f_pill))
+    pill_w = pill_tw + 2 * 38
+    _draw_pill(
+        draw,
+        2292 - pill_w,
+        84,
+        verdict_label,
+        f_pill,
+        pill_fill,
+        "#ffffff",
+        outline=pill_outline,
+        pad_x=38,
+        height=88,
+        radius=18,
     )
+    draw.line([(122, 200), (2292, 200)], fill="#2c5282", width=3)
+
+    # Paper title: prefer 88px (3 lines), drop to 76px if 88px truncates
+    t_lines = _wrap_lines(draw, title, f_title_lg, 2160, 3)
+    f_title_used = f_title_lg
+    line_step = 104
+    if t_lines and len(t_lines) >= 3 and t_lines[-1].endswith("...") and not title.rstrip().endswith("..."):
+        t_lines_md = _wrap_lines(draw, title, f_title_md, 2160, 3)
+        if sum(len(x) for x in t_lines_md) > sum(len(x) for x in t_lines):
+            t_lines = t_lines_md
+            f_title_used = f_title_md
+            line_step = 92
+    ty = 232 if len(t_lines) >= 3 else 264
+    for ln in t_lines:
+        draw.text((122, ty), ln, font=f_title_used, fill="#ffffff")
+        ty += line_step
+
+    # Lead author & journal box (y=636..920)
+    draw.rounded_rectangle((118, 636, 2292, 920), radius=22, fill="#0a192f", outline="#3b6ca8", width=4)
+    lead_line = _truncate_text(draw, _extract_lead_author_line(record), f_author, 2090)
+    draw.text((158, 674), lead_line, font=f_author, fill="#ffffff")
+
+    venue_parts: list[str] = []
+    if journal:
+        venue_parts.append(f"{journal} ({pub_year})" if pub_year else journal)
+    elif pub_year:
+        venue_parts.append(str(pub_year))
+    if record.get("prior_scrutiny_flagged"):
+        prior_short = str(record.get("prior_scrutiny_short_label") or "Prior scrutiny").strip()
+        if prior_short:
+            venue_parts.append(prior_short)
+    venue_txt = "  |  ".join(venue_parts) if venue_parts else wid
+    venue_line = _truncate_text(draw, venue_txt, f_journal, 2090)
+    draw.text((158, 786), venue_line, font=f_journal, fill="#bddbff")
+
+    # Bottom row (y=974..1074, safely above X bottom-left overlay)
     dom = "academicaudit.site"
-    dom_w = int(draw.textlength(dom, font=f_mono_sm))
-    draw.text((2256 - dom_w, 930), dom, font=f_mono_sm, fill="#7cc0ff")
+    dom_w = int(draw.textlength(dom, font=f_dom_btm))
+    draw.text((2292 - dom_w, 986), dom, font=f_dom_btm, fill="#7cc8ff")
+
+    finding_color = "#86efac" if is_clean else "#ffd166"
+    max_finding_w = (2292 - dom_w - 48) - 122
+    finding_line = _truncate_text(draw, _format_finding_badge_line(record, is_clean), f_finding, max_finding_w)
+    draw.text((122, 984), finding_line, font=f_finding, fill=finding_color)
 
     return _save_card(img, docs_dir / "assets" / "audits" / f"{wid}.png")
 

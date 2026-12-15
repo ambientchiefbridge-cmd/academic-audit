@@ -2761,7 +2761,7 @@ def _live_checkout_js() -> str:
     )
 
 
-def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
+def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: bool = False) -> dict[str, int]:
     live_checkout_js = _live_checkout_js()
     records = load_published_audits(root)
     works_path = root / "catalog" / "works.json"
@@ -5586,7 +5586,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     )
     for rec in records:
         card_path = docs_dir / "assets" / "audits" / f"{rec['work_id']}.png"
-        if not card_path.is_file() or rec.get("superseded_by_rebuttal"):
+        if force_audit_cards or not card_path.is_file() or rec.get("superseded_by_rebuttal"):
             render_audit_social_card(docs_dir, rec)
 
     (docs_dir / "robots.txt").write_text(
@@ -6268,8 +6268,17 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Render academic-audit catalog, static pages, and CSV/JSONL rollups.")
     parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent))
     parser.add_argument("--min-actor-papers", type=int, default=5)
+    parser.add_argument(
+        "--rebuild-audit-cards",
+        action="store_true",
+        help="Regenerate every per-audit social preview PNG under docs/assets/audits/.",
+    )
     args = parser.parse_args(argv)
-    stats_out = render_site(Path(args.root), min_actor_papers=args.min_actor_papers)
+    stats_out = render_site(
+        Path(args.root),
+        min_actor_papers=args.min_actor_papers,
+        force_audit_cards=bool(args.rebuild_audit_cards),
+    )
     print(json.dumps(stats_out))
     return 0
 
