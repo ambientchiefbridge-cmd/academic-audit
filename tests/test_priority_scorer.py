@@ -399,6 +399,74 @@ class TestPriorityScorer(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_non_headline_findings_zero_association_contagion(self) -> None:
+        tmp = Path(tempfile.mkdtemp(prefix="prio_headline_"))
+        try:
+            audits = [
+                {
+                    "work_id": "clin-nonhead-1",
+                    "track": "clinical-trials",
+                    "title": "Localized table typo in baseline characteristics",
+                    "effective_verdict": "FINDING_CONFIRMED",
+                    "headline_finding_impact": "does_not_affect_headline",
+                    "verdict_codes": ["CONTINGENCY_MARGIN_IMPOSSIBILITY"],
+                    "journal_name": "BMJ",
+                    "authors": [{"name": "Minor Author", "orcid": "0000-0007-1111-1111"}],
+                },
+                {
+                    "work_id": "clin-unclear-1",
+                    "track": "clinical-trials",
+                    "title": "Unclear arithmetic discrepancy in subgroup row",
+                    "effective_verdict": "FINDING_CONFIRMED",
+                    "headline_finding_impact": "unclear",
+                    "verdict_codes": ["ARITHMETIC_IMPOSSIBILITY"],
+                    "journal_name": "BMJ",
+                    "authors": [{"name": "Unclear Author", "orcid": "0000-0008-2222-2222"}],
+                },
+                {
+                    "work_id": "clin-headline-1",
+                    "track": "clinical-trials",
+                    "title": "Primary trial endpoint significance reversed",
+                    "effective_verdict": "FINDING_CONFIRMED",
+                    "headline_finding_impact": "affects_headline",
+                    "verdict_codes": ["DECISION_P_MISMATCH"],
+                    "journal_name": "PLOS ONE",
+                    "authors": [{"name": "Headline Author", "orcid": "0000-0009-3333-3333"}],
+                },
+            ]
+            self.assertEqual(compute_audit_finding_weight(audits[0]), 0.0)
+            self.assertEqual(compute_audit_finding_weight(audits[1]), 0.0)
+            self.assertEqual(compute_audit_finding_weight(audits[2]), 1.25)
+
+            works = [
+                {
+                    "id": "clin-sib-minor",
+                    "track": "clinical-trials",
+                    "pmcid": "PMC40001",
+                    "title": "Cohort outcomes follow-up study",
+                    "journal_name": "Lancet",
+                    "pub_year": 2023,
+                    "cited_by_count": 50,
+                    "authors": [{"name": "Minor Author", "orcid": "0000-0007-1111-1111"}],
+                },
+                {
+                    "id": "clin-sib-headline",
+                    "track": "clinical-trials",
+                    "pmcid": "PMC40002",
+                    "title": "Cohort outcomes follow-up study",
+                    "journal_name": "Lancet",
+                    "pub_year": 2023,
+                    "cited_by_count": 50,
+                    "authors": [{"name": "Headline Author", "orcid": "0000-0009-3333-3333"}],
+                },
+            ]
+            scored = {x["work_id"]: x for x in score_catalog_works(tmp, works=works, audits=audits)}
+            self.assertEqual(scored["clin-sib-minor"]["associations"]["confirmed_links"], [])
+            self.assertGreater(len(scored["clin-sib-headline"]["associations"]["confirmed_links"]), 0)
+            self.assertGreater(scored["clin-sib-headline"]["association_score"], scored["clin-sib-minor"]["association_score"])
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
 
 if __name__ == "__main__":
     unittest.main()

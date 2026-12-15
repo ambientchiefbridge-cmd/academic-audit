@@ -3893,15 +3893,15 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     def _wc_card_html(title: str, link_href: str, link_label: str, info: dict[str, Any], noun_pl: str, filter_param: str) -> str:
         top_items = info.get("top_items") or []
         top_names = ", ".join(x["label"] for x in top_items[:5])
-        alt_txt = f"Word cloud of {noun_pl} on confirmed-discrepancy papers" + (f", led by {top_names}." if top_names else ".")
+        alt_txt = f"Word cloud of {noun_pl} on headline-affected discrepancy papers" + (f", led by {top_names}." if top_names else ".")
         top_rows = "".join(
-            f'<tr><td><a href="audits/index.html?{filter_param}={urllib.parse.quote(str(x["key"]).lower())}&label={urllib.parse.quote(x["label"])}">{html.escape(x["label"])}</a></td>'
+            f'<tr><td><a href="audits/index.html?{filter_param}={urllib.parse.quote(str(x["key"]).lower())}&label={urllib.parse.quote(x["label"])}&filter=impact:affects_headline">{html.escape(x["label"])}</a></td>'
             f'<td class="sum-val is-finding">{int(x["finding_count"])} / {int(x["audited_count"])}</td></tr>'
             for x in top_items
         )
         top_block = (
-            f'<details class="wc-top"><summary>Top {len(top_items)} {noun_pl} by confirmed findings</summary>'
-            f'<table class="ledger-summary" aria-label="Top {html.escape(noun_pl)} by confirmed findings">'
+            f'<details class="wc-top"><summary>Top {len(top_items)} {noun_pl} by headline-affected findings (affects headline / audited)</summary>'
+            f'<table class="ledger-summary" aria-label="Top {html.escape(noun_pl)} by headline-affected findings">'
             f'<tbody>{top_rows}</tbody></table></details>'
             if top_rows
             else ""
@@ -3910,9 +3910,9 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             f'<article class="wc-card">'
             f'<div class="wc-head"><h2>{html.escape(title)}</h2>'
             f'<a href="{link_href}">{html.escape(link_label)} &rarr;</a></div>'
-            f'<p class="wc-meta">{int(info["finding_papers"]):,} confirmed-discrepancy papers &middot; '
+            f'<p class="wc-meta">{int(info["finding_papers"]):,} headline-affected papers &middot; '
             f'{int(info["total_mentions"]):,} {noun_pl[:-1]} mentions &middot; '
-            f'{int(info["unique_entities"]):,} unique ({int(info["multi_paper_entities"]):,} on 2+ papers; size = paper count)</p>'
+            f'{int(info["unique_entities"]):,} unique ({int(info["multi_paper_entities"]):,} on 2+ papers; size = headline-affected count)</p>'
             f'<img class="wc-img" src="assets/{html.escape(info["filename"])}?v={html.escape(info["sha8"])}" '
             f'width="1600" height="840" loading="eager" alt="{html.escape(alt_txt, quote=True)}">'
             f'{top_block}'
@@ -3920,7 +3920,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         )
 
     wc_authors_html = _wc_card_html(
-        "Authors on confirmed-discrepancy papers",
+        "Authors on headline-affected papers",
         "authors/index.html",
         "All authors",
         wc_meta["authors"],
@@ -3928,7 +3928,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         "author",
     )
     wc_insts_html = _wc_card_html(
-        "Institutions on confirmed-discrepancy papers",
+        "Institutions on headline-affected papers",
         "institutions/index.html",
         "All institutions",
         wc_meta["institutions"],
@@ -4486,7 +4486,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     var attr = entityType === 'author' ? 'data-author-keys' : 'data-inst-keys';
     return (row.getAttribute(attr) || '').indexOf('|' + entityKey + '|') !== -1;
   }}
-  function renderEntityBar(shown, findingShown) {{
+  function renderEntityBar(shown, findingShown, headlineShown) {{
     if (!entBar) return;
     if (!entityType || !entityKey) {{
       entBar.hidden = true;
@@ -4498,15 +4498,15 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     var info = document.createElement('span');
     var noun = entityType === 'author' ? 'author' : 'institution';
     var disp = entityLabel || entityKey;
-    info.textContent = 'Filtered by ' + noun + ': ' + disp + ' (' + findingShown + ' confirmed findings / ' + shown + ' shown)';
+    info.textContent = 'Filtered by ' + noun + ': ' + disp + ' (' + headlineShown + ' affect headline / ' + shown + ' shown)';
     var actions = document.createElement('span');
     actions.className = 'entity-filter-actions';
     var togBtn = document.createElement('button');
     togBtn.type = 'button';
     togBtn.className = 'entity-filter-btn';
-    togBtn.textContent = (vSel.value === 'FINDING_CONFIRMED') ? 'Show all verdicts' : 'Findings only';
+    togBtn.textContent = (vSel.value === 'impact:affects_headline') ? 'Show all audited' : 'Headline-affected only';
     togBtn.addEventListener('click', function() {{
-      vSel.value = (vSel.value === 'FINDING_CONFIRMED') ? '' : 'FINDING_CONFIRMED';
+      vSel.value = (vSel.value === 'impact:affects_headline') ? '' : 'impact:affects_headline';
       applyAllAudits();
     }});
     var clrBtn = document.createElement('button');
@@ -4517,11 +4517,13 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
       entityType = '';
       entityKey = '';
       entityLabel = '';
+      vSel.value = '';
       try {{
         var p = new URLSearchParams(window.location.search || '');
         p.delete('author');
         p.delete('institution');
         p.delete('label');
+        p.delete('filter');
         var qs = p.toString();
         window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
       }} catch (e) {{}}
@@ -4569,7 +4571,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   function applyAllAudits() {{
     var t = tSel.value, v = vSel.value, q = (qInp.value || '').toLowerCase().trim();
     var rows = document.querySelectorAll('#all-audits-table tbody tr[data-track]');
-    var shown = 0, findingShown = 0;
+    var shown = 0, findingShown = 0, headlineShown = 0;
     for (var i = 0; i < rows.length; i++) {{
       var r = rows[i];
       var hay = (r.textContent + ' ' + (r.getAttribute('data-codes') || '') + ' ' + (r.getAttribute('data-search-meta') || '')).toLowerCase();
@@ -4578,10 +4580,11 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
       if (ok) {{
         shown++;
         if (r.getAttribute('data-verdict') === 'FINDING_CONFIRMED') findingShown++;
+        if (r.getAttribute('data-headline-impact') === 'affects_headline') headlineShown++;
       }}
     }}
     cnt.textContent = shown + '/' + rows.length;
-    renderEntityBar(shown, findingShown);
+    renderEntityBar(shown, findingShown, headlineShown);
     var chips = tbl ? tbl.querySelectorAll('.finding-chip[data-pick-filter]') : [];
     for (var c = 0; c < chips.length; c++) {{
       chips[c].classList.toggle('is-active', chips[c].getAttribute('data-pick-filter') === v);

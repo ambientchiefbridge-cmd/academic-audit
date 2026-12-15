@@ -30,7 +30,9 @@ def _sample_records() -> list[dict]:
     return [
         {
             "work_id": "clin-pmc1001",
+            "title": "Longitudinal multi-center cohort analysis of metabolic outcomes",
             "effective_verdict": "FINDING_CONFIRMED",
+            "headline_finding_impact": "affects_headline",
             "authors": [
                 {"name": "Jane Doe", "orcid": "0000-0001-1111-1111"},
                 {"name": "Alex Smith", "orcid": ""},
@@ -43,7 +45,9 @@ def _sample_records() -> list[dict]:
         },
         {
             "work_id": "clin-pmc1002",
+            "title": "Randomized trial of cognitive behavioral sleep therapy",
             "effective_verdict": "FINDING_CONFIRMED",
+            "headline_finding_impact": "affects_headline",
             "authors": [
                 # Missing ORCID here, but unambiguous name match to clin-pmc1001
                 {"name": "Jane Doe", "orcid": ""},
@@ -58,7 +62,9 @@ def _sample_records() -> list[dict]:
         },
         {
             "work_id": "clin-pmc1003",
+            "title": "Replication control study of baseline dietary intake",
             "effective_verdict": "REPRODUCED_CLEAN",
+            "headline_finding_impact": "",
             "authors": [
                 {"name": "Jane Doe", "orcid": "0000-0001-1111-1111"},
                 {"name": "Clean Only Author", "orcid": "0000-0003-3333-3333"},
@@ -66,6 +72,34 @@ def _sample_records() -> list[dict]:
             "institutions": [
                 {"name": "Stanford University", "ror": "00f54p054"},
                 {"name": "Clean Only College", "ror": ""},
+            ],
+        },
+        {
+            "work_id": "clin-pmc1004",
+            "title": "Localized table arithmetic slip with intact primary outcome",
+            "effective_verdict": "FINDING_CONFIRMED",
+            "headline_finding_impact": "does_not_affect_headline",
+            "authors": [
+                {"name": "Jane Doe", "orcid": "0000-0001-1111-1111"},
+                {"name": "Localized Only Author", "orcid": "0000-0004-4444-4444"},
+            ],
+            "institutions": [
+                {"name": "Stanford University", "ror": "00f54p054"},
+                {"name": "Localized Only College", "ror": ""},
+            ],
+        },
+        {
+            # Simultaneous co-publication duplicate of clin-pmc1001: must collapse cleanly
+            "work_id": "clin-pmc1005",
+            "title": "Longitudinal multi-center cohort analysis of metabolic outcomes",
+            "effective_verdict": "FINDING_CONFIRMED",
+            "headline_finding_impact": "affects_headline",
+            "authors": [
+                {"name": "Jane Doe", "orcid": "0000-0001-1111-1111"},
+                {"name": "Alex Smith", "orcid": ""},
+            ],
+            "institutions": [
+                {"name": "Stanford University", "ror": "00f54p054"},
             ],
         },
     ]
@@ -77,25 +111,29 @@ class WordCloudTests(unittest.TestCase):
         auth = counts["authors"]
         inst = counts["institutions"]
 
+        self.assertEqual(counts["copub_duplicates_collapsed"], 1)
         self.assertEqual(auth["finding_papers"], 2)
         a_by_label = {x["label"]: x for x in auth["items"]}
         self.assertIn("Jane Doe", a_by_label)
+        # 2 headline-affected (clin-pmc1001+clin-pmc1005 collapsed, clin-pmc1002), 4 unique audited papers (1001/1005, 1002, 1003, 1004)
         self.assertEqual(a_by_label["Jane Doe"]["finding_count"], 2)
-        self.assertEqual(a_by_label["Jane Doe"]["audited_count"], 3)
+        self.assertEqual(a_by_label["Jane Doe"]["audited_count"], 4)
         self.assertNotIn("Clean Only Author", a_by_label)
+        self.assertNotIn("Localized Only Author", a_by_label)
 
         self.assertEqual(inst["finding_papers"], 2)
         i_by_label = {x["label"]: x for x in inst["items"]}
         self.assertIn("Stanford University", i_by_label)
-        # Double mention in clin-pmc1002 + ROR vs non-ROR should collapse to 2 findings / 3 audited
+        # Double mention in clin-pmc1002 + co-pub clin-pmc1005 collapse to 2 headline-affected / 4 unique audited
         self.assertEqual(i_by_label["Stanford University"]["finding_count"], 2)
-        self.assertEqual(i_by_label["Stanford University"]["audited_count"], 3)
+        self.assertEqual(i_by_label["Stanford University"]["audited_count"], 4)
         # Department wrapper strips down cleanly to parent university
         self.assertIn("University of Washington", i_by_label)
-        # Generic bare department, broken fragments, and clean-only institutions excluded
+        # Generic bare department, broken fragments, localized-only, and clean-only institutions excluded
         self.assertNotIn("School of Medicine", i_by_label)
         self.assertNotIn("and Blood Institute", i_by_label)
         self.assertNotIn("Clean Only College", i_by_label)
+        self.assertNotIn("Localized Only College", i_by_label)
 
     def test_render_wordcloud_png_deterministic_fast_and_handles_empty(self) -> None:
         counts = collect_wordcloud_counts(_sample_records())
@@ -180,11 +218,12 @@ class WordCloudTests(unittest.TestCase):
             (root / "catalog" / "works.json").write_text(json.dumps({"works": []}), encoding="utf-8")
 
             fixtures = [
-                ("clin-pmc2001", "FINDING_CONFIRMED", "DECISION_P_MISMATCH", [{"name": "Jane Doe", "orcid": "0000-0001-1111-1111"}], [{"name": "Stanford University", "ror": "00f54p054"}]),
-                ("clin-pmc2002", "FINDING_CONFIRMED", "DECISION_P_MISMATCH", [{"name": "Jane Doe", "orcid": ""}], [{"name": "Department of Medicine, Stanford University", "ror": ""}]),
-                ("clin-pmc2003", "REPRODUCED_CLEAN", "REPRODUCED_CLEAN", [{"name": "Jane Doe", "orcid": "0000-0001-1111-1111"}], [{"name": "Stanford University", "ror": "00f54p054"}]),
+                ("clin-pmc2001", "FINDING_CONFIRMED", "DECISION_P_MISMATCH", "affects_headline", [{"name": "Jane Doe", "orcid": "0000-0001-1111-1111"}], [{"name": "Stanford University", "ror": "00f54p054"}]),
+                ("clin-pmc2002", "FINDING_CONFIRMED", "DECISION_P_MISMATCH", "affects_headline", [{"name": "Jane Doe", "orcid": ""}], [{"name": "Department of Medicine, Stanford University", "ror": ""}]),
+                ("clin-pmc2003", "REPRODUCED_CLEAN", "REPRODUCED_CLEAN", "", [{"name": "Jane Doe", "orcid": "0000-0001-1111-1111"}], [{"name": "Stanford University", "ror": "00f54p054"}]),
+                ("clin-pmc2004", "FINDING_CONFIRMED", "MINOR_NHST_DRIFT", "does_not_affect_headline", [{"name": "Jane Doe", "orcid": "0000-0001-1111-1111"}], [{"name": "Stanford University", "ror": "00f54p054"}]),
             ]
-            for wid, verdict, code, authors, insts in fixtures:
+            for wid, verdict, code, impact, authors, insts in fixtures:
                 ad = root / "audits" / wid
                 ad.mkdir(parents=True, exist_ok=True)
                 meta = {
@@ -197,10 +236,16 @@ class WordCloudTests(unittest.TestCase):
                     "authors": authors,
                     "institutions": insts,
                 }
-                (ad / "proof.json").write_text(
-                    json.dumps({"work_id": wid, "track": "clinical-trials", "overall_verdict": verdict, "work_meta": meta, "checks": [{"id": "c1", "claimed_verdict": code}]}),
-                    encoding="utf-8",
-                )
+                proof_obj = {
+                    "work_id": wid,
+                    "track": "clinical-trials",
+                    "overall_verdict": verdict,
+                    "work_meta": meta,
+                    "checks": [{"id": "c1", "claimed_verdict": code}],
+                }
+                if impact:
+                    proof_obj["headline_finding_impact"] = impact
+                (ad / "proof.json").write_text(json.dumps(proof_obj), encoding="utf-8")
                 (ad / "manifest.json").write_text(
                     json.dumps({"work_id": wid, "track": "clinical-trials", "overall_verdict": verdict, "published_at_utc": "2026-12-10T00:00:00Z", "work_meta": meta}),
                     encoding="utf-8",
@@ -212,34 +257,35 @@ class WordCloudTests(unittest.TestCase):
             authors_html = (root / "docs" / "authors" / "index.html").read_text(encoding="utf-8")
             insts_html = (root / "docs" / "institutions" / "index.html").read_text(encoding="utf-8")
 
-            self.assertIn('href="audits/index.html?author=0000-0001-1111-1111&label=Jane%20Doe"', idx_html)
-            self.assertIn('href="audits/index.html?institution=stanford%20university&label=Stanford%20University"', idx_html)
+            self.assertIn('href="audits/index.html?author=0000-0001-1111-1111&label=Jane%20Doe&filter=impact:affects_headline"', idx_html)
+            self.assertIn('href="audits/index.html?institution=stanford%20university&label=Stanford%20University&filter=impact:affects_headline"', idx_html)
             self.assertIn('href="../audits/index.html?author=0000-0001-1111-1111&label=Jane%20Doe"', authors_html)
             self.assertIn('href="../audits/index.html?institution=00f54p054&label=Stanford%20University"', insts_html)
             self.assertIn('<div class="entry-authors">Jane Doe</div>', audits_html)
             self.assertIn("all-audit-entity-bar", audits_html)
 
-            # Every top-N link on index.html must match exact finding/audited row counts in docs/audits/index.html
+            # Every top-N link on index.html must match exact affects_headline and total audited row counts in docs/audits/index.html
             row_matches = re.findall(r'<tr\b([^>]*)>', audits_html)
             parsed_rows = []
             for attrs in row_matches:
                 m_v = re.search(r'data-verdict="([^"]*)"', attrs)
+                m_h = re.search(r'data-headline-impact="([^"]*)"', attrs)
                 m_a = re.search(r'data-author-keys="([^"]*)"', attrs)
                 m_i = re.search(r'data-inst-keys="([^"]*)"', attrs)
                 if m_v:
-                    parsed_rows.append((m_v.group(1), m_a.group(1) if m_a else "", m_i.group(1) if m_i else ""))
+                    parsed_rows.append((m_v.group(1), m_h.group(1) if m_h else "", m_a.group(1) if m_a else "", m_i.group(1) if m_i else ""))
 
             link_pat = re.compile(
-                r'href="audits/index\.html\?(author|institution)=([^"&]+)&label=[^"]*">[^<]+</a></td><td class="sum-val is-finding">(\d+)\s*/\s*(\d+)</td>'
+                r'href="audits/index\.html\?(author|institution)=([^"&]+)&label=[^"&]+&filter=impact:affects_headline">[^<]+</a></td><td class="sum-val is-finding">(\d+)\s*/\s*(\d+)</td>'
             )
             found_links = link_pat.findall(idx_html)
             self.assertEqual(len(found_links), 2)
             for kind, raw_key, exp_find_s, exp_aud_s in found_links:
                 key = urllib.parse.unquote(raw_key).lower()
                 needle = f"|{key}|"
-                matching = [r for r in parsed_rows if needle in (r[1] if kind == "author" else r[2])]
+                matching = [r for r in parsed_rows if needle in (r[2] if kind == "author" else r[3])]
                 self.assertEqual(len(matching), int(exp_aud_s))
-                self.assertEqual(sum(1 for r in matching if r[0] == "FINDING_CONFIRMED"), int(exp_find_s))
+                self.assertEqual(sum(1 for r in matching if r[0] == "FINDING_CONFIRMED" and r[1] == "affects_headline"), int(exp_find_s))
 
 
 if __name__ == "__main__":

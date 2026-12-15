@@ -28,6 +28,12 @@ import unicodedata
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
+TOOLS_DIR = Path(__file__).resolve().parent
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+
+from headline_impact import resolve_headline_impact  # noqa: E402
+
 JOURNAL_ALIASES: dict[str, str] = {
     "front psychol": "frontiers in psychology",
     "frontiers in psychology": "frontiers in psychology",
@@ -540,8 +546,11 @@ def is_non_empirical_work(title: str, journal_name: str = "") -> bool:
 
 
 def compute_audit_finding_weight(aud: dict[str, Any]) -> float:
-    """Severity- and empirical-scope-weighted contagion factor for a completed FINDING_CONFIRMED audit."""
+    """Severity-, headline-impact-, and empirical-scope-weighted contagion factor for a FINDING_CONFIRMED audit."""
     if str(aud.get("effective_verdict") or "") != "FINDING_CONFIRMED":
+        return 0.0
+    imp = str(aud.get("headline_finding_impact") or "").strip()
+    if imp and imp != "affects_headline":
         return 0.0
     if is_non_empirical_work(str(aud.get("title") or ""), str(aud.get("journal_name") or "")):
         return 0.12
@@ -586,6 +595,7 @@ def _load_audits_from_disk(root: Path) -> list[dict[str, Any]]:
         effective = "REPRODUCED_CLEAN" if superseded else verdict
         wm = dict(proof.get("work_meta") or manifest.get("work_meta") or {})
         codes = sorted({str(c.get("claimed_verdict") or "") for c in (proof.get("checks") or []) if c.get("claimed_verdict")})
+        impact_status = resolve_headline_impact(proof, manifest, superseded=superseded)["status"]
         out.append(
             {
                 "work_id": d.name,
@@ -594,6 +604,7 @@ def _load_audits_from_disk(root: Path) -> list[dict[str, Any]]:
                 "subfield": str(wm.get("subfield") or ""),
                 "pub_year": wm.get("pub_year"),
                 "effective_verdict": effective,
+                "headline_finding_impact": impact_status,
                 "verdict_codes": codes,
                 "authors": wm.get("authors") or [],
                 "institutions": wm.get("institutions") or [],
@@ -695,7 +706,8 @@ def _build_audit_feedback_state(
         if non_emp:
             non_emp_audits_count += 1
         base_weight = compute_audit_finding_weight(aud)
-        if verdict == "FINDING_CONFIRMED" and not non_emp:
+        counts_for_feedback = (verdict == "FINDING_CONFIRMED" and base_weight > 0.0)
+        if counts_for_feedback and not non_emp:
             substantive_confirmed_count += 1
 
         n_auth = len(aud.get("authors") or [])
@@ -705,13 +717,13 @@ def _build_audit_feedback_state(
         aud_track = str(aud.get("track") or "")
         if aud_track:
             track_stats[aud_track][1] += 1.0
-            if verdict == "FINDING_CONFIRMED":
+            if counts_for_feedback:
                 track_stats[aud_track][0] += min(1.0, base_weight)
 
         sub_key = _clean_key(str(aud.get("subfield") or ""))
         if sub_key:
             subfield_stats[sub_key][1] += 1.0
-            if verdict == "FINDING_CONFIRMED":
+            if counts_for_feedback:
                 subfield_stats[sub_key][0] += min(1.0, base_weight)
 
         akeys = _finalize_author_keys(ra["author_entries"], init_freq)
@@ -721,18 +733,18 @@ def _build_audit_feedback_state(
         jkey = ra["journal_key"]
         if jkey:
             journal_counts[jkey][1] += 1.0
-            if verdict == "FINDING_CONFIRMED":
+            if counts_for_feedback:
                 journal_counts[jkey][0] += min(1.0, base_weight)
             context_pairs.append((f"journal:{jkey}", ra["journal_label"]))
 
         for ek, elbl in actor_pairs:
-            if verdict == "FINDING_CONFIRMED":
+            if counts_for_feedback:
                 confirmed_by_entity[ek].append((awid, elbl, codes, actor_weight))
             elif verdict == "REPRODUCED_CLEAN":
                 clean_by_entity[ek].append((awid, elbl))
 
         for ek, elbl in context_pairs:
-            if verdict == "FINDING_CONFIRMED":
+            if counts_for_feedback:
                 confirmed_by_entity[ek].append((awid, elbl, codes, base_weight))
             elif verdict == "REPRODUCED_CLEAN":
                 clean_by_entity[ek].append((awid, elbl))

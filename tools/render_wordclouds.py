@@ -98,8 +98,12 @@ def _normalize_institution_key(name: str) -> str:
     return low
 
 
+def _normalize_title_key(title: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", str(title or "").lower()).strip()[:72]
+
+
 def collect_wordcloud_counts(records: list[dict[str, Any]]) -> dict[str, Any]:
-    """Aggregate deduplicated confirmed-discrepancy counts and per-work entity keys for authors and institutions."""
+    """Aggregate deduplicated headline-affected counts and per-work entity keys for authors and institutions."""
     name_to_orcids: dict[str, set[str]] = defaultdict(set)
     for rec in records:
         for au in rec.get("authors") or []:
@@ -118,16 +122,20 @@ def collect_wordcloud_counts(records: list[dict[str, Any]]) -> dict[str, Any]:
     inst_labels: dict[str, str] = {}
     record_institution_keys: dict[str, set[str]] = defaultdict(set)
 
-    finding_papers_total = 0
+    seen_copubs: dict[tuple[str, frozenset[str]], str] = {}
+    headline_affected_canon_wids: set[str] = set()
+    copub_duplicates_collapsed = 0
 
     for rec in records:
         wid = str(rec.get("work_id") or "").strip()
         if not wid:
             continue
-        is_finding = str(rec.get("effective_verdict") or "") == "FINDING_CONFIRMED"
-        if is_finding:
-            finding_papers_total += 1
+        is_headline_affected = (
+            str(rec.get("effective_verdict") or "") == "FINDING_CONFIRMED"
+            and str(rec.get("headline_finding_impact") or "") == "affects_headline"
+        )
 
+        rec_authors: list[tuple[str, str]] = []
         seen_authors: set[str] = set()
         for au in rec.get("authors") or []:
             nm = _clean_label(str(au.get("name") or ""))
@@ -136,17 +144,14 @@ def collect_wordcloud_counts(records: list[dict[str, Any]]) -> dict[str, Any]:
             orc = str(au.get("orcid") or "").strip()
             if not orc and len(name_to_orcids.get(nm.lower(), ())) == 1:
                 orc = next(iter(name_to_orcids[nm.lower()]))
-            key = orc or f"name:{nm.lower()}"
-            record_author_keys[wid].add(key.lower().replace("|", ""))
+            key = (orc or f"name:{nm.lower()}").lower().replace("|", "")
+            record_author_keys[wid].add(key)
             if key in seen_authors:
                 continue
             seen_authors.add(key)
-            if len(nm) > len(auth_labels.get(key, "")):
-                auth_labels[key] = nm
-            auth_all_wids[key].add(wid)
-            if is_finding:
-                auth_find_wids[key].add(wid)
+            rec_authors.append((key, nm))
 
+        rec_insts: list[tuple[str, str]] = []
         seen_insts: set[str] = set()
         for inst in rec.get("institutions") or []:
             raw_name = str(inst.get("name") or "").strip().lower().replace("|", "")
@@ -158,18 +163,44 @@ def collect_wordcloud_counts(records: list[dict[str, Any]]) -> dict[str, Any]:
             nm = _clean_institution_name(str(inst.get("name") or ""))
             if not nm:
                 continue
-            key = _normalize_institution_key(nm)
+            key = _normalize_institution_key(nm).lower().replace("|", "")
             if key:
-                record_institution_keys[wid].add(key.lower().replace("|", ""))
+                record_institution_keys[wid].add(key)
             if not key or key in seen_insts:
                 continue
             seen_insts.add(key)
+            rec_insts.append((key, nm))
+
+        tkey = _normalize_title_key(str(rec.get("title") or ""))
+        canonical_author_set = frozenset(record_author_keys[wid])
+        canon_wid = wid
+        if len(tkey) >= 25 and canonical_author_set:
+            copub_key = (tkey, canonical_author_set)
+            if copub_key in seen_copubs:
+                copub_duplicates_collapsed += 1
+                canon_wid = seen_copubs[copub_key]
+            else:
+                seen_copubs[copub_key] = wid
+
+        if is_headline_affected:
+            headline_affected_canon_wids.add(canon_wid)
+
+        for key, nm in rec_authors:
+            if len(nm) > len(auth_labels.get(key, "")):
+                auth_labels[key] = nm
+            auth_all_wids[key].add(canon_wid)
+            if is_headline_affected:
+                auth_find_wids[key].add(canon_wid)
+
+        for key, nm in rec_insts:
             prev = inst_labels.get(key, "")
             if not prev or (nm[0].isupper() and not prev[0].isupper()):
                 inst_labels[key] = nm
-            inst_all_wids[key].add(wid)
-            if is_finding:
-                inst_find_wids[key].add(wid)
+            inst_all_wids[key].add(canon_wid)
+            if is_headline_affected:
+                inst_find_wids[key].add(canon_wid)
+
+    finding_papers_total = len(headline_affected_canon_wids)
 
     def _build_bucket(
         find_map: dict[str, set[str]],
@@ -206,6 +237,7 @@ def collect_wordcloud_counts(records: list[dict[str, Any]]) -> dict[str, Any]:
         "institutions": _build_bucket(inst_find_wids, inst_all_wids, inst_labels),
         "record_author_keys": {wid: sorted(keys) for wid, keys in record_author_keys.items()},
         "record_institution_keys": {wid: sorted(keys) for wid, keys in record_institution_keys.items()},
+        "copub_duplicates_collapsed": copub_duplicates_collapsed,
     }
 
 
@@ -386,7 +418,7 @@ def render_site_wordclouds(records: list[dict[str, Any]], assets_dir: Path) -> d
         authors_path,
         seed=20261214,
         max_words=165,
-        empty_label="No author confirmed discrepancies yet.",
+        empty_label="No headline-affected author findings yet.",
     )
     insts_path = assets_dir / "wordcloud-institutions.png"
     insts_render = render_wordcloud_png(
@@ -394,7 +426,7 @@ def render_site_wordclouds(records: list[dict[str, Any]], assets_dir: Path) -> d
         insts_path,
         seed=20261215,
         max_words=175,
-        empty_label="No institution confirmed discrepancies yet.",
+        empty_label="No headline-affected institution findings yet.",
     )
 
     return {
@@ -420,4 +452,5 @@ def render_site_wordclouds(records: list[dict[str, Any]], assets_dir: Path) -> d
         },
         "record_author_keys": counts["record_author_keys"],
         "record_institution_keys": counts["record_institution_keys"],
+        "copub_duplicates_collapsed": counts["copub_duplicates_collapsed"],
     }
