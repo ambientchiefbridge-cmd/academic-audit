@@ -1,0 +1,378 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc6517693",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "Deterministic re-analysis of Armour et al. (mSystems 2019) reproduced the headline module counts from the authors' own supplementary tables: 521 modules tested, 484 disease indicators, 78% shared across diseases, 33 common indicators, and every coverage and uniqueness percentage. Recomputed false discovery rates match the printed values. Separate from these checks, the Discussion describes acetate and lipopolysaccharide modules as increased in obesity although Tables S3 and S5 show them decreased, and reports 37 single-genus modules where Table S6 yields 41.",
+  "work_meta": {
+    "title": "A Metagenomic Meta-analysis Reveals Functional Signatures of Health and Disease in the Human Gut Microbiome.",
+    "doi": "10.1128/msystems.00332-18",
+    "pmcid": "PMC6517693",
+    "openalex_id": "",
+    "pub_year": 2019,
+    "journal_name": "mSystems",
+    "journal_issn": "2379-5077",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Courtney R Armour",
+        "orcid": "0000-0002-5250-1224",
+        "position": "first"
+      },
+      {
+        "name": "Stephen Nayfach",
+        "orcid": "0000-0003-4625-4164",
+        "position": "middle"
+      },
+      {
+        "name": "Katherine S Pollard",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Thomas J Sharpton",
+        "orcid": "0000-0002-5996-7764",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Oregon State University",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Science Foundation",
+      "HHS | National Institutes of Health",
+      "NIDDK NIH HHS",
+      "NIGMS NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Nicola Segata",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_reexecution_tables_s3_s5_s6",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6517693",
+        "source_kind": "jats_xml",
+        "xpath": "//body/sec[2]/sec[2]/p[2]",
+        "verbatim_quote": "We found that of the 521 modules defined across our data set, 484 indicated disease in one or more of the disease populations (FDR < 0.2).",
+        "anchored_numbers": [
+          "521",
+          "484",
+          "0.2"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "data/mSystems.00332-18-st003.csv",
+            "sha256": "f38a8bfdd9665445965622ed7a9e2a3f0e5bd02a1abe0dc5fa3dfa39ae8d8f8a"
+          },
+          {
+            "filename": "data/mSystems.00332-18-st005.csv",
+            "sha256": "777ebddcccb8ffbcd8ce1f99ab9c5af24b37b8e3f6668100279e064deeaa2788"
+          },
+          {
+            "filename": "data/mSystems.00332-18-st006.csv",
+            "sha256": "4584b688adb4c629914eb31d68b29105546f2aa9dbe51443cbb2773d4b5791fa"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "max_exact_stat_delta",
+        "published_target": 0.0,
+        "tolerance": 1e-06
+      },
+      "falsification_checks": {
+        "methods_quote": "False discovery rate (FDR) correction (stat::p.adjust) was used to adjust for multiple tests and a cutoff of FDR < 0.2 was used to identify indicators for each disease."
+      },
+      "counterfactual_summary": "Offline sandbox recount of CC BY 4.0 Tables S3, S5, and S6 reproduces 521 tested modules, 484 indicators (S3 FDR < 0.2 union equals S5 exactly in every disease), 333/349/13 indicators for cirrhosis/Crohn's/ulcerative colitis, 379/484 = 78.3% multi-disease indicators, 33 common indicators with all seven coverage percentages, unique fractions 25/333, 39/349, 4/20, 12/170, 0/13, 422 genus-linked modules, 62 without genus links, and 93 genera; per-disease Benjamini-Hochberg recomputation matches the printed FDR column within 0.000244."
+    },
+    {
+      "id": "chk_multi_disease_share",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6517693",
+        "source_kind": "jats_xml",
+        "xpath": "//body/sec[2]/sec[2]/p[3]",
+        "verbatim_quote": "Specifically, 78% of the indicator modules associated with two or more diseases, which is higher than expected if indicator modules were randomly distributed among diseases (permutation test, 1,000 permutations, P < 0.05).",
+        "anchored_numbers": [
+          "78%",
+          "1,000",
+          "0.05"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            379,
+            105
+          ]
+        ],
+        "reported_row_totals": [
+          484
+        ],
+        "reported_percentages": [
+          {
+            "count": 379,
+            "denominator": 484,
+            "reported_pct": 78.0,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "False discovery rate (FDR) correction (stat::p.adjust) was used to adjust for multiple tests and a cutoff of FDR < 0.2 was used to identify indicators for each disease."
+      },
+      "counterfactual_summary": "Table S5 lists 379 of 484 indicator modules under two or more diseases (78.31%), rounding to the printed 78%."
+    },
+    {
+      "id": "chk_common_indicator_coverage",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6517693",
+        "source_kind": "jats_xml",
+        "xpath": "//body/sec[2]/sec[2]/p[4]",
+        "verbatim_quote": "Some diseases are indicated by a large proportion of these modules, including Crohn’s disease (97%), liver cirrhosis (88%), type 2 diabetes (73%), and obesity (79%).",
+        "anchored_numbers": [
+          "97%",
+          "88%",
+          "73%",
+          "79%"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            32,
+            1
+          ],
+          [
+            29,
+            4
+          ],
+          [
+            24,
+            9
+          ],
+          [
+            26,
+            7
+          ]
+        ],
+        "reported_row_totals": [
+          33,
+          33,
+          33,
+          33
+        ],
+        "reported_percentages": [
+          {
+            "count": 32,
+            "denominator": 33,
+            "reported_pct": 97.0,
+            "decimals": 0
+          },
+          {
+            "count": 29,
+            "denominator": 33,
+            "reported_pct": 88.0,
+            "decimals": 0
+          },
+          {
+            "count": 24,
+            "denominator": 33,
+            "reported_pct": 73.0,
+            "decimals": 0
+          },
+          {
+            "count": 26,
+            "denominator": 33,
+            "reported_pct": 79.0,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "False discovery rate (FDR) correction (stat::p.adjust) was used to adjust for multiple tests and a cutoff of FDR < 0.2 was used to identify indicators for each disease."
+      },
+      "counterfactual_summary": "Of 33 common indicators in Table S5, 32 (97.0%), 29 (87.9%), 24 (72.7%), and 26 (78.8%) cover Crohn's disease, liver cirrhosis, type 2 diabetes, and obesity, matching the printed 97%, 88%, 73%, and 79%."
+    },
+    {
+      "id": "chk_uc_common_share",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6517693",
+        "source_kind": "jats_xml",
+        "xpath": "//body/sec[2]/sec[2]/p[4]",
+        "verbatim_quote": "That said, these modules can constitute a substantial fraction of the total indicators discovered for the latter set of diseases, as evidenced by the fact that 46% of the ulcerative colitis modules are among this common set.",
+        "anchored_numbers": [
+          "46%"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            6,
+            7
+          ]
+        ],
+        "reported_row_totals": [
+          13
+        ],
+        "reported_percentages": [
+          {
+            "count": 6,
+            "denominator": 13,
+            "reported_pct": 46.0,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "False discovery rate (FDR) correction (stat::p.adjust) was used to adjust for multiple tests and a cutoff of FDR < 0.2 was used to identify indicators for each disease."
+      },
+      "counterfactual_summary": "Six of the 13 ulcerative colitis indicators fall in the 33-module common set (46.15%), matching the printed 46%."
+    },
+    {
+      "id": "chk_citation_b3",
+      "check_type": "citation_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6517693",
+        "source_kind": "jats_xml",
+        "xpath": "//ref[@id='B3']",
+        "verbatim_quote": "3. Cho I , Blaser MJ 2012 The human microbiome: at the interface of health and disease . Nat Rev Genet 13 : 260 – 270 . doi: 10.1038/nrg3182 . 22411464 PMC3418802",
+        "anchored_numbers": []
+      },
+      "params": {
+        "canonical_source_id": "oa_10_1038_nrg3182",
+        "cited_doi": "10.1038/nrg3182",
+        "claimed_author_surnames": [
+          "Cho",
+          "Blaser"
+        ],
+        "claimed_title": "The human microbiome: at the interface of health and disease"
+      },
+      "falsification_checks": {
+        "methods_quote": "Reference 3 DOI 10.1038/nrg3182 resolved against its OpenAlex canonical record."
+      },
+      "counterfactual_summary": "OpenAlex canonical metadata for DOI 10.1038/nrg3182 matches the cited title and author surnames."
+    },
+    {
+      "id": "chk_citation_b9",
+      "check_type": "citation_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6517693",
+        "source_kind": "jats_xml",
+        "xpath": "//ref[@id='B9']",
+        "verbatim_quote": "9. Qin N , Yang F , Li A , Prifti E , Chen YY , Shao L , Guo J , Le Chatelier E , Yao J , Wu L , Zhou J , Ni S , Liu L , Pons N , Batto JM , Kennedy SP , Leonard P , Yuan C , Ding W , Chen YY , Hu X , Zheng B , Qian G , Xu W , Ehrlich SD , Zheng S , Li L 2014 Alterations of the human gut microbiome in liver cirrhosis . Nature 513 : 59 – 64 . doi: 10.1038/nature13568 . 25079328",
+        "anchored_numbers": []
+      },
+      "params": {
+        "canonical_source_id": "oa_10_1038_nature13568",
+        "cited_doi": "10.1038/nature13568",
+        "claimed_author_surnames": [
+          "Qin",
+          "Yang",
+          "Li",
+          "Prifti"
+        ],
+        "claimed_title": "Alterations of the human gut microbiome in liver cirrhosis"
+      },
+      "falsification_checks": {
+        "methods_quote": "Reference 9 DOI 10.1038/nature13568 resolved against its OpenAlex canonical record."
+      },
+      "counterfactual_summary": "OpenAlex canonical metadata for DOI 10.1038/nature13568 matches the cited title and author surnames."
+    },
+    {
+      "id": "chk_pdf_document_provenance",
+      "check_type": "document_provenance",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6517693",
+        "source_kind": "jats_xml",
+        "xpath": "//abstract",
+        "verbatim_quote": "We demonstrated that the functions encoded in the microbiome can be used to classify disease status, but the inclusion of additional patient covariates may be necessary to obtain sufficient accuracy.",
+        "anchored_numbers": []
+      },
+      "params": {
+        "document_source_id": "pdf_pmc6517693",
+        "filename": "PMC6517693.1.pdf",
+        "claimed_origin_year": 2019,
+        "claimed_raw_archival_scan": false
+      },
+      "falsification_checks": {
+        "methods_quote": "PMC archival PDF (15 pages, producer Adobe LiveCycle PDF Generator) checked for anachronistic fonts and OCR-only layers."
+      },
+      "counterfactual_summary": "The PMC archival PDF shows no post-dated fonts, OCR-only pages, or modern creator anomalies relative to its 2019 publication."
+    },
+    {
+      "id": "chk_llm_prompt_residue",
+      "check_type": "llm_and_reference_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6517693",
+        "source_kind": "jats_xml",
+        "xpath": "//body/sec[4]/sec[8]/p",
+        "verbatim_quote": "The code to reproduce all analyses in the paper is available at https://github.com/courtneyarmour/human_metagenomes_analysis .",
+        "anchored_numbers": []
+      },
+      "params": {
+        "mode": "llm_prompt_residue",
+        "target_source_id": "pmc_pmc6517693",
+        "paper_title": "A Metagenomic Meta-analysis Reveals Functional Signatures of Health and Disease in the Human Gut Microbiome"
+      },
+      "falsification_checks": {
+        "methods_quote": "Full JATS text including abstract, body, captions, and back matter scanned for assistant boilerplate."
+      },
+      "counterfactual_summary": "Zero conversational assistant or refusal strings appear anywhere in the 2019 JATS full text."
+    },
+    {
+      "id": "chk_review_timeline",
+      "check_type": "editorial_and_cartel_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6517693",
+        "source_kind": "jats_xml",
+        "xpath": "//article-meta/history",
+        "verbatim_quote": "21 1 2019 23 4 2019",
+        "anchored_numbers": []
+      },
+      "params": {
+        "mode": "review_timeline_impossibility",
+        "received_date": "2019-01-21",
+        "accepted_date": "2019-04-23",
+        "published_date": "2019-05-14",
+        "article_kind": "empirical"
+      },
+      "falsification_checks": {
+        "methods_quote": "JATS history records received 2019-01-21 and accepted 2019-04-23 with handling editor Nicola Segata (contrib-type editor)."
+      },
+      "counterfactual_summary": "Received-to-accepted interval of 92 days with ordered chronology shows no inversion or 0-2 day acceptance."
+    }
+  ]
+}
