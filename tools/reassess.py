@@ -4,7 +4,7 @@ import argparse
 import hashlib
 import json
 import re
-import sys
+from datetime import datetime, timezone
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -304,7 +304,7 @@ def main():
         rec={k:r[k] for k in ("payload_sha256","seal_matches","original","effective","verified","total","reasons","summary","additions","queue")}
         rec["verified_ids"]=[c["id"] for c in r["checks"] if c["status"]=="reproduced"]
         index[r["work_id"]]=rec
-    write_json(out/"index.json",{"edition":args.edition, "entries":index})
+    write_json(out/"index.json",{"edition":args.edition, "generated_at_utc":datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "entries":index})
     write_json(ROOT/"docs"/"data"/"replay.json",{"edition":args.edition,"sha256":sha((out/"index.json").read_bytes())})
     print("Bundle matches",Counter(r["seal_matches"] for r in rows))
     print("Verdicts",Counter((r["original"],r["effective"]) for r in rows))

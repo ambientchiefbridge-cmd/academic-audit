@@ -2,7 +2,7 @@
 
 ## December 15, 2026 edition
 
-The [dated ledger](docs/data/replay-2026-12-15/index.json) covers 1,923 submissions through [b262852d](https://github.com/ambientchiefbridge-cmd/academic-audit/tree/b262852d). Each article links to its individual record in the same directory. Compare the original check ID and classification with the recalculated result, evidence status and any reason for review. The original proof, report, timestamp and manifest stay in place.
+The [dated ledger](docs/data/replay-2026-12-15/index.json) covers 1,923 submissions through [b262852d](https://github.com/ambientchiefbridge-cmd/academic-audit/tree/b262852d). Each article links to its individual record in the same directory. The [public change feed](docs/data/api_changes.json) includes dated reassessment events after the original publications. Compare the original check ID and classification with the recalculated result, evidence status and any reason for review. The original proof, report, timestamp and manifest stay in place.
 
 | Original checks | Count | Interpretation |
 | --- | ---: | --- |
@@ -58,7 +58,7 @@ On a check, `input_bindings` keys are dotted paths into params. Locator 0 refers
 }
 ```
 
-For NHST specify stat_decimals, p_operator, p_decimals and the one-sided alternative where applicable. Use df1_decimals and df2_decimals for rounded degrees of freedom. If interpreting an operator, retain the literal and explain the interpretation in operator_interpretation. Use the specified contingency test. Regression beta and SE must share a scale. Supply residual df or an explicitly justified normal reference for probabilities. A confidence level is a fraction. A summary-only rerun needs summary_only_reason. Include hashes of data files and the split manifest for data reruns.
+For NHST specify stat_decimals, p_operator, p_decimals and the one-sided alternative where applicable. Use df1_decimals and df2_decimals for rounded degrees of freedom. If interpreting an operator, retain the literal and supply literal and reason in the operator_interpretation object. Use the specified contingency test. Regression beta and SE must share a scale. Supply residual df or an explicitly justified normal reference for probabilities. A confidence level is a fraction. A summary-only rerun needs summary_only_reason. Include hashes of data files and the split manifest for data reruns.
 
 For headline impact supply `headline_evidence` with check_id, primary_claim quoted from the check's anchored source, corrected_result, reason and reviewed_by. Use unclear until reviewed. A direct link without verified bytes cannot establish a quotation.
 
@@ -91,6 +91,7 @@ python tools/retro_scan_completed_audits.py --from-cache
 python tools/reassess.py --edition 2026-12-15 --run-reviewed-scripts
 python tools/calibrate.py --seed academic-audit-2026-12-15-b262852d
 python tools/render_site.py --rebuild-audit-cards
+python tools/check_release.py --rebuild-articles
 python -m unittest discover -s tests -p "test_*.py"
 ```
 

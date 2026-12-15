@@ -3162,6 +3162,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
         if not any(x["work_id"] == wid_val for x in bucket):
             bucket.append({"work_id": wid_val, "match_relation": relation})
 
+    editions = [json.loads(path.read_bytes()) for path in sorted(data_dir.glob("replay-????-??-??/index.json"))]
     change_events_raw: list[dict[str, Any]] = []
     for rec in records:
         wid_r = rec["work_id"]
@@ -3242,8 +3243,22 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
                 "report_url": rep_url,
             }
         )
+        for ledger in editions:
+            row = ledger["entries"].get(wid_r)
+            if not row or row["payload_sha256"] != rec["payload_sha256"]:
+                continue
+            change_events_raw.append({
+                "action":"audit_reassessed","work_id":wid_r,"doi":c_doi,"pmcid":c_pmc,
+                "original_verdict":row["original"],"effective_verdict":row["effective"],
+                "is_retracted":rec["is_retracted"],"prior_scrutiny_status":rec["prior_scrutiny_status"],
+                "verified":row["verified"],"total":row["total"],"check_ids":row["verified_ids"],
+                "additional_check_ids":[c["id"] for c in row["additions"]],
+                "occurred_at_utc":ledger["generated_at_utc"],"payload_sha256":row["payload_sha256"],
+                "report_url":rep_url,
+                "reassessment_url":f"{PAGES_BASE_URL}/data/replay-{ledger['edition']}/{wid_r}.json",
+            })
         for rev in rec.get("rebuttal_events") or []:
-            act = "audit_superseded" if rev.get("claimed_outcome") == "AUDIT_SUPERSEDED_BY_COUNTERPROOF" else "rebuttal_recorded"
+            act = "audit_superseded" if rec["superseded_by_rebuttal"] and rev.get("claimed_outcome") == "AUDIT_SUPERSEDED_BY_COUNTERPROOF" else "rebuttal_recorded"
             change_events_raw.append(
                 {
                     "action": act,

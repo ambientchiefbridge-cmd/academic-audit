@@ -1,0 +1,74 @@
+"""Check a generated release and optionally rebuild all article pages from effective records."""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+from collections import Counter
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def verify(root=ROOT):
+    docs=root/"docs"
+    data=docs/"data"
+    def load(name):
+        return json.loads((data/name).read_bytes())
+    pointer=load("replay.json")
+    base="replay-"+pointer["edition"]+"/"
+    digest=hashlib.sha256((data/base/"index.json").read_bytes()).hexdigest()
+    require(digest==pointer["sha256"],"Reassessment digest mismatch")
+    index=load(base+"index.json")["entries"]
+    api=load("api_checks_index.json")
+    current=api["audits_by_id"]
+    check={r["id"]:r for r in load("check_index.json")}
+    changes=load("api_changes.json")
+    graph={r["work_id"]:r for r in load("network_graph.json")["nodes"] if r.get("status") in ("clean","finding","review")}
+    require(set(current)==set(check)==set(graph),"Missing or extra records in public surfaces")
+    require(len(changes["items"])==api["head_sequence"]==changes["head_sequence"],"Sequence count mismatch")
+    events={r["work_id"]:r for r in changes["items"] if r["action"]=="audit_reassessed" and base in r["reassessment_url"]}
+    require(set(events)==set(index),"Change feed missing an edition entry")
+    counts=Counter()
+    labels={"REPRODUCED_CLEAN":("clean","Selected checks passed"),
+            "FINDING_CONFIRMED":("finding","Confirmed discrepancy"),
+            "REVIEW_REQUIRED":("review","Review required")}
+    for w,r in current.items():
+        outcome=r["effective_verdict"]
+        status,label=labels[outcome]
+        counts[status]+=1
+        require(graph[w]["status"]==status and check[w]["verdict"]==outcome,w+" inconsistent verdict")
+        require(r["is_retracted"]==check[w]["is_retracted"],w+" inconsistent publication status")
+        require(r["examination_scope"]==check[w]["examination_scope"],w+" inconsistent scope")
+        require(outcome=="FINDING_CONFIRMED" or not r.get("headline_finding_impact"),w+" impact without finding")
+        if w not in index:
+            continue
+        row=index[w]
+        detail=load(base+w+".json")
+        require(events[w]["effective_verdict"]==row["effective"]==detail["effective"],w+" inconsistent replay")
+        require(detail["payload_sha256"]==row["payload_sha256"]==r["payload_sha256"],w+" payload mismatch")
+        require(len(detail["checks"])==row["total"],w+" missing replay checks")
+        require([c["id"] for c in detail["checks"] if c["status"]=="reproduced"]==row["verified_ids"],w+" inconsistent check IDs")
+        article=(docs/"audits"/w/"index.html").read_text(encoding="utf-8")
+        require(label in article or r.get("superseded_by_rebuttal"),w+" incorrect page status")
+        require(base+w+".json" in article,w+" missing edition link")
+        require((docs/"assets"/"audits"/(w+".png")).is_file(),w+" missing preview")
+    for status,count in counts.items():
+        require(count==api[status+"_count"],"Wrong aggregate "+status)
+    return dict(counts)
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--rebuild-articles",action="store_true")
+    args=parser.parse_args()
+    if args.rebuild_articles:
+        from render_site import load_published_audits
+        from render_audit import render_audit
+        for rec in load_published_audits(ROOT):
+            render_audit(ROOT,rec["work_id"],model_name=rec.get("contributor_model") or "")
+    print(verify())

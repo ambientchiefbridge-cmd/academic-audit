@@ -16,7 +16,7 @@ def validate_inventory(proof, report):
             errors.append("inventory must cover submitted checks")
     for i in items:
         status = i.get("status")
-        if not i.get("claim") or not i.get("location"):
+        if not str(i.get("claim") or "").strip() or not str(i.get("location") or "").strip():
             errors.append("claim and location required")
         if status in ("pass","discrepancy"):
             c = checks.get(i.get("check_id"))
@@ -79,8 +79,11 @@ def check_bindings(check):
         p = params.get("reported_p")
         ops = {op.replace("≤","<=").replace("≥",">=") for op,v in
                re.findall(r"\b(?:p|sig\.?)\s*(<=|>=|[≤≥=<>])\s*(0?\.\d+)",q,re.I) if float(v)==p}
-        if ops and params.get("p_operator","=") not in ops and not check.get("operator_interpretation"):
-            errors.append("p operator differs from source, record literal and interpretation")
+        if ops and params.get("p_operator","=") not in ops:
+            interpretation=check.get("operator_interpretation") or {}
+            if (not isinstance(interpretation,dict) or interpretation.get("literal") not in ops
+                    or not str(interpretation.get("reason") or "").strip()):
+                errors.append("p operator differs from source, record literal and interpretation")
     return errors
 
 
@@ -126,6 +129,10 @@ def publication_requirements(proof):
         if missing:
             errors.append(f"{c.get('id')} missing source cell bindings for {sorted(missing)}")
         if kind=="claim_consistency" and p.get("mode")=="matched":
+            left={b["locator"] for k,b in bindings.items() if k.startswith("inputs.left.")}
+            right={b["locator"] for k,b in bindings.items() if k.startswith("inputs.right.")}
+            if left & right:
+                errors.append("use independent locators for the two reported results")
             for side in ("left","right"):
                 if not any(x.startswith(side+".") for x in (k.removeprefix("inputs.") for k in bindings)):
                     errors.append("bind both matched values to source locations")
