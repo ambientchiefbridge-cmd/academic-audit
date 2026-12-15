@@ -1,0 +1,210 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc6853170",
+  "track": "clinical-trials",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "Five deterministic checks were run on the CRASH-3 trial published in The Lancet, covering Table 2 primary and sensitivity death counts and percentages, risk ratio confidence intervals, and ClinicalTrials.gov record NCT01402882. All Table 2 counts, percentages (18.5% vs 19.8% and 12.5% vs 14.0%), and risk ratios (0.94 and 0.89) reproduce cleanly. NCT01402882 shows prospective registration (2011-07-25 before 2012-07 start), matching enrollment (12 737), and explicit disclosure of the 2016 window amendment from 8 h to 3 h.",
+  "work_meta": {
+    "title": "Effects of tranexamic acid on death, disability, vascular occlusive events and other morbidities in patients with acute traumatic brain injury (CRASH-3): a randomised, placebo-controlled trial",
+    "doi": "10.1016/s0140-6736(19)32233-0",
+    "pmcid": "PMC6853170",
+    "openalex_id": "",
+    "pub_year": 2019,
+    "journal_name": "The Lancet",
+    "journal_issn": "0140-6736",
+    "subfield": "Clinical Trials & Interventional Medicine",
+    "cited_by_count": 0,
+    "stratum": "community_added",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT01402882"
+    ],
+    "authors": [
+      {
+        "name": "CRASH-3 trial collaborators",
+        "orcid": null,
+        "position": "first",
+        "is_corresponding": false,
+        "institutions": []
+      }
+    ],
+    "institutions": [],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2019-11-09",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-t2-primary-within-3h",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6853170",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "All 855/4613 (18·5%) 892/4514 (19·8%) 0·94 (0·86–1·02)",
+        "xpath": ".//table-wrap[@id='tbl2']"
+      },
+      "params": {
+        "table": [
+          [
+            855,
+            3758
+          ],
+          [
+            892,
+            3622
+          ]
+        ],
+        "reported_row_totals": [
+          4613,
+          4514
+        ],
+        "reported_percentages": [
+          {
+            "count": 855,
+            "denominator": 4613,
+            "reported_pct": 18.5,
+            "decimals": 1
+          },
+          {
+            "count": 892,
+            "denominator": 4514,
+            "reported_pct": 19.8,
+            "decimals": 1
+          }
+        ],
+        "stated_subject_n": 9127
+      },
+      "falsification_checks": {
+        "methods_quote": "The primary outcome was head injury-related death in hospital within 28 days of injury in patients randomly assigned within 3 h of injury."
+      },
+      "counterfactual_summary": "Head injury-related deaths within 3 h are 855/4613 (18.535%, rounds to 18.5%) for tranexamic acid and 892/4514 (19.761%, rounds to 19.8%) for placebo, summing to 9127 patients with outcome data out of 9202 randomized within 3 h (75 missing outcome data, disclosed)."
+    },
+    {
+      "id": "chk-t2-sensitivity-gcs",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6853170",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Excluding patients with GCS score of 3 or bilateral unreactive pupils * 485/3880 (12·5%) 525/3757 (14·0%) 0·89 (0·80–1·00)",
+        "xpath": ".//table-wrap[@id='tbl2']"
+      },
+      "params": {
+        "table": [
+          [
+            485,
+            3395
+          ],
+          [
+            525,
+            3232
+          ]
+        ],
+        "reported_row_totals": [
+          3880,
+          3757
+        ],
+        "reported_percentages": [
+          {
+            "count": 485,
+            "denominator": 3880,
+            "reported_pct": 12.5,
+            "decimals": 1
+          },
+          {
+            "count": 525,
+            "denominator": 3757,
+            "reported_pct": 14.0,
+            "decimals": 1
+          }
+        ],
+        "stated_subject_n": 7637
+      },
+      "falsification_checks": {
+        "methods_quote": "We therefore prespecified a sensitivity analysis that excluded these patients."
+      },
+      "counterfactual_summary": "Prespecified sensitivity counts reproduce exactly: 485/3880 = 12.500% (12.5%) and 525/3757 = 13.974% (14.0%)."
+    },
+    {
+      "id": "chk-rr-primary-within-3h",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6853170",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "All 855/4613 (18·5%) 892/4514 (19·8%) 0·94 (0·86–1·02)",
+        "xpath": ".//table-wrap[@id='tbl2']"
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.94,
+        "ci_low": 0.86,
+        "ci_high": 1.02,
+        "decimals": 2,
+        "ratio_kind": "RR",
+        "ci_level": 0.95,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "For each binary outcome, we calculated RRs and 95% CIs."
+      },
+      "counterfactual_summary": "Geometric midpoint of 0.86 to 1.02 is 0.9366 (rounds to 0.94), matching both the printed RR (0.94) and raw risk ratio (0.18535 / 0.19761 = 0.9380)."
+    },
+    {
+      "id": "chk-rr-sensitivity-gcs",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6853170",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Excluding patients with GCS score of 3 or bilateral unreactive pupils * 485/3880 (12·5%) 525/3757 (14·0%) 0·89 (0·80–1·00)",
+        "xpath": ".//table-wrap[@id='tbl2']"
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.89,
+        "ci_low": 0.8,
+        "ci_high": 1.0,
+        "decimals": 2,
+        "ratio_kind": "RR",
+        "ci_level": 0.95,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "For each binary outcome, we calculated RRs and 95% CIs."
+      },
+      "counterfactual_summary": "Geometric midpoint of 0.80 to 1.00 is 0.8944 (rounds to 0.89), matching the printed RR (0.89) and raw risk ratio (0.12500 / 0.13974 = 0.8945)."
+    },
+    {
+      "id": "chk-registry-nct01402882",
+      "check_type": "registry_diff",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6853170",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "ClinicalTrials.gov ( NCT01402882 )",
+        "xpath": ".//abstract"
+      },
+      "params": {
+        "nct_source_id": "ctgov_nct01402882",
+        "paper_claims": {
+          "published_primary_outcomes": [
+            "death in hospital in patients recruited within 3 hours (head injury-related within 28 days)"
+          ],
+          "analyzed_n": 12737,
+          "disclosed_in_paper": true
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "on Sept 6, 2016, in response to evidence external to the trial indicating that tranexamic acid is unlikely to be effective when initiated beyond 3 h of injury,6, 12, 13 the trial steering committee amended the protocol to limit recruitment to within 3 h of injury and the primary endpoint was changed to head injury death in hospital within 28 days of injury for patients treated within 3 h of injury."
+      },
+      "counterfactual_summary": "NCT01402882 was submitted 2011-07-25 before 2012-07 enrollment start (-342 days, prospective). Actual registry enrollment (12 737) matches randomized sample (12 737) identically, and the 2016 protocol amendment changing the primary window from 8 h to 3 h is explicitly disclosed in the Abstract and Methods."
+    }
+  ]
+}
