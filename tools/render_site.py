@@ -592,6 +592,12 @@ table.docket tbody tr:hover {{ background: var(--paper-tint); }}
 .entry-title {{ color: var(--ink); text-decoration: none; font: 400 15.5px/1.35 var(--serif); display: block; }}
 a.entry-title:hover {{ color: var(--link); text-decoration: underline; }}
 .entry-venue {{ font-size: 13.5px; line-height: 1.38; color: var(--muted); margin-top: 2px; }}
+.entry-authors {{ font-size: 12.8px; line-height: 1.38; color: var(--muted); margin-top: 2px; }}
+.entity-filter-bar {{ margin: 8px 0 10px; padding: 7px 10px; border: 1px solid var(--rule); border-left: 3px solid var(--link); background: var(--paper-tint); font: 12px/1.4 var(--mono); color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }}
+.entity-filter-bar[hidden] {{ display: none; }}
+.entity-filter-actions {{ display: flex; flex-wrap: wrap; gap: 6px; }}
+.entity-filter-btn {{ font: 11px/1.25 var(--mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); padding: 2px 7px; cursor: pointer; }}
+.entity-filter-btn:hover {{ border-color: var(--ink); color: var(--link); }}
 .entry-summary {{ font: 400 13.8px/1.48 var(--serif); color: var(--ink); margin-top: 5px; }}
 .entry-summary p {{ margin: 0 0 4px; }}
 .entry-summary p:last-child {{ margin-bottom: 0; }}
@@ -858,15 +864,29 @@ footer a {{ color: var(--link); }}
 """
 
 
-def _render_rollup_table(rows: list[dict[str, Any]], col1_header: str, id_header: str = "Identifier") -> str:
+def _render_rollup_table(
+    rows: list[dict[str, Any]],
+    col1_header: str,
+    id_header: str = "Identifier",
+    audit_filter_param: str = "",
+) -> str:
     if not rows:
         return "<p>No records meet the current display threshold yet. Full factual counts are exported in the companion CSV file.</p>"
     trs = []
     for r in rows:
         rate_pct = f"{100.0 * float(r['finding_rate']):.1f}%"
         ci_str = f"[{100.0 * float(r['wilson_ci95_low']):.1f}%, {100.0 * float(r['wilson_ci95_high']):.1f}%]"
+        label_str = str(r["label"])
+        if audit_filter_param:
+            href = (
+                f"../audits/index.html?{audit_filter_param}={urllib.parse.quote(str(r['key']).lower())}"
+                f"&label={urllib.parse.quote(label_str)}"
+            )
+            name_cell = f'<a href="{href}">{html.escape(label_str)}</a>'
+        else:
+            name_cell = html.escape(label_str)
         trs.append(
-            f"<tr><td>{html.escape(str(r['label']))}</td><td><code>{html.escape(str(r['key']))}</code></td>"
+            f"<tr><td>{name_cell}</td><td><code>{html.escape(str(r['key']))}</code></td>"
             f"<td>{r['audited_papers']}</td><td>{r['confirmed_finding_papers']}</td>"
             f"<td>{r['clean_reproduced_papers']}</td><td>{rate_pct}</td><td>{ci_str}</td>"
             f"<td>{html.escape(str(r.get('median_turnaround_days', '')))}</td></tr>"
@@ -3036,14 +3056,36 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         "forensic check on my local manuscript without uploading anything: [paste local file path]"
     )
 
+    assets_dir = docs_dir / "assets"
+    assets_dir.mkdir(parents=True, exist_ok=True)
+    wc_meta = render_site_wordclouds(records, assets_dir)
+    record_author_keys_map = wc_meta.get("record_author_keys") or {}
+    record_inst_keys_map = wc_meta.get("record_institution_keys") or {}
+
     def _verdict_short_label(code: str) -> str:
         return VERDICT_FILTER_LABELS.get(
             code,
             VERDICT_CODE_LABELS.get(code, code.lower().replace("_", " ")).capitalize(),
         )
 
-    def _build_audit_row_html(r: dict[str, Any], href_prefix: str, hidden: bool = False) -> str:
-        wid = html.escape(r["work_id"])
+    def _format_audit_authors_line(authors: Any) -> str:
+        if not isinstance(authors, list):
+            return ""
+        names = [str(a.get("name") or "").strip() for a in authors if isinstance(a, dict) and str(a.get("name") or "").strip()]
+        if not names:
+            return ""
+        if len(names) <= 4:
+            return ", ".join(names)
+        return f"{', '.join(names[:4])}, et al."
+
+    def _build_audit_row_html(
+        r: dict[str, Any],
+        href_prefix: str,
+        hidden: bool = False,
+        show_authors: bool = False,
+    ) -> str:
+        raw_wid = str(r["work_id"])
+        wid = html.escape(raw_wid)
         trk = html.escape(r["track"])
         verd = html.escape(r["effective_verdict"])
         is_finding = r["effective_verdict"] == "FINDING_CONFIRMED"
@@ -3066,16 +3108,45 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         codes_attr = html.escape(" ".join(raw_codes).lower())
         fcodes_attr = html.escape(" ".join(active_finding_codes))
         fams_attr = html.escape(" ".join(active_families))
+
+        akeys = record_author_keys_map.get(raw_wid) or []
+        ikeys = record_inst_keys_map.get(raw_wid) or []
+        akeys_attr = html.escape(f"|{'|'.join(akeys)}|" if akeys else "", quote=True)
+        ikeys_attr = html.escape(f"|{'|'.join(ikeys)}|" if ikeys else "", quote=True)
+
+        meta_tokens: list[str] = []
+        seen_meta: set[str] = set()
+        for tok in (
+            [str(a.get("name") or "").strip() for a in (r.get("authors") or []) if isinstance(a, dict)]
+            + [str(a.get("orcid") or "").strip() for a in (r.get("authors") or []) if isinstance(a, dict)]
+            + [str(inst.get("name") or "").strip() for inst in (r.get("institutions") or []) if isinstance(inst, dict)]
+            + [str(r.get("doi") or "").strip(), str(r.get("pmcid") or "").strip()]
+        ):
+            low = tok.lower()
+            if low and low not in seen_meta:
+                seen_meta.add(low)
+                meta_tokens.append(low)
+        search_meta_attr = html.escape(" ".join(meta_tokens), quote=True)
+
+        authors_div = ""
+        if show_authors:
+            au_line = _format_audit_authors_line(r.get("authors"))
+            if au_line:
+                authors_div = f'<div class="entry-authors">{html.escape(au_line)}</div>'
+
         href = f"{href_prefix}{wid}/index.html"
         hide_attr = ' style="display:none;"' if hidden else ""
         return (
             f'<tr data-track="{trk}" data-verdict="{verd}" data-codes="{codes_attr}" '
-            f'data-finding-codes="{fcodes_attr}" data-families="{fams_attr}"{hide_attr}>'
+            f'data-finding-codes="{fcodes_attr}" data-families="{fams_attr}" '
+            f'data-author-keys="{akeys_attr}" data-inst-keys="{ikeys_attr}" '
+            f'data-search-meta="{search_meta_attr}"{hide_attr}>'
             f'<td><span class="status-mark {status_cls}">{status_lbl}</span>'
             f'<a class="mono-id" href="{href}">{wid}</a>'
             f'<div class="entry-track">{trk}</div></td>'
             f'<td><a class="entry-title" href="{href}">{html.escape(r["title"])}</a>'
             f'<div class="entry-venue"><em>{html.escape(r["journal_name"])}</em>{yr_s}</div>'
+            f'{authors_div}'
             f'<div class="entry-summary">{summary_html}</div>'
             f'<div class="entry-finding">{finding_inner}</div></td>'
             f"</tr>"
@@ -3086,7 +3157,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         f'<option value="{html.escape(t)}">{html.escape(track_name_map.get(t, t))}</option>'
         for t in present_tracks
     )
-    all_audit_rows_html = [_build_audit_row_html(r, "", hidden=False) for r in records]
+    all_audit_rows_html = [_build_audit_row_html(r, "", hidden=False, show_authors=True) for r in records]
 
     # Build discrepancy-category and specific-discrepancy-kind dropdown options across all completed audits
     code_counts: dict[str, int] = defaultdict(int)
@@ -3312,16 +3383,12 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     )
     net_embedded_json = net_graph_json_str.replace("</", "<\\/")
 
-    assets_dir = docs_dir / "assets"
-    assets_dir.mkdir(parents=True, exist_ok=True)
-    wc_meta = render_site_wordclouds(records, assets_dir)
-
-    def _wc_card_html(title: str, link_href: str, link_label: str, info: dict[str, Any], noun_pl: str) -> str:
+    def _wc_card_html(title: str, link_href: str, link_label: str, info: dict[str, Any], noun_pl: str, filter_param: str) -> str:
         top_items = info.get("top_items") or []
         top_names = ", ".join(x["label"] for x in top_items[:5])
         alt_txt = f"Word cloud of {noun_pl} on confirmed-discrepancy papers" + (f", led by {top_names}." if top_names else ".")
         top_rows = "".join(
-            f'<tr><td><a href="audits/index.html?q={urllib.parse.quote(x["label"])}">{html.escape(x["label"])}</a></td>'
+            f'<tr><td><a href="audits/index.html?{filter_param}={urllib.parse.quote(str(x["key"]).lower())}&label={urllib.parse.quote(x["label"])}">{html.escape(x["label"])}</a></td>'
             f'<td class="sum-val is-finding">{int(x["finding_count"])} / {int(x["audited_count"])}</td></tr>'
             for x in top_items
         )
@@ -3351,6 +3418,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         "All authors",
         wc_meta["authors"],
         "authors",
+        "author",
     )
     wc_insts_html = _wc_card_html(
         "Institutions on confirmed-discrepancy papers",
@@ -3358,6 +3426,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         "All institutions",
         wc_meta["institutions"],
         "institutions",
+        "institution",
     )
 
     index_body = f"""<section class="universal-lookup" aria-label="Look up any academic paper">
@@ -3462,7 +3531,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     <div class="index-filters">
       <select id="audit-track" aria-label="Filter completed audits by track"><option value="">All tracks</option>{track_opts}</select>
       <select id="audit-verdict" aria-label="Filter completed audits by discrepancy kind or verdict">{verdict_filter_options_html}</select>
-      <input id="audit-search" type="search" placeholder="Search papers or discrepancy kinds...">
+      <input id="audit-search" type="search" placeholder="Search papers, authors, journals, or kinds...">
       <span id="audit-count" class="index-count"></span>
     </div>
     <table id="audits-table" class="docket">
@@ -3530,7 +3599,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     var matched = 0, shown = 0;
     for (var i = 0; i < rows.length; i++) {{
       var r = rows[i];
-      var hay = (r.textContent + ' ' + (r.getAttribute('data-codes') || '')).toLowerCase();
+      var hay = (r.textContent + ' ' + (r.getAttribute('data-codes') || '') + ' ' + (r.getAttribute('data-search-meta') || '')).toLowerCase();
       var ok = (!t || r.getAttribute('data-track') === t) && matchesVerdictFilter(r, v) && (!q || hay.indexOf(q) !== -1);
       if (ok) {{
         matched++;
@@ -3864,9 +3933,10 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
 <div class="index-filters">
   <select id="all-audit-track" aria-label="Filter completed audits by track"><option value="">All tracks</option>{all_track_opts}</select>
   <select id="all-audit-verdict" aria-label="Filter completed audits by discrepancy kind or verdict">{verdict_filter_options_html}</select>
-  <input id="all-audit-search" type="search" placeholder="Search papers, journals, or discrepancy kinds...">
+  <input id="all-audit-search" type="search" placeholder="Search papers, authors, institutions, journals, or discrepancy kinds...">
   <span id="all-audit-count" class="index-count"></span>
 </div>
+<div id="all-audit-entity-bar" class="entity-filter-bar" hidden></div>
 <table id="all-audits-table" class="docket">
   <thead><tr><th style="width:136px;">Audit ID</th><th>Paper and finding</th></tr></thead>
   <tbody>{"".join(all_audit_rows_html) if all_audit_rows_html else '<tr><td colspan="2">No published audits yet.</td></tr>'}</tbody>
@@ -3877,13 +3947,68 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   var vSel = document.getElementById('all-audit-verdict');
   var qInp = document.getElementById('all-audit-search');
   var cnt = document.getElementById('all-audit-count');
+  var entBar = document.getElementById('all-audit-entity-bar');
   var tbl = document.getElementById('all-audits-table');
+  var entityType = '';
+  var entityKey = '';
+  var entityLabel = '';
   function matchesVerdictFilter(row, val) {{
     if (!val) return true;
     if (val === 'FINDING_CONFIRMED' || val === 'REPRODUCED_CLEAN') return row.getAttribute('data-verdict') === val;
     if (val.indexOf('family:') === 0) return (' ' + (row.getAttribute('data-families') || '') + ' ').indexOf(' ' + val.slice(7) + ' ') !== -1;
     if (val.indexOf('code:') === 0) return (' ' + (row.getAttribute('data-finding-codes') || '') + ' ').indexOf(' ' + val.slice(5) + ' ') !== -1;
     return row.getAttribute('data-verdict') === val;
+  }}
+  function matchesEntityFilter(row) {{
+    if (!entityType || !entityKey) return true;
+    var attr = entityType === 'author' ? 'data-author-keys' : 'data-inst-keys';
+    return (row.getAttribute(attr) || '').indexOf('|' + entityKey + '|') !== -1;
+  }}
+  function renderEntityBar(shown, findingShown) {{
+    if (!entBar) return;
+    if (!entityType || !entityKey) {{
+      entBar.hidden = true;
+      entBar.textContent = '';
+      return;
+    }}
+    entBar.hidden = false;
+    entBar.textContent = '';
+    var info = document.createElement('span');
+    var noun = entityType === 'author' ? 'author' : 'institution';
+    var disp = entityLabel || entityKey;
+    info.textContent = 'Filtered by ' + noun + ': ' + disp + ' (' + findingShown + ' confirmed findings / ' + shown + ' shown)';
+    var actions = document.createElement('span');
+    actions.className = 'entity-filter-actions';
+    var togBtn = document.createElement('button');
+    togBtn.type = 'button';
+    togBtn.className = 'entity-filter-btn';
+    togBtn.textContent = (vSel.value === 'FINDING_CONFIRMED') ? 'Show all verdicts' : 'Findings only';
+    togBtn.addEventListener('click', function() {{
+      vSel.value = (vSel.value === 'FINDING_CONFIRMED') ? '' : 'FINDING_CONFIRMED';
+      applyAllAudits();
+    }});
+    var clrBtn = document.createElement('button');
+    clrBtn.type = 'button';
+    clrBtn.className = 'entity-filter-btn';
+    clrBtn.textContent = 'Clear filter';
+    clrBtn.addEventListener('click', function() {{
+      entityType = '';
+      entityKey = '';
+      entityLabel = '';
+      try {{
+        var p = new URLSearchParams(window.location.search || '');
+        p.delete('author');
+        p.delete('institution');
+        p.delete('label');
+        var qs = p.toString();
+        window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
+      }} catch (e) {{}}
+      applyAllAudits();
+    }});
+    actions.appendChild(togBtn);
+    actions.appendChild(clrBtn);
+    entBar.appendChild(info);
+    entBar.appendChild(actions);
   }}
   function initFromUrl() {{
     var params = new URLSearchParams(window.location.search || '');
@@ -3900,19 +4025,35 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     if (trk) tSel.value = trk;
     var qv = params.get('q') || '';
     if (qv) qInp.value = qv;
+    var auth = (params.get('author') || '').trim().toLowerCase();
+    var inst = (params.get('institution') || '').trim().toLowerCase();
+    var lbl = (params.get('label') || '').trim();
+    if (auth) {{
+      entityType = 'author';
+      entityKey = auth;
+      entityLabel = lbl || auth;
+    }} else if (inst) {{
+      entityType = 'institution';
+      entityKey = inst;
+      entityLabel = lbl || inst;
+    }}
   }}
   function applyAllAudits() {{
     var t = tSel.value, v = vSel.value, q = (qInp.value || '').toLowerCase().trim();
     var rows = document.querySelectorAll('#all-audits-table tbody tr[data-track]');
-    var shown = 0;
+    var shown = 0, findingShown = 0;
     for (var i = 0; i < rows.length; i++) {{
       var r = rows[i];
-      var hay = (r.textContent + ' ' + (r.getAttribute('data-codes') || '')).toLowerCase();
-      var ok = (!t || r.getAttribute('data-track') === t) && matchesVerdictFilter(r, v) && (!q || hay.indexOf(q) !== -1);
+      var hay = (r.textContent + ' ' + (r.getAttribute('data-codes') || '') + ' ' + (r.getAttribute('data-search-meta') || '')).toLowerCase();
+      var ok = (!t || r.getAttribute('data-track') === t) && matchesVerdictFilter(r, v) && matchesEntityFilter(r) && (!q || hay.indexOf(q) !== -1);
       r.style.display = ok ? '' : 'none';
-      if (ok) shown++;
+      if (ok) {{
+        shown++;
+        if (r.getAttribute('data-verdict') === 'FINDING_CONFIRMED') findingShown++;
+      }}
     }}
     cnt.textContent = shown + '/' + rows.length;
+    renderEntityBar(shown, findingShown);
     var chips = tbl ? tbl.querySelectorAll('.finding-chip[data-pick-filter]') : [];
     for (var c = 0; c < chips.length; c++) {{
       chips[c].classList.toggle('is-active', chips[c].getAttribute('data-pick-filter') === v);
@@ -4171,14 +4312,14 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
             "institutions",
             "Institutions",
             f"<h1>Institution rollups</h1><p>Factual audited counts by ROR-linked institution. <a href=\"../data/by_institution.csv\">Download CSV</a>.</p>"
-            + _render_rollup_table(institution_rows, "Institution", "ROR / key"),
+            + _render_rollup_table(institution_rows, "Institution", "ROR / key", audit_filter_param="institution"),
         ),
         (
             "authors",
             "Authors (ORCID)",
             f"<h1>ORCID-disambiguated author rollups</h1>"
             f'<div class="note">Strictly factual counts keyed by ORCID identifier to avoid name collisions. Public HTML displays authors appearing in at least {min_actor_papers} audited papers (currently {len(author_rows_public)} of {len(author_rows_all)} tracked ORCIDs). Full factual counts are available in <a href="../data/by_author_orcid.csv">by_author_orcid.csv</a>.</div>'
-            + _render_rollup_table(author_rows_public, "Author name", "ORCID"),
+            + _render_rollup_table(author_rows_public, "Author name", "ORCID", audit_filter_param="author"),
         ),
         (
             "editors",

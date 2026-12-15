@@ -98,8 +98,8 @@ def _normalize_institution_key(name: str) -> str:
     return low
 
 
-def collect_wordcloud_counts(records: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
-    """Aggregate deduplicated confirmed-discrepancy counts for authors and institutions."""
+def collect_wordcloud_counts(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Aggregate deduplicated confirmed-discrepancy counts and per-work entity keys for authors and institutions."""
     name_to_orcids: dict[str, set[str]] = defaultdict(set)
     for rec in records:
         for au in rec.get("authors") or []:
@@ -111,10 +111,12 @@ def collect_wordcloud_counts(records: list[dict[str, Any]]) -> dict[str, dict[st
     auth_find_wids: dict[str, set[str]] = defaultdict(set)
     auth_all_wids: dict[str, set[str]] = defaultdict(set)
     auth_labels: dict[str, str] = {}
+    record_author_keys: dict[str, set[str]] = defaultdict(set)
 
     inst_find_wids: dict[str, set[str]] = defaultdict(set)
     inst_all_wids: dict[str, set[str]] = defaultdict(set)
     inst_labels: dict[str, str] = {}
+    record_institution_keys: dict[str, set[str]] = defaultdict(set)
 
     finding_papers_total = 0
 
@@ -135,6 +137,7 @@ def collect_wordcloud_counts(records: list[dict[str, Any]]) -> dict[str, dict[st
             if not orc and len(name_to_orcids.get(nm.lower(), ())) == 1:
                 orc = next(iter(name_to_orcids[nm.lower()]))
             key = orc or f"name:{nm.lower()}"
+            record_author_keys[wid].add(key.lower().replace("|", ""))
             if key in seen_authors:
                 continue
             seen_authors.add(key)
@@ -146,10 +149,18 @@ def collect_wordcloud_counts(records: list[dict[str, Any]]) -> dict[str, dict[st
 
         seen_insts: set[str] = set()
         for inst in rec.get("institutions") or []:
+            raw_name = str(inst.get("name") or "").strip().lower().replace("|", "")
+            raw_ror = str(inst.get("ror") or "").strip().lower().replace("|", "")
+            if raw_ror:
+                record_institution_keys[wid].add(raw_ror)
+            if raw_name:
+                record_institution_keys[wid].add(raw_name)
             nm = _clean_institution_name(str(inst.get("name") or ""))
             if not nm:
                 continue
             key = _normalize_institution_key(nm)
+            if key:
+                record_institution_keys[wid].add(key.lower().replace("|", ""))
             if not key or key in seen_insts:
                 continue
             seen_insts.add(key)
@@ -193,6 +204,8 @@ def collect_wordcloud_counts(records: list[dict[str, Any]]) -> dict[str, dict[st
     return {
         "authors": _build_bucket(auth_find_wids, auth_all_wids, auth_labels),
         "institutions": _build_bucket(inst_find_wids, inst_all_wids, inst_labels),
+        "record_author_keys": {wid: sorted(keys) for wid, keys in record_author_keys.items()},
+        "record_institution_keys": {wid: sorted(keys) for wid, keys in record_institution_keys.items()},
     }
 
 
@@ -363,7 +376,7 @@ def render_wordcloud_png(
     }
 
 
-def render_site_wordclouds(records: list[dict[str, Any]], assets_dir: Path) -> dict[str, dict[str, Any]]:
+def render_site_wordclouds(records: list[dict[str, Any]], assets_dir: Path) -> dict[str, Any]:
     """Aggregate records and write author and institution homepage word-cloud PNGs."""
     counts = collect_wordcloud_counts(records)
 
@@ -405,4 +418,6 @@ def render_site_wordclouds(records: list[dict[str, Any]], assets_dir: Path) -> d
             "multi_paper_entities": counts["institutions"]["multi_paper_entities"],
             "top_items": insts_render["top_items"],
         },
+        "record_author_keys": counts["record_author_keys"],
+        "record_institution_keys": counts["record_institution_keys"],
     }
