@@ -1,0 +1,257 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc6238021",
+  "track": "nutrition-epi",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Minor 0.07 pp rounding error in Table 2 Total (58.3% vs 58.4%) and 1 pp panel inconsistency (56% vs 55%) do not alter the underlying death counts or main conclusion.",
+  "what_still_stands": "All underlying regional and global death counts in Table 2 (7 001 198 preventable deaths, 8 647 323 amenable deaths, 5 047 330 poor-quality deaths, and 3 599 993 non-utilisation deaths), all 17 regional percentage decompositions in Table 2, the cardiovascular mortality shares (33% and 84%), and the central finding that poor-quality care accounts for more amenable deaths than non-utilisation of services remain intact.",
+  "plain_summary": "Four deterministic contingency checks were run on the 137-country amenable mortality analysis in The Lancet. Two checks reproduced cleanly: regional counts and percentages in Table 2 (Central Asia and Central Europe) and cardiovascular amenable mortality shares in Results (84%). Two checks flagged minor percentage-rounding discrepancies: Table 2 Total prints 5 047 330 of 8 647 323 amenable deaths as 58.3% rather than 58.4% (58.37%), causing row percentages to sum to 99.9%, and Research in context prints 56% for amenable over avertable deaths in one paragraph before printing the exact 55% (55.26%) in the next paragraph and Discussion.",
+  "work_meta": {
+    "title": "Mortality due to low-quality health systems in the universal health coverage era: a systematic analysis of amenable deaths in 137 countries",
+    "doi": "10.1016/s0140-6736(18)31668-4",
+    "pmcid": "PMC6238021",
+    "openalex_id": "",
+    "pub_year": 2018,
+    "journal_name": "The Lancet",
+    "journal_issn": "0140-6736",
+    "subfield": "Global Health & Epidemiology",
+    "stratum": "community_added",
+    "cited_by_count": 0,
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Kruk ME",
+        "orcid": null,
+        "position": "first",
+        "is_corresponding": false,
+        "institutions": []
+      },
+      {
+        "name": "Gage AD",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": []
+      },
+      {
+        "name": "Joseph NT",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": []
+      },
+      {
+        "name": "Danaei G",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": []
+      },
+      {
+        "name": "García-Saisó S",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": []
+      },
+      {
+        "name": "Salomon JA",
+        "orcid": null,
+        "position": "last",
+        "is_corresponding": false,
+        "institutions": []
+      }
+    ],
+    "institutions": [],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2018-11-17",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-t2-total-poor-quality-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6238021",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Total 7 001 198 8 647 323 5 047 330 (58·3%) 3 599 993 (41·6%) 224 381 Avertable mortality was defined as the sum of",
+        "xpath": ".//table-wrap[@id='tbl2']"
+      },
+      "params": {
+        "table": [
+          [
+            5047330,
+            3599993
+          ]
+        ],
+        "reported_row_totals": [
+          8647323
+        ],
+        "reported_percentages": [
+          {
+            "count": 5047330,
+            "denominator": 8647323,
+            "reported_pct": 58.3,
+            "decimals": 1
+          },
+          {
+            "count": 3599993,
+            "denominator": 8647323,
+            "reported_pct": 41.6,
+            "decimals": 1
+          }
+        ],
+        "stated_subject_n": 8647323
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Avertable mortality was defined as the sum of preventable deaths (averted through public health and other population-level intersectoral policies or interventions that prevent the disease or condition in the first place) and amenable deaths (averted by health care once a condition occurs). Amenable deaths comprised deaths due to use of poor-quality services and deaths due to non-utilisation of health services."
+      },
+      "counterfactual_summary": "In Table 2 Total, 5 047 330 / 8 647 323 equals 58.3687%, which rounds to 58.4% rather than 58.3%, causing 58.3% + 41.6% = 99.9%. Uniform truncation cannot explain Table 2 because all 17 regional rows round half-up cleanly to 100.0% (e.g., Central Asia 63.1% + 36.9% and South Asia 64.4% + 35.6%)."
+    },
+    {
+      "id": "chk-panel-amenable-share-56-vs-55",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6238021",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "od health care; the corresponding figure from our study is 56% (all amenable deaths/avertable deaths).",
+        "xpath": ".//boxed-text[@id='cetextbox10']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6238021",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Total 7 001 198 8 647 323 5 047 330 (58·3%) 3 599 993 (41·6%) 224 381",
+          "xpath": ".//table-wrap[@id='tbl2']"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            8647323,
+            7001198
+          ]
+        ],
+        "reported_row_totals": [
+          15648521
+        ],
+        "reported_percentages": [
+          {
+            "count": 8647323,
+            "denominator": 15648521,
+            "reported_pct": 56,
+            "decimals": 0
+          }
+        ],
+        "stated_subject_n": 15648521
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Avertable mortality was defined as the sum of preventable deaths (averted through public health and other population-level intersectoral policies or interventions that prevent the disease or condition in the first place) and amenable deaths (averted by health care once a condition occurs). Amenable deaths comprised deaths due to use of poor-quality services and deaths due to non-utilisation of health services."
+      },
+      "counterfactual_summary": "Using Table 2 totals, 8 647 323 amenable deaths divided by 15 648 521 avertable deaths (7 001 198 + 8 647 323) equals 55.2597% (or 8.6 / 15.6 = 55.1% from Results), which rounds to 55% rather than 56%. The very next paragraph in Research in context and the Discussion both report 55%."
+    },
+    {
+      "id": "chk-t2-regions-clean",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6238021",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Central Asia 85 651 118 595 74 880 (63·1%) 43 715 (36·9%) 3322 Central Europe 41 689 53 014 41 779 (78·8%) 11 235 (21·2%) 1138 Central Lati",
+        "xpath": ".//table-wrap[@id='tbl2']"
+      },
+      "params": {
+        "table": [
+          [
+            74880,
+            43715
+          ],
+          [
+            41779,
+            11235
+          ]
+        ],
+        "reported_row_totals": [
+          118595,
+          53014
+        ],
+        "reported_percentages": [
+          {
+            "count": 74880,
+            "denominator": 118595,
+            "reported_pct": 63.1,
+            "decimals": 1
+          },
+          {
+            "count": 43715,
+            "denominator": 118595,
+            "reported_pct": 36.9,
+            "decimals": 1
+          },
+          {
+            "count": 41779,
+            "denominator": 53014,
+            "reported_pct": 78.8,
+            "decimals": 1
+          },
+          {
+            "count": 11235,
+            "denominator": 53014,
+            "reported_pct": 21.2,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "To estimate amenable mortality in LMICs, we compared mortality by age and sex groups in each country with corresponding mortality from a reference group of 23 high-income"
+      },
+      "counterfactual_summary": "Central Asia (74 880 + 43 715 = 118 595) and Central Europe (41 779 + 11 235 = 53 014) sum exactly to their amenable totals and reproduce all four printed percentages (63.1%, 36.9%, 78.8%, 21.2%) at 1 decimal place."
+    },
+    {
+      "id": "chk-res-cvd-amenable-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6238021",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Cardiovascular disease deaths made up 33% (2 817 000) of the amenable deaths in the total health system, of which 84% (2 358 000) were caused by use of",
+        "xpath": ".//sec[@id='cesec80']"
+      },
+      "params": {
+        "table": [
+          [
+            2358000,
+            459000
+          ]
+        ],
+        "reported_row_totals": [
+          2817000
+        ],
+        "reported_percentages": [
+          {
+            "count": 2358000,
+            "denominator": 2817000,
+            "reported_pct": 84,
+            "decimals": 0
+          }
+        ],
+        "stated_subject_n": 2817000
+      },
+      "falsification_checks": {
+        "methods_quote": "To estimate amenable mortality in LMICs, we compared mortality by age and sex groups in each country with corresponding mortality from a reference group of 23 high-income"
+      },
+      "counterfactual_summary": "Cardiovascular poor-quality deaths (2 358 000) divided by cardiovascular amenable deaths (2 817 000) equals 83.71%, rounding cleanly to the printed 84%."
+    }
+  ]
+}

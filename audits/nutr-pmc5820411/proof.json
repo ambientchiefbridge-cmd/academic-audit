@@ -1,0 +1,224 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc5820411",
+  "track": "nutrition-epi",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "In Table 4 of this 2018 Lancet analysis of English IAPT mental health services, two Additive OR entries in single-predictor beta regressions contain typographical interval errors. For problem descriptor completeness predicting 2015-16 reliable recovery, the printed Additive OR 1.221 (1.349-1.491) lies strictly below its own lower CI bound because the point estimate 1.349 and lower bound 1.221 from exp(log[1.002-1.004]*100) were transposed. For waiting days predicting reliable improvement, the printed Additive OR 1.703 (1.491-1.703) duplicates the point estimate as the upper CI bound instead of 2.221. All unit ORs and Table 3 change regressions reproduce cleanly.",
+  "what_still_stands": "All unit-level beta-regression odds ratios and 95% confidence intervals in Tables 2 and 4 (including the underlying unit OR 1.003 [1.002-1.004] for problem descriptor completeness and 1.004 [1.003-1.006] for waiting days), all year-to-year delta-score linear regressions and p values in Table 3, and the study's conclusions linking IAPT organisational characteristics to clinical recovery rates remain unaffected by the two Table 4 Additive OR transcription errors.",
+  "work_meta": {
+    "title": "Transparency about the outcomes of mental health services (IAPT approach): an analysis of public data",
+    "doi": "10.1016/s0140-6736(17)32133-5",
+    "pmcid": "PMC5820411",
+    "openalex_id": "",
+    "pub_year": 2018,
+    "journal_name": "The Lancet",
+    "journal_issn": "0140-6736",
+    "subfield": "Global Health & Epidemiology",
+    "stratum": "community_added",
+    "cited_by_count": 0,
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Clark DM",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Canvin L",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Green J",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Layard R",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Pilling S",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Janecka M",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2018-02-17",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-t4-descriptor-add-or-transposed",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REGRESSION_CI_STAT_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc5820411",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl4']",
+        "verbatim_quote": "(95% CI) p value Additive OR OR (95% CI) p value Additive OR OR (95% CI) p value Additive OR Patients with problem descriptor completeness (%) 1·003 (1·002-1·004) <0·0001 1·221 (1·349-1·491) 1·001 (1·000-1·002) 0·083 1·105 (1·000-1·349) 1·003 (1·002-1·004) 0·0003 1·349 (1·221-1·491)",
+        "anchored_numbers": [
+          "1",
+          "003",
+          "002",
+          "004",
+          "221",
+          "349",
+          "491"
+        ]
+      },
+      "params": {
+        "beta": 1.221,
+        "ci_low": 1.349,
+        "ci_high": 1.491
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "methods_quote": "of predictor values recorded across the CCGs, and the ORs derived from the β regressions. Because ORs are additive on the log scale, the formula for these calculations was exp (log[OR] × range). For example, if the difference between worst-performing and best-performing CCG on a predictor"
+      },
+      "counterfactual_summary": "The printed Additive OR 1.221 lies strictly below its own printed 95% CI (1.349-1.491). Exponentiating the unit OR 1.003 (1.002-1.004) across the Table 1 range 0-100 yields 1.349 (1.221-1.491), confirming that 1.349 and 1.221 were transposed."
+    },
+    {
+      "id": "chk-t4-days-add-or-upper-bound",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc5820411",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl4']",
+        "verbatim_quote": "1·085 (1·042-1·129) 0·0008 1·459 (1·210-1·754) 1·011 (0·978-1·046) 0·508 1·052 (0·902-1·231) Mean number of days before entering treatment * 1·004 (1·003-1·005) <0·0001 1·703 (1·491-1·945) 1·002 (1·001-1·004) 0·0006 1·305 (1·143-1·703) 1·004 (1·003-1·006) <0·0001 1·703 (1·491-1·703) 1·002 (1·001-1·004) 0·0002 1·305 (1·143-1·703) Index of Multiple Deprivation * 1·013 (1·010-1·017)",
+        "anchored_numbers": [
+          "1",
+          "703",
+          "491",
+          "004",
+          "003",
+          "006"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.703,
+        "ci_low": 1.491,
+        "ci_high": 1.703,
+        "decimals": 3,
+        "ratio_kind": "OR",
+        "ci_level": 0.95
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": true,
+        "rounding_precision_and_catchment_verified": true,
+        "table_or_methods_quote": "of predictor values recorded across the CCGs, and the ORs derived from the β regressions. Because ORs are additive on the log scale, the formula for these calculations was exp (log[OR] × range). For example, if the difference between worst-performing and best-performing CCG on a predictor"
+      },
+      "counterfactual_summary": "The printed Additive OR 1.703 (1.491-1.703) equals its own upper CI bound (asymmetry z = 1.96). Exponentiating the unit OR 1.004 (1.003-1.006) over the 2015-16 Table 1 range of 133.40 days (5.90 to 139.30) yields 1.703 (1.491-2.221), showing that the upper bound 2.221 was misprinted as 1.703."
+    },
+    {
+      "id": "chk-t4-descriptor-unit-or",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5820411",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl4']",
+        "verbatim_quote": "(95% CI) p value Additive OR OR (95% CI) p value Additive OR OR (95% CI) p value Additive OR Patients with problem descriptor completeness (%) 1·003 (1·002-1·004) <0·0001 1·221 (1·349-1·491) 1·001 (1·000-1·002) 0·083 1·105 (1·000-1·349) 1·003 (1·002-1·004) 0·0003 1·349 (1·221-1·491)",
+        "anchored_numbers": [
+          "1",
+          "003",
+          "002",
+          "004"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.003,
+        "ci_low": 1.002,
+        "ci_high": 1.004,
+        "decimals": 3,
+        "ratio_kind": "OR",
+        "ci_level": 0.95,
+        "reported_p": 0.0001,
+        "p_operator": "<",
+        "p_decimals": 4
+      },
+      "falsification_checks": {
+        "methods_quote": "1·009 (1·005-1·013) 0·0002 1·452 (1·231-1·711) 1·004 (1·001-1·007) 0·018 1·181 (1·042-1·337) ORs were derived by exponentiation of the β regression coefficients, and represent change in the probability of recovery or improvement with a unit increase in the predictor. Additive ORs represent ORs of recovering in the CCGs with the highest value compared with"
+      },
+      "counterfactual_summary": "The underlying unit OR 1.003 (1.002-1.004) is symmetric on the log scale (geometric midpoint 1.0030) and consistent with p < 0.0001."
+    },
+    {
+      "id": "chk-t2-course-unit-or",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5820411",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl2']",
+        "verbatim_quote": "1·003 (1·001-1·004) 0·0003 1·349 (1·105-1·491) 1·001 (0·999-1·002) 0·269 1·105 (0·905-1·221) Patients who enter treatment and receive a course of treatment (%) 1·009 (1·006-1·012) <0·0001 1·896 (1·532-2·344) 1·004 (1·001-1·007) 0·016 1·330 (1·074-1·646) 1·014 (1·012-1·017) <0·0001 2·698 (2·344-3·332) 1·009 (1·006-1·012) <0·0001 1·896 (1·533-2·344) Missed appointments (%) * 1·025 (1·015-1·035)",
+        "anchored_numbers": [
+          "1",
+          "014",
+          "012",
+          "017"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.014,
+        "ci_low": 1.012,
+        "ci_high": 1.017,
+        "decimals": 3,
+        "ratio_kind": "OR",
+        "ci_level": 0.95,
+        "reported_p": 0.0001,
+        "p_operator": "<",
+        "p_decimals": 4
+      },
+      "falsification_checks": {
+        "methods_quote": "1·010 (1·005-1·015) 0·0008 1·513 (1·231-1·858) 1·002 (0·998-1·006) 0·296 1·087 (0·920-1·283) ORs were derived by exponentiation of the β regression coefficients, and represent change in the probability of recovery or improvement with a unit increase in the predictor. Additive ORs represent ORs of recovering in the CCGs with the highest value compared with"
+      },
+      "counterfactual_summary": "The 2014-15 single-regression OR 1.014 (1.012-1.017) reproduces its log-scale midpoint (1.0145) within 3-decimal rounding and agrees with p < 0.0001."
+    },
+    {
+      "id": "chk-t3-change-descriptor-nhst",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5820411",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl3']",
+        "verbatim_quote": "2 β (SE) p value Partial correlation β (SE) p value R 2 β (SE) p value Partial correlation Patients with problem descriptor completeness (%) 0·051 (0·017) 0·0027 0·039 0·041 (0·016) 0·011 0·137 (p=0·056) 0·055 (0·018) 0·0023 0·045 0·036 (0·015) 0·016 0·142 (p=0·047) Patients who",
+        "anchored_numbers": [
+          "0",
+          "051",
+          "017",
+          "0027"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 3.0,
+        "reported_p": 0.0027,
+        "p_operator": "=",
+        "df1": 208,
+        "p_decimals": 4
+      },
+      "falsification_checks": {
+        "methods_quote": "of predictor values recorded across the CCGs, and the ORs derived from the β regressions. Because ORs are additive on the log scale, the formula for these calculations was exp (log[OR] × range). For example, if the difference between worst-performing and best-performing CCG on a predictor"
+      },
+      "counterfactual_summary": "Ratio beta/SE = 0.051/0.017 = 3.00 yields two-sided t(208) p = 0.0030, within 3-decimal rounding of beta and SE relative to printed p = 0.0027."
+    }
+  ]
+}

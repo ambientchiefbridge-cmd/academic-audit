@@ -1,0 +1,111 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc5440765",
+  "track": "nutrition-epi",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "In the Abstract Findings, potential 2040 per-capita health spending for low-income countries is printed as $321 (157-258), placing the $321 point estimate outside its own uncertainty interval. Table 3 prints Expected 2040 spending as $195 (157-258) and Potential 2040 spending as $321 (255-394), showing that the Expected interval was copied onto the Potential point estimate. Table 1 global forecasts and Table 3's actual low-income interval reproduce cleanly.",
+  "what_still_stands": "All main 2014 baseline estimates, 2030 and 2040 ensemble projections in Table 1, 2014 and 2040 financing-source shares in Table 2 (each summing to 100.0% within rounding), and the Table 3 aggregate frontier estimates for low-income ($321 [255-394]), lower-middle-income ($1525 [1108-1942]), and upper-middle-income ($4638 [3130-6180]) countries remain internally consistent; only the Abstract interval pairing for $321 and the Andorra/Angola row label in Table 3 are affected.",
+  "work_meta": {
+    "title": "Future and potential spending on health 2015-40: development assistance for health, and government, prepaid private, and out-of-pocket health spending in 184 countries",
+    "doi": "10.1016/s0140-6736(17)30873-5",
+    "pmcid": "PMC5440765",
+    "openalex_id": "",
+    "pub_year": 2017,
+    "journal_name": "The Lancet",
+    "journal_issn": "0140-6736",
+    "subfield": "Global Health & Epidemiology",
+    "stratum": "community_added",
+    "cited_by_count": 0,
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Global Burden of Disease Health Financing Collaborator Network",
+        "orcid": null,
+        "position": "first"
+      }
+    ],
+    "institutions": [],
+    "funders": [
+      "Bill & Melinda Gates Foundation"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2017-05-20",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-abstract-potential-321-outside-ui",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REGRESSION_CI_STAT_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc5440765",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "the countries who spend the most on health, relative to their level of economic development, would mean $321 (157-258) per capita was available for health in 2040 in low-income countries. Interpretation",
+        "xpath": ".//abstract"
+      },
+      "params": {
+        "beta": 321.0,
+        "ci_low": 157.0,
+        "ci_high": 258.0
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "methods_quote": "lower and upper confidence interval based on the mean, 2·5th and 97·5th percentile of the 10 064 draws."
+      },
+      "counterfactual_summary": "The printed Abstract point estimate ($321) exceeds the upper bound ($258) of its printed uncertainty interval (157-258) by $63. Table 3 row Low income reports Expected 2040 spending as 195 (157-258) and Potential 2040 spending as 321 (255-394), confirming that the Expected interval (157-258) was printed beside $321."
+    },
+    {
+      "id": "chk-tbl3-low-income-potential-clean",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5440765",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(1108-1942) 387 (289-545) 826 (440-1328) 913 (779-1061) 1837 (1131-2539) Low income 195 (157-258) 321 (255-394) 57 (45-76) 121 (69-198) 161 (132-194) 285 (183-385) Region Central Europe, eastern Europe,",
+        "xpath": ".//table-wrap[@id='tbl3']",
+        "anchored_numbers": [
+          "321",
+          "255"
+        ]
+      },
+      "params": {
+        "beta": 321.0,
+        "ci_low": 255.0,
+        "ci_high": 394.0
+      },
+      "falsification_checks": {
+        "methods_quote": "To estimate potential health spending in low-income and middle-income countries, we used stochastic frontier analysis."
+      },
+      "counterfactual_summary": "In Table 3, the low-income Potential 2040 point estimate of 321 lies within its printed uncertainty interval of 255-394 (derived midpoint 324.5)."
+    },
+    {
+      "id": "chk-tbl1-global-2040-clean",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5440765",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "change, health spending per capita (%) Global 1279 8·3% 1983 (1793 to 2199) 8·2% (7·4 to 9·1) 2872 (2426 to 3522) 8·2% (7·0 to 10·1) 3·0% (2·4 to 3·8) Income group High income 5221 11·7% 7334 (6786",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": [
+          "2872",
+          "2426"
+        ]
+      },
+      "params": {
+        "beta": 2872.0,
+        "ci_low": 2426.0,
+        "ci_high": 3522.0
+      },
+      "falsification_checks": {
+        "methods_quote": "lower and upper confidence interval based on the mean, 2·5th and 97·5th percentile of the 10 064 draws."
+      },
+      "counterfactual_summary": "In Table 1, the global 2040 expected health spending per capita point estimate of 2872 lies inside its printed 2426-3522 uncertainty interval."
+    }
+  ]
+}
