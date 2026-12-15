@@ -92,6 +92,23 @@ The `claim_consistency` check takes mode and inputs. [Tests](tests/test_reassess
 
 Registry comparisons use published_primary_outcomes, published_timeframe and analyzed_n within paper_claims. Mark complete_primary_list only for exhaustive lists. Bind a quoted explanation to each difference in disclosures. Optional first_public_source_id, last_precompletion_source_id, protocol_source_id and sap_source_id refer to pinned structured records in the supported registry format. Archive native material separately. Verify version dates, endpoint crosswalks and population definitions. A lexical mismatch remains a lead until checked. The pooling verifier supports fixed inverse-variance and DerSimonian–Laird models. Include trial_id, cohort_id, control_id, weight_pct and event_direction when available. Overlapping studies trigger review.
 
+## Headline review
+
+The [223 decisions](docs/data/headline-2026-12-15/index.json) cover the entire group whose headline impact was unclear after the follow-up. The [CSV](docs/data/headline-2026-12-15/impacts.csv) lists the paper, finding IDs, source version, judgment and rationale. The [14 previous passes](https://academicaudit.site/audits/?filter=new_findings) from that follow-up are included in the 223. All 14 retain their main conclusions.
+
+| Consequence for the reported claim | Papers |
+| --- | ---: |
+| Statistical conclusion changes under the reported method | 13 |
+| Evidence supports a narrower or more tentative claim | 18 |
+| Material change in effect size with direction preserved | 1 |
+| Main conclusion unchanged | 191 |
+
+Codex compared the article abstracts with 524 supported discrepancy checks and the relevant results, methods and audit evidence. A headline can include several named results. The review flags a paper when at least one such result needs revision, even when other outcomes stand. The explanations distinguish a recalculation from an unresolved conflict among reported values, sensitivity to analysis choices, or limits on generalization. These judgments neither establish intent nor independently replicate the full study. Across the 433 findings, 32 affect a headline claim and 401 leave it intact, including 210 with earlier classifications.
+
+The replay pointer binds this interpretation to the previous two ledgers. Each decision records the checked article version, including nine refreshed sources. Affected claims also include an abstract excerpt, a supporting check ID and the consequence for the claim. An accepted counter-proof clearing a finding retires its decision from the current view. The historical record stays available.
+
+Run `python tools/impact_ledger.py` to reconstruct the eligible cohort and validate the CSV. With the original review cache, add `--sources` to verify the article digests and quoted passages. The source comparison verifies the evidence trail. The assessment of which results matter to the conclusion remains an interpretive judgment.
+
 ## Reproduction and calibration
 
 Run from a clean checkout in an isolated environment with Python, NumPy, SciPy, lxml, Pillow and pypdf. Fetch only authorized public sources. Review archived scripts before enabling execution. Replace YYYY-MM-DD with a fresh edition date for later publications. A completed edition is immutable. Resume only an interrupted unpublished run against unchanged inputs.

@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse
 import hashlib
+import html
 import json
 from collections import Counter
 from pathlib import Path
@@ -26,6 +27,8 @@ def verify(root=ROOT):
     index=load(base+"index.json")["entries"]
     from review_ledger import verify as verify_reviews
     reviewed=verify_reviews(root)
+    from impact_ledger import verify as verify_impacts
+    impacts=verify_impacts(root)
     api=load("api_checks_index.json")
     current=api["audits_by_id"]
     check={r["id"]:r for r in load("check_index.json")}
@@ -38,6 +41,9 @@ def verify(root=ROOT):
     resolutions={r["work_id"]:r for r in changes["items"] if r["action"]=="audit_review_completed"
                  and "reviews-"+pointer["edition"]+"/" in r["review_url"]}
     require(set(resolutions)==set(reviewed),"Incomplete review history")
+    impact_events={r["work_id"]:r for r in changes["items"] if r["action"]=="audit_headline_reviewed"
+                   and "headline-"+pointer["edition"]+"/" in r["review_url"]}
+    require(set(impact_events)==set(impacts),"Incomplete headline history")
     counts=Counter()
     labels={"REPRODUCED_CLEAN":("clean","Selected checks passed"),
             "FINDING_CONFIRMED":("finding","Confirmed discrepancy"),
@@ -61,6 +67,22 @@ def verify(root=ROOT):
         require([c["id"] for c in detail["checks"] if c["status"]=="reproduced"]==row["verified_ids"],w+" inconsistent check IDs")
         article=(docs/"audits"/w/"index.html").read_text(encoding="utf-8")
         require(label in article or r.get("superseded_by_rebuttal"),w+" incorrect page status")
+        if w in impacts:
+            decision=impacts[w]
+            event=impact_events[w]
+            require(event["sequence"]>resolutions.get(w,events[w])["sequence"] and
+                    event["headline_finding_impact"]==decision["status"] and
+                    event["check_ids"]==list(decision["findings"]), w+" bad headline event")
+            if set(decision["findings"]).issubset(r["reassessment"]["check_ids"]):
+                require(decision["status"]==r["headline_finding_impact"]==check[w]["headline_finding_impact"],
+                        w+" inconsistent impact")
+                require(decision["reason"]==r["headline_finding_note"]==check[w]["headline_finding_note"] and
+                        html.escape(decision["reason"]) in article and 'id="headline-review"' in article,
+                        w+" missing headline explanation")
+                require(r["reassessment"]["headline_review"]["new_finding"]==decision["new_finding"],
+                        w+" wrong prior status")
+            else:
+                require("headline_review" not in r["reassessment"],w+" stale decision after counter-proof")
         if w in reviewed:
             decision=reviewed[w]
             event=resolutions[w]

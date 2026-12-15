@@ -331,6 +331,7 @@ def load_published_audits(root: Path) -> list[dict[str, Any]]:
                 "effective_verdict": effective_verdict,
                 "headline_finding_impact": impact_info["status"],
                 "headline_finding_label": impact_info["label"],
+                "headline_finding_note": impact_info["note"],
                 "headline_finding_short_label": impact_info["short_label"],
                 "headline_finding_css": impact_info["css_class"],
                 "severity_tier": tier_info["tier"],
@@ -2766,6 +2767,37 @@ def _live_checkout_js() -> str:
     )
 
 
+def render_headline_reviews(entries, edition):
+    groups = []
+    for kind, label in [("new", "Previously passed, now flagged"), ("decision", "Statistical conclusion changes"),
+                        ("qualification", "Claim needs qualification"), ("magnitude", "Size of the effect changes"),
+                        ("contained", "Other papers with the main conclusion unchanged")]:
+        links = []
+        for wid, row in entries.items():
+            if ("new" if row["new_finding"] else row["impact_type"]) != kind:
+                continue
+            links.append(f'<li><a href="../audits/{html.escape(wid)}/#headline-review">{html.escape(row["title"])}</a>'
+                         f'<p>{html.escape(row["reason"])}</p></li>')
+        if links:
+            groups.append(f'<details><summary>{label} ({len(links)})</summary><ol>{"".join(links)}</ol></details>')
+    affected = sum(r["status"] == "affects_headline" for r in entries.values())
+    new = [r for r in entries.values() if r["new_finding"]]
+    unchanged = sum(r["status"] == "does_not_affect_headline" for r in new)
+    return f"""
+        <section id="headline-reviews"><h3>{len(entries)} headline reviews</h3>
+        <p>Of the papers previously marked unclear, <a href="../audits/?filter=impact:affects_headline">{affected} need a change or qualification to at least one headline claim</a>.
+        In {len(entries)-affected}, the checked discrepancies leave the main conclusions intact. This includes {unchanged} of the
+        <a href="../audits/?filter=new_findings">{len(new)} papers that previously passed</a>.</p>
+        <p>OpenAI Codex compared each paper’s abstract with the relevant results, methods and supported checks.
+        A change counts when it alters a statistical conclusion, materially changes an effect estimate, or limits the population, comparison or certainty a main claim can cover.
+        A paper can retain other results. A reporting error alone can leave the principal conclusion unchanged.</p>
+        <p>These AI reviews assess the evidence as published. When two reported numbers conflict, the explanation identifies what follows from the available values.
+        The true estimate may still require original data or model output. The original audit’s coverage of the primary analysis is recorded separately.</p>
+        {"".join(groups)}
+        <p><a href="../data/headline-{edition}/impacts.csv">Download all headline reviews (CSV)</a> &middot;
+        <a href="../data/headline-{edition}/index.json">Evidence and source versions (JSON)</a></p></section>"""
+
+
 def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: bool = False) -> dict[str, int]:
     live_checkout_js = _live_checkout_js()
     records = load_published_audits(root)
@@ -3168,6 +3200,8 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
 
     editions = [json.loads(path.read_bytes()) for path in sorted(data_dir.glob("replay-????-??-??/index.json"))]
     review_editions = [json.loads(path.read_bytes()) for path in sorted(data_dir.glob("reviews-????-??-??/index.json"))]
+    headline_editions = [json.loads(path.read_bytes()) for path in sorted(data_dir.glob("headline-????-??-??/index.json"))]
+    recovered_ids = {w for ledger in headline_editions for w,d in ledger["entries"].items() if d.get("bibliography")}
     change_events_raw: list[dict[str, Any]] = []
     for rec in records:
         wid_r = rec["work_id"]
@@ -3192,6 +3226,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
             "effective_verdict": rec["effective_verdict"],
             "headline_finding_impact": rec.get("headline_finding_impact") or "",
             "headline_finding_label": rec.get("headline_finding_label") or "",
+            "headline_finding_note": rec.get("headline_finding_note") or "",
             "superseded_by_rebuttal": rec["superseded_by_rebuttal"],
             "rebuttal_count": rec["rebuttal_count"],
             "verdict_codes": rec["verdict_codes"],
@@ -3235,12 +3270,14 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
                 elif lv_scheme == "arxiv" and lv_val:
                     _index_ident(f"arxiv:{lv_val.lower()}", wid_r, "linked_version")
 
+        # Keep original identifiers on events that predate recovery of missing metadata.
+        old_doi, old_pmc = ("", "") if wid_r in recovered_ids else (c_doi, c_pmc)
         change_events_raw.append(
             {
                 "action": "audit_published",
                 "work_id": wid_r,
-                "doi": c_doi,
-                "pmcid": c_pmc,
+                "doi": old_doi,
+                "pmcid": old_pmc,
                 "effective_verdict": rec["overall_verdict"],
                 "verdict_codes": rec["verdict_codes"],
                 "occurred_at_utc": rec["published_at_utc"],
@@ -3253,7 +3290,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
             if not row or row["payload_sha256"] != rec["payload_sha256"]:
                 continue
             change_events_raw.append({
-                "action":"audit_reassessed","work_id":wid_r,"doi":c_doi,"pmcid":c_pmc,
+                "action":"audit_reassessed","work_id":wid_r,"doi":old_doi,"pmcid":old_pmc,
                 "original_verdict":row["original"],"effective_verdict":row["effective"],
                 "is_retracted":rec["is_retracted"],"prior_scrutiny_status":rec["prior_scrutiny_status"],
                 "verified":row["verified"],"total":row["total"],"check_ids":row["verified_ids"],
@@ -3266,11 +3303,22 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
             review = ledger["entries"].get(wid_r)
             if review and review["payload_sha256"] == rec["payload_sha256"]:
                 change_events_raw.append({
-                    "action":"audit_review_completed", "work_id":wid_r, "doi":c_doi, "pmcid":c_pmc,
+                    "action":"audit_review_completed", "work_id":wid_r, "doi":old_doi, "pmcid":old_pmc,
                     "previous_verdict":"REVIEW_REQUIRED", "effective_verdict":review["effective"],
                     "occurred_at_utc":ledger["completed_at_utc"], "payload_sha256":review["payload_sha256"],
                     "check_ids":list(review["accepted"]), "report_url":rep_url,
                     "review_url":f"{PAGES_BASE_URL}/data/reviews-{ledger['edition']}/index.json",
+                })
+        for ledger in headline_editions:
+            decision = ledger["entries"].get(wid_r)
+            if decision and decision["payload_sha256"] == rec["payload_sha256"]:
+                change_events_raw.append({
+                    "action":"audit_headline_reviewed", "work_id":wid_r, "doi":c_doi, "pmcid":c_pmc,
+                    "effective_verdict":"FINDING_CONFIRMED", "previous_headline_finding_impact":decision["previous"],
+                    "headline_finding_impact":decision["status"], "impact_type":decision["impact_type"],
+                    "occurred_at_utc":ledger["completed_at_utc"], "payload_sha256":decision["payload_sha256"],
+                    "check_ids":list(decision["findings"]), "report_url":rep_url,
+                    "review_url":f"{PAGES_BASE_URL}/data/headline-{ledger['edition']}/index.json",
                 })
         for rev in rec.get("rebuttal_events") or []:
             act = "audit_superseded" if rec["superseded_by_rebuttal"] and rev.get("claimed_outcome") == "AUDIT_SUPERSEDED_BY_COUNTERPROOF" else "rebuttal_recorded"
@@ -3359,6 +3407,9 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
             "year": item["pub_year"],
             "journal": item["journal_name"],
             "verdict": item["effective_verdict"],
+            "headline_finding_impact": item["headline_finding_impact"],
+            "headline_finding_label": item["headline_finding_label"],
+            "headline_finding_note": item["headline_finding_note"],
             "is_retracted": item["is_retracted"],
             "prior_scrutiny_status": item["prior_scrutiny_status"],
             "examination_scope": item["examination_scope"],
@@ -3609,6 +3660,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
 
         href = f"{href_prefix}{wid}/index.html"
         hide_attr = ' style="display:none;"' if hidden else ""
+        new_attr = 'data-new-finding="1" ' if r.get("reassessment", {}).get("headline_review", {}).get("new_finding") else ""
         impact_status = str(r.get("headline_finding_impact") or "")
         impact_short = str(r.get("headline_finding_short_label") or "")
         impact_label = str(r.get("headline_finding_label") or "")
@@ -3644,7 +3696,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
             f'<tr data-track="{trk}" data-verdict="{verd}" data-codes="{codes_attr}" '
             f'data-finding-codes="{fcodes_attr}" data-families="{fams_attr}" '
             f'data-severity-tier="{html.escape(tier_val)}" '
-            f'data-headline-impact="{html.escape(impact_status)}" '
+            f'data-headline-impact="{html.escape(impact_status)}" {new_attr}'
             f'data-prior-scrutiny="{html.escape(prior_status)}" '
             f'data-prior-scrutiny-flagged="{"1" if prior_flagged else "0"}" '
             f'data-author-keys="{akeys_attr}" data-inst-keys="{ikeys_attr}" '
@@ -3710,6 +3762,10 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
         for imp_k in VALID_HEADLINE_IMPACTS
         if impact_counts.get(imp_k, 0) > 0
     ]
+    headline_reviews = [r["reassessment"]["headline_review"] for r in records if r["reassessment"].get("headline_review")]
+    newly_flagged = sum(x["new_finding"] for x in headline_reviews)
+    if newly_flagged:
+        impact_opt_parts.append(f'<option value="new_findings">Previously passed, now flagged ({newly_flagged})</option>')
     prior_opt_parts = [
         f'<option value="prior:any">Any prior retraction, EOC, or scrutiny ({prior_any_n})</option>'
     ] + [
@@ -4005,6 +4061,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
     <div><dt>Selected checks passed</dt><dd>{clean_n:,}</dd></div>
     <div><dt>Papers in queue</dt><dd>{len(ranked_open_ft):,}</dd></div>
   </dl>
+  {f'<p class="summary-note"><a href="methods/#headline-reviews">{len(headline_reviews)} headline reviews</a> &middot; <a href="audits/?filter=impact:affects_headline">{impact_counts.get("affects_headline", 0)} papers with affected claims</a> &middot; <a href="audits/?filter=new_findings">{newly_flagged} previously passed</a></p>' if headline_reviews else ''}
   <details><summary>Completed audit breakdown</summary>
     <table class="ledger-summary" aria-label="Archive summary counts">
       <tbody>
@@ -4154,6 +4211,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
     if (val === 'prior:none') return row.getAttribute('data-prior-scrutiny-flagged') !== '1';
     if (val.indexOf('prior:') === 0) return row.getAttribute('data-prior-scrutiny') === val.slice(6);
     if (val.indexOf('tier:') === 0) return row.getAttribute('data-severity-tier') === val.slice(5);
+    if (val === 'new_findings') return row.getAttribute('data-new-finding') === '1';
     if (val.indexOf('impact:') === 0) return row.getAttribute('data-headline-impact') === val.slice(7);
     if (val.indexOf('family:') === 0) return (' ' + (row.getAttribute('data-families') || '') + ' ').indexOf(' ' + val.slice(7) + ' ') !== -1;
     if (val.indexOf('code:') === 0) return (' ' + (row.getAttribute('data-finding-codes') || '') + ' ').indexOf(' ' + val.slice(5) + ' ') !== -1;
@@ -4412,6 +4470,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
         '<div class="lookup-title">' + escH(a.title) + '</div>' +
         '<p class="lookup-meta">' + escH(a.journal_name || '') + (a.pub_year ? ' (' + escH(a.pub_year) + ')' : '') + (a.doi ? ' &middot; DOI: ' + escH(a.doi) : '') + ' &middot; Audit ID: <code>' + escH(a.work_id) + '</code></p>' +
         '<p class="lookup-summary">' + escH(a.plain_summary || '') + '</p>' +
+        (a.headline_finding_note ? '<p class="lookup-summary"><strong>Headline review</strong> &middot; ' + escH(a.headline_finding_note) + '</p>' : '') +
         scopeHtml +
         '<div class="lookup-actions"><a class="btn" href="audits/' + escH(a.work_id) + '/index.html">Open verified audit</a></div>' +
         '</div>';
@@ -4541,6 +4600,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
     if (val === 'prior:none') return row.getAttribute('data-prior-scrutiny-flagged') !== '1';
     if (val.indexOf('prior:') === 0) return row.getAttribute('data-prior-scrutiny') === val.slice(6);
     if (val.indexOf('tier:') === 0) return row.getAttribute('data-severity-tier') === val.slice(5);
+    if (val === 'new_findings') return row.getAttribute('data-new-finding') === '1';
     if (val.indexOf('impact:') === 0) return row.getAttribute('data-headline-impact') === val.slice(7);
     if (val.indexOf('family:') === 0) return (' ' + (row.getAttribute('data-families') || '') + ' ').indexOf(' ' + val.slice(7) + ' ') !== -1;
     if (val.indexOf('code:') === 0) return (' ' + (row.getAttribute('data-finding-codes') || '') + ' ').indexOf(' ' + val.slice(5) + ' ') !== -1;
@@ -4611,7 +4671,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
     }} else if (!flt && prior) {{
       flt = 'prior:' + prior;
     }} else if (!flt && kind) {{
-      flt = (kind === 'REPRODUCED_CLEAN' || kind === 'INCONCLUSIVE' || kind === 'REVIEW_REQUIRED' || kind === 'FINDING_CONFIRMED') ? kind : ('code:' + kind);
+      flt = (kind === 'new_findings' || kind === 'REPRODUCED_CLEAN' || kind === 'INCONCLUSIVE' || kind === 'REVIEW_REQUIRED' || kind === 'FINDING_CONFIRMED') ? kind : ('code:' + kind);
     }} else if (!flt && fam) {{
       flt = 'family:' + fam;
     }}
@@ -4989,7 +5049,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
         n_verified = sum(r["verified"] for r in replay_records.values())
         n_checks = sum(r["total"] for r in replay_records.values())
         pending = sum(r["effective"]=="REVIEW_REQUIRED" for r in replay_records.values())
-        from assessment import reviews
+        from assessment import headlines, reviews
         completed = reviews(data_dir, json.loads(replay_pointer.read_bytes())).get("entries", {})
         decisions_html = ""
         if completed:
@@ -5014,6 +5074,9 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
             {model_note}
             {"".join(groups)}
             <p><a href="{review_prefix}reviews.csv">Download all reviews (CSV)</a> &middot; <a href="{review_prefix}index.json">Check-level decisions (JSON)</a></p>"""
+        impacts = headlines(data_dir, json.loads(replay_pointer.read_bytes())).get("entries", {})
+        if impacts:
+            decisions_html += render_headline_reviews(impacts, edition)
         replay_html = f"""
         <section id="reassessment"><h2>Archive reassessment · {edition}</h2>
         <p>We reran {n_checks:,} saved checks across {len(replay_records):,} audits. {n_verified:,} returned the original classification with matching evidence.
@@ -6195,7 +6258,8 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
       const detail = r.audit
         ? (r.audit.is_retracted ? '<strong>Retracted</strong> · ' : '') + '<a href="' + esc(r.audit.url) + '"><strong>' + esc(r.audit.title || r.audit.id) + '</strong></a>' +
           '<div class="tip-help">' + esc(r.audit.id) + (r.audit.journal ? ' &middot; ' + esc(r.audit.journal) : '') + (r.audit.year ? ' (' + esc(r.audit.year) + ')' : '') + '</div>' +
-          (r.audit.summary ? '<div style="margin-top:4px;font-size:13.5px;">' + esc(r.audit.summary) + '</div>' : '')
+          (r.audit.summary ? '<div style="margin-top:4px;font-size:13.5px;">' + esc(r.audit.summary) + '</div>' : '') +
+          (r.audit.headline_finding_label ? '<p><strong>' + esc(r.audit.headline_finding_label) + '</strong> ' + esc(r.audit.headline_finding_note || '') + '</p>' : '')
         : '<span class="tip-help">No completed audit in catalog yet.</span>';
       return '<tr><td><code>' + esc(r.type) + '</code></td><td><code>' + esc(r.value) + '</code></td><td><span class="chk-pill ' + pillCls + '">' + statusTxt + '</span></td><td>' + detail + '</td></tr>';
     }}).join("");
@@ -6287,12 +6351,12 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
   }});
   csvBtn.addEventListener("click", () => {{
     if (!lastRows.length) return;
-    const hdr = ["identifier_type", "identifier_value", "status", "work_id", "title", "journal", "year", "is_retracted", "prior_scrutiny", "examined", "check_ids", "report_url"];
+    const hdr = ["identifier_type", "identifier_value", "status", "work_id", "title", "journal", "year", "is_retracted", "prior_scrutiny", "examined", "check_ids", "report_url", "headline_finding_impact", "headline_finding_note"];
     const escCsv = (v) => '"' + String(v || "").replace(/"/g, '""') + '"';
     const lines = [hdr.join(",")];
     for (const r of lastRows) {{
       const a = r.audit || {{}};
-      lines.push([r.type, r.value, r.bucket, a.id || "", a.title || "", a.journal || "", a.year || "", a.id ? String(a.is_retracted) : "", a.prior_scrutiny_status || "", (a.examination_scope || {{}}).scope_summary || "", ((a.reassessment || {{}}).check_ids || []).join(" "), a.id ? "{PAGES_BASE_URL}/audits/" + a.id + "/" : ""].map(escCsv).join(","));
+      lines.push([r.type, r.value, r.bucket, a.id || "", a.title || "", a.journal || "", a.year || "", a.id ? String(a.is_retracted) : "", a.prior_scrutiny_status || "", (a.examination_scope || {{}}).scope_summary || "", ((a.reassessment || {{}}).check_ids || []).join(" "), a.id ? "{PAGES_BASE_URL}/audits/" + a.id + "/" : "", a.headline_finding_impact || "", a.headline_finding_note || ""].map(escCsv).join(","));
     }}
     const blob = new Blob([lines.join("\\n") + "\\n"], {{type: "text/csv;charset=utf-8"}});
     const a = document.createElement("a");

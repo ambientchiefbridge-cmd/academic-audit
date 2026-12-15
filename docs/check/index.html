@@ -498,7 +498,8 @@ footer a { color: var(--link); }
       const detail = r.audit
         ? (r.audit.is_retracted ? '<strong>Retracted</strong> · ' : '') + '<a href="' + esc(r.audit.url) + '"><strong>' + esc(r.audit.title || r.audit.id) + '</strong></a>' +
           '<div class="tip-help">' + esc(r.audit.id) + (r.audit.journal ? ' &middot; ' + esc(r.audit.journal) : '') + (r.audit.year ? ' (' + esc(r.audit.year) + ')' : '') + '</div>' +
-          (r.audit.summary ? '<div style="margin-top:4px;font-size:13.5px;">' + esc(r.audit.summary) + '</div>' : '')
+          (r.audit.summary ? '<div style="margin-top:4px;font-size:13.5px;">' + esc(r.audit.summary) + '</div>' : '') +
+          (r.audit.headline_finding_label ? '<p><strong>' + esc(r.audit.headline_finding_label) + '</strong> ' + esc(r.audit.headline_finding_note || '') + '</p>' : '')
         : '<span class="tip-help">No completed audit in catalog yet.</span>';
       return '<tr><td><code>' + esc(r.type) + '</code></td><td><code>' + esc(r.value) + '</code></td><td><span class="chk-pill ' + pillCls + '">' + statusTxt + '</span></td><td>' + detail + '</td></tr>';
     }).join("");
@@ -590,12 +591,12 @@ footer a { color: var(--link); }
   });
   csvBtn.addEventListener("click", () => {
     if (!lastRows.length) return;
-    const hdr = ["identifier_type", "identifier_value", "status", "work_id", "title", "journal", "year", "is_retracted", "prior_scrutiny", "examined", "check_ids", "report_url"];
+    const hdr = ["identifier_type", "identifier_value", "status", "work_id", "title", "journal", "year", "is_retracted", "prior_scrutiny", "examined", "check_ids", "report_url", "headline_finding_impact", "headline_finding_note"];
     const escCsv = (v) => '"' + String(v || "").replace(/"/g, '""') + '"';
     const lines = [hdr.join(",")];
     for (const r of lastRows) {
       const a = r.audit || {};
-      lines.push([r.type, r.value, r.bucket, a.id || "", a.title || "", a.journal || "", a.year || "", a.id ? String(a.is_retracted) : "", a.prior_scrutiny_status || "", (a.examination_scope || {}).scope_summary || "", ((a.reassessment || {}).check_ids || []).join(" "), a.id ? "https://academicaudit.site/audits/" + a.id + "/" : ""].map(escCsv).join(","));
+      lines.push([r.type, r.value, r.bucket, a.id || "", a.title || "", a.journal || "", a.year || "", a.id ? String(a.is_retracted) : "", a.prior_scrutiny_status || "", (a.examination_scope || {}).scope_summary || "", ((a.reassessment || {}).check_ids || []).join(" "), a.id ? "https://academicaudit.site/audits/" + a.id + "/" : "", a.headline_finding_impact || "", a.headline_finding_note || ""].map(escCsv).join(","));
     }
     const blob = new Blob([lines.join("\n") + "\n"], {type: "text/csv;charset=utf-8"});
     const a = document.createElement("a");

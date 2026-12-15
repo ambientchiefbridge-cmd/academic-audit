@@ -222,7 +222,7 @@ def check_qualification(
 
     from assessment import lookup
     replay = lookup(root,wid,manifest)
-    if replay and (replay.get("effective") != "FINDING_CONFIRMED" or replay.get("additions") or replay.get("verified")!=replay.get("total")):
+    if replay and (replay.get("headline") or replay.get("effective") != "FINDING_CONFIRMED" or replay.get("additions") or replay.get("verified")!=replay.get("total")):
         return False, "reassessment_requires_editorial_review", ctx
     ctx["proof"] = proof
     ctx["manifest"] = manifest

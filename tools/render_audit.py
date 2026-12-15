@@ -948,6 +948,9 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
     from assessment import effective, metadata
     rebuttals = _load_rebuttals(bundle_dir)
     view, replay, superseded = effective(root,work_id,proof,manifest,rebuttals)
+    if replay.get("headline", {}).get("bibliography"):
+        work_meta = view["work_meta"]
+        title, doi, pmcid = (str(work_meta[k]) for k in ("title", "doi", "pmcid"))
     verdict = view["overall_verdict"]
     plain_summary = resolve_plain_summary(view, manifest)
     replay_html = ""
@@ -957,9 +960,28 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
         replay_html = (
             f'<section class="scope-strip"><strong>Reassessment · {ed}</strong> · '
             f'{replay["verified"]} of {replay["total"]} original checks reproduced with matching evidence. '
-            f'{len(replay["additions"])} additional checks. Primary result {html.escape(primary)}. '
+            f'{len(replay["additions"])} additional checks. Original primary analysis coverage &middot; {html.escape(primary)}. '
             f'<a href="../../data/replay-{ed}/{html.escape(work_id)}.json">Check results and source status</a> · '
             f'<a href="../../methods/#reassessment">How to interpret this</a></section>')
+    impact_review = replay.get("headline")
+    if impact_review:
+        labels = {"contained":"Main conclusion unchanged", "decision":"Statistical conclusion changes",
+                  "qualification":"Claim needs qualification", "magnitude":"Size of the effect changes"}
+        excerpt = ""
+        if impact_review.get("primary_claim"):
+            excerpt = f'<p>From the abstract &middot; <q>{html.escape(impact_review["primary_claim"])}</q></p>'
+        version = "Updated article" if impact_review["source_version"] == "refreshed" else "Source article"
+        replay_html = (
+            f'<section id="headline-review" class="scope-strip"><strong>{labels[impact_review["impact_type"]]}</strong>'
+            f'<p class="impact-reason">{html.escape(impact_review["reason"])}</p>{excerpt}'
+            f'Headline review by {html.escape(impact_review["reviewed_by"])} &middot; {ed} &middot; '
+            f'<a href="{html.escape(impact_review["source_url"], quote=True)}">{version}</a> &middot; '
+            f'<a href="../../methods/#headline-reviews">Review criteria</a>'
+            f'<details><summary>Checks behind this decision ({len(impact_review["findings"])})</summary>'
+            + "".join(f'<p><code>{html.escape(cid)}</code> &middot; {html.escape(code.lower().replace("_", " "))}</p>'
+                      for cid,code in impact_review["findings"].items())
+            + f'<a href="../../data/headline-{ed}/index.json">Review evidence (JSON)</a></details></section>'
+            + replay_html)
     if replay.get("review"):
         followup = replay["review"]
         n_excluded = sum(d["result"] is None for d in followup["decisions"].values())
@@ -1172,7 +1194,7 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
     if not is_clean and impact_info["status"]:
         impact_note_html = (
             f' <span class="verdict-subhead-note">&middot; {html.escape(impact_info["note"])}</span>'
-            if impact_info["note"]
+            if impact_info["note"] and not impact_review
             else ""
         )
         headline_impact_subhead_html = (
@@ -1420,6 +1442,8 @@ main {{ max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 4
 .plain-summary p {{ margin: 0 0 8px; font: 16.5px/1.58 var(--serif); color: var(--ink); }}
 .plain-summary p:last-child {{ margin-bottom: 0; }}
 .scope-strip, .version-strip, .notify-strip, .what-still-stands {{ margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }}
+#headline-review {{ overflow-wrap: anywhere; }}
+#headline-review .impact-reason {{ font: 16px/1.55 Georgia, serif; color: var(--ink); margin: 7px 0 12px; }}
 .action-bar {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }}
 .meta-pill {{ display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: var(--paper-tint); border: 1px solid var(--rule); color: var(--ink); }}
 .action-btn {{ display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: #fff; color: var(--link); border: 1px solid var(--rule); text-decoration: none; cursor: pointer; }}

@@ -36,6 +36,18 @@ def reviews(data, pointer):
     return ledger
 
 
+def headlines(data, pointer):
+    """Bind the interpretation to both stages of the dated review."""
+    if not pointer.get("headline_sha256"):
+        return {}
+    path = data / ("headline-" + pointer["edition"]) / "index.json"
+    ledger = _reviews(path, pointer["headline_sha256"])
+    if (ledger["edition"] != pointer["edition"] or ledger["replay_index_sha256"] != pointer["sha256"]
+            or ledger["reviews_sha256"] != pointer.get("reviews_sha256")):
+        raise ValueError("Headline decisions refer to different review inputs")
+    return ledger
+
+
 def lookup(root, wid, manifest):
     pointer = Path(root)/"docs"/"data"/"replay.json"
     if not pointer.is_file():
@@ -53,10 +65,41 @@ def lookup(root, wid, manifest):
         if entry["effective"] != REVIEW or review["payload_sha256"] != entry["payload_sha256"]:
             raise ValueError("Review no longer applies to " + wid)
         item["review"] = {**review, "completed_at_utc":ledger["completed_at_utc"]}
+    impact = headlines(pointer.parent, p)
+    decision = impact.get("entries", {}).get(wid)
+    if decision:
+        if decision["payload_sha256"] != entry["payload_sha256"]:
+            raise ValueError("Stale headline review for " + wid)
+        item["headline"] = {**decision, "completed_at_utc":impact["completed_at_utc"],
+                            "reviewed_by":impact["reviewed_by"]}
     return item
 
 
-def effective(root, wid, proof, manifest, rebuttals):
+def apply_headline(view, decision):
+    """Attach reviewed evidence only while every implicated finding still stands."""
+    findings = {c["id"]:c["claimed_verdict"] for c in view["checks"] if c["claimed_verdict"] != PASS}
+    if view["overall_verdict"] != FIND or not findings or findings != decision["findings"]:
+        return False
+    if decision["status"] == "affects_headline":
+        from headline_impact import resolve_headline_impact
+        evidence = {k:decision[k] for k in ("check_id", "primary_claim", "corrected_result", "reason", "reviewed_by")}
+        # This is a separate article locator from the later review. Leave the sealed checks untouched.
+        locator = {k:decision[k] for k in ("source_id", "source_sha256", "location", "verbatim_quote")}
+        checks = [{**c, "additional_locators":[*c.get("additional_locators", []), locator]}
+                  if c["id"] == evidence["check_id"] else c for c in view["checks"]]
+        candidate = dict(view, checks=checks, headline_evidence=evidence, headline_finding_impact=decision["status"])
+        if resolve_headline_impact(candidate)["status"] != decision["status"]:
+            raise ValueError("Incomplete headline evidence for " + decision["title"])
+        view.update(checks=checks, headline_evidence=evidence, severity_tier="tier1_headline_structural")
+    elif decision["status"] != "does_not_affect_headline":
+        raise ValueError("Unknown headline decision")
+    view.update(headline_finding_impact=decision["status"], headline_finding_note=decision["reason"])
+    if decision.get("bibliography"):
+        view["work_meta"] = {**decision["bibliography"], **(view.get("work_meta") or {})}
+    return True
+
+
+def effective(root, wid, proof, manifest, rebuttals, *, include_headline=True):
     item = lookup(root,wid,manifest)
     view = dict(proof)
     view["overall_verdict"] = item.get("effective") or proof.get("overall_verdict") or manifest.get("overall_verdict")
@@ -103,16 +146,24 @@ def effective(root, wid, proof, manifest, rebuttals):
         view["plain_summary"]="Review required. "+" ".join(item.get("reasons",[]))+" The original report is preserved."
         view.pop("severity_tier",None)
     view["checks"]=remaining
+    if not (include_headline and not cleared and item.get("headline") and apply_headline(view, item["headline"])):
+        item.pop("headline", None)
     return view,item,superseded
 
 
 def metadata(item,view):
     followup = {}
+    headline = item.get("headline")
+    impact = {}
+    if headline and view.get("headline_finding_note") == headline["reason"]:
+        impact["headline_review"] = {k:headline[k] for k in
+            ("completed_at_utc", "reviewed_by", "new_finding", "impact_type", "source_url", "source_version")}
+        impact["headline_review"]["check_ids"] = list(headline["findings"])
     if item.get("review"):
         review = item["review"]
         followup = {"completed_at_utc":review["completed_at_utc"], "effective":review["effective"],
                     "excluded_ids":[cid for cid,d in review["decisions"].items() if d["result"] is None],
                     "additional_check_ids":[c["id"] for c in review["additions"]]}
-    return {**({"review":followup} if followup else {}), **{k:item[k] for k in ("edition","verified","total","reasons") if k in item},
+    return {**impact, **({"review":followup} if followup else {}), **{k:item[k] for k in ("edition","verified","total","reasons") if k in item},
             "check_ids":[c.get("id") for c in view.get("checks",[])],
             "primary_result":next((c["status"] for c in view.get("examination_inventory",[]) if c.get("role")=="primary"),"unassessed")}
