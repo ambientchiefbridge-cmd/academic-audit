@@ -32,6 +32,7 @@ JOURNAL_ALIASES: dict[str, str] = {
     "front psychol": "frontiers in psychology",
     "frontiers in psychology": "frontiers in psychology",
     "plos one": "plos one",
+    "plo s one": "plos one",
     "front public health": "frontiers in public health",
     "frontiers in public health": "frontiers in public health",
     "front oncol": "frontiers in oncology",
@@ -39,6 +40,7 @@ JOURNAL_ALIASES: dict[str, str] = {
     "behav sci basel": "behavioral sciences",
     "behav sci": "behavioral sciences",
     "behavioral sciences": "behavioral sciences",
+    "behavioral sciences basel switzerland": "behavioral sciences",
     "sci rep": "scientific reports",
     "scientific reports": "scientific reports",
     "nat commun": "nature communications",
@@ -53,12 +55,16 @@ JOURNAL_ALIASES: dict[str, str] = {
     "international journal of women's health": "international journal of women's health",
     "jmir ment health": "jmir mental health",
     "jmir mental health": "jmir mental health",
+    "j med internet res": "journal of medical internet research",
+    "journal of medical internet research": "journal of medical internet research",
     "nat med": "nature medicine",
     "nature medicine": "nature medicine",
     "bmj open": "bmj open",
     "lancet": "the lancet",
     "the lancet": "the lancet",
+    "lancet london england": "the lancet",
     "bmj": "bmj",
+    "bmj clinical research ed": "bmj",
     "n engl j med": "new england journal of medicine",
     "nejm": "new england journal of medicine",
     "new england journal of medicine": "new england journal of medicine",
@@ -68,6 +74,14 @@ JOURNAL_ALIASES: dict[str, str] = {
     "plos medicine": "plos medicine",
     "j consum policy": "journal of consumer policy",
     "journal of consumer policy": "journal of consumer policy",
+}
+
+ISSN_ALIASES: dict[str, str] = {
+    "0099-5355": "0140-6736",  # The Lancet (electronic/print pair)
+    "0007-1447": "1756-1833",  # BMJ
+    "1476-4687": "0028-0836",  # Nature
+    "1438-8871": "1439-4456",  # Journal of Medical Internet Research
+    "1467-8624": "0009-3920",  # Child Development
 }
 
 TIER1_VENUES: set[str] = {
@@ -303,6 +317,9 @@ def _strip_accents(text: str) -> str:
 
 def _clean_key(text: str) -> str:
     s = _strip_accents(text).lower().replace("\u2010", " ").replace("\u2013", " ").replace("-", " ")
+    # Collapse single-letter dotted initials (e.g. "T.H." / "T. H." -> "th")
+    s = re.sub(r"\b([a-z])\.\s*([a-z])\b\.?", r"\1\2", s)
+    s = re.sub(r"\b([a-z])\s+([a-z])\b", r"\1\2", s)
     s = NON_ALNUM_RE.sub(" ", s)
     return SPACE_RE.sub(" ", s).strip()
 
@@ -313,8 +330,9 @@ def normalize_journal_key(journal_name: str, journal_issn: str = "") -> str:
         return JOURNAL_ALIASES[cleaned]
     if cleaned:
         return cleaned
-    issn = str(journal_issn or "").strip().lower()
-    return f"issn:{issn}" if issn else ""
+    issn = str(journal_issn or "").strip().upper()
+    issn = ISSN_ALIASES.get(issn, issn)
+    return f"issn:{issn.lower()}" if issn else ""
 
 
 def _parse_author_parts(name: str) -> tuple[str, str, str]:
@@ -625,8 +643,14 @@ def _read_local_precheck_bonus(root: Path, wid: str) -> tuple[float, list[str]]:
         pts += 3.0
         notes.append("precheck:retrospective_registration")
     if conc.get("supplement_files_found"):
-        pts += 1.5
+        pts += 2.0
         notes.append(f"precheck:supplements({conc['supplement_files_found']})")
+    if data.get("linked_github_repos"):
+        pts += 3.0
+        notes.append(f"precheck:code_repos({len(data['linked_github_repos'])})")
+    if data.get("figure_files_found"):
+        pts += 2.0
+        notes.append(f"precheck:figures({data['figure_files_found']})")
     ncts = (data.get("editorial_metadata") or {}).get("nct_ids") or []
     if ncts or data.get("funding_groups"):
         pts += 2.0
@@ -634,7 +658,7 @@ def _read_local_precheck_bonus(root: Path, wid: str) -> tuple[float, list[str]]:
             notes.append(f"precheck:nct({len(ncts)})")
         if data.get("funding_groups"):
             notes.append("precheck:funding_group")
-    return min(9.0, pts), notes
+    return min(11.0, pts), notes
 
 
 def _build_audit_feedback_state(
@@ -1009,7 +1033,13 @@ def score_catalog_works(
                 surface_pts += 4.5
             if COI_POLICY_TITLE_RE.search(title):
                 surface_pts += 4.5
-        surface_pts = min(18.0, surface_pts)
+        deep_artifact_pts = 0.0
+        deposit_urls = [str(u or "") for u in (w.get("data_deposit_urls") or []) + (w.get("code_repo_urls") or [])]
+        if deposit_urls:
+            deep_artifact_pts += 6.0
+        elif w.get("oa_pdf_url"):
+            deep_artifact_pts += 2.5
+        surface_pts = min(22.0, surface_pts + deep_artifact_pts)
 
         k_j, n_j = journal_counts.get(jkey, [0.0, 0.0])
         eb_rate = (k_j + 2.0 * 0.35) / (n_j + 2.0)

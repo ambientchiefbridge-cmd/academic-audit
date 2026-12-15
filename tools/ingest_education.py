@@ -549,7 +549,7 @@ def _xml_has_quantitative_surface(xml_bytes: bytes) -> tuple[bool, dict[str, int
 def _epmc_to_catalog_entry(
     rec: dict[str, Any],
     pmcid: str,
-    max_authors: int = 25,
+    max_authors: int = 200,
     max_institutions: int = 15,
 ) -> dict[str, Any] | None:
     title = " ".join(html.unescape(str(rec.get("title") or "")).split()).strip().rstrip(".")

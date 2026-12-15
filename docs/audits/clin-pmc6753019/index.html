@@ -64,6 +64,17 @@ main { max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 44
 .badge { display: inline-block; font: 700 11.5px/1.2 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; padding: 3px 8px; border: 1px solid currentColor; margin-bottom: 10px; }
 .badge-finding { color: var(--crimson); background: #fdf3f2; }
 .badge-clean { color: var(--forest); background: #f0f8f3; }
+.verdict-head { margin-bottom: 10px; }
+.verdict-head .badge { margin-bottom: 0; }
+.severity-tier-badge { display: inline-block; font: 700 11px/1.2 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 8px; border: 1px solid currentColor; margin-left: 6px; vertical-align: middle; }
+.severity-tier-badge.is-tier1 { color: var(--crimson); background: #fdf3f2; }
+.severity-tier-badge.is-tier2 { color: #8a5200; background: #fff8eb; }
+.severity-tier-badge.is-tier3 { color: var(--muted); background: var(--paper-tint); }
+.verdict-subhead { margin: 6px 0 0; font: 700 13px/1.35 var(--mono); letter-spacing: 0.02em; }
+.verdict-subhead.is-affects { color: var(--crimson); }
+.verdict-subhead.is-contained { color: var(--muted); }
+.verdict-subhead.is-unclear { color: #8a5200; }
+.verdict-subhead-note { font-weight: 400; color: var(--muted); }
 .audit-head h1 { font: 700 clamp(24px, 3vw, 32px)/1.2 var(--serif); letter-spacing: -0.015em; margin: 0 0 10px; color: var(--ink); }
 .citation-line { font: 14.5px/1.5 var(--serif); color: var(--muted); margin: 0 0 18px; }
 .plain-summary { margin: 0; padding: 15px 18px; background: var(--paper-tint); border: 1px solid var(--rule); border-left: 4px solid var(--crimson); }
@@ -169,7 +180,10 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
 </div></nav>
 <main>
 <header class="audit-head">
-  <span class="badge badge-finding">Confirmed discrepancy</span>
+  <div class="verdict-head">
+    <span class="badge badge-finding">Confirmed discrepancy</span> <span class="severity-tier-badge is-tier3" data-severity-tier="tier3_minor_rounding" title="Tier 3: Minor Rounding / NHST Drift">Tier 3 · Minor Rounding</span>
+    <p class="verdict-subhead is-contained" data-headline-impact="does_not_affect_headline">Does not affect the headline finding</p>
+  </div>
   <h1>Short-course primaquine for the radical cure of Plasmodium vivax malaria: a multicentre, randomised, placebo-controlled non-inferiority trial</h1>
   <p class="citation-line">Taylor WRJ, Thriemer K, von Seidlein L, Yuentrakul P, Assawariyathipat T, Assefa A, et al. &middot; <em>The Lancet</em> (2019) &middot; <a href="https://doi.org/10.1016/s0140-6736(19)31285-1" rel="noopener noreferrer">DOI: 10.1016/s0140-6736(19)31285-1</a> &middot; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6753019/" rel="noopener noreferrer">PMC6753019</a></p>
   <div class="action-bar" aria-label="Paper record and actions"><a class="action-btn" href="https://pubpeer.com/search?q=10.1016/s0140-6736%2819%2931285-1" target="_blank" rel="noopener noreferrer">Search PubPeer</a><a class="action-btn" href="https://twitter.com/intent/tweet?text=Finding%20Confirmed%3A%20Short-course%20primaquine%20for%20the%20radical%20cure%20of%20Plasmodium%20vivax%20malaria%3A%20a%20multicentre%2C%20randomised%2C%20placebo-controlled%20non-inferiority%20trial&amp;url=https%3A//academicaudit.site/audits/clin-pmc6753019/" target="_blank" rel="noopener noreferrer">Share on X</a><button type="button" class="action-btn" data-copy-link="https://academicaudit.site/audits/clin-pmc6753019/">Copy link</button></div>
@@ -272,7 +286,7 @@ print(&quot;clin-pmc6753019:&quot;, verdict, codes)
       <tr><th>Verdict codes</th><td><code>CONTINGENCY_MARGIN_IMPOSSIBILITY, REPRODUCED_CLEAN</code></td><th>Handling editor</th><td>Not listed in JATS XML</td></tr>
       <tr><th>Review turnaround</th><td>Not listed</td><th>Canonical sources</th><td>2</td></tr>
       <tr><th>Verifier kernel</th><td><code><a href="https://github.com/ambientchiefbridge-cmd/academic-audit/commit/e800a96202171a46161596f4be4b16f413d0ceec" rel="noopener noreferrer">e800a9620217</a></code></td><th>Examined layers</th><td><code>jats_xml, statistical_tables, trial_registry</code></td></tr>
-      <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>c3a9f92c542fdce23c6bfc3258715d638f74bd432f9c461ee63e33bbfb6fc2f8</code></td></tr>
+      <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>fde65c01359d0a1d069dacac595d34c9e8e3209e20c080745901a4516138b78f</code></td></tr>
     </table>
     <div class="checks-wrap">
       <table class="checks">

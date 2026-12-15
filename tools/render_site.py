@@ -4,16 +4,18 @@ and machine-readable CSV/JSONL datasets with Wilson 95% confidence intervals."""
 from __future__ import annotations
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 import csv
 from datetime import datetime, timezone
 import html
 import json
 import math
 from pathlib import Path
+import re
 from statistics import median
 import sys
 from typing import Any
+import unicodedata
 import urllib.parse
 
 PAGES_BASE_URL = "https://academicaudit.site"
@@ -208,12 +210,20 @@ if str(TOOLS_DIR) not in sys.path:
 
 from network_graph import build_network_graph, extract_network_hub_rows  # noqa: E402
 from plain_summary import resolve_plain_summary  # noqa: E402
-from priority_scorer import score_catalog_works, summarize_adaptive_priors  # noqa: E402
+from priority_scorer import ISSN_ALIASES, JOURNAL_ALIASES, _clean_key, normalize_journal_key, score_catalog_works, summarize_adaptive_priors  # noqa: E402
 from render_social_cards import render_audit_social_card, render_site_social_cards  # noqa: E402
 from render_wordclouds import render_site_wordclouds  # noqa: E402
 from scope_metadata import infer_examination_scope  # noqa: E402
 from syndicate_checks import build_evidence_guide_records  # noqa: E402
-from headline_impact import HEADLINE_IMPACT_LABELS, VALID_HEADLINE_IMPACTS, resolve_headline_impact  # noqa: E402
+from headline_impact import (  # noqa: E402
+    HEADLINE_IMPACT_LABELS,
+    SEVERITY_TIER_LABELS,
+    SEVERITY_TIER_SHORT_LABELS,
+    VALID_HEADLINE_IMPACTS,
+    VALID_SEVERITY_TIERS,
+    resolve_headline_impact,
+    resolve_severity_tier,
+)
 
 
 def wilson_ci(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
@@ -295,6 +305,7 @@ def load_published_audits(root: Path) -> list[dict[str, Any]]:
             else infer_examination_scope(proof, snapshot)
         )
         impact_info = resolve_headline_impact(proof, manifest, superseded=superseded)
+        tier_info = resolve_severity_tier(proof, manifest, superseded=superseded, impact_info=impact_info)
 
         records.append(
             {
@@ -307,6 +318,10 @@ def load_published_audits(root: Path) -> list[dict[str, Any]]:
                 "headline_finding_label": impact_info["label"],
                 "headline_finding_short_label": impact_info["short_label"],
                 "headline_finding_css": impact_info["css_class"],
+                "severity_tier": tier_info["tier"],
+                "severity_tier_label": tier_info["label"],
+                "severity_tier_short_label": tier_info["short_label"],
+                "severity_tier_css": tier_info["css_class"],
                 "superseded_by_rebuttal": superseded,
                 "rebuttal_count": len(rebuttals),
                 "rebuttal_events": rebuttal_events,
@@ -333,6 +348,7 @@ def load_published_audits(root: Path) -> list[dict[str, Any]]:
                 "subfield": str(work_meta.get("subfield") or "Unspecified subfield"),
                 "is_retracted": bool(work_meta.get("is_retracted", False)),
                 "authors": work_meta.get("authors") or [],
+                "authors_truncated": bool(work_meta.get("authors_truncated", False)),
                 "institutions": work_meta.get("institutions") or [],
                 "editors": work_meta.get("editors") or [],
                 "turnaround_days": (work_meta.get("review_timeline") or {}).get("turnaround_days"),
@@ -351,6 +367,243 @@ def _write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, Any]]) ->
             writer.writerow({k: row.get(k, "") for k in fieldnames})
 
 
+def _normalize_ror_id(raw: Any) -> str:
+    txt = str(raw or "").strip().lower()
+    if txt.startswith("https://ror.org/"):
+        txt = txt[len("https://ror.org/") :]
+    elif txt.startswith("http://ror.org/"):
+        txt = txt[len("http://ror.org/") :]
+    return txt.strip().strip("/")
+
+
+def _clean_inst_key(name: str) -> str:
+    txt = _clean_key(name.replace("&", " and "))
+    txt = re.sub(r"^the\s+", "", txt).strip()
+    return txt
+
+
+def _clean_inst_display(name: str) -> str:
+    return " ".join(str(name or "").split()).strip().rstrip(".")
+
+
+def _clean_journal_display(name: str, slug: str) -> str:
+    canonical_display = {
+        "the lancet": "The Lancet",
+        "bmj": "BMJ",
+        "plos one": "PLoS ONE",
+        "plos medicine": "PLoS Medicine",
+        "nature": "Nature",
+        "nature medicine": "Nature Medicine",
+        "nature communications": "Nature Communications",
+        "scientific reports": "Scientific Reports",
+        "journal of medical internet research": "Journal of Medical Internet Research",
+        "frontiers in psychology": "Frontiers in Psychology",
+        "cbe life sciences education": "CBE Life Sciences Education",
+        "behavioral sciences": "Behavioral Sciences",
+        "child development": "Child Development",
+        "science": "Science",
+    }
+    if slug in canonical_display:
+        return canonical_display[slug]
+    return " ".join(str(name or "").split()).strip()
+
+
+def _family_initials(name: str) -> set[str]:
+    """Return initial letters of plausible surname tokens (handling multi-word Arabic/Spanish names)."""
+    s = "".join(ch for ch in unicodedata.normalize("NFKD", str(name or "")) if not unicodedata.combining(ch))
+    tokens = [t.strip(".,;:") for t in s.split() if t.strip(".,;:")]
+    if not tokens:
+        return set()
+    suffixes = {"jr", "sr", "ii", "iii", "iv", "phd", "md"}
+    while len(tokens) > 1 and (
+        tokens[-1].lower() in suffixes
+        or (tokens[-1].isupper() and len(tokens[-1]) <= 3 and any(c.islower() for c in tokens[0]))
+    ):
+        tokens.pop()
+    if len(tokens) == 1:
+        cleaned = re.sub(r"[^a-z]", "", tokens[0].lower())
+        return {cleaned[:1]} if cleaned else set()
+    out: set[str] = set()
+    for tok in tokens[1:]:
+        cleaned = re.sub(r"[^a-z]", "", tok.lower())
+        if len(cleaned) >= 2:
+            out.add(cleaned[:1])
+    if not out:
+        cleaned = re.sub(r"[^a-z]", "", tokens[-1].lower())
+        if cleaned:
+            out.add(cleaned[:1])
+    return out
+
+
+def _extract_surname_initial(name: str) -> str:
+    s = "".join(ch for ch in unicodedata.normalize("NFKD", str(name or "")) if not unicodedata.combining(ch))
+    tokens = [t.strip(".,;:") for t in s.split() if t.strip(".,;:")]
+    if not tokens:
+        return ""
+    suffixes = {"jr", "sr", "ii", "iii", "iv", "phd", "md"}
+    while len(tokens) > 1 and (
+        tokens[-1].lower() in suffixes
+        or (tokens[-1].isupper() and len(tokens[-1]) <= 3 and any(c.islower() for c in tokens[0]))
+    ):
+        tokens.pop()
+    last = re.sub(r"[^a-z]", "", tokens[-1].lower())
+    return last[:1]
+
+
+def _split_consortium_authors(rec: dict[str, Any]) -> tuple[list[dict[str, Any]], bool]:
+    """Exclude alphabetically truncated middle/tail slices on 25-author consortium papers from individual ORCID rollups."""
+    authors = [a for a in (rec.get("authors") or []) if isinstance(a, dict)]
+    if len(authors) < 25:
+        return authors, False
+
+    explicit_trunc = bool(rec.get("authors_truncated", False))
+    title_low = str(rec.get("title") or "").lower()
+    is_consortium_title = bool(
+        re.search(r"\b(?:gbd\s*\d{4}|global burden of disease|collaborators?|consortium|study group|writing committee)\b", title_low)
+    )
+    has_group_entry = any(
+        re.search(r"\b(?:collaborators?|consortium|study group)\b", str(a.get("name") or ""), re.I)
+        for a in authors
+    )
+
+    if len(authors) == 25 or explicit_trunc:
+        fam_sets = [_family_initials(str(a.get("name") or "")) for a in authors]
+        # Primary GBD/consortium check: >=10 of last 15 authors share an early-alphabet family token ('a'..'d')
+        tail15 = fam_sets[-15:]
+        early_abcd = sum(1 for fs in tail15 if fs & {"a", "b", "c", "d"})
+        if early_abcd >= 10:
+            for k in range(0, len(authors) - 2):
+                if all((fam_sets[k + off] & {"a", "b", "c"}) for off in range(3)):
+                    return ([] if k == 0 else authors[:k]), True
+
+        initials = [_extract_surname_initial(str(a.get("name") or "")) for a in authors]
+        # Fallback: earliest trailing slice (len >= 8) monotonically non-decreasing in surname initial ending <= 'f'
+        best_start: int | None = None
+        for max_inv in (0, 1):
+            for start in range(0, len(authors) - 7):
+                sub = [ch for ch in initials[start:] if ch]
+                if len(sub) < 8 or sub[-1] > "f" or sub[0] > sub[1]:
+                    continue
+                inversions = sum(1 for a, b in zip(sub, sub[1:]) if b < a)
+                if inversions <= max_inv:
+                    best_start = start
+                    break
+            if best_start is not None:
+                break
+        if best_start is not None:
+            return authors[:best_start], True
+        if is_consortium_title or has_group_entry:
+            return [], True
+
+    return authors, False
+
+
+def _canonicalize_journals_and_institutions(records: list[dict[str, Any]]) -> None:
+    """Attach canonical deduplicated journal and institution pairs onto each audit record."""
+    # Pass 1: journal slug -> canonical ISSN + display label; inst clean key -> primary ROR + display label
+    slug_to_issns: dict[str, Counter[str]] = defaultdict(Counter)
+    jkey_labels: dict[str, Counter[str]] = defaultdict(Counter)
+    inst_cname_to_rors: dict[str, Counter[str]] = defaultdict(Counter)
+    inst_key_labels: dict[str, Counter[str]] = defaultdict(Counter)
+
+    for rec in records:
+        raw_jname = str(rec.get("journal_name") or "Unknown journal").strip()
+        raw_issn = str(rec.get("journal_issn") or "").strip().upper()
+        canon_issn = ISSN_ALIASES.get(raw_issn, raw_issn)
+        j_slug = normalize_journal_key(raw_jname, canon_issn)
+        if j_slug and canon_issn:
+            slug_to_issns[j_slug][canon_issn] += 1
+        elif canon_issn:
+            j_slug = f"issn:{canon_issn.lower()}"
+        temp_jkey = canon_issn or j_slug
+        if temp_jkey and raw_jname:
+            jkey_labels[temp_jkey][_clean_journal_display(raw_jname, j_slug)] += 1
+
+        for inst in rec.get("institutions") or []:
+            if not isinstance(inst, dict):
+                continue
+            raw_nm = _clean_inst_display(str(inst.get("name") or ""))
+            ror = _normalize_ror_id(inst.get("ror"))
+            cname = _clean_inst_key(raw_nm)
+            if ror and cname:
+                inst_cname_to_rors[cname][ror] += 1
+            if ror and raw_nm:
+                inst_key_labels[ror][raw_nm] += 1
+            elif cname and raw_nm:
+                inst_key_labels[cname][raw_nm] += 1
+
+    best_issn_for_slug: dict[str, str] = {
+        slug: cnt.most_common(1)[0][0]
+        for slug, cnt in slug_to_issns.items()
+        if cnt
+    }
+    cname_primary_ror: dict[str, str] = {}
+    for cname, cnt in inst_cname_to_rors.items():
+        top_ror, top_n = cnt.most_common(1)[0]
+        tot_n = sum(cnt.values())
+        if len(cnt) == 1 or (tot_n > 0 and top_n / tot_n >= 0.75):
+            cname_primary_ror[cname] = top_ror
+            for nm_lbl, nm_cnt in inst_key_labels.get(cname, Counter()).items():
+                inst_key_labels[top_ror][nm_lbl] += nm_cnt
+
+    def _pick_best_label(counts: Counter[str], fallback: str) -> str:
+        if not counts:
+            return fallback
+        # Prefer mixed-case, punctuated ROR/clean labels with high frequency
+        scored = sorted(
+            counts.items(),
+            key=lambda kv: (kv[1], 1 if ("," in kv[0] or "'" in kv[0] or "&" in kv[0]) else 0, len(kv[0])),
+            reverse=True,
+        )
+        return scored[0][0]
+
+    for rec in records:
+        raw_jname = str(rec.get("journal_name") or "Unknown journal").strip()
+        raw_issn = str(rec.get("journal_issn") or "").strip().upper()
+        canon_issn = ISSN_ALIASES.get(raw_issn, raw_issn)
+        j_slug = normalize_journal_key(raw_jname, canon_issn)
+        canon_jkey = canon_issn or best_issn_for_slug.get(j_slug, "") or j_slug or raw_jname.lower()
+        # Ensure multi-ISSN or alias variants share the canonical primary ISSN for that slug if one exists
+        if j_slug and j_slug in best_issn_for_slug and canon_issn != best_issn_for_slug[j_slug]:
+            canon_jkey = best_issn_for_slug[j_slug]
+        canon_jlabel = _clean_journal_display(raw_jname, j_slug)
+        if canon_jkey in jkey_labels:
+            best_j = jkey_labels[canon_jkey].most_common(1)[0][0]
+            if j_slug in ("the lancet", "bmj", "plos one", "plos medicine", "nature", "nature medicine", "nature communications", "scientific reports", "journal of medical internet research"):
+                canon_jlabel = _clean_journal_display(best_j, j_slug)
+            else:
+                canon_jlabel = best_j
+        rec["_canon_journal_key"] = canon_jkey
+        rec["_canon_journal_label"] = canon_jlabel or raw_jname
+
+        inst_pairs: list[tuple[str, str]] = []
+        seen_ikeys: set[str] = set()
+        alias_keys: set[str] = set()
+        for inst in rec.get("institutions") or []:
+            if not isinstance(inst, dict):
+                continue
+            raw_nm = _clean_inst_display(str(inst.get("name") or ""))
+            ror = _normalize_ror_id(inst.get("ror"))
+            cname = _clean_inst_key(raw_nm)
+            if ror:
+                alias_keys.add(ror)
+            if raw_nm:
+                alias_keys.add(raw_nm.lower())
+            if cname:
+                alias_keys.add(cname)
+            ikey = ror or cname_primary_ror.get(cname, "") or cname
+            if not ikey:
+                continue
+            alias_keys.add(ikey)
+            if ikey in seen_ikeys:
+                continue
+            seen_ikeys.add(ikey)
+            ilabel = _pick_best_label(inst_key_labels.get(ikey, Counter()), raw_nm or ikey)
+            inst_pairs.append((ikey, ilabel))
+        rec["_canon_institutions"] = inst_pairs
+        rec["_inst_alias_keys"] = sorted(k.replace("|", "") for k in alias_keys if k)
+
+
 def _aggregate_bucket(
     records: list[dict[str, Any]],
     key_fn,
@@ -360,9 +613,15 @@ def _aggregate_bucket(
     buckets: dict[str, dict[str, Any]] = {}
     for rec in records:
         entries = key_fn(rec)
+        mdl = str(rec.get("contributor_model") or "unspecified")
+        st = str(rec.get("stratum") or "unknown")
+        tier = str(rec.get("severity_tier") or "")
+        imp = str(rec.get("headline_finding_impact") or "")
+        seen_keys_rec: set[str] = set()
         for key, meta in entries:
-            if not key:
+            if not key or key in seen_keys_rec:
                 continue
+            seen_keys_rec.add(key)
             b = buckets.setdefault(
                 key,
                 {
@@ -372,13 +631,29 @@ def _aggregate_bucket(
                     "confirmed_finding_papers": 0,
                     "clean_reproduced_papers": 0,
                     "retracted_papers": 0,
+                    "tier1_findings": 0,
+                    "tier2_findings": 0,
+                    "tier3_findings": 0,
+                    "affects_headline_papers": 0,
+                    "models": Counter(),
+                    "strata": Counter(),
                     "turnarounds": [],
                     "meta": meta,
                 },
             )
             b["audited_papers"] += 1
+            b["models"][mdl] += 1
+            b["strata"][st] += 1
             if rec["effective_verdict"] == "FINDING_CONFIRMED":
                 b["confirmed_finding_papers"] += 1
+                if tier == "tier1_headline_structural":
+                    b["tier1_findings"] += 1
+                elif tier == "tier3_minor_rounding":
+                    b["tier3_findings"] += 1
+                else:
+                    b["tier2_findings"] += 1
+                if imp == "affects_headline":
+                    b["affects_headline_papers"] += 1
             elif rec["effective_verdict"] == "REPRODUCED_CLEAN":
                 b["clean_reproduced_papers"] += 1
             if rec.get("is_retracted"):
@@ -391,6 +666,8 @@ def _aggregate_bucket(
         n = b["audited_papers"]
         k = b["confirmed_finding_papers"]
         lo, hi = wilson_ci(k, n)
+        top_m, top_mc = b["models"].most_common(1)[0] if b["models"] else ("", 0)
+        top_s, top_sc = b["strata"].most_common(1)[0] if b["strata"] else ("", 0)
         row = {
             "key": b["key"],
             "label": b["label"],
@@ -402,6 +679,14 @@ def _aggregate_bucket(
             "wilson_ci95_low": lo,
             "wilson_ci95_high": hi,
             "median_turnaround_days": round(median(b["turnarounds"]), 1) if b["turnarounds"] else "",
+            "tier1_findings": b["tier1_findings"],
+            "tier2_findings": b["tier2_findings"],
+            "tier3_findings": b["tier3_findings"],
+            "affects_headline_papers": b["affects_headline_papers"],
+            "dominant_model": top_m,
+            "dominant_model_share": round(top_mc / n, 3) if n else 0.0,
+            "dominant_stratum": top_s,
+            "dominant_stratum_share": round(top_sc / n, 3) if n else 0.0,
         }
         if extra_fn:
             row.update(extra_fn(b))
@@ -596,6 +881,10 @@ table.docket tbody tr:hover {{ background: var(--paper-tint); }}
 .impact-mark.is-affects {{ color: var(--crimson); }}
 .impact-mark.is-contained {{ color: var(--muted); }}
 .impact-mark.is-unclear {{ color: #8a5200; }}
+.tier-mark {{ display: inline-block; font: 700 10px/1.2 var(--mono); letter-spacing: 0.03em; padding: 1px 5px; border: 1px solid currentColor; margin: 0 0 4px; text-transform: uppercase; }}
+.tier-mark.is-tier1 {{ color: var(--crimson); background: #fdf3f2; }}
+.tier-mark.is-tier2 {{ color: #8a5200; background: #fff8eb; }}
+.tier-mark.is-tier3 {{ color: var(--muted); background: var(--paper-tint); }}
 .mono-id {{ font: 12px/1.3 var(--mono); color: var(--link); text-decoration: none; word-break: break-word; }}
 .mono-id:hover {{ text-decoration: underline; }}
 .entry-track {{ font: 11px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }}
@@ -895,16 +1184,23 @@ def _render_rollup_table(
             name_cell = f'<a href="{href}">{html.escape(label_str)}</a>'
         else:
             name_cell = html.escape(label_str)
+        t1 = int(r.get("tier1_findings") or 0)
+        t23 = int(r.get("tier2_findings") or 0) + int(r.get("tier3_findings") or 0)
+        dom_m = str(r.get("dominant_model") or "")
+        dom_sh = float(r.get("dominant_model_share") or 0.0)
+        dom_str = f"{dom_m} ({100.0 * dom_sh:.0f}%)" if dom_m else ""
         trs.append(
             f"<tr><td>{name_cell}</td><td><code>{html.escape(str(r['key']))}</code></td>"
             f"<td>{r['audited_papers']}</td><td>{r['confirmed_finding_papers']}</td>"
+            f"<td>{t1}</td><td>{t23}</td>"
             f"<td>{r['clean_reproduced_papers']}</td><td>{rate_pct}</td><td>{ci_str}</td>"
+            f"<td><code>{html.escape(dom_str)}</code></td>"
             f"<td>{html.escape(str(r.get('median_turnaround_days', '')))}</td></tr>"
         )
     return (
         f"<table><thead><tr><th>{html.escape(col1_header)}</th><th>{html.escape(id_header)}</th>"
-        f"<th>Audited N</th><th>Findings</th><th>Clean</th><th>Finding rate</th><th>Wilson 95% CI</th>"
-        f"<th>Median turnaround (d)</th></tr></thead><tbody>{''.join(trs)}</tbody></table>"
+        f"<th>Audited N</th><th>Findings</th><th>Tier 1</th><th>Tier 2/3</th><th>Clean</th><th>Finding rate</th><th>Wilson 95% CI</th>"
+        f"<th>Dominant model</th><th>Median turnaround (d)</th></tr></thead><tbody>{''.join(trs)}</tbody></table>"
     )
 
 
@@ -2469,14 +2765,19 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         if src_doc.is_file():
             (docs_dir / fname).write_text(src_doc.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
 
+    _canonicalize_journals_and_institutions(records)
+
     # 1. Paper-level audits.jsonl
-    jsonl_lines = [json.dumps(r, ensure_ascii=False) for r in records]
+    jsonl_lines = [
+        json.dumps({k: v for k, v in r.items() if not k.startswith("_")}, ensure_ascii=False)
+        for r in records
+    ]
     (data_dir / "audits.jsonl").write_text("\n".join(jsonl_lines) + ("\n" if jsonl_lines else ""), encoding="utf-8", newline="\n")
 
     # 2. Multi-level factual aggregations
     journal_rows = _aggregate_bucket(
         records,
-        key_fn=lambda r: [(r["journal_issn"] or r["journal_name"].lower(), r["journal_name"])],
+        key_fn=lambda r: [(r.get("_canon_journal_key") or r["journal_issn"] or r["journal_name"].lower(), r.get("_canon_journal_label") or r["journal_name"])],
         label_fn=lambda k, m: str(m),
     )
     subfield_rows = _aggregate_bucket(
@@ -2486,11 +2787,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     )
     institution_rows = _aggregate_bucket(
         records,
-        key_fn=lambda r: [
-            (str(inst.get("ror") or inst.get("name", "").lower()), str(inst.get("name") or ""))
-            for inst in (r.get("institutions") or [])
-            if inst.get("name")
-        ],
+        key_fn=lambda r: list(r.get("_canon_institutions") or []),
         label_fn=lambda k, m: str(m),
     )
 
@@ -2508,14 +2805,18 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         for code, cnt in sorted(tax_counts.items(), key=lambda x: (-x[1], x[0]))
     ]
 
-    # ORCID-disambiguated author rollups
+    # ORCID-disambiguated author rollups (excluding truncated 25-author alphabetical consortium tails)
+    def _author_rollup_entries(rec: dict[str, Any]) -> list[tuple[str, str]]:
+        credited, _ = _split_consortium_authors(rec)
+        return [
+            (str(a["orcid"]).strip(), str(a.get("name") or a["orcid"]))
+            for a in credited
+            if a.get("orcid")
+        ]
+
     author_rows_all = _aggregate_bucket(
         records,
-        key_fn=lambda r: [
-            (str(a["orcid"]).strip(), str(a.get("name") or a["orcid"]))
-            for a in (r.get("authors") or [])
-            if a.get("orcid")
-        ],
+        key_fn=_author_rollup_entries,
         label_fn=lambda k, m: str(m),
         extra_fn=lambda b: {"meets_display_threshold": b["audited_papers"] >= min_actor_papers},
     )
@@ -2526,8 +2827,8 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         records,
         key_fn=lambda r: [
             (
-                str(e.get("orcid") or f"{str(e.get('name') or '').strip().lower()}|{r['journal_issn'] or r['journal_name'].lower()}"),
-                f"{e.get('name')} ({r['journal_name']})",
+                str(e.get("orcid") or f"{str(e.get('name') or '').strip().lower()}|{r.get('_canon_journal_key') or r['journal_issn'] or r['journal_name'].lower()}"),
+                f"{e.get('name')} ({r.get('_canon_journal_label') or r['journal_name']})",
             )
             for e in (r.get("editors") or [])
             if e.get("name")
@@ -2540,6 +2841,8 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     std_fields = [
         "key", "label", "audited_papers", "confirmed_finding_papers", "clean_reproduced_papers",
         "retracted_papers", "finding_rate", "wilson_ci95_low", "wilson_ci95_high", "median_turnaround_days",
+        "tier1_findings", "tier2_findings", "tier3_findings", "affects_headline_papers",
+        "dominant_model", "dominant_model_share", "dominant_stratum", "dominant_stratum_share",
     ]
     actor_fields = std_fields + ["meets_display_threshold"]
 
@@ -2550,12 +2853,15 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     _write_csv(data_dir / "by_author_orcid.csv", actor_fields, author_rows_all)
     _write_csv(data_dir / "by_editor.csv", actor_fields, editor_rows_all)
 
-    # Contributor and agent-model rollups
+    # Contributor and agent-model rollups (with severity tiers and finding rate)
     contrib_buckets: dict[str, dict[str, Any]] = {}
     model_buckets: dict[str, dict[str, Any]] = {}
+    jm_buckets: dict[tuple[str, str, str], dict[str, Any]] = {}
     for r in records:
         gh_handle = r["contributor_github"] or "project-seed"
         x_handle = r["contributor_x"] or ""
+        tier = str(r.get("severity_tier") or "")
+        imp = str(r.get("headline_finding_impact") or "")
         cb = contrib_buckets.setdefault(
             gh_handle,
             {"contributor_github": gh_handle, "contributor_x": x_handle, "audited_papers": 0, "confirmed_finding_papers": 0, "clean_reproduced_papers": 0},
@@ -2571,22 +2877,87 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         mdl = r["contributor_model"] or "unspecified"
         mb = model_buckets.setdefault(
             mdl,
-            {"contributor_model": mdl, "audited_papers": 0, "confirmed_finding_papers": 0, "clean_reproduced_papers": 0},
+            {
+                "contributor_model": mdl,
+                "audited_papers": 0,
+                "confirmed_finding_papers": 0,
+                "clean_reproduced_papers": 0,
+                "tier1_findings": 0,
+                "tier2_findings": 0,
+                "tier3_findings": 0,
+                "affects_headline_papers": 0,
+            },
         )
         mb["audited_papers"] += 1
         if r["effective_verdict"] == "FINDING_CONFIRMED":
             mb["confirmed_finding_papers"] += 1
+            if tier == "tier1_headline_structural":
+                mb["tier1_findings"] += 1
+            elif tier == "tier3_minor_rounding":
+                mb["tier3_findings"] += 1
+            else:
+                mb["tier2_findings"] += 1
+            if imp == "affects_headline":
+                mb["affects_headline_papers"] += 1
         elif r["effective_verdict"] == "REPRODUCED_CLEAN":
             mb["clean_reproduced_papers"] += 1
+
+        jk = str(r.get("_canon_journal_key") or r["journal_issn"] or r["journal_name"].lower())
+        jl = str(r.get("_canon_journal_label") or r["journal_name"])
+        st = str(r.get("stratum") or "unknown")
+        jmb = jm_buckets.setdefault(
+            (jk, mdl, st),
+            {
+                "journal_key": jk,
+                "journal_label": jl,
+                "contributor_model": mdl,
+                "stratum": st,
+                "audited_papers": 0,
+                "confirmed_finding_papers": 0,
+                "clean_reproduced_papers": 0,
+                "tier1_findings": 0,
+                "tier2_findings": 0,
+                "tier3_findings": 0,
+                "affects_headline_papers": 0,
+            },
+        )
+        jmb["audited_papers"] += 1
+        if r["effective_verdict"] == "FINDING_CONFIRMED":
+            jmb["confirmed_finding_papers"] += 1
+            if tier == "tier1_headline_structural":
+                jmb["tier1_findings"] += 1
+            elif tier == "tier3_minor_rounding":
+                jmb["tier3_findings"] += 1
+            else:
+                jmb["tier2_findings"] += 1
+            if imp == "affects_headline":
+                jmb["affects_headline_papers"] += 1
+        elif r["effective_verdict"] == "REPRODUCED_CLEAN":
+            jmb["clean_reproduced_papers"] += 1
 
     contributor_rows = sorted(
         contrib_buckets.values(),
         key=lambda x: (-x["audited_papers"], -x["clean_reproduced_papers"], x["contributor_github"].lower()),
     )
-    model_rows = sorted(
-        model_buckets.values(),
-        key=lambda x: (-x["audited_papers"], x["contributor_model"].lower()),
-    )
+    model_rows = []
+    for mb in model_buckets.values():
+        n_m = mb["audited_papers"]
+        k_m = mb["confirmed_finding_papers"]
+        mb["finding_rate"] = round(k_m / n_m, 4) if n_m else 0.0
+        model_rows.append(mb)
+    model_rows.sort(key=lambda x: (-x["audited_papers"], x["contributor_model"].lower()))
+
+    journal_model_rows = []
+    for jmb in jm_buckets.values():
+        n_jm = jmb["audited_papers"]
+        k_jm = jmb["confirmed_finding_papers"]
+        lo_jm, hi_jm = wilson_ci(k_jm, n_jm)
+        jmb["finding_rate"] = round(k_jm / n_jm, 4) if n_jm else 0.0
+        jmb["wilson_ci95_low"] = lo_jm
+        jmb["wilson_ci95_high"] = hi_jm
+        journal_model_rows.append(jmb)
+    journal_model_rows.sort(key=lambda x: (-x["audited_papers"], x["journal_label"].lower(), x["contributor_model"].lower(), x["stratum"].lower()))
+
     _write_csv(
         data_dir / "by_contributor.csv",
         ["contributor_github", "contributor_x", "audited_papers", "confirmed_finding_papers", "clean_reproduced_papers"],
@@ -2594,8 +2965,21 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     )
     _write_csv(
         data_dir / "by_model.csv",
-        ["contributor_model", "audited_papers", "confirmed_finding_papers", "clean_reproduced_papers"],
+        [
+            "contributor_model", "audited_papers", "confirmed_finding_papers", "clean_reproduced_papers",
+            "finding_rate", "tier1_findings", "tier2_findings", "tier3_findings", "affects_headline_papers",
+        ],
         model_rows,
+    )
+    _write_csv(
+        data_dir / "by_journal_by_model.csv",
+        [
+            "journal_key", "journal_label", "contributor_model", "stratum",
+            "audited_papers", "confirmed_finding_papers", "clean_reproduced_papers",
+            "tier1_findings", "tier2_findings", "tier3_findings", "affects_headline_papers",
+            "finding_rate", "wilson_ci95_low", "wilson_ci95_high",
+        ],
+        journal_model_rows,
     )
 
     # 2b. Historical law review author roster (>10-year cohort, pub_year <= 2015)
@@ -3073,6 +3457,12 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     wc_meta = render_site_wordclouds(records, assets_dir)
     record_author_keys_map = wc_meta.get("record_author_keys") or {}
     record_inst_keys_map = wc_meta.get("record_institution_keys") or {}
+    for rec in records:
+        rwid = str(rec.get("work_id") or "")
+        extra_ik = rec.get("_inst_alias_keys") or []
+        if rwid and extra_ik:
+            merged_ik = sorted(set(record_inst_keys_map.get(rwid) or []) | set(extra_ik))
+            record_inst_keys_map[rwid] = merged_ik
 
     def _verdict_short_label(code: str) -> str:
         return VERDICT_FILTER_LABELS.get(
@@ -3152,6 +3542,16 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         impact_short = str(r.get("headline_finding_short_label") or "")
         impact_label = str(r.get("headline_finding_label") or "")
         impact_css = str(r.get("headline_finding_css") or "")
+        tier_val = str(r.get("severity_tier") or "")
+        tier_short = str(r.get("severity_tier_short_label") or "")
+        tier_label = str(r.get("severity_tier_label") or "")
+        tier_css = str(r.get("severity_tier_css") or "")
+        tier_mark_html = (
+            f'<span class="tier-mark {html.escape(tier_css)}" title="{html.escape(tier_label, quote=True)}">'
+            f'{html.escape(tier_short)}</span>'
+            if is_finding and tier_short
+            else ""
+        )
         impact_mark_html = (
             f'<span class="impact-mark {html.escape(impact_css)}" title="{html.escape(impact_label, quote=True)}">'
             f'{html.escape(impact_short)}</span>'
@@ -3161,10 +3561,12 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         return (
             f'<tr data-track="{trk}" data-verdict="{verd}" data-codes="{codes_attr}" '
             f'data-finding-codes="{fcodes_attr}" data-families="{fams_attr}" '
+            f'data-severity-tier="{html.escape(tier_val)}" '
             f'data-headline-impact="{html.escape(impact_status)}" '
             f'data-author-keys="{akeys_attr}" data-inst-keys="{ikeys_attr}" '
             f'data-search-meta="{search_meta_attr}"{hide_attr}>'
             f'<td><span class="status-mark {status_cls}">{status_lbl}</span>'
+            f'{tier_mark_html}'
             f'{impact_mark_html}'
             f'<a class="mono-id" href="{href}">{wid}</a>'
             f'<div class="entry-track">{trk}</div></td>'
@@ -3187,9 +3589,13 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     code_counts: dict[str, int] = defaultdict(int)
     family_counts: dict[str, int] = defaultdict(int)
     impact_counts: dict[str, int] = defaultdict(int)
+    tier_counts: dict[str, int] = defaultdict(int)
     for r in records:
         if r["effective_verdict"] != "FINDING_CONFIRMED":
             continue
+        t_st = str(r.get("severity_tier") or "")
+        if t_st:
+            tier_counts[t_st] += 1
         imp_st = str(r.get("headline_finding_impact") or "")
         if imp_st:
             impact_counts[imp_st] += 1
@@ -3199,6 +3605,11 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         for fam in {VERDICT_CODE_FAMILY.get(c, "statistical") for c in fcodes}:
             family_counts[fam] += 1
 
+    tier_opt_parts = [
+        f'<option value="tier:{html.escape(tk)}">{html.escape(SEVERITY_TIER_LABELS[tk])} ({tier_counts[tk]})</option>'
+        for tk in VALID_SEVERITY_TIERS
+        if tier_counts.get(tk, 0) > 0
+    ]
     impact_opt_parts = [
         f'<option value="impact:{html.escape(imp_k)}">{html.escape(HEADLINE_IMPACT_LABELS[imp_k])} ({impact_counts[imp_k]})</option>'
         for imp_k in VALID_HEADLINE_IMPACTS
@@ -3219,6 +3630,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         f'<option value="FINDING_CONFIRMED">Any discrepancy confirmed ({finding_n})</option>'
         f'<option value="REPRODUCED_CLEAN">Clean control - zero discrepancies ({clean_n})</option>'
         f'</optgroup>'
+        + (f'<optgroup label="Severity tier">{"".join(tier_opt_parts)}</optgroup>' if tier_opt_parts else "")
         + (f'<optgroup label="Headline finding impact">{"".join(impact_opt_parts)}</optgroup>' if impact_opt_parts else "")
         + (f'<optgroup label="Discrepancy category">{"".join(fam_opt_parts)}</optgroup>' if fam_opt_parts else "")
         + (f'<optgroup label="Specific discrepancy kind">{"".join(code_opt_parts)}</optgroup>' if code_opt_parts else "")
@@ -3489,6 +3901,9 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
       <tbody>
         <tr><td>Completed verified audits</td><td class="sum-val">{total_n}</td></tr>
         <tr><td>Confirmed discrepancies</td><td class="sum-val is-finding">{finding_n} ({finding_pct:.1f}%, 95% CI {100.0 * ci_lo:.1f}%&ndash;{100.0 * ci_hi:.1f}%)</td></tr>
+        <tr><td>&nbsp;&nbsp;Tier 1 (headline / structural / integrity)</td><td class="sum-val is-finding">{tier_counts.get('tier1_headline_structural', 0)}</td></tr>
+        <tr><td>&nbsp;&nbsp;Tier 2 (table / statistical arithmetic)</td><td class="sum-val">{tier_counts.get('tier2_table_arithmetic', 0)}</td></tr>
+        <tr><td>&nbsp;&nbsp;Tier 3 (minor rounding / NHST drift)</td><td class="sum-val">{tier_counts.get('tier3_minor_rounding', 0)}</td></tr>
         <tr><td>Clean reproduction controls</td><td class="sum-val is-clean">{clean_n}</td></tr>
         <tr><td>Stratified random cohort (N={random_n})</td><td class="sum-val">{random_find_n}/{random_n} ({random_pct:.1f}%, 95% CI {100.0 * r_ci_lo:.1f}%&ndash;{100.0 * r_ci_hi:.1f}%)</td></tr>
         <tr><td>Open full-text queue</td><td class="sum-val">{len(ranked_open_ft):,} of {len(open_backlog):,} cataloged</td></tr>
@@ -3623,6 +4038,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   function matchesVerdictFilter(row, val) {{
     if (!val) return true;
     if (val === 'FINDING_CONFIRMED' || val === 'REPRODUCED_CLEAN') return row.getAttribute('data-verdict') === val;
+    if (val.indexOf('tier:') === 0) return row.getAttribute('data-severity-tier') === val.slice(5);
     if (val.indexOf('impact:') === 0) return row.getAttribute('data-headline-impact') === val.slice(7);
     if (val.indexOf('family:') === 0) return (' ' + (row.getAttribute('data-families') || '') + ' ').indexOf(' ' + val.slice(7) + ' ') !== -1;
     if (val.indexOf('code:') === 0) return (' ' + (row.getAttribute('data-finding-codes') || '') + ' ').indexOf(' ' + val.slice(5) + ' ') !== -1;
@@ -3991,6 +4407,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   function matchesVerdictFilter(row, val) {{
     if (!val) return true;
     if (val === 'FINDING_CONFIRMED' || val === 'REPRODUCED_CLEAN') return row.getAttribute('data-verdict') === val;
+    if (val.indexOf('tier:') === 0) return row.getAttribute('data-severity-tier') === val.slice(5);
     if (val.indexOf('impact:') === 0) return row.getAttribute('data-headline-impact') === val.slice(7);
     if (val.indexOf('family:') === 0) return (' ' + (row.getAttribute('data-families') || '') + ' ').indexOf(' ' + val.slice(7) + ' ') !== -1;
     if (val.indexOf('code:') === 0) return (' ' + (row.getAttribute('data-finding-codes') || '') + ' ').indexOf(' ' + val.slice(5) + ' ') !== -1;
@@ -4050,9 +4467,12 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
   function initFromUrl() {{
     var params = new URLSearchParams(window.location.search || '');
     var flt = params.get('filter') || '';
+    var tier = params.get('tier') || '';
     var kind = params.get('kind') || '';
     var fam = params.get('family') || '';
-    if (!flt && kind) {{
+    if (!flt && tier) {{
+      flt = 'tier:' + tier;
+    }} else if (!flt && kind) {{
       flt = (kind === 'REPRODUCED_CLEAN' || kind === 'FINDING_CONFIRMED') ? kind : ('code:' + kind);
     }} else if (!flt && fam) {{
       flt = 'family:' + fam;
@@ -4242,7 +4662,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     <li>If you have shell access: clone <code>{REPO_URL}.git</code> and run <code>python tools/desk.py setup</code> (this checks Python packages, checks <code>gh auth status</code>, and forks the repo if needed).</li>
     <li>If the user asks to add open-access papers or a topic batch to the repository queue, run <code>python tools/desk.py enqueue</code> with <code>--pmcid</code>, <code>--doi</code>, <code>--pdf-url</code>, or <code>--query</code> (plus <code>--track</code> and <code>--limit</code>), then submit the verified queue pull request with <code>python tools/desk.py submit-queue</code>.</li>
     <li>If the user gave you a specific paper to audit right now (PMCID, DOI, OA PDF URL, or local manuscript file they hold rights to), run <code>python tools/desk.py custom</code> with their identifier or file. Add <code>--local-only</code> whenever the user asks for a private check or supplies a non-public local draft.</li>
-    <li>Otherwise, claim one open work with <code>python tools/desk.py next --model &lt;your-model&gt;</code>, run <code>precheck</code>, perform deterministic checks and falsification guards, write the bundle, run <code>render</code>, <code>timestamp</code>, <code>manifest</code>, <code>check</code>, and (when not <code>--local-only</code>) <code>submit</code>.</li>
+    <li>Otherwise, claim one open work with <code>python tools/desk.py next --model &lt;your-model&gt;</code>, run <code>precheck</code>, perform deterministic checks and falsification guards, seal every confirmed kernel discrepancy as <code>FINDING_CONFIRMED</code> with an explicit <code>headline_finding_impact</code> (never suppress failing table, CI, or p-value checks as uncounted "non-findings" under <code>REPRODUCED_CLEAN</code>; 3 severity tiers handle proportionality), write the bundle, run <code>seal</code>, and (when not <code>--local-only</code>) <code>submit</code>.</li>
     <li>If you are a browser-only chat assistant without shell access: read <code>{REPO_URL}/blob/main/CATALOG.md</code>, inspect an open-access paper or the user's paper via web reading, check table arithmetic or trial registrations, and give the user a pre-filled link to <code>{REPO_URL}/issues/new?template=nominate.yml</code>.</li>
   </ol>
 </section>
@@ -4312,18 +4732,20 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
     )
     model_trs = "".join(
         f"<tr><td><code>{html.escape(r['contributor_model'])}</code></td>"
-        f"<td>{r['audited_papers']}</td><td>{r['confirmed_finding_papers']}</td>"
+        f"<td>{r['audited_papers']}</td><td>{r['confirmed_finding_papers']} ({100.0 * float(r.get('finding_rate', 0.0)):.1f}%)</td>"
+        f"<td>{r.get('tier1_findings', 0)}</td><td>{int(r.get('tier2_findings', 0)) + int(r.get('tier3_findings', 0))}</td>"
         f"<td>{r['clean_reproduced_papers']}</td></tr>"
         for r in model_rows
     )
     contributors_body = f"""<h1>Contributors and agent models</h1>
-<p>Verified audits merged into the archive by contributor handle and self-reported agent model. Download <a href="../data/by_contributor.csv">by_contributor.csv</a> or <a href="../data/by_model.csv">by_model.csv</a>. Want to appear here? See <a href="../help/index.html">How you can help</a>.</p>
+<p>Verified audits merged into the archive by contributor handle and self-reported agent model. Download <a href="../data/by_contributor.csv">by_contributor.csv</a>, <a href="../data/by_model.csv">by_model.csv</a>, or <a href="../data/by_journal_by_model.csv">by_journal_by_model.csv</a>. Want to appear here? See <a href="../help/index.html">How you can help</a>.</p>
+<div class="note">Model finding rates vary systematically with both sampling stratum (priority-targeted vs random) and whether earlier runs suppressed small percentage errors. Tier 1 counts isolate headline-changing, structural, and integrity findings.</div>
 <h2>By contributor</h2>
 <table><thead><tr><th>GitHub handle</th><th>X handle</th><th>Verified audits</th><th>Confirmed discrepancies</th><th>Clean controls</th></tr></thead>
 <tbody>{contrib_trs or '<tr><td colspan="5">No verified audits yet.</td></tr>'}</tbody></table>
 <h2>By agent model</h2>
-<table><thead><tr><th>Model</th><th>Verified audits</th><th>Confirmed discrepancies</th><th>Clean controls</th></tr></thead>
-<tbody>{model_trs or '<tr><td colspan="4">No verified audits yet.</td></tr>'}</tbody></table>
+<table><thead><tr><th>Model</th><th>Verified audits</th><th>Confirmed discrepancies</th><th>Tier 1</th><th>Tier 2/3</th><th>Clean controls</th></tr></thead>
+<tbody>{model_trs or '<tr><td colspan="6">No verified audits yet.</td></tr>'}</tbody></table>
 """
     (docs_dir / "contributors").mkdir(parents=True, exist_ok=True)
     (docs_dir / "contributors" / "index.html").write_text(
@@ -4336,26 +4758,28 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         (
             "journals",
             "Journals",
-            f"<h1>Journal rollups</h1><p>Factual audited counts by journal ISSN with Wilson 95% confidence intervals. <a href=\"../data/by_journal.csv\">Download CSV</a>.</p>"
+            f"<h1>Journal rollups</h1><p>Factual audited counts by canonical journal (with print/electronic ISSNs merged) and Wilson 95% confidence intervals. <a href=\"../data/by_journal.csv\">Download CSV</a> &middot; <a href=\"../data/by_journal_by_model.csv\">Stratified by model &amp; stratum CSV</a>.</p>"
+            f'<div class="note">Methodological note: raw finding rates across journals mix different auditing models and sampling strata. Compare Tier 1 counts or use <code>by_journal_by_model.csv</code> for within-model and within-stratum comparisons.</div>'
             + _render_rollup_table(journal_rows, "Journal", "ISSN / key"),
         ),
         (
             "subfields",
             "Subfields",
             f"<h1>Subfield rollups</h1><p>Factual audited counts by OpenAlex subfield with Wilson 95% confidence intervals. <a href=\"../data/by_subfield.csv\">Download CSV</a>.</p>"
+            f'<div class="note">Raw finding rates reflect the share audited by each model and sampling stratum; see the Dominant model column and Tier 1 column alongside overall rate.</div>'
             + _render_rollup_table(subfield_rows, "Subfield", "Key"),
         ),
         (
             "institutions",
             "Institutions",
-            f"<h1>Institution rollups</h1><p>Factual audited counts by ROR-linked institution. <a href=\"../data/by_institution.csv\">Download CSV</a>.</p>"
+            f"<h1>Institution rollups</h1><p>Factual audited counts by canonical ROR-linked institution (deduplicated across ROR IDs and name variants). <a href=\"../data/by_institution.csv\">Download CSV</a>.</p>"
             + _render_rollup_table(institution_rows, "Institution", "ROR / key", audit_filter_param="institution"),
         ),
         (
             "authors",
             "Authors (ORCID)",
             f"<h1>ORCID-disambiguated author rollups</h1>"
-            f'<div class="note">Strictly factual counts keyed by ORCID identifier to avoid name collisions. Public HTML displays authors appearing in at least {min_actor_papers} audited papers (currently {len(author_rows_public)} of {len(author_rows_all)} tracked ORCIDs). Full factual counts are available in <a href="../data/by_author_orcid.csv">by_author_orcid.csv</a>.</div>'
+            f'<div class="note">Strictly factual counts keyed by ORCID identifier to avoid name collisions. Alphabetically truncated 25-author consortium tails (such as multi-hundred-author GBD papers) are excluded from individual author rankings so alphabetical surnames are not artificially inflated. Public HTML displays authors appearing in at least {min_actor_papers} audited papers (currently {len(author_rows_public)} of {len(author_rows_all)} tracked ORCIDs). Full factual counts are available in <a href="../data/by_author_orcid.csv">by_author_orcid.csv</a>.</div>'
             + _render_rollup_table(author_rows_public, "Author name", "ORCID", audit_filter_param="author"),
         ),
         (

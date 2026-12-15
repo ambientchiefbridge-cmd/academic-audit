@@ -242,7 +242,7 @@ def _search_europe_pmc_paginated(
     return collected
 
 
-def _extract_openalex_enrichment(oa: dict[str, Any], max_authors: int = 25) -> dict[str, Any]:
+def _extract_openalex_enrichment(oa: dict[str, Any], max_authors: int = 200) -> dict[str, Any]:
     authors: list[dict[str, Any]] = []
     institutions_seen: dict[str, dict[str, Any]] = {}
     for auth in (oa.get("authorships") or [])[:max_authors]:

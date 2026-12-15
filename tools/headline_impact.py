@@ -37,6 +37,30 @@ HEADLINE_IMPACT_CSS: dict[str, str] = {
     "unclear": "is-unclear",
 }
 
+VALID_SEVERITY_TIERS: tuple[str, ...] = (
+    "tier1_headline_structural",
+    "tier2_table_arithmetic",
+    "tier3_minor_rounding",
+)
+
+SEVERITY_TIER_LABELS: dict[str, str] = {
+    "tier1_headline_structural": "Tier 1: Headline / Structural / Integrity",
+    "tier2_table_arithmetic": "Tier 2: Table / Statistical Arithmetic",
+    "tier3_minor_rounding": "Tier 3: Minor Rounding / NHST Drift",
+}
+
+SEVERITY_TIER_SHORT_LABELS: dict[str, str] = {
+    "tier1_headline_structural": "Tier 1 · Headline/Structural",
+    "tier2_table_arithmetic": "Tier 2 · Table/Arithmetic",
+    "tier3_minor_rounding": "Tier 3 · Minor Rounding",
+}
+
+SEVERITY_TIER_CSS: dict[str, str] = {
+    "tier1_headline_structural": "is-tier1",
+    "tier2_table_arithmetic": "is-tier2",
+    "tier3_minor_rounding": "is-tier3",
+}
+
 FABRICATION_OR_TAMPER_CODES: frozenset[str] = frozenset(
     {
         "SEEDED_RNG_DATA_GENERATION",
@@ -75,6 +99,23 @@ NON_HEADLINE_ONLY_CODES: frozenset[str] = frozenset(
         "UNDISCLOSED_CASE_COUNSEL_COI",
         "EDITORIAL_TIMELINE_OR_CARTEL_ANOMALY",
         "LLM_GENERATION_RESIDUE_ARTIFACT",
+        "UNDISCLOSED_RETRACTED_CITATION_DEPENDENCY",
+    }
+)
+
+TIER1_STRUCTURAL_CODES: frozenset[str] = DIRECT_HEADLINE_CODES | frozenset(
+    {
+        "UNDISCLOSED_FUNDING_OR_COI",
+        "UNDISCLOSED_CASE_COUNSEL_COI",
+        "GRANT_OR_ETHICS_RECORD_CONTRADICTION",
+        "PHANTOM_OR_MISMATCHED_CITATION",
+        "NUCLEOTIDE_REAGENT_MISMATCH",
+        "MISIDENTIFIED_CELL_LINE_OR_ACCESSION",
+        "CORRELATION_MATRIX_OR_OLS_IMPOSSIBILITY",
+        "BOUNDED_DISTRIBUTION_INFEASIBLE",
+        "EVIDENTIAL_FRAGILITY_ANOMALY",
+        "FOOTNOTE_STRING_LAUNDERING",
+        "LEGAL_AUTHORITY_MISQUOTATION",
         "UNDISCLOSED_RETRACTED_CITATION_DEPENDENCY",
     }
 )
@@ -214,3 +255,133 @@ def resolve_headline_impact(
     if has_clean_sibling and _SECONDARY_TABLE_RE.search(plain_summary):
         return _make_result("does_not_affect_headline", "", "inferred")
     return _make_result("unclear", "", "inferred")
+
+
+def validate_severity_tier(value: Any, *, overall_verdict: str = "") -> list[str]:
+    """Validate optional severity_tier field on proof.json and manifest.json."""
+    errors: list[str] = []
+    if value is not None and value != "":
+        if not isinstance(value, str) or value not in VALID_SEVERITY_TIERS:
+            errors.append(
+                f"severity_tier must be one of {list(VALID_SEVERITY_TIERS)}, got {value!r}"
+            )
+        elif str(overall_verdict or "").strip().upper() == "REPRODUCED_CLEAN":
+            errors.append("severity_tier cannot be set when overall_verdict is 'REPRODUCED_CLEAN'")
+    return errors
+
+
+def _make_tier_result(tier: str, source: str) -> dict[str, str]:
+    if not tier:
+        return {"tier": "", "label": "", "short_label": "", "css_class": "", "source": "none"}
+    return {
+        "tier": tier,
+        "label": SEVERITY_TIER_LABELS[tier],
+        "short_label": SEVERITY_TIER_SHORT_LABELS[tier],
+        "css_class": SEVERITY_TIER_CSS[tier],
+        "source": source,
+    }
+
+
+def _is_minor_rounding_only_contingency(checks: list[dict[str, Any]], plain_summary: str) -> bool:
+    """Return True only when confirmed contingency defects are pure <=1.5 pp rounding slips."""
+    finding_checks = [
+        c for c in checks
+        if str(c.get("claimed_verdict") or "").strip() not in ("", "REPRODUCED_CLEAN")
+    ]
+    if not finding_checks:
+        return False
+
+    saw_pct_mismatch = False
+    for c in finding_checks:
+        p = c.get("params") or {}
+        if not isinstance(p, dict):
+            return False
+        table = p.get("table")
+        row_tots = p.get("reported_row_totals")
+        col_tots = p.get("reported_col_totals")
+        subj_n = p.get("stated_subject_n")
+        if isinstance(table, list) and table:
+            try:
+                r_sums = [sum(float(x) for x in r) for r in table if isinstance(r, list)]
+                if isinstance(row_tots, list) and len(row_tots) == len(r_sums):
+                    if any(abs(rs - float(rt)) > 1e-6 for rs, rt in zip(r_sums, row_tots)):
+                        return False
+                if isinstance(col_tots, list) and col_tots:
+                    ncols = max((len(r) for r in table if isinstance(r, list)), default=0)
+                    if len(col_tots) == ncols:
+                        c_sums = [sum(float(r[j]) for r in table if isinstance(r, list) and j < len(r)) for j in range(ncols)]
+                        if any(abs(cs - float(ct)) > 1e-6 for cs, ct in zip(c_sums, col_tots)):
+                            return False
+                if isinstance(subj_n, (int, float)) and abs(sum(r_sums) - float(subj_n)) > 1e-6:
+                    return False
+            except (TypeError, ValueError):
+                return False
+
+        rps = p.get("reported_percentages")
+        if isinstance(rps, list) and rps:
+            for item in rps:
+                if not isinstance(item, dict):
+                    continue
+                cnt = item.get("count")
+                den = item.get("denominator")
+                rep = item.get("reported_pct")
+                dec = int(item.get("decimals") or 0)
+                if not isinstance(cnt, (int, float)) or not isinstance(den, (int, float)) or den <= 0 or not isinstance(rep, (int, float)):
+                    continue
+                exact = 100.0 * float(cnt) / float(den)
+                gap = abs(exact - float(rep))
+                tol = 0.5 * (10.0 ** (-dec)) + 1e-6
+                if gap > tol:
+                    if float(cnt) == 0.0 and float(rep) > 0.0:
+                        return False
+                    if gap > 1.55:
+                        return False
+                    saw_pct_mismatch = True
+
+    if saw_pct_mismatch:
+        return True
+
+    low = plain_summary.lower()
+    if re.search(r"round|1 percentage point|1-percentage-point|1 pp|0\.\d+\s*pp|off by 1%", low) and not re.search(
+        r"\b(?:sum|margin|denominator|exceed|unaccounted|missing|swap|inverted|0 \(|0%\)|contradict)\b",
+        low,
+    ):
+        return True
+    return False
+
+
+def resolve_severity_tier(
+    proof: dict[str, Any],
+    manifest: dict[str, Any] | None = None,
+    *,
+    superseded: bool = False,
+    impact_info: dict[str, str] | None = None,
+) -> dict[str, str]:
+    """Classify confirmed discrepancies into Tier 1 (headline/structural), Tier 2 (table/arithmetic), or Tier 3 (minor rounding)."""
+    verdict = str(proof.get("overall_verdict") or "").strip().upper()
+    if superseded or verdict != "FINDING_CONFIRMED":
+        return _make_tier_result("", "none")
+
+    mf = manifest or {}
+    for container in (proof, mf):
+        raw_tier = container.get("severity_tier")
+        if isinstance(raw_tier, str) and raw_tier.strip() in VALID_SEVERITY_TIERS:
+            return _make_tier_result(raw_tier.strip(), "explicit")
+
+    imp = impact_info if isinstance(impact_info, dict) else resolve_headline_impact(proof, mf, superseded=superseded)
+    checks = [c for c in (proof.get("checks") or []) if isinstance(c, dict)]
+    finding_codes = {
+        str(c.get("claimed_verdict") or "").strip()
+        for c in checks
+        if str(c.get("claimed_verdict") or "").strip() not in ("", "REPRODUCED_CLEAN")
+    }
+    plain_summary = resolve_plain_summary(proof, mf)
+
+    if imp.get("status") == "affects_headline" or bool(finding_codes & TIER1_STRUCTURAL_CODES):
+        return _make_tier_result("tier1_headline_structural", "inferred")
+    if finding_codes == {"MINOR_NHST_DRIFT"} or (
+        finding_codes == {"CONTINGENCY_MARGIN_IMPOSSIBILITY"}
+        and _is_minor_rounding_only_contingency(checks, plain_summary)
+    ):
+        return _make_tier_result("tier3_minor_rounding", "inferred")
+    return _make_tier_result("tier2_table_arithmetic", "inferred")

@@ -18,7 +18,7 @@ if str(TOOLS_DIR) not in sys.path:
 
 from plain_summary import resolve_plain_summary  # noqa: E402
 from scope_metadata import infer_examination_scope  # noqa: E402
-from headline_impact import resolve_headline_impact  # noqa: E402
+from headline_impact import resolve_headline_impact, resolve_severity_tier  # noqa: E402
 
 PAGES_BASE_URL = "https://academicaudit.site"
 REPO_URL = "https://github.com/ambientchiefbridge-cmd/academic-audit"
@@ -1089,6 +1089,15 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
         summary_heading = "What this finding means"
 
     impact_info = resolve_headline_impact(proof, manifest, superseded=superseded)
+    tier_info = resolve_severity_tier(proof, manifest, superseded=superseded, impact_info=impact_info)
+    severity_badge_html = ""
+    if not is_clean and tier_info["tier"]:
+        severity_badge_html = (
+            f' <span class="severity-tier-badge {html.escape(tier_info["css_class"])}" '
+            f'data-severity-tier="{html.escape(tier_info["tier"])}" '
+            f'title="{html.escape(tier_info["label"], quote=True)}">'
+            f'{html.escape(tier_info["short_label"])}</span>'
+        )
     headline_impact_subhead_html = ""
     if not is_clean and impact_info["status"]:
         impact_note_html = (
@@ -1317,6 +1326,10 @@ main {{ max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 4
 .badge-clean {{ color: var(--forest); background: #f0f8f3; }}
 .verdict-head {{ margin-bottom: 10px; }}
 .verdict-head .badge {{ margin-bottom: 0; }}
+.severity-tier-badge {{ display: inline-block; font: 700 11px/1.2 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 8px; border: 1px solid currentColor; margin-left: 6px; vertical-align: middle; }}
+.severity-tier-badge.is-tier1 {{ color: var(--crimson); background: #fdf3f2; }}
+.severity-tier-badge.is-tier2 {{ color: #8a5200; background: #fff8eb; }}
+.severity-tier-badge.is-tier3 {{ color: var(--muted); background: var(--paper-tint); }}
 .verdict-subhead {{ margin: 6px 0 0; font: 700 13px/1.35 var(--mono); letter-spacing: 0.02em; }}
 .verdict-subhead.is-affects {{ color: var(--crimson); }}
 .verdict-subhead.is-contained {{ color: var(--muted); }}
@@ -1428,7 +1441,7 @@ footer {{ max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 2
 <main>
 <header class="audit-head">
   <div class="verdict-head">
-    <span class="badge {badge_class}">{html.escape(verdict_eyebrow)}</span>
+    <span class="badge {badge_class}">{html.escape(verdict_eyebrow)}</span>{severity_badge_html}
     {headline_impact_subhead_html}
   </div>
   <h1>{html.escape(title)}</h1>

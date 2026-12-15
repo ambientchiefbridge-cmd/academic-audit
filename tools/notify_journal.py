@@ -21,8 +21,11 @@ TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
+from headline_impact import resolve_headline_impact  # noqa: E402
 from plain_summary import resolve_plain_summary  # noqa: E402
 from safety_and_redact import FORBIDDEN_INTENT_PATTERNS  # noqa: E402
+
+_WORKS_CACHE: dict[Path, dict[str, dict[str, Any]]] = {}
 
 PAGES_BASE_URL = "https://academicaudit.site"
 REPO_URL = "https://github.com/ambientchiefbridge-cmd/academic-audit"
@@ -111,17 +114,21 @@ def _clean_doi(raw: str) -> str:
 
 
 def _load_catalog_work(root: Path, wid: str) -> dict[str, Any]:
-    works_path = root / "catalog" / "works.json"
-    if not works_path.is_file():
-        return {}
-    try:
-        data = _read_json(works_path)
-    except (OSError, json.JSONDecodeError):
-        return {}
-    for entry in data.get("works") or []:
-        if isinstance(entry, dict) and str(entry.get("id") or "") == wid:
-            return entry
-    return {}
+    resolved_root = root.resolve()
+    cached = _WORKS_CACHE.get(resolved_root)
+    if cached is None:
+        works_path = root / "catalog" / "works.json"
+        cached = {}
+        if works_path.is_file():
+            try:
+                data = _read_json(works_path)
+                for entry in data.get("works") or []:
+                    if isinstance(entry, dict) and entry.get("id"):
+                        cached[str(entry["id"])] = entry
+            except (OSError, json.JSONDecodeError):
+                cached = {}
+        _WORKS_CACHE[resolved_root] = cached
+    return cached.get(wid) or {}
 
 
 def _merge_work_meta(proof_meta: dict[str, Any], catalog_work: dict[str, Any]) -> dict[str, Any]:
@@ -181,6 +188,7 @@ def check_qualification(
     wid: str,
     *,
     allow_backfill: bool = False,
+    require_affects_headline: bool = False,
 ) -> tuple[bool, str, dict[str, Any]]:
     bundle_dir = root / "audits" / wid
     proof_path = bundle_dir / "proof.json"
@@ -225,6 +233,11 @@ def check_qualification(
 
     if work_meta.get("is_retracted") is True or catalog_work.get("is_retracted") is True:
         return False, "already_retracted", ctx
+
+    if require_affects_headline:
+        impact_info = resolve_headline_impact(proof, manifest)
+        if impact_info.get("status") != "affects_headline":
+            return False, f"impact_{impact_info.get('status') or 'unspecified'}", ctx
 
     if not allow_backfill:
         cutoff_dt = parse_iso_utc(str(contacts_cfg.get("forward_cutoff_utc") or ""))
@@ -993,6 +1006,76 @@ def flush_queued(
     return results
 
 
+def queue_headline_findings(
+    root: Path,
+    *,
+    limit: int = 0,
+    provider: str = "auto",
+    dry_run: bool = False,
+) -> dict[str, Any]:
+    """Queue or dispatch notices for all un-logged FINDING_CONFIRMED audits classified affects_headline."""
+    log_data = load_notifications_log(root)
+    logged_wids = {
+        str(ev.get("work_id") or "").strip()
+        for ev in (log_data.get("events") or [])
+        if isinstance(ev, dict) and ev.get("work_id")
+    }
+    audits_dir = root / "audits"
+    counts: dict[str, int] = {
+        "evaluated_affects_headline": 0,
+        "already_logged": 0,
+        "sent": 0,
+        "queued_unconfigured": 0,
+        "deferred_rate_limit": 0,
+        "manual_form_only": 0,
+        "unmapped_journal": 0,
+        "skipped_not_qualifying": 0,
+        "delivery_error": 0,
+    }
+    results: list[dict[str, Any]] = []
+    processed = 0
+    if not audits_dir.is_dir():
+        return {"counts": counts, "results": results}
+
+    for bdir in sorted(audits_dir.iterdir()):
+        if not bdir.is_dir():
+            continue
+        ppath = bdir / "proof.json"
+        mpath = bdir / "manifest.json"
+        if not (ppath.is_file() and mpath.is_file()):
+            continue
+        try:
+            proof = _read_json(ppath)
+            manifest = _read_json(mpath)
+        except (OSError, json.JSONDecodeError):
+            continue
+        if str(proof.get("overall_verdict") or "").strip() != "FINDING_CONFIRMED":
+            continue
+        if _has_superseding_rebuttal(bdir):
+            continue
+        impact_info = resolve_headline_impact(proof, manifest)
+        if impact_info.get("status") != "affects_headline":
+            continue
+
+        counts["evaluated_affects_headline"] += 1
+        wid = bdir.name
+        if wid in logged_wids:
+            counts["already_logged"] += 1
+            continue
+        if limit > 0 and processed >= limit:
+            break
+
+        processed += 1
+        res = notify_work(root, wid, provider=provider, dry_run=dry_run, allow_backfill=True)
+        st = str(res.get("status") or "skipped_not_qualifying")
+        counts[st] = counts.get(st, 0) + 1
+        results.append(res)
+        if not dry_run and res.get("log_written"):
+            logged_wids.add(wid)
+
+    return {"counts": counts, "results": results}
+
+
 def _preview_work(root: Path, wid: str, allow_backfill: bool) -> dict[str, Any]:
     bundle_dir = root / "audits" / wid
     proof_path = bundle_dir / "proof.json"
@@ -1070,6 +1153,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_flush.add_argument("--limit", type=int, default=10, help="Maximum queued notices to process.")
     p_flush.add_argument("--provider", default="auto", choices=["auto", "cloudflare", "resend", "smtp"])
     p_flush.add_argument("--dry-run", action="store_true", help="Preview queued retries without sending.")
+
+    p_qhl = sub.add_parser(
+        "queue-headline",
+        help="Queue or send notices for all un-logged FINDING_CONFIRMED audits classified affects_headline.",
+    )
+    p_qhl.add_argument("--limit", type=int, default=0, help="Maximum un-logged affects_headline audits to process (0 = all).")
+    p_qhl.add_argument("--provider", default="auto", choices=["auto", "cloudflare", "resend", "smtp"])
+    p_qhl.add_argument("--dry-run", action="store_true", help="Preview without dispatching or mutating log.")
     return parser
 
 
@@ -1113,6 +1204,16 @@ def main(argv: list[str] | None = None, *, root: Path | None = None) -> int:
             dry_run=bool(args.dry_run),
         )
         print(json.dumps(results, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "queue-headline":
+        summary = queue_headline_findings(
+            repo_root,
+            limit=int(args.limit),
+            provider=args.provider,
+            dry_run=bool(args.dry_run),
+        )
+        print(json.dumps(summary["counts"], ensure_ascii=False, indent=2))
         return 0
 
     return 1
