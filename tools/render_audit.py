@@ -1114,7 +1114,9 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
         )
         ps_date = f' (earliest notice {html.escape(ps_info["earliest_date"])})' if ps_info["earliest_date"] else ""
         ps_links = " &middot; ".join(
-            f'<a href="{html.escape(src, quote=True)}" target="_blank" rel="noopener noreferrer">Notice source {idx + 1}</a>'
+            f'<a href="{html.escape(src, quote=True)}" target="_blank" rel="noopener noreferrer">'
+            f'{"PubPeer thread" if str(src).startswith("https://pubpeer.com/") else f"Notice source {idx + 1}"}'
+            f"</a>"
             for idx, src in enumerate(ps_info["sources"])
             if str(src).startswith("https://")
         )

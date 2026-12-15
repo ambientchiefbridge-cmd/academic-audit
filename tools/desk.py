@@ -95,10 +95,13 @@ from headline_impact import VALID_HEADLINE_IMPACTS, VALID_SEVERITY_TIERS, resolv
 from prior_scrutiny import (  # noqa: E402
     VALID_PRIOR_SCRUTINY_KINDS,
     VALID_PRIOR_SCRUTINY_STATUSES,
+    _clean_doi,
     extract_jats_prior_notices,
     fetch_crossref_updated_by,
+    fetch_pubpeer_feedback,
     load_prior_scrutiny_registry,
     parse_crossref_updated_by,
+    parse_pubpeer_feedback,
     resolve_prior_scrutiny,
 )
 from sync_requests import sync_requests  # noqa: E402
@@ -2711,6 +2714,24 @@ def cmd_precheck(args: argparse.Namespace) -> int:
                     prior_scrutiny_leads["earliest_date"] = cr_prior["earliest_date"]
                 if cr_prior["summary"]:
                     prior_scrutiny_leads["summary"] = cr_prior["summary"]
+            pp_map, _ = fetch_pubpeer_feedback([target_doi], timeout=6, max_retries=0)
+            pp_prior = parse_pubpeer_feedback(pp_map.get(_clean_doi(target_doi)))
+            if pp_prior["kinds"]:
+                for k in pp_prior["kinds"]:
+                    if k not in prior_scrutiny_leads["kinds"]:
+                        prior_scrutiny_leads["kinds"].append(k)
+                for s in pp_prior["sources"]:
+                    if s not in prior_scrutiny_leads["sources"]:
+                        prior_scrutiny_leads["sources"].append(s)
+                pp_dt = pp_prior.get("earliest_date") or ""
+                cur_dt = prior_scrutiny_leads.get("earliest_date") or ""
+                if pp_dt and (not cur_dt or pp_dt < cur_dt):
+                    prior_scrutiny_leads["earliest_date"] = pp_dt
+                pp_sum = pp_prior.get("summary") or ""
+                cur_sum = prior_scrutiny_leads.get("summary") or ""
+                if pp_sum and pp_sum not in cur_sum:
+                    joined = f"{cur_sum}; {pp_sum}" if cur_sum else pp_sum
+                    prior_scrutiny_leads["summary"] = joined[:280]
     if bool(target_work.get("is_retracted")) and "retraction" not in prior_scrutiny_leads["kinds"]:
         prior_scrutiny_leads["kinds"].append("retraction")
     if str(target_work.get("stratum") or "") == "nominated" and "nominated_under_suspicion" not in prior_scrutiny_leads["kinds"]:
@@ -2721,8 +2742,6 @@ def cmd_precheck(args: argparse.Namespace) -> int:
             f"earliest={prior_scrutiny_leads.get('earliest_date', '')} summary={prior_scrutiny_leads.get('summary', '')}"
         )
     if not os.environ.get("ACADEMIC_AUDIT_OFFLINE"):
-        if ref_dois:
-            citation_integrity_leads = screen_reference_retractions(ref_dois, jats_xml_bytes=raw, timeout=8)
         if target_doi or target_pmid or ref_dois:
             external_registry_checks = query_external_check_registries(
                 target_doi=target_doi,

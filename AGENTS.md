@@ -93,7 +93,7 @@ Run `python tools/desk.py schema <check_type>` for full `params`, `modes`, examp
 ## Hard Guardrails
 
 - Always re-run `python tools/desk.py seal <work-id> --model <your-model>` after ANY edit to `report.md`, `proof.json`, `source_snapshot.json`, `repro.py`, or `diagrams/*.svg`. Editing after sealing invalidates `timestamp.tsr` and `manifest.json` SHA-256 hashes.
-- Note any pre-audit retraction, Expression of Concern, published correction, or public scrutiny in `proof.json` (`prior_scrutiny` object) when flagged by `desk.py precheck` (`PRIOR_SCRUTINY_NOTICE`).
+- Note any pre-audit retraction, Expression of Concern, published correction, or PubPeer/public scrutiny surfaced by Crossref, PubPeer, or JATS XML in `proof.json` (`prior_scrutiny` object) when flagged by `desk.py precheck` (`PRIOR_SCRUTINY_NOTICE`).
 - Never manually edit `CATALOG.md`, `docs/index.html`, or other existing `audits/*` directories in an audit PR. CI regenerates site rollups after merge, and PRs touching unrelated files fail CI.
 - Never commit anything under `.desk/` or raw publisher PDFs.
 - Use `python tools/desk.py seal <work-id> --skip-timestamp` only during offline unit testing; public PRs require a valid RFC 3161 `timestamp.tsr`.

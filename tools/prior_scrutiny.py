@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
+import time
 from typing import Any
 import urllib.error
 import urllib.parse
@@ -49,9 +50,11 @@ PRIOR_SCRUTINY_KIND_LABELS: dict[str, str] = {
     "expression_of_concern": "Expression of Concern",
     "published_correction": "Published correction / erratum",
     "retraction_watch_notice": "Retraction Watch record",
-    "pubpeer_or_public_critique": "Public post-publication critique",
+    "pubpeer_or_public_critique": "PubPeer / public post-publication critique",
     "nominated_under_suspicion": "Externally nominated for audit",
 }
+
+PUBPEER_V3_URL = "https://pubpeer.com/v3/publications?devkey=AcademicAudit"
 
 _DATE_YMD_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _PLACEHOLDER_RE = re.compile(
@@ -306,6 +309,162 @@ def fetch_crossref_updated_by(doi: str, *, timeout: int = 10) -> list[dict[str, 
         return upd if isinstance(upd, list) else []
     except (OSError, urllib.error.URLError, json.JSONDecodeError, ValueError):
         return []
+
+
+def fetch_pubpeer_feedback(
+    dois: list[str],
+    *,
+    timeout: int = 25,
+    max_retries: int = 3,
+) -> tuple[dict[str, dict[str, Any]], bool]:
+    """Query PubPeer v3 publications endpoint for a list of DOIs returning ({clean_doi: feedback}, ok)."""
+    cleaned: list[str] = []
+    seen: set[str] = set()
+    for d in dois:
+        cd = _clean_doi(d)
+        if cd.startswith("10.") and "/" in cd and cd not in seen:
+            seen.add(cd)
+            cleaned.append(cd)
+    if not cleaned:
+        return {}, True
+
+    body_bytes = json.dumps({"dois": cleaned}).encode("utf-8")
+    total_attempts = max(1, int(max_retries) + 1)
+    for attempt in range(total_attempts):
+        req = urllib.request.Request(
+            PUBPEER_V3_URL,
+            data=body_bytes,
+            headers={
+                "Content-Type": "application/json",
+                "User-Agent": "academic-audit/1.0 (mailto:notices@academicaudit.site)",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+            out: dict[str, dict[str, Any]] = {}
+            for fb in payload.get("feedbacks") or []:
+                if not isinstance(fb, dict):
+                    continue
+                cd = _clean_doi(fb.get("id"))
+                if cd:
+                    out[cd] = fb
+            return out, True
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429 and attempt < total_attempts - 1:
+                ra_raw = exc.headers.get("Retry-After") if exc.headers else None
+                try:
+                    ra_val = float(ra_raw) if ra_raw is not None else float(5 * (attempt + 1))
+                except (TypeError, ValueError):
+                    ra_val = float(5 * (attempt + 1))
+                time.sleep(min(65.0, max(2.0, ra_val + 1.0)))
+                continue
+            return {}, False
+        except (OSError, urllib.error.URLError, json.JSONDecodeError, ValueError):
+            return {}, False
+    return {}, False
+
+
+def parse_pubpeer_feedback(feedback: Any, *, audit_published_date: str = "") -> dict[str, Any]:
+    """Extract date-gated PubPeer comment threads and publisher update flags from one feedback dict."""
+    if not isinstance(feedback, dict):
+        return {"kinds": [], "earliest_date": "", "sources": [], "summary": "", "comment_count": 0}
+
+    raw_cut = str(audit_published_date or "").strip()[:10]
+    cutoff_ymd = raw_cut if _DATE_YMD_RE.fullmatch(raw_cut) else ""
+
+    kinds: list[str] = []
+    dates: list[str] = []
+    sources: list[str] = []
+    update_labels: list[str] = []
+
+    try:
+        total_comments = int(feedback.get("total_comments") or 0)
+    except (TypeError, ValueError):
+        total_comments = 0
+    last_ymd = str(feedback.get("last_commented_at") or "").strip()[:10]
+    if not _DATE_YMD_RE.fullmatch(last_ymd):
+        last_ymd = ""
+
+    pp_url = str(feedback.get("url") or "").strip()
+    comment_note = ""
+    if total_comments > 0 and (not cutoff_ymd or not last_ymd or last_ymd <= cutoff_ymd):
+        kinds.append("pubpeer_or_public_critique")
+        if last_ymd:
+            dates.append(last_ymd)
+        if pp_url.startswith("https://pubpeer.com/") and pp_url not in sources:
+            sources.append(pp_url)
+        suffix = "s" if total_comments != 1 else ""
+        date_part = f", last {last_ymd}" if last_ymd else ""
+        comment_note = f"PubPeer thread ({total_comments} comment{suffix}{date_part})"
+
+    for upd in feedback.get("updates") or []:
+        if not isinstance(upd, dict):
+            continue
+        raw_type = str(upd.get("type") or "").strip().lower().replace("-", "_").replace(" ", "_")
+        if raw_type in ("retracted", "retraction", "withdrawal", "withdrawn"):
+            mapped = "retraction"
+        elif raw_type in ("expression_of_concern", "concern"):
+            mapped = "expression_of_concern"
+        elif raw_type in ("corrected", "correction", "erratum", "corrigendum"):
+            mapped = "published_correction"
+        else:
+            continue
+
+        content = upd.get("content") if isinstance(upd.get("content"), dict) else {}
+        ts = content.get("timestamp")
+        upd_ymd = ""
+        if isinstance(ts, (int, float)) and not isinstance(ts, bool) and ts > 0:
+            secs = float(ts) / 1000.0 if ts > 1e11 else float(ts)
+            try:
+                upd_ymd = datetime.fromtimestamp(secs, tz=timezone.utc).strftime("%Y-%m-%d")
+            except (OverflowError, OSError, ValueError):
+                upd_ymd = ""
+
+        if cutoff_ymd and upd_ymd and upd_ymd > cutoff_ymd:
+            continue
+
+        if mapped not in kinds:
+            kinds.append(mapped)
+        if upd_ymd:
+            dates.append(upd_ymd)
+
+        ident = content.get("identifier") if isinstance(content.get("identifier"), dict) else {}
+        if ident.get("doi"):
+            cdoi = _clean_doi(ident.get("doi"))
+            if cdoi.startswith("10.") and "/" in cdoi:
+                dlink = f"https://doi.org/{cdoi}"
+                if dlink not in sources:
+                    sources.append(dlink)
+        elif ident.get("pubmed"):
+            pmid = str(ident.get("pubmed") or "").strip()
+            if pmid.isdigit():
+                plink = f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/"
+                if plink not in sources:
+                    sources.append(plink)
+
+        lbl = str(content.get("type") or raw_type.replace("_", " ").title()).strip()
+        tag = f"{lbl} ({upd_ymd})" if upd_ymd else lbl
+        if tag not in update_labels:
+            update_labels.append(tag)
+
+    if kinds and pp_url.startswith("https://pubpeer.com/") and pp_url not in sources:
+        sources.append(pp_url)
+
+    summary = comment_note
+    if not summary and update_labels:
+        summary = "PubPeer update notices prior to audit: " + "; ".join(update_labels[:4])
+    if len(summary) > 280:
+        summary = summary[:277].rstrip() + "..."
+
+    return {
+        "kinds": kinds,
+        "earliest_date": min(dates) if dates else "",
+        "sources": sources,
+        "summary": summary,
+        "comment_count": total_comments if "pubpeer_or_public_critique" in kinds else 0,
+    }
 
 
 def _status_from_kinds(kinds: list[str]) -> str:

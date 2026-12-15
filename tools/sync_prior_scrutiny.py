@@ -22,7 +22,9 @@ from prior_scrutiny import (  # noqa: E402
     _clean_doi,
     extract_jats_prior_notices,
     fetch_crossref_updated_by,
+    fetch_pubpeer_feedback,
     parse_crossref_updated_by,
+    parse_pubpeer_feedback,
     resolve_prior_scrutiny,
 )
 
@@ -76,6 +78,7 @@ def sync_prior_scrutiny_registry(
     *,
     offline: bool = False,
     batch_size: int = 30,
+    pubpeer_batch_size: int = 200,
 ) -> dict[str, Any]:
     reg_path = root / "catalog" / "prior_scrutiny.json"
     existing_entries: dict[str, Any] = {}
@@ -163,9 +166,27 @@ def sync_prior_scrutiny_registry(
                     batches_err += 1
             time.sleep(0.12)
 
+    pubpeer_by_doi: dict[str, dict[str, Any]] = {}
+    pubpeer_batches_ok = 0
+    pubpeer_batches_err = 0
+    if not offline and unique_dois:
+        pbsz = max(1, min(250, int(pubpeer_batch_size)))
+        starts = list(range(0, len(unique_dois), pbsz))
+        for idx, start in enumerate(starts):
+            batch = unique_dois[start : start + pbsz]
+            res, ok = fetch_pubpeer_feedback(batch, timeout=25, max_retries=3)
+            if ok:
+                pubpeer_batches_ok += 1
+                pubpeer_by_doi.update(res)
+            else:
+                pubpeer_batches_err += 1
+            if idx < len(starts) - 1:
+                time.sleep(1.5)
+
     entries_out: dict[str, dict[str, Any]] = {}
     status_counts: Counter[str] = Counter()
     kind_counts: Counter[str] = Counter()
+    pubpeer_hits = 0
 
     for rec in records:
         wid = rec["work_id"]
@@ -183,8 +204,9 @@ def sync_prior_scrutiny_registry(
         dates: list[str] = []
         summaries: list[str] = []
 
-        # Preserve prior curated registry entries (or explicit CURATED_PUBLIC_SCRUTINY)
-        for seed in (existing_entries.get(wid), CURATED_PUBLIC_SCRUTINY.get(wid)):
+        # Preserve prior curated registry entries only offline; always merge CURATED_PUBLIC_SCRUTINY
+        seeds = [existing_entries.get(wid), CURATED_PUBLIC_SCRUTINY.get(wid)] if offline else [CURATED_PUBLIC_SCRUTINY.get(wid)]
+        for seed in seeds:
             if not isinstance(seed, dict):
                 continue
             for k in seed.get("kinds") or []:
@@ -211,8 +233,24 @@ def sync_prior_scrutiny_registry(
                     merged_sources.append(s)
             if cr["earliest_date"]:
                 dates.append(cr["earliest_date"])
-            if cr["summary"]:
+            if cr["summary"] and cr["summary"] not in summaries:
                 summaries.append(cr["summary"])
+
+        # PubPeer v3 publication comments & update signals
+        if doi and doi in pubpeer_by_doi:
+            pp = parse_pubpeer_feedback(pubpeer_by_doi[doi], audit_published_date=pub_date)
+            if pp["kinds"]:
+                pubpeer_hits += 1
+            for k in pp["kinds"]:
+                if k not in merged_kinds:
+                    merged_kinds.append(k)
+            for s in pp["sources"]:
+                if s not in merged_sources:
+                    merged_sources.append(s)
+            if pp["earliest_date"]:
+                dates.append(pp["earliest_date"])
+            if pp["summary"] and pp["summary"] not in summaries:
+                summaries.append(pp["summary"])
 
         # Cached JATS XML <related-article> check (worktree or main repo cache)
         for cbase in (root / ".desk" / "cache" / wid, EXTRA_XML_CACHE_ROOT / wid):
@@ -236,11 +274,14 @@ def sync_prior_scrutiny_registry(
                 summaries.append(jats["summary"])
             break
 
+        summary_joined = summaries[0] if (wid in CURATED_PUBLIC_SCRUTINY and summaries) else "; ".join(summaries[:2])
+        if len(summary_joined) > 280:
+            summary_joined = summary_joined[:277].rstrip() + "..."
         candidate_entry = {
             "doi": doi,
             "kinds": merged_kinds,
             "earliest_date": min(dates) if dates else "",
-            "summary": summaries[0] if summaries else "",
+            "summary": summary_joined,
             "sources": merged_sources,
         }
         resolved = resolve_prior_scrutiny(
@@ -280,6 +321,9 @@ def sync_prior_scrutiny_registry(
         "unique_dois_queried": len(unique_dois) if not offline else 0,
         "crossref_batches_ok": batches_ok,
         "crossref_batches_err": batches_err,
+        "pubpeer_batches_ok": pubpeer_batches_ok,
+        "pubpeer_batches_err": pubpeer_batches_err,
+        "pubpeer_hits": pubpeer_hits,
         "flagged_total": len(entries_out),
         "by_status": dict(status_counts),
         "by_kind": dict(kind_counts),
@@ -291,8 +335,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent))
     parser.add_argument("--offline", action="store_true", help="Skip live Crossref updated-by queries.")
     parser.add_argument("--batch-size", type=int, default=30)
+    parser.add_argument("--pubpeer-batch-size", type=int, default=200)
     args = parser.parse_args(argv)
-    stats = sync_prior_scrutiny_registry(Path(args.root), offline=bool(args.offline), batch_size=int(args.batch_size))
+    stats = sync_prior_scrutiny_registry(
+        Path(args.root),
+        offline=bool(args.offline),
+        batch_size=int(args.batch_size),
+        pubpeer_batch_size=int(args.pubpeer_batch_size),
+    )
     print(json.dumps(stats, indent=2))
     return 0
 

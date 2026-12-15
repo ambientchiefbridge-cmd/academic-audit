@@ -3,18 +3,24 @@
 from __future__ import annotations
 
 import csv
+import email.message
+import io
 import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest import mock
+import urllib.error
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 from prior_scrutiny import (  # noqa: E402
     extract_jats_prior_notices,
+    fetch_pubpeer_feedback,
     parse_crossref_updated_by,
+    parse_pubpeer_feedback,
     resolve_prior_scrutiny,
     validate_prior_scrutiny,
 )
@@ -84,6 +90,104 @@ class TestPriorScrutiny(unittest.TestCase):
         res_early = parse_crossref_updated_by(updated_by, audit_published_date="2020-01-01")
         self.assertEqual(res_early["kinds"], [])
         self.assertEqual(res_early["sources"], [])
+
+    def test_parse_pubpeer_feedback_comments_and_updates_date_gating(self) -> None:
+        # 1. Pre-audit comments + epoch-ms & epoch-s updates
+        fb = {
+            "id": "10.1038/example",
+            "total_comments": 3,
+            "last_commented_at": "2024-05-10 00:00:00",
+            "url": "https://pubpeer.com/publications/ABCD1234",
+            "updates": [
+                {
+                    "type": "CORRECTED",
+                    "content": {
+                        "timestamp": 1704067200000,  # 2024-01-01 in ms
+                        "identifier": {"doi": "10.1038/corr-pre"},
+                        "type": "Corrected",
+                    },
+                },
+                {
+                    "type": "EXPRESSION OF CONCERN",
+                    "content": {
+                        "timestamp": 1706745600,  # 2024-02-01 in s
+                        "identifier": {"pubmed": "39999999"},
+                        "type": "Expression of Concern",
+                    },
+                },
+                {
+                    "type": "RETRACTED",
+                    "content": {
+                        "timestamp": 1797724800000,  # 2026-12-20 in ms (post-audit)
+                        "identifier": {"doi": "10.1038/ret-post"},
+                        "type": "Retracted",
+                    },
+                },
+            ],
+        }
+        pre = parse_pubpeer_feedback(fb, audit_published_date="2026-12-10")
+        self.assertEqual(pre["comment_count"], 3)
+        self.assertIn("pubpeer_or_public_critique", pre["kinds"])
+        self.assertIn("published_correction", pre["kinds"])
+        self.assertIn("expression_of_concern", pre["kinds"])
+        self.assertNotIn("retraction", pre["kinds"])
+        self.assertEqual(pre["earliest_date"], "2024-01-01")
+        self.assertIn("https://pubpeer.com/publications/ABCD1234", pre["sources"])
+        self.assertIn("https://doi.org/10.1038/corr-pre", pre["sources"])
+        self.assertIn("https://pubmed.ncbi.nlm.nih.gov/39999999/", pre["sources"])
+        self.assertNotIn("https://doi.org/10.1038/ret-post", pre["sources"])
+
+        # 2. Post-audit comment cutoff excludes thread, preserves older ERRATUM if present
+        fb_post = {
+            "id": "10.1038/example2",
+            "total_comments": 2,
+            "last_commented_at": "2026-12-20 00:00:00",
+            "url": "https://pubpeer.com/publications/EFGH5678",
+            "updates": [
+                {
+                    "type": "ERRATUM",
+                    "content": {
+                        "timestamp": 1704067200,  # 2024-01-01 in s
+                        "identifier": {"doi": "10.1038/err-pre"},
+                        "type": "Erratum",
+                    },
+                }
+            ],
+        }
+        post_cut = parse_pubpeer_feedback(fb_post, audit_published_date="2026-12-10")
+        self.assertEqual(post_cut["comment_count"], 0)
+        self.assertEqual(post_cut["kinds"], ["published_correction"])
+        self.assertIn("https://pubpeer.com/publications/EFGH5678", post_cut["sources"])
+        self.assertEqual(parse_pubpeer_feedback(None)["kinds"], [])
+
+    def test_fetch_pubpeer_feedback_retries_on_429(self) -> None:
+        hdrs = email.message.Message()
+        hdrs["Retry-After"] = "3"
+        err_429 = urllib.error.HTTPError(
+            "https://pubpeer.com/v3/publications", 429, "Too Many Requests", hdrs, io.BytesIO(b"")
+        )
+        ok_payload = json.dumps(
+            {"status": "good", "feedbacks": [{"id": "10.1038/test", "total_comments": 2}]}
+        ).encode("utf-8")
+
+        class _Resp:
+            def __enter__(self) -> "_Resp":
+                return self
+
+            def __exit__(self, *args: object) -> None:
+                return None
+
+            def read(self) -> bytes:
+                return ok_payload
+
+        with mock.patch("prior_scrutiny.urllib.request.urlopen", side_effect=[err_429, _Resp()]) as m_open:
+            with mock.patch("prior_scrutiny.time.sleep") as m_sleep:
+                res, ok = fetch_pubpeer_feedback(["10.1038/TEST"], timeout=10, max_retries=2)
+        self.assertTrue(ok)
+        self.assertEqual(m_open.call_count, 2)
+        m_sleep.assert_called_once_with(4.0)
+        self.assertIn("10.1038/test", res)
+        self.assertEqual(res["10.1038/test"]["total_comments"], 2)
 
     def test_extract_jats_prior_notices(self) -> None:
         xml = """
@@ -177,10 +281,13 @@ class TestPriorScrutiny(unittest.TestCase):
                                 "work_id": "clin-scr1",
                                 "doi": "10.1000/clin-scr1",
                                 "status": "prior_scrutiny",
-                                "kinds": ["published_correction", "nominated_under_suspicion"],
+                                "kinds": ["pubpeer_or_public_critique", "published_correction", "nominated_under_suspicion"],
                                 "earliest_date": "2025-11-01",
                                 "summary": "Correction issued before nominated audit.",
-                                "sources": ["https://doi.org/10.1000/correction-notice"],
+                                "sources": [
+                                    "https://doi.org/10.1000/correction-notice",
+                                    "https://pubpeer.com/publications/ABCD1234",
+                                ],
                             },
                         }
                     }
@@ -245,6 +352,10 @@ class TestPriorScrutiny(unittest.TestCase):
             nov_html = render_audit(root, "clin-nov1").read_text(encoding="utf-8")
             self.assertNotIn('<span class="prior-scrutiny-badge', nov_html)
             self.assertNotIn('<div class="prior-scrutiny-strip', nov_html)
+
+            scr_html = render_audit(root, "clin-scr1").read_text(encoding="utf-8")
+            self.assertIn("https://pubpeer.com/publications/ABCD1234", scr_html)
+            self.assertIn(">PubPeer thread</a>", scr_html)
 
             render_site(root)
             idx_html = (root / "docs" / "index.html").read_text(encoding="utf-8")
