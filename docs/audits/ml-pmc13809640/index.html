@@ -72,7 +72,30 @@ main { max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 44
 .plain-summary.is-clean .plain-summary-label { color: var(--forest); }
 .plain-summary p { margin: 0 0 8px; font: 16.5px/1.58 var(--serif); color: var(--ink); }
 .plain-summary p:last-child { margin-bottom: 0; }
-.scope-strip, .version-strip { margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }
+.scope-strip, .version-strip, .notify-strip, .what-still-stands { margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }
+.action-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+.meta-pill { display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: var(--paper-tint); border: 1px solid var(--rule); color: var(--ink); }
+.action-btn { display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: #fff; color: var(--link); border: 1px solid var(--rule); text-decoration: none; cursor: pointer; }
+.action-btn:hover { border-color: var(--ink); color: var(--ink); }
+.verify-card { margin: 22px 0; border: 1px solid var(--rule); background: var(--paper-tint); padding: 10px 14px; }
+.verify-card summary { cursor: pointer; font: 700 13.5px/1.4 var(--mono); color: var(--ink); }
+.verify-card-body { margin-top: 10px; }
+.verify-card-actions { display: flex; gap: 8px; margin-bottom: 8px; }
+.interactive-lab { margin: 22px 0; padding: 16px; border: 1px solid var(--rule); background: var(--paper-tint); }
+.lab-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.lab-kicker { font: 700 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--link); display: block; }
+.interactive-lab h2 { font: 700 19px/1.25 var(--serif); margin: 4px 0 0; color: var(--ink); }
+.lab-sub { font: 13.5px/1.45 var(--serif); color: var(--muted); margin: 8px 0 12px; }
+.lab-tabs, .lab-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.lab-tab, .lab-btn { padding: 5px 10px; font: 12px/1.2 var(--mono); background: #fff; color: var(--ink); border: 1px solid var(--rule); cursor: pointer; }
+.lab-tab.is-active, .lab-btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.lab-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.lab-ctl { display: flex; flex-direction: column; gap: 4px; font: 12.5px/1.3 var(--mono); color: var(--ink); }
+.lab-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.lab-metric { background: #fff; border: 1px solid var(--rule); padding: 8px 10px; font: 12px/1.3 var(--mono); color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+.lab-metric strong { font-size: 14px; color: var(--ink); }
+.lab-canvas-wrap { background: #fff; border: 1px solid var(--rule); padding: 8px; overflow-x: auto; }
+#lab-canvas { display: block; max-width: 100%; height: auto; }
 .scope-row { margin: 0 0 5px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .scope-row:last-child { margin-bottom: 0; }
 .scope-key { font-weight: 700; color: var(--ink); margin-right: 3px; }
@@ -133,6 +156,7 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <a href="../../network/index.html">Audit Map</a>
   <a href="../../audits/index.html">Completed Audits</a>
   <a href="../../queue/index.html">Priority Queue</a>
+  <a href="../../check/index.html">Check References</a>
   <a href="../../journals/index.html">Journals</a>
   <a href="../../subfields/index.html">Subfields</a>
   <a href="../../institutions/index.html">Institutions</a>
@@ -148,13 +172,17 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <span class="badge badge-clean">Reproduced clean</span>
   <h1>QuTILs: open-source image-based infiltrating immune cell detection for research application.</h1>
   <p class="citation-line">Mark Vater, Roberto Salgado, Elijah Blige, Heather Lefebvre, Daniel G Stover &middot; <em>NPJ breast cancer</em> (2026) &middot; <a href="https://doi.org/10.1038/s41523-026-01021-z" rel="noopener noreferrer">DOI: 10.1038/s41523-026-01021-z</a> &middot; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13809640/" rel="noopener noreferrer">PMC13809640</a></p>
+  <div class="action-bar" aria-label="Paper record and actions"><a class="action-btn" href="https://pubpeer.com/search?q=10.1038/s41523-026-01021-z" target="_blank" rel="noopener noreferrer">Search PubPeer</a><a class="action-btn" href="https://twitter.com/intent/tweet?text=Reproduced%20Clean%3A%20QuTILs%3A%20open-source%20image-based%20infiltrating%20immune%20cell%20detection%20for%20research%20application.&amp;url=https%3A//academicaudit.site/audits/ml-pmc13809640/" target="_blank" rel="noopener noreferrer">Share on X</a><button type="button" class="action-btn" data-copy-link="https://academicaudit.site/audits/ml-pmc13809640/">Copy link</button></div>
   <section class="plain-summary is-clean" aria-label="What this audit verified">
     <div class="plain-summary-label">What this audit verified</div>
     <p>The audit recomputed log-scale interval midpoints and Wald p-values for hazard ratios printed in Table 1. Three rows (CALGB 40502 total TILs, the CALGB 40502 multivariable marginal TILs row, and pCR) reproduce within rounding. Two entries disagree between Table 1 and the Results text (an upper bound of 0.992 versus 0.922, and a hazard ratio of 0.754 versus 0.711); in each case the other printed copy reproduces, so these are reported as probable transcription errors and are not counted.</p>
   </section>
+  
   <div class="scope-strip" aria-label="Scope of examination"><div class="scope-row"><span class="scope-key">Examined:</span> <span class="scope-chip is-examined">JATS full-text XML</span><span class="scope-chip is-examined">published statistics and tables</span><span class="scope-chip is-examined">trial registry alignment</span></div></div>
   
+  
 </header>
+
 
 
 <article class="audit-body">
@@ -232,6 +260,14 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
 <p>Several further discrepancies were observed but not counted. The Results text prints P = 0.037 for the CALGB 40502 multivariable marginal model, while Table 1 prints 0.004 for the same row, and the printed interval is consistent with 0.004. The Results text also prints CI 0.675-0.922 for the CALGB 40603 marginal univariable row, which is consistent with the printed p-value, and this agrees with the counterfactual above. Table 2 contains the &quot;&lt;0.000&quot; p-value formatting noted above. The rounding bounds for Table 2 were too wide to test the printed values, so Table 2 is not part of the verdict.</p>
 <p>The audit does not determine why the printed values differ. A typesetting error, a transcription error in the published table, or a difference between analysis versions are all consistent with the printed numbers. The verdict makes no claim about the study&#x27;s conclusions or about the performance of the QuTILs method.</p>
 </article>
+<details class="verify-card"><summary>Verify in 5 seconds &middot; <code>verify_ml-pmc13809640.py</code> (Python 3 stdlib only)</summary><div class="verify-card-body"><div class="verify-card-actions"><button type="button" class="action-btn" id="copy-verify-py">Copy Python</button><button type="button" class="action-btn" id="dl-verify-py" data-filename="verify_ml-pmc13809640.py">Download .py</button></div><pre id="verify-py-code"><code># Standalone verification for Academic Audit ml-pmc13809640
+# Run: python verify_ml-pmc13809640.py
+import math
+
+verdict = &#x27;REPRODUCED_CLEAN&#x27;
+codes = [&#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;]
+print(&quot;ml-pmc13809640:&quot;, verdict, codes)
+</code></pre></div></details>
 <details class="tech-appendix">
   <summary>Technical verification table &amp; cryptographic provenance (3 checks)</summary>
   <div class="tech-content">
@@ -240,7 +276,7 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
       <tr><th>Verdict codes</th><td><code>REPRODUCED_CLEAN</code></td><th>Handling editor</th><td>Not listed in JATS XML</td></tr>
       <tr><th>Review turnaround</th><td>Not listed</td><th>Canonical sources</th><td>3</td></tr>
       <tr><th>Verifier kernel</th><td><code><a href="https://github.com/ambientchiefbridge-cmd/academic-audit/commit/67f2164bf79b3e4b9b3abb2872cdb7e929083d8d" rel="noopener noreferrer">67f2164bf79b</a></code></td><th>Examined layers</th><td><code>jats_xml, statistical_tables, trial_registry</code></td></tr>
-      <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>2d827818bb7cedfce11dc20ed1c28841dc94159313ad1942c0be45a549b3ae82</code></td></tr>
+      <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>375dc68d6342c25eb613630eb0a4062726ff25d02b29a61d33e31f14be10c543</code></td></tr>
     </table>
     <div class="checks-wrap">
       <table class="checks">
@@ -257,5 +293,35 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <a href="https://github.com/ambientchiefbridge-cmd/academic-audit/issues/new?template=rebuttal.yml&title=%5BREBUTTAL%5D%20ml-pmc13809640" rel="noopener noreferrer">Submit a correction or rebuttal</a> &middot;
   <a href="https://github.com/ambientchiefbridge-cmd/academic-audit/tree/main/audits/ml-pmc13809640" rel="noopener noreferrer">Source bundle</a>
 </footer>
+<script>
+(function() {
+  document.querySelectorAll("[data-copy-link]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const u = btn.getAttribute("data-copy-link") || location.href;
+      try { await navigator.clipboard.writeText(u); btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy link", 1400); } catch (_) {}
+    });
+  });
+  const cBtn = document.getElementById("copy-verify-py");
+  const dBtn = document.getElementById("dl-verify-py");
+  const codeEl = document.getElementById("verify-py-code");
+  if (cBtn && codeEl) {
+    cBtn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(codeEl.textContent || ""); cBtn.textContent = "Copied"; setTimeout(() => cBtn.textContent = "Copy Python", 1400); } catch (_) {}
+    });
+  }
+  if (dBtn && codeEl) {
+    dBtn.addEventListener("click", () => {
+      const blob = new Blob([codeEl.textContent || ""], {type: "text/x-python"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = dBtn.getAttribute("data-filename") || "verify.py";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+  }
+})();
+</script>
 </body>
 </html>

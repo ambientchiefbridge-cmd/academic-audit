@@ -72,7 +72,30 @@ main { max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 44
 .plain-summary.is-clean .plain-summary-label { color: var(--forest); }
 .plain-summary p { margin: 0 0 8px; font: 16.5px/1.58 var(--serif); color: var(--ink); }
 .plain-summary p:last-child { margin-bottom: 0; }
-.scope-strip, .version-strip { margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }
+.scope-strip, .version-strip, .notify-strip, .what-still-stands { margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }
+.action-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+.meta-pill { display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: var(--paper-tint); border: 1px solid var(--rule); color: var(--ink); }
+.action-btn { display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: #fff; color: var(--link); border: 1px solid var(--rule); text-decoration: none; cursor: pointer; }
+.action-btn:hover { border-color: var(--ink); color: var(--ink); }
+.verify-card { margin: 22px 0; border: 1px solid var(--rule); background: var(--paper-tint); padding: 10px 14px; }
+.verify-card summary { cursor: pointer; font: 700 13.5px/1.4 var(--mono); color: var(--ink); }
+.verify-card-body { margin-top: 10px; }
+.verify-card-actions { display: flex; gap: 8px; margin-bottom: 8px; }
+.interactive-lab { margin: 22px 0; padding: 16px; border: 1px solid var(--rule); background: var(--paper-tint); }
+.lab-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.lab-kicker { font: 700 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--link); display: block; }
+.interactive-lab h2 { font: 700 19px/1.25 var(--serif); margin: 4px 0 0; color: var(--ink); }
+.lab-sub { font: 13.5px/1.45 var(--serif); color: var(--muted); margin: 8px 0 12px; }
+.lab-tabs, .lab-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.lab-tab, .lab-btn { padding: 5px 10px; font: 12px/1.2 var(--mono); background: #fff; color: var(--ink); border: 1px solid var(--rule); cursor: pointer; }
+.lab-tab.is-active, .lab-btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.lab-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.lab-ctl { display: flex; flex-direction: column; gap: 4px; font: 12.5px/1.3 var(--mono); color: var(--ink); }
+.lab-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.lab-metric { background: #fff; border: 1px solid var(--rule); padding: 8px 10px; font: 12px/1.3 var(--mono); color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+.lab-metric strong { font-size: 14px; color: var(--ink); }
+.lab-canvas-wrap { background: #fff; border: 1px solid var(--rule); padding: 8px; overflow-x: auto; }
+#lab-canvas { display: block; max-width: 100%; height: auto; }
 .scope-row { margin: 0 0 5px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .scope-row:last-child { margin-bottom: 0; }
 .scope-key { font-weight: 700; color: var(--ink); margin-right: 3px; }
@@ -133,6 +156,7 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <a href="../../network/index.html">Audit Map</a>
   <a href="../../audits/index.html">Completed Audits</a>
   <a href="../../queue/index.html">Priority Queue</a>
+  <a href="../../check/index.html">Check References</a>
   <a href="../../journals/index.html">Journals</a>
   <a href="../../subfields/index.html">Subfields</a>
   <a href="../../institutions/index.html">Institutions</a>
@@ -148,13 +172,17 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <span class="badge badge-clean">Reproduced clean</span>
   <h1>Considering lead-time bias in evaluating the effectiveness of lung cancer screening with real-world data.</h1>
   <p class="citation-line">Szu-Chun Yang, Jung-Der Wang, Shi-Yi Wang &middot; <em>Scientific reports</em> (2021) &middot; <a href="https://doi.org/10.1038/s41598-021-91852-6" rel="noopener noreferrer">DOI: 10.1038/s41598-021-91852-6</a> &middot; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8190256/" rel="noopener noreferrer">PMC8190256</a></p>
+  <div class="action-bar" aria-label="Paper record and actions"><a class="action-btn" href="https://pubpeer.com/search?q=10.1038/s41598-021-91852-6" target="_blank" rel="noopener noreferrer">Search PubPeer</a><a class="action-btn" href="https://twitter.com/intent/tweet?text=Reproduced%20Clean%3A%20Considering%20lead-time%20bias%20in%20evaluating%20the%20effectiveness%20of%20lung%20cancer%20screening%20with%20real-world%20data.&amp;url=https%3A//academicaudit.site/audits/appl-pmc8190256/" target="_blank" rel="noopener noreferrer">Share on X</a><button type="button" class="action-btn" data-copy-link="https://academicaudit.site/audits/appl-pmc8190256/">Copy link</button></div>
   <section class="plain-summary is-clean" aria-label="What this audit verified">
     <div class="plain-summary-label">What this audit verified</div>
     <p>The Table 1 cohort and referent counts were checked: the eighteen printed subgroup counts in each column add exactly to the printed totals of 78,897 patients and 788,820 referents. The life-expectancy and loss-of-life-expectancy estimates, the extrapolation method, and the screening projections were not recomputed because they depend on registry microdata and supplementary tables that were not available. Several sample-size and subgroup differences were noted without being counted.</p>
   </section>
+  
   <div class="scope-strip" aria-label="Scope of examination"><div class="scope-row"><span class="scope-key">Examined:</span> <span class="scope-chip is-examined">JATS full-text XML</span><span class="scope-chip is-examined">supplementary spreadsheets and files</span></div></div>
   
+  
 </header>
+
 
 
 <article class="audit-body">
@@ -244,6 +272,22 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
 <p>Not reproduced: the Kaplan-Meier survival estimates, the restricted cubic spline extrapolation, and the 100 bootstrap intervals, because they depend on registry microdata that are not in the cache. The 10,000-participant simulation and its prediction intervals could not be re-run. The extrapolation validation, which the paper reports as relative biases of 1.1 to 7.1 percent in Supplementary Table S3, was not available. Supplementary Figures S1 and S2 and Supplementary Table S2 were also unavailable.</p>
 <p>Assumptions taken from the paper without verification: the NLST stage shift and pathology shift, the over-diagnosis proportions, and the LDCT sensitivity values. Figure images were not inspected, so no value in this report comes from a figure. Every number in this report is either printed in the source, computed in this audit from printed values, or a rounding bound computed from the printed precision.</p>
 </article>
+<details class="verify-card"><summary>Verify in 5 seconds &middot; <code>verify_appl-pmc8190256.py</code> (Python 3 stdlib only)</summary><div class="verify-card-body"><div class="verify-card-actions"><button type="button" class="action-btn" id="copy-verify-py">Copy Python</button><button type="button" class="action-btn" id="dl-verify-py" data-filename="verify_appl-pmc8190256.py">Download .py</button></div><pre id="verify-py-code"><code># Standalone verification for Academic Audit appl-pmc8190256
+# Run: python verify_appl-pmc8190256.py
+import math
+
+# Check chk-1: denominator conservation
+subgroups_0 = [2176, 5156, 1976, 1255, 2175, 3411, 6571, 882, 7930, 1587, 2792, 4398, 28109, 852, 410, 841, 1622, 6754]
+diff_0 = sum(subgroups_0) + 0 - 78897
+print(&quot;chk-1: sum =&quot;, sum(subgroups_0), &quot;claimed = 78897, diff =&quot;, diff_0)
+
+# Check chk-2: denominator conservation
+subgroups_1 = [21760, 51560, 19720, 12550, 21730, 34090, 65700, 8820, 79290, 15870, 27920, 43980, 281050, 8520, 4100, 8410, 16220, 67530]
+diff_1 = sum(subgroups_1) + 0 - 788820
+print(&quot;chk-2: sum =&quot;, sum(subgroups_1), &quot;claimed = 788820, diff =&quot;, diff_1)
+
+# Canonical source URL: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=8190256&amp;retmode=xml
+</code></pre></div></details>
 <details class="tech-appendix">
   <summary>Technical verification table &amp; cryptographic provenance (2 checks)</summary>
   <div class="tech-content">
@@ -252,7 +296,7 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
       <tr><th>Verdict codes</th><td><code>REPRODUCED_CLEAN</code></td><th>Handling editor</th><td>Not listed in JATS XML</td></tr>
       <tr><th>Review turnaround</th><td>Not listed</td><th>Canonical sources</th><td>1</td></tr>
       <tr><th>Verifier kernel</th><td><code><a href="https://github.com/ambientchiefbridge-cmd/academic-audit/commit/7009db3dc1f879c117aee5a1ed150d9d73a6f5c1" rel="noopener noreferrer">7009db3dc1f8</a></code></td><th>Examined layers</th><td><code>jats_xml, supplementary_files</code></td></tr>
-      <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>96a11dc54175d0cab07f5fb7edc66f9da1fd4d94380087447984850848de2ecc</code></td></tr>
+      <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>5d9e5f1aa356e6a3ffc092b8d7ae94b26d55a39b36bbd4f543708f4033210670</code></td></tr>
     </table>
     <div class="checks-wrap">
       <table class="checks">
@@ -269,5 +313,35 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <a href="https://github.com/ambientchiefbridge-cmd/academic-audit/issues/new?template=rebuttal.yml&title=%5BREBUTTAL%5D%20appl-pmc8190256" rel="noopener noreferrer">Submit a correction or rebuttal</a> &middot;
   <a href="https://github.com/ambientchiefbridge-cmd/academic-audit/tree/main/audits/appl-pmc8190256" rel="noopener noreferrer">Source bundle</a>
 </footer>
+<script>
+(function() {
+  document.querySelectorAll("[data-copy-link]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const u = btn.getAttribute("data-copy-link") || location.href;
+      try { await navigator.clipboard.writeText(u); btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy link", 1400); } catch (_) {}
+    });
+  });
+  const cBtn = document.getElementById("copy-verify-py");
+  const dBtn = document.getElementById("dl-verify-py");
+  const codeEl = document.getElementById("verify-py-code");
+  if (cBtn && codeEl) {
+    cBtn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(codeEl.textContent || ""); cBtn.textContent = "Copied"; setTimeout(() => cBtn.textContent = "Copy Python", 1400); } catch (_) {}
+    });
+  }
+  if (dBtn && codeEl) {
+    dBtn.addEventListener("click", () => {
+      const blob = new Blob([codeEl.textContent || ""], {type: "text/x-python"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = dBtn.getAttribute("data-filename") || "verify.py";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+  }
+})();
+</script>
 </body>
 </html>

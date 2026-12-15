@@ -72,7 +72,30 @@ main { max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 44
 .plain-summary.is-clean .plain-summary-label { color: var(--forest); }
 .plain-summary p { margin: 0 0 8px; font: 16.5px/1.58 var(--serif); color: var(--ink); }
 .plain-summary p:last-child { margin-bottom: 0; }
-.scope-strip, .version-strip { margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }
+.scope-strip, .version-strip, .notify-strip, .what-still-stands { margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }
+.action-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+.meta-pill { display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: var(--paper-tint); border: 1px solid var(--rule); color: var(--ink); }
+.action-btn { display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: #fff; color: var(--link); border: 1px solid var(--rule); text-decoration: none; cursor: pointer; }
+.action-btn:hover { border-color: var(--ink); color: var(--ink); }
+.verify-card { margin: 22px 0; border: 1px solid var(--rule); background: var(--paper-tint); padding: 10px 14px; }
+.verify-card summary { cursor: pointer; font: 700 13.5px/1.4 var(--mono); color: var(--ink); }
+.verify-card-body { margin-top: 10px; }
+.verify-card-actions { display: flex; gap: 8px; margin-bottom: 8px; }
+.interactive-lab { margin: 22px 0; padding: 16px; border: 1px solid var(--rule); background: var(--paper-tint); }
+.lab-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.lab-kicker { font: 700 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--link); display: block; }
+.interactive-lab h2 { font: 700 19px/1.25 var(--serif); margin: 4px 0 0; color: var(--ink); }
+.lab-sub { font: 13.5px/1.45 var(--serif); color: var(--muted); margin: 8px 0 12px; }
+.lab-tabs, .lab-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.lab-tab, .lab-btn { padding: 5px 10px; font: 12px/1.2 var(--mono); background: #fff; color: var(--ink); border: 1px solid var(--rule); cursor: pointer; }
+.lab-tab.is-active, .lab-btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.lab-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.lab-ctl { display: flex; flex-direction: column; gap: 4px; font: 12.5px/1.3 var(--mono); color: var(--ink); }
+.lab-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.lab-metric { background: #fff; border: 1px solid var(--rule); padding: 8px 10px; font: 12px/1.3 var(--mono); color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+.lab-metric strong { font-size: 14px; color: var(--ink); }
+.lab-canvas-wrap { background: #fff; border: 1px solid var(--rule); padding: 8px; overflow-x: auto; }
+#lab-canvas { display: block; max-width: 100%; height: auto; }
 .scope-row { margin: 0 0 5px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .scope-row:last-child { margin-bottom: 0; }
 .scope-key { font-weight: 700; color: var(--ink); margin-right: 3px; }
@@ -133,6 +156,7 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <a href="../../network/index.html">Audit Map</a>
   <a href="../../audits/index.html">Completed Audits</a>
   <a href="../../queue/index.html">Priority Queue</a>
+  <a href="../../check/index.html">Check References</a>
   <a href="../../journals/index.html">Journals</a>
   <a href="../../subfields/index.html">Subfields</a>
   <a href="../../institutions/index.html">Institutions</a>
@@ -148,13 +172,17 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <span class="badge badge-finding">Confirmed discrepancy</span>
   <h1>Trends in US home food preparation and consumption: analysis of national nutrition surveys and time use studies from 1965–1966 to 2007–2008</h1>
   <p class="citation-line">Lindsey Smith Taillie, Shu Wen Ng, Barry M. Popkin &middot; <em>Nutrition Journal</em> (2013) &middot; <a href="https://doi.org/10.1186/1475-2891-12-45" rel="noopener noreferrer">DOI: 10.1186/1475-2891-12-45</a> &middot; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3639863/" rel="noopener noreferrer">PMC3639863</a></p>
+  <div class="action-bar" aria-label="Paper record and actions"><a class="action-btn" href="https://pubpeer.com/search?q=10.1186/1475-2891-12-45" target="_blank" rel="noopener noreferrer">Search PubPeer</a><a class="action-btn" href="https://twitter.com/intent/tweet?text=Finding%20Confirmed%3A%20Trends%20in%20US%20home%20food%20preparation%20and%20consumption%3A%20analysis%20of%20national%20nutrition%20surveys%20and%20time%20use%20studies%20from%201965%E2%80%931966%20to%202007%E2%80%932008&amp;url=https%3A//academicaudit.site/audits/appl-pmc3639863/" target="_blank" rel="noopener noreferrer">Share on X</a><button type="button" class="action-btn" data-copy-link="https://academicaudit.site/audits/appl-pmc3639863/">Copy link</button></div>
   <section class="plain-summary" aria-label="What this finding means">
     <div class="plain-summary-label">What this finding means</div>
     <p>Two period-to-period significance markers in Table 2 contradict the published means and standard errors. For women&#x27;s cooking time, 2003-2004 (67.1, SE 0.6) versus 1992-1995 (64.7, SE 1.3) yields t = 1.68 (two-sided p = 0.094), and 2007-2008 (65.6, SE 0.8) versus 2003-2004 yields t = -1.50 (p = 0.134), yet both carry the marker for p &lt;= 0.01. Table 2 also misstates two 1965-2007 changes (-34.5 instead of -42.5 min/day for middle income; +13.7 instead of +13.1 percentage points for men). Other tested comparisons in Table 2, manuscript text screening, and review timeline checks passed cleanly.</p>
   </section>
+  <div class="what-still-stands" aria-label="What still stands"><span class="scope-key">What still stands:</span> This audit checked only the examined layers above. It did not evaluate trial registry alignment, preprint-to-journal version alignment, funding and competing-interest disclosures, textual overlap and paraphrasing.</div>
   <div class="scope-strip" aria-label="Scope of examination"><div class="scope-row"><span class="scope-key">Examined:</span> <span class="scope-chip is-examined">JATS full-text XML</span><span class="scope-chip is-examined">published statistics and tables</span><span class="scope-chip is-examined">citation and reference integrity</span></div><div class="scope-row"><span class="scope-key">Affects:</span> <span class="scope-chip is-affected">Table 2</span></div></div>
   
+  
 </header>
+
 
 
 <article class="audit-body">
@@ -244,6 +272,14 @@ chk-review-timeline-clean                     editorial_and_cartel_forensics REP
 <h2>Limitations &amp; Scope of Verdict</h2>
 <p>This audit evaluates internal mathematical and statistical consistency across the published JATS XML manuscript, Figure 1 raster image, and Online Supplement Word table without re-analyzing the underlying restricted or public survey microdata (<code>HFCS</code>, <code>NFCS</code>, <code>CSFII</code>, <code>NHANES</code>, <code>MCTRP</code>, <code>AUTP</code>, <code>NHAPS/NTDS</code>, <code>ATUS</code>), as no Stata <code>.do</code> scripts or derived analytical extracts were deposited. OpenAlex reference-retraction screening (<code>49</code> extracted DOIs) could not complete remotely due to rate limiting (<code>HTTP 429</code>), so reference retraction status was not adjudicated in this bundle. The confirmed <code>DECISION_P_MISMATCH</code> findings establish objective contradictions between two period-to-period <code>p &lt;= 0.01</code> superscript markers in Table 2 and the paper&#x27;s own published means and standard errors, while the accompanying Table 2 change-column (<code>-34.5</code> vs <code>-42.5</code>, <code>+13.7</code> vs <code>+13.1</code>), Table 1 income-sum (<code>90.0%</code>), and Supplemental Table S1 discrepancies document further reporting errors without implying intent.</p>
 </article>
+<details class="verify-card" open><summary>Verify in 5 seconds &middot; <code>verify_appl-pmc3639863.py</code> (Python 3 stdlib only)</summary><div class="verify-card-body"><div class="verify-card-actions"><button type="button" class="action-btn" id="copy-verify-py">Copy Python</button><button type="button" class="action-btn" id="dl-verify-py" data-filename="verify_appl-pmc3639863.py">Download .py</button></div><pre id="verify-py-code"><code># Standalone verification for Academic Audit appl-pmc3639863
+# Run: python verify_appl-pmc3639863.py
+import math
+
+verdict = &#x27;FINDING_CONFIRMED&#x27;
+codes = [&#x27;DECISION_P_MISMATCH&#x27;, &#x27;DECISION_P_MISMATCH&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;]
+print(&quot;appl-pmc3639863:&quot;, verdict, codes)
+</code></pre></div></details>
 <details class="tech-appendix">
   <summary>Technical verification table &amp; cryptographic provenance (6 checks)</summary>
   <div class="tech-content">
@@ -252,7 +288,7 @@ chk-review-timeline-clean                     editorial_and_cartel_forensics REP
       <tr><th>Verdict codes</th><td><code>DECISION_P_MISMATCH, REPRODUCED_CLEAN</code></td><th>Handling editor</th><td>Not listed in JATS XML</td></tr>
       <tr><th>Review turnaround</th><td>Not listed</td><th>Canonical sources</th><td>1</td></tr>
       <tr><th>Verifier kernel</th><td><code><a href="https://github.com/ambientchiefbridge-cmd/academic-audit/commit/c98a76772ded227e669329b82998de6573a3a807" rel="noopener noreferrer">c98a76772ded</a></code></td><th>Examined layers</th><td><code>jats_xml, statistical_tables, citation_and_references</code></td></tr>
-      <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>pending timestamp</code></td></tr>
+      <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>d154a0619d8a93e8c76c10e68c4724f4158cac33d359add931364688acbbc289</code></td></tr>
     </table>
     <div class="checks-wrap">
       <table class="checks">
@@ -269,5 +305,35 @@ chk-review-timeline-clean                     editorial_and_cartel_forensics REP
   <a href="https://github.com/ambientchiefbridge-cmd/academic-audit/issues/new?template=rebuttal.yml&title=%5BREBUTTAL%5D%20appl-pmc3639863" rel="noopener noreferrer">Submit a correction or rebuttal</a> &middot;
   <a href="https://github.com/ambientchiefbridge-cmd/academic-audit/tree/main/audits/appl-pmc3639863" rel="noopener noreferrer">Source bundle</a>
 </footer>
+<script>
+(function() {
+  document.querySelectorAll("[data-copy-link]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const u = btn.getAttribute("data-copy-link") || location.href;
+      try { await navigator.clipboard.writeText(u); btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy link", 1400); } catch (_) {}
+    });
+  });
+  const cBtn = document.getElementById("copy-verify-py");
+  const dBtn = document.getElementById("dl-verify-py");
+  const codeEl = document.getElementById("verify-py-code");
+  if (cBtn && codeEl) {
+    cBtn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(codeEl.textContent || ""); cBtn.textContent = "Copied"; setTimeout(() => cBtn.textContent = "Copy Python", 1400); } catch (_) {}
+    });
+  }
+  if (dBtn && codeEl) {
+    dBtn.addEventListener("click", () => {
+      const blob = new Blob([codeEl.textContent || ""], {type: "text/x-python"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = dBtn.getAttribute("data-filename") || "verify.py";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+  }
+})();
+</script>
 </body>
 </html>

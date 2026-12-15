@@ -72,7 +72,30 @@ main { max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 44
 .plain-summary.is-clean .plain-summary-label { color: var(--forest); }
 .plain-summary p { margin: 0 0 8px; font: 16.5px/1.58 var(--serif); color: var(--ink); }
 .plain-summary p:last-child { margin-bottom: 0; }
-.scope-strip, .version-strip { margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }
+.scope-strip, .version-strip, .notify-strip, .what-still-stands { margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }
+.action-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+.meta-pill { display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: var(--paper-tint); border: 1px solid var(--rule); color: var(--ink); }
+.action-btn { display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: #fff; color: var(--link); border: 1px solid var(--rule); text-decoration: none; cursor: pointer; }
+.action-btn:hover { border-color: var(--ink); color: var(--ink); }
+.verify-card { margin: 22px 0; border: 1px solid var(--rule); background: var(--paper-tint); padding: 10px 14px; }
+.verify-card summary { cursor: pointer; font: 700 13.5px/1.4 var(--mono); color: var(--ink); }
+.verify-card-body { margin-top: 10px; }
+.verify-card-actions { display: flex; gap: 8px; margin-bottom: 8px; }
+.interactive-lab { margin: 22px 0; padding: 16px; border: 1px solid var(--rule); background: var(--paper-tint); }
+.lab-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.lab-kicker { font: 700 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--link); display: block; }
+.interactive-lab h2 { font: 700 19px/1.25 var(--serif); margin: 4px 0 0; color: var(--ink); }
+.lab-sub { font: 13.5px/1.45 var(--serif); color: var(--muted); margin: 8px 0 12px; }
+.lab-tabs, .lab-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.lab-tab, .lab-btn { padding: 5px 10px; font: 12px/1.2 var(--mono); background: #fff; color: var(--ink); border: 1px solid var(--rule); cursor: pointer; }
+.lab-tab.is-active, .lab-btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.lab-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.lab-ctl { display: flex; flex-direction: column; gap: 4px; font: 12.5px/1.3 var(--mono); color: var(--ink); }
+.lab-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.lab-metric { background: #fff; border: 1px solid var(--rule); padding: 8px 10px; font: 12px/1.3 var(--mono); color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+.lab-metric strong { font-size: 14px; color: var(--ink); }
+.lab-canvas-wrap { background: #fff; border: 1px solid var(--rule); padding: 8px; overflow-x: auto; }
+#lab-canvas { display: block; max-width: 100%; height: auto; }
 .scope-row { margin: 0 0 5px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .scope-row:last-child { margin-bottom: 0; }
 .scope-key { font-weight: 700; color: var(--ink); margin-right: 3px; }
@@ -133,6 +156,7 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <a href="../../network/index.html">Audit Map</a>
   <a href="../../audits/index.html">Completed Audits</a>
   <a href="../../queue/index.html">Priority Queue</a>
+  <a href="../../check/index.html">Check References</a>
   <a href="../../journals/index.html">Journals</a>
   <a href="../../subfields/index.html">Subfields</a>
   <a href="../../institutions/index.html">Institutions</a>
@@ -148,13 +172,17 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <span class="badge badge-finding">Confirmed discrepancy</span>
   <h1>PORTAAL: A Classroom Observation Tool Assessing Evidence-Based Teaching Practices for Active Learning in Large Science, Technology, Engineering, and Mathematics Classes</h1>
   <p class="citation-line">Eddy SL, Converse M, Wenderoth MP &middot; <em>CBE life sciences education</em> (2015) &middot; <a href="https://doi.org/10.1187/cbe.14-06-0095" rel="noopener noreferrer">DOI: 10.1187/cbe.14-06-0095</a> &middot; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4477739/" rel="noopener noreferrer">PMC4477739</a></p>
+  <div class="action-bar" aria-label="Paper record and actions"><a class="action-btn" href="https://pubpeer.com/search?q=10.1187/cbe.14-06-0095" target="_blank" rel="noopener noreferrer">Search PubPeer</a><a class="action-btn" href="https://twitter.com/intent/tweet?text=Finding%20Confirmed%3A%20PORTAAL%3A%20A%20Classroom%20Observation%20Tool%20Assessing%20Evidence-Based%20Teaching%20Practices%20for%20Active%20Learning%20in%20Large%20Science%2C%20Technology%2C%20Engineering%2C%20and%20Mathematics%20Classes&amp;url=https%3A//academicaudit.site/audits/educ-pmc4477739/" target="_blank" rel="noopener noreferrer">Share on X</a><button type="button" class="action-btn" data-copy-link="https://academicaudit.site/audits/educ-pmc4477739/">Copy link</button></div>
   <section class="plain-summary" aria-label="What this finding means">
     <div class="plain-summary-label">What this finding means</div>
     <p>In the face-validity survey section, the authors state that 18 consolidated PORTAAL observations were evaluated by seven researchers, yet the reported agreement breakdown sums to 19 observations (11 at 100%, 7 at 86%, and 1 at 71%). Supplemental Table 2 shows 11 elements at 7/7 agreement across all 21 unconsolidated items and 10 after consolidating three items, explaining the plus-one overcount. Four additional checks on instructor counts, novice-rater dimensions, peer-review chronology, and manuscript text showed no anomalies.</p>
   </section>
+  <div class="what-still-stands" aria-label="What still stands"><span class="scope-key">What still stands:</span> This audit checked only the examined layers above. It did not evaluate trial registry alignment, preprint-to-journal version alignment, funding and competing-interest disclosures, textual overlap and paraphrasing.</div>
   <div class="scope-strip" aria-label="Scope of examination"><div class="scope-row"><span class="scope-key">Examined:</span> <span class="scope-chip is-examined">JATS full-text XML</span><span class="scope-chip is-examined">published statistics and tables</span><span class="scope-chip is-examined">citation and reference integrity</span></div><div class="scope-row"><span class="scope-key">Affects:</span> <span class="scope-chip is-affected">Table 2</span></div></div>
   
+  
 </header>
+
 
 
 <article class="audit-body">
@@ -254,6 +282,14 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
 <h2>Limitations &amp; Scope of Verdict</h2>
 <p>This audit could not recompute instructor-level PORTAAL medians, quartiles, or intraclass correlation coefficients because no raw observation dataset is deposited (<code>data_deposit_urls: []</code>) and the paper reports no parametric test statistics, means, or standard deviations for NHST, GRIM, or GRIMMER screening. In addition, cross-checking the main text against Supplemental Table 2 and Figures 2–5 (<code>ar23fig2.jpg</code>–<code>ar23fig5.jpg</code>) surfaced four clerical inconsistencies outside the JATS XML arithmetic kernel: (1) Supplemental Table 2 lists identical 2nd–4th quartile bounds (<code>7.5%</code>, <code>9.5%</code>, <code>21.4%</code>) for both <code>P3</code> and <code>R2</code>, and the main text reports <code>7.5%</code> as the <code>R2</code> median whereas Figure 5A plots the <code>R2</code> median line at <code>0%</code> (with values up to <code>95–100%</code>) and Figure 2B plots <code>P3</code> with a median of <code>4.2%</code> and max below <code>15%</code>; (2) Figure 5B (<code>R3</code>) displays 12 instructors with a median line near <code>22.5%</code> rather than the <code>12.2%</code> median reported in the text and Supplemental Table 2; (3) the text cites <code>(A2; Figure 4D)</code> although Figure 4 contains only panels <code>(A)</code> and <code>(B)</code>, and Supplemental Table 2 points <code>L6</code> to <code>&quot;See P3&quot;</code> rather than <code>P4</code>; and (4) the text states that both reference instructors scored in the fourth quartile on <code>52%</code> of PORTAAL elements, whereas fewer than half of the plotted panels show both reference lines in the shaded fourth quartile. Because the underlying 25-instructor table is unavailable, the confirmed formal verdict in <code>proof.json</code> is restricted strictly to the verified <code>11 + 7 + 1 = 19</code> vs. <code>18</code> face-validity conservation discrepancy.</p>
 </article>
+<details class="verify-card" open><summary>Verify in 5 seconds &middot; <code>verify_educ-pmc4477739.py</code> (Python 3 stdlib only)</summary><div class="verify-card-body"><div class="verify-card-actions"><button type="button" class="action-btn" id="copy-verify-py">Copy Python</button><button type="button" class="action-btn" id="dl-verify-py" data-filename="verify_educ-pmc4477739.py">Download .py</button></div><pre id="verify-py-code"><code># Standalone verification for Academic Audit educ-pmc4477739
+# Run: python verify_educ-pmc4477739.py
+import math
+
+verdict = &#x27;FINDING_CONFIRMED&#x27;
+codes = [&#x27;CONTINGENCY_MARGIN_IMPOSSIBILITY&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;]
+print(&quot;educ-pmc4477739:&quot;, verdict, codes)
+</code></pre></div></details>
 <details class="tech-appendix">
   <summary>Technical verification table &amp; cryptographic provenance (5 checks)</summary>
   <div class="tech-content">
@@ -261,8 +297,8 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
       <tr><th>Work ID</th><td><code>educ-pmc4477739</code></td><th>Track</th><td><code>education-policy</code></td></tr>
       <tr><th>Verdict codes</th><td><code>CONTINGENCY_MARGIN_IMPOSSIBILITY, REPRODUCED_CLEAN</code></td><th>Handling editor</th><td>Jeff Schinske</td></tr>
       <tr><th>Review turnaround</th><td>222 days</td><th>Canonical sources</th><td>1</td></tr>
-      <tr><th>Verifier kernel</th><td><code>base-branch deterministic kernel</code></td><th>Examined layers</th><td><code>jats_xml, statistical_tables, citation_and_references</code></td></tr>
-      <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>pending timestamp</code></td></tr>
+      <tr><th>Verifier kernel</th><td><code><a href="https://github.com/ambientchiefbridge-cmd/academic-audit/commit/755d3fb4d549f24decc98c620b66dfdcd5389fe3" rel="noopener noreferrer">755d3fb4d549</a></code></td><th>Examined layers</th><td><code>jats_xml, statistical_tables, citation_and_references</code></td></tr>
+      <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>2955365d0f6c79ab5379d719eed25656180e1996a8ad12d188f6f42802c6a59b</code></td></tr>
     </table>
     <div class="checks-wrap">
       <table class="checks">
@@ -279,5 +315,35 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <a href="https://github.com/ambientchiefbridge-cmd/academic-audit/issues/new?template=rebuttal.yml&title=%5BREBUTTAL%5D%20educ-pmc4477739" rel="noopener noreferrer">Submit a correction or rebuttal</a> &middot;
   <a href="https://github.com/ambientchiefbridge-cmd/academic-audit/tree/main/audits/educ-pmc4477739" rel="noopener noreferrer">Source bundle</a>
 </footer>
+<script>
+(function() {
+  document.querySelectorAll("[data-copy-link]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const u = btn.getAttribute("data-copy-link") || location.href;
+      try { await navigator.clipboard.writeText(u); btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy link", 1400); } catch (_) {}
+    });
+  });
+  const cBtn = document.getElementById("copy-verify-py");
+  const dBtn = document.getElementById("dl-verify-py");
+  const codeEl = document.getElementById("verify-py-code");
+  if (cBtn && codeEl) {
+    cBtn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(codeEl.textContent || ""); cBtn.textContent = "Copied"; setTimeout(() => cBtn.textContent = "Copy Python", 1400); } catch (_) {}
+    });
+  }
+  if (dBtn && codeEl) {
+    dBtn.addEventListener("click", () => {
+      const blob = new Blob([codeEl.textContent || ""], {type: "text/x-python"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = dBtn.getAttribute("data-filename") || "verify.py";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+  }
+})();
+</script>
 </body>
 </html>

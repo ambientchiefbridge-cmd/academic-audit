@@ -72,7 +72,30 @@ main { max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 44
 .plain-summary.is-clean .plain-summary-label { color: var(--forest); }
 .plain-summary p { margin: 0 0 8px; font: 16.5px/1.58 var(--serif); color: var(--ink); }
 .plain-summary p:last-child { margin-bottom: 0; }
-.scope-strip, .version-strip { margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }
+.scope-strip, .version-strip, .notify-strip, .what-still-stands { margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }
+.action-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+.meta-pill { display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: var(--paper-tint); border: 1px solid var(--rule); color: var(--ink); }
+.action-btn { display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: #fff; color: var(--link); border: 1px solid var(--rule); text-decoration: none; cursor: pointer; }
+.action-btn:hover { border-color: var(--ink); color: var(--ink); }
+.verify-card { margin: 22px 0; border: 1px solid var(--rule); background: var(--paper-tint); padding: 10px 14px; }
+.verify-card summary { cursor: pointer; font: 700 13.5px/1.4 var(--mono); color: var(--ink); }
+.verify-card-body { margin-top: 10px; }
+.verify-card-actions { display: flex; gap: 8px; margin-bottom: 8px; }
+.interactive-lab { margin: 22px 0; padding: 16px; border: 1px solid var(--rule); background: var(--paper-tint); }
+.lab-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.lab-kicker { font: 700 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--link); display: block; }
+.interactive-lab h2 { font: 700 19px/1.25 var(--serif); margin: 4px 0 0; color: var(--ink); }
+.lab-sub { font: 13.5px/1.45 var(--serif); color: var(--muted); margin: 8px 0 12px; }
+.lab-tabs, .lab-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.lab-tab, .lab-btn { padding: 5px 10px; font: 12px/1.2 var(--mono); background: #fff; color: var(--ink); border: 1px solid var(--rule); cursor: pointer; }
+.lab-tab.is-active, .lab-btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.lab-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.lab-ctl { display: flex; flex-direction: column; gap: 4px; font: 12.5px/1.3 var(--mono); color: var(--ink); }
+.lab-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.lab-metric { background: #fff; border: 1px solid var(--rule); padding: 8px 10px; font: 12px/1.3 var(--mono); color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+.lab-metric strong { font-size: 14px; color: var(--ink); }
+.lab-canvas-wrap { background: #fff; border: 1px solid var(--rule); padding: 8px; overflow-x: auto; }
+#lab-canvas { display: block; max-width: 100%; height: auto; }
 .scope-row { margin: 0 0 5px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .scope-row:last-child { margin-bottom: 0; }
 .scope-key { font-weight: 700; color: var(--ink); margin-right: 3px; }
@@ -133,6 +156,7 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <a href="../../network/index.html">Audit Map</a>
   <a href="../../audits/index.html">Completed Audits</a>
   <a href="../../queue/index.html">Priority Queue</a>
+  <a href="../../check/index.html">Check References</a>
   <a href="../../journals/index.html">Journals</a>
   <a href="../../subfields/index.html">Subfields</a>
   <a href="../../institutions/index.html">Institutions</a>
@@ -148,13 +172,17 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <span class="badge badge-clean">Reproduced clean</span>
   <h1>A Randomized Controlled Trial of Intrathecal 1% Chloroprocaine Versus 0.75% Hyperbaric Bupivacaine for Short Obstetric Procedures.</h1>
   <p class="citation-line">Brandon M Togioka, Praveen Tekkali, Shangyuan Ye, Shauna K Rakshe, Miriam M Treggiari &middot; <em>Cureus</em> (2025) &middot; <a href="https://doi.org/10.7759/cureus.97173" rel="noopener noreferrer">DOI: 10.7759/cureus.97173</a> &middot; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12714325/" rel="noopener noreferrer">PMC12714325</a></p>
+  <div class="action-bar" aria-label="Paper record and actions"><a class="action-btn" href="https://pubpeer.com/search?q=10.7759/cureus.97173" target="_blank" rel="noopener noreferrer">Search PubPeer</a><a class="action-btn" href="https://twitter.com/intent/tweet?text=Reproduced%20Clean%3A%20A%20Randomized%20Controlled%20Trial%20of%20Intrathecal%201%25%20Chloroprocaine%20Versus%200.75%25%20Hyperbaric%20Bupivacaine%20for%20Short%20Obstetric%20Procedures.&amp;url=https%3A//academicaudit.site/audits/clin-pmc12714325/" target="_blank" rel="noopener noreferrer">Share on X</a><button type="button" class="action-btn" data-copy-link="https://academicaudit.site/audits/clin-pmc12714325/">Copy link</button></div>
   <section class="plain-summary is-clean" aria-label="What this audit verified">
     <div class="plain-summary-label">What this audit verified</div>
     <p>This audit recomputed the trial&#x27;s primary and secondary endpoint tests from the printed means, standard deviations, sample sizes and confidence intervals, and recomputed the Fisher exact tests for the binary endpoints. All nine recomputed checks reproduced their printed p-values, intervals, or risk ratios within rounding bounds, and the arm and level counts sum to the printed totals. The trial enrolled 27 patients and was stopped early, so these results confirm internal arithmetic only and do not assess clinical efficacy or safety.</p>
   </section>
+  
   <div class="scope-strip" aria-label="Scope of examination"><div class="scope-row"><span class="scope-key">Examined:</span> <span class="scope-chip is-examined">JATS full-text XML</span><span class="scope-chip is-examined">published statistics and tables</span><span class="scope-chip is-examined">trial registry alignment</span><span class="scope-chip is-examined">supplementary spreadsheets and files</span></div></div>
   
+  
 </header>
+
 
 
 <article class="audit-body">
@@ -234,6 +262,27 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
 <h2>Limitations &amp; Scope of Verdict</h2>
 <p>The verdict REPRODUCED_CLEAN covers the nine sealed checks listed above. It means that those printed values reproduce from the printed summaries within the stated rounding bounds. It does not assess randomization, allocation concealment, outcome assessment, the choice of doses, or the clinical interpretation in the Discussion. The study enrolled 27 patients against a stated target of 50 and was stopped early, and the paper states that its estimates are low-powered. The first-ambulation interval (157, 94.7 to 219.3, printed P&lt;0.001) also reproduces from the printed summaries, with a derived two-sided p of 0.00002 and lower and upper limits in the rounding ranges 94.54 to 94.81 and 219.19 to 219.46, but it was not sealed because the regression check requires a numeric printed p value and the printed value is an inequality. The verdict does not extend to the Kaplan-Meier analyses, the bootstrap risk ratio intervals, the categorical P values in Table 4 that name no test, or the Table 4 and power-statement discrepancies listed above, none of which were counted. No supplementary file or individual-level records were available.</p>
 </article>
+<details class="verify-card"><summary>Verify in 5 seconds &middot; <code>verify_clin-pmc12714325.py</code> (Python 3 stdlib only)</summary><div class="verify-card-body"><div class="verify-card-actions"><button type="button" class="action-btn" id="copy-verify-py">Copy Python</button><button type="button" class="action-btn" id="dl-verify-py" data-filename="verify_clin-pmc12714325.py">Download .py</button></div><pre id="verify-py-code"><code># Standalone verification for Academic Audit clin-pmc12714325
+# Run: python verify_clin-pmc12714325.py
+import math
+
+# Check chk-enrollment-arm-denominator-conservation: denominator conservation
+subgroups_0 = [16, 11]
+diff_0 = sum(subgroups_0) + 0 - 27
+print(&quot;chk-enrollment-arm-denominator-conservation: sum =&quot;, sum(subgroups_0), &quot;claimed = 27, diff =&quot;, diff_0)
+
+# Check chk-table4-most-cephalad-bupivacaine-count-sum: denominator conservation
+subgroups_1 = [5, 8, 3]
+diff_1 = sum(subgroups_1) + 0 - 16
+print(&quot;chk-table4-most-cephalad-bupivacaine-count-sum: sum =&quot;, sum(subgroups_1), &quot;claimed = 16, diff =&quot;, diff_1)
+
+# Check chk-table4-most-cephalad-chloroprocaine-count-sum: denominator conservation
+subgroups_2 = [5, 5, 1]
+diff_2 = sum(subgroups_2) + 0 - 11
+print(&quot;chk-table4-most-cephalad-chloroprocaine-count-sum: sum =&quot;, sum(subgroups_2), &quot;claimed = 11, diff =&quot;, diff_2)
+
+# Canonical source URL: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=12714325&amp;retmode=xml
+</code></pre></div></details>
 <details class="tech-appendix">
   <summary>Technical verification table &amp; cryptographic provenance (9 checks)</summary>
   <div class="tech-content">
@@ -242,7 +291,7 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
       <tr><th>Verdict codes</th><td><code>REPRODUCED_CLEAN</code></td><th>Handling editor</th><td>Alexander Muacevic, John R Adler</td></tr>
       <tr><th>Review turnaround</th><td>Not listed</td><th>Canonical sources</th><td>2</td></tr>
       <tr><th>Verifier kernel</th><td><code><a href="https://github.com/ambientchiefbridge-cmd/academic-audit/commit/70c22f0466a774658ebe01c091b86b64b52bc2ba" rel="noopener noreferrer">70c22f0466a7</a></code></td><th>Examined layers</th><td><code>jats_xml, statistical_tables, trial_registry, supplementary_files</code></td></tr>
-      <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>b51d87af295205b15e38511992d35dc289d93b9785314781ff179b292ae47325</code></td></tr>
+      <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>debd9864b1eb487322545f20960ddc4039bee95b2248c6164589157f66e068da</code></td></tr>
     </table>
     <div class="checks-wrap">
       <table class="checks">
@@ -259,5 +308,35 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <a href="https://github.com/ambientchiefbridge-cmd/academic-audit/issues/new?template=rebuttal.yml&title=%5BREBUTTAL%5D%20clin-pmc12714325" rel="noopener noreferrer">Submit a correction or rebuttal</a> &middot;
   <a href="https://github.com/ambientchiefbridge-cmd/academic-audit/tree/main/audits/clin-pmc12714325" rel="noopener noreferrer">Source bundle</a>
 </footer>
+<script>
+(function() {
+  document.querySelectorAll("[data-copy-link]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const u = btn.getAttribute("data-copy-link") || location.href;
+      try { await navigator.clipboard.writeText(u); btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy link", 1400); } catch (_) {}
+    });
+  });
+  const cBtn = document.getElementById("copy-verify-py");
+  const dBtn = document.getElementById("dl-verify-py");
+  const codeEl = document.getElementById("verify-py-code");
+  if (cBtn && codeEl) {
+    cBtn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(codeEl.textContent || ""); cBtn.textContent = "Copied"; setTimeout(() => cBtn.textContent = "Copy Python", 1400); } catch (_) {}
+    });
+  }
+  if (dBtn && codeEl) {
+    dBtn.addEventListener("click", () => {
+      const blob = new Blob([codeEl.textContent || ""], {type: "text/x-python"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = dBtn.getAttribute("data-filename") || "verify.py";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+  }
+})();
+</script>
 </body>
 </html>

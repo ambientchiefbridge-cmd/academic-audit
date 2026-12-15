@@ -511,15 +511,27 @@ def _run_kernel_check(
                 paper_received_date=str(params.get("paper_received_date") or ""),
             )
         elif ctype == "spreadsheet_forensics":
-            ds_sid = str(params.get("dataset_source_id") or "")
-            if ds_sid not in sources:
-                return {}, errors + [f"Gate A: spreadsheet_forensics missing dataset_source_id {ds_sid!r} in sources"]
-            res = verify_spreadsheet_forensics(
-                raw_bytes=sources[ds_sid],
-                filename=str(params.get("filename") or "dataset.xlsx"),
-                group_col=params.get("group_col"),
-                has_header=bool(params.get("has_header", True)),
-            )
+            ss_mode = str(params.get("mode") or "full").strip().lower()
+            if ss_mode == "joule_law" and not str(params.get("dataset_source_id") or "").strip():
+                res = verify_spreadsheet_forensics(
+                    raw_bytes=b"",
+                    mode="joule_law",
+                    current_density=params.get("current_density"),
+                    voltage=params.get("voltage"),
+                    power_density=params.get("power_density"),
+                )
+            else:
+                ds_sid = str(params.get("dataset_source_id") or "")
+                if ds_sid not in sources:
+                    return {}, errors + [f"Gate A: spreadsheet_forensics missing dataset_source_id {ds_sid!r} in sources"]
+                res = verify_spreadsheet_forensics(
+                    raw_bytes=sources[ds_sid],
+                    filename=str(params.get("filename") or "dataset.xlsx"),
+                    group_col=params.get("group_col"),
+                    has_header=bool(params.get("has_header", True)),
+                    sheet_name=params.get("sheet_name"),
+                    mode=ss_mode,
+                )
         elif ctype == "correlation_matrix_forensics":
             res = verify_correlation_matrix_and_regression(**params)
         elif ctype == "supplement_conservation":

@@ -83,6 +83,7 @@ ALLOWED_PUBLIC_BLOB_HOSTS: set[str] = {
     "api.reporter.nih.gov",
     "api.nsf.gov",
     "www.courtlistener.com",
+    "static-content.springer.com",
 }
 PMC_S3_BUCKET_URL = "https://pmc-oa-opendata.s3.amazonaws.com"
 PMC_SUPP_NAME_RE = re.compile(r"(?:^|[._-])(?:esm|supp|mmc\d+|media-\d+|s\d+\.)", re.IGNORECASE)

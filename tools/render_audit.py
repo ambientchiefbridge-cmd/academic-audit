@@ -574,6 +574,338 @@ def _load_latest_notification(root: Path, work_id: str) -> dict[str, Any] | None
     return latest
 
 
+def _build_standalone_verify_script(work_id: str, proof: dict[str, Any], snapshot: dict[str, Any]) -> tuple[str, str]:
+    """Generate a compact standalone Python 3 reproduction script and requirement label for the bundle's checks."""
+    checks = [c for c in (proof.get("checks") or []) if isinstance(c, dict)]
+    uses_numpy = any(
+        str(c.get("check_type") or "").lower() == "seeded_rng_forensics"
+        and str((c.get("params") or {}).get("generator") or "").startswith("numpy_")
+        for c in checks
+    )
+    req_label = "Python 3 + NumPy" if uses_numpy else "Python 3 stdlib only"
+    lines: list[str] = [
+        f"# Standalone verification for Academic Audit {work_id}",
+        f"# Run: python verify_{work_id}.py",
+        "import math",
+    ]
+    if uses_numpy:
+        lines.append("import numpy as np")
+    lines.append("")
+
+    emitted = 0
+    for chk in checks:
+        ctype = str(chk.get("check_type") or "").strip().lower()
+        cid = str(chk.get("id") or f"check_{emitted + 1}")
+        p = chk.get("params") or {}
+        if ctype == "seeded_rng_forensics" and str(p.get("mode") or "affine").lower() == "affine":
+            vals = list(p.get("values") or [])
+            if len(vals) >= 6 and str(p.get("generator") or "") == "numpy_legacy:normal":
+                seed = int(p.get("seed", 42))
+                off = int(p.get("offset", 0))
+                sample_n = min(15, len(vals))
+                lines.append(f"# Check {cid}: {ctype}")
+                lines.append(f"obs_{emitted} = {vals[:sample_n]!r}  # first {sample_n} of {len(vals)} values")
+                lines.append(f"z_{emitted} = np.random.RandomState({seed}).standard_normal({off + len(vals)})[{off}:{off + sample_n}]")
+                lines.append(f"r_{emitted} = float(np.corrcoef(obs_{emitted}, z_{emitted})[0, 1])")
+                lines.append(f'print("{cid}: n={len(vals)}, Pearson r =", round(r_{emitted}, 6))')
+                lines.append("")
+                emitted += 1
+        elif ctype == "supplement_conservation" and str(p.get("mode") or "denominator_conservation").lower() == "denominator_conservation":
+            main_n = p.get("main_text_n")
+            subs = list(p.get("supplement_subgroup_ns") or [])
+            decl = int(p.get("declared_missing_or_excluded") or 0)
+            if main_n is not None and subs:
+                lines.append(f"# Check {cid}: denominator conservation")
+                lines.append(f"subgroups_{emitted} = {subs!r}")
+                lines.append(f"diff_{emitted} = sum(subgroups_{emitted}) + {decl} - {int(main_n)}")
+                lines.append(f'print("{cid}: sum =", sum(subgroups_{emitted}), "claimed = {int(main_n)}, diff =", diff_{emitted})')
+                lines.append("")
+                emitted += 1
+        elif ctype == "grim":
+            m_val = p.get("reported_mean")
+            n_val = p.get("n")
+            items = int(p.get("items_per_score") or 1)
+            dec = int(p.get("decimals") or 2)
+            if m_val is not None and n_val is not None:
+                lines.append(f"# Check {cid}: GRIM integer-mean feasibility")
+                lines.append(f"mean_{emitted}, n_{emitted}, k_{emitted}, dec_{emitted} = {float(m_val)!r}, {int(n_val)}, {items}, {dec}")
+                lines.append(f"step_{emitted} = 0.5 * (10 ** (-dec_{emitted}))")
+                lines.append(f"lo_{emitted} = math.ceil((mean_{emitted} - step_{emitted}) * n_{emitted} * k_{emitted} - 1e-12)")
+                lines.append(f"hi_{emitted} = math.floor((mean_{emitted} + step_{emitted}) * n_{emitted} * k_{emitted} + 1e-12)")
+                lines.append(f'print("{cid}: valid integer sum =", lo_{emitted} <= hi_{emitted}, "range =", (lo_{emitted}, hi_{emitted}))')
+                lines.append("")
+                emitted += 1
+        elif ctype == "contingency":
+            cells = p.get("cells")
+            if isinstance(cells, list) and len(cells) == 2:
+                lines.append(f"# Check {cid}: 2x2 contingency exact odds ratio / sum")
+                lines.append(f"cells_{emitted} = {cells!r}")
+                lines.append(f'print("{cid}: total =", sum(sum(r) for r in cells_{emitted}), "row_sums =", [sum(r) for r in cells_{emitted}])')
+                lines.append("")
+                emitted += 1
+        elif ctype == "spreadsheet_forensics" and str(p.get("mode") or "") == "source_data_arrays":
+            lab_sets = proof.get("interactive_lab") or []
+            if lab_sets and isinstance(lab_sets[0], dict) and lab_sets[0].get("a") and lab_sets[0].get("b"):
+                ds0 = lab_sets[0]
+                a_vals = list(ds0["a"])[:10]
+                b_vals = list(ds0["b"])[:10]
+                lines.append(f"# Check {cid}: Source Data scalar / affine comparison (first {len(a_vals)} rows)")
+                lines.append(f"a_{emitted} = {a_vals!r}")
+                lines.append(f"b_{emitted} = {b_vals!r}")
+                lines.append(f"ratios_{emitted} = [round(b / a, 6) for a, b in zip(a_{emitted}, b_{emitted}) if a]")
+                lines.append(f'print("{cid}: row ratios b/a =", ratios_{emitted}, "unique =", sorted(set(ratios_{emitted})))')
+                lines.append("")
+                emitted += 1
+        if emitted >= 5:
+            break
+
+    if emitted == 0:
+        lines.append(f'verdict = {str(proof.get("overall_verdict") or "")!r}')
+        lines.append(f'codes = {[str(c.get("claimed_verdict") or "") for c in checks]!r}')
+        lines.append(f'print("{work_id}:", verdict, codes)')
+
+    # Also embed dataset preview for interactive lab if present and not yet printed
+    lab_sets = [d for d in (proof.get("interactive_lab") or []) if isinstance(d, dict)]
+    if emitted > 0 and snapshot.get("sources"):
+        src_urls = [str(s.get("url") or "") for s in (snapshot.get("sources") or []) if isinstance(s, dict) and s.get("url")]
+        if src_urls:
+            lines.append("# Canonical source URL: " + src_urls[0])
+
+    return "\n".join(lines).rstrip() + "\n", req_label
+
+
+def _build_interactive_lab_html(work_id: str, proof: dict[str, Any]) -> str:
+    """Render a zero-dependency HTML5 canvas Source Data subtraction/scaling playground when datasets are supplied."""
+    raw_sets = [d for d in (proof.get("interactive_lab") or []) if isinstance(d, dict)]
+    datasets: list[dict[str, Any]] = []
+    for idx, ds in enumerate(raw_sets):
+        a = ds.get("a") or []
+        b = ds.get("b") or []
+        if not (isinstance(a, list) and isinstance(b, list) and len(a) >= 5 and len(a) == len(b)):
+            continue
+        x = ds.get("x")
+        if not (isinstance(x, list) and len(x) == len(a)):
+            x = list(range(1, len(a) + 1))
+        exact_scale = float(ds.get("exact_scale", 1.0))
+        exact_offset = float(ds.get("exact_offset", 0.0))
+        datasets.append(
+            {
+                "id": str(ds.get("id") or f"ds_{idx}"),
+                "title": str(ds.get("title") or f"Dataset {idx + 1}"),
+                "subtitle": str(ds.get("subtitle") or ""),
+                "x_label": str(ds.get("x_label") or "Index"),
+                "y_label": str(ds.get("y_label") or "Value"),
+                "series_a_label": str(ds.get("series_a_label") or "Reference A"),
+                "series_b_label": str(ds.get("series_b_label") or "Published B"),
+                "x": [float(v) for v in x],
+                "a": [float(v) for v in a],
+                "b": [float(v) for v in b],
+                "exact_scale": exact_scale,
+                "exact_offset": exact_offset,
+                "scale_min": float(ds.get("scale_min", min(0.5, exact_scale * 0.5))),
+                "scale_max": float(ds.get("scale_max", max(2.0, exact_scale * 1.5))),
+                "offset_min": float(ds.get("offset_min", min(-100.0, exact_offset - 100.0))),
+                "offset_max": float(ds.get("offset_max", max(100.0, exact_offset + 100.0))),
+                "snap_label": str(ds.get("snap_label") or "Snap to Exact Match"),
+            }
+        )
+    if not datasets:
+        return ""
+
+    payload_json = json.dumps(datasets, ensure_ascii=False).replace("</", "<\\/")
+    tabs_html = ""
+    if len(datasets) > 1:
+        tab_btns = []
+        for idx, ds in enumerate(datasets):
+            cls = "lab-tab is-active" if idx == 0 else "lab-tab"
+            tab_btns.append(
+                f'<button type="button" class="{cls}" data-lab-idx="{idx}">{html.escape(ds["title"])}</button>'
+            )
+        tabs_html = '<div class="lab-tabs">' + "".join(tab_btns) + "</div>"
+
+    return f"""<section class="interactive-lab" aria-label="Interactive Source Data Lab">
+  <div class="lab-head">
+    <div>
+      <span class="lab-kicker">Interactive Source Data Lab</span>
+      <h2>Test the numerical relationship live</h2>
+    </div>
+    <div class="lab-actions">
+      <button type="button" class="lab-btn lab-btn-primary" id="lab-snap-btn">Snap to Exact Match</button>
+      <button type="button" class="lab-btn" id="lab-reset-btn">Reset</button>
+    </div>
+  </div>
+  <p class="lab-sub" id="lab-subtitle">{html.escape(datasets[0]["subtitle"])}</p>
+  {tabs_html}
+  <div class="lab-controls">
+    <label class="lab-ctl">
+      <span>Scale Multiplier (k): <strong id="lab-scale-val">1.0000</strong></span>
+      <input type="range" id="lab-scale-slider" step="0.0001">
+    </label>
+    <label class="lab-ctl">
+      <span>Vertical Offset (c): <strong id="lab-offset-val">0.0000</strong></span>
+      <input type="range" id="lab-offset-slider" step="0.001">
+    </label>
+  </div>
+  <div class="lab-metrics">
+    <div class="lab-metric"><span>Pearson r (k&middot;A + c vs B)</span><strong id="lab-m-corr">-</strong></div>
+    <div class="lab-metric"><span>Max |residual|</span><strong id="lab-m-max">-</strong></div>
+    <div class="lab-metric"><span>Residual SD</span><strong id="lab-m-sd">-</strong></div>
+  </div>
+  <div class="lab-canvas-wrap">
+    <canvas id="lab-canvas" width="780" height="360"></canvas>
+  </div>
+  <script id="lab-data-json" type="application/json">{payload_json}</script>
+  <script>
+  (function() {{
+    const el = document.getElementById("lab-data-json");
+    if (!el) return;
+    const sets = JSON.parse(el.textContent || "[]");
+    if (!sets.length) return;
+    let cur = 0;
+    const sSlider = document.getElementById("lab-scale-slider");
+    const oSlider = document.getElementById("lab-offset-slider");
+    const sVal = document.getElementById("lab-scale-val");
+    const oVal = document.getElementById("lab-offset-val");
+    const mCorr = document.getElementById("lab-m-corr");
+    const mMax = document.getElementById("lab-m-max");
+    const mSd = document.getElementById("lab-m-sd");
+    const subEl = document.getElementById("lab-subtitle");
+    const snapBtn = document.getElementById("lab-snap-btn");
+    const resetBtn = document.getElementById("lab-reset-btn");
+    const canvas = document.getElementById("lab-canvas");
+    const ctx = canvas.getContext("2d");
+
+    function loadDataset(idx, snap) {{
+      cur = idx;
+      const ds = sets[cur];
+      subEl.textContent = ds.subtitle || "";
+      sSlider.min = ds.scale_min;
+      sSlider.max = ds.scale_max;
+      sSlider.step = Math.max(0.0001, (ds.scale_max - ds.scale_min) / 1000);
+      oSlider.min = ds.offset_min;
+      oSlider.max = ds.offset_max;
+      oSlider.step = Math.max(0.001, (ds.offset_max - ds.offset_min) / 1000);
+      if (snap) {{
+        sSlider.value = ds.exact_scale;
+        oSlider.value = ds.exact_offset;
+      }} else {{
+        sSlider.value = (ds.scale_min <= 1 && ds.scale_max >= 1) ? 1.0 : ((ds.scale_min + ds.scale_max) / 2);
+        oSlider.value = (ds.offset_min <= 0 && ds.offset_max >= 0) ? 0.0 : ((ds.offset_min + ds.offset_max) / 2);
+      }}
+      snapBtn.textContent = ds.snap_label || "Snap to Exact Match";
+      document.querySelectorAll(".lab-tab").forEach((b, bi) => b.classList.toggle("is-active", bi === cur));
+      render();
+    }}
+
+    function render() {{
+      const ds = sets[cur];
+      const k = parseFloat(sSlider.value);
+      const c = parseFloat(oSlider.value);
+      sVal.textContent = k.toFixed(4);
+      oVal.textContent = c.toFixed(3);
+      const n = ds.a.length;
+      const pred = new Array(n);
+      const res = new Array(n);
+      let meanP = 0, meanB = 0, meanR = 0, maxAbs = 0;
+      for (let i = 0; i < n; i++) {{
+        const pv = k * ds.a[i] + c;
+        const rv = ds.b[i] - pv;
+        pred[i] = pv;
+        res[i] = rv;
+        meanP += pv;
+        meanB += ds.b[i];
+        meanR += rv;
+        const av = Math.abs(rv);
+        if (av > maxAbs) maxAbs = av;
+      }}
+      meanP /= n; meanB /= n; meanR /= n;
+      let cov = 0, vp = 0, vb = 0, vr = 0;
+      for (let i = 0; i < n; i++) {{
+        const dp = pred[i] - meanP;
+        const db = ds.b[i] - meanB;
+        const dr = res[i] - meanR;
+        cov += dp * db; vp += dp * dp; vb += db * db; vr += dr * dr;
+      }}
+      const corr = (vp > 0 && vb > 0) ? (cov / Math.sqrt(vp * vb)) : 0;
+      const rSd = Math.sqrt(vr / n);
+      mCorr.textContent = corr.toFixed(6);
+      mMax.textContent = maxAbs < 1e-3 ? maxAbs.toExponential(2) : maxAbs.toFixed(3);
+      mSd.textContent = rSd < 1e-3 ? rSd.toExponential(2) : rSd.toFixed(3);
+
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, W, H);
+      const padL = 56, padR = 18;
+      const xMin = Math.min(...ds.x), xMax = Math.max(...ds.x);
+      const sx = (v) => padL + ((v - xMin) / Math.max(1e-9, xMax - xMin)) * (W - padL - padR);
+
+      // Top panel: B vs k*A + c
+      const tTop = 24, tH = 175;
+      const yMin = Math.min(...ds.b, ...pred);
+      const yMax = Math.max(...ds.b, ...pred);
+      const ySpan = Math.max(1e-6, yMax - yMin);
+      const syT = (v) => tTop + tH - ((v - yMin) / ySpan) * tH;
+
+      ctx.strokeStyle = "#e5e7eb"; ctx.lineWidth = 1;
+      ctx.strokeRect(padL, tTop, W - padL - padR, tH);
+      ctx.fillStyle = "#4b5563"; ctx.font = "11px monospace";
+      ctx.fillText(ds.series_b_label + " (red) vs " + k.toFixed(3) + " * " + ds.series_a_label + " + " + c.toFixed(1) + " (blue)", padL, 15);
+      ctx.fillText(yMax.toFixed(1), 6, tTop + 10);
+      ctx.fillText(yMin.toFixed(1), 6, tTop + tH);
+
+      ctx.strokeStyle = "#961b14"; ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) {{
+        const px = sx(ds.x[i]), py = syT(ds.b[i]);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }}
+      ctx.stroke();
+
+      ctx.strokeStyle = "#173b6c"; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) {{
+        const px = sx(ds.x[i]), py = syT(pred[i]);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }}
+      ctx.stroke();
+
+      // Bottom panel: residual B - (k*A + c)
+      const bTop = 232, bH = 105;
+      const rLim = Math.max(1.0, maxAbs * 1.15);
+      const syB = (v) => bTop + bH / 2 - (v / rLim) * (bH / 2);
+      ctx.strokeStyle = "#e5e7eb"; ctx.lineWidth = 1;
+      ctx.strokeRect(padL, bTop, W - padL - padR, bH);
+      ctx.strokeStyle = "#9ca3af"; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(padL, syB(0)); ctx.lineTo(W - padR, syB(0)); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#4b5563";
+      ctx.fillText("Live residual: B - (k * A + c)", padL, bTop - 8);
+      ctx.fillText("+" + rLim.toFixed(1), 6, bTop + 10);
+      ctx.fillText("-" + rLim.toFixed(1), 6, bTop + bH);
+
+      ctx.strokeStyle = maxAbs < 1.0 ? "#165b33" : "#b45309"; ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) {{
+        const px = sx(ds.x[i]), py = syB(res[i]);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }}
+      ctx.stroke();
+    }}
+
+    sSlider.addEventListener("input", render);
+    oSlider.addEventListener("input", render);
+    snapBtn.addEventListener("click", () => loadDataset(cur, true));
+    resetBtn.addEventListener("click", () => loadDataset(cur, false));
+    document.querySelectorAll(".lab-tab").forEach((b) => {{
+      b.addEventListener("click", () => loadDataset(parseInt(b.getAttribute("data-lab-idx") || "0", 10), false));
+    }});
+    loadDataset(0, false);
+  }})();
+  </script>
+</section>"""
+
+
 def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
     bundle_dir = root / "audits" / work_id
     proof = json.loads((bundle_dir / "proof.json").read_text(encoding="utf-8"))
@@ -792,6 +1124,63 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
     social_img_alt = f"Academic Audit {verdict_label} card for {work_id}: {title}"
 
     canonical_url = f"{PAGES_BASE_URL}/audits/{work_id}/"
+    cited_by = work_meta.get("cited_by_count")
+    cited_pill_html = ""
+    if isinstance(cited_by, int) and cited_by > 0:
+        cited_pill_html = f'<span class="meta-pill">{cited_by:,} citations</span>'
+    pubpeer_q = clean_doi if doi else title
+    pubpeer_url = "https://pubpeer.com/search?q=" + urllib.parse.quote(pubpeer_q)
+    share_x_url = (
+        "https://twitter.com/intent/tweet?text="
+        + urllib.parse.quote(f"{verdict_label}: {title}")
+        + "&url="
+        + urllib.parse.quote(canonical_url)
+    )
+    action_bar_html = (
+        '<div class="action-bar" aria-label="Paper record and actions">'
+        f"{cited_pill_html}"
+        f'<a class="action-btn" href="{html.escape(pubpeer_url, quote=True)}" target="_blank" rel="noopener noreferrer">Search PubPeer</a>'
+        f'<a class="action-btn" href="{html.escape(share_x_url, quote=True)}" target="_blank" rel="noopener noreferrer">Share on X</a>'
+        f'<button type="button" class="action-btn" data-copy-link="{html.escape(canonical_url, quote=True)}">Copy link</button>'
+        "</div>"
+    )
+
+    unexamined_labels = list(scope_info.get("unexamined_labels") or [])
+    explicit_stands = str(proof.get("what_still_stands") or "").strip()
+    what_still_stands_html = ""
+    if not is_clean:
+        if explicit_stands:
+            stands_text = explicit_stands
+        elif unexamined_labels:
+            stands_text = (
+                "This audit checked only the examined layers above. It did not evaluate "
+                + ", ".join(unexamined_labels[:4])
+                + "."
+            )
+        else:
+            stands_text = "Claims outside the specific anchored tables, figures, or files listed above were not re-evaluated."
+        what_still_stands_html = (
+            '<div class="what-still-stands" aria-label="What still stands">'
+            f'<span class="scope-key">What still stands:</span> {html.escape(stands_text)}'
+            "</div>"
+        )
+
+    verify_py_code, verify_req_label = _build_standalone_verify_script(work_id, proof, snapshot)
+    verify_open_attr = " open" if not is_clean else ""
+    verify_card_html = (
+        f'<details class="verify-card"{verify_open_attr}>'
+        f'<summary>Verify in 5 seconds &middot; <code>verify_{html.escape(work_id)}.py</code> ({html.escape(verify_req_label)})</summary>'
+        '<div class="verify-card-body">'
+        '<div class="verify-card-actions">'
+        '<button type="button" class="action-btn" id="copy-verify-py">Copy Python</button>'
+        f'<button type="button" class="action-btn" id="dl-verify-py" data-filename="verify_{html.escape(work_id)}.py">Download .py</button>'
+        "</div>"
+        f'<pre id="verify-py-code"><code>{html.escape(verify_py_code)}</code></pre>'
+        "</div>"
+        "</details>"
+    )
+
+    interactive_lab_html = _build_interactive_lab_html(work_id, proof)
     about_work: dict[str, Any] = {
         "@type": "ScholarlyArticle",
         "name": title,
@@ -919,7 +1308,30 @@ main {{ max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 4
 .plain-summary.is-clean .plain-summary-label {{ color: var(--forest); }}
 .plain-summary p {{ margin: 0 0 8px; font: 16.5px/1.58 var(--serif); color: var(--ink); }}
 .plain-summary p:last-child {{ margin-bottom: 0; }}
-.scope-strip, .version-strip, .notify-strip {{ margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }}
+.scope-strip, .version-strip, .notify-strip, .what-still-stands {{ margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }}
+.action-bar {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }}
+.meta-pill {{ display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: var(--paper-tint); border: 1px solid var(--rule); color: var(--ink); }}
+.action-btn {{ display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: #fff; color: var(--link); border: 1px solid var(--rule); text-decoration: none; cursor: pointer; }}
+.action-btn:hover {{ border-color: var(--ink); color: var(--ink); }}
+.verify-card {{ margin: 22px 0; border: 1px solid var(--rule); background: var(--paper-tint); padding: 10px 14px; }}
+.verify-card summary {{ cursor: pointer; font: 700 13.5px/1.4 var(--mono); color: var(--ink); }}
+.verify-card-body {{ margin-top: 10px; }}
+.verify-card-actions {{ display: flex; gap: 8px; margin-bottom: 8px; }}
+.interactive-lab {{ margin: 22px 0; padding: 16px; border: 1px solid var(--rule); background: var(--paper-tint); }}
+.lab-head {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }}
+.lab-kicker {{ font: 700 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--link); display: block; }}
+.interactive-lab h2 {{ font: 700 19px/1.25 var(--serif); margin: 4px 0 0; color: var(--ink); }}
+.lab-sub {{ font: 13.5px/1.45 var(--serif); color: var(--muted); margin: 8px 0 12px; }}
+.lab-tabs, .lab-actions {{ display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }}
+.lab-tab, .lab-btn {{ padding: 5px 10px; font: 12px/1.2 var(--mono); background: #fff; color: var(--ink); border: 1px solid var(--rule); cursor: pointer; }}
+.lab-tab.is-active, .lab-btn-primary {{ background: var(--ink); color: var(--paper); border-color: var(--ink); }}
+.lab-controls {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 12px; }}
+.lab-ctl {{ display: flex; flex-direction: column; gap: 4px; font: 12.5px/1.3 var(--mono); color: var(--ink); }}
+.lab-metrics {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }}
+.lab-metric {{ background: #fff; border: 1px solid var(--rule); padding: 8px 10px; font: 12px/1.3 var(--mono); color: var(--muted); display: flex; flex-direction: column; gap: 3px; }}
+.lab-metric strong {{ font-size: 14px; color: var(--ink); }}
+.lab-canvas-wrap {{ background: #fff; border: 1px solid var(--rule); padding: 8px; overflow-x: auto; }}
+#lab-canvas {{ display: block; max-width: 100%; height: auto; }}
 .scope-row {{ margin: 0 0 5px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }}
 .scope-row:last-child {{ margin-bottom: 0; }}
 .scope-key {{ font-weight: 700; color: var(--ink); margin-right: 3px; }}
@@ -980,6 +1392,7 @@ footer {{ max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 2
   <a href="../../network/index.html">Audit Map</a>
   <a href="../../audits/index.html">Completed Audits</a>
   <a href="../../queue/index.html">Priority Queue</a>
+  <a href="../../check/index.html">Check References</a>
   <a href="../../journals/index.html">Journals</a>
   <a href="../../subfields/index.html">Subfields</a>
   <a href="../../institutions/index.html">Institutions</a>
@@ -995,19 +1408,23 @@ footer {{ max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 2
   <span class="badge {badge_class}">{html.escape(verdict_eyebrow)}</span>
   <h1>{html.escape(title)}</h1>
   <p class="citation-line">{citation_html}</p>
+  {action_bar_html}
   <section class="{plain_box_cls}" aria-label="{html.escape(summary_heading)}">
     <div class="plain-summary-label">{html.escape(summary_heading)}</div>
     {summary_paras}
   </section>
+  {what_still_stands_html}
   {scope_strip_html}
   {version_strip_html}
   {notify_strip_html}
 </header>
 {rebuttal_html}
+{interactive_lab_html}
 {exhibits_html}
 <article class="audit-body">
 {body_html}
 </article>
+{verify_card_html}
 <details class="tech-appendix">
   <summary>Technical verification table &amp; cryptographic provenance ({len(check_rows)} check{'s' if len(check_rows) != 1 else ''})</summary>
   <div class="tech-content">
@@ -1033,6 +1450,36 @@ footer {{ max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 2
   <a href="{rebuttal_issue_url}" rel="noopener noreferrer">Submit a correction or rebuttal</a> &middot;
   <a href="{REPO_URL}/tree/main/audits/{html.escape(work_id)}" rel="noopener noreferrer">Source bundle</a>
 </footer>
+<script>
+(function() {{
+  document.querySelectorAll("[data-copy-link]").forEach((btn) => {{
+    btn.addEventListener("click", async () => {{
+      const u = btn.getAttribute("data-copy-link") || location.href;
+      try {{ await navigator.clipboard.writeText(u); btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy link", 1400); }} catch (_) {{}}
+    }});
+  }});
+  const cBtn = document.getElementById("copy-verify-py");
+  const dBtn = document.getElementById("dl-verify-py");
+  const codeEl = document.getElementById("verify-py-code");
+  if (cBtn && codeEl) {{
+    cBtn.addEventListener("click", async () => {{
+      try {{ await navigator.clipboard.writeText(codeEl.textContent || ""); cBtn.textContent = "Copied"; setTimeout(() => cBtn.textContent = "Copy Python", 1400); }} catch (_) {{}}
+    }});
+  }}
+  if (dBtn && codeEl) {{
+    dBtn.addEventListener("click", () => {{
+      const blob = new Blob([codeEl.textContent || ""], {{type: "text/x-python"}});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = dBtn.getAttribute("data-filename") || "verify.py";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }});
+  }}
+}})();
+</script>
 </body>
 </html>
 """

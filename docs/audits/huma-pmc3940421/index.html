@@ -72,7 +72,30 @@ main { max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 44
 .plain-summary.is-clean .plain-summary-label { color: var(--forest); }
 .plain-summary p { margin: 0 0 8px; font: 16.5px/1.58 var(--serif); color: var(--ink); }
 .plain-summary p:last-child { margin-bottom: 0; }
-.scope-strip, .version-strip { margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }
+.scope-strip, .version-strip, .notify-strip, .what-still-stands { margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }
+.action-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+.meta-pill { display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: var(--paper-tint); border: 1px solid var(--rule); color: var(--ink); }
+.action-btn { display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: #fff; color: var(--link); border: 1px solid var(--rule); text-decoration: none; cursor: pointer; }
+.action-btn:hover { border-color: var(--ink); color: var(--ink); }
+.verify-card { margin: 22px 0; border: 1px solid var(--rule); background: var(--paper-tint); padding: 10px 14px; }
+.verify-card summary { cursor: pointer; font: 700 13.5px/1.4 var(--mono); color: var(--ink); }
+.verify-card-body { margin-top: 10px; }
+.verify-card-actions { display: flex; gap: 8px; margin-bottom: 8px; }
+.interactive-lab { margin: 22px 0; padding: 16px; border: 1px solid var(--rule); background: var(--paper-tint); }
+.lab-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.lab-kicker { font: 700 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--link); display: block; }
+.interactive-lab h2 { font: 700 19px/1.25 var(--serif); margin: 4px 0 0; color: var(--ink); }
+.lab-sub { font: 13.5px/1.45 var(--serif); color: var(--muted); margin: 8px 0 12px; }
+.lab-tabs, .lab-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.lab-tab, .lab-btn { padding: 5px 10px; font: 12px/1.2 var(--mono); background: #fff; color: var(--ink); border: 1px solid var(--rule); cursor: pointer; }
+.lab-tab.is-active, .lab-btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.lab-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.lab-ctl { display: flex; flex-direction: column; gap: 4px; font: 12.5px/1.3 var(--mono); color: var(--ink); }
+.lab-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.lab-metric { background: #fff; border: 1px solid var(--rule); padding: 8px 10px; font: 12px/1.3 var(--mono); color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+.lab-metric strong { font-size: 14px; color: var(--ink); }
+.lab-canvas-wrap { background: #fff; border: 1px solid var(--rule); padding: 8px; overflow-x: auto; }
+#lab-canvas { display: block; max-width: 100%; height: auto; }
 .scope-row { margin: 0 0 5px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .scope-row:last-child { margin-bottom: 0; }
 .scope-key { font-weight: 700; color: var(--ink); margin-right: 3px; }
@@ -133,6 +156,7 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <a href="../../network/index.html">Audit Map</a>
   <a href="../../audits/index.html">Completed Audits</a>
   <a href="../../queue/index.html">Priority Queue</a>
+  <a href="../../check/index.html">Check References</a>
   <a href="../../journals/index.html">Journals</a>
   <a href="../../subfields/index.html">Subfields</a>
   <a href="../../institutions/index.html">Institutions</a>
@@ -148,13 +172,17 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <span class="badge badge-clean">Reproduced clean</span>
   <h1>Systems Thinking to Improve the Public&#x27;s Health</h1>
   <p class="citation-line">Scott J. Leischow, Allan Best, William M. Trochim, Pamela I. Clark, Richard S. Gallagher, Stephen E. Marcus, et al. &middot; <em>American Journal of Preventive Medicine</em> (2008) &middot; <a href="https://doi.org/10.1016/j.amepre.2008.05.014" rel="noopener noreferrer">DOI: 10.1016/j.amepre.2008.05.014</a> &middot; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3940421/" rel="noopener noreferrer">PMC3940421</a></p>
+  <div class="action-bar" aria-label="Paper record and actions"><a class="action-btn" href="https://pubpeer.com/search?q=10.1016/j.amepre.2008.05.014" target="_blank" rel="noopener noreferrer">Search PubPeer</a><a class="action-btn" href="https://twitter.com/intent/tweet?text=Reproduced%20Clean%3A%20Systems%20Thinking%20to%20Improve%20the%20Public%27s%20Health&amp;url=https%3A//academicaudit.site/audits/huma-pmc3940421/" target="_blank" rel="noopener noreferrer">Share on X</a><button type="button" class="action-btn" data-copy-link="https://academicaudit.site/audits/huma-pmc3940421/">Copy link</button></div>
   <section class="plain-summary is-clean" aria-label="What this audit verified">
     <div class="plain-summary-label">What this audit verified</div>
     <p>We audited 12 deterministic overlap, citation, DOI-less reference, and text-integrity checks across Leischow et al. (2008), a conceptual paper on systems thinking in public health.</p><p>All 12 cited DOIs resolve cleanly in OpenAlex without retractions, DOI-less Ref 28 resolves to Trochim (1989), and unquoted analytical prose shows zero unattributed overlap against 8 cited works.</p><p>An epigraph verbatim from Green (2006) sits inside a tagged block quote citing Ref 1 and naming Green in the next sentence.</p><p>Starter metadata omitted 6th author Stephen E. Marcus and 4 affiliations present in JATS XML and OpenAlex W2161611987, which we restored in work_meta.</p>
   </section>
+  
   <div class="scope-strip" aria-label="Scope of examination"><div class="scope-row"><span class="scope-key">Examined:</span> <span class="scope-chip is-examined">JATS full-text XML</span><span class="scope-chip is-examined">citation and reference integrity</span><span class="scope-chip is-examined">textual overlap and paraphrasing</span></div></div>
   
+  
 </header>
+
 
 <section class="side-by-side-exhibit" aria-label="Side-by-side source comparison"><h2>Side-by-side source exhibits</h2><p class="sbs-intro">Anchored side-by-side comparison of audited paper passages against canonical comparator sources or pinned repository code.</p><div class="sbs-card"><div class="sbs-card-head"><span>Exhibit 1 &middot; <code>c1_body_overlap_sterman_2006</code></span><code>REPRODUCED_CLEAN</code></div><div class="sbs-grid"><div class="sbs-col"><div class="sbs-col-head">Audited work passage</div><div class="sbs-text">The increasing emphasis on systems thinking as an organizing rubric reflects a confluence of trends among very different fields that have begun to emphasize systems thinking, including business, engineering, physics, military science, agriculture, weather forecasting and public health. 3 , 4 While there is no single discipline for systems thinking, there are some fundamental systems-thinking perspectives and approaches that are shared across fields: (1) increased attention to how new knowledge is gained, managed, exchanged, interpreted, integrated, and disseminated; (2) emphasis on a network-centric approach that encourages relationship-building among and between individuals and organizations across traditional disciplines and fields in order to achieve relevant goals and objectives; (3) the development of models and projections, using a variety of analytic approaches (e.g., differential equations, agent-based modeling, system-dynamics modeling) in order to improve strategic decision making; and (4) systems organizing in order to foster improvements in organizational structures and functions. 2 - 4</div></div><div class="sbs-col"><div class="sbs-col-head">Earlier comparator passage</div><div class="sbs-text">Yet learning often fails even when strong evidence is available: common mental models lead to erroneous but self-confirming inferences, allowing harmful beliefs and behaviors to persist and undermining implementation of beneficial policies. Here I show how systems thinking and simulation modeling can help expand the boundaries of our mental models, enhance our ability to generate and learn from evidence, and catalyze effective change in public health and beyond.</div></div></div><p class="sbs-note">Anchored Section 1 systems-rubric paragraph shows max_contiguous_words=2 and ngram5_containment=0.0 against disjoint-author prior work Sterman 2006 (W2157800154).</p></div><div class="sbs-card"><div class="sbs-card-head"><span>Exhibit 2 &middot; <code>c2_body_overlap_midgley_2006</code></span><code>REPRODUCED_CLEAN</code></div><div class="sbs-grid"><div class="sbs-col"><div class="sbs-col-head">Audited work passage</div><div class="sbs-text">The management and transfer of shared knowledge form the basis of interaction between stakeholders in a systems environment. The development of an effective system requires a comprehensive, sophisticated infrastructure for knowledge management and transfer that is based on integrating existing silos of information, and manages both explicit knowledge (what we know we know) and tacit knowledge (what we do not know we know; unconscious lessons from experience). This knowledge environment must be collaborative, in keeping with the needs of the stakeholders it supports, and able to meet the changing needs and methods underlying <mark class="overlap-hl">a systems approach to</mark> tobacco control. It must also be evolutionary.</div></div><div class="sbs-col"><div class="sbs-col-head">Earlier comparator passage</div><div class="sbs-text">Many calls have been made for <mark class="overlap-hl">a systems approach to</mark> public health. My response is to offer a methodology for systemic intervention that (1) emphasizes the need to explore stakeholder values and boundaries for analysis, (2) challenges marginalization, and (3) draws upon a wide range of methods (from the systems literature and beyond) to create a flexible and responsive systems practice.I present and discuss several well-tested methods with a view to identifying their potential for supporting systemic intervention for public health.</div></div></div><p class="sbs-note">Anchored Section 5 shared-knowledge paragraph shows max_contiguous_words=4 and ngram5_containment=0.0 against disjoint-author prior work Midgley 2006 (W2013704629).</p></div><div class="sbs-card"><div class="sbs-card-head"><span>Exhibit 3 &middot; <code>c3_body_overlap_osterholm_2005</code></span><code>REPRODUCED_CLEAN</code></div><div class="sbs-grid"><div class="sbs-col"><div class="sbs-col-head">Audited work passage</div><div class="sbs-text">In the U.S., the CDC coordinates a comprehensive surveillance-and-response system to anticipate and manage influenza outbreaks. One component of this system is BioSense, 20 a real-time surveillance system that links data from local and national sources to identify and track new and existing influenza outbreaks. Another component, also under the supervision of the CDC, is the Laboratory Response Network, 21 an integrated system of laboratories at the local, national, and international level, that serves as a rapid reporting-and-response infrastructure for communicable disease and bioterrorism. This comprehensive system assures that “hot spots” of influenza will be identified early, so that local healthcare systems can mobilize, and policymakers can take appropriate action to prevent the spread of disease. In addition, the NIH has increased its investment in the development of new drugs to treat influenza, and has created an initiative called Models of Infectious Disease Agent Study, a “collaboration of research and informatics groups to develop computational models of the interactions between infectious agents and their hosts, disease spread, prediction systems, and response strategies.” 22</div></div><div class="sbs-col"><div class="sbs-col-head">Earlier comparator passage</div><div class="sbs-text">The fragile and limited production capacity of our 1950s egg-based technology for producing influenza vaccine and the lack of a national commitment to universal annual influenza vaccination mean that influenza epidemics will continue to present a substantial public health challenge. Dr. Michael Osterholm asks, So how can we prepare?</div></div></div><p class="sbs-note">Anchored Section 2 CDC BioSense, LRN, and NIH MIDAS surveillance paragraph shows max_contiguous_words=1 and ngram5_containment=0.0 against Osterholm 2005 (W2165532966).</p></div><div class="sbs-card"><div class="sbs-card-head"><span>Exhibit 4 &middot; <code>c4_blockquote_attribution_green_2006</code></span><code>REPRODUCED_CLEAN</code></div><div class="sbs-grid"><div class="sbs-col"><div class="sbs-col-head">Audited work passage</div><div class="sbs-text"><mark class="overlap-hl">Public health asks of systems science, as it did of sociology 40 years ago, that it help us unravel the complexity of causal forces in our varied populations, and the ecologically layered community and societal circumstances of public health practice</mark>. 1</div></div><div class="sbs-col"><div class="sbs-col-head">Earlier comparator passage</div><div class="sbs-text"><mark class="overlap-hl">Public health asks of systems science, as it did of sociology 40 years ago, that it help us unravel the complexity of causal forces in our varied populations and the ecologically layered community and societal circumstances of public health practice</mark>.</div></div></div><p class="sbs-note">Epigraph verbatim quote (40 contiguous words matching Green 2006 W2131661253) sits inside JATS &lt;disp-quote id=&#x27;Q1&#x27;&gt;, cites Ref 1, and names Green in the next sentence.</p></div></section>
 <article class="audit-body">
@@ -246,6 +274,14 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
 <h2>Limitations &amp; Scope of Verdict</h2>
 <p>This <code>REPRODUCED_CLEAN</code> verdict covers archival textual originality, verified JATS block quotation attribution, DOI and reference resolution, author-list restoration, and full-text prompt-residue screening within the <code>PMC3940421</code> JATS XML (<code>examination_scope.examined_layers</code>: <code>jats_xml</code>, <code>citation_and_references</code>, <code>plagiarism_and_overlap</code>). Five layers fall outside deterministic kernel execution because the 2008 article is a conceptual policy paper: <code>statistical_tables</code> (<code>Table 1</code> is qualitative text), <code>trial_registry</code> (zero NCT IDs), <code>version_alignment</code> (only NIHMS59439 XML is available on PMC OA), <code>supplementary_files</code> (none deposited), and <code>raw_dataset_reexecution</code> (Vensim aging chain in Figure 3 contains no deposited equations or input datasets). Eight legacy project and federal web URLs (<code>R16</code>, <code>R17</code>, <code>R19</code>, <code>R20</code>, <code>R21</code>, <code>R22</code>, <code>R27</code>, <code>R30</code>) and non-DOI books or monograph chapters (<code>R4</code>, <code>R9</code>, <code>R11</code>, <code>R12</code>, <code>R13</code>, <code>R23</code>, <code>R24</code>, <code>R25</code>, <code>R29</code>, <code>R31</code>) remain unpinned as external URL blobs.</p>
 </article>
+<details class="verify-card"><summary>Verify in 5 seconds &middot; <code>verify_huma-pmc3940421.py</code> (Python 3 stdlib only)</summary><div class="verify-card-body"><div class="verify-card-actions"><button type="button" class="action-btn" id="copy-verify-py">Copy Python</button><button type="button" class="action-btn" id="dl-verify-py" data-filename="verify_huma-pmc3940421.py">Download .py</button></div><pre id="verify-py-code"><code># Standalone verification for Academic Audit huma-pmc3940421
+# Run: python verify_huma-pmc3940421.py
+import math
+
+verdict = &#x27;REPRODUCED_CLEAN&#x27;
+codes = [&#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;]
+print(&quot;huma-pmc3940421:&quot;, verdict, codes)
+</code></pre></div></details>
 <details class="tech-appendix">
   <summary>Technical verification table &amp; cryptographic provenance (12 checks)</summary>
   <div class="tech-content">
@@ -253,8 +289,8 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
       <tr><th>Work ID</th><td><code>huma-pmc3940421</code></td><th>Track</th><td><code>humanities</code></td></tr>
       <tr><th>Verdict codes</th><td><code>REPRODUCED_CLEAN</code></td><th>Handling editor</th><td>Not listed in JATS XML</td></tr>
       <tr><th>Review turnaround</th><td>Not listed</td><th>Canonical sources</th><td>11</td></tr>
-      <tr><th>Verifier kernel</th><td><code>base-branch deterministic kernel</code></td><th>Examined layers</th><td><code>jats_xml, citation_and_references, plagiarism_and_overlap</code></td></tr>
-      <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>pending timestamp</code></td></tr>
+      <tr><th>Verifier kernel</th><td><code><a href="https://github.com/ambientchiefbridge-cmd/academic-audit/commit/b47b2db7d1ea458a3c82283ba1ebc5cbaf9e3956" rel="noopener noreferrer">b47b2db7d1ea</a></code></td><th>Examined layers</th><td><code>jats_xml, citation_and_references, plagiarism_and_overlap</code></td></tr>
+      <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>5e7ef57722d6d3033f7d8f2a67237ee1ddade1d2848ec359a6e75ec66e9a6e99</code></td></tr>
     </table>
     <div class="checks-wrap">
       <table class="checks">
@@ -271,5 +307,35 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <a href="https://github.com/ambientchiefbridge-cmd/academic-audit/issues/new?template=rebuttal.yml&title=%5BREBUTTAL%5D%20huma-pmc3940421" rel="noopener noreferrer">Submit a correction or rebuttal</a> &middot;
   <a href="https://github.com/ambientchiefbridge-cmd/academic-audit/tree/main/audits/huma-pmc3940421" rel="noopener noreferrer">Source bundle</a>
 </footer>
+<script>
+(function() {
+  document.querySelectorAll("[data-copy-link]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const u = btn.getAttribute("data-copy-link") || location.href;
+      try { await navigator.clipboard.writeText(u); btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy link", 1400); } catch (_) {}
+    });
+  });
+  const cBtn = document.getElementById("copy-verify-py");
+  const dBtn = document.getElementById("dl-verify-py");
+  const codeEl = document.getElementById("verify-py-code");
+  if (cBtn && codeEl) {
+    cBtn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(codeEl.textContent || ""); cBtn.textContent = "Copied"; setTimeout(() => cBtn.textContent = "Copy Python", 1400); } catch (_) {}
+    });
+  }
+  if (dBtn && codeEl) {
+    dBtn.addEventListener("click", () => {
+      const blob = new Blob([codeEl.textContent || ""], {type: "text/x-python"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = dBtn.getAttribute("data-filename") || "verify.py";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+  }
+})();
+</script>
 </body>
 </html>

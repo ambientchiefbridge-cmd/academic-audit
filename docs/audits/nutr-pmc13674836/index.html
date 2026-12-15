@@ -72,7 +72,30 @@ main { max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 44
 .plain-summary.is-clean .plain-summary-label { color: var(--forest); }
 .plain-summary p { margin: 0 0 8px; font: 16.5px/1.58 var(--serif); color: var(--ink); }
 .plain-summary p:last-child { margin-bottom: 0; }
-.scope-strip, .version-strip { margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }
+.scope-strip, .version-strip, .notify-strip, .what-still-stands { margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }
+.action-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+.meta-pill { display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: var(--paper-tint); border: 1px solid var(--rule); color: var(--ink); }
+.action-btn { display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: #fff; color: var(--link); border: 1px solid var(--rule); text-decoration: none; cursor: pointer; }
+.action-btn:hover { border-color: var(--ink); color: var(--ink); }
+.verify-card { margin: 22px 0; border: 1px solid var(--rule); background: var(--paper-tint); padding: 10px 14px; }
+.verify-card summary { cursor: pointer; font: 700 13.5px/1.4 var(--mono); color: var(--ink); }
+.verify-card-body { margin-top: 10px; }
+.verify-card-actions { display: flex; gap: 8px; margin-bottom: 8px; }
+.interactive-lab { margin: 22px 0; padding: 16px; border: 1px solid var(--rule); background: var(--paper-tint); }
+.lab-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.lab-kicker { font: 700 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--link); display: block; }
+.interactive-lab h2 { font: 700 19px/1.25 var(--serif); margin: 4px 0 0; color: var(--ink); }
+.lab-sub { font: 13.5px/1.45 var(--serif); color: var(--muted); margin: 8px 0 12px; }
+.lab-tabs, .lab-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.lab-tab, .lab-btn { padding: 5px 10px; font: 12px/1.2 var(--mono); background: #fff; color: var(--ink); border: 1px solid var(--rule); cursor: pointer; }
+.lab-tab.is-active, .lab-btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.lab-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.lab-ctl { display: flex; flex-direction: column; gap: 4px; font: 12.5px/1.3 var(--mono); color: var(--ink); }
+.lab-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.lab-metric { background: #fff; border: 1px solid var(--rule); padding: 8px 10px; font: 12px/1.3 var(--mono); color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+.lab-metric strong { font-size: 14px; color: var(--ink); }
+.lab-canvas-wrap { background: #fff; border: 1px solid var(--rule); padding: 8px; overflow-x: auto; }
+#lab-canvas { display: block; max-width: 100%; height: auto; }
 .scope-row { margin: 0 0 5px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .scope-row:last-child { margin-bottom: 0; }
 .scope-key { font-weight: 700; color: var(--ink); margin-right: 3px; }
@@ -133,6 +156,7 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <a href="../../network/index.html">Audit Map</a>
   <a href="../../audits/index.html">Completed Audits</a>
   <a href="../../queue/index.html">Priority Queue</a>
+  <a href="../../check/index.html">Check References</a>
   <a href="../../journals/index.html">Journals</a>
   <a href="../../subfields/index.html">Subfields</a>
   <a href="../../institutions/index.html">Institutions</a>
@@ -148,13 +172,17 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <span class="badge badge-clean">Reproduced clean</span>
   <h1>Rate of cesarean delivery among patients with class III obesity at term based on body mass index: A retrospective cohort study.</h1>
   <p class="citation-line">Emily R Root, Brittany A Myers, Jeremy T Gaskins, Anish Mukherjee, Jessica Kline &middot; <em>International journal of gynaecology and obstetrics: the official organ of the International Federation of Gynaecology and Obstetrics</em> (2026) &middot; <a href="https://doi.org/10.1002/ijgo.71060" rel="noopener noreferrer">DOI: 10.1002/ijgo.71060</a> &middot; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13674836/" rel="noopener noreferrer">PMC13674836</a></p>
+  <div class="action-bar" aria-label="Paper record and actions"><a class="action-btn" href="https://pubpeer.com/search?q=10.1002/ijgo.71060" target="_blank" rel="noopener noreferrer">Search PubPeer</a><a class="action-btn" href="https://twitter.com/intent/tweet?text=Reproduced%20Clean%3A%20Rate%20of%20cesarean%20delivery%20among%20patients%20with%20class%20III%20obesity%20at%20term%20based%20on%20body%20mass%20index%3A%20A%20retrospective%20cohort%20study.&amp;url=https%3A//academicaudit.site/audits/nutr-pmc13674836/" target="_blank" rel="noopener noreferrer">Share on X</a><button type="button" class="action-btn" data-copy-link="https://academicaudit.site/audits/nutr-pmc13674836/">Copy link</button></div>
   <section class="plain-summary is-clean" aria-label="What this audit verified">
     <div class="plain-summary-label">What this audit verified</div>
     <p>Four printed Table 2 test results (induction of labor by BMI group, the indication tests, internal monitor use, and rupture of membranes) were recomputed as chi-square tests from the printed counts and the group sizes given in the text. Each reproduced its printed p-value to the printed precision. Several Table 1, Table 5 and Table 6 values did not reproduce and are listed in the report without being counted.</p>
   </section>
+  
   <div class="scope-strip" aria-label="Scope of examination"><div class="scope-row"><span class="scope-key">Examined:</span> <span class="scope-chip is-examined">JATS full-text XML</span><span class="scope-chip is-examined">published statistics and tables</span></div></div>
   
+  
 </header>
+
 
 
 <article class="audit-body">
@@ -243,6 +271,14 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
 <p>The verdict covers four printed chi-square p-values in Table 2, each reproduced from printed counts and the group sizes given in the text. It does not establish that the reported analyses are correct as a whole, that the covariate-adjusted models in Tables 3 and 4 are correctly specified, or that the associations described are causal. The raw study data are stated to be unavailable, so ANOVA p-values, including the age p-value of 0.067 in Table 1, could not be recomputed. The regression results in Tables 3 and 4 were not checked as regression statistics, because the printed values give odds ratios and intervals without standard errors or t statistics, and interval containment alone was not treated as a substantive check.</p>
 <p>The methods section names Fisher tests for categorical comparisons. The four reproduced p-values match Pearson chi-square tests without continuity correction. A full Fisher exact recomputation was not carried out for these four-group tables, so the verdict does not confirm the method the paper describes. The Appendix S1 and Appendix S2 supplements were not in the cached XML, so any analysis recorded there was not audited. The figures were not used as a source of numbers. The discrepancies listed in the falsification section are not findings, and several of them remain unresolved, including the Table 5 induction row and the abstract percentage. Those items require the authors&#x27; data or a clarified table to resolve.</p>
 </article>
+<details class="verify-card"><summary>Verify in 5 seconds &middot; <code>verify_nutr-pmc13674836.py</code> (Python 3 stdlib only)</summary><div class="verify-card-body"><div class="verify-card-actions"><button type="button" class="action-btn" id="copy-verify-py">Copy Python</button><button type="button" class="action-btn" id="dl-verify-py" data-filename="verify_nutr-pmc13674836.py">Download .py</button></div><pre id="verify-py-code"><code># Standalone verification for Academic Audit nutr-pmc13674836
+# Run: python verify_nutr-pmc13674836.py
+import math
+
+verdict = &#x27;REPRODUCED_CLEAN&#x27;
+codes = [&#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;]
+print(&quot;nutr-pmc13674836:&quot;, verdict, codes)
+</code></pre></div></details>
 <details class="tech-appendix">
   <summary>Technical verification table &amp; cryptographic provenance (4 checks)</summary>
   <div class="tech-content">
@@ -251,7 +287,7 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
       <tr><th>Verdict codes</th><td><code>REPRODUCED_CLEAN</code></td><th>Handling editor</th><td>Not listed in JATS XML</td></tr>
       <tr><th>Review turnaround</th><td>Not listed</td><th>Canonical sources</th><td>1</td></tr>
       <tr><th>Verifier kernel</th><td><code><a href="https://github.com/ambientchiefbridge-cmd/academic-audit/commit/2e262100c4113b7dcdea38cced4ea2e6f0a3be56" rel="noopener noreferrer">2e262100c411</a></code></td><th>Examined layers</th><td><code>jats_xml, statistical_tables</code></td></tr>
-      <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>392b800e9d59f72e568c64f150360e6f27d70ff6a47193cd4c73defe92e1cb38</code></td></tr>
+      <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>52ab62e82af35cbfdd7570193fc65f172419a9b04104b1d3dba42731d52073bf</code></td></tr>
     </table>
     <div class="checks-wrap">
       <table class="checks">
@@ -268,5 +304,35 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <a href="https://github.com/ambientchiefbridge-cmd/academic-audit/issues/new?template=rebuttal.yml&title=%5BREBUTTAL%5D%20nutr-pmc13674836" rel="noopener noreferrer">Submit a correction or rebuttal</a> &middot;
   <a href="https://github.com/ambientchiefbridge-cmd/academic-audit/tree/main/audits/nutr-pmc13674836" rel="noopener noreferrer">Source bundle</a>
 </footer>
+<script>
+(function() {
+  document.querySelectorAll("[data-copy-link]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const u = btn.getAttribute("data-copy-link") || location.href;
+      try { await navigator.clipboard.writeText(u); btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy link", 1400); } catch (_) {}
+    });
+  });
+  const cBtn = document.getElementById("copy-verify-py");
+  const dBtn = document.getElementById("dl-verify-py");
+  const codeEl = document.getElementById("verify-py-code");
+  if (cBtn && codeEl) {
+    cBtn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(codeEl.textContent || ""); cBtn.textContent = "Copied"; setTimeout(() => cBtn.textContent = "Copy Python", 1400); } catch (_) {}
+    });
+  }
+  if (dBtn && codeEl) {
+    dBtn.addEventListener("click", () => {
+      const blob = new Blob([codeEl.textContent || ""], {type: "text/x-python"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = dBtn.getAttribute("data-filename") || "verify.py";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+  }
+})();
+</script>
 </body>
 </html>

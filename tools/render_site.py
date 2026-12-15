@@ -473,6 +473,7 @@ def _base_html(
         ("network/index.html", "Audit Map"),
         ("audits/index.html", "Completed Audits"),
         ("queue/index.html", "Priority Queue"),
+        ("check/index.html", "Check References"),
         ("journals/index.html", "Journals"),
         ("subfields/index.html", "Subfields"),
         ("institutions/index.html", "Institutions"),
@@ -487,8 +488,8 @@ def _base_html(
         cls = ' class="active"' if name == active_nav else ""
         nav_parts.append(f'<a href="{prefix}{href}"{cls}>{name}</a>')
     nav_parts.append(f'<a href="{REPO_URL}" rel="noopener noreferrer">GitHub</a>')
-    primary_nav = "".join(nav_parts[:5])
-    extra_nav = "".join(nav_parts[5:])
+    primary_nav = "".join(nav_parts[:6])
+    extra_nav = "".join(nav_parts[6:])
     help_cls = ' class="nav-btn nav-btn-primary active"' if active_nav == "How you can help" else ' class="nav-btn nav-btn-primary"'
     tipline_cls = ' class="nav-btn nav-btn-donate active"' if active_nav == "Anonymous Tipline" else ' class="nav-btn nav-btn-donate"'
     donate_cls = ' class="nav-btn nav-btn-donate active"' if active_nav == "Donate" else ' class="nav-btn nav-btn-donate"'
@@ -747,6 +748,19 @@ code {{ font: 12.5px var(--mono); background: transparent; padding: 0; }}
 .tip-privacy-list li {{ margin-bottom: 6px; }}
 .tip-chip {{ display: inline-block; font: 11px/1.25 var(--mono); padding: 2px 6px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); margin: 0 4px 4px 0; }}
 .hp-field {{ position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }}
+.chk-shell {{ border: 1px solid var(--rule); background: #fff; padding: 18px 20px; margin-bottom: 18px; }}
+.chk-textarea {{ width: 100%; min-height: 170px; padding: 10px 12px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 13px/1.45 var(--mono); resize: vertical; }}
+.chk-textarea.is-drag {{ border-style: dashed; background: #eef4fb; }}
+.chk-toolbar {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }}
+.chk-stats {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 16px 0; }}
+.chk-stat {{ border: 1px solid var(--rule); background: var(--paper-tint); padding: 11px 13px; }}
+.chk-stat span {{ display: block; font: 11.5px/1.3 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }}
+.chk-stat strong {{ display: block; font: 700 22px/1.2 var(--serif); color: var(--ink); margin-top: 4px; }}
+.chk-filter-row {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }}
+.chk-pill {{ display: inline-block; padding: 2px 7px; font: 11px/1.3 var(--mono); border: 1px solid currentColor; text-transform: uppercase; }}
+.chk-pill.is-finding {{ color: var(--crimson); background: #fdf3f2; }}
+.chk-pill.is-clean {{ color: var(--forest); background: #f0f8f3; }}
+.chk-pill.is-miss {{ color: var(--muted); background: var(--paper-tint); }}
 footer {{ max-width: 1380px; margin: 12px auto 0; padding: 14px clamp(16px, 2.5vw, 34px) 28px; border-top: 1px solid var(--ink); font: 12.5px/1.5 var(--mono); color: var(--muted); }}
 footer a {{ color: var(--link); }}
 @media (max-width: 1020px) {{
@@ -2856,6 +2870,26 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         encoding="utf-8",
         newline="\n",
     )
+    check_index_rows = [
+        {
+            "id": wid_r,
+            "doi": item["doi"],
+            "pmcid": item["pmcid"],
+            "pmid": item["pmid"],
+            "title": item["title"],
+            "year": item["pub_year"],
+            "journal": item["journal_name"],
+            "verdict": item["effective_verdict"],
+            "summary": " ".join(str(item.get("plain_summary") or "").split()),
+            "url": f"../audits/{wid_r}/index.html",
+        }
+        for wid_r, item in audits_by_id.items()
+    ]
+    (data_dir / "check_index.json").write_text(
+        json.dumps(check_index_rows, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     eg_export = build_evidence_guide_records(root)
     (data_dir / "evidence_guide_export.json").write_text(
         json.dumps(eg_export, indent=2, ensure_ascii=False) + "\n",
@@ -3336,7 +3370,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
       <input id="universal-lookup-input" type="search" required aria-label="Look up any paper by DOI, PMID, PMCID, arXiv ID, or title" placeholder="Paper title, DOI, or ID">
       <button type="submit" class="btn">Check paper</button>
     </form>
-    <p class="lookup-hint">Also accepts PMID, PMCID, and arXiv IDs. <a href="about/index.html">How audits work</a></p>
+    <p class="lookup-hint">Also accepts PMID, PMCID, and arXiv IDs. <a href="about/index.html">How audits work</a> &middot; <a href="check/index.html">Check a reference list</a></p>
   </div>
   <div id="universal-lookup-result" class="lookup-result" hidden aria-live="polite"></div>
 </section>
@@ -5219,6 +5253,269 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         newline="\n",
     )
 
+    # 4e. Client-side bibliography / reference checker (/check/)
+    check_extra_head = _social_meta_html(
+        title="Check Your References | Academic Audit",
+        description="Paste a bibliography or drop a BibTeX, RIS, NBIB, or CSV file to check DOIs, PMCIDs, and PMIDs locally against all published Academic Audit records.",
+        page_url=f"{PAGES_BASE_URL}/check/",
+        image_url=f"{PAGES_BASE_URL}/assets/og-main.png?v={SOCIAL_CARD_VER}",
+        image_alt="Academic Audit client-side bibliography reference checker",
+    )
+    check_body = f"""<p class="eyebrow">Local browser tool &middot; Zero server upload</p>
+<h1>Check your references against {total_n:,} verified audits</h1>
+<p class="lead-copy">Paste references or open a <code>.bib</code>, <code>.ris</code>, <code>.nbib</code>, <code>.csv</code>, or plain-text export to check DOIs, PMCIDs, and labeled PMIDs locally against our public audit catalog. Everything runs in your browser tab; your reference list never leaves this device.</p>
+
+<section class="chk-shell" aria-label="Reference list input">
+  <label for="chk-input" class="tip-help" style="display:block; margin:0 0 6px;">Paste text or drop a BibTeX, RIS, NBIB, or CSV file below:</label>
+  <textarea id="chk-input" class="chk-textarea" placeholder="Paste bibliography text, DOIs (10.1038/...), PMCIDs (PMC...), or labeled PMIDs (PMID: 42162421)..."></textarea>
+  <div class="chk-toolbar">
+    <button type="button" class="btn" id="chk-run-btn">Check references</button>
+    <label class="btn btn-sec" style="cursor:pointer;">Open file<input type="file" id="chk-file-input" accept=".bib,.ris,.nbib,.csv,.txt" style="display:none;"></label>
+    <button type="button" class="btn btn-sec" id="chk-example-btn">Try example</button>
+    <button type="button" class="btn btn-sec" id="chk-clear-btn">Clear</button>
+    <button type="button" class="btn btn-sec" id="chk-csv-btn" disabled>Download CSV</button>
+    <span class="tip-help" id="chk-status" style="margin-left:auto;">Loading public audit index...</span>
+  </div>
+</section>
+
+<div class="chk-stats" aria-label="Match summary">
+  <div class="chk-stat"><span>Identifiers parsed</span><strong id="chk-n-parsed">0</strong></div>
+  <div class="chk-stat"><span>Confirmed discrepancies</span><strong id="chk-n-finding">0</strong></div>
+  <div class="chk-stat"><span>Clean controls</span><strong id="chk-n-clean">0</strong></div>
+  <div class="chk-stat"><span>Not yet audited</span><strong id="chk-n-miss">0</strong></div>
+</div>
+
+<section aria-label="Reference check results">
+  <div class="chk-filter-row">
+    <span class="tip-help">Show:</span>
+    <button type="button" class="btn btn-sec" data-chk-filter="all">All</button>
+    <button type="button" class="btn btn-sec" data-chk-filter="finding">Confirmed discrepancies</button>
+    <button type="button" class="btn btn-sec" data-chk-filter="clean">Clean controls</button>
+    <button type="button" class="btn btn-sec" data-chk-filter="miss">Unaudited</button>
+  </div>
+  <div id="chk-results-wrap">
+    <p class="tip-help">Run a check above to inspect matches.</p>
+  </div>
+</section>
+
+<p class="tip-help" style="margin-top:16px;">Only exact DOI, PMCID, or labeled PMID matches in <code>../data/check_index.json</code> are reported. A confirmed discrepancy documents a verified numerical, visual, or textual check on that paper and invites reader inspection rather than inferring author intent.</p>
+
+<script>
+(function() {{
+  const inputEl = document.getElementById("chk-input");
+  const fileEl = document.getElementById("chk-file-input");
+  const runBtn = document.getElementById("chk-run-btn");
+  const exBtn = document.getElementById("chk-example-btn");
+  const clrBtn = document.getElementById("chk-clear-btn");
+  const csvBtn = document.getElementById("chk-csv-btn");
+  const statusEl = document.getElementById("chk-status");
+  const wrapEl = document.getElementById("chk-results-wrap");
+  const nParsed = document.getElementById("chk-n-parsed");
+  const nFinding = document.getElementById("chk-n-finding");
+  const nClean = document.getElementById("chk-n-clean");
+  const nMiss = document.getElementById("chk-n-miss");
+
+  let catalog = null;
+  let doiMap = new Map();
+  let pmcMap = new Map();
+  let pmidMap = new Map();
+  let lastRows = [];
+  let curFilter = "all";
+
+  function esc(s) {{
+    return String(s || "").replace(/[&<>"']/g, (ch) => ({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}}[ch]));
+  }}
+
+  function normDoi(d) {{
+    return String(d || "").trim().replace(/^https?:\\/\\/(?:dx\\.)?doi\\.org\\//i, "").replace(/^doi:/i, "").replace(/[.,;:)\\]}}>"']+$/, "").toLowerCase();
+  }}
+
+  async function ensureCatalog() {{
+    if (catalog) return catalog;
+    const resp = await fetch("../data/check_index.json");
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    catalog = await resp.json();
+    doiMap = new Map(); pmcMap = new Map(); pmidMap = new Map();
+    for (const row of catalog) {{
+      if (row.doi) {{
+        const k = normDoi(row.doi);
+        if (!doiMap.has(k)) doiMap.set(k, []);
+        doiMap.get(k).push(row);
+      }}
+      if (row.pmcid) {{
+        const k = String(row.pmcid).trim().toUpperCase();
+        if (!pmcMap.has(k)) pmcMap.set(k, []);
+        pmcMap.get(k).push(row);
+      }}
+      if (row.pmid) {{
+        const k = String(row.pmid).replace(/^0+/, "");
+        if (k) {{
+          if (!pmidMap.has(k)) pmidMap.set(k, []);
+          pmidMap.get(k).push(row);
+        }}
+      }}
+    }}
+    statusEl.textContent = "Loaded " + catalog.length.toLocaleString() + " published audits.";
+    return catalog;
+  }}
+
+  function parseIdentifiers(text) {{
+    const seen = new Set();
+    const out = [];
+    const doiRe = /\\b(10\\.\\d{{4,9}}\\/[^\\s"<>\\]]+)/gi;
+    let m;
+    while ((m = doiRe.exec(text)) !== null) {{
+      const val = normDoi(m[1]);
+      const key = "doi:" + val;
+      if (val && !seen.has(key)) {{ seen.add(key); out.push({{type: "DOI", value: val}}); }}
+    }}
+    const pmcRe = /\\b(PMC\\d{{4,10}})\\b/gi;
+    while ((m = pmcRe.exec(text)) !== null) {{
+      const val = m[1].toUpperCase();
+      const key = "pmcid:" + val;
+      if (!seen.has(key)) {{ seen.add(key); out.push({{type: "PMCID", value: val}}); }}
+    }}
+    const pmidRe = /(?:\\bPMID\\s*[:=\\-]?\\s*|\\bPM\\s*-\\s*)(\\d{{5,9}})\\b/gi;
+    while ((m = pmidRe.exec(text)) !== null) {{
+      const val = m[1].replace(/^0+/, "");
+      const key = "pmid:" + val;
+      if (val && !seen.has(key)) {{ seen.add(key); out.push({{type: "PMID", value: val}}); }}
+    }}
+    return out;
+  }}
+
+  function renderTable() {{
+    const filtered = lastRows.filter((r) => curFilter === "all" || r.bucket === curFilter);
+    if (!lastRows.length) {{
+      wrapEl.innerHTML = '<p class="tip-help">No DOIs, PMCIDs, or labeled PMIDs found in input.</p>';
+      return;
+    }}
+    if (!filtered.length) {{
+      wrapEl.innerHTML = '<p class="tip-help">No rows match the selected filter.</p>';
+      return;
+    }}
+    const trs = filtered.map((r) => {{
+      const pillCls = r.bucket === "finding" ? "is-finding" : (r.bucket === "clean" ? "is-clean" : "is-miss");
+      const statusTxt = r.bucket === "finding" ? "Confirmed discrepancy" : (r.bucket === "clean" ? "Reproduced clean" : "Not yet audited");
+      const detail = r.audit
+        ? '<a href="' + esc(r.audit.url) + '"><strong>' + esc(r.audit.title || r.audit.id) + '</strong></a>' +
+          '<div class="tip-help">' + esc(r.audit.id) + (r.audit.journal ? ' &middot; ' + esc(r.audit.journal) : '') + (r.audit.year ? ' (' + esc(r.audit.year) + ')' : '') + '</div>' +
+          (r.audit.summary ? '<div style="margin-top:4px;font-size:13.5px;">' + esc(r.audit.summary) + '</div>' : '')
+        : '<span class="tip-help">No completed audit in catalog yet.</span>';
+      return '<tr><td><code>' + esc(r.type) + '</code></td><td><code>' + esc(r.value) + '</code></td><td><span class="chk-pill ' + pillCls + '">' + statusTxt + '</span></td><td>' + detail + '</td></tr>';
+    }}).join("");
+    wrapEl.innerHTML = '<table><thead><tr><th>Type</th><th>Identifier</th><th>Status</th><th>Audit record</th></tr></thead><tbody>' + trs + '</tbody></table>';
+  }}
+
+  async function runCheck() {{
+    const txt = inputEl.value || "";
+    const idents = parseIdentifiers(txt);
+    nParsed.textContent = String(idents.length);
+    if (!idents.length) {{
+      lastRows = [];
+      nFinding.textContent = "0"; nClean.textContent = "0"; nMiss.textContent = "0";
+      csvBtn.disabled = true;
+      renderTable();
+      return;
+    }}
+    try {{
+      await ensureCatalog();
+    }} catch (err) {{
+      statusEl.textContent = "Failed to load catalog: " + err;
+      return;
+    }}
+    const rows = [];
+    let cFind = 0, cClean = 0, cMiss = 0;
+    for (const id of idents) {{
+      let matches = [];
+      if (id.type === "DOI") matches = doiMap.get(id.value) || [];
+      else if (id.type === "PMCID") matches = pmcMap.get(id.value) || [];
+      else if (id.type === "PMID") matches = pmidMap.get(id.value) || [];
+      if (!matches.length) {{
+        cMiss++;
+        rows.push({{type: id.type, value: id.value, bucket: "miss", audit: null}});
+      }} else {{
+        for (const m of matches) {{
+          const bucket = m.verdict === "FINDING_CONFIRMED" ? "finding" : "clean";
+          if (bucket === "finding") cFind++; else cClean++;
+          rows.push({{type: id.type, value: id.value, bucket: bucket, audit: m}});
+        }}
+      }}
+    }}
+    lastRows = rows;
+    nFinding.textContent = String(cFind);
+    nClean.textContent = String(cClean);
+    nMiss.textContent = String(cMiss);
+    csvBtn.disabled = !rows.length;
+    renderTable();
+  }}
+
+  runBtn.addEventListener("click", runCheck);
+  exBtn.addEventListener("click", () => {{
+    inputEl.value = [
+      "Wang et al. Nature 2026: doi:10.1038/s41586-026-10464-0",
+      "Zhang et al. Nature 2023: PMC10060165",
+      "Unaudited example reference: https://doi.org/10.1000/not-yet-audited-example"
+    ].join("\\n");
+    runCheck();
+  }});
+  clrBtn.addEventListener("click", () => {{
+    inputEl.value = "";
+    lastRows = [];
+    nParsed.textContent = "0"; nFinding.textContent = "0"; nClean.textContent = "0"; nMiss.textContent = "0";
+    csvBtn.disabled = true;
+    wrapEl.innerHTML = '<p class="tip-help">Run a check above to inspect matches.</p>';
+  }});
+  fileEl.addEventListener("change", async (ev) => {{
+    const f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    inputEl.value = await f.text();
+    runCheck();
+  }});
+  inputEl.addEventListener("dragover", (e) => {{ e.preventDefault(); inputEl.classList.add("is-drag"); }});
+  inputEl.addEventListener("dragleave", () => inputEl.classList.remove("is-drag"));
+  inputEl.addEventListener("drop", async (e) => {{
+    e.preventDefault();
+    inputEl.classList.remove("is-drag");
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) {{ inputEl.value = await f.text(); runCheck(); }}
+  }});
+  document.querySelectorAll("[data-chk-filter]").forEach((btn) => {{
+    btn.addEventListener("click", () => {{
+      curFilter = btn.getAttribute("data-chk-filter") || "all";
+      renderTable();
+    }});
+  }});
+  csvBtn.addEventListener("click", () => {{
+    if (!lastRows.length) return;
+    const hdr = ["identifier_type", "identifier_value", "status", "work_id", "title", "journal", "year", "report_url"];
+    const escCsv = (v) => '"' + String(v || "").replace(/"/g, '""') + '"';
+    const lines = [hdr.join(",")];
+    for (const r of lastRows) {{
+      const a = r.audit || {{}};
+      lines.push([r.type, r.value, r.bucket, a.id || "", a.title || "", a.journal || "", a.year || "", a.id ? "{PAGES_BASE_URL}/audits/" + a.id + "/" : ""].map(escCsv).join(","));
+    }}
+    const blob = new Blob([lines.join("\\n") + "\\n"], {{type: "text/csv;charset=utf-8"}});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "academic_audit_reference_check.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }});
+
+  ensureCatalog().catch((e) => {{ statusEl.textContent = "Catalog preload unavailable offline."; }});
+}})();
+</script>
+"""
+    (docs_dir / "check").mkdir(parents=True, exist_ok=True)
+    (docs_dir / "check" / "index.html").write_text(
+        _base_html("Check References", "Check References", check_body, depth=1, extra_head=check_extra_head, canonical_path="check/"),
+        encoding="utf-8",
+        newline="\n",
+    )
+
     # 5. Sitemap (with accurate ISO-8601 <lastmod>) and Atom feed
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     today_ymd = now_iso[:10]
@@ -5230,6 +5527,7 @@ def render_site(root: Path, min_actor_papers: int = 5) -> dict[str, int]:
         (f"{PAGES_BASE_URL}/network/", latest_ymd),
         (f"{PAGES_BASE_URL}/audits/", latest_ymd),
         (f"{PAGES_BASE_URL}/queue/", latest_ymd),
+        (f"{PAGES_BASE_URL}/check/", latest_ymd),
         (f"{PAGES_BASE_URL}/tipline/", latest_ymd),
         (f"{PAGES_BASE_URL}/help/", latest_ymd),
         (f"{PAGES_BASE_URL}/donate/", latest_ymd),

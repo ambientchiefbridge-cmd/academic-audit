@@ -93,6 +93,41 @@ def parse_xlsx_sheets(xlsx_bytes: bytes) -> dict[str, list[list[str]]]:
     return sheets
 
 
+def parse_xlsx_named_sheets(xlsx_bytes: bytes) -> dict[str, tuple[str, list[list[str]]]]:
+    """Extract cell text rows keyed by workbook tab name -> (sheet_xml_path, matrix)."""
+    raw_sheets = parse_xlsx_sheets(xlsx_bytes)
+    named: dict[str, tuple[str, list[list[str]]]] = {}
+    with zipfile.ZipFile(io.BytesIO(xlsx_bytes), "r") as zf:
+        names = set(zf.namelist())
+        if "xl/workbook.xml" in names and "xl/_rels/workbook.xml.rels" in names:
+            wb = etree.fromstring(zf.read("xl/workbook.xml"), parser=etree.XMLParser(recover=True))
+            rels = etree.fromstring(zf.read("xl/_rels/workbook.xml.rels"), parser=etree.XMLParser(recover=True))
+            rid_to_target: dict[str, str] = {}
+            for rel in rels:
+                if _strip_ns(rel.tag) == "Relationship":
+                    rid = str(rel.get("Id") or "")
+                    tgt = str(rel.get("Target") or "").lstrip("/")
+                    if tgt and not tgt.startswith("xl/"):
+                        tgt = "xl/" + tgt
+                    if rid and tgt:
+                        rid_to_target[rid] = tgt
+            for elem in wb.iter():
+                if _strip_ns(elem.tag) == "sheet":
+                    tab_name = str(elem.get("name") or "").strip()
+                    rid = ""
+                    for ak, av in elem.attrib.items():
+                        if _strip_ns(ak) == "id":
+                            rid = str(av)
+                            break
+                    target = rid_to_target.get(rid, "")
+                    if tab_name and target in raw_sheets:
+                        named[tab_name] = (target, raw_sheets[target])
+    for sf, matrix in raw_sheets.items():
+        if sf not in {v[0] for v in named.values()}:
+            named[sf] = (sf, matrix)
+    return named
+
+
 def inspect_xlsx_xml_bytes(xlsx_bytes: bytes) -> dict[str, Any]:
     """Inspect .xlsx ZIP XML internals for formula-column overrides, calcChain inversions, and precision mixtures."""
     formula_overrides: list[dict[str, Any]] = []
@@ -865,46 +900,320 @@ def extract_tabular_rows(raw_bytes: bytes, filename: str = "dataset.csv") -> lis
     return list(csv.reader(io.StringIO(text), delimiter=delim))
 
 
+def _is_linear_axis(vals: np.ndarray) -> bool:
+    """Return True if column is a monotonic linear index/axis (e.g. retention volume, wavelength, time)."""
+    if len(vals) < 6:
+        return True
+    idx = np.arange(len(vals), dtype=float)
+    if float(np.std(vals)) < 1e-12:
+        return True
+    r_idx = float(np.corrcoef(vals, idx)[0, 1])
+    if abs(r_idx) >= 0.999:
+        return True
+    diffs = np.diff(vals)
+    mean_step = abs(float(np.mean(diffs)))
+    if mean_step > 0 and float(np.std(diffs)) <= 1e-6 * max(1.0, mean_step):
+        return True
+    return False
+
+
+def inspect_source_data_arrays(
+    rows: list[list[str]],
+    *,
+    has_header: bool = True,
+    min_rows: int = 25,
+    min_distinct: int = 15,
+) -> dict[str, Any]:
+    """Detect verbatim column duplicates, exact affine/scalar rescalings, and rigid (X,Y) spectral translations."""
+    if len(rows) < min_rows + (1 if has_header else 0):
+        return {
+            "row_count": len(rows),
+            "verbatim_column_duplicates": [],
+            "affine_column_transforms": [],
+            "rigid_xy_translations": [],
+            "anomaly_detected": False,
+        }
+
+    header = rows[0] if has_header else [f"col_{i}" for i in range(len(rows[0]))]
+    data_rows = rows[1:] if has_header else rows
+    n_cols = max(len(r) for r in data_rows)
+
+    col_vecs: dict[int, list[float | None]] = {}
+    non_axis_cols: list[int] = []
+    all_num_cols: list[int] = []
+
+    for c in range(n_cols):
+        parsed: list[float | None] = []
+        valid_vals: list[float] = []
+        for r in data_rows:
+            s = r[c].strip() if c < len(r) else ""
+            if s and FLOAT_RE.match(s):
+                v = float(s)
+                if math.isfinite(v):
+                    parsed.append(v)
+                    valid_vals.append(v)
+                    continue
+            parsed.append(None)
+        if len(valid_vals) >= min_rows and len(set(round(v, 9) for v in valid_vals)) >= min_distinct:
+            arr = np.asarray(valid_vals, dtype=float)
+            col_vecs[c] = parsed
+            all_num_cols.append(c)
+            if not _is_linear_axis(arr):
+                non_axis_cols.append(c)
+
+    def _paired(ca: int, cb: int) -> tuple[np.ndarray, np.ndarray]:
+        va, vb = col_vecs[ca], col_vecs[cb]
+        pa, pb = [], []
+        for a, b in zip(va, vb):
+            if a is not None and b is not None:
+                pa.append(a)
+                pb.append(b)
+        return np.asarray(pa, dtype=float), np.asarray(pb, dtype=float)
+
+    def _col_name(c: int) -> str:
+        nm = header[c].strip() if c < len(header) else ""
+        return nm or f"col_{c + 1}"
+
+    verbatim_dups: list[dict[str, Any]] = []
+    affine_hits: list[dict[str, Any]] = []
+    for idx_i, ca in enumerate(non_axis_cols):
+        for cb in non_axis_cols[idx_i + 1 :]:
+            a, b = _paired(ca, cb)
+            if len(a) < min_rows:
+                continue
+            if len(set(np.round(a, 9))) < min_distinct or len(set(np.round(b, 9))) < min_distinct:
+                continue
+            std_a = float(np.std(a))
+            std_b = float(np.std(b))
+            if std_a <= 1e-12 or std_b <= 1e-12:
+                continue
+            max_diff = float(np.max(np.abs(a - b)))
+            if max_diff <= 1e-12:
+                verbatim_dups.append(
+                    {
+                        "col_a": ca + 1,
+                        "col_b": cb + 1,
+                        "name_a": _col_name(ca),
+                        "name_b": _col_name(cb),
+                        "paired_rows": int(len(a)),
+                        "max_abs_diff": max_diff,
+                    }
+                )
+                continue
+            r = float(np.corrcoef(a, b)[0, 1])
+            if abs(r) < 0.999999:
+                continue
+            cov_ab = float(np.mean((a - np.mean(a)) * (b - np.mean(b))))
+            var_a = float(np.var(a))
+            if var_a <= 1e-18:
+                continue
+            scale = cov_ab / var_a
+            offset = float(np.mean(b) - scale * np.mean(a))
+            resid = b - (scale * a + offset)
+            resid_sd = float(np.std(resid))
+            if resid_sd <= 1e-6 * max(1.0, std_b):
+                if abs(scale - 1.0) <= 1e-6:
+                    kind = "rigid_y_offset"
+                elif abs(offset) <= 1e-6 * max(1.0, std_b) and abs(scale - 1.0) > 1e-4:
+                    kind = "exact_scalar_scaling"
+                else:
+                    kind = "affine_transform"
+                affine_hits.append(
+                    {
+                        "col_a": ca + 1,
+                        "col_b": cb + 1,
+                        "name_a": _col_name(ca),
+                        "name_b": _col_name(cb),
+                        "kind": kind,
+                        "paired_rows": int(len(a)),
+                        "scale": round(scale, 9),
+                        "offset": round(offset, 9),
+                        "residual_sd": float(f"{resid_sd:.3e}"),
+                        "pearson_r": round(r, 9),
+                    }
+                )
+
+    rigid_xy: list[dict[str, Any]] = []
+    non_axis_set = set(non_axis_cols)
+    num_set = set(all_num_cols)
+    xy_pairs = [(c, c + 1) for c in all_num_cols if (c + 1) in non_axis_set and c not in non_axis_set]
+    for i, (x1_c, y1_c) in enumerate(xy_pairs):
+        for x2_c, y2_c in xy_pairs[i + 1 :]:
+            if x1_c not in num_set or x2_c not in num_set:
+                continue
+            x1, x2 = _paired(x1_c, x2_c)
+            y1, y2 = _paired(y1_c, y2_c)
+            n_pair = min(len(x1), len(y1))
+            if n_pair < min_rows:
+                continue
+            x1, x2, y1, y2 = x1[:n_pair], x2[:n_pair], y1[:n_pair], y2[:n_pair]
+            dx = x2 - x1
+            dx_mean = float(np.mean(dx))
+            if abs(dx_mean) <= 1e-6 or float(np.std(dx)) > 1e-6:
+                continue
+            std_y1 = float(np.std(y1))
+            if std_y1 <= 1e-12:
+                continue
+            r_y = float(np.corrcoef(y1, y2)[0, 1])
+            if abs(r_y) < 0.999999:
+                continue
+            scale_y = float(np.mean((y1 - np.mean(y1)) * (y2 - np.mean(y2))) / np.var(y1))
+            off_y = float(np.mean(y2) - scale_y * np.mean(y1))
+            res_y = float(np.std(y2 - (scale_y * y1 + off_y)))
+            if res_y <= 1e-5 * max(1.0, std_y1):
+                rigid_xy.append(
+                    {
+                        "pair_a": [_col_name(x1_c), _col_name(y1_c)],
+                        "pair_b": [_col_name(x2_c), _col_name(y2_c)],
+                        "paired_rows": int(n_pair),
+                        "dx_shift": round(dx_mean, 9),
+                        "dy_scale": round(scale_y, 9),
+                        "dy_offset": round(off_y, 9),
+                        "y_residual_sd": float(f"{res_y:.3e}"),
+                    }
+                )
+
+    confirmed = bool(verbatim_dups or affine_hits or rigid_xy)
+    return {
+        "row_count": len(rows),
+        "non_axis_col_count": len(non_axis_cols),
+        "verbatim_column_duplicates": verbatim_dups[:15],
+        "affine_column_transforms": affine_hits[:15],
+        "rigid_xy_translations": rigid_xy[:15],
+        "anomaly_detected": confirmed,
+    }
+
+
+def verify_joule_law_arrays(
+    current_density: list[float],
+    voltage: list[float],
+    power_density: list[float],
+    *,
+    min_points: int = 10,
+    rel_tol: float = 0.02,
+) -> dict[str, Any]:
+    """Verify P = J * V physical conservation (Joule's Law) across fuel-cell / electrochemical curves."""
+    j = np.asarray(current_density, dtype=float)
+    v = np.asarray(voltage, dtype=float)
+    p = np.asarray(power_density, dtype=float)
+    if not (len(j) == len(v) == len(p)):
+        raise ValueError("current_density, voltage, and power_density must have equal length")
+    mask = np.isfinite(j) & np.isfinite(v) & np.isfinite(p) & (np.abs(p) > 1e-12) & (np.abs(j * v) > 1e-12)
+    j, v, p = j[mask], v[mask], p[mask]
+    if len(j) < min_points:
+        raise ValueError(f"verify_joule_law_arrays requires at least {min_points} nonzero points, got {len(j)}")
+
+    ratios = (j * v) / p
+    med = float(np.median(ratios))
+    # Account for consistent power-of-10 unit factor (e.g. mW vs W -> ratio ~1000 or 0.001)
+    unit_scale = 1.0
+    if med > 0:
+        exp10 = round(math.log10(med))
+        cand = 10.0**exp10
+        if abs(med / cand - 1.0) <= 0.25 and abs(exp10) >= 1:
+            unit_scale = cand
+    norm_ratios = ratios / unit_scale
+    rel_devs = np.abs(norm_ratios - 1.0)
+    max_rel_dev = float(np.max(rel_devs))
+    frac_violating = float(np.mean(rel_devs > rel_tol))
+    violation = max_rel_dev > rel_tol and frac_violating >= 0.20
+    return {
+        "check_type": "spreadsheet_forensics",
+        "mode": "joule_law",
+        "points_checked": int(len(norm_ratios)),
+        "unit_scale": unit_scale,
+        "median_jv_over_p": round(float(np.median(norm_ratios)), 6),
+        "min_jv_over_p": round(float(np.min(norm_ratios)), 6),
+        "max_jv_over_p": round(float(np.max(norm_ratios)), 6),
+        "max_rel_deviation": round(max_rel_dev, 6),
+        "fraction_violating_tol": round(frac_violating, 5),
+        "feasible": not violation,
+        "verdict_code": "SPREADSHEET_OR_MICRODATA_TAMPER_ANOMALY" if violation else "REPRODUCED_CLEAN",
+    }
+
+
 def verify_spreadsheet_forensics(
     raw_bytes: bytes,
     filename: str = "dataset.xlsx",
     group_col: int | None = None,
     has_header: bool = True,
+    sheet_name: str | None = None,
+    mode: str = "full",
+    current_density: list[float] | None = None,
+    voltage: list[float] | None = None,
+    power_density: list[float] | None = None,
 ) -> dict[str, Any]:
-    """Deterministic verifier for deposited .xlsx XML tamper signals and .xlsx/.csv/.dta/.sav/.rds microdata anomalies."""
+    """Deterministic verifier for .xlsx XML tamper signals, tabular microdata, and Source Data spectral/array anomalies."""
+    m = str(mode or "full").strip().lower()
+    if m == "joule_law":
+        if current_density is None or voltage is None or power_density is None:
+            raise ValueError("mode='joule_law' requires current_density, voltage, and power_density arrays")
+        return verify_joule_law_arrays(current_density, voltage, power_density)
+
     ext = ("." + filename.rsplit(".", 1)[-1].lower()) if "." in filename else ""
     xml_report: dict[str, Any] | None = None
     micro_reports: list[dict[str, Any]] = []
+    source_array_reports: list[dict[str, Any]] = []
     detected_format = "csv"
+
+    def _matches_sheet_filter(tab_nm: str, xml_path: str) -> bool:
+        if not sheet_name:
+            return True
+        want = str(sheet_name).strip().lower()
+        return want in (tab_nm.lower(), xml_path.lower())
 
     if ext == ".dta" or raw_bytes.lstrip().startswith(b"<stata_dta>") or (len(raw_bytes) >= 109 and raw_bytes[0] in (113, 114, 115) and raw_bytes[1] in (1, 2)):
         detected_format = "stata_dta"
         rows = parse_stata_dta_bytes(raw_bytes)
-        rep = inspect_tabular_microdata(rows, group_col=group_col, has_header=True)
-        rep["sheet"] = "stata_dta"
-        micro_reports.append(rep)
+        if m in ("full", "microdata"):
+            rep = inspect_tabular_microdata(rows, group_col=group_col, has_header=True)
+            rep["sheet"] = "stata_dta"
+            micro_reports.append(rep)
+        if m in ("full", "source_data_arrays"):
+            srep = inspect_source_data_arrays(rows, has_header=True)
+            srep["sheet"] = "stata_dta"
+            source_array_reports.append(srep)
     elif ext == ".sav" or raw_bytes[:4] in (b"$FL2", b"$FL3"):
         detected_format = "spss_sav"
         rows = parse_spss_sav_bytes(raw_bytes)
-        rep = inspect_tabular_microdata(rows, group_col=group_col, has_header=True)
-        rep["sheet"] = "spss_sav"
-        micro_reports.append(rep)
+        if m in ("full", "microdata"):
+            rep = inspect_tabular_microdata(rows, group_col=group_col, has_header=True)
+            rep["sheet"] = "spss_sav"
+            micro_reports.append(rep)
+        if m in ("full", "source_data_arrays"):
+            srep = inspect_source_data_arrays(rows, has_header=True)
+            srep["sheet"] = "spss_sav"
+            source_array_reports.append(srep)
     elif ext == ".rds" or raw_bytes[:2] == b"X\n":
         detected_format = "r_rds"
         rows = parse_r_rds_bytes(raw_bytes)
-        rep = inspect_tabular_microdata(rows, group_col=group_col, has_header=True)
-        rep["sheet"] = "r_rds"
-        micro_reports.append(rep)
+        if m in ("full", "microdata"):
+            rep = inspect_tabular_microdata(rows, group_col=group_col, has_header=True)
+            rep["sheet"] = "r_rds"
+            micro_reports.append(rep)
+        if m in ("full", "source_data_arrays"):
+            srep = inspect_source_data_arrays(rows, has_header=True)
+            srep["sheet"] = "r_rds"
+            source_array_reports.append(srep)
     elif ext == ".xlsx" or raw_bytes[:2] == b"PK":
         detected_format = "xlsx"
         try:
-            xml_report = inspect_xlsx_xml_bytes(raw_bytes)
-            sheets = parse_xlsx_sheets(raw_bytes)
-            for sname, rows in sheets.items():
-                if len(rows) >= 6:
+            if m == "full":
+                xml_report = inspect_xlsx_xml_bytes(raw_bytes)
+            named_sheets = parse_xlsx_named_sheets(raw_bytes)
+            for tab_nm, (sf_path, rows) in named_sheets.items():
+                if not _matches_sheet_filter(tab_nm, sf_path):
+                    continue
+                if m in ("full", "microdata") and len(rows) >= 6:
                     rep = inspect_tabular_microdata(rows, group_col=group_col, has_header=has_header)
-                    rep["sheet"] = sname
+                    rep["sheet"] = sf_path
+                    rep["sheet_name"] = tab_nm
                     micro_reports.append(rep)
+                if m in ("full", "source_data_arrays") and len(rows) >= 25:
+                    srep = inspect_source_data_arrays(rows, has_header=has_header)
+                    srep["sheet"] = sf_path
+                    srep["sheet_name"] = tab_nm
+                    source_array_reports.append(srep)
         except zipfile.BadZipFile as exc:
             raise ValueError(f"Invalid .xlsx archive: {exc}") from exc
     else:
@@ -912,18 +1221,24 @@ def verify_spreadsheet_forensics(
         text = raw_bytes.decode("utf-8", errors="replace")
         delim = "\t" if ext == ".tsv" or (text.count("\t") > text.count(",")) else ","
         rows = list(csv.reader(io.StringIO(text), delimiter=delim))
-        micro_reports.append(inspect_tabular_microdata(rows, group_col=group_col, has_header=has_header))
+        if m in ("full", "microdata"):
+            micro_reports.append(inspect_tabular_microdata(rows, group_col=group_col, has_header=has_header))
+        if m in ("full", "source_data_arrays"):
+            source_array_reports.append(inspect_source_data_arrays(rows, has_header=has_header))
 
     xml_anom = bool(xml_report and xml_report.get("anomaly_detected"))
-    micro_anom = any(bool(m.get("anomaly_detected")) for m in micro_reports)
-    confirmed = xml_anom or micro_anom
+    micro_anom = any(bool(r.get("anomaly_detected")) for r in micro_reports)
+    array_anom = any(bool(r.get("anomaly_detected")) for r in source_array_reports)
+    confirmed = xml_anom or micro_anom or array_anom
 
     return {
         "check_type": "spreadsheet_forensics",
+        "mode": m,
         "filename": filename,
         "detected_format": detected_format,
         "xlsx_xml_report": xml_report,
         "microdata_reports": micro_reports,
+        "source_array_reports": source_array_reports,
         "feasible": not confirmed,
         "verdict_code": "SPREADSHEET_OR_MICRODATA_TAMPER_ANOMALY" if confirmed else "REPRODUCED_CLEAN",
     }

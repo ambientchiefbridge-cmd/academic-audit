@@ -72,7 +72,30 @@ main { max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 44
 .plain-summary.is-clean .plain-summary-label { color: var(--forest); }
 .plain-summary p { margin: 0 0 8px; font: 16.5px/1.58 var(--serif); color: var(--ink); }
 .plain-summary p:last-child { margin-bottom: 0; }
-.scope-strip, .version-strip { margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }
+.scope-strip, .version-strip, .notify-strip, .what-still-stands { margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }
+.action-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+.meta-pill { display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: var(--paper-tint); border: 1px solid var(--rule); color: var(--ink); }
+.action-btn { display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: #fff; color: var(--link); border: 1px solid var(--rule); text-decoration: none; cursor: pointer; }
+.action-btn:hover { border-color: var(--ink); color: var(--ink); }
+.verify-card { margin: 22px 0; border: 1px solid var(--rule); background: var(--paper-tint); padding: 10px 14px; }
+.verify-card summary { cursor: pointer; font: 700 13.5px/1.4 var(--mono); color: var(--ink); }
+.verify-card-body { margin-top: 10px; }
+.verify-card-actions { display: flex; gap: 8px; margin-bottom: 8px; }
+.interactive-lab { margin: 22px 0; padding: 16px; border: 1px solid var(--rule); background: var(--paper-tint); }
+.lab-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.lab-kicker { font: 700 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--link); display: block; }
+.interactive-lab h2 { font: 700 19px/1.25 var(--serif); margin: 4px 0 0; color: var(--ink); }
+.lab-sub { font: 13.5px/1.45 var(--serif); color: var(--muted); margin: 8px 0 12px; }
+.lab-tabs, .lab-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.lab-tab, .lab-btn { padding: 5px 10px; font: 12px/1.2 var(--mono); background: #fff; color: var(--ink); border: 1px solid var(--rule); cursor: pointer; }
+.lab-tab.is-active, .lab-btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.lab-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.lab-ctl { display: flex; flex-direction: column; gap: 4px; font: 12.5px/1.3 var(--mono); color: var(--ink); }
+.lab-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.lab-metric { background: #fff; border: 1px solid var(--rule); padding: 8px 10px; font: 12px/1.3 var(--mono); color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+.lab-metric strong { font-size: 14px; color: var(--ink); }
+.lab-canvas-wrap { background: #fff; border: 1px solid var(--rule); padding: 8px; overflow-x: auto; }
+#lab-canvas { display: block; max-width: 100%; height: auto; }
 .scope-row { margin: 0 0 5px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .scope-row:last-child { margin-bottom: 0; }
 .scope-key { font-weight: 700; color: var(--ink); margin-right: 3px; }
@@ -133,6 +156,7 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <a href="../../network/index.html">Audit Map</a>
   <a href="../../audits/index.html">Completed Audits</a>
   <a href="../../queue/index.html">Priority Queue</a>
+  <a href="../../check/index.html">Check References</a>
   <a href="../../journals/index.html">Journals</a>
   <a href="../../subfields/index.html">Subfields</a>
   <a href="../../institutions/index.html">Institutions</a>
@@ -148,13 +172,17 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <span class="badge badge-finding">Confirmed discrepancy</span>
   <h1>Motor Coordination Correlates with Academic Achievement and Cognitive Function in Children</h1>
   <p class="citation-line">Fernandes VR, Ribeiro ML, Melo T, de Tarso Maciel-Pinheiro P, Guimarães TT, Araújo NB, et al. &middot; <em>Frontiers in psychology</em> (2016) &middot; <a href="https://doi.org/10.3389/fpsyg.2016.00318" rel="noopener noreferrer">DOI: 10.3389/fpsyg.2016.00318</a> &middot; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4792186/" rel="noopener noreferrer">PMC4792186</a></p>
+  <div class="action-bar" aria-label="Paper record and actions"><a class="action-btn" href="https://pubpeer.com/search?q=10.3389/fpsyg.2016.00318" target="_blank" rel="noopener noreferrer">Search PubPeer</a><a class="action-btn" href="https://twitter.com/intent/tweet?text=Finding%20Confirmed%3A%20Motor%20Coordination%20Correlates%20with%20Academic%20Achievement%20and%20Cognitive%20Function%20in%20Children&amp;url=https%3A//academicaudit.site/audits/educ-pmc4792186/" target="_blank" rel="noopener noreferrer">Share on X</a><button type="button" class="action-btn" data-copy-link="https://academicaudit.site/audits/educ-pmc4792186/">Copy link</button></div>
   <section class="plain-summary" aria-label="What this finding means">
     <div class="plain-summary-label">What this finding means</div>
     <p>Auditing Fernandes et al. (2016) confirmed an arithmetic impossibility in the obese subgroup (N = 7) Stroop delta mean of 16.49, which cannot arise from seven integer-second scores under rounding or truncation. On that row, the reported ANOVA F (1.236, p = 0.301) differs from the subgroup-derived F (0.790, p = 0.460). Table 1 also prints a total max BMI (30.50) above all subgroup maxes (29.93) and meter-scale height SDs beside cm means, while the abstract and Figure 2 flip the Table 2 AAT correlation sign (-0.536 vs 0.536). Reported correlation p-values and other integer subtests reproduce.</p>
   </section>
+  <div class="what-still-stands" aria-label="What still stands"><span class="scope-key">What still stands:</span> This audit checked only the examined layers above. It did not evaluate trial registry alignment, preprint-to-journal version alignment, citation and reference integrity, funding and competing-interest disclosures.</div>
   <div class="scope-strip" aria-label="Scope of examination"><div class="scope-row"><span class="scope-key">Examined:</span> <span class="scope-chip is-examined">JATS full-text XML</span><span class="scope-chip is-examined">published statistics and tables</span></div><div class="scope-row"><span class="scope-key">Affects:</span> <span class="scope-chip is-affected">Table 1</span></div></div>
   
+  
 </header>
+
 
 
 <article class="audit-body">
@@ -259,6 +287,19 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
 <h2>Limitations &amp; Scope of Verdict</h2>
 <p>This audit is limited to the canonical PMC JATS XML (<code>pmc_pmc4792186</code>); no raw participant-level spreadsheets, SPSS output files, or supplementary data tables were deposited or linked by the authors. Consequently, we cannot inspect individual Stroop delta observations to distinguish whether <code>16.49</code> and <code>F = 1.236</code> stem from typographical transcription errors, subset exclusions not noted in Table 1, or unrecorded adjustments. While the headline correlation <code>p</code>-values in Table 2 and the clean integer subtest means reproduce from their stated test statistics, the confirmed GRIM/GRIMMER impossibility on Stroop delta (<code>16.49</code> for <code>N = 7</code>), the discordant Stroop delta ANOVA <code>F</code> (<code>1.236</code> vs <code>0.790</code>), the impossible BMI maximum (<code>30.50 &gt; 29.93</code>), the Height SD unit mismatch, and the Abstract/Figure 2 correlation sign inversion establish verifiable numerical inconsistencies within the published tables and text.</p>
 </article>
+<details class="verify-card" open><summary>Verify in 5 seconds &middot; <code>verify_educ-pmc4792186.py</code> (Python 3 stdlib only)</summary><div class="verify-card-body"><div class="verify-card-actions"><button type="button" class="action-btn" id="copy-verify-py">Copy Python</button><button type="button" class="action-btn" id="dl-verify-py" data-filename="verify_educ-pmc4792186.py">Download .py</button></div><pre id="verify-py-code"><code># Standalone verification for Academic Audit educ-pmc4792186
+# Run: python verify_educ-pmc4792186.py
+import math
+
+# Check check_1_stroop_obese_grim: GRIM integer-mean feasibility
+mean_0, n_0, k_0, dec_0 = 16.49, 7, 1, 2
+step_0 = 0.5 * (10 ** (-dec_0))
+lo_0 = math.ceil((mean_0 - step_0) * n_0 * k_0 - 1e-12)
+hi_0 = math.floor((mean_0 + step_0) * n_0 * k_0 + 1e-12)
+print(&quot;check_1_stroop_obese_grim: valid integer sum =&quot;, lo_0 &lt;= hi_0, &quot;range =&quot;, (lo_0, hi_0))
+
+# Canonical source URL: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&amp;id=4792186&amp;retmode=xml
+</code></pre></div></details>
 <details class="tech-appendix">
   <summary>Technical verification table &amp; cryptographic provenance (8 checks)</summary>
   <div class="tech-content">
@@ -284,5 +325,35 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <a href="https://github.com/ambientchiefbridge-cmd/academic-audit/issues/new?template=rebuttal.yml&title=%5BREBUTTAL%5D%20educ-pmc4792186" rel="noopener noreferrer">Submit a correction or rebuttal</a> &middot;
   <a href="https://github.com/ambientchiefbridge-cmd/academic-audit/tree/main/audits/educ-pmc4792186" rel="noopener noreferrer">Source bundle</a>
 </footer>
+<script>
+(function() {
+  document.querySelectorAll("[data-copy-link]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const u = btn.getAttribute("data-copy-link") || location.href;
+      try { await navigator.clipboard.writeText(u); btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy link", 1400); } catch (_) {}
+    });
+  });
+  const cBtn = document.getElementById("copy-verify-py");
+  const dBtn = document.getElementById("dl-verify-py");
+  const codeEl = document.getElementById("verify-py-code");
+  if (cBtn && codeEl) {
+    cBtn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(codeEl.textContent || ""); cBtn.textContent = "Copied"; setTimeout(() => cBtn.textContent = "Copy Python", 1400); } catch (_) {}
+    });
+  }
+  if (dBtn && codeEl) {
+    dBtn.addEventListener("click", () => {
+      const blob = new Blob([codeEl.textContent || ""], {type: "text/x-python"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = dBtn.getAttribute("data-filename") || "verify.py";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+  }
+})();
+</script>
 </body>
 </html>

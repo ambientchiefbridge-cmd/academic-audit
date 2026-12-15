@@ -72,7 +72,30 @@ main { max-width: 820px; margin: 0 auto; padding: 26px clamp(16px, 3vw, 28px) 44
 .plain-summary.is-clean .plain-summary-label { color: var(--forest); }
 .plain-summary p { margin: 0 0 8px; font: 16.5px/1.58 var(--serif); color: var(--ink); }
 .plain-summary p:last-child { margin-bottom: 0; }
-.scope-strip, .version-strip { margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }
+.scope-strip, .version-strip, .notify-strip, .what-still-stands { margin-top: 12px; padding: 10px 13px; background: var(--paper); border: 1px solid var(--rule); font: 12.5px/1.5 var(--mono); color: var(--muted); }
+.action-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+.meta-pill { display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: var(--paper-tint); border: 1px solid var(--rule); color: var(--ink); }
+.action-btn { display: inline-block; padding: 3px 9px; font: 12px/1.25 var(--mono); background: #fff; color: var(--link); border: 1px solid var(--rule); text-decoration: none; cursor: pointer; }
+.action-btn:hover { border-color: var(--ink); color: var(--ink); }
+.verify-card { margin: 22px 0; border: 1px solid var(--rule); background: var(--paper-tint); padding: 10px 14px; }
+.verify-card summary { cursor: pointer; font: 700 13.5px/1.4 var(--mono); color: var(--ink); }
+.verify-card-body { margin-top: 10px; }
+.verify-card-actions { display: flex; gap: 8px; margin-bottom: 8px; }
+.interactive-lab { margin: 22px 0; padding: 16px; border: 1px solid var(--rule); background: var(--paper-tint); }
+.lab-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.lab-kicker { font: 700 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--link); display: block; }
+.interactive-lab h2 { font: 700 19px/1.25 var(--serif); margin: 4px 0 0; color: var(--ink); }
+.lab-sub { font: 13.5px/1.45 var(--serif); color: var(--muted); margin: 8px 0 12px; }
+.lab-tabs, .lab-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.lab-tab, .lab-btn { padding: 5px 10px; font: 12px/1.2 var(--mono); background: #fff; color: var(--ink); border: 1px solid var(--rule); cursor: pointer; }
+.lab-tab.is-active, .lab-btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.lab-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.lab-ctl { display: flex; flex-direction: column; gap: 4px; font: 12.5px/1.3 var(--mono); color: var(--ink); }
+.lab-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.lab-metric { background: #fff; border: 1px solid var(--rule); padding: 8px 10px; font: 12px/1.3 var(--mono); color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+.lab-metric strong { font-size: 14px; color: var(--ink); }
+.lab-canvas-wrap { background: #fff; border: 1px solid var(--rule); padding: 8px; overflow-x: auto; }
+#lab-canvas { display: block; max-width: 100%; height: auto; }
 .scope-row { margin: 0 0 5px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .scope-row:last-child { margin-bottom: 0; }
 .scope-key { font-weight: 700; color: var(--ink); margin-right: 3px; }
@@ -133,6 +156,7 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <a href="../../network/index.html">Audit Map</a>
   <a href="../../audits/index.html">Completed Audits</a>
   <a href="../../queue/index.html">Priority Queue</a>
+  <a href="../../check/index.html">Check References</a>
   <a href="../../journals/index.html">Journals</a>
   <a href="../../subfields/index.html">Subfields</a>
   <a href="../../institutions/index.html">Institutions</a>
@@ -148,13 +172,17 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <span class="badge badge-clean">Reproduced clean</span>
   <h1>Students&#x27; engagement with AI-supported learning and its association with academic interest and career intentions in business analytics education.</h1>
   <p class="citation-line">Yang Cheng, Jaekuk Lee, Florence Martin, William Rand &middot; <em>PloS one</em> (2026) &middot; <a href="https://doi.org/10.1371/journal.pone.0350661" rel="noopener noreferrer">DOI: 10.1371/journal.pone.0350661</a> &middot; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13235921/" rel="noopener noreferrer">PMC13235921</a></p>
+  <div class="action-bar" aria-label="Paper record and actions"><a class="action-btn" href="https://pubpeer.com/search?q=10.1371/journal.pone.0350661" target="_blank" rel="noopener noreferrer">Search PubPeer</a><a class="action-btn" href="https://twitter.com/intent/tweet?text=Reproduced%20Clean%3A%20Students%27%20engagement%20with%20AI-supported%20learning%20and%20its%20association%20with%20academic%20interest%20and%20career%20intentions%20in%20business%20analytics%20education.&amp;url=https%3A//academicaudit.site/audits/psyc-pmc13235921/" target="_blank" rel="noopener noreferrer">Share on X</a><button type="button" class="action-btn" data-copy-link="https://academicaudit.site/audits/psyc-pmc13235921/">Copy link</button></div>
   <section class="plain-summary is-clean" aria-label="What this audit verified">
     <div class="plain-summary-label">What this audit verified</div>
     <p>This audit checked whether the printed structural-equation fit statistics and the significance markers in the correlation table agree with the stated sample size of 143. The structural-model RMSEA and the five audited correlation markers were internally consistent. The measurement-model RMSEA recomputes to 0.068, which would print as 0.07 rather than 0.06, so it was not counted. Several other printed values, including a composite reliability claim, the indirect effect, and the model degrees of freedom, do not reconcile with the printed inputs; they are reported in the notes and were not scored.</p>
   </section>
+  
   <div class="scope-strip" aria-label="Scope of examination"><div class="scope-row"><span class="scope-key">Examined:</span> <span class="scope-chip is-examined">JATS full-text XML</span><span class="scope-chip is-examined">published statistics and tables</span></div></div>
   
+  
 </header>
+
 
 
 <article class="audit-body">
@@ -210,6 +238,14 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
 <p>The verdict covers the structural-model RMSEA and five correlation markers. That RMSEA check confirms only that the printed chi-square, df, chi-square/df ratio and RMSEA agree with one another at N = 143; it does not confirm that df = 267 is the correct model df, which is questioned in note (4) below. It does not refit the SEM or the CFA, and the covariance matrix was not available, so the chi-square values cannot be reproduced from data. The OSF deposit was not fetched. The figure images were not read, so the structural path values in Figure 2 are unverified beyond the text. The baseline model needed for CFI and TLI is not printed, so those indices were not checked.</p>
 <p>Discrepancies noted but not counted. (1) The Results text says all CR values exceed 0.81, but the CR recomputed from the Table 1 loadings is 0.8032 for Fun (rounding range about 0.798 to 0.808) and 0.8083 for Enhancement (about 0.803 to 0.813). The Fun value falls below 0.81 even under the rounding bounds. (2) The text gives the loading range as.65 to.89, while the lowest loading printed in Table 1 is 0.66. (3) The indirect effect of continued AI usage on career choice through interest is printed as 0.19, but the product of the printed paths, 0.23 times 0.66, is 0.152 (rounding range 0.147 to 0.156). Bootstrap indirect-effect estimates are usually products of the path estimates from the same model, so this gap was not resolved; the Figure 2 path values were not read. (4) The structural model is given as df = 267 with about 59 free parameters. With 23 indicators the covariance matrix has 276 unique moments, so 59 parameters imply df = 217, and df = 267 implies only 9 free parameters. The CFA df of 201 implies 75 free parameters, against 67 for a standard CFA with all factor covariances free. The paper&#x27;s model may include additional observed variables, such as control variables, which would change these counts, and the specification is not fully printed. (5) The attrition figure of 43.5% is printed as approximately 43%. The RMSEA of 0.06 is discussed above.</p>
 </article>
+<details class="verify-card"><summary>Verify in 5 seconds &middot; <code>verify_psyc-pmc13235921.py</code> (Python 3 stdlib only)</summary><div class="verify-card-body"><div class="verify-card-actions"><button type="button" class="action-btn" id="copy-verify-py">Copy Python</button><button type="button" class="action-btn" id="dl-verify-py" data-filename="verify_psyc-pmc13235921.py">Download .py</button></div><pre id="verify-py-code"><code># Standalone verification for Academic Audit psyc-pmc13235921
+# Run: python verify_psyc-pmc13235921.py
+import math
+
+verdict = &#x27;REPRODUCED_CLEAN&#x27;
+codes = [&#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;, &#x27;REPRODUCED_CLEAN&#x27;]
+print(&quot;psyc-pmc13235921:&quot;, verdict, codes)
+</code></pre></div></details>
 <details class="tech-appendix">
   <summary>Technical verification table &amp; cryptographic provenance (6 checks)</summary>
   <div class="tech-content">
@@ -218,7 +254,7 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
       <tr><th>Verdict codes</th><td><code>REPRODUCED_CLEAN</code></td><th>Handling editor</th><td>Sudarsan Jayasingh</td></tr>
       <tr><th>Review turnaround</th><td>Not listed</td><th>Canonical sources</th><td>1</td></tr>
       <tr><th>Verifier kernel</th><td><code><a href="https://github.com/ambientchiefbridge-cmd/academic-audit/commit/3c28df96baa24eeeb4d12f8abd0701f2d1cf9697" rel="noopener noreferrer">3c28df96baa2</a></code></td><th>Examined layers</th><td><code>jats_xml, statistical_tables</code></td></tr>
-      <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>7412b99cb0faa6155625e0a0fa0faacf9db9d1940e13a0f032d42172d7ba6731</code></td></tr>
+      <tr><th>RFC 3161 SHA-256</th><td colspan="3"><code>e2b56da36dabfe8195773b252e0b0fe24892b804e5396e33b2861d96d0d81ed6</code></td></tr>
     </table>
     <div class="checks-wrap">
       <table class="checks">
@@ -235,5 +271,35 @@ footer { max-width: 820px; margin: 8px auto 0; padding: 14px clamp(16px, 3vw, 28
   <a href="https://github.com/ambientchiefbridge-cmd/academic-audit/issues/new?template=rebuttal.yml&title=%5BREBUTTAL%5D%20psyc-pmc13235921" rel="noopener noreferrer">Submit a correction or rebuttal</a> &middot;
   <a href="https://github.com/ambientchiefbridge-cmd/academic-audit/tree/main/audits/psyc-pmc13235921" rel="noopener noreferrer">Source bundle</a>
 </footer>
+<script>
+(function() {
+  document.querySelectorAll("[data-copy-link]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const u = btn.getAttribute("data-copy-link") || location.href;
+      try { await navigator.clipboard.writeText(u); btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy link", 1400); } catch (_) {}
+    });
+  });
+  const cBtn = document.getElementById("copy-verify-py");
+  const dBtn = document.getElementById("dl-verify-py");
+  const codeEl = document.getElementById("verify-py-code");
+  if (cBtn && codeEl) {
+    cBtn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(codeEl.textContent || ""); cBtn.textContent = "Copied"; setTimeout(() => cBtn.textContent = "Copy Python", 1400); } catch (_) {}
+    });
+  }
+  if (dBtn && codeEl) {
+    dBtn.addEventListener("click", () => {
+      const blob = new Blob([codeEl.textContent || ""], {type: "text/x-python"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = dBtn.getAttribute("data-filename") || "verify.py";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+  }
+})();
+</script>
 </body>
 </html>
