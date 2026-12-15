@@ -1,0 +1,254 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc8819271",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "In Table 2 of the GOG 281/LOGS ovarian cancer trial in The Lancet, the trametinib arm (n=128) prints Vomiting as 59 (46%) any grade, with grade-specific counts of 40 (31%) grade 1, 10 (8%) grade 2, and 10 (7%) grade >3. The grade counts sum to 40 + 10 + 10 = 60 rather than 59, and 10/128 = 7.81% rounds to 8% rather than 7%. Three additional checks on the primary progression-free survival hazard ratio (0.48, 95% CI 0.36-0.64), Table 1 baseline counts, and prospective NCT02101788 registration reproduced cleanly.",
+  "what_still_stands": "The trial's primary progression-free survival finding (HR 0.48, 95% CI 0.36 to 0.64; median 13.0 vs 7.2 months across 260 randomised patients), objective response rate comparisons (26% vs 6%; OR 5.4, 95% CI 2.4 to 12.2), Table 1 baseline covariate balance, mutation subgroup models in Tables 3 and 4, and prospective NCT02101788 registration all reproduce cleanly; the confirmed defect is confined to toxicity count and percentage rounding arithmetic in Table 2.",
+  "work_meta": {
+    "title": "Trametinib versus standard of care in patients with recurrent low-grade serous ovarian cancer (GOG 281/LOGS): an international, randomised, open-label, multicentre, phase 2/3 trial.",
+    "doi": "10.1016/s0140-6736(21)02175-9",
+    "pmcid": "PMC8819271",
+    "openalex_id": "",
+    "pub_year": 2022,
+    "journal_name": "Lancet (London, England)",
+    "journal_issn": "0140-6736",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "cited_by_count": 196,
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT02101788"
+    ],
+    "authors": [
+      {
+        "name": "David M Gershenson",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Austin Miller",
+        "orcid": "0000-0001-9739-8462",
+        "position": "middle"
+      },
+      {
+        "name": "William E Brady",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "James Paul",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Charlie Gourley",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "The University of Texas MD Anderson Cancer Center",
+        "ror": null
+      },
+      {
+        "name": "Weill Medical College of Cornell University",
+        "ror": null
+      },
+      {
+        "name": "Stephenson Cancer Center at the University of Oklahoma",
+        "ror": null
+      },
+      {
+        "name": "Duke Cancer Institute",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCI NIH HHS",
+      "Cancer Research UK",
+      "Medical Research Council",
+      "Target Ovarian Cancer"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-tbl2-vomiting-margin",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc8819271",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Vomiting 59 (46%) 40 (31%) 10 (8%) 10 (7%) 44 (35%) 24 (19%) 10 (8%) 10 (8%)",
+        "xpath": ".//table-wrap[@id='tbl2']"
+      },
+      "params": {
+        "table": [
+          [
+            40,
+            10,
+            10
+          ],
+          [
+            24,
+            10,
+            10
+          ]
+        ],
+        "reported_row_totals": [
+          59,
+          44
+        ],
+        "reported_percentages": [
+          {
+            "count": 40,
+            "denominator": 128,
+            "reported_pct": 31,
+            "decimals": 0
+          },
+          {
+            "count": 10,
+            "denominator": 128,
+            "reported_pct": 8,
+            "decimals": 0
+          },
+          {
+            "count": 10,
+            "denominator": 128,
+            "reported_pct": 7,
+            "decimals": 0
+          },
+          {
+            "count": 24,
+            "denominator": 127,
+            "reported_pct": 19,
+            "decimals": 0
+          },
+          {
+            "count": 10,
+            "denominator": 127,
+            "reported_pct": 8,
+            "decimals": 0
+          }
+        ],
+        "stated_subject_n": 255
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Data are n (%). Adverse events occurring in more than 20% of patients according to system organ class are shown."
+      },
+      "counterfactual_summary": "In the trametinib arm (n=128), grade 1 (40) + grade 2 (10) + grade >3 (10) sums to 60 rather than the printed any-grade total of 59, and 10/128 equals 7.81% (8% rounded), whereas 9/128 equals 7.03% (7%) and gives 40 + 10 + 9 = 59. This indicates that either the grade >3 count is 9 (not 10) or the any-grade total and percentage should be 60 (47%) and 8%."
+    },
+    {
+      "id": "chk-pfs-primary-hr",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8819271",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Median progression-free survival in the trametinib group was 13·0 months (95% CI 9·9–15·0) compared with 7·2 months (5·6–9·9) in the standard-of-care group (hazard ratio 0·48 [95% CI 0·36–0·64]; p<0·0001).",
+        "xpath": ".//abstract[@id='ceab10']"
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.48,
+        "ci_low": 0.36,
+        "ci_high": 0.64,
+        "decimals": 2,
+        "ratio_kind": "HR",
+        "ci_level": 0.95,
+        "reported_p": 0.0001,
+        "p_operator": "<",
+        "p_decimals": 4,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "The progression-free survival and ORR endpoints were assessed in the intention-to-treat population, and safety was assessed in all patients who had received at least one dose of study treatment."
+      },
+      "counterfactual_summary": "The geometric midpoint of [0.36, 0.64] is exactly 0.4800, matching the printed HR 0.48, and the implied Wald p-value is <0.0001."
+    },
+    {
+      "id": "chk-tbl1-performance-status",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8819271",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Performance status 0 93 (72%) 93 (72%) 1 37 (28%) 37 (28%)",
+        "xpath": ".//table-wrap[@id='tbl1']"
+      },
+      "params": {
+        "table": [
+          [
+            93,
+            37
+          ],
+          [
+            93,
+            37
+          ]
+        ],
+        "reported_row_totals": [
+          130,
+          130
+        ],
+        "reported_col_totals": [
+          186,
+          74
+        ],
+        "reported_percentages": [
+          {
+            "count": 93,
+            "denominator": 130,
+            "reported_pct": 72,
+            "decimals": 0
+          },
+          {
+            "count": 37,
+            "denominator": 130,
+            "reported_pct": 28,
+            "decimals": 0
+          }
+        ],
+        "stated_subject_n": 260
+      },
+      "falsification_checks": {
+        "methods_quote": "Randomisation was stratified using minimisation to balance treatment assignment by geographical region (USA or UK), number of previous regimens (1, 2, or ≥3), performance status (0 or 1), and planned standard-of-care regimen (if in the standard-of-care group)."
+      },
+      "counterfactual_summary": "Table 1 performance status counts sum to 130 per arm (total 260) and percentages reproduce cleanly at 0 decimals (93/130 = 71.54% -> 72%, 37/130 = 28.46% -> 28%)."
+    },
+    {
+      "id": "chk-registry-nct02101788",
+      "check_type": "registry_diff",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8819271",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "This trial is registered with ClinicalTrials.gov , NCT02101788 , and is active but not recruiting.",
+        "xpath": ".//abstract[@id='ceab10']"
+      },
+      "params": {
+        "nct_source_id": "ctgov_nct02101788",
+        "paper_claims": {
+          "published_primary_outcomes": [
+            "Progression-free survival (PFS)"
+          ],
+          "analyzed_n": 260,
+          "disclosed_in_paper": true
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Between Feb 27, 2014, and April 10, 2018, 427 patients were assessed for eligibility and 260 eligible patients were enrolled and randomly assigned to the trametinib group (n=130) or the standard-of-care group (n=130)."
+      },
+      "counterfactual_summary": "NCT02101788 was first submitted on 2014-03-28 (before the 2014-04-11 registry start date, and 29 days after the paper's 2014-02-27 first enrollment, well within the 90-day prospective threshold). Registered primary outcome (Progression-free Survival) and enrollment (260) match the paper exactly."
+    }
+  ]
+}

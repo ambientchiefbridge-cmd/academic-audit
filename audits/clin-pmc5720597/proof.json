@@ -1,0 +1,284 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc5720597",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Two printed percentages in the Vi-polysaccharide (Vi-PS) arm fail exact arithmetic conservation against their stated denominator of 35.\nIn the Abstract Findings, 13 of 35 Vi-PS participants diagnosed with typhoid fever is printed as 35% instead of 37% (exact 37.14%, matching Table 2 and the Results text).\nIn Table 2, fever of 38.5 C or higher in 9 of 35 Vi-PS participants is printed as 25% instead of 26% (exact 25.71%).\nThe primary endpoint counts, relative risks, vaccine efficacies, p values, and prospective registration all reproduce cleanly.",
+  "what_still_stands": "All primary endpoint counts in Table 2 and the Results text (24/31 [77%] control, 13/37 [35%] Vi-TT, 13/35 [37%] Vi-PS), relative risks (0.45 [95% CI 0.28-0.73] and 0.48 [0.30-0.77]), vaccine efficacies (54.6% and 52.0%), Pearson chi-square p values (0.0005 and 0.0010), immunogenicity findings, and prospective ClinicalTrials.gov registration (NCT02324751) reproduce cleanly; the errors are isolated to the Abstract Vi-PS percentage (35% for 13/35) and one secondary fever row percentage (25% for 9/35).",
+  "work_meta": {
+    "title": "Efficacy and immunogenicity of a Vi-tetanus toxoid conjugate vaccine in the prevention of typhoid fever using a controlled human infection model of Salmonella Typhi: a randomised controlled, phase 2b trial",
+    "doi": "10.1016/s0140-6736(17)32149-9",
+    "pmcid": "PMC5720597",
+    "openalex_id": "",
+    "pub_year": 2017,
+    "journal_name": "The Lancet",
+    "journal_issn": "0140-6736",
+    "subfield": "Clinical Trials & Interventional Medicine",
+    "cited_by_count": 0,
+    "stratum": "community_added",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT02324751"
+    ],
+    "authors": [
+      {"name": "Jin C", "orcid": null, "position": "first"},
+      {"name": "Gibani MM", "orcid": null, "position": "middle"},
+      {"name": "Moore M", "orcid": null, "position": "middle"},
+      {"name": "Juel HB", "orcid": null, "position": "middle"},
+      {"name": "Jones E", "orcid": null, "position": "middle"},
+      {"name": "Meiring J", "orcid": null, "position": "middle"},
+      {"name": "Harris V", "orcid": null, "position": "middle"},
+      {"name": "Gardner J", "orcid": null, "position": "middle"},
+      {"name": "Nebykova A", "orcid": null, "position": "middle"},
+      {"name": "Kerridge SA", "orcid": null, "position": "middle"},
+      {"name": "Hill J", "orcid": null, "position": "middle"},
+      {"name": "Thomaides-Brears H", "orcid": null, "position": "middle"},
+      {"name": "Blohmke CJ", "orcid": null, "position": "middle"},
+      {"name": "Yu LM", "orcid": null, "position": "middle"},
+      {"name": "Angus B", "orcid": null, "position": "middle"},
+      {"name": "Pollard AJ", "orcid": null, "position": "last"}
+    ],
+    "institutions": [
+      {
+        "name": "Oxford Vaccine Group, Department of Paediatrics, University of Oxford and the NIHR Oxford Biomedical Research Centre",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "The Bill & Melinda Gates Foundation",
+      "European Commission FP7 grant, Advanced Immunization Technologies (ADITEC)"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2017-12-02",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-abstract-vips-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc5720597",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "31 participants in the control group, 13 (35%) of 37 participants in the Vi-TT group, and 13 (35%) of 35 participants in the Vi-PS group to give vaccine efficacies of 54·6% (95% CI 26·8-71·8) for Vi-TT and 52·0%",
+        "xpath": ".//abstract",
+        "anchored_numbers": ["13", "35"]
+      },
+      "params": {
+        "table": [
+          [24, 7],
+          [13, 22]
+        ],
+        "reported_row_totals": [31, 35],
+        "reported_percentages": [
+          {
+            "count": 24,
+            "denominator": 31,
+            "reported_pct": 77,
+            "decimals": 0
+          },
+          {
+            "count": 13,
+            "denominator": 35,
+            "reported_pct": 35,
+            "decimals": 0,
+            "check_any_integer_denominator": true
+          }
+        ],
+        "stated_subject_n": 66
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Data are n, n/N (%), or median (IQR) unless otherwise stated. Vi-TT=Vi-tetanus toxoid conjugate vaccine. Vi-PS=Vi-polysaccharide vaccine."
+      },
+      "counterfactual_summary": "In the Abstract Findings, 13 of 35 Vi-PS participants is printed as 35%. Exact arithmetic gives 13/35 = 37.14%, which rounds to 37% under both half-up and half-even rounding. Table 2 and the Results text both print 13/35 (37%)."
+    },
+    {
+      "id": "chk-tbl2-fever385-vips-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc5720597",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "duration) 17/31 (55%) 6/37 (16%) 11/35 (31%) Fever ≥38·5°C (any duration) 14/31 (45%) 4/37 (11%) 9/35 (25%) Time to first fever ≥38·0°C (any duration; days) 7·2 (5·4-8·5) 10·4 (10·2-15·5) 7·5 (6·2-8·7)",
+        "xpath": ".//table-wrap[@id='tbl2']",
+        "anchored_numbers": ["9", "35", "25"]
+      },
+      "params": {
+        "table": [
+          [14, 17],
+          [4, 33],
+          [9, 26]
+        ],
+        "reported_row_totals": [31, 37, 35],
+        "reported_percentages": [
+          {
+            "count": 14,
+            "denominator": 31,
+            "reported_pct": 45,
+            "decimals": 0
+          },
+          {
+            "count": 4,
+            "denominator": 37,
+            "reported_pct": 11,
+            "decimals": 0
+          },
+          {
+            "count": 9,
+            "denominator": 35,
+            "reported_pct": 25,
+            "decimals": 0,
+            "check_any_integer_denominator": true
+          }
+        ],
+        "stated_subject_n": 103
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Data are n, n/N (%), or median (IQR) unless otherwise stated. Vi-TT=Vi-tetanus toxoid conjugate vaccine. Vi-PS=Vi-polysaccharide vaccine."
+      },
+      "counterfactual_summary": "Table 2 prints 9/35 (25%) for fever >=38.5 C in the Vi-PS arm. Exact arithmetic gives 9/35 = 25.71%, which rounds to 26% under standard rounding. Adjacent cells such as 4/37 = 10.81% (printed 11%) and 16/31 = 51.61% (printed 52%) use rounding rather than truncation, and Table 2 declares no missingness."
+    },
+    {
+      "id": "chk-tbl2-primary-vitt",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5720597",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "microbiological typhoid diagnosis) 24/31 (77%) 13/37 (35%) 13/35 (37%) Relative risk (95% CI) ·· 0·45 (0·28-0·73) 0·48 (0·30-0·77) Vaccine efficacy (%, 95% CI) ·· 54·6% (26·8-71·8) 52·0% (23·2-70·0)",
+        "xpath": ".//table-wrap[@id='tbl2']",
+        "anchored_numbers": ["24", "31", "77", "13", "37", "35"]
+      },
+      "params": {
+        "table": [
+          [24, 7],
+          [13, 24]
+        ],
+        "reported_row_totals": [31, 37],
+        "reported_percentages": [
+          {
+            "count": 24,
+            "denominator": 31,
+            "reported_pct": 77,
+            "decimals": 0
+          },
+          {
+            "count": 13,
+            "denominator": 37,
+            "reported_pct": 35,
+            "decimals": 0
+          }
+        ],
+        "reported_p": 0.0005,
+        "p_operator": "=",
+        "p_decimals": 4,
+        "stated_subject_n": 68
+      },
+      "falsification_checks": {
+        "methods_quote": "The difference in attack rate between the Vi-TT or Vi-PS and control groups was analysed with Pearson's χ2 test."
+      },
+      "counterfactual_summary": "Control (24/31, 77%) versus Vi-TT (13/37, 35%) primary outcome counts and percentages reproduce cleanly, and uncorrected Pearson chi-square yields p=0.000489, matching the printed p=0.0005."
+    },
+    {
+      "id": "chk-tbl2-primary-vips",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5720597",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "diagnosis) 24/31 (77%) 13/37 (35%) 13/35 (37%) Relative risk (95% CI) ·· 0·45 (0·28-0·73) 0·48 (0·30-0·77) Vaccine efficacy (%, 95% CI) ·· 54·6% (26·8-71·8) 52·0% (23·2-70·0) p value ·· 0·0005",
+        "xpath": ".//table-wrap[@id='tbl2']",
+        "anchored_numbers": ["13", "35", "37"]
+      },
+      "params": {
+        "table": [
+          [24, 7],
+          [13, 22]
+        ],
+        "reported_row_totals": [31, 35],
+        "reported_percentages": [
+          {
+            "count": 24,
+            "denominator": 31,
+            "reported_pct": 77,
+            "decimals": 0
+          },
+          {
+            "count": 13,
+            "denominator": 35,
+            "reported_pct": 37,
+            "decimals": 0
+          }
+        ],
+        "reported_p": 0.0010,
+        "p_operator": "=",
+        "p_decimals": 4,
+        "stated_subject_n": 66
+      },
+      "falsification_checks": {
+        "methods_quote": "The difference in attack rate between the Vi-TT or Vi-PS and control groups was analysed with Pearson's χ2 test."
+      },
+      "counterfactual_summary": "Control (24/31, 77%) versus Vi-PS (13/35, 37%) in Table 2 reproduces both percentages cleanly, and uncorrected Pearson chi-square yields p=0.001001, matching the printed p=0.0010."
+    },
+    {
+      "id": "chk-rr-vitt",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5720597",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "microbiological typhoid diagnosis) 24/31 (77%) 13/37 (35%) 13/35 (37%) Relative risk (95% CI) ·· 0·45 (0·28-0·73) 0·48 (0·30-0·77) Vaccine efficacy (%, 95% CI) ·· 54·6% (26·8-71·8) 52·0% (23·2-70·0)",
+        "xpath": ".//table-wrap[@id='tbl2']",
+        "anchored_numbers": ["0", "45", "28", "73"]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.45,
+        "ci_low": 0.28,
+        "ci_high": 0.73,
+        "decimals": 2,
+        "ratio_kind": "RR",
+        "ci_level": 0.95,
+        "reported_p": 0.0005,
+        "p_decimals": 4,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "Attack rates and 95% CIs were calculated for each vaccine group using the per-protocol population (participants who completed the 14 day challenge period) as the pre-specified primary analysis."
+      },
+      "counterfactual_summary": "The Vi-TT relative risk 0.45 (95% CI 0.28-0.73) has a log-scale geometric midpoint of 0.452, consistent with the printed point estimate and exact count ratio (13/37)/(24/31) = 0.4538."
+    },
+    {
+      "id": "chk-registry-nct02324751",
+      "check_type": "registry_diff",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5720597",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "safety and conduct of the trial. This trial is registered with ClinicalTrials.gov , number NCT02324751 .",
+        "xpath": ".//sec[@id='cesec70']"
+      },
+      "params": {
+        "nct_source_id": "ctgov_nct02324751",
+        "paper_claims": {
+          "published_primary_outcomes": [
+            "proportion of participants diagnosed with typhoid infection clinically or microbiologically proven typhoid fever"
+          ],
+          "published_timeframe": "14 days after oral challenge",
+          "analyzed_n": 103,
+          "discloses_retrospective_registration": false
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The primary endpoint was the proportion of participants diagnosed with typhoid infection (ie, attack rate), defined as persistent fever of 38°C or higher for 12 h or longer or S Typhi bacteraemia, following oral challenge administered 1 month after Vi-vaccination (Vi-TT or Vi-PS) compared with control vaccination."
+      },
+      "counterfactual_summary": "ClinicalTrials.gov record NCT02324751 was submitted 2014-12-02, 273 days before the 2015-09 start date. Registered primary outcome and enrollment (112 randomized vs 103 per-protocol, ratio 0.9196) match the trial report."
+    }
+  ]
+}

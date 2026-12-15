@@ -1,0 +1,162 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc7619756",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Four deterministic checks were run on the WOMAN-2 trial report and ClinicalTrials.gov record NCT03475342. The primary postpartum haemorrhage risk ratio, Table 2 blood loss category counts, and prospective registry alignment all reproduced cleanly. However, Table 2 prints a risk ratio of 0.38 (95% CI 0.69 to 1.12) for death or near-miss death at 24 hours, placing the point estimate outside its own confidence interval, whereas the Results prose and raw counts (122/7579 vs 137/7487) give 0.88.",
+  "what_still_stands": "The primary postpartum haemorrhage null finding (530/7579 [7.0%] vs 497/7487 [6.6%]; RR 1.05, 95% CI 0.94-1.19), the Results-text death or near-miss risk ratio (0.88, 95% CI 0.69-1.12), Table 1 baseline characteristics, and the overall safety and clinical conclusions remain unaffected.",
+  "work_meta": {
+    "title": "The effect of tranexamic acid on postpartum bleeding in women with moderate and severe anaemia (WOMAN-2): an international, randomised, double-blind, placebo-controlled trial",
+    "doi": "10.1016/s0140-6736(24)01749-5",
+    "pmcid": "PMC7619756",
+    "openalex_id": "W4403714957",
+    "pub_year": 2024,
+    "journal_name": "The Lancet",
+    "journal_issn": "0140-6736",
+    "subfield": "Clinical Trials & Interventional Medicine",
+    "cited_by_count": 104,
+    "stratum": "community_added",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT03475342"
+    ],
+    "authors": [
+      {
+        "name": "WOMAN-2 Trial Collaborators",
+        "orcid": null,
+        "position": "first"
+      }
+    ],
+    "institutions": [],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2024-10-01",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-t2-death-rr-outside-ci",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc7619756",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Death or near-miss death at 24 h§ 122 (1·6%) 137 (1·8%) 0·38 (0·69 to 1·12) 0·30",
+        "xpath": ".//table-wrap[@id='T2']",
+        "anchored_numbers": ["122", "137", "0·38", "0·69", "1·12", "0·30"]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.38,
+        "ci_low": 0.69,
+        "ci_high": 1.12,
+        "decimals": 2,
+        "ratio_kind": "RR",
+        "ci_level": 0.95,
+        "reported_p": 0.30,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": true,
+        "rounding_precision_and_catchment_verified": true,
+        "table_or_methods_quote": "There were 122 (1·6%) deaths or near misses in the tranexamic acid group and 137 (1·8%) in the placebo group (RR 0·88, 95% CI 0·69–1·12)."
+      },
+      "counterfactual_summary": "In Table 2, printed RR 0.38 lies strictly below its own 95% CI lower bound 0.69 (log-midpoint 0.879, asymmetry z=6.79). Raw counts (122/7579 vs 137/7487) yield RR=0.8797 (0.88), matching both the CI midpoint (0.879) and the Results prose (0.88, 0.69-1.12)."
+    },
+    {
+      "id": "chk-t2-pph-primary-rr",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7619756",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Postpartum haemorrhage 530 (7·0%) 497 (6·6%) 1.05 (0-94to 1.19) 0·39",
+        "xpath": ".//table-wrap[@id='T2']",
+        "anchored_numbers": ["530", "497", "1.05", "0", "94", "1.19", "0·39"]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.05,
+        "ci_low": 0.94,
+        "ci_high": 1.19,
+        "decimals": 2,
+        "ratio_kind": "RR",
+        "ci_level": 0.95,
+        "reported_p": 0.39,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "The results are presented as RRs and 95% CIs. We report the effect of tranexamic acid on cause-specific postpartum haemorrhage"
+      },
+      "counterfactual_summary": "Geometric midpoint of 0.94 and 1.19 is 1.058, matching the printed primary RR 1.05 within rounding tolerances, and raw counts (530/7579 vs 497/7487) give RR=1.053."
+    },
+    {
+      "id": "chk-t2-blood-loss-cat",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7619756",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "<250 mL 2547/7575 (33·6%) 2503/7483 (33·4%) ·· ·· 250-499 mL 4489/7575 (59·3%) 4444/7483 (59·4%) ·· ·· 500-999 mL 437/7575 (5·8%) 422/7483 (5·6%) ·· ·· 1000-1499 mL 71/7575 (0·9%) 90/7483 (1·2%) ·· ·· ≥1500 mL 31/7575 (0·4%) 24/7483 (0·3%)",
+        "xpath": ".//table-wrap[@id='T2']",
+        "anchored_numbers": ["2547", "2503", "4489", "4444", "437", "422", "71", "90", "31", "24"]
+      },
+      "params": {
+        "table": [
+          [2547, 4489, 437, 71, 31],
+          [2503, 4444, 422, 90, 24]
+        ],
+        "reported_row_totals": [7575, 7483],
+        "reported_percentages": [
+          {"count": 2547, "denominator": 7575, "reported_pct": 33.6, "decimals": 1},
+          {"count": 4489, "denominator": 7575, "reported_pct": 59.3, "decimals": 1},
+          {"count": 437, "denominator": 7575, "reported_pct": 5.8, "decimals": 1},
+          {"count": 71, "denominator": 7575, "reported_pct": 0.9, "decimals": 1},
+          {"count": 31, "denominator": 7575, "reported_pct": 0.4, "decimals": 1},
+          {"count": 2503, "denominator": 7483, "reported_pct": 33.4, "decimals": 1},
+          {"count": 4444, "denominator": 7483, "reported_pct": 59.4, "decimals": 1},
+          {"count": 422, "denominator": 7483, "reported_pct": 5.6, "decimals": 1},
+          {"count": 90, "denominator": 7483, "reported_pct": 1.2, "decimals": 1},
+          {"count": 24, "denominator": 7483, "reported_pct": 0.3, "decimals": 1}
+        ],
+        "stated_subject_n": 15066
+      },
+      "falsification_checks": {
+        "methods_quote": "Differences in N are due to missing data."
+      },
+      "counterfactual_summary": "All five blood loss category counts sum exactly to 7575 (tranexamic acid) and 7483 (placebo), total 15058 (4 missing per arm from 15066), and all ten 1-decimal percentages reproduce exactly."
+    },
+    {
+      "id": "chk-registry-nct03475342",
+      "check_type": "registry_diff",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7619756",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "This trial was registered on ISRCTN (ISRCTN62396133), ClinicalTrials.gov ( NCT03475342 ), and the Pan African Clinical Trial Registry (PACTR201909735842379) and is closed to recruitment.",
+        "xpath": ".//abstract",
+        "anchored_numbers": ["03475342"]
+      },
+      "params": {
+        "nct_source_id": "ctgov_nct03475342",
+        "paper_claims": {
+          "published_primary_outcomes": ["Postpartum Haemorrhage within 24 hours"],
+          "analyzed_n": 15066,
+          "disclosed_in_paper": false
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The primary outcome was a clinical diagnosis of primary postpartum haemorrhage, which might be an estimated blood loss of more than 500 mL or any blood loss sufficient to compromise haemodynamic stability within 24 h of randomisation"
+      },
+      "counterfactual_summary": "NCT03475342 was submitted on 2018-02-23 before study start on 2019-08-24 (-547 days, prospective). Primary outcome matches (Postpartum Haemorrhage within 24 hours), and analyzed N (15066) matches registered actual enrollment (15068; ratio 0.9999)."
+    }
+  ]
+}
