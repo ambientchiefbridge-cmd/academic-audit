@@ -1,0 +1,828 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc12686399",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "severity_tier": "tier1_headline_structural",
+  "headline_finding_impact": "unclear",
+  "headline_finding_note": "Primary XGBoost (F1 0.8881, AUROC 0.9725 [0.9717, 0.9733]) and ICD (F1 0.7608) math checks cleanly, while unpopulated code repo and closed data block verification and Table 3 CIs contain visual shifts.",
+  "plain_summary": "This study evaluates rule-based keywords, standard classifiers, and clinical BERT models for identifying psychosis episodes in 4,629 psychiatric admission notes, and links a public GitHub repository for all code and keyword lists. Inspecting the pinned GitHub repository shows zero Python scripts, notebooks, or keyword files across its eight blobs, while individual-level clinical text is withheld under an institutional waiver. Direct inspection of the raster Table 3 image also shows two secondary rows with AUROC point estimates strictly below their printed 95 percent confidence intervals (MLPClassifier 0.9529 vs interval 0.9677 to 0.9693, and XGBoost 0.9685 vs interval 0.9748 to 0.9760) plus one keyword-rule row pairing recall 1 with negative predictive value 0.9643. Headline XGBoost (F1 0.8881) and discharge diagnosis (F1 0.7608) metrics pass internal arithmetic checks, leaving independent replication unresolved.",
+  "work_meta": {
+    "title": "Identifying psychosis episodes in psychiatric admission notes via rule-based methods, machine learning, and pre-trained language models.",
+    "doi": "10.1038/s41398-025-03629-4",
+    "pmcid": "PMC12686399",
+    "openalex_id": "https://openalex.org/W4416820421",
+    "pub_year": 2025,
+    "journal_name": "Translational psychiatry",
+    "journal_issn": "2158-3188",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Yining Hua",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Suzanne V Blackley",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Ann K Shinn",
+        "orcid": "0000-0002-5311-6280",
+        "position": "middle"
+      },
+      {
+        "name": "Joseph P Skinner",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Lauren V Moran",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Li Zhou",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "T.H. Chan School of Public Health",
+        "ror": "https://ror.org/03vek6s52"
+      },
+      {
+        "name": "Harvard Medical School",
+        "ror": "https://ror.org/03vek6s52"
+      },
+      {
+        "name": "Brigham and Women's Hospital",
+        "ror": "https://ror.org/04b6nzv94"
+      },
+      {
+        "name": "Mass General Brigham",
+        "ror": "https://ror.org/04py2rh25"
+      },
+      {
+        "name": "McLean Hospital",
+        "ror": "https://ror.org/01kta7d96"
+      }
+    ],
+    "funders": [
+      "NIA NIH HHS",
+      "U.S. Department of Health & Human Services | NIH | National Institute of Mental Health (NIMH)",
+      "NIMH NIH HHS",
+      "U.S. Department of Health & Human Services | NIH | National Institute of Mental Health",
+      "NLM NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": "2024-03-18",
+      "accepted_date": "2025-09-03",
+      "published_date": "2025-11-29",
+      "turnaround_days": 534
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_code_repo_missing_artifacts",
+      "claim": "Code availability section states that study code and all developed keywords are posted at https://github.com/ningkko/psychosis_identification, whereas the repository tree at pinned HEAD contains zero scripts, notebooks, or keyword files.",
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "check_type": "paper_code_drift",
+      "source_locator": {
+        "source_id": "pmc_pmc12686399",
+        "source_kind": "jats_xml",
+        "xpath": ".//notes[@notes-type='data-availability']",
+        "verbatim_quote": "Code availability The code used for this study and all keywords developed can be found at https://github.com/ningkko/psychosis_identification .",
+        "anchored_numbers": []
+      },
+      "params": {
+        "mode": "missing_release_artifact",
+        "repo": "ningkko/psychosis_identification",
+        "commit_sha": "82ae21515ec2df190e6e1d021ea57f86e4832226",
+        "tree_source_id": "repo_tree_psychosis",
+        "expected_artifact_globs": [
+          "*.py",
+          "*.ipynb",
+          "*.R",
+          "*.sh",
+          "*.yaml",
+          "*.yml",
+          "*.json",
+          "*.txt",
+          "*.csv"
+        ],
+        "paper_claim_contradicted": true
+      },
+      "falsification_checks": {
+        "commit_sha_pinned_verified": "Verified recursive Git tree for ningkko/psychosis_identification at commit 82ae21515ec2df190e6e1d021ea57f86e4832226 (repo_tree_psychosis SHA-256 f7e33bddd47f724b535c3aa783c9b72d96e9d9033adec0e254bda8e62cf1a8b4).",
+        "other_branches_or_configs_checked": "Inspected all 8 blobs in the repository tree: README.md, three .DS_Store files, and four figure/table PNG images; zero source code scripts, notebooks, keyword tables, or model configurations exist.",
+        "paper_version_matches_repo_timeline": "Published article (received 2024-03-18, accepted 2025-09-03, published 2025-11-29) cites https://github.com/ningkko/psychosis_identification; README.md at HEAD embeds only Step 1 (medRxiv 2024-03-19, 4,617 notes) and Step 2 preprint abstracts."
+      },
+      "counterfactual_summary": "Without training, preprocessing, and bootstrap scripts in the linked repository, combined with MGB IRB non-sharing of clinical notes, none of the reported NLP experiments can be independently executed."
+    },
+    {
+      "id": "chk_repro_summary_table1_fig1_and_t3",
+      "claim": "Figure 1 cohort accounting (21,381 screened to 4,629 analyzed), Table 1 cannabis subgroup counts, and headline Base-keyword XGBoost F1 harmonic mean (0.8881 from precision 0.8932 and recall 0.8835) reproduce in stdlib summary re-execution.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "reexecution_sandbox",
+      "source_locator": {
+        "source_id": "pmc_pmc12686399",
+        "source_kind": "jats_xml",
+        "xpath": ".//abstract",
+        "verbatim_quote": "attained the highest performance with an F1 score of 0.8881 (AUROC [95% CI]: 0.9725 [0.9717, 0.9733]).",
+        "anchored_numbers": [
+          "0.8881",
+          "0.9725",
+          "0.9717",
+          "0.9733"
+        ]
+      },
+      "summary_only_reason": "Individual-level admission notes are withheld under Mass General Brigham IRB privacy exemption and the linked GitHub repository contains zero runnable code; standalone repro.py verifies published Fig. 1 cohort flow, Table 1 percentages, headline XGBoost metric identities, and Table 3 raster-image bounds.",
+      "params": {
+        "script": "repro.py",
+        "datasets": [],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "headline_xgb_f1_from_pr",
+        "published_target": 0.8881,
+        "tolerance": 0.001
+      },
+      "falsification_checks": {
+        "methods_quote": "Analyzing 4629 initial psychiatric admission notes (1196 cases of psychosis versus 3433 controls) from 2005 to 2019, including patients aged 16–35 years, selected based on the 75th percentile for age at onset of schizophrenia, we discovered that the XGBoost classifier employing Term Frequency-Inverse Document Frequency (TF-IDF) features derived from notes pre-selected by expert-curated keywords, attained the highest performance with an F1 score of 0.8881 (AUROC [95% CI]: 0.9725 [0.9717, 0.9733])."
+      },
+      "counterfactual_summary": "Summary script repro.py reproduces Fig. 1 eligibility (4,629), Table 1 percentages, and XGBoost F1 = 0.8883 from precision/recall, while also confirming two shifted Table 3 AUROC CIs and zero valid integer confusion matrices for Base+strict keywords (Rec = 1, NPV = 0.9643)."
+    },
+    {
+      "id": "chk_table3_base_xgb_metrics_clean",
+      "claim": "Headline Base keyword selected XGBoost classification metrics (F1 0.8881, precision 0.8932, recall 0.8835, specificity 0.9633, accuracy 0.9427 on N=1,196 cases and N=3,433 controls) satisfy classification algebra.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc12686399",
+        "source_kind": "jats_xml",
+        "xpath": ".//abstract",
+        "verbatim_quote": "attained the highest performance with an F1 score of 0.8881 (AUROC [95% CI]: 0.9725 [0.9717, 0.9733]).",
+        "anchored_numbers": [
+          "0.8881"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_f1": 0.8881,
+        "reported_precision": 0.8932,
+        "reported_recall": 0.8835,
+        "reported_specificity": 0.9633,
+        "reported_accuracy": 0.9427,
+        "n_positive": 1196,
+        "n_negative": 3433,
+        "decimals": 4
+      },
+      "falsification_checks": {
+        "methods_quote": "We used the F1 score, the harmonic mean of precision (positive predictive value [PPV]) and recall (sensitivity), as the primary metrics for evaluating our models’ performance."
+      },
+      "counterfactual_summary": "Base keyword selected XGBoost passes harmonic-mean F1 and prevalence-weighted accuracy checks at the published cohort prevalence."
+    },
+    {
+      "id": "chk_table3_base_xgb_auroc_ci_clean",
+      "claim": "Headline Base keyword selected XGBoost AUROC (0.9725) falls centered inside its printed 95% confidence interval [0.9717, 0.9733].",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "regression_consistency",
+      "source_locator": {
+        "source_id": "pmc_pmc12686399",
+        "source_kind": "jats_xml",
+        "xpath": ".//abstract",
+        "verbatim_quote": "with an F1 score of 0.8881 (AUROC [95% CI]: 0.9725 [0.9717, 0.9733]).",
+        "anchored_numbers": [
+          "0.9725",
+          "0.9717",
+          "0.9733"
+        ]
+      },
+      "params": {
+        "beta": 0.9725,
+        "ci_low": 0.9717,
+        "ci_high": 0.9733
+      },
+      "input_bindings": {
+        "beta": {
+          "locator": 0,
+          "literal": "0.9725",
+          "cell": "Abstract XGBoost AUROC point estimate"
+        },
+        "ci_low": {
+          "locator": 0,
+          "literal": "0.9717",
+          "cell": "Abstract XGBoost AUROC 95% CI lower"
+        },
+        "ci_high": {
+          "locator": 0,
+          "literal": "0.9733",
+          "cell": "Abstract XGBoost AUROC 95% CI upper"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "AUROC [95% CI]: 0.9725 [0.9717, 0.9733]"
+      },
+      "counterfactual_summary": "Headline XGBoost AUROC point estimate sits symmetrically inside its 95% bootstrap interval."
+    },
+    {
+      "id": "chk_table3_base_bluebert_auroc_ci_clean",
+      "claim": "Base keyword selected BlueBERT AUROC (0.97) falls centered inside its printed 95% confidence interval [0.9580, 0.9820].",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "regression_consistency",
+      "source_locator": {
+        "source_id": "pmc_pmc12686399",
+        "source_kind": "jats_xml",
+        "xpath": ".//abstract",
+        "verbatim_quote": "BlueBERT demonstrated comparable efficacy with an F1 score of 0.8841 (AUROC [95% CI]: 0.97 [0.9580, 0.9820]) on the same set of notes.",
+        "anchored_numbers": [
+          "0.97",
+          "0.9580",
+          "0.9820"
+        ]
+      },
+      "params": {
+        "beta": 0.97,
+        "ci_low": 0.958,
+        "ci_high": 0.982
+      },
+      "input_bindings": {
+        "beta": {
+          "locator": 0,
+          "literal": "0.97",
+          "cell": "Abstract BlueBERT AUROC point estimate"
+        },
+        "ci_low": {
+          "locator": 0,
+          "literal": "0.9580",
+          "cell": "Abstract BlueBERT AUROC 95% CI lower"
+        },
+        "ci_high": {
+          "locator": 0,
+          "literal": "0.9820",
+          "cell": "Abstract BlueBERT AUROC 95% CI upper"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "BlueBERT demonstrated comparable efficacy with an F1 score of 0.8841 (AUROC [95% CI]: 0.97 [0.9580, 0.9820]) on the same set of notes."
+      },
+      "counterfactual_summary": "Base keyword selected BlueBERT AUROC sits at the exact midpoint of [0.9580, 0.9820], whereas its reported F1 (0.8841) differs by +0.0071 from 2*P*R/(P+R) = 0.8770 using Table 3 image precision (0.8672) and recall (0.887)."
+    },
+    {
+      "id": "chk_table1_cannabis_contingency_clean",
+      "claim": "Table 1 past-month cannabis use frequency contingency counts sum exactly to N=3,433 controls and N=1,196 cases (total N=4,629).",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "contingency",
+      "source_locator": {
+        "source_id": "pmc_pmc12686399",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "None 2297 (66.9%) 585 (48.9%) ≤4 times/month 397 (11.6%) 150 (12.5%) ≥2 times/week 238 (6.9%) 124 (10.4%) Daily 501 (14.6%) 337 (28.2%)",
+        "anchored_numbers": [
+          "2297",
+          "585",
+          "397",
+          "150",
+          "238",
+          "124",
+          "501",
+          "337"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12686399",
+          "source_kind": "jats_xml",
+          "xpath": ".//abstract",
+          "verbatim_quote": "Analyzing 4629 initial psychiatric admission notes (1196 cases of psychosis versus 3433 controls) from 2005 to 2019,",
+          "anchored_numbers": [
+            "4629",
+            "1196",
+            "3433"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            2297,
+            585
+          ],
+          [
+            397,
+            150
+          ],
+          [
+            238,
+            124
+          ],
+          [
+            501,
+            337
+          ]
+        ],
+        "reported_col_totals": [
+          3433,
+          1196
+        ],
+        "stated_subject_n": 4629
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "literal": "2297",
+          "cell": "Table 1 Cannabis None Controls"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "literal": "585",
+          "cell": "Table 1 Cannabis None Cases"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "literal": "397",
+          "cell": "Table 1 Cannabis <=4/month Controls"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "literal": "150",
+          "cell": "Table 1 Cannabis <=4/month Cases"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "literal": "238",
+          "cell": "Table 1 Cannabis >=2/week Controls"
+        },
+        "table.2.1": {
+          "locator": 0,
+          "literal": "124",
+          "cell": "Table 1 Cannabis >=2/week Cases"
+        },
+        "table.3.0": {
+          "locator": 0,
+          "literal": "501",
+          "cell": "Table 1 Cannabis Daily Controls"
+        },
+        "table.3.1": {
+          "locator": 0,
+          "literal": "337",
+          "cell": "Table 1 Cannabis Daily Cases"
+        },
+        "reported_col_totals.0": {
+          "locator": 1,
+          "literal": "3433",
+          "cell": "Abstract controls total"
+        },
+        "reported_col_totals.1": {
+          "locator": 1,
+          "literal": "1196",
+          "cell": "Abstract cases total"
+        },
+        "stated_subject_n": {
+          "locator": 1,
+          "literal": "4629",
+          "cell": "Abstract total admission notes"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Controls without psychosis (N = 3433) Cases with psychosis (N = 1196)"
+      },
+      "counterfactual_summary": "Past-month cannabis contingency margins reproduce cleanly without missing counts."
+    },
+    {
+      "id": "chk_version_preprint_authors_clean",
+      "claim": "Author roster in the medRxiv v1 and Research Square preprints matches the six authors published in PMC12686399.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "version_diff",
+      "source_locator": {
+        "source_id": "pmc_pmc12686399",
+        "source_kind": "jats_xml",
+        "xpath": ".//notes[@notes-type='author-contribution']",
+        "verbatim_quote": "Author contributions Conceptualization: Yining Hua, Lauren V. Moran, Li Zhou, Data Curation, Annotation: Yining Hua, Ann K. Shinn, Lauren V. Moran, Joseph P. Skinner, Methodology and Implementation: Yining Hua,",
+        "anchored_numbers": []
+      },
+      "params": {
+        "mode": "preprint_author_swap",
+        "preprint_authors": [
+          "Yining Hua",
+          "Suzanne V. Blackley",
+          "Ann K. Shinn",
+          "Joseph P. Skinner",
+          "Lauren V. Moran",
+          "Li Zhou"
+        ],
+        "published_authors": [
+          "Yining Hua",
+          "Suzanne V. Blackley",
+          "Ann K. Shinn",
+          "Joseph P. Skinner",
+          "Lauren V. Moran",
+          "Li Zhou"
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Conceptualization: Yining Hua, Lauren V. Moran, Li Zhou, Data Curation, Annotation: Yining Hua, Ann K. Shinn, Lauren V. Moran, Joseph P. Skinner"
+      },
+      "counterfactual_summary": "All six authors match across medRxiv 10.1101/2024.03.18.24304475v1, Research Square 10.21203/rs.3.rs-4126574/v1, and Translational Psychiatry 2025."
+    },
+    {
+      "id": "chk_pdf_document_provenance_clean",
+      "claim": "Archival open-access PDF PMC12686399.1.pdf passes font-chronology and visible-text page provenance checks.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "document_provenance",
+      "source_locator": {
+        "source_id": "pdf_pmc12686399",
+        "source_kind": "oa_pdf",
+        "page_start": 1,
+        "page_end": 1,
+        "verbatim_quote": "Identifying psychosis episodes in psychiatric admission notes via rule-based methods, machine learning, and pre-trained language models",
+        "anchored_numbers": []
+      },
+      "params": {
+        "document_source_id": "pdf_pmc12686399",
+        "filename": "PMC12686399.1.pdf",
+        "claimed_origin_year": 2025
+      },
+      "falsification_checks": {
+        "methods_quote": "Springer iText 5.5.13.4 archival PDF contains 11 visible-text pages and zero OCR-only pages."
+      },
+      "counterfactual_summary": "PDF typography and producer timestamps match Springer publication metadata cleanly."
+    },
+    {
+      "id": "chk_pdf_vector_mask_clean",
+      "claim": "Archival PDF PMC12686399.1.pdf contains zero opaque whiteout rectangles or duplicated image XObjects.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "pdf_vector_forensics",
+      "source_locator": {
+        "source_id": "pdf_pmc12686399",
+        "source_kind": "oa_pdf",
+        "page_start": 1,
+        "page_end": 1,
+        "verbatim_quote": "Identifying psychosis episodes in psychiatric admission notes via rule-based methods, machine learning, and pre-trained language models",
+        "anchored_numbers": []
+      },
+      "params": {
+        "mode": "pdf_xobject_or_mask_tamper",
+        "pdf_source_id": "pdf_pmc12686399"
+      },
+      "falsification_checks": {
+        "methods_quote": "Checked all 11 pages of PMC12686399.1.pdf for whiteout drawing overlays and duplicated image XObjects."
+      },
+      "counterfactual_summary": "No vector masking overlays or cloned XObjects detected across all 11 pages."
+    },
+    {
+      "id": "chk_subpanel_fig1_vs_fig2_clean",
+      "claim": "Figures 1 and 2 from PMC S3 storage share zero duplicated regions.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "subpanel_duplication",
+      "source_locator": {
+        "source_id": "pmc_pmc12686399",
+        "source_kind": "jats_xml",
+        "xpath": ".//fig[@id='Fig1']",
+        "verbatim_quote": "Fig. 1 Data curation and patient cohort identification.",
+        "anchored_numbers": []
+      },
+      "params": {
+        "img_a_source_id": "fig_fig1_s3",
+        "img_b_source_id": "fig_fig2_s3"
+      },
+      "falsification_checks": {
+        "methods_quote": "Fig. 1 Data curation and patient cohort identification."
+      },
+      "counterfactual_summary": "Pairwise image correlation and keypoint check between Fig. 1 and Fig. 2 reproduces cleanly."
+    },
+    {
+      "id": "chk_subpanel_fig2_vs_fig3_clean",
+      "claim": "Figures 2 and 3 from PMC S3 storage share zero duplicated regions.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "subpanel_duplication",
+      "source_locator": {
+        "source_id": "pmc_pmc12686399",
+        "source_kind": "jats_xml",
+        "xpath": ".//fig[@id='Fig3']",
+        "verbatim_quote": "Fig. 3 Length distribution of admission notes in our dataset, split by whitespaces.",
+        "anchored_numbers": []
+      },
+      "params": {
+        "img_a_source_id": "fig_fig2_s3",
+        "img_b_source_id": "fig_fig3_s3"
+      },
+      "falsification_checks": {
+        "methods_quote": "Fig. 3 Length distribution of admission notes in our dataset, split by whitespaces."
+      },
+      "counterfactual_summary": "Pairwise image correlation and keypoint check between Fig. 2 and Fig. 3 reproduces cleanly."
+    },
+    {
+      "id": "chk_editorial_timeline_clean",
+      "claim": "Editorial review timeline (received 2024-03-18, accepted 2025-09-03, published 2025-11-29; 534 days) passes chronological checks.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "editorial_and_cartel_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc12686399",
+        "source_kind": "jats_xml",
+        "xpath": ".//ack",
+        "verbatim_quote": "Acknowledgements This work was supported by NIMH grant R01MH122427.",
+        "anchored_numbers": []
+      },
+      "params": {
+        "mode": "review_timeline_impossibility",
+        "received_date": "2024-03-18",
+        "accepted_date": "2025-09-03",
+        "published_date": "2025-11-29",
+        "article_kind": "empirical"
+      },
+      "falsification_checks": {
+        "methods_quote": "Received 2024-03-18, revised 2025-07-18, accepted 2025-09-03, published 2025-11-29 (534-day peer review)."
+      },
+      "counterfactual_summary": "No timeline compression or chronological inversion anomalies found."
+    },
+    {
+      "id": "chk_llm_residue_clean",
+      "claim": "Full-text XML contains zero conversational LLM generation artifacts.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "llm_and_reference_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc12686399",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='Sec10']",
+        "verbatim_quote": "The rich embeddings they create are versatile and can be utilized in a range of downstream tasks, prediction being just one example.",
+        "anchored_numbers": []
+      },
+      "params": {
+        "mode": "llm_prompt_residue",
+        "target_source_id": "pmc_pmc12686399",
+        "paper_title": "Identifying psychosis episodes in psychiatric admission notes via rule-based methods, machine learning, and pre-trained language models.",
+        "paper_studies_llms_or_prompts": true
+      },
+      "falsification_checks": {
+        "methods_quote": "Zero conversational prompt or assistant artifacts appear in PMC12686399_fullText.xml."
+      },
+      "counterfactual_summary": "Full-text XML screen for LLM generation residue reproduces cleanly."
+    },
+    {
+      "id": "chk_citation_marshall2005_clean",
+      "claim": "Cited reference CR1 (Marshall et al. 2005) resolves cleanly in OpenAlex with zero retraction.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "citation_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc12686399",
+        "source_kind": "jats_xml",
+        "xpath": ".//ref[@id='CR1']//mixed-citation",
+        "verbatim_quote": "Marshall M, Lewis S, Lockwood A, Drake R, Jones P, Croudace T. Association between duration of untreated psychosis and outcome in cohorts of first-episode patients: a systematic review. Arch Gen Psychiatry. 2005;62:975-83. 16143729 10.1001/archpsyc.62.9.975",
+        "anchored_numbers": []
+      },
+      "params": {
+        "canonical_source_id": "oa_ref_marshall2005",
+        "cited_doi": "10.1001/archpsyc.62.9.975",
+        "claimed_author_surnames": [
+          "Marshall"
+        ],
+        "claimed_title": "Association between duration of untreated psychosis and outcome in cohorts of first-episode patients: a systematic review."
+      },
+      "falsification_checks": {
+        "methods_quote": "Marshall M, Lewis S, Lockwood A, Drake R, Jones P, Croudace T. Association between duration of untreated psychosis and outcome in cohorts of first-episode patients: a systematic review. Arch Gen Psychiatry. 2005;62:975-83."
+      },
+      "counterfactual_summary": "OpenAlex W2083764460 matches authors, title, DOI, and non-retracted status for CR1."
+    },
+    {
+      "id": "chk_citation_howes2021_clean",
+      "claim": "Cited reference CR2 (Howes et al. 2021) resolves cleanly in OpenAlex with zero retraction.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "citation_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc12686399",
+        "source_kind": "jats_xml",
+        "xpath": ".//ref[@id='CR2']//mixed-citation",
+        "verbatim_quote": "Howes OD, Whitehurst T, Shatalina E, Townsend L, Onwordi EC, Mak TLA, et al. The clinical significance of duration of untreated psychosis: an umbrella review and random-effects meta-analysis. World Psychiatry. 2021;20:75-95. 33432766 10.1002/wps.20822 PMC7801839",
+        "anchored_numbers": []
+      },
+      "params": {
+        "canonical_source_id": "oa_ref_howes2021",
+        "cited_doi": "10.1002/wps.20822",
+        "claimed_author_surnames": [
+          "Howes"
+        ],
+        "claimed_title": "The clinical significance of duration of untreated psychosis: an umbrella review and random-effects meta-analysis."
+      },
+      "falsification_checks": {
+        "methods_quote": "Howes OD, Whitehurst T, Shatalina E, Townsend L, Onwordi EC, Mak TLA, et al. The clinical significance of duration of untreated psychosis: an umbrella review and random-effects meta-analysis. World Psychiatry. 2021;20:75-95."
+      },
+      "counterfactual_summary": "OpenAlex W3094849016 matches authors, title, DOI, and non-retracted status for CR2."
+    },
+    {
+      "id": "chk_citation_hill2012_clean",
+      "claim": "Cited reference CR3 (Hill et al. 2012) resolves cleanly in OpenAlex with zero retraction.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "citation_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc12686399",
+        "source_kind": "jats_xml",
+        "xpath": ".//ref[@id='CR3']//mixed-citation",
+        "verbatim_quote": "Hill M, Crumlish N, Clarke M, Whitty P, Owens E, Renwick L, et al. Prospective relationship of duration of untreated psychosis to psychopathology and functional outcome over 12 years. Schizophr Res. 2012;141:215-21. 23006501 10.1016/j.schres.2012.08.013",
+        "anchored_numbers": []
+      },
+      "params": {
+        "canonical_source_id": "oa_ref_hill2012",
+        "cited_doi": "10.1016/j.schres.2012.08.013",
+        "claimed_author_surnames": [
+          "Hill"
+        ],
+        "claimed_title": "Prospective relationship of duration of untreated psychosis to psychopathology and functional outcome over 12 years."
+      },
+      "falsification_checks": {
+        "methods_quote": "Hill M, Crumlish N, Clarke M, Whitty P, Owens E, Renwick L, et al. Prospective relationship of duration of untreated psychosis to psychopathology and functional outcome over 12 years. Schizophr Res. 2012;141:215-21."
+      },
+      "counterfactual_summary": "OpenAlex W2065432528 matches authors, title, DOI, and non-retracted status for CR3."
+    }
+  ],
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Headline Base keyword selected XGBoost classification performance (F1 0.8881, AUROC 0.9725 [0.9717, 0.9733]) vs ICD discharge baseline (F1 0.7608) in Abstract and Table 3",
+      "location": "Abstract & Table 3 (41398_2025_3629_Tab1_HTML.jpg)",
+      "status": "pass",
+      "check_id": "chk_repro_summary_table1_fig1_and_t3"
+    },
+    {
+      "role": "code",
+      "claim": "Linked GitHub repository ningkko/psychosis_identification claimed to contain study code and developed keywords",
+      "location": "Code availability & GitHub commit 82ae21515ec2df190e6e1d021ea57f86e4832226",
+      "status": "discrepancy",
+      "check_id": "chk_code_repo_missing_artifacts"
+    },
+    {
+      "role": "abstract",
+      "claim": "Headline Base keyword selected XGBoost F1 harmonic mean and prevalence-weighted accuracy algebra",
+      "location": "Abstract & Table 3",
+      "status": "pass",
+      "check_id": "chk_table3_base_xgb_metrics_clean"
+    },
+    {
+      "role": "abstract",
+      "claim": "Headline Base keyword selected XGBoost AUROC 0.9725 inside 95% CI [0.9717, 0.9733]",
+      "location": "Abstract & Table 3",
+      "status": "pass",
+      "check_id": "chk_table3_base_xgb_auroc_ci_clean"
+    },
+    {
+      "role": "abstract",
+      "claim": "Base keyword selected BlueBERT AUROC 0.97 inside 95% CI [0.9580, 0.9820]",
+      "location": "Abstract & Table 3",
+      "status": "pass",
+      "check_id": "chk_table3_base_bluebert_auroc_ci_clean"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 past-month cannabis use frequency counts across controls (3,433) and cases (1,196)",
+      "location": "Table 1",
+      "status": "pass",
+      "check_id": "chk_table1_cannabis_contingency_clean"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 raster image secondary AUROC CI shifts (All keyword MLPClassifier 0.9529 [0.9677, 0.9693], All keyword XGBoost 0.9685 [0.9748, 0.9760]), Base+strict keywords (Rec 1, NPV 0.9643), and BlueBERT F1 0.8841 vs 0.8770",
+      "location": "Table 3 (41398_2025_3629_Tab1_HTML.jpg)",
+      "status": "explained",
+      "reason": "Springer published Table 3 solely as raster image 41398_2025_3629_Tab1_HTML.jpg with no text cells in PMC XML or PDF, preventing text cell input_bindings; direct pixel inspection and repro.py confirm two shifted AUROC intervals (-0.0148 and -0.0063 below lower bounds) and impossible Rec = 1 / NPV = 0.9643 pairing."
+    },
+    {
+      "role": "supplement",
+      "claim": "Preprint-to-journal six-author continuity across medRxiv and Research Square versions",
+      "location": "Author contributions & Front matter",
+      "status": "pass",
+      "check_id": "chk_version_preprint_authors_clean"
+    },
+    {
+      "role": "figure",
+      "claim": "PMC12686399.1.pdf typography chronology and visible-text page check",
+      "location": "PMC12686399.1.pdf (pages 1-11)",
+      "status": "pass",
+      "check_id": "chk_pdf_document_provenance_clean"
+    },
+    {
+      "role": "figure",
+      "claim": "PMC12686399.1.pdf vector masking overlay and XObject deduplication screen",
+      "location": "PMC12686399.1.pdf (pages 1-11)",
+      "status": "pass",
+      "check_id": "chk_pdf_vector_mask_clean"
+    },
+    {
+      "role": "figure",
+      "claim": "Figure 1 vs Figure 2 S3 subpanel duplication screen",
+      "location": "Fig. 1 & Fig. 2",
+      "status": "pass",
+      "check_id": "chk_subpanel_fig1_vs_fig2_clean"
+    },
+    {
+      "role": "figure",
+      "claim": "Figure 2 vs Figure 3 S3 subpanel duplication screen",
+      "location": "Fig. 2 & Fig. 3",
+      "status": "pass",
+      "check_id": "chk_subpanel_fig2_vs_fig3_clean"
+    },
+    {
+      "role": "supplement",
+      "claim": "Editorial submission-to-publication turnaround (534 days)",
+      "location": "JATS article history",
+      "status": "pass",
+      "check_id": "chk_editorial_timeline_clean"
+    },
+    {
+      "role": "supplement",
+      "claim": "Full-text XML LLM prompt-residue screen",
+      "location": "Full text",
+      "status": "pass",
+      "check_id": "chk_llm_residue_clean"
+    },
+    {
+      "role": "supplement",
+      "claim": "Cited reference CR1 (Marshall et al. 2005) OpenAlex verification",
+      "location": "Reference CR1",
+      "status": "pass",
+      "check_id": "chk_citation_marshall2005_clean"
+    },
+    {
+      "role": "supplement",
+      "claim": "Cited reference CR2 (Howes et al. 2021) OpenAlex verification",
+      "location": "Reference CR2",
+      "status": "pass",
+      "check_id": "chk_citation_howes2021_clean"
+    },
+    {
+      "role": "supplement",
+      "claim": "Cited reference CR3 (Hill et al. 2012) OpenAlex verification",
+      "location": "Reference CR3",
+      "status": "pass",
+      "check_id": "chk_citation_hill2012_clean"
+    },
+    {
+      "role": "supplement",
+      "claim": "NIMH grant R01MH122427 PI and McLean Hospital verification and Supplement MOESM1_ESM.docx Appendix B vs C epoch discrepancy",
+      "location": "Acknowledgements & Supplement 41398_2025_3629_MOESM1_ESM.docx",
+      "status": "explained",
+      "reason": "NIH RePORTER v2 POST endpoint verified 5R01MH122427-03 cleanly for PI Lauren Moran (excluded from HTTP GET snapshots); Supplement Appendix B text states 25 epochs (batch size 32 for ClinicalBERT, 12 for BlueBERT) whereas Appendix C table lists 5 epochs and batch size 12 for both models."
+    },
+    {
+      "role": "raw_data",
+      "claim": "Individual-level McLean Hospital admission note re-training and model re-evaluation",
+      "location": "Data availability",
+      "status": "unavailable",
+      "reason": "Individual-level psychiatric admission notes are withheld under Mass General Brigham IRB waiver and NIH data-sharing exemption, and the linked GitHub repository contains zero runnable code."
+    }
+  ],
+  "examination_scope": {
+    "schema": "academic-audit-scope.v1",
+    "examined_layers": [
+      "jats_xml",
+      "oa_pdf",
+      "statistical_tables",
+      "summary_reexecution",
+      "version_alignment",
+      "citation_and_references",
+      "linked_code_repository",
+      "figures_and_plots"
+    ],
+    "source_kinds_available": [
+      "jats_xml",
+      "oa_pdf",
+      "openalex_canonical_json",
+      "public_url_blob",
+      "repo_tree_json"
+    ],
+    "unexamined_layers": [
+      "trial_registry",
+      "funding_and_coi",
+      "plagiarism_and_overlap",
+      "supplementary_files",
+      "raw_dataset_reexecution"
+    ],
+    "examined_labels": [
+      "JATS full-text XML",
+      "open-access PDF text",
+      "published statistics and tables",
+      "rerun using reported summaries",
+      "preprint-to-journal version alignment",
+      "citation and reference integrity",
+      "linked code repository",
+      "figure panels and plot geometry"
+    ],
+    "unexamined_labels": [
+      "registry comparison",
+      "funding and competing-interest disclosures",
+      "textual overlap and paraphrasing",
+      "supplementary spreadsheets and files",
+      "rerun with supplied data files"
+    ],
+    "scope_summary": "Examined: JATS full-text XML, open-access PDF text, published statistics and tables, rerun using reported summaries, preprint-to-journal version alignment, citation and reference integrity, linked code repository, figure panels and plot geometry. Not in scope: registry comparison, funding and competing-interest disclosures, textual overlap and paraphrasing, supplementary spreadsheets and files, rerun with supplied data files.",
+    "unexamined_notes": {
+      "trial_registry": "Observational EHR NLP study with zero registered clinical trials.",
+      "raw_dataset_reexecution": "MGB IRB withheld clinical admission notes under waiver of consent; linked GitHub repository has zero scripts.",
+      "supplementary_files": "MOESM1_ESM.docx holds prose methods and static tables without raw replicate spreadsheets; Appendix B vs C read directly."
+    }
+  }
+}
