@@ -1,0 +1,571 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "byop-a-generalized-mach-073914",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "The public manuscript lists five measured liquids above 2.0 S/m. Its figure shows at least six distinct experimental points above that cutoff. The 14,552 possible ion combinations and the reported ordering of test errors check out. The count mismatch changes the experimental baseline. It does not establish how many of the 21 model predictions would be confirmed in the laboratory.",
+  "work_meta": {
+    "id": "byop-a-generalized-mach-073914",
+    "track": "ml-compbio",
+    "stratum": "bring_your_own",
+    "title": "A generalized machine learning model for predicting ionic conductivity of ionic liquids",
+    "doi": "10.1039/d2me00046f",
+    "pmcid": "",
+    "journal_name": "Molecular Systems Design & Engineering",
+    "journal_issn": "2058-9689",
+    "pub_year": 2022,
+    "subfield": "Physical and Theoretical Chemistry",
+    "is_retracted": false,
+    "authors": [
+      {
+        "name": "Pratik Dhakal",
+        "orcid": "0000-0003-3151-1017",
+        "position": "first",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Oklahoma State University",
+            "ror": "01g9vbr38"
+          }
+        ]
+      },
+      {
+        "name": "Jindal K. Shah",
+        "orcid": "0000-0002-3838-6266",
+        "position": "last",
+        "is_corresponding": true,
+        "institutions": [
+          {
+            "name": "Oklahoma State University",
+            "ror": "01g9vbr38"
+          }
+        ]
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Oklahoma State University",
+        "ror": "01g9vbr38"
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {},
+    "version_links": {
+      "current_version_stage": "published",
+      "has_newer_published_version": false,
+      "published_doi": "10.1039/d2me00046f",
+      "preprint_doi": "10.26434/chemrxiv-2022-nzrr3",
+      "arxiv_id": "",
+      "preprint_venue": "",
+      "linked_versions": [
+        {
+          "relation": "has_preprint",
+          "scheme": "doi",
+          "value": "10.26434/chemrxiv-2022-nzrr3",
+          "url": "https://doi.org/10.26434/chemrxiv-2022-nzrr3",
+          "venue": "ChemRxiv"
+        }
+      ]
+    },
+    "rights_basis": "open_access",
+    "rights_license": "open-access",
+    "local_only": false
+  },
+  "examination_inventory": [
+    {
+      "role": "result",
+      "claim": "Measured liquids exceeding 2.0 S/m compared with experimental marks in the chart",
+      "location": "Manuscript page 19, Figure 5 and accompanying paragraph",
+      "status": "discrepancy",
+      "check_id": "experimental-count"
+    },
+    {
+      "role": "primary",
+      "claim": "Cartesian screen size from the distinct ion counts, with test-row ranking and extraction of figure coordinates",
+      "location": "Manuscript pages 7, 13, 18, 19 and 21",
+      "status": "pass",
+      "check_id": "screen-and-figure"
+    },
+    {
+      "role": "abstract",
+      "claim": "Conductivity observations after cleaning",
+      "location": "Abstract p1 and Methods p7",
+      "status": "pass",
+      "check_id": "measurement-total"
+    },
+    {
+      "role": "abstract",
+      "claim": "Distinct measured liquids after cleaning",
+      "location": "Abstract p1 and Methods p7",
+      "status": "pass",
+      "check_id": "liquid-total"
+    },
+    {
+      "role": "result",
+      "claim": "Reported accuracy of the six-feature classifier",
+      "location": "Classification p18 and Conclusion p20",
+      "status": "pass",
+      "check_id": "class-test"
+    },
+    {
+      "role": "primary",
+      "claim": "Reported predicted count above 2.0 S/m",
+      "location": "Screen p19 and Conclusion p21",
+      "status": "pass",
+      "check_id": "screen-count"
+    },
+    {
+      "role": "table",
+      "claim": "Recalculate individual test-set residuals",
+      "location": "Table 1, page 13",
+      "status": "inconclusive",
+      "reason": "The script verifies the printed ordering and necessary MAE bound. Re-estimation needs test identities and true and fitted outcomes."
+    },
+    {
+      "role": "supplement",
+      "claim": "External set and prediction rows",
+      "location": "Tables S2 to S4 and model details",
+      "status": "unavailable",
+      "reason": "The hashed manuscript has no supporting workbooks. A verified supplemental data file could not be obtained."
+    },
+    {
+      "role": "registry_history",
+      "claim": "Model protocol and prespecified split",
+      "location": "Methods",
+      "status": "unavailable",
+      "reason": "No prospective registration or historical analysis plan was identified."
+    },
+    {
+      "role": "primary",
+      "claim": "Reproduce the 21 predicted liquids above threshold",
+      "location": "Pages 18 to 21",
+      "status": "inconclusive",
+      "reason": "The printed count repeats. Overlapping blue symbols and unavailable full predictions prevent an independent exact count."
+    },
+    {
+      "role": "secondary",
+      "claim": "External test-set size",
+      "location": "Pages 12 and 15",
+      "status": "explained",
+      "reason": "Thirty temperature-specific observations can represent 27 distinct liquids. The external set description does not say that all 30 entries are distinct."
+    },
+    {
+      "role": "secondary",
+      "claim": "Generalization to new ions",
+      "location": "Methods and external test",
+      "status": "untested",
+      "reason": "A random row split need not separate repeated temperatures of one liquid. The assignment and fitted preprocessing pipeline are unavailable."
+    },
+    {
+      "role": "secondary",
+      "claim": "337 versus 397 compounds",
+      "location": "Pages 7 and 18",
+      "status": "explained",
+      "reason": "The temperature-specific panel and the entire temperature range have different eligibility criteria."
+    }
+  ],
+  "checks": [
+    {
+      "id": "experimental-count",
+      "check_type": "plot_geometry",
+      "params": {
+        "mode": "dot_and_error_bars",
+        "groups": [
+          {
+            "label": "Experimental series above 2.0 S/m at 298.15 K, distinct visible markers",
+            "stated_n": 5,
+            "dot_pixels": [
+              202.5,
+              604,
+              919,
+              1310,
+              1381,
+              1569
+            ]
+          }
+        ],
+        "claimed_error_bar_type": "none",
+        "calibration": {
+          "y_pixel_min": 2748,
+          "y_val_min": 0,
+          "y_pixel_max": 208,
+          "y_val_max": 5
+        }
+      },
+      "claimed_verdict": "PLOT_GEOMETRY_STAT_MISMATCH",
+      "source_locator": {
+        "source_id": "pdf_byop-a-generalized-mach-073914",
+        "source_kind": "oa_pdf",
+        "page_start": 19,
+        "page_end": 19,
+        "verbatim_quote": "only five ionic liquids with ionic conductivity greater than 2.0 S/m"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pdf_byop-a-generalized-mach-073914",
+          "source_kind": "oa_pdf",
+          "page_start": 19,
+          "page_end": 19,
+          "verbatim_quote": "Figure 5: Categorical data of unique ionic liquids based on cation family type at 298.15 K."
+        },
+        {
+          "source_id": "pdf_byop-a-generalized-mach-073914",
+          "source_kind": "oa_pdf",
+          "page_start": 19,
+          "page_end": 19,
+          "verbatim_quote": "two cations beyond 2.0 S/m"
+        },
+        {
+          "source_id": "pdf_byop-a-generalized-mach-073914",
+          "source_kind": "oa_pdf",
+          "page_start": 20,
+          "page_end": 20,
+          "verbatim_quote": "from four to nine ionic liquids for imidazolium cations"
+        }
+      ],
+      "falsification_checks": {
+        "axis_calibration_verified": "Embedded 5400 by 3600 image. Left tick centers at rows 2748, 2240, 1732, 1224, 716 and 208 correspond to 0 through 5 S/m. All six full orange markers lie above row 1732 on the page.",
+        "caption_error_bar_definition_checked": "The legend distinguishes orange experiments from blue predictions. The panel has no error bars. Exclude both legend symbols and retain only separated orange marks above the cutoff. Coincident marks could raise the count.",
+        "figure_caption_quote": "Figure 5: Categorical data of unique ionic liquids based on cation family type at 298.15 K."
+      },
+      "description": "Measured liquids exceeding 2.0 S/m compared with experimental marks in the chart",
+      "counterfactual": "Using six visible measurements instead of five reduces the numerical difference from 16 to 15 against 21 predictions. An identification error or repeated liquid could reconcile the count. Underlying identifiers are needed."
+    },
+    {
+      "id": "screen-and-figure",
+      "check_type": "reexecution_sandbox",
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "pdf_byop-a-generalized-mach-073914.pdf",
+            "sha256": "9a5bf2a98309961a655afb43c6248e4fb3be05fb62efb54bc37c7a3f060d545b"
+          }
+        ],
+        "target_metric_key": "pair_count",
+        "published_target": 14552,
+        "tolerance": 0,
+        "expected_mode": "clean_reproduction"
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pdf_byop-a-generalized-mach-073914",
+        "source_kind": "oa_pdf",
+        "page_start": 7,
+        "page_end": 7,
+        "verbatim_quote": "2869 data points, 397 unique ionic liquids, 214 unique cations, and 68 unique anions"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pdf_byop-a-generalized-mach-073914",
+          "source_kind": "oa_pdf",
+          "page_start": 21,
+          "page_end": 21,
+          "verbatim_quote": "from 337 to 14,552 unique ionic liquids"
+        },
+        {
+          "source_id": "pdf_byop-a-generalized-mach-073914",
+          "source_kind": "oa_pdf",
+          "page_start": 19,
+          "page_end": 19,
+          "verbatim_quote": "Figure 5: Categorical data of unique ionic liquids based on cation family type at 298.15 K."
+        },
+        {
+          "source_id": "pdf_byop-a-generalized-mach-073914",
+          "source_kind": "oa_pdf",
+          "page_start": 13,
+          "page_end": 13,
+          "verbatim_quote": "Test - - - 0.853 0.322 0.204"
+        },
+        {
+          "source_id": "pdf_byop-a-generalized-mach-073914",
+          "source_kind": "oa_pdf",
+          "page_start": 13,
+          "page_end": 13,
+          "verbatim_quote": "Test - - - 0.963 0.161 0.087"
+        },
+        {
+          "source_id": "pdf_byop-a-generalized-mach-073914",
+          "source_kind": "oa_pdf",
+          "page_start": 13,
+          "page_end": 13,
+          "verbatim_quote": "Test - - - 0.987 0.094 0.047"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "unique cations (214) and anions (68), significantly expanding the pool of ionic liquids from mere 337 ionic liquids to a staggering 14,552 unique ionic liquids"
+      },
+      "description": "Cartesian screen size from the distinct ion counts, with test-row ranking and extraction of figure coordinates",
+      "counterfactual": "Removing one anion would reduce the candidate count by 214. The script checks the published product, reruns the figure extraction and compares the test rows independently."
+    },
+    {
+      "id": "measurement-total",
+      "check_type": "claim_consistency",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Conductivity observations after cleaning",
+            "arm": "pooled data",
+            "time": "all measured temperatures",
+            "population": "model development",
+            "adjustment": "as printed",
+            "unit": "measurements",
+            "scale": "integer",
+            "value": 2869,
+            "decimals": 0,
+            "location": "Abstract p1"
+          },
+          "right": {
+            "endpoint": "Conductivity observations after cleaning",
+            "arm": "pooled data",
+            "time": "all measured temperatures",
+            "population": "model development",
+            "adjustment": "as printed",
+            "unit": "measurements",
+            "scale": "integer",
+            "value": 2869,
+            "decimals": 0,
+            "location": "Methods p7"
+          }
+        }
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pdf_byop-a-generalized-mach-073914",
+        "source_kind": "oa_pdf",
+        "page_start": 1,
+        "page_end": 1,
+        "verbatim_quote": "2869 ionic conductivity values"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pdf_byop-a-generalized-mach-073914",
+          "source_kind": "oa_pdf",
+          "page_start": 7,
+          "page_end": 7,
+          "verbatim_quote": "2869 data points, 397 unique ionic liquids, 214 unique cations, and 68 unique anions"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "2869 ionic conductivity values"
+      },
+      "description": "Conductivity observations after cleaning",
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "literal": "2869",
+          "cell": "Abstract p1 / Conductivity observations after cleaning"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "literal": "2869",
+          "cell": "Methods p7 / Conductivity observations after cleaning"
+        }
+      }
+    },
+    {
+      "id": "liquid-total",
+      "check_type": "claim_consistency",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Distinct measured liquids after cleaning",
+            "arm": "pooled data",
+            "time": "all measured temperatures",
+            "population": "model development",
+            "adjustment": "as printed",
+            "unit": "ion pairs",
+            "scale": "integer",
+            "value": 397,
+            "decimals": 0,
+            "location": "Abstract p1"
+          },
+          "right": {
+            "endpoint": "Distinct measured liquids after cleaning",
+            "arm": "pooled data",
+            "time": "all measured temperatures",
+            "population": "model development",
+            "adjustment": "as printed",
+            "unit": "ion pairs",
+            "scale": "integer",
+            "value": 397,
+            "decimals": 0,
+            "location": "Methods p7"
+          }
+        }
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pdf_byop-a-generalized-mach-073914",
+        "source_kind": "oa_pdf",
+        "page_start": 1,
+        "page_end": 1,
+        "verbatim_quote": "397 unique ionic liquids"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pdf_byop-a-generalized-mach-073914",
+          "source_kind": "oa_pdf",
+          "page_start": 7,
+          "page_end": 7,
+          "verbatim_quote": "2869 data points, 397 unique ionic liquids, 214 unique cations, and 68 unique anions"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "397 unique ionic liquids"
+      },
+      "description": "Distinct measured liquids after cleaning",
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "literal": "397",
+          "cell": "Abstract p1 / Distinct measured liquids after cleaning"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "literal": "397",
+          "cell": "Methods p7 / Distinct measured liquids after cleaning"
+        }
+      }
+    },
+    {
+      "id": "class-test",
+      "check_type": "claim_consistency",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Reported accuracy of the six-feature classifier",
+            "arm": "decision tree",
+            "time": "evaluation",
+            "population": "internal test set",
+            "adjustment": "as printed",
+            "unit": "percent",
+            "scale": "integer",
+            "value": 92,
+            "decimals": 0,
+            "location": "Classification p18"
+          },
+          "right": {
+            "endpoint": "Reported accuracy of the six-feature classifier",
+            "arm": "decision tree",
+            "time": "evaluation",
+            "population": "internal test set",
+            "adjustment": "as printed",
+            "unit": "percent",
+            "scale": "integer",
+            "value": 92,
+            "decimals": 0,
+            "location": "Conclusion p20"
+          }
+        }
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pdf_byop-a-generalized-mach-073914",
+        "source_kind": "oa_pdf",
+        "page_start": 18,
+        "page_end": 18,
+        "verbatim_quote": "92% for the test set, and 63% for the external test set"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pdf_byop-a-generalized-mach-073914",
+          "source_kind": "oa_pdf",
+          "page_start": 20,
+          "page_end": 20,
+          "verbatim_quote": "92% of the ionic liquids from the test set"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "92% for the test set, and 63% for the external test set"
+      },
+      "description": "Reported accuracy of the six-feature classifier",
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "literal": "92",
+          "cell": "Classification p18 / Reported accuracy of the six-feature classifier"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "literal": "92",
+          "cell": "Conclusion p20 / Reported accuracy of the six-feature classifier"
+        }
+      }
+    },
+    {
+      "id": "screen-count",
+      "check_type": "claim_consistency",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Reported predicted count above 2.0 S/m",
+            "arm": "XGBoost",
+            "time": "298.15 K",
+            "population": "combined ion screen",
+            "adjustment": "as printed",
+            "unit": "ion pairs",
+            "scale": "integer",
+            "value": 21,
+            "decimals": 0,
+            "location": "Screen p19"
+          },
+          "right": {
+            "endpoint": "Reported predicted count above 2.0 S/m",
+            "arm": "XGBoost",
+            "time": "298.15 K",
+            "population": "combined ion screen",
+            "adjustment": "as printed",
+            "unit": "ion pairs",
+            "scale": "integer",
+            "value": 21,
+            "decimals": 0,
+            "location": "Conclusion p21"
+          }
+        }
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pdf_byop-a-generalized-mach-073914",
+        "source_kind": "oa_pdf",
+        "page_start": 19,
+        "page_end": 19,
+        "verbatim_quote": "expanded to 21 ionic liquids"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pdf_byop-a-generalized-mach-073914",
+          "source_kind": "oa_pdf",
+          "page_start": 21,
+          "page_end": 21,
+          "verbatim_quote": "21 ionic liquids possessing ionic conductivity greater than 2.0 S/m at 298.15 K"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "expanded to 21 ionic liquids"
+      },
+      "description": "Reported predicted count above 2.0 S/m",
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "literal": "21",
+          "cell": "Screen p19 / Reported predicted count above 2.0 S/m"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "literal": "21",
+          "cell": "Conclusion p21 / Reported predicted count above 2.0 S/m"
+        }
+      }
+    }
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The mismatch concerns the experimental comparator. All three reported test metrics still favor XGBoost. The count of 21 model predictions remains unverified without the underlying predictions.",
+  "severity_tier": "tier2_table_arithmetic",
+  "source_version_note": "Crossref links the audited DOI to ChemRxiv 10.26434/chemrxiv-2022-nzrr3. The public PDF used for numerical anchors is the preprint. The RSC author version retains the five-versus-21 text and renumbers the chart."
+}
