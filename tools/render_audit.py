@@ -16,7 +16,7 @@ TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
-from plain_summary import resolve_plain_summary  # noqa: E402
+from plain_summary import build_lay_lead_sentence, resolve_plain_summary  # noqa: E402
 from scope_metadata import infer_examination_scope  # noqa: E402
 import site_layout as layout  # noqa: E402
 from headline_impact import resolve_headline_impact, resolve_severity_tier  # noqa: E402
@@ -1216,7 +1216,16 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
             f'{html.escape(impact_info["label"])}{impact_note_html}</p>'
         )
 
-    summary_paras = "".join(f"<p>{html.escape(ln)}</p>" for ln in summary_lines)
+    lay_lead = (
+        build_lay_lead_sentence(view, superseded=superseded)
+        if (not pending and not superseded and not is_clean)
+        else ""
+    )
+    body_lines = list(summary_lines)
+    if lay_lead and body_lines and body_lines[0].strip().lower() == lay_lead.strip().lower():
+        body_lines = body_lines[1:]
+    lead_para_html = f'<p class="plain-summary-lead">{html.escape(lay_lead)}</p>' if lay_lead else ""
+    summary_paras = lead_para_html + "".join(f"<p>{html.escape(ln)}</p>" for ln in body_lines)
     plain_box_cls = "plain-summary is-clean" if is_clean else "plain-summary"
 
     # Build readable paper citation line
@@ -1247,7 +1256,7 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
 
     verdict_label = "Selected checks passed" if is_clean else (verdict_eyebrow if pending else "Finding Confirmed")
     social_title = f"{verdict_label}: {title}"
-    flat_summary = " ".join(summary_lines)
+    flat_summary = " ".join([lay_lead] + body_lines if lay_lead else summary_lines)
     social_desc = flat_summary if len(flat_summary) <= 240 else flat_summary[:237].rsplit(" ", 1)[0] + "..."
     social_img_url = f"{PAGES_BASE_URL}/assets/audits/{work_id}.png?v={AUDIT_CARD_STYLE_VER}"
     social_img_alt = f"Academic Audit {verdict_label} card for {work_id}: {title}"

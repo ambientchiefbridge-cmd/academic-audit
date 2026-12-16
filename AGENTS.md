@@ -55,7 +55,7 @@ python tools/desk.py release <work-id> paywalled_supplement
 
 1. `audits/<work-id>/proof.json`:
    - `overall_verdict` must be either `FINDING_CONFIRMED` (at least 1 confirmed defect check) or `REPRODUCED_CLEAN` (at least 2 verified clean checks).
-   - `plain_summary`: 1 to 5 plain-English sentences (`<= 650` characters total) explaining what was checked and what the findings mean, with zero raw taxonomy enum codes (such as `FINDING_CONFIRMED` or `DECISION_P_MISMATCH`), zero Markdown headings, and zero placeholders.
+   - `plain_summary`: 1 to 5 plain-English sentences (`<= 650` characters total) starting with one short sentence a non-scientist or non-statistician can understand without technical jargon, followed by what was checked and the exact numbers, with zero raw taxonomy enum codes (such as `FINDING_CONFIRMED` or `DECISION_P_MISMATCH`), zero Markdown headings, and zero placeholders.
    - Every check must include a valid `check_type`, `claimed_verdict`, `params`, `source_locator` (generated or verified via `desk.py quote`), and every `required_falsification_fields` key required by `catalog/taxonomy.json` (inspect via `desk.py schema <check_type>`).
 2. `audits/<work-id>/report.md`:
    - UTF-8 with LF (`\n`) line endings only (no `\r\n`).

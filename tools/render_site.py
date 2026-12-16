@@ -214,7 +214,7 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 from network_graph import build_network_graph, extract_network_hub_rows  # noqa: E402
-from plain_summary import resolve_plain_summary  # noqa: E402
+from plain_summary import build_lay_lead_sentence, resolve_plain_summary  # noqa: E402
 from priority_scorer import ISSN_ALIASES, JOURNAL_ALIASES, _clean_key, normalize_journal_key, score_catalog_works, summarize_adaptive_priors  # noqa: E402
 from render_social_cards import render_audit_social_card, render_site_social_cards  # noqa: E402
 from render_wordclouds import render_site_wordclouds  # noqa: E402
@@ -347,6 +347,7 @@ def load_published_audits(root: Path) -> list[dict[str, Any]]:
                 "rebuttal_events": rebuttal_events,
                 "verdict_codes": codes,
                 "plain_summary": resolve_plain_summary(proof, manifest),
+                "lay_summary_lead": build_lay_lead_sentence(proof, verdict_codes=codes, superseded=superseded),
                 "examination_scope": exam_scope,
                 "corroborations": list(manifest.get("corroborations") or proof.get("corroborations") or []),
                 "verifier_git_commit": str(manifest.get("verifier_git_commit") or ""),
@@ -3278,7 +3279,11 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
         else:
             finding_inner = "Inconclusive" if verd == "INCONCLUSIVE" else "Review required" if pending else "Selected checks passed"
         summary_lines = [ln.strip() for ln in str(r.get("plain_summary") or "").splitlines() if ln.strip()]
-        summary_html = "".join(f"<p>{html.escape(ln)}</p>" for ln in summary_lines)
+        lay_lead = str(r.get("lay_summary_lead") or "").strip() if (is_finding and not pending) else ""
+        if lay_lead and summary_lines and summary_lines[0].strip().lower() == lay_lead.lower():
+            summary_lines = summary_lines[1:]
+        lead_html = f'<p class="entry-summary-lead">{html.escape(lay_lead)}</p>' if lay_lead else ""
+        summary_html = lead_html + "".join(f"<p>{html.escape(ln)}</p>" for ln in summary_lines)
         codes_attr = html.escape(" ".join(raw_codes).lower())
         fcodes_attr = html.escape(" ".join(active_finding_codes))
         fams_attr = html.escape(" ".join(active_families))
