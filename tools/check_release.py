@@ -29,6 +29,8 @@ def verify(root=ROOT):
     reviewed=verify_reviews(root)
     from impact_ledger import verify as verify_impacts
     impacts=verify_impacts(root)
+    from conclusion_reviews import verify as verify_conclusions
+    followups=verify_conclusions(root)
     api=load("api_checks_index.json")
     current=api["audits_by_id"]
     check={r["id"]:r for r in load("check_index.json")}
@@ -44,6 +46,9 @@ def verify(root=ROOT):
     impact_events={r["work_id"]:r for r in changes["items"] if r["action"]=="audit_headline_reviewed"
                    and "headline-"+pointer["edition"]+"/" in r["review_url"]}
     require(set(impact_events)==set(impacts),"Incomplete headline history")
+    followup_events={r["work_id"]:r for r in changes["items"] if r["action"]=="audit_conclusion_reviewed"
+                     and "conclusions-"+pointer["edition"]+"/" in r["review_url"]}
+    require(set(followup_events)==set(followups),"Incomplete conclusion history")
     counts=Counter()
     labels={"REPRODUCED_CLEAN":("clean","Selected checks passed"),
             "FINDING_CONFIRMED":("finding","Confirmed discrepancy"),
@@ -73,6 +78,12 @@ def verify(root=ROOT):
             require(event["sequence"]>resolutions.get(w,events[w])["sequence"] and
                     event["headline_finding_impact"]==decision["status"] and
                     event["check_ids"]==list(decision["findings"]), w+" bad headline event")
+            if w in followups:
+                result=followups[w]
+                later=followup_events[w]
+                require(later["sequence"]>event["sequence"] and later["conclusion"]==result["conclusion"],
+                        w+" incorrect conclusion history")
+                decision={**decision,"reason":result["reason"],"status":result["status"]}
             if set(decision["findings"]).issubset(r["reassessment"]["check_ids"]):
                 require(decision["status"]==r["headline_finding_impact"]==check[w]["headline_finding_impact"],
                         w+" inconsistent impact")

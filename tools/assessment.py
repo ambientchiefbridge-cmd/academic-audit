@@ -48,6 +48,18 @@ def headlines(data, pointer):
     return ledger
 
 
+CONCLUSIONS = {"overturned":"Claim overturned", "weakened":"Claim weakened", "intact":"Headline intact"}
+
+
+def conclusions(data, pointer):
+    if not pointer.get("conclusions_sha256"):
+        return {}
+    ledger = _reviews(data / ("conclusions-" + pointer["edition"]) / "index.json", pointer["conclusions_sha256"])
+    if ledger["edition"] != pointer["edition"] or ledger["headline_sha256"] != pointer["headline_sha256"]:
+        raise ValueError("Conclusions refer to a different headline review")
+    return ledger
+
+
 def lookup(root, wid, manifest):
     pointer = Path(root)/"docs"/"data"/"replay.json"
     if not pointer.is_file():
@@ -72,6 +84,15 @@ def lookup(root, wid, manifest):
             raise ValueError("Stale headline review for " + wid)
         item["headline"] = {**decision, "completed_at_utc":impact["completed_at_utc"],
                             "reviewed_by":impact["reviewed_by"]}
+        ledger = conclusions(pointer.parent, p)
+        result = ledger.get("entries", {}).get(wid)
+        if result:
+            if (result["payload_sha256"] != entry["payload_sha256"] or decision["status"] != "affects_headline"
+                    or {k:v["result"] for k,v in result["checks"].items()} != decision["findings"]):
+                raise ValueError("Stale conclusion review for " + wid)
+            item["headline"].update(followup=result, completed_at_utc=ledger["completed_at_utc"],
+                                    status=result["status"], reason=result["reason"],
+                                    impact_type=result["conclusion"], corrected_result=result["reason"])
     return item
 
 
@@ -80,6 +101,9 @@ def apply_headline(view, decision):
     findings = {c["id"]:c["claimed_verdict"] for c in view["checks"] if c["claimed_verdict"] != PASS}
     if view["overall_verdict"] != FIND or not findings or findings != decision["findings"]:
         return False
+    followup = decision.get("followup", {})
+    if followup.get("summary"):
+        view["plain_summary"] = followup["summary"]
     if decision["status"] == "affects_headline":
         from headline_impact import resolve_headline_impact
         evidence = {k:decision[k] for k in ("check_id", "primary_claim", "corrected_result", "reason", "reviewed_by")}
@@ -159,6 +183,9 @@ def metadata(item,view):
         impact["headline_review"] = {k:headline[k] for k in
             ("completed_at_utc", "reviewed_by", "new_finding", "impact_type", "source_url", "source_version")}
         impact["headline_review"]["check_ids"] = list(headline["findings"])
+        if headline.get("followup"):
+            impact["headline_review"]["conclusion"] = headline["followup"]["conclusion"]
+            impact["headline_review"]["claim"] = headline["followup"]["claim"]
     if item.get("review"):
         review = item["review"]
         followup = {"completed_at_utc":review["completed_at_utc"], "effective":review["effective"],

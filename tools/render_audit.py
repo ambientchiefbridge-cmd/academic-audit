@@ -965,22 +965,32 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
             f'<a href="../../methods/#reassessment">How to interpret this</a></section>')
     impact_review = replay.get("headline")
     if impact_review:
+        from assessment import CONCLUSIONS
         labels = {"contained":"Main conclusion unchanged", "decision":"Statistical conclusion changes",
-                  "qualification":"Claim needs qualification", "magnitude":"Size of the effect changes"}
+                  "qualification":"Claim needs qualification", "magnitude":"Size of the effect changes", **CONCLUSIONS}
+        result = impact_review.get("followup")
+        evidence = claim = ""
+        if result:
+            claim = f'<h3>{html.escape(result["claim"])}</h3>'
+            links = " &middot; ".join(f'<a href="{html.escape(s["url"], quote=True)}">{html.escape(s["label"])}</a>'
+                                      for s in result["sources"][1:])
+            evidence = (f'<p><strong>Data and code</strong> &middot; {html.escape(result["materials"])}</p>'
+                        f'<p>{links + " &middot; " if links else ""}<a href="../../methods/#conclusions">All 32 decisions</a>'
+                        f' &middot; <a href="../../data/conclusions-{ed}/index.json">Evidence record</a></p>')
         excerpt = ""
         if impact_review.get("primary_claim"):
             excerpt = f'<p>From the abstract &middot; <q>{html.escape(impact_review["primary_claim"])}</q></p>'
         version = "Updated article" if impact_review["source_version"] == "refreshed" else "Source article"
         replay_html = (
             f'<section id="headline-review" class="scope-strip"><strong>{labels[impact_review["impact_type"]]}</strong>'
-            f'<p class="impact-reason">{html.escape(impact_review["reason"])}</p>{excerpt}'
+            f'{claim}<p class="impact-reason">{html.escape(impact_review["reason"])}</p>{evidence}{excerpt}'
             f'Headline review by {html.escape(impact_review["reviewed_by"])} &middot; {ed} &middot; '
             f'<a href="{html.escape(impact_review["source_url"], quote=True)}">{version}</a> &middot; '
             f'<a href="../../methods/#headline-reviews">Review criteria</a>'
             f'<details><summary>Checks behind this decision ({len(impact_review["findings"])})</summary>'
             + "".join(f'<p><code>{html.escape(cid)}</code> &middot; {html.escape(code.lower().replace("_", " "))}</p>'
                       for cid,code in impact_review["findings"].items())
-            + f'<a href="../../data/headline-{ed}/index.json">Review evidence (JSON)</a></details></section>'
+            + f'<a href="../../data/headline-{ed}/index.json">Initial headline review (JSON)</a></details></section>'
             + replay_html)
     if replay.get("review"):
         followup = replay["review"]
@@ -1151,6 +1161,8 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
         summary_heading = "What this finding means"
 
     impact_info = resolve_headline_impact(view, manifest, superseded=superseded)
+    if impact_review and impact_review.get("followup"):
+        impact_info["label"] = CONCLUSIONS[impact_review["followup"]["conclusion"]]
     tier_info = resolve_severity_tier(view, manifest, superseded=superseded, impact_info=impact_info)
     ps_reg = load_prior_scrutiny_registry(root)
     ps_doi_key = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", str(work_meta.get("doi") or ""), flags=re.I).strip().lower()

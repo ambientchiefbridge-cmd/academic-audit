@@ -109,6 +109,14 @@ The replay pointer binds this interpretation to the previous two ledgers. Each d
 
 Run `python tools/impact_ledger.py` to reconstruct the eligible cohort and validate the CSV. With the original review cache, add `--sources` to verify the article digests and quoted passages. The source comparison verifies the evidence trail. The assessment of which results matter to the conclusion remains an interpretive judgment.
 
+### Follow-up on the 32 affected papers
+
+The [case records](docs/data/conclusions-2026-12-15/index.json) and [download](docs/data/conclusions-2026-12-15/reviews.csv) supersede the initial impact decisions for those 32 papers. Seven specific claims are contradicted, 23 are weakened and two were misclassified. This brings the archive to 30 affected and 403 intact among 433 findings. A failed significance claim does not establish the opposite effect. No paper was rejected wholesale.
+
+We checked article availability statements, DataCite relationships, Figshare, Europe PMC correction records and linked sources. Nine cases used an original dataset, workbook, observation table or released research artifact. For the other 23 we relied on the reported results and supporting material. A public listing alone does not establish access. The 106 checks yielded 104 matching reproductions and two provisional checks for the trial with refreshed article and registry records. We kept the narrower current-registry interpretation.
+
+Run `python tools/conclusion_reviews.py` to verify coverage and `python tools/recheck_conclusions.py` for the pooled distribution and duplicate counts. For the event and atlas checks save Harvard Dataverse files [6419609](https://dataverse.harvard.edu/api/access/datafile/6419609) and [6419607](https://dataverse.harvard.edu/api/access/datafile/6419607) as `ae6419609.xlsx` and `ae6419607.xlsx`, and the [AFNI archive](https://afni.nimh.nih.gov/pub/dist/atlases/macaque/nmt/NMT_v2.0_sym.tgz) as `222.tgz`. With openpyxl installed add `--files DIRECTORY`. The script verifies digests and reports aggregate counts only. No original participant records from this review are redistributed.
+
 ## Reproduction and calibration
 
 Run from a clean checkout in an isolated environment with Python, NumPy, SciPy, lxml, Pillow and pypdf. Fetch only authorized public sources. Review archived scripts before enabling execution. Replace YYYY-MM-DD with a fresh edition date for later publications. A completed edition is immutable. Resume only an interrupted unpublished run against unchanged inputs.

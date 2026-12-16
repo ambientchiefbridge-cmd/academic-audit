@@ -307,7 +307,7 @@ def load_published_audits(root: Path) -> list[dict[str, Any]]:
             except (OSError, json.JSONDecodeError):
                 snapshot = {}
 
-        from assessment import effective, metadata
+        from assessment import CONCLUSIONS, effective, metadata
         verdict = str(proof.get("overall_verdict") or manifest.get("overall_verdict") or "")
         proof, replay, superseded = effective(root,d.name,proof,manifest,rebuttals)
         effective_verdict = proof["overall_verdict"]
@@ -321,6 +321,9 @@ def load_published_audits(root: Path) -> list[dict[str, Any]]:
         ps_reg_entry = ps_reg["by_work_id"].get(d.name) or ps_reg["by_doi"].get(_clean_doi(work_meta.get("doi")))
         ps_info = resolve_prior_scrutiny(proof, manifest, registry_entry=ps_reg_entry, work_meta=work_meta)
 
+        followup = replay.get("headline", {}).get("followup")
+        if followup:
+            impact_info["label"] = impact_info["short_label"] = CONCLUSIONS[followup["conclusion"]]
         records.append(
             {
                 "work_id": d.name,
@@ -2769,7 +2772,8 @@ def _live_checkout_js() -> str:
 
 def render_headline_reviews(entries, edition):
     groups = []
-    for kind, label in [("new", "Previously passed, now flagged"), ("decision", "Statistical conclusion changes"),
+    for kind, label in [("new", "Previously passed, now flagged"), ("overturned", "Claim overturned"), ("weakened", "Claim weakened"),
+                        ("intact", "Headline intact after follow-up"), ("decision", "Statistical conclusion changes"),
                         ("qualification", "Claim needs qualification"), ("magnitude", "Size of the effect changes"),
                         ("contained", "Other papers with the main conclusion unchanged")]:
         links = []
@@ -2794,8 +2798,8 @@ def render_headline_reviews(entries, edition):
         <p>These AI reviews assess the evidence as published. When two reported numbers conflict, the explanation identifies what follows from the available values.
         The true estimate may still require original data or model output. The original audit’s coverage of the primary analysis is recorded separately.</p>
         {"".join(groups)}
-        <p><a href="../data/headline-{edition}/impacts.csv">Download all headline reviews (CSV)</a> &middot;
-        <a href="../data/headline-{edition}/index.json">Evidence and source versions (JSON)</a></p></section>"""
+        <p><a href="../data/headline-{edition}/impacts.csv">Initial decisions before follow-up (CSV)</a> &middot;
+        <a href="../data/headline-{edition}/index.json">Initial evidence and source versions (JSON)</a></p></section>"""
 
 
 def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: bool = False) -> dict[str, int]:
@@ -3201,6 +3205,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
     editions = [json.loads(path.read_bytes()) for path in sorted(data_dir.glob("replay-????-??-??/index.json"))]
     review_editions = [json.loads(path.read_bytes()) for path in sorted(data_dir.glob("reviews-????-??-??/index.json"))]
     headline_editions = [json.loads(path.read_bytes()) for path in sorted(data_dir.glob("headline-????-??-??/index.json"))]
+    conclusion_editions = [json.loads(path.read_bytes()) for path in sorted(data_dir.glob("conclusions-????-??-??/index.json"))]
     recovered_ids = {w for ledger in headline_editions for w,d in ledger["entries"].items() if d.get("bibliography")}
     change_events_raw: list[dict[str, Any]] = []
     for rec in records:
@@ -3319,6 +3324,17 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
                     "occurred_at_utc":ledger["completed_at_utc"], "payload_sha256":decision["payload_sha256"],
                     "check_ids":list(decision["findings"]), "report_url":rep_url,
                     "review_url":f"{PAGES_BASE_URL}/data/headline-{ledger['edition']}/index.json",
+                })
+        for ledger in conclusion_editions:
+            result = ledger["entries"].get(wid_r)
+            if result and result["payload_sha256"] == rec["payload_sha256"]:
+                change_events_raw.append({
+                    "action":"audit_conclusion_reviewed", "work_id":wid_r, "doi":c_doi, "pmcid":c_pmc,
+                    "effective_verdict":"FINDING_CONFIRMED", "previous_headline_finding_impact":result["prior_status"],
+                    "headline_finding_impact":result["status"], "conclusion":result["conclusion"],
+                    "occurred_at_utc":ledger["completed_at_utc"], "payload_sha256":result["payload_sha256"],
+                    "check_ids":list(result["checks"]), "report_url":rep_url,
+                    "review_url":f"{PAGES_BASE_URL}/data/conclusions-{ledger['edition']}/index.json",
                 })
         for rev in rec.get("rebuttal_events") or []:
             act = "audit_superseded" if rec["superseded_by_rebuttal"] and rev.get("claimed_outcome") == "AUDIT_SUPERSEDED_BY_COUNTERPROOF" else "rebuttal_recorded"
@@ -3661,6 +3677,9 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
         href = f"{href_prefix}{wid}/index.html"
         hide_attr = ' style="display:none;"' if hidden else ""
         new_attr = 'data-new-finding="1" ' if r.get("reassessment", {}).get("headline_review", {}).get("new_finding") else ""
+        conclusion = r.get("reassessment", {}).get("headline_review", {}).get("conclusion")
+        if conclusion:
+            new_attr += f'data-conclusion="{html.escape(conclusion)}" '
         impact_status = str(r.get("headline_finding_impact") or "")
         impact_short = str(r.get("headline_finding_short_label") or "")
         impact_label = str(r.get("headline_finding_label") or "")
@@ -3766,6 +3785,15 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
     newly_flagged = sum(x["new_finding"] for x in headline_reviews)
     if newly_flagged:
         impact_opt_parts.append(f'<option value="new_findings">Previously passed, now flagged ({newly_flagged})</option>')
+    from assessment import CONCLUSIONS
+    conclusions_n = Counter(r["conclusion"] for r in headline_reviews if r.get("conclusion"))
+    conclusion_links = ""
+    if conclusions_n:
+        impact_opt_parts.append(f'<option value="conclusion:all">All follow-ups ({sum(conclusions_n.values())})</option>')
+        for key, label in CONCLUSIONS.items():
+            impact_opt_parts.append(f'<option value="conclusion:{key}">{label} ({conclusions_n[key]})</option>')
+        conclusion_links = ('<p class="summary-note"><a href="methods/#conclusions">Data and code review</a> &middot; ' +
+            " &middot; ".join(f'<a href="audits/?filter=conclusion:{k}">{conclusions_n[k]} {k}</a>' for k in CONCLUSIONS) + '</p>')
     prior_opt_parts = [
         f'<option value="prior:any">Any prior retraction, EOC, or scrutiny ({prior_any_n})</option>'
     ] + [
@@ -4062,6 +4090,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
     <div><dt>Papers in queue</dt><dd>{len(ranked_open_ft):,}</dd></div>
   </dl>
   {f'<p class="summary-note"><a href="methods/#headline-reviews">{len(headline_reviews)} headline reviews</a> &middot; <a href="audits/?filter=impact:affects_headline">{impact_counts.get("affects_headline", 0)} papers with affected claims</a> &middot; <a href="audits/?filter=new_findings">{newly_flagged} previously passed</a></p>' if headline_reviews else ''}
+  {conclusion_links}
   <details><summary>Completed audit breakdown</summary>
     <table class="ledger-summary" aria-label="Archive summary counts">
       <tbody>
@@ -4211,6 +4240,8 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
     if (val === 'prior:none') return row.getAttribute('data-prior-scrutiny-flagged') !== '1';
     if (val.indexOf('prior:') === 0) return row.getAttribute('data-prior-scrutiny') === val.slice(6);
     if (val.indexOf('tier:') === 0) return row.getAttribute('data-severity-tier') === val.slice(5);
+    if (val === 'conclusion:all') return row.hasAttribute('data-conclusion');
+    if (val.indexOf('conclusion:') === 0) return row.getAttribute('data-conclusion') === val.slice(11);
     if (val === 'new_findings') return row.getAttribute('data-new-finding') === '1';
     if (val.indexOf('impact:') === 0) return row.getAttribute('data-headline-impact') === val.slice(7);
     if (val.indexOf('family:') === 0) return (' ' + (row.getAttribute('data-families') || '') + ' ').indexOf(' ' + val.slice(7) + ' ') !== -1;
@@ -4600,6 +4631,8 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
     if (val === 'prior:none') return row.getAttribute('data-prior-scrutiny-flagged') !== '1';
     if (val.indexOf('prior:') === 0) return row.getAttribute('data-prior-scrutiny') === val.slice(6);
     if (val.indexOf('tier:') === 0) return row.getAttribute('data-severity-tier') === val.slice(5);
+    if (val === 'conclusion:all') return row.hasAttribute('data-conclusion');
+    if (val.indexOf('conclusion:') === 0) return row.getAttribute('data-conclusion') === val.slice(11);
     if (val === 'new_findings') return row.getAttribute('data-new-finding') === '1';
     if (val.indexOf('impact:') === 0) return row.getAttribute('data-headline-impact') === val.slice(7);
     if (val.indexOf('family:') === 0) return (' ' + (row.getAttribute('data-families') || '') + ' ').indexOf(' ' + val.slice(7) + ' ') !== -1;
@@ -5049,7 +5082,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
         n_verified = sum(r["verified"] for r in replay_records.values())
         n_checks = sum(r["total"] for r in replay_records.values())
         pending = sum(r["effective"]=="REVIEW_REQUIRED" for r in replay_records.values())
-        from assessment import headlines, reviews
+        from assessment import conclusions, headlines, reviews
         completed = reviews(data_dir, json.loads(replay_pointer.read_bytes())).get("entries", {})
         decisions_html = ""
         if completed:
@@ -5076,6 +5109,12 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
             <p><a href="{review_prefix}reviews.csv">Download all reviews (CSV)</a> &middot; <a href="{review_prefix}index.json">Check-level decisions (JSON)</a></p>"""
         impacts = headlines(data_dir, json.loads(replay_pointer.read_bytes())).get("entries", {})
         if impacts:
+            results = conclusions(data_dir, json.loads(replay_pointer.read_bytes())).get("entries", {})
+            if results:
+                from conclusion_reviews import render as render_conclusions
+                decisions_html = render_conclusions(results, edition) + decisions_html
+                impacts = {w:({**r, "reason":results[w]["reason"], "status":results[w]["status"],
+                               "impact_type":results[w]["conclusion"]} if w in results else r) for w,r in impacts.items()}
             decisions_html += render_headline_reviews(impacts, edition)
         replay_html = f"""
         <section id="reassessment"><h2>Archive reassessment · {edition}</h2>
