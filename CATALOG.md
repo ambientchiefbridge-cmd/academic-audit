@@ -1,11 +1,12 @@
 # Academic audit catalog
 
-Verified audits: 1946 (448 confirmed findings, 1498 clean controls) | Open cohort works in queue: 64147
+Verified audits: 1947 (449 confirmed findings, 1498 clean controls) | Open cohort works in queue: 64146
 
 ## Published machine-verified audits
 
 | Work ID | Track | Verdict | Codes | Journal | Title | Plain-English Summary | Page |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `educ-pmc11618385` | `education-policy` | `FINDING_CONFIRMED` | `MINOR_NHST_DRIFT, REPRODUCED_CLEAN` | NPJ science of learning | Transcranial direct current stimulation targeting the bilateral IFG alters cognitive processes durin | Several printed probabilities do not match the test statistics in the study of stimulation and creative problem solving. Six are in the accuracy column of Table 3 and three are in the text. None changes the usual significance decision. The account of which slope changes beyond the breakpoint also conflicts with Table 4. | [Audit](https://academicaudit.site/audits/educ-pmc11618385/) |
 | `educ-pmc11445455` | `education-policy` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | NPJ science of learning | Dynamic brain networks in spontaneous gestural communication | The reported tests of originality, fluency and network patterns agree with the printed statistics. The result for the observing partner remains above the usual significance threshold. These calculations cannot tell which movements produced the performance differences. | [Audit](https://academicaudit.site/audits/educ-pmc11445455/) |
 | `educ-pmc9429906` | `education-policy` | `FINDING_CONFIRMED` | `MINOR_NHST_DRIFT, REPRODUCED_CLEAN` | Journal of microbiology & biology education | Storytelling as a Tool to Enhance Conceptual Knowledge in Cell Biology | Students did better on the knowledge questions after the assignments. The reported statistic gives about 0.00249, slightly above the paper’s stated bound of 0.002. This does not change the usual significance decision. The confidence gain and the test of change across modules both check out. | [Audit](https://academicaudit.site/audits/educ-pmc9429906/) |
 | `educ-pmc10421878` | `education-policy` | `FINDING_CONFIRMED` | `DECISION_P_MISMATCH, MINOR_NHST_DRIFT, REPRODUCED_CLEAN` | NPJ science of learning | Mnemonic-trained brain tuning to a regular odd-even pattern subserves digit memory in children | Training was associated with better memory, but one proposed brain signal has weaker support than reported. The test of change in the P200 pattern gives a probability of 0.071, above the stated 0.05 threshold. The memory and theta results still meet their reported bounds. A second probability differs without changing the decision. | [Audit](https://academicaudit.site/audits/educ-pmc10421878/) |
