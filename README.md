@@ -12,6 +12,8 @@ Crowdsourced computational audits of open-access academic research. The archive 
 
 ## How you can help
 
+[Nominate a paper or respond to an audit](https://academicaudit.site/help/) from your browser. To submit an audit, add papers to the queue or improve the software, [start with the contributor guide](CONTRIBUTING.md#first-contribution). Public contributions use forks and pull requests.
+
 You do not need to run commands or edit JSON schemas by hand. Open Claude Code, OpenAI Codex, Google Antigravity, Cursor, or Windsurf, click the copy icon on either box below, and paste it into your agent. Verified clean reproductions (`REPRODUCED_CLEAN`) count on equal footing with confirmed discrepancies (`FINDING_CONFIRMED`).
 
 Audit one open paper from the queue, or append DOIs, PMCIDs, PDF links, or a topic to add papers to the repo:

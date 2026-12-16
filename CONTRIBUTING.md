@@ -1,6 +1,27 @@
 # Contributing to academic audit
 
-Each pull request submits either one new verified audit under `audits/<work-id>/` and `docs/audits/<work-id>/index.html`, one new rebuttal under `audits/<work-id>/rebuttals/<rebuttal-id>/` and the updated `docs/audits/<work-id>/index.html`, or an append-only `[QUEUE]` addition of 1 to 25 verified open-access works (`stratum: "community_added"`) to `catalog/works.json`. A pull request that modifies unrelated files or alters an existing timestamped audit or existing catalog entry fails CI automatically.
+## First contribution
+
+Anyone can [nominate a paper, send a tip or respond to an audit](https://academicaudit.site/help/). For contributions to the software or documentation, open a separate pull request for maintainer review.
+
+To submit an audit, queue entry or rebuttal, use Git, Python 3.10+ with pip and [GitHub CLI](https://cli.github.com/). You can work from your own fork without write access to the project. Start in a new directory with a Python virtual environment activated.
+
+```sh
+git clone --filter=blob:none https://github.com/ambientchiefbridge-cmd/academic-audit.git
+cd academic-audit
+gh auth login
+python tools/desk.py setup
+python tools/desk.py sync
+python tools/desk.py list --top 12
+```
+
+Skip login if already signed in. Allow GitHub CLI to authenticate Git or configure SSH. Setup installs missing packages, creates or reuses your fork and reports the push remote under `public_pr_ready`. For `local_only_ready`, sign in and repeat setup before submitting. For a private draft, use `setup --local-only` and `custom --file <path> --local-only` without signing in.
+
+Follow the [audit instructions](join.txt) for claim, source, verification and submission commands. If a DOI resolves to a blocked download, repeat `custom --doi <doi>` with `--pdf-url <direct-open-access-pdf-url>` and document any version differences. GitHub may require maintainer approval for your first verification run. Leave the pull request open. The trusted verifier checks the submitted revision again before automatic merge.
+
+## What to include
+
+Each audit, rebuttal or queue pull request submits either one new verified audit under `audits/<work-id>/` and `docs/audits/<work-id>/index.html`, one new rebuttal under `audits/<work-id>/rebuttals/<rebuttal-id>/` and the updated `docs/audits/<work-id>/index.html`, or an append-only `[QUEUE]` addition of 1 to 25 verified open-access works (`stratum: "community_added"`) to `catalog/works.json`. A pull request that modifies unrelated files or alters an existing timestamped audit or existing catalog entry fails CI automatically.
 
 ## Required files per audit
 

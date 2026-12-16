@@ -29,7 +29,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install verification dependencies
-        run: python3 -m pip install --upgrade pip numpy scipy lxml Pillow pypdf
+        run: python3 -m pip install --upgrade pip numpy scipy lxml Pillow pypdf fonttools
 
       - name: Re-verify PR data against trusted main kernel and auto-merge
         env:
@@ -49,6 +49,9 @@ jobs:
           python3 - <<'PY'
           import json, os, re, shutil, subprocess, sys, urllib.request
           from pathlib import Path
+
+          sys.path.insert(0, "tools")
+          from contribution_ci import post_comment, verified_pull, verifier_summary
 
           repo = os.environ["REPO"]
           run_id = os.environ["RUN_ID"]
@@ -74,29 +77,23 @@ jobs:
 
           run_json = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/actions/runs/{run_id}"], text=True))
           head_sha = str(run_json.get("head_sha") or "").strip()
-          prs = run_json.get("pull_requests") or []
-          if not prs:
-              print("No PR attached to workflow_run; exiting.")
+          pr = verified_pull(repo, run_json)
+          if not pr:
+              print("No unique, ready pull request still matches this verified commit.")
               sys.exit(0)
-
-          pr_num = prs[0]["number"]
-          pr = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/pulls/{pr_num}"], text=True))
-          if pr.get("state") != "open":
-              print(f"PR #{pr_num} already {pr.get('state')}; skipping.")
-              sys.exit(0)
-
-          pr_head_sha = str((pr.get("head") or {}).get("sha") or "").strip()
-          if not head_sha or pr_head_sha != head_sha:
-              print(f"PR #{pr_num} head SHA changed ({pr_head_sha} != {head_sha}); waiting for fresh Tier-1 CI run.")
-              sys.exit(0)
+          pr_num = pr["number"]
 
           files = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/pulls/{pr_num}/files?per_page=100"], text=True))
+          if len(files) != pr.get("changed_files") or not files:
+              sys.exit("Incomplete pull request file list. Manual review required.")
+          if any(f.get("status") not in {"added", "modified"} for f in files):
+              sys.exit("Deletions or renames require manual review.")
           filenames = [f["filename"] for f in files]
 
           if filenames == ["catalog/works.json"]:
               raw_url = str(files[0].get("raw_url") or "")
               if head_sha not in raw_url:
-                  subprocess.run(["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", f"REJECTED: file raw_url not pinned to verified SHA `{head_sha}`"], check=False)
+                  post_comment(repo, pr_num, f"REJECTED: file raw_url not pinned to verified SHA `{head_sha}`")
                   sys.exit(1)
               req = urllib.request.Request(raw_url, headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}"})
               pr_works_tmp = Path("/tmp/pr_works.json")
@@ -105,9 +102,9 @@ jobs:
                   ["python3", "tools/verify_queue.py", "--base-file", "catalog/works.json", "--head-file", str(pr_works_tmp), "--live-fetch"],
                   text=True, capture_output=True,
               )
-              verdict = (proc.stdout + proc.stderr).strip()
+              verdict = verifier_summary(proc)
               if proc.returncode != 0:
-                  subprocess.run(["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", f"```\n{verdict}\n```"], check=False)
+                  post_comment(repo, pr_num, f"```\n{verdict}\n```")
                   sys.exit(1)
 
               same_repo = str(((pr.get("head") or {}).get("repo") or {}).get("full_name") or "").lower() == repo.lower()
@@ -127,10 +124,7 @@ jobs:
                   verdict,
                   "```",
               ]
-              subprocess.run(
-                  ["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", "\n".join(ln for ln in receipt_lines if ln != "" or True)],
-                  check=False,
-              )
+              post_comment(repo, pr_num, "\n".join(receipt_lines))
 
               _publish_site_rollups(
                   "Rebuild adaptive priority queue and Pages rollups for queue addition",
@@ -155,18 +149,18 @@ jobs:
               elif m_doc:
                   audit_ids.add(m_doc.group(1))
               else:
-                  subprocess.run(["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", f"REJECTED: disallowed path `{p}`"], check=False)
+                  post_comment(repo, pr_num, f"REJECTED: disallowed path `{p}`")
                   sys.exit(1)
 
           if len(audit_ids) != 1:
-              subprocess.run(["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", f"REJECTED: multiple work IDs {sorted(audit_ids)}"], check=False)
+              post_comment(repo, pr_num, f"REJECTED: multiple work IDs {sorted(audit_ids)}")
               sys.exit(1)
 
           wid = next(iter(audit_ids))
           for f in files:
               raw_url = str(f.get("raw_url") or "")
               if head_sha not in raw_url:
-                  subprocess.run(["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", f"REJECTED: file raw_url not pinned to verified SHA `{head_sha}`"], check=False)
+                  post_comment(repo, pr_num, f"REJECTED: file raw_url not pinned to verified SHA `{head_sha}`")
                   sys.exit(1)
               dest = Path(f["filename"])
               dest.parent.mkdir(parents=True, exist_ok=True)
@@ -175,7 +169,7 @@ jobs:
 
           if rebuttal_pairs:
               if len(rebuttal_pairs) != 1 or touched_parent:
-                  subprocess.run(["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", "REJECTED: invalid rebuttal file scope"], check=False)
+                  post_comment(repo, pr_num, "REJECTED: invalid rebuttal file scope")
                   sys.exit(1)
               _, rid = next(iter(rebuttal_pairs))
               proc = subprocess.run(
@@ -188,9 +182,9 @@ jobs:
                   text=True, capture_output=True,
               )
 
-          verdict = (proc.stdout + proc.stderr).strip()
+          verdict = verifier_summary(proc)
           if proc.returncode != 0:
-              subprocess.run(["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", f"```\n{verdict}\n```"], check=False)
+              post_comment(repo, pr_num, f"```\n{verdict}\n```")
               sys.exit(1)
 
           same_repo = str(((pr.get("head") or {}).get("repo") or {}).get("full_name") or "").lower() == repo.lower()
@@ -216,10 +210,7 @@ jobs:
               verdict,
               "```",
           ]
-          subprocess.run(
-              ["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", "\n".join([ln for ln in receipt_lines if ln != "" or True])],
-              check=False,
-          )
+          post_comment(repo, pr_num, "\n".join(receipt_lines))
 
           # Close any open [CLAIM] issue for this work ID
           if not rebuttal_pairs:
@@ -265,10 +256,7 @@ jobs:
               n_status = str(notify_result.get("status") or "")
               if n_status and n_status != "skipped_not_qualifying":
                   n_detail = str(notify_result.get("office_name") or notify_result.get("reason") or notify_result.get("error") or "")
-                  subprocess.run(
-                      ["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", f"Editorial notification status for `{wid}`: `{n_status}`" + (f" ({n_detail})" if n_detail else "")],
-                      check=False,
-                  )
+                  post_comment(repo, pr_num, f"Editorial notification status for `{wid}`: `{n_status}`" + (f" ({n_detail})" if n_detail else ""))
           _publish_site_rollups(
               f"Rebuild adaptive priority queue and Pages rollups for {wid}",
               ["CATALOG.md", "catalog/works.json", "catalog/notifications_log.json", "docs/"],

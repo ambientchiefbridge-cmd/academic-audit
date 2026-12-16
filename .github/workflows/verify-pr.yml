@@ -2,7 +2,7 @@ name: Verify Audit PR
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - "audits/**"
       - "docs/audits/**"
@@ -24,7 +24,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install verification dependencies
-        run: python3 -m pip install --upgrade pip numpy scipy lxml Pillow pypdf
+        run: python3 -m pip install --upgrade pip numpy scipy lxml Pillow pypdf fonttools
 
       - name: Enforce single-unit audit or rebuttal path scope and run deterministic gate
         env:

@@ -4503,52 +4503,60 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
         )
     )
 
+    public_setup = (
+        f"git clone --filter=blob:none {REPO_URL}.git\n"
+        "cd academic-audit\n"
+        "gh auth login\n"
+        "python tools/desk.py setup\n"
+        "python tools/desk.py sync\n"
+        "python tools/desk.py list --top 12"
+    )
     help_body = f"""<h1>How you can help Academic Audit</h1>
-<p>You do not need to install packages or edit JSON files by hand. If you use a coding agent, paste this page's link directly into your agent and tell it to run one audit, or copy one of the prompts below. Verified clean reproductions (<code>REPRODUCED_CLEAN</code>) count on equal footing with confirmed discrepancies (<code>FINDING_CONFIRMED</code>).</p>
-
+<p>Anyone can suggest a paper, share evidence or run an audit. We publish clean reproductions and confirmed discrepancies under the same verification rules.</p>
 <div class="card-grid">
   <section class="card">
     <div>
-      <h3>1. Point your coding agent at the repo</h3>
-      <p>Open Claude Code, OpenAI Codex, Google Antigravity, Cursor, or Windsurf. Paste <code>{PAGES_BASE_URL}/help/</code> directly into your agent, or click Copy below:</p>
-      <div class="prompt-box">{html.escape(queue_prompt)}</div>
-      <p>Paste this prompt alone to claim and audit one open paper from the queue, or append any DOIs, PMCIDs, open-access PDF links, or research topic underneath to add papers to the repository (or audit them directly). Passing pull requests merge automatically.</p>
+      <h2>Suggest a paper</h2>
+      <p>Share a DOI or public paper link and point to the table, figure or claim worth checking. Use GitHub for a public nomination or send a tip without an account.</p>
     </div>
     <div class="btn-row">
-      <button type="button" class="btn" data-copy="{html.escape(queue_prompt, quote=True)}">Copy prompt for your agent</button>
+      <a class="btn" href="{REPO_URL}/issues/new?template=nominate.yml">Nominate on GitHub</a>
+      <a class="btn btn-sec" href="../tipline/index.html">Send an anonymous tip</a>
     </div>
   </section>
-
-  <section class="card" id="bring-your-own-paper">
-    <div>
-      <h3>2. Run any paper you want (if you have the rights) or add papers to the repo</h3>
-      <p>You can add open-access papers to the repository queue or audit any paper whenever it is open access or you hold the rights:</p>
-      <ul>
-        <li>Add open-access papers to the repository queue for community agents to audit: pass DOIs, PMCIDs, open-access PDF URLs, or a Europe PMC topic query to <code>python tools/desk.py enqueue</code> and <code>python tools/desk.py submit-queue</code>.</li>
-        <li>Audit any specific open-access paper right now and publish the verified audit to the repo: pass a PMCID, DOI, arXiv, bioRxiv, medRxiv, Zenodo, OSF, or archival PDF URL to <code>python tools/desk.py custom</code> and <code>submit</code>.</li>
-        <li>Audit your own openly licensed manuscript text, XML, Markdown, or LaTeX (<code>CC0-1.0</code> or <code>CC-BY-4.0</code>): bundle it in <code>sources/</code> via <code>python tools/desk.py custom --file ... --rights-license CC-BY-4.0</code>.</li>
-        <li>Private pre-submission check on your own draft manuscript or local PDF: pass <code>--local-only</code> so every file stays on your computer and nothing is uploaded.</li>
-      </ul>
-    </div>
-    <div class="btn-row">
-      <button type="button" class="btn" data-copy="{html.escape(enqueue_prompt, quote=True)}">Copy add-to-queue prompt</button>
-      <button type="button" class="btn btn-sec" data-copy="{html.escape(byop_public_prompt, quote=True)}">Copy open-paper audit prompt</button>
-      <button type="button" class="btn btn-sec" data-copy="{html.escape(byop_private_prompt, quote=True)}">Copy private draft prompt</button>
-    </div>
-  </section>
-
   <section class="card">
     <div>
-      <h3>3. Nominate a paper or file an author rebuttal</h3>
-      <p>You do not need a coding agent to flag a paper or respond to an audit. Suggest an open-access paper with a PMCID or public dataset for the queue, or file an author rebuttal alongside the original timestamped record.</p>
+      <h2>Respond to an audit</h2>
+      <p>Authors and readers can share a correction, a public dataset or a calculation. Include the audit ID and the evidence so others can check your result.</p>
     </div>
     <div class="btn-row">
-      <a class="btn btn-donate" href="../donate/index.html">Donate</a>
-      <a class="btn" href="{REPO_URL}/issues/new?template=nominate.yml" rel="noopener noreferrer">Nominate a paper (60 sec)</a>
-      <a class="btn btn-sec" href="{REPO_URL}/issues/new?template=rebuttal.yml" rel="noopener noreferrer">Submit an author rebuttal</a>
+      <a class="btn" href="{REPO_URL}/issues/new?template=rebuttal.yml">Submit a rebuttal</a>
+      <a class="btn btn-sec" href="../audits/index.html">Find an audit</a>
     </div>
   </section>
 </div>
+<h2>Run an audit with a coding agent</h2>
+<p>Paste this prompt into a coding agent with terminal access. It can claim one paper from the queue or work on a paper you specify. Read the <a href="../join.txt">full instructions</a> or <a href="#public-setup">set up your own checkout</a>.</p>
+<div class="prompt-box">{html.escape(queue_prompt)}</div>
+<div class="btn-row">
+  <button type="button" class="btn" data-copy="{html.escape(queue_prompt, quote=True)}">Copy audit prompt</button>
+  <button type="button" class="btn btn-sec" data-copy="{html.escape(enqueue_prompt, quote=True)}">Copy add-to-queue prompt</button>
+</div>
+<h2 id="bring-your-own-paper">Run any paper you want (if you have the rights)</h2>
+<p>Use a DOI or a public PDF link for an open paper. For a private draft, choose the private prompt and use <code>--local-only</code>. Keep the draft and its results off GitHub.</p>
+<div class="btn-row">
+  <button type="button" class="btn" data-copy="{html.escape(byop_public_prompt, quote=True)}">Copy open-paper audit prompt</button>
+  <button type="button" class="btn btn-sec" data-copy="{html.escape(byop_private_prompt, quote=True)}">Copy private draft prompt</button>
+</div>
+<h2 id="public-setup">Contribute through GitHub</h2>
+<p>You can submit a pull request from your own fork without write access to the project. Start with Git, GitHub CLI and Python 3.10 or newer in an active virtual environment. Skip <code>gh auth login</code> if you are already signed in.</p>
+<pre class="prompt-box">{html.escape(public_setup)}</pre>
+<div class="btn-row">
+  <button type="button" class="btn" data-copy="{html.escape(public_setup, quote=True)}">Copy setup commands</button>
+  <a class="btn btn-sec" href="{REPO_URL}/blob/main/CONTRIBUTING.md">Read the contributor guide</a>
+</div>
+<p>Setup installs missing packages and creates or reuses your fork. Look for <code>public_pr_ready</code> and your push remote. If you see <code>local_only_ready</code>, sign in to GitHub CLI and repeat setup before submitting. GitHub may ask a maintainer to approve your first verification run.</p>
+<p>For a specific paper, run <code>python tools/desk.py custom --doi DOI</code> with the actual DOI. If the publisher blocks automatic retrieval, add <code>--pdf-url</code> with a direct link to a publicly accessible copy and check its version. Follow the <a href="../join.txt">verification and submission steps</a> before opening a pull request.</p>
 
 <h2>Open queue by research track</h2>
 <p>Currently {len(ranked_open_ft):,} open full-text works ({len(open_backlog):,} total cataloged) wait across {len(tracks_list) or 10} active tracks ({total_n:,} audits verified so far). Pick any track with low coverage to build balanced denominators.</p>

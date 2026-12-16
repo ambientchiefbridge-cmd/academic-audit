@@ -25,7 +25,28 @@ import time
 from typing import Any
 import urllib.parse
 
-from lxml import etree
+# setup must work in an empty virtual environment. Other commands and imports
+# never install packages or make requests to a package index.
+def _setup_dependencies() -> list[str]:
+    if sys.version_info < (3, 10):
+        raise SystemExit("Python 3.10 or newer is required.")
+    dependencies = {"numpy": "numpy", "scipy": "scipy", "lxml": "lxml",
+                    "PIL": "Pillow", "pypdf": "pypdf", "fontTools": "fonttools"}
+    missing = [pkg for mod, pkg in dependencies.items() if importlib.util.find_spec(mod) is None]
+    if missing:
+        result = subprocess.run([sys.executable, "-m", "pip", "install", *missing],
+                                stdout=sys.stderr, check=False)
+        if result.returncode:
+            raise SystemExit("Could not install dependencies. Create and activate a virtual environment with pip, then retry setup.")
+        importlib.invalidate_caches()
+    return missing
+
+
+_installed_at_startup = []
+if __name__ == "__main__" and sys.argv[1:2] == ["setup"] and set(sys.argv[2:]) <= {"--local-only"}:
+    _installed_at_startup = _setup_dependencies()
+
+from lxml import etree  # noqa: E402
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -851,13 +872,6 @@ def _sanitize_x_handle(raw: str) -> str:
     return f"@{cleaned}" if cleaned else ""
 
 
-def _remote_points_to_upstream(remote_name: str = "origin") -> bool:
-    res = _run(["git", "remote", "get-url", remote_name], check=False)
-    if res.returncode != 0:
-        return False
-    return UPSTREAM_REPO.lower() in res.stdout.strip().lower().rstrip("/")
-
-
 def _now_utc_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -902,24 +916,7 @@ def _open_remote_claims() -> set[str]:
 
 
 def cmd_setup(args: argparse.Namespace) -> int:
-    if sys.version_info < (3, 10):
-        print(json.dumps({"ok": False, "error": f"Python 3.10+ required, found {sys.version.split()[0]}"}))
-        return 1
-
-    required_mods = [
-        ("numpy", "numpy"),
-        ("scipy", "scipy"),
-        ("lxml", "lxml"),
-        ("PIL", "Pillow"),
-        ("pypdf", "pypdf"),
-    ]
-    missing_pkgs = [pkg for mod, pkg in required_mods if importlib.util.find_spec(mod) is None]
-    if missing_pkgs:
-        inst = _run([sys.executable, "-m", "pip", "install", *missing_pkgs], check=False, timeout=180)
-        if inst.returncode != 0:
-            print(json.dumps({"ok": False, "error": f"Failed installing dependencies: {missing_pkgs}", "stderr": inst.stderr.strip()[-500:]}, indent=2))
-            return 1
-
+    missing_pkgs = _installed_at_startup
     if getattr(args, "local_only", False):
         print(
             json.dumps(
@@ -953,14 +950,15 @@ def cmd_setup(args: argparse.Namespace) -> int:
         )
         return 0
 
-    owner = UPSTREAM_REPO.split("/")[0]
-    forked_remote = False
-    if login.lower() != owner.lower() and _remote_points_to_upstream("origin"):
-        fres = _gh(["repo", "fork", UPSTREAM_REPO, "--remote", "--remote-name", "origin"], check=False)
-        if fres.returncode == 0:
-            forked_remote = True
-
-    _run(["git", "fetch", UPSTREAM_GIT_URL, "main"], check=False)
+    fetch = _run(["git", "fetch", UPSTREAM_GIT_URL, "main"], check=False)
+    if fetch.returncode:
+        print(json.dumps({"ok": False, "error": "Cannot fetch upstream main. Check Git access and retry setup."}))
+        return 1
+    try:
+        push_remote, _ = _resolve_push_remote_and_head("main", login)
+    except RuntimeError as exc:
+        print(json.dumps({"ok": False, "error": str(exc)}))
+        return 1
     print(
         json.dumps(
             {
@@ -969,7 +967,8 @@ def cmd_setup(args: argparse.Namespace) -> int:
                 "gh_authenticated": True,
                 "github_user": login,
                 "upstream": UPSTREAM_REPO,
-                "forked_remote": forked_remote,
+                "forked_remote": login.lower() != UPSTREAM_REPO.split("/")[0].lower(),
+                "push_remote": push_remote,
                 "installed_missing": missing_pkgs,
             },
             indent=2,
@@ -2158,7 +2157,7 @@ def cmd_custom(args: argparse.Namespace) -> int:
     if doi and (not args.local_only or not any([pmcid, pdf_url, xml_url, file_arg])):
         resolved = resolve_doi_open_access(doi, tmp_cache)
         doi = resolved.get("doi") or doi
-        if not pmcid and resolved.get("pmcid"):
+        if not pmcid and not pdf_url and not xml_url and resolved.get("pmcid"):
             pmcid = resolved["pmcid"]
         if not pdf_url and resolved.get("oa_pdf_url"):
             pdf_url = resolved["oa_pdf_url"]
@@ -2188,9 +2187,12 @@ def cmd_custom(args: argparse.Namespace) -> int:
         h6 = hashlib.sha1(seed.encode("utf-8")).hexdigest()[:6]
         wid = f"byop-{slug}-{h6}"
 
+    bundle_dir = ROOT / "audits" / wid
+    if (bundle_dir / "manifest.json").is_file():
+        print(f"Already sealed as {wid}. Use a rebuttal to submit new evidence for a published audit.")
+        return 1
     cache_dir = STATE_DIR / "cache" / wid
     cache_dir.mkdir(parents=True, exist_ok=True)
-    bundle_dir = ROOT / "audits" / wid
     bundle_dir.mkdir(parents=True, exist_ok=True)
 
     sources: list[dict[str, Any]] = []
@@ -2229,7 +2231,15 @@ def cmd_custom(args: argparse.Namespace) -> int:
             json.dumps(jats_meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
         )
     elif pdf_url:
-        _, _, pdf_sha, used_url = fetch_oa_pdf(pdf_url, cache_dir=cache_dir, source_id=f"pdf_{wid}")
+        try:
+            # An earlier attempt at this DOI may have cached a different version.
+            _, _, pdf_sha, used_url = fetch_oa_pdf(
+                pdf_url, cache_dir=cache_dir, source_id=f"pdf_{wid}", force_refresh=True
+            )
+        except RuntimeError as exc:
+            print(f"Could not retrieve the paper. {exc}")
+            print("Retry with --pdf-url and a direct public PDF link. Keep the DOI and check the manuscript version.")
+            return 1
         sources.append(
             {
                 "id": f"pdf_{wid}",
@@ -3054,16 +3064,62 @@ def cmd_check(args: argparse.Namespace) -> int:
     return 1
 
 
+def _push_repo(remote: str) -> str:
+    # Check all push URLs, since a remote can fetch from one repo and push to several.
+    urls = _run(["git", "remote", "get-url", "--push", "--all", remote], check=False)
+    match = re.fullmatch(r"(?:https://github\.com/|(?:ssh://)?git@github\.com[:/])"
+                         r"([\w.-]+/[\w.-]+?)(?:\.git)?/?", urls.stdout.strip(), re.I)
+    return match[1].lower() if urls.returncode == 0 and match else ""
+
+
+def _writable_fork(name: str) -> bool:
+    info = _gh(["api", f"repos/{name}"])
+    if info.returncode:
+        return False
+    data = json.loads(info.stdout)
+    return (str(data.get("full_name", "")).lower() == name.lower()
+            and bool((data.get("permissions") or {}).get("push"))
+            and any(str((data.get(key) or {}).get("full_name", "")).lower() == UPSTREAM_REPO.lower()
+                    for key in ("parent", "source")))
+
+
 def _resolve_push_remote_and_head(branch: str, login: str) -> tuple[str, str]:
-    owner = UPSTREAM_REPO.split("/")[0]
-    if login and login.lower() != owner.lower():
-        if _remote_points_to_upstream("origin"):
-            has_fork = _run(["git", "remote", "get-url", "fork"], check=False).returncode == 0
-            if not has_fork:
-                _gh(["repo", "fork", UPSTREAM_REPO, "--remote", "--remote-name", "fork"], check=True)
-            return "fork", f"{login}:{branch}"
-        return "origin", f"{login}:{branch}"
-    return "origin", branch
+    if not login:
+        raise RuntimeError("Sign in with gh auth login and rerun python tools/desk.py setup before submitting.")
+    owner, project = UPSTREAM_REPO.split("/")
+    remotes = _run(["git", "remote"]).stdout.splitlines()
+    is_owner = login.lower() == owner.lower()
+    for remote in remotes:
+        target = _push_repo(remote)
+        if is_owner and target == UPSTREAM_REPO.lower():
+            return remote, branch
+        if not is_owner and target.startswith(login.lower() + "/") and _writable_fork(target):
+            return remote, f"{login}:{branch}"
+    if is_owner:
+        raise RuntimeError(f"Configure a Git remote for {UPSTREAM_REPO} and rerun setup.")
+
+    # An explicit repository argument to gh does not guarantee a local remote.
+    # Keep origin and all pre-existing remotes intact.
+    name = f"{login}/{project}"
+    if not _writable_fork(name):
+        result = _gh(["repo", "fork", UPSTREAM_REPO, "--clone=false"])
+        if result.returncode:
+            raise RuntimeError(f"Could not fork {UPSTREAM_REPO}. Check gh auth status or clone your fork and rerun setup.")
+        for delay in (0, 1, 2, 4, 8):
+            time.sleep(delay)
+            if _writable_fork(name):
+                break
+        else:
+            raise RuntimeError(f"Could not verify write access to a fork at {name}. Clone your fork and rerun setup.")
+    remote = "fork" if "fork" not in remotes else "academic-audit-fork"
+    if remote in remotes:
+        raise RuntimeError(f"Add a Git remote for {name} and rerun setup. Existing remotes were left intact.")
+    protocol = _gh(["config", "get", "git_protocol", "--host", "github.com"]).stdout.strip()
+    prefix = "git@github.com:" if protocol == "ssh" else "https://github.com/"
+    added = _run(["git", "remote", "add", remote, f"{prefix}{name}.git"], check=False)
+    if added.returncode or _push_repo(remote) != name.lower():
+        raise RuntimeError(f"Could not configure a Git remote for {name}. Check git remote -v and rerun setup.")
+    return remote, f"{login}:{branch}"
 
 
 def cmd_submit(args: argparse.Namespace) -> int:
@@ -3115,6 +3171,11 @@ def cmd_submit(args: argparse.Namespace) -> int:
     login = _gh_login()
     owner = UPSTREAM_REPO.split("/")[0]
     is_owner = bool(login) and login.lower() == owner.lower()
+    try:
+        push_remote, head_arg = _resolve_push_remote_and_head(branch, login)
+    except RuntimeError as exc:
+        print(str(exc))
+        return 1
 
     tmp_stage = Path(tempfile.mkdtemp(prefix="aca-submit-"))
     try:
@@ -3162,7 +3223,6 @@ def cmd_submit(args: argparse.Namespace) -> int:
         print(f"Nothing staged for {wid}")
         return 1
     _run(["git", "commit", "-m", msg])
-    push_remote, head_arg = _resolve_push_remote_and_head(branch, login)
     _run(["git", "push", "-u", push_remote, branch, "--force-with-lease"])
 
     pr_res = _gh([
@@ -3212,16 +3272,16 @@ def cmd_submit(args: argparse.Namespace) -> int:
                                 break
             time.sleep(8)
 
-    _run(["git", "checkout", "main"], check=False)
+    _run(["git", "checkout", "main"])
     fetch_after = _run(["git", "fetch", UPSTREAM_GIT_URL, "main"], check=False)
     if fetch_after.returncode == 0 and not _run(["git", "status", "--porcelain"], check=False).stdout.strip():
-        _run(["git", "reset", "--hard", "FETCH_HEAD"], check=False)
+        _run(["git", "merge", "--ff-only", "FETCH_HEAD"], check=False)
 
     if merged:
         time.sleep(6)
         fetch_final = _run(["git", "fetch", UPSTREAM_GIT_URL, "main"], check=False)
         if fetch_final.returncode == 0 and not _run(["git", "status", "--porcelain"], check=False).stdout.strip():
-            _run(["git", "reset", "--hard", "FETCH_HEAD"], check=False)
+            _run(["git", "merge", "--ff-only", "FETCH_HEAD"], check=False)
         if not args.rebuttal:
             _close_claim_issues(wid, f"Published and merged in {pr_url}.")
 
@@ -3556,6 +3616,11 @@ def cmd_submit_queue(args: argparse.Namespace) -> int:
     login = _gh_login()
     owner = UPSTREAM_REPO.split("/")[0]
     is_owner = bool(login) and login.lower() == owner.lower()
+    try:
+        push_remote, head_arg = _resolve_push_remote_and_head(branch, login)
+    except RuntimeError as exc:
+        print(str(exc))
+        return 1
 
     _run(["git", "checkout", "-B", branch, base_ref])
     works_path.write_text(serialize_works_json(merged_data), encoding="utf-8", newline="\n")
@@ -3567,7 +3632,6 @@ def cmd_submit_queue(args: argparse.Namespace) -> int:
 
     msg = f"Add {len(added)} open-access paper(s) to queue"
     _run(["git", "commit", "-m", msg])
-    push_remote, head_arg = _resolve_push_remote_and_head(branch, login)
     _run(["git", "push", "-u", push_remote, branch, "--force-with-lease"])
 
     pr_title = f"[QUEUE] Add {len(added)} open-access paper(s) to queue"
@@ -3627,10 +3691,10 @@ def cmd_submit_queue(args: argparse.Namespace) -> int:
                                 break
             time.sleep(8)
 
-    _run(["git", "checkout", "main"], check=False)
+    _run(["git", "checkout", "main"])
     fetch_after = _run(["git", "fetch", UPSTREAM_GIT_URL, "main"], check=False)
     if fetch_after.returncode == 0 and not _run(["git", "status", "--porcelain"], check=False).stdout.strip():
-        _run(["git", "reset", "--hard", "FETCH_HEAD"], check=False)
+        _run(["git", "merge", "--ff-only", "FETCH_HEAD"], check=False)
 
     print(json.dumps({"added_ids": [w["id"] for w in added], "pr_url": pr_url, "merged": merged}, indent=2))
     return 0
