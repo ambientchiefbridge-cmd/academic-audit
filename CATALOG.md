@@ -1,11 +1,12 @@
 # Academic audit catalog
 
-Verified audits: 1949 (451 confirmed findings, 1498 clean controls) | Open cohort works in queue: 64144
+Verified audits: 1950 (452 confirmed findings, 1498 clean controls) | Open cohort works in queue: 64143
 
 ## Published machine-verified audits
 
 | Work ID | Track | Verdict | Codes | Journal | Title | Plain-English Summary | Page |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `psyc-pmc6102237` | `psych-behavior` | `FINDING_CONFIRMED` | `MINOR_NHST_DRIFT, REPRODUCED_CLEAN` | Scientific reports | Cognitive effects of transcranial direct current stimulation combined with working memory training i | The study reports stronger evidence than the printed statistic supports for an interaction between treatment and a blood marker. The recalculated probability is about 0.034, compared with 0.005 in the paper. It remains below 0.05. The overall treatment test checks out. | [Audit](https://academicaudit.site/audits/psyc-pmc6102237/) |
 | `psyc-pmc5116348` | `psych-behavior` | `FINDING_CONFIRMED` | `DECISION_P_MISMATCH, REPRODUCED_CLEAN` | Pain research and treatment | A Small Randomized Controlled Pilot Trial Comparing Mobile and Traditional Pain Coping Skills Traini | The paper lists 0.20 for the change in pain severity, but its test statistic gives about 0.020. The corrected number agrees with the authors’ description of improvement over time. This comparison combines both groups and cannot show that the two treatments work equally well. | [Audit](https://academicaudit.site/audits/psyc-pmc5116348/) |
 | `educ-pmc6236068` | `education-policy` | `FINDING_CONFIRMED` | `MINOR_NHST_DRIFT, REPRODUCED_CLEAN` | Frontiers in psychology | Satisfaction With the Self-Assessment of University Students Through <i>e-Coping With Academic Stres | The paper reports a slightly too small upper limit for the probability attached to academic cycle. The test still gives no clear evidence of a difference. Seven comparisons of satisfaction across student profiles agree with the table’s significance key. | [Audit](https://academicaudit.site/audits/educ-pmc6236068/) |
 | `educ-pmc11618385` | `education-policy` | `FINDING_CONFIRMED` | `MINOR_NHST_DRIFT, REPRODUCED_CLEAN` | NPJ science of learning | Transcranial direct current stimulation targeting the bilateral IFG alters cognitive processes durin | Several printed probabilities do not match the test statistics in the study of stimulation and creative problem solving. Six are in the accuracy column of Table 3 and three are in the text. None changes the usual significance decision. The account of which slope changes beyond the breakpoint also conflicts with Table 4. | [Audit](https://academicaudit.site/audits/educ-pmc11618385/) |
