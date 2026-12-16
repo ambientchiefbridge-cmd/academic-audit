@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import html
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -13,6 +14,33 @@ ROOT=Path(__file__).resolve().parents[1]
 def require(ok, message):
     if not ok:
         raise ValueError(message)
+
+
+def verify_layout(docs, work_ids):
+    """Ensure that every published page has its navigation, assets and local targets."""
+    import site_layout as layout
+    pages = {"index.html", "help/index.html"}
+    pages.update(f"{slug}/index.html" for slug, _, _ in layout.PRIMARY + layout.DIRECTORIES + layout.PROJECT)
+    pages.update(f"audits/{wid}/index.html" for wid in work_ids)
+    require(pages == {p.relative_to(docs).as_posix() for p in docs.rglob("*.html")},
+            "Missing or unexpected page in the published site")
+    for asset in layout.ASSETS:
+        source = Path(layout.__file__).parent / "site_assets" / asset
+        require(source.read_bytes() == (docs / "assets" / asset).read_bytes(), f"Stale public asset {asset}")
+    for path in pages:
+        page = (docs / path).read_text(encoding="utf-8")
+        depth = path.count("/")
+        prefix = "../" * depth
+        css = "report.css" if depth == 2 else "directory.css"
+        for marker in ('class="site-header"', 'class="site-footer"', 'id="main"', 'id="top"',
+                       f'href="{prefix}assets/{css}"', f'href="{prefix}assets/academic.css"',
+                       f'src="{prefix}assets/navigation.js"'):
+            require(page.count(marker) == 1, f"{path} missing or duplicate {marker}")
+        if depth == 2:
+            require('class="report-nav"' in page, f"{path} missing section links")
+        for nav in re.findall(r'<(?:nav|aside) class="(?:report-nav|jump-links)".*?</(?:aside|nav)>', page, re.S):
+            for target in re.findall(r'href="#([\w-]+)"', nav):
+                require(page.count(f'id="{target}"') == 1, f"{path} broken section link #{target}")
 
 
 def verify(root=ROOT):
@@ -33,6 +61,7 @@ def verify(root=ROOT):
     followups=verify_conclusions(root)
     api=load("api_checks_index.json")
     current=api["audits_by_id"]
+    verify_layout(docs, current)
     check={r["id"]:r for r in load("check_index.json")}
     changes=load("api_changes.json")
     graph={r["work_id"]:r for r in load("network_graph.json")["nodes"] if r.get("status") in ("clean","finding","review","inconclusive")}

@@ -530,6 +530,17 @@ class TestSiteAndActorRollups(unittest.TestCase):
             # Zero stale "8 active tracks" / "eight active research tracks" and zero undefined CSS classes
             for html_path in (tmp / "docs").rglob("*.html"):
                 raw = html_path.read_text(encoding="utf-8")
+                self.assertEqual(raw.count('class="site-header"'), 1, html_path)
+                self.assertEqual(raw.count('class="site-footer"'), 1, html_path)
+                self.assertEqual(raw.count('id="main"'), 1, html_path)
+                self.assertIn('href="#main" class="skip"', raw)
+                self.assertIn('aria-label="Main"', raw)
+                script = re.search(r'<script defer src="([^"]*assets/navigation.js)"', raw)
+                self.assertIsNotNone(script, html_path)
+                self.assertTrue((html_path.parent / script.group(1)).is_file())
+                header = raw.split('<header class="site-header"', 1)[1].split("</header>", 1)[0]
+                for href in re.findall(r'href="([^"]+index.html)"', header):
+                    self.assertTrue((html_path.parent / href).is_file(), (html_path, href))
                 self.assertNotIn("8 active tracks", raw, f"Stale '8 active tracks' in {html_path}")
                 self.assertNotIn("eight active research tracks", raw, f"Stale 'eight active research tracks' in {html_path}")
                 styles = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", raw, re.S))

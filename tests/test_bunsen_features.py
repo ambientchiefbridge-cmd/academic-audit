@@ -165,6 +165,13 @@ class TestBunsenFeatures(unittest.TestCase):
 
             # Check zero undefined CSS classes inside rendered audit page
             styles = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", html_txt, re.S))
+            for href in re.findall(r'<link rel="stylesheet" href="([^"]+)"', html_txt):
+                styles += "\n" + (out.parent / href).read_text(encoding="utf-8")
+            self.assertIn('src="../../assets/navigation.js"', html_txt)
+            self.assertTrue((tmp / "docs/assets/navigation.js").is_file())
+            self.assertIn('aria-label="Paper sections"', html_txt)
+            for target in re.findall(r'href="#([\w-]+)"', html_txt):
+                self.assertIn(f'id="{target}"', html_txt)
             defined = set(re.findall(r"\.([a-zA-Z_][a-zA-Z0-9_-]*)", styles))
             no_script = re.sub(r"<script\b[^>]*>.*?</script>", "", html_txt, flags=re.S | re.I)
             no_svg = re.sub(r"<svg\b[^>]*>.*?</svg>", "", no_script, flags=re.S | re.I)

@@ -220,6 +220,7 @@ from render_social_cards import render_audit_social_card, render_site_social_car
 from render_wordclouds import render_site_wordclouds  # noqa: E402
 from scope_metadata import infer_examination_scope  # noqa: E402
 from syndicate_checks import build_evidence_guide_records  # noqa: E402
+import site_layout as layout  # noqa: E402
 from headline_impact import (  # noqa: E402
     HEADLINE_IMPACT_LABELS,
     SEVERITY_TIER_LABELS,
@@ -774,7 +775,8 @@ def _base_html(
     canonical_path: str = "",
 ) -> str:
     prefix = "../" * depth
-    clean_cpath = canonical_path.lstrip("/")
+    slug = layout.route(active_nav)
+    clean_cpath = canonical_path.lstrip("/") or (f"{slug}/" if depth else "")
     page_url = f"{PAGES_BASE_URL}/{clean_cpath}" if clean_cpath else f"{PAGES_BASE_URL}/"
     if "twitter:card" not in extra_head:
         default_social = _social_meta_html(
@@ -790,32 +792,6 @@ def _base_html(
         f'<link rel="alternate" type="application/atom+xml" title="Academic Audit Feed" href="{PAGES_BASE_URL}/feed.xml">'
     )
     extra_head = f"{extra_head}\n{discovery_links}".strip()
-    nav_links = [
-        ("index.html", "Overview"),
-        ("about/index.html", "About"),
-        ("network/index.html", "Audit Map"),
-        ("audits/index.html", "Completed Audits"),
-        ("queue/index.html", "Priority Queue"),
-        ("check/index.html", "Check References"),
-        ("journals/index.html", "Journals"),
-        ("subfields/index.html", "Subfields"),
-        ("institutions/index.html", "Institutions"),
-        ("methods/index.html", "Taxonomy"),
-        ("authors/index.html", "Authors (ORCID)"),
-        ("editors/index.html", "Editors (JATS)"),
-        ("roster/index.html", "Law Review Roster"),
-        ("contributors/index.html", "Contributors"),
-    ]
-    nav_parts = []
-    for href, name in nav_links:
-        cls = ' class="active"' if name == active_nav else ""
-        nav_parts.append(f'<a href="{prefix}{href}"{cls}>{name}</a>')
-    nav_parts.append(f'<a href="{REPO_URL}" rel="noopener noreferrer">GitHub</a>')
-    primary_nav = "".join(nav_parts[:6])
-    extra_nav = "".join(nav_parts[6:])
-    help_cls = ' class="nav-btn nav-btn-primary active"' if active_nav == "How you can help" else ' class="nav-btn nav-btn-primary"'
-    tipline_cls = ' class="nav-btn nav-btn-donate active"' if active_nav == "Anonymous Tipline" else ' class="nav-btn nav-btn-donate"'
-    donate_cls = ' class="nav-btn nav-btn-donate active"' if active_nav == "Donate" else ' class="nav-btn nav-btn-donate"'
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -823,358 +799,16 @@ def _base_html(
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)} | Academic Audit</title>
 {extra_head}
-<style>
-:root {{
-  --paper: #faf8f3;
-  --paper-tint: #f2efe6;
-  --ink: #141413;
-  --muted: #57564f;
-  --rule: #d5d0c3;
-  --link: #173b6c;
-  --crimson: #961b14;
-  --forest: #165b33;
-  --amber: #b45309;
-  --serif: Georgia, 'Iowan Old Style', 'Charter', 'Palatino Linotype', 'Book Antiqua', serif;
-  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
-}}
-* {{ box-sizing: border-box; }}
-body {{ font: 15.5px/1.52 var(--serif); color: var(--ink); margin: 0; background: var(--paper); }}
-a {{ color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2px; }}
-a:hover {{ color: var(--ink); }}
-header.site-header {{ background: var(--paper); border-bottom: 2px solid var(--ink); }}
-.header-inner {{ max-width: 1380px; margin: 0 auto; padding: 15px clamp(16px, 2.5vw, 34px) 12px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }}
-.brand-block {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; }}
-.brand {{ color: var(--ink); text-decoration: none; font: 700 23px/1.1 var(--serif); letter-spacing: -0.015em; }}
-.header-actions {{ display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }}
-a.nav-btn {{ display: inline-block; padding: 6px 11px; text-decoration: none; font: 12px/1.2 var(--mono); border: 1px solid var(--ink); }}
-a.nav-btn-primary {{ background: var(--ink); color: var(--paper); }}
-a.nav-btn-primary:hover {{ background: var(--link); border-color: var(--link); color: var(--paper); }}
-a.nav-btn-donate {{ background: var(--paper); color: var(--ink); border-color: var(--rule); }}
-a.nav-btn-donate:hover {{ border-color: var(--ink); }}
-nav.top {{ background: var(--paper); border-bottom: 1px solid var(--rule); }}
-.nav-inner {{ max-width: 1380px; margin: 0 auto; padding: 8px clamp(16px, 2.5vw, 34px); display: flex; flex-wrap: wrap; gap: 18px; font: 12.5px/1.3 var(--mono); }}
-nav.top a {{ color: var(--muted); text-decoration: none; }}
-nav.top a:hover {{ color: var(--ink); text-decoration: underline; }}
-nav.top a.active {{ color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }}
-main {{ max-width: 1380px; margin: 0 auto; padding: 20px clamp(16px, 2.5vw, 34px) 38px; }}
-h1 {{ font: 700 clamp(25px, 2.45vw, 34px)/1.14 var(--serif); letter-spacing: -0.015em; margin: 0 0 12px; color: var(--ink); }}
-h2 {{ font: 700 19px/1.22 var(--serif); margin: 22px 0 10px; border-bottom: 1px solid var(--ink); padding-bottom: 5px; color: var(--ink); }}
-h3 {{ font: 700 16px/1.28 var(--serif); margin: 0 0 8px; color: var(--ink); }}
-.lead-grid {{ display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 36px; padding: 6px 0 22px; border-bottom: 2px solid var(--ink); align-items: start; }}
-.lead-copy {{ font: 15.5px/1.55 var(--serif); color: var(--ink); margin: 0 0 16px; max-width: 60ch; }}
-table.ledger-summary {{ width: 100%; border-collapse: collapse; margin: 0; background: transparent; font-variant-numeric: tabular-nums; }}
-table.ledger-summary td {{ border: 0; border-top: 1px solid var(--rule); padding: 6px 0; font-size: 14px; vertical-align: baseline; }}
-table.ledger-summary tr:last-child td {{ border-bottom: 1px solid var(--rule); }}
-table.ledger-summary td.sum-val {{ font: 400 14px/1.3 var(--mono); text-align: right; white-space: nowrap; padding-left: 16px; }}
-.sum-val.is-finding {{ color: var(--crimson); }}
-.sum-val.is-clean {{ color: var(--forest); }}
-.summary-note {{ font-size: 13px; line-height: 1.45; color: var(--muted); margin: 9px 0 0; }}
-.wordcloud-band {{ margin: 22px 0 18px; }}
-.wc-grid {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }}
-.wc-card {{ background: #ffffff; border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px 14px; display: flex; flex-direction: column; }}
-.wc-head {{ display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--rule); padding-bottom: 7px; margin-bottom: 6px; }}
-.wc-head h2 {{ margin: 0; border: 0; padding: 0; font-size: 18px; line-height: 1.25; }}
-.wc-head a {{ font: 600 13px/1.2 var(--mono); white-space: nowrap; text-decoration: none; }}
-.wc-head a:hover {{ text-decoration: underline; }}
-.wc-meta {{ font: 12px/1.4 var(--mono); color: var(--muted); margin: 0 0 10px; }}
-.wc-img {{ width: 100%; height: auto; display: block; border: 1px solid #e5e2d8; border-radius: 6px; background: #ffffff; aspect-ratio: 1600 / 840; }}
-.wc-top {{ margin-top: 10px; font-size: 13.5px; }}
-.wc-top summary {{ font: 600 13px/1.3 var(--mono); color: var(--link); cursor: pointer; }}
-.wc-top table.ledger-summary {{ margin-top: 8px; }}
-.wc-top td {{ font-size: 13px; padding: 5px 0; }}
-.prompt-sheet {{ background: var(--paper-tint); border: 1px solid var(--rule); padding: 18px 20px; }}
-.sheet-title {{ font: 700 16px/1.25 var(--serif); margin: 0 0 8px; color: var(--ink); }}
-.sheet-copy {{ font-size: 13.5px; line-height: 1.45; color: var(--muted); margin: 0 0 10px; }}
-.prompt-text {{ font: 12px/1.5 var(--mono); background: var(--paper); border: 1px solid var(--rule); padding: 10px 12px; color: var(--ink); white-space: pre-wrap; word-break: break-word; margin: 0 0 12px; }}
-.sheet-actions {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }}
-.sheet-foot {{ margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font: 12px/1.3 var(--mono); color: var(--muted); }}
-.dual-ledger {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; margin: 0 0 28px; align-items: stretch; }}
-.col-left {{ padding: 20px 26px 8px 0; border-right: 1px solid var(--rule); min-width: 0; }}
-.col-right {{ padding: 20px 0 8px 26px; min-width: 0; }}
-.col-head {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); }}
-.col-head h2 {{ font: 700 19px/1.2 var(--serif); margin: 0; border: 0; padding: 0; }}
-.col-links {{ font: 12px/1.2 var(--mono); color: var(--muted); }}
-.col-links a {{ color: var(--link); text-decoration: none; }}
-.col-links a:hover {{ text-decoration: underline; }}
-.col-note {{ font-size: 13.5px; line-height: 1.45; color: var(--muted); margin: 8px 0 10px; }}
-.index-filters {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 7px 0 9px; border-bottom: 1px solid var(--rule); }}
-.index-filters select, .index-filters input {{ font: 12px/1.3 var(--mono); padding: 4px 6px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }}
-.index-filters input[type="search"] {{ flex: 1 1 130px; min-width: 110px; }}
-.index-count {{ font: 12px/1.2 var(--mono); color: var(--muted); margin-left: auto; }}
-table.docket {{ width: 100%; border-collapse: collapse; margin: 0; background: transparent; font-variant-numeric: tabular-nums; }}
-table.docket th {{ border: 0; border-bottom: 1px solid var(--rule); padding: 7px 8px 7px 0; font: 700 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: transparent; text-align: left; }}
-table.docket th.num-col {{ text-align: right; padding-right: 12px; }}
-table.docket td {{ border: 0; border-bottom: 1px solid var(--rule); padding: 10px 8px 10px 0; vertical-align: top; }}
-table.docket tbody tr:hover {{ background: var(--paper-tint); }}
-.status-mark {{ display: block; font: 400 11px/1.2 var(--mono); letter-spacing: 0.04em; margin-bottom: 3px; }}
-.status-finding {{ color: var(--crimson); }}
-.status-clean {{ color: var(--forest); }}
-.impact-mark {{ display: block; font: 400 10.5px/1.25 var(--mono); margin: -1px 0 4px; }}
-.impact-mark.is-affects {{ color: var(--crimson); }}
-.impact-mark.is-contained {{ color: var(--muted); }}
-.impact-mark.is-unclear {{ color: #8a5200; }}
-.tier-mark {{ display: inline-block; font: 700 10px/1.2 var(--mono); letter-spacing: 0.03em; padding: 1px 5px; border: 1px solid currentColor; margin: 0 0 4px; text-transform: uppercase; }}
-.tier-mark.is-tier1 {{ color: var(--crimson); background: #fdf3f2; }}
-.tier-mark.is-tier2 {{ color: #8a5200; background: #fff8eb; }}
-.tier-mark.is-tier3 {{ color: var(--muted); background: var(--paper-tint); }}
-.prior-mark {{ display: inline-block; font: 700 10px/1.2 var(--mono); letter-spacing: 0.03em; padding: 1px 5px; border: 1px solid currentColor; margin: 0 0 4px; text-transform: uppercase; }}
-.prior-mark.is-retracted-prior {{ color: var(--crimson); background: #fdf3f2; }}
-.prior-mark.is-eoc-prior {{ color: #8a5200; background: #fff8eb; }}
-.prior-mark.is-prior-scrutiny {{ color: var(--ink); background: var(--paper-tint); }}
-.mono-id {{ font: 12px/1.3 var(--mono); color: var(--link); text-decoration: none; word-break: break-word; }}
-.mono-id:hover {{ text-decoration: underline; }}
-.entry-track {{ font: 11px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }}
-.entry-title {{ color: var(--ink); text-decoration: none; font: 400 15.5px/1.35 var(--serif); display: block; }}
-a.entry-title:hover {{ color: var(--link); text-decoration: underline; }}
-.entry-venue {{ font-size: 13.5px; line-height: 1.38; color: var(--muted); margin-top: 2px; }}
-.entry-authors {{ font-size: 12.8px; line-height: 1.38; color: var(--muted); margin-top: 2px; }}
-.entity-filter-bar {{ margin: 8px 0 10px; padding: 7px 10px; border: 1px solid var(--rule); border-left: 3px solid var(--link); background: var(--paper-tint); font: 12px/1.4 var(--mono); color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }}
-.entity-filter-bar[hidden] {{ display: none; }}
-.entity-filter-actions {{ display: flex; flex-wrap: wrap; gap: 6px; }}
-.entity-filter-btn {{ font: 11px/1.25 var(--mono); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); padding: 2px 7px; cursor: pointer; }}
-.entity-filter-btn:hover {{ border-color: var(--ink); color: var(--link); }}
-.entry-summary {{ font: 400 13.8px/1.48 var(--serif); color: var(--ink); margin-top: 5px; }}
-.entry-summary p {{ margin: 0 0 4px; }}
-.entry-summary p:last-child {{ margin-bottom: 0; }}
-.entry-finding {{ font: 11.5px/1.35 var(--mono); color: var(--muted); margin-top: 5px; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }}
-.finding-chip {{ font: 11px/1.25 var(--mono); color: var(--ink); background: var(--paper-tint); border: 1px solid var(--rule); padding: 2px 6px; cursor: pointer; text-align: left; }}
-.finding-chip:hover {{ border-color: var(--ink); background: var(--paper); }}
-.finding-chip.is-active {{ border-color: var(--crimson); color: var(--crimson); background: var(--paper); }}
-.entry-meta {{ font: 11.5px/1.35 var(--mono); color: var(--muted); margin-top: 3px; word-break: break-word; }}
-.entry-assoc {{ font-size: 13px; line-height: 1.4; color: var(--crimson); margin-top: 4px; }}
-.entry-assoc a {{ color: var(--link); font-family: var(--mono); font-size: 12px; }}
-.checkout-banner {{ margin: 8px 0 10px; padding: 8px 11px; border: 1px solid var(--rule); background: var(--paper-tint); font: 12px/1.45 var(--mono); color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }}
-.checkout-banner.has-active {{ border-left: 3px solid var(--amber); }}
-.checkout-banner-list {{ display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }}
-.checkout-banner a {{ color: var(--link); text-decoration: none; }}
-.checkout-banner a:hover {{ text-decoration: underline; }}
-.co-refresh {{ font: 11.5px/1.2 var(--mono); padding: 3px 7px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; }}
-.co-refresh:hover {{ border-color: var(--ink); }}
-.co-bar {{ display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 6px; font: 11.5px/1.25 var(--mono); }}
-.co-pill {{ display: inline-block; padding: 2px 6px; border: 1px solid var(--rule); font: 11px/1.2 var(--mono); }}
-.co-pill.is-open {{ color: var(--forest); border-color: #b7d7c3; background: #f3faf5; }}
-.co-pill.is-locked {{ color: var(--amber); border-color: #e4c08d; background: #fff9ee; font-weight: 700; }}
-.co-pill.is-pr {{ color: var(--link); border-color: #b8cae0; background: #f2f6fb; font-weight: 700; }}
-.co-act {{ font: 11.5px/1.2 var(--mono); padding: 2px 7px; border: 1px solid var(--rule); background: var(--paper); color: var(--link); text-decoration: none; cursor: pointer; }}
-.co-act:hover {{ border-color: var(--ink); color: var(--ink); }}
-tr.is-checked-out td {{ opacity: 0.72; background: #faf5ea; }}
-.score-col {{ text-align: right; padding-right: 12px !important; white-space: nowrap; }}
-.score-val {{ font: 400 15.5px/1.15 var(--mono); color: var(--ink); }}
-.score-rank {{ font: 11px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }}
-.score-parts {{ font: 11px/1.3 var(--mono); color: var(--muted); margin-top: 2px; }}
-.col-foot {{ margin-top: 12px; font: 12px/1.45 var(--mono); color: var(--muted); }}
-.hero {{ border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 18px 0; margin: 0 0 18px; }}
-.kpi-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin: 14px 0 18px; }}
-.kpi {{ border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 10px 0; }}
-.kpi .val {{ font: 400 22px/1.2 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }}
-.kpi .lbl {{ font-size: 13px; color: var(--muted); margin-top: 4px; }}
-.card-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 16px 0 22px; }}
-.card {{ border: 1px solid var(--rule); background: var(--paper-tint); padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; }}
-.prompt-box {{ font: 12px/1.48 var(--mono); background: var(--paper); border: 1px solid var(--rule); padding: 10px 12px; white-space: pre-wrap; word-break: break-word; margin: 10px 0; color: var(--ink); }}
-.btn-row {{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }}
-button.btn, a.btn {{ display: inline-block; font: 12.5px/1.2 var(--mono); padding: 8px 12px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); text-decoration: none; cursor: pointer; }}
-button.btn:hover, a.btn:hover {{ background: var(--link); border-color: var(--link); color: var(--paper); }}
-button.btn-sec, a.btn-sec {{ background: var(--paper); color: var(--ink); border-color: var(--ink); }}
-button.btn-sec:hover, a.btn-sec:hover {{ background: var(--ink); color: var(--paper); }}
-a.btn-donate {{ background: var(--forest); border-color: var(--forest); color: var(--paper); }}
-.center-cta-wrap {{ text-align: center; margin: 22px auto 20px; padding: 6px 0; }}
-a.cta-mega {{ display: inline-block; background: var(--ink); color: var(--paper); font: 400 15px/1.3 var(--serif); padding: 11px 18px; border: 1px solid var(--ink); text-decoration: none; }}
-a.cta-mega:hover, a.cta-mega:focus {{ background: var(--link); border-color: var(--link); color: var(--paper); }}
-.cta-sub {{ display: block; font-size: 13px; color: var(--muted); margin-top: 8px; }}
-.kofi-wrap {{ display: inline-flex; align-items: center; vertical-align: middle; }}
-table {{ border-collapse: collapse; width: 100%; font-size: 14px; margin: 10px 0 18px; background: transparent; font-variant-numeric: tabular-nums; }}
-th, td {{ border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); border-left: 0; border-right: 0; padding: 8px 10px 8px 0; text-align: left; vertical-align: top; }}
-th {{ font: 700 11.5px/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); border-bottom: 1px solid var(--ink); }}
-code {{ font: 12.5px var(--mono); background: transparent; padding: 0; }}
-.note {{ background: var(--paper-tint); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 11px 14px; font-size: 14px; margin: 12px 0; }}
-.universal-lookup {{ margin: 0 0 18px; padding: 12px 16px; background: var(--paper-tint); border: 1px solid var(--rule); }}
-.lookup-bar {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }}
-.lookup-bar input[type="search"] {{ flex: 1 1 320px; min-width: 220px; padding: 9px 11px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 13.5px/1.3 var(--mono); }}
-.lookup-hint {{ margin: 6px 0 0; font: 12px/1.4 var(--mono); color: var(--muted); }}
-.lookup-result {{ margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); }}
-.lookup-card {{ background: var(--paper); border: 1px solid var(--rule); padding: 14px 16px; }}
-.lookup-card-head {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }}
-.lookup-badge {{ display: inline-block; font: 700 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 7px; border: 1px solid currentColor; }}
-.lookup-badge.is-finding {{ color: var(--crimson); background: #fdf3f2; }}
-.lookup-badge.is-clean {{ color: var(--forest); background: #f0f8f3; }}
-.lookup-badge.is-queued {{ color: var(--amber); background: #fffbeb; }}
-.lookup-badge.is-ext {{ color: var(--link); background: #f0f5fb; }}
-.lookup-title {{ font: 700 16px/1.3 var(--serif); margin: 4px 0; color: var(--ink); }}
-.lookup-meta {{ font: 12px/1.45 var(--mono); color: var(--muted); margin: 0 0 8px; word-break: break-word; }}
-.lookup-summary {{ font: 14px/1.5 var(--serif); margin: 0 0 8px; color: var(--ink); }}
-.lookup-scope {{ display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; font: 11px/1.3 var(--mono); }}
-.lookup-chip {{ padding: 1px 6px; border: 1px solid var(--rule); background: var(--paper-tint); color: var(--muted); }}
-.lookup-chip.is-examined {{ color: var(--forest); background: #f0f8f3; border-color: #b7d8c4; }}
-.lookup-actions {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }}
-.lookup-actions select {{ font: 12px/1.2 var(--mono); padding: 7px 8px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }}
-.lookup-list {{ list-style: none; margin: 0; padding: 0; }}
-.lookup-list li {{ border-top: 1px solid var(--rule); padding: 8px 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }}
-.lookup-list li:first-child {{ border-top: 0; }}
-.lookup-pick {{ background: none; border: 0; padding: 0; text-align: left; color: var(--link); font: 14.5px/1.35 var(--serif); cursor: pointer; text-decoration: underline; }}
-.lookup-pick:hover {{ color: var(--ink); }}
-.community-req-table {{ margin: 8px 0 4px; font-size: 13px; }}
-.filter-bar {{ display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0; padding: 8px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font: 12.5px/1.3 var(--mono); }}
-.filter-bar select, .filter-bar input {{ padding: 4px 7px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: 12.5px/1.3 var(--mono); }}
-.network-home-band {{ padding: 20px 0 24px; border-bottom: 2px solid var(--ink); }}
-.network-workspace {{ display: grid; grid-template-columns: minmax(0, 2.05fr) minmax(290px, 1fr); gap: 18px; align-items: stretch; margin: 12px 0 18px; }}
-.network-workspace.is-compact {{ grid-template-columns: minmax(0, 2.05fr) minmax(280px, 1fr); margin: 10px 0 0; }}
-.network-stage {{ position: relative; border: 1px solid #1b2a41; background: #070e1a; overflow: hidden; min-height: 560px; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.14); }}
-.network-workspace.is-compact .network-stage {{ min-height: 516px; height: 516px; }}
-.network-stage canvas {{ display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }}
-.network-stage canvas:active {{ cursor: grabbing; }}
-.net-lod-hint {{ position: absolute; top: 12px; left: 12px; z-index: 3; pointer-events: none; padding: 5px 9px; border: 1px solid rgba(148, 163, 184, 0.24); background: rgba(9, 17, 32, 0.78); color: #94a3b8; font: 10.5px/1.2 var(--mono); backdrop-filter: blur(6px); max-width: calc(100% - 170px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
-.net-toolbar {{ position: absolute; top: 12px; right: 12px; display: flex; gap: 5px; z-index: 3; }}
-.net-toolbar button {{ font: 11.5px/1.2 var(--mono); padding: 5px 9px; border: 1px solid rgba(148, 163, 184, 0.32); background: rgba(9, 17, 32, 0.84); color: #e2e8f0; cursor: pointer; backdrop-filter: blur(6px); }}
-.net-toolbar button:hover {{ border-color: #93c5fd; background: rgba(23, 37, 64, 0.94); color: #ffffff; }}
-.net-tooltip {{ position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; display: none; max-width: 260px; padding: 8px 10px; border: 1px solid rgba(148, 163, 184, 0.36); background: rgba(7, 13, 25, 0.92); color: #f1f5f9; font: 11.5px/1.38 var(--mono); backdrop-filter: blur(8px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }}
-.net-tooltip-title {{ font: 400 13px/1.3 var(--serif); color: #ffffff; margin: 0 0 3px; }}
-.net-tooltip-sub {{ color: #94a3b8; font-size: 11px; }}
-.net-legend {{ position: absolute; left: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 11px; align-items: center; padding: 7px 11px; border: 1px solid rgba(148, 163, 184, 0.26); background: rgba(9, 17, 32, 0.84); font: 11px/1.25 var(--mono); color: #cbd5e1; pointer-events: none; max-width: calc(100% - 24px); backdrop-filter: blur(6px); }}
-.net-leg-item {{ display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }}
-.net-swatch {{ display: inline-block; width: 9px; height: 9px; flex: 0 0 auto; }}
-.net-swatch.circle-find {{ border-radius: 50%; background: #ef4444; box-shadow: 0 0 7px rgba(239, 68, 68, 0.85); }}
-.net-swatch.circle-clean {{ border-radius: 50%; background: #10b981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.7); }}
-.net-swatch.circle-queue {{ border-radius: 50%; background: #fbbf24; box-shadow: 0 0 5px rgba(251, 191, 36, 0.65); }}
-.net-swatch.diamond-res {{ background: rgba(253, 164, 175, 0.24); border: 1.5px solid #fda4af; transform: rotate(45deg); width: 8px; height: 8px; }}
-.net-swatch.sq-inst {{ border-radius: 2px; background: rgba(248, 113, 113, 0.24); border: 1.5px solid #f87171; }}
-.net-swatch.halo-dot {{ border-radius: 50%; background: rgba(239, 68, 68, 0.34); border: 1px solid rgba(248, 113, 113, 0.72); }}
-.network-inspector {{ border: 1px solid var(--rule); background: var(--paper-tint); padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; min-height: 440px; max-height: 560px; overflow-y: auto; }}
-.network-workspace.is-compact .network-inspector {{ max-height: 516px; }}
-.net-ins-eyebrow {{ font: 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 4px; }}
-.net-ins-eyebrow.is-finding {{ color: var(--crimson); }}
-.net-ins-eyebrow.is-clean {{ color: var(--forest); }}
-.net-ins-eyebrow.is-queued {{ color: var(--amber); }}
-.net-ins-title {{ font: 700 16px/1.28 var(--serif); margin: 0 0 6px; color: var(--ink); }}
-.net-ins-meta {{ font: 12px/1.4 var(--mono); color: var(--muted); margin: 0 0 10px; word-break: break-word; }}
-.net-stats-list {{ width: 100%; border-collapse: collapse; margin: 0 0 10px; font-variant-numeric: tabular-nums; }}
-.net-stats-list td {{ border: 0; border-top: 1px solid var(--rule); padding: 4px 0; font-size: 13px; }}
-.net-stats-list tr:last-child td {{ border-bottom: 1px solid var(--rule); }}
-.net-stats-list td.num {{ font: 12.5px/1.3 var(--mono); text-align: right; white-space: nowrap; }}
-.net-list-head {{ font: 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 10px 0 6px; }}
-.net-center-list {{ list-style: none; margin: 0; padding: 0; }}
-.net-center-list li {{ border-top: 1px solid var(--rule); padding: 6px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; }}
-.net-center-list li:last-child {{ border-bottom: 1px solid var(--rule); }}
-.net-focus-link {{ background: none; border: 0; padding: 0; color: var(--link); font: 13.5px/1.35 var(--serif); text-align: left; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }}
-.net-focus-link:hover {{ color: var(--ink); }}
-.net-center-stat {{ font: 11.5px/1.2 var(--mono); color: var(--muted); white-space: nowrap; }}
-.net-center-stat.is-finding {{ color: var(--crimson); }}
-.net-center-stat.is-clean {{ color: var(--forest); }}
-.net-chip-list {{ display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 8px; }}
-.net-chip {{ font: 11.5px/1.25 var(--mono); padding: 3px 6px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; text-decoration: none; }}
-.net-chip:hover {{ border-color: var(--ink); }}
-.net-chip.is-finding {{ border-color: var(--crimson); color: var(--crimson); }}
-.net-chip.is-clean {{ border-color: var(--forest); color: var(--forest); }}
-.net-chip.is-queued {{ border-color: var(--amber); color: var(--amber); }}
-.net-ins-actions {{ display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--rule); }}
-.net-controls {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; padding: 8px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font: 12px/1.3 var(--mono); }}
-.net-controls select, .net-controls input[type="search"] {{ padding: 4px 7px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); font: 12px/1.3 var(--mono); }}
-.net-controls input[type="search"] {{ flex: 1 1 180px; min-width: 150px; }}
-.net-controls label {{ display: inline-flex; align-items: center; gap: 5px; color: var(--ink); }}
-.tip-grid {{ display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr); gap: 26px; align-items: start; margin: 14px 0 24px; }}
-.tip-card {{ background: var(--paper-tint); border: 1px solid var(--rule); padding: 18px 20px; }}
-.tip-field {{ margin: 0 0 14px; }}
-.tip-field label.tip-lbl {{ display: block; font: 700 12px/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink); margin: 0 0 5px; }}
-.tip-field input[type="text"], .tip-field input[type="url"], .tip-field textarea {{ width: 100%; padding: 9px 10px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 13.5px/1.4 var(--mono); }}
-.tip-field textarea {{ font: 14px/1.45 var(--serif); min-height: 92px; resize: vertical; }}
-.tip-help {{ font: 12px/1.4 var(--mono); color: var(--muted); margin: 5px 0 0; }}
-.tip-id-row {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }}
-.tip-id-row input {{ flex: 1 1 260px; min-width: 200px; }}
-.tip-cats {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 7px 12px; margin-top: 4px; }}
-.tip-cat-opt {{ display: flex; align-items: flex-start; gap: 7px; font: 13.5px/1.35 var(--serif); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); padding: 7px 9px; cursor: pointer; }}
-.tip-cat-opt input {{ margin-top: 3px; flex: 0 0 auto; }}
-.tip-receipt {{ margin-top: 14px; padding: 13px 15px; border: 1px solid var(--forest); background: #f0f8f3; font-size: 14px; display: none; }}
-.tip-receipt.is-err {{ border-color: var(--crimson); background: #fdf3f2; color: var(--crimson); }}
-.tip-preview {{ margin-top: 8px; padding: 9px 11px; border: 1px solid var(--rule); background: var(--paper); font: 12.5px/1.4 var(--mono); display: none; }}
-.tip-privacy-list {{ margin: 8px 0 0; padding-left: 18px; font-size: 14px; }}
-.tip-privacy-list li {{ margin-bottom: 6px; }}
-.tip-chip {{ display: inline-block; font: 11px/1.25 var(--mono); padding: 2px 6px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); margin: 0 4px 4px 0; }}
-.hp-field {{ position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }}
-.chk-shell {{ border: 1px solid var(--rule); background: #fff; padding: 18px 20px; margin-bottom: 18px; }}
-.chk-textarea {{ width: 100%; min-height: 170px; padding: 10px 12px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 13px/1.45 var(--mono); resize: vertical; }}
-.chk-textarea.is-drag {{ border-style: dashed; background: #eef4fb; }}
-.chk-toolbar {{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }}
-.chk-stats {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 16px 0; }}
-.chk-stat {{ border: 1px solid var(--rule); background: var(--paper-tint); padding: 11px 13px; }}
-.chk-stat span {{ display: block; font: 11.5px/1.3 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }}
-.chk-stat strong {{ display: block; font: 700 22px/1.2 var(--serif); color: var(--ink); margin-top: 4px; }}
-.chk-filter-row {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }}
-.chk-pill {{ display: inline-block; padding: 2px 7px; font: 11px/1.3 var(--mono); border: 1px solid currentColor; text-transform: uppercase; }}
-.chk-pill.is-finding {{ color: var(--crimson); background: #fdf3f2; }}
-.chk-pill.is-clean {{ color: var(--forest); background: #f0f8f3; }}
-.chk-pill.is-miss {{ color: var(--muted); background: var(--paper-tint); }}
-footer {{ max-width: 1380px; margin: 12px auto 0; padding: 14px clamp(16px, 2.5vw, 34px) 28px; border-top: 1px solid var(--ink); font: 12.5px/1.5 var(--mono); color: var(--muted); }}
-footer a {{ color: var(--link); }}
-@media (max-width: 1020px) {{
-  .lead-grid, .dual-ledger, .wc-grid, .network-workspace, .network-workspace.is-compact, .tip-grid {{ grid-template-columns: 1fr; }}
-  .lead-grid {{ gap: 22px; }}
-  .col-left {{ padding: 20px 0 22px; border-right: 0; border-bottom: 2px solid var(--ink); }}
-  .col-right {{ padding: 20px 0 8px; }}
-  .network-stage {{ min-height: 400px; height: 400px; }}
-  .network-inspector {{ max-height: none; }}
-}}
-@media (max-width: 640px) {{
-  .sheet-actions a.cta-mega {{ width: 100%; text-align: center; }}
-  .index-filters {{ gap: 6px; }}
-}}
-</style>
-<link rel="stylesheet" href="{prefix}assets/academic.css">
+<link rel="stylesheet" href="{prefix}assets/directory.css">
+{layout.assets(prefix)}
 </head>
-<body>
-<a href="#main" class="skip">Skip to content</a>
-<header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="{prefix}index.html"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8q8-2 16 3 8-5 16-3v21q-8-2-16 2-8-4-16-2Z M18 11v20"/><path d="m10 18 5 5 12-13" stroke="#70debd" stroke-width="3"/></svg>Academic Audit</a>
-    <nav aria-label="Main">
-      <div class="primary">{primary_nav}</div>
-      <details class="directory">
-        <summary><span>Explore</span><span>Menu</span></summary>
-        <div class="destinations">
-          <div class="mobile-links">{primary_nav}</div>
-          {extra_nav}
-          <a href="{prefix}tipline/index.html"{tipline_cls}>Tip a paper</a>
-          <a href="{prefix}donate/index.html"{donate_cls}>Donate</a>
-        </div>
-      </details>
-    </nav>
-    <a href="{prefix}help/index.html"{help_cls}>Contribute</a>
-  </div>
-</header>
-<script>
-(function() {{
-  const menu = document.querySelector('.directory');
-  document.addEventListener('click', event => {{
-    if (!menu.contains(event.target)) menu.open = false;
-  }});
-  document.addEventListener('keydown', event => {{
-    if (event.key === 'Escape' && menu.open) {{
-      menu.open = false;
-      menu.querySelector('summary').focus();
-    }}
-  }});
-}})();
-</script>
-<main id="main">
+<body class="page-{slug}">
+{layout.header(prefix, active_nav)}
+<main id="main" tabindex="-1">
+{layout.breadcrumb(prefix, active_nav)}
 {body}
 </main>
-<footer>
-  Academic Audit ({PAGES_BASE_URL}) &middot; <a href="{prefix}about/index.html">About, methodology &amp; licensing</a>.
-  Open data: <a href="{prefix}data/audits.jsonl">audits.jsonl</a>,
-  <a href="{prefix}data/by_journal.csv">by_journal.csv</a>,
-  <a href="{prefix}data/by_subfield.csv">by_subfield.csv</a>,
-  <a href="{prefix}data/by_institution.csv">by_institution.csv</a>,
-  <a href="{prefix}data/by_taxonomy.csv">by_taxonomy.csv</a>,
-  <a href="{prefix}data/by_contributor.csv">by_contributor.csv</a>,
-  <a href="{prefix}data/by_model.csv">by_model.csv</a>,
-  <a href="{prefix}data/by_author_orcid.csv">by_author_orcid.csv</a>,
-  <a href="{prefix}data/by_editor.csv">by_editor.csv</a>,
-  <a href="{prefix}data/law_review_authors.csv">law_review_authors.csv</a>,
-  <a href="{prefix}data/priority_queue.csv">priority_queue.csv</a>,
-  <a href="{prefix}data/network_graph.json">network_graph.json</a>,
-  <a href="{prefix}data/network_clusters.csv">network_clusters.csv</a>,
-  <a href="{prefix}data/citation_exposure.json">citation_exposure.json</a>,
-  <a href="{prefix}data/notifications.csv">notifications.csv</a>.
-  Agent files: <a href="{prefix}join.txt">join.txt</a>, <a href="{prefix}llms.txt">llms.txt</a>.
-</footer>
+{layout.footer(prefix)}
 <script>
 (function() {{
   document.addEventListener('click', function(ev) {{
@@ -1234,7 +868,7 @@ def _render_rollup_table(
             f"<td>{html.escape(str(r.get('median_turnaround_days', '')))}</td></tr>"
         )
     return (
-        f"<table><thead><tr><th>{html.escape(col1_header)}</th><th>{html.escape(id_header)}</th>"
+        f'<table class="directory-table"><thead><tr><th>{html.escape(col1_header)}</th><th>{html.escape(id_header)}</th>'
         f"<th>Audited N</th><th>Findings</th><th>Tier 1</th><th>Tier 2/3</th><th>Clean</th><th>Finding rate</th><th>Wilson 95% CI</th>"
         f"<th>Dominant model</th><th>Median turnaround (d)</th></tr></thead><tbody>{''.join(trs)}</tbody></table>"
     )
@@ -2701,14 +2335,14 @@ def _live_checkout_js() -> str:
         "        if (listEl) listEl.innerHTML = 'Live status: 0 papers checked out right now. All queued papers below are open.';\n"
         "      } else {\n"
         "        banner.classList.add('has-active');\n"
-        "        var parts = ['Live status: ' + keys.length + ' paper' + (keys.length === 1 ? '' : 's') + ' currently checked out:'];\n"
+        "        var parts = ['<details><summary>' + keys.length + ' paper' + (keys.length === 1 ? '' : 's') + ' currently checked out</summary><div>'];\n"
         "        for (var i = 0; i < Math.min(8, keys.length); i++) {\n"
         "          var c = window.__ACA_CHECKOUTS[keys[i]];\n"
         "          var lbl = c.status === 'pr_open' ? ('PR #' + c.number + ' @' + c.user) : ('@' + c.user + ', ' + c.remLabel);\n"
         "          parts.push('<a class=\"co-pill ' + (c.status === 'pr_open' ? 'is-pr' : 'is-locked') + '\" href=\"' + esc(c.url) + '\" target=\"_blank\" rel=\"noopener noreferrer\">' + esc(c.work_id) + ' (' + esc(lbl) + ')</a>');\n"
         "        }\n"
         "        if (keys.length > 8) parts.push('<a href=\"' + esc(CFG.issuesUrl) + '\" target=\"_blank\" rel=\"noopener noreferrer\">+' + (keys.length - 8) + ' more</a>');\n"
-        "        if (listEl) listEl.innerHTML = parts.join(' ');\n"
+        "        if (listEl) listEl.innerHTML = parts.join(' ') + '</div></details>';\n"
         "      }\n"
         "    }\n"
         "    var rows = document.querySelectorAll('tr[data-work-id]');\n"
@@ -3787,13 +3421,20 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
         impact_opt_parts.append(f'<option value="new_findings">Previously passed, now flagged ({newly_flagged})</option>')
     from assessment import CONCLUSIONS
     conclusions_n = Counter(r["conclusion"] for r in headline_reviews if r.get("conclusion"))
-    conclusion_links = ""
+    conclusion_links = quick_filters = ""
     if conclusions_n:
         impact_opt_parts.append(f'<option value="conclusion:all">All follow-ups ({sum(conclusions_n.values())})</option>')
         for key, label in CONCLUSIONS.items():
             impact_opt_parts.append(f'<option value="conclusion:{key}">{label} ({conclusions_n[key]})</option>')
-        conclusion_links = ('<p class="summary-note"><a href="methods/#conclusions">Data and code review</a> &middot; ' +
-            " &middot; ".join(f'<a href="audits/?filter=conclusion:{k}">{conclusions_n[k]} {k}</a>' for k in CONCLUSIONS) + '</p>')
+        conclusion_links = (
+            '<div class="outcome-links"><a href="methods/#conclusions">Data and code review</a>' +
+            "".join(f'<a href="audits/?filter=conclusion:{k}">{conclusions_n[k]} {k}</a>' for k in CONCLUSIONS) +
+            '</div>')
+        quick_filters = (
+            '<div class="jump-links" role="group" aria-label="Headline claims reviewed">'
+            f'<button type="button" data-result="conclusion:all">All {sum(conclusions_n.values())} reviews</button>' +
+            "".join(f'<button type="button" data-result="conclusion:{k}">{k.title()} ({conclusions_n[k]})</button>'
+                    for k in CONCLUSIONS) + '<a href="../methods/#conclusions">How we decided</a></div>')
     prior_opt_parts = [
         f'<option value="prior:any">Any prior retraction, EOC, or scrutiny ({prior_any_n})</option>'
     ] + [
@@ -4076,18 +3717,18 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
       <input id="universal-lookup-input" type="search" required aria-label="Look up any paper by DOI, PMID, PMCID, arXiv ID, or title" placeholder="Paper title, DOI, or ID">
       <button type="submit" class="btn">Check paper</button>
     </form>
-    <p class="lookup-hint">Also accepts PMID, PMCID, and arXiv IDs. <a href="about/index.html">How audits work</a> &middot; <a href="check/index.html">Check a reference list</a></p>
+    <p class="lookup-hint">Also accepts PMID, PMCID, and arXiv IDs. <a href="about/index.html">How audits work</a> <a href="check/index.html">Check a reference list</a></p>
   </div>
   <div id="universal-lookup-result" class="lookup-result" hidden aria-live="polite"></div>
 </section>
 <section aria-label="Audit statistics" class="stats">
   <dl>
-    <div><dt>Completed audits</dt><dd>{total_n:,}</dd></div>
-    <div><dt>Confirmed discrepancies</dt><dd>{finding_n:,}</dd></div>
+    <div><dt><a href="audits/index.html">Completed audits</a></dt><dd>{total_n:,}</dd></div>
+    <div class="has-finding"><dt><a href="audits/?filter=FINDING_CONFIRMED">Confirmed discrepancies</a></dt><dd>{finding_n:,}</dd></div>
 {f'<div><dt><a href="audits/?filter=INCONCLUSIVE">Inconclusive</a></dt><dd>{inconclusive_n:,}</dd></div>' if inconclusive_n else ''}
 {f'<div><dt><a href="audits/?filter=REVIEW_REQUIRED">Review required</a></dt><dd>{review_n:,}</dd></div>' if review_n else ''}
-    <div><dt>Selected checks passed</dt><dd>{clean_n:,}</dd></div>
-    <div><dt>Papers in queue</dt><dd>{len(ranked_open_ft):,}</dd></div>
+    <div class="has-pass"><dt><a href="audits/?filter=REPRODUCED_CLEAN">Selected checks passed</a></dt><dd>{clean_n:,}</dd></div>
+    <div><dt><a href="queue/">Papers in queue</a></dt><dd>{len(ranked_open_ft):,}</dd></div>
   </dl>
   {f'<p class="summary-note"><a href="methods/#headline-reviews">{len(headline_reviews)} headline reviews</a> &middot; <a href="audits/?filter=impact:affects_headline">{impact_counts.get("affects_headline", 0)} papers with affected claims</a> &middot; <a href="audits/?filter=new_findings">{newly_flagged} previously passed</a></p>' if headline_reviews else ''}
   {conclusion_links}
@@ -4601,13 +4242,16 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
     # Full Completed Audits archive page (/audits/)
     audits_archive_body = f"""
 <h1>Completed audits ({total_n:,})</h1>
-<p class="col-note">Every published audit verified by the base-branch Python kernel from canonical public sources, sorted newest first. Filter by discrepancy category, specific discrepancy kind, track, or keyword, or click any discrepancy tag beneath a paper. Download machine-readable JSONL: <a href="../data/audits.jsonl">audits.jsonl</a>.</p>
+<p class="col-note">Browse the newest audits first or filter by paper, discipline and finding. <a href="../data/audits.jsonl">Download all records (JSONL)</a></p>
+{quick_filters}
 <div class="index-filters">
+  <input id="all-audit-search" type="search" aria-label="Search audits" placeholder="Title, ID, author, institution or journal">
   <select id="all-audit-track" aria-label="Filter completed audits by track"><option value="">All tracks</option>{all_track_opts}</select>
   <select id="all-audit-verdict" aria-label="Filter completed audits by discrepancy kind or verdict">{verdict_filter_options_html}</select>
-  <input id="all-audit-search" type="search" placeholder="Search papers, authors, institutions, journals, or discrepancy kinds...">
-  <span id="all-audit-count" class="index-count"></span>
+  <button type="button" class="clear-filters" id="all-audit-reset">Clear filters</button>
+  <span id="all-audit-count" class="index-count" role="status"></span>
 </div>
+<p id="all-audit-empty" hidden>No matching audits. Try a shorter search or clear the filters.</p>
 <div id="all-audit-entity-bar" class="entity-filter-bar" hidden></div>
 <table id="all-audits-table" class="docket">
   <thead><tr><th style="width:136px;">Audit ID</th><th>Paper and finding</th></tr></thead>
@@ -4726,6 +4370,17 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
       entityLabel = lbl || inst;
     }}
   }}
+  document.querySelectorAll('[data-result]').forEach(function(btn) {{
+    btn.addEventListener('click', function() {{
+      vSel.value = vSel.value === btn.dataset.result ? '' : btn.dataset.result;
+      applyAllAudits();
+    }});
+  }});
+  document.getElementById('all-audit-reset').addEventListener('click', function() {{
+    entityType = entityKey = entityLabel = tSel.value = vSel.value = qInp.value = '';
+    applyAllAudits();
+    qInp.focus();
+  }});
   function applyAllAudits() {{
     var t = tSel.value, v = vSel.value, q = (qInp.value || '').toLowerCase().trim();
     var rows = document.querySelectorAll('#all-audits-table tbody tr[data-track]');
@@ -4743,6 +4398,22 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
     }}
     cnt.textContent = shown + '/' + rows.length;
     renderEntityBar(shown, findingShown, headlineShown);
+    document.getElementById('all-audit-empty').hidden = shown > 0;
+    document.querySelectorAll('[data-result]').forEach(function(btn) {{
+      btn.setAttribute('aria-pressed', String(v === btn.dataset.result));
+    }});
+    if (location.protocol !== 'file:') {{
+      var url = new URL(location.href);
+      ['tier','prior','family','kind','filter','track','q','author','institution','label'].forEach(key => url.searchParams.delete(key));
+      if (v) url.searchParams.set('filter',v);
+      if (t) url.searchParams.set('track',t);
+      if (q) url.searchParams.set('q',qInp.value);
+      if (entityKey) {{
+        url.searchParams.set(entityType,entityKey);
+        url.searchParams.set('label',entityLabel);
+      }}
+      if (url.href !== location.href) history.replaceState(null, '', url);
+    }}
     var chips = tbl ? tbl.querySelectorAll('.finding-chip[data-pick-filter]') : [];
     for (var c = 0; c < chips.length; c++) {{
       chips[c].classList.toggle('is-active', chips[c].getAttribute('data-pick-filter') === v);
@@ -4990,34 +4661,34 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
         (
             "journals",
             "Journals",
-            f"<h1>Journal rollups</h1><p>Factual audited counts by canonical journal (with print/electronic ISSNs merged) and Wilson 95% confidence intervals. <a href=\"../data/by_journal.csv\">Download CSV</a> &middot; <a href=\"../data/by_journal_by_model.csv\">Stratified by model &amp; stratum CSV</a>.</p>"
+            f"<h1>Journals</h1><p>Factual audited counts by canonical journal (with print/electronic ISSNs merged) and Wilson 95% confidence intervals. <a href=\"../data/by_journal.csv\">Download CSV</a> &middot; <a href=\"../data/by_journal_by_model.csv\">Stratified by model &amp; stratum CSV</a>.</p>"
             f'<div class="note">Methodological note: raw finding rates across journals mix different auditing models and sampling strata. Compare Tier 1 counts or use <code>by_journal_by_model.csv</code> for within-model and within-stratum comparisons.</div>'
             + _render_rollup_table(journal_rows, "Journal", "ISSN / key"),
         ),
         (
             "subfields",
             "Subfields",
-            f"<h1>Subfield rollups</h1><p>Factual audited counts by OpenAlex subfield with Wilson 95% confidence intervals. <a href=\"../data/by_subfield.csv\">Download CSV</a>.</p>"
+            f"<h1>Subfields</h1><p>Factual audited counts by OpenAlex subfield with Wilson 95% confidence intervals. <a href=\"../data/by_subfield.csv\">Download CSV</a>.</p>"
             f'<div class="note">Raw finding rates reflect the share audited by each model and sampling stratum; see the Dominant model column and Tier 1 column alongside overall rate.</div>'
             + _render_rollup_table(subfield_rows, "Subfield", "Key"),
         ),
         (
             "institutions",
             "Institutions",
-            f"<h1>Institution rollups</h1><p>Factual audited counts by canonical ROR-linked institution (deduplicated across ROR IDs and name variants). <a href=\"../data/by_institution.csv\">Download CSV</a>.</p>"
+            f"<h1>Institutions</h1><p>Factual audited counts by canonical ROR-linked institution (deduplicated across ROR IDs and name variants). <a href=\"../data/by_institution.csv\">Download CSV</a>.</p>"
             + _render_rollup_table(institution_rows, "Institution", "ROR / key", audit_filter_param="institution"),
         ),
         (
             "authors",
             "Authors (ORCID)",
-            f"<h1>ORCID-disambiguated author rollups</h1>"
+            f"<h1>Authors</h1>"
             f'<div class="note">Strictly factual counts keyed by ORCID identifier to avoid name collisions. Alphabetically truncated 25-author consortium tails (such as multi-hundred-author GBD papers) are excluded from individual author rankings so alphabetical surnames are not artificially inflated. Public HTML displays authors appearing in at least {min_actor_papers} audited papers (currently {len(author_rows_public)} of {len(author_rows_all)} tracked ORCIDs). Full factual counts are available in <a href="../data/by_author_orcid.csv">by_author_orcid.csv</a>.</div>'
             + _render_rollup_table(author_rows_public, "Author name", "ORCID", audit_filter_param="author"),
         ),
         (
             "editors",
             "Editors (JATS)",
-            f"<h1>JATS-listed handling editor rollups</h1>"
+            f"<h1>Handling editors</h1>"
             f'<div class="note">Factual counts extracted verbatim from published JATS XML editorial metadata (including median review turnaround days where published). Public HTML displays editors appearing in at least {min_actor_papers} audited papers (currently {len(editor_rows_public)} of {len(editor_rows_all)} tracked editors'
             + (
                 f"; highest count so far: {max(int(r['audited_papers']) for r in editor_rows_all)} audited paper(s) per editor"
@@ -5126,14 +4797,20 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
 {decisions_html}
         <h3>Calibration and selection</h3><p>The arithmetic cross-check uses saved inputs without passing the original verdict to the calculation. It does not measure independently adjudicated error rates. The prospective sample is drawn separately from the historical priority queue. Its completion count starts at zero.</p>
         <p><a href="{prefix}calibration.json">Results by family</a> · <a href="{prefix}calibration-frame.csv">Strata</a> · <a href="{prefix}independent.csv">Independent calculations</a> · <a href="{prefix}frame.csv">Prospective draws and probabilities</a></p></section>"""
+    jumps = [(anchor, label) for anchor, label in [
+        ("conclusions", "Data and code review"), ("headline-reviews", "Headline claims"),
+        ("completed-reviews", "Follow-up checks"), ("reassessment", "Reassessment"),
+    ] if f'id="{anchor}"' in replay_html]
+    jumps.append(("taxonomy", "Verdict codes"))
+    method_links = "".join(f'<a href="#{anchor}">{label}</a>' for anchor,label in jumps)
     methods_body = (
-        f"<h1>Audit methods and results</h1>{replay_html}"
-        f"<h2>Verdict taxonomy counts</h2><p>Distribution of deterministic kernel verdict codes across all verified audits. <a href=\"../data/by_taxonomy.csv\">Download CSV</a>.</p>"
+        f'<h1>Audit methods and results</h1><nav class="jump-links" aria-label="Methods sections">{method_links}</nav>{replay_html}'
+        f"<h2 id=\"taxonomy\">Verdict taxonomy counts</h2><p>Distribution of deterministic kernel verdict codes across all verified audits. <a href=\"../data/by_taxonomy.csv\">Download CSV</a>.</p>"
         f"<table><thead><tr><th>Verdict code</th><th>Audited papers</th></tr></thead><tbody>{tax_trs or '<tr><td colspan=\"2\">No records yet.</td></tr>'}</tbody></table>"
         f"{retro_html}"
     )
     (docs_dir / "methods").mkdir(parents=True, exist_ok=True)
-    (docs_dir / "methods" / "index.html").write_text(_base_html("Taxonomy", "Taxonomy", methods_body, depth=1, canonical_path="methods/"), encoding="utf-8", newline="\n")
+    (docs_dir / "methods" / "index.html").write_text(_base_html("Audit methods and results", "Taxonomy", methods_body, depth=1, canonical_path="methods/"), encoding="utf-8", newline="\n")
 
     # Law Review Roster & >10-Year Historical Catalog page
     role_labels = {
@@ -5192,11 +4869,11 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
             f'<td>{status_html}</td>'
             f"</tr>"
         )
-    roster_body = f"""<h1>Historical law review author roster and catalog (published 2015 or earlier)</h1>
-<div class="note">
+    roster_body = f"""<h1>Law review authors and articles through 2015</h1>
+<details class="note"><summary>Coverage and affiliation criteria</summary>
   Judicial coverage spans sitting US federal district judges, lower-level state trial and intermediate appellate judges, and federal/state appellate and supreme court judges, with active plagiarism screening focused on federal district and lower-level state judges. Political affiliation tags record verifiable public-record facts only: official congressional ballot party for sitting politicians, appointing executive party or partisan judicial ballot/constitutional seat records for sitting judges (reflecting appointment or election record rather than judicial rulings), and confirmed partisan presidential administration service or primary ballot candidacy for professors. Career scholars with no partisan office or administration appointment are labeled <code>Unclassified</code>. Every cataloged article satisfies <code>pub_year &lt;= 2015</code> (&gt;10 years old). Download <a href="../data/law_review_authors.csv">law_review_authors.csv</a>.
-</div>
-<div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:14px 0; padding:10px 12px; background:#f6f8fa; border:1px solid #d0d7de; border-radius:4px;">
+</details>
+<div class="filter-bar">
   <label for="filter-affiliation">Political affiliation:
     <select id="filter-affiliation">
       <option value="">All affiliations</option>
@@ -5334,23 +5011,22 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
         f"</tr>"
         for tr in adaptive_priors["tracks"]
     )
-    adaptive_feedback_html = f"""<details id="adaptive-feedback" class="note" style="margin-bottom:14px;" open>
-  <summary style="cursor:pointer;font-weight:600;color:#111;">Adaptive priority feedback from {adaptive_priors['dedup_audits']} deduplicated audits ({adaptive_priors['substantive_confirmed_audits']} substantive findings; {adaptive_priors['catalog_non_empirical_demoted']:,} non-empirical guidelines/protocols demoted)</summary>
+    adaptive_feedback_html = f"""<details id="adaptive-feedback" class="note" style="margin-bottom:14px;">
+  <summary>How completed audits change the rankings</summary><p>Adaptive priority feedback from {adaptive_priors['dedup_audits']} deduplicated audits ({adaptive_priors['substantive_confirmed_audits']} substantive findings; {adaptive_priors['catalog_non_empirical_demoted']:,} non-empirical guidelines/protocols demoted)</p>
   <p style="margin:8px 0 10px;font-size:13.5px;color:#334155;">Each merged audit updates track and subfield Empirical Bayes yields, decays the exploration bonus on newly sampled empirical tracks, pulls unseen open-access sibling works by flagged substantive-finding authors, and dampens clerical typos on non-empirical checklists.</p>
   <table style="margin-top:6px;">
     <thead><tr><th>Track</th><th>Audits</th><th>Weighted findings</th><th>EB yield</th><th>Track EB shift</th><th>Explore UCB</th><th>Net shift</th></tr></thead>
     <tbody>{adaptive_track_trs}</tbody>
   </table>
 </details>"""
-    queue_body = f"""<h1>Audit priority queue and entity association graph</h1>
-<div class="note">
+    queue_body = f"""<h1>Priority queue</h1>
+<p>Browse the highest-ranked papers awaiting review. Check out a paper to reserve it for six hours. <a href="../data/priority_queue.csv">Download the top 1,000 (CSV)</a></p>
+<details class="note"><summary>How papers are ranked</summary>
   Every open full-text work in the {len(ranked_open_ft):,}-paper queue is dynamically scored from 0 to 100 across three factual pillars without altering <code>catalog/works.json</code>:
   Impact and importance (0&ndash;30: age-normalized citation velocity, total citations, venue tier, public-office authority),
   Detection surface (0&ndash;35: empirical trial, statistical table, regression, reproducibility-crisis surface, ML, and COI checkability plus adaptive track/subfield/venue Empirical Bayes priors and exploration bonus), and
   Relatedness and association risk (0&ndash;35: severity-weighted co-author team, author, handling editor, funder, institution, or venue links with prior confirmed findings, dampened by clean controls and consortium dilution, plus multi-paper catalog clusters).
-  Check out a paper before auditing so two contributors do not work on the same paper at once (6-hour leases expire automatically).
-  Download top 1,000 ranked works: <a href="../data/priority_queue.csv">priority_queue.csv</a>.
-</div>
+</details>
 {adaptive_feedback_html}
 <div id="live-checkouts-banner" class="checkout-banner" aria-live="polite">
   <div class="checkout-banner-list">Checking live GitHub checkout leases...</div>
@@ -5654,12 +5330,12 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
 </table>
 """
     network_body = f"""<h1>Audit Map</h1>
-<p class="lead-copy">Maps our {n_active_areas} active research areas alongside {n_frontier_areas} open expansion frontiers across academia, nesting {net_summary['institution_nodes']} institutions and {net_summary['researcher_nodes']} researchers across {net_summary['finding_articles'] + net_summary['clean_articles']} verified audits and {net_summary['queued_articles']} entity-linked open-access queue papers. Crimson contours mark where confirmed discrepancies aggregate, emerald contours mark clean controls, and queued papers carry no verdict until audited.</p>
+<p class="lead-copy">Explore connections between papers, institutions and researchers. Red marks discrepancies, green marks passed checks and gold marks papers awaiting review. Select a point to see its evidence.</p>
 <div class="kpi-grid">
   <div class="kpi"><div class="val">{n_active_areas} active areas</div><div class="lbl">+ {n_frontier_areas} open frontiers ({net_summary['institution_nodes']} institutions, {net_summary['researcher_nodes']} researchers)</div></div>
-  <div class="kpi"><div class="val">{net_summary['finding_articles']}</div><div class="lbl">Confirmed discrepancy articles</div></div>
+  <div class="kpi"><div class="val">{net_summary['finding_articles']}</div><div class="lbl">With discrepancies</div></div>
   <div class="kpi"><div class="val">{net_summary['clean_articles']}</div><div class="lbl">Selected checks passed</div></div>
-  <div class="kpi"><div class="val">{net_summary['queued_articles']}</div><div class="lbl">Entity-linked queued candidates</div></div>
+  <div class="kpi"><div class="val">{net_summary['queued_articles']}</div><div class="lbl">Linked papers in queue</div></div>
 </div>
 <div class="net-controls">
   <select id="net-view" aria-label="Filter network view">
@@ -5772,9 +5448,7 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
         newline="\n",
     )
 
-    for filename in ("academic.css", "portico.svg"):
-        source = Path(__file__).parent / "site_assets" / filename
-        (assets_dir / filename).write_bytes(source.read_bytes())
+    layout.publish_assets(docs_dir)
     help_cta_svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" width="500" height="62" viewBox="0 0 500 62" '
         'role="img" aria-label="Click here to help with spare agent usage">\n'
