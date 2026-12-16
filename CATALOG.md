@@ -1,11 +1,12 @@
 # Academic audit catalog
 
-Verified audits: 1951 (453 confirmed findings, 1498 clean controls) | Open cohort works in queue: 64142
+Verified audits: 1952 (453 confirmed findings, 1499 clean controls) | Open cohort works in queue: 64141
 
 ## Published machine-verified audits
 
 | Work ID | Track | Verdict | Codes | Journal | Title | Plain-English Summary | Page |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `psyc-pmc13061998` | `psych-behavior` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | Scientific Reports | Task-based interpretation flexibility predicts real-world emotion regulation variability. | The reported tests support an association between flexibility in interpreting new information and variation in emotion regulation strategies. The two flexibility scores add information beyond the self-report measure. The day-level result for positive feelings remains inconclusive. | [Audit](https://academicaudit.site/audits/psyc-pmc13061998/) |
 | `psyc-pmc13405504` | `psych-behavior` | `FINDING_CONFIRMED` | `MINOR_NHST_DRIFT, REPRODUCED_CLEAN` | Behavioral Sciences | We Are All in This Together: Effects of Synchrony in Social Media Videos on Viewers' Experience of S | One probability in the video pretest is too low for its printed test statistic. The corrected value still leaves that comparison inconclusive. The tests of viewers’ responses to synchrony, including their ratings of awe, match the published numbers. | [Audit](https://academicaudit.site/audits/psyc-pmc13405504/) |
 | `psyc-pmc6102237` | `psych-behavior` | `FINDING_CONFIRMED` | `MINOR_NHST_DRIFT, REPRODUCED_CLEAN` | Scientific reports | Cognitive effects of transcranial direct current stimulation combined with working memory training i | The study reports stronger evidence than the printed statistic supports for an interaction between treatment and a blood marker. The recalculated probability is about 0.034, compared with 0.005 in the paper. It remains below 0.05. The overall treatment test checks out. | [Audit](https://academicaudit.site/audits/psyc-pmc6102237/) |
 | `psyc-pmc5116348` | `psych-behavior` | `FINDING_CONFIRMED` | `DECISION_P_MISMATCH, REPRODUCED_CLEAN` | Pain research and treatment | A Small Randomized Controlled Pilot Trial Comparing Mobile and Traditional Pain Coping Skills Traini | The paper lists 0.20 for the change in pain severity, but its test statistic gives about 0.020. The corrected number agrees with the authors’ description of improvement over time. This comparison combines both groups and cannot show that the two treatments work equally well. | [Audit](https://academicaudit.site/audits/psyc-pmc5116348/) |
