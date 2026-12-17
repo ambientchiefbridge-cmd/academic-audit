@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="920" height="420" fill="#f8fafc" rx="8"/>
+  <text x="460" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">PMC9249918 Forensic Audit: Paper Equations vs. Pinned GitHub Repository (f7491d4)</text>
+
+  <!-- Left column: Published Paper -->
+  <rect x="28" y="60" width="270" height="325" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <rect x="28" y="60" width="270" height="36" rx="8" fill="#1e293b"/>
+  <text x="163" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Published Paper (PMC9249918)</text>
+  <text x="44" y="118" font-size="12" font-weight="700" fill="#0f172a">Methods Equations:</text>
+  <text x="44" y="138" font-size="11" fill="#334155">• Eq. (1): K_m = SW_SF sqrt(SW_SF/SW_TOA)/(-100)</text>
+  <text x="44" y="156" font-size="11" fill="#334155">• Eq. (6): RF sums m=1..12 (no /12 divisor)</text>
+  <text x="44" y="174" font-size="11" fill="#334155">• Eq. (8): k_CO2 printed 1.76 x 10^15 (missing -)</text>
+  <text x="44" y="192" font-size="11" fill="#334155">  With 1.76e-15 &amp; y=0.52: 1,092.66 Gt / (W/m2)</text>
+  <line x1="44" y1="210" x2="282" y2="210" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="44" y="232" font-size="12" font-weight="700" fill="#0f172a">Reported Results (Par11, Par12):</text>
+  <text x="44" y="252" font-size="11" fill="#334155">• SSP2-4.5 2050 RF: 0.00133 [0.00107, 0.00202]</text>
+  <text x="44" y="270" font-size="11" fill="#334155">• SSP2-4.5 2050 GWP: ~1.42 Gt (Eq. 8 -&gt; 1.45 Gt)</text>
+  <text x="44" y="288" font-size="11" fill="#334155">• SSP2-4.5 2050 Temp: 0.00107 [0.00057, 0.00179] C</text>
+  <text x="44" y="306" font-size="11" fill="#334155">• SSP1-2.6 2100 RF: 0.00157 [0.00119, 0.00255]</text>
+  <line x1="44" y1="322" x2="282" y2="322" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="44" y="344" font-size="11" font-weight="600" fill="#0369a1">Code Availability links:</text>
+  <text x="44" y="362" font-size="11" fill="#0369a1">github.com/ouyangzt/Urban_Albedo_RF</text>
+
+  <!-- Center column: Pinned Code Drift -->
+  <rect x="325" y="60" width="270" height="325" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
+  <rect x="325" y="60" width="270" height="36" rx="8" fill="#be123c"/>
+  <text x="460" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Pinned Code Gaps (batch_trf.R)</text>
+  <text x="341" y="118" font-size="12" font-weight="700" fill="#881337">1. Missing Required Inputs (64 blobs):</text>
+  <text x="341" y="138" font-size="11" fill="#4c0519">• Missing ./LULC/LULC2018_3.csv</text>
+  <text x="341" y="156" font-size="11" fill="#4c0519">• Missing ./Snow/Snowcover_2018.rds &amp; rcp*.rds</text>
+  <text x="341" y="174" font-size="11" fill="#4c0519">• Missing Kernal_45_*.csv &amp; Kernal_85_*.csv</text>
+  <text x="341" y="192" font-size="11" fill="#4c0519">• Dir drift: Albedo/ vs Albedo_LUM/, SW_Kernal/</text>
+  <line x1="341" y1="210" x2="579" y2="210" stroke="#fecdd3" stroke-width="1"/>
+  <text x="341" y="232" font-size="12" font-weight="700" fill="#881337">2. Loop Index Out of Bounds:</text>
+  <text x="341" y="252" font-size="11" fill="#4c0519">• expand.grid(5 SSPs x 8 periods x 3 RCPs) = 120</text>
+  <text x="341" y="270" font-size="11" fill="#4c0519">• Line 38 loops for(k in 1:160) -&gt; NA at k=121</text>
+  <line x1="341" y1="288" x2="579" y2="288" stroke="#fecdd3" stroke-width="1"/>
+  <text x="341" y="310" font-size="12" font-weight="700" fill="#881337">3. Kernel Scaling &amp; Mean Contradiction:</text>
+  <text x="341" y="330" font-size="11" fill="#4c0519">• Kernal_26_50.csv is positive [0, 332.27] (no /100)</text>
+  <text x="341" y="348" font-size="11" fill="#4c0519">• Line 165-167 multiplies by (-1) and divides by 12</text>
+  <text x="341" y="366" font-size="11" fill="#4c0519">• Contradicts printed Eq. (1) and Eq. (6)</text>
+
+  <!-- Right column: Verified Data & Cross-Checks -->
+  <rect x="622" y="60" width="270" height="325" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <rect x="622" y="60" width="270" height="36" rx="8" fill="#15803d"/>
+  <text x="757" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Verified Data &amp; Sandbox</text>
+  <text x="638" y="118" font-size="12" font-weight="700" fill="#14532d">Spreadsheet &amp; CSV Forensics:</text>
+  <text x="638" y="138" font-size="11" fill="#14532d">• Source_Data_of_Figures.xlsx: clean XML</text>
+  <text x="638" y="156" font-size="11" fill="#14532d">• Kernal_26_50.csv &amp; ssp1_2050: 17,726 rows</text>
+  <text x="638" y="174" font-size="11" fill="#14532d">• Exact grid-ID set match (0 missing IDs)</text>
+  <line x1="638" y1="192" x2="876" y2="192" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="638" y="214" font-size="12" font-weight="700" fill="#14532d">Re-execution Sandbox (repro.py):</text>
+  <text x="638" y="234" font-size="11" fill="#14532d">• SSP2-4.5 2050 RF: 0.0013257 -&gt; 0.00133 (clean)</text>
+  <text x="638" y="252" font-size="11" fill="#14532d">• Abstract vs Results SSP2-4.5: matched (clean)</text>
+  <text x="638" y="270" font-size="11" fill="#14532d">• Supp Table 5 ECS temp: 0.001078 C / 0.001516 C</text>
+  <line x1="638" y1="288" x2="876" y2="288" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="638" y="310" font-size="12" font-weight="700" fill="#92400e">Secondary Numerical Offsets:</text>
+  <text x="638" y="330" font-size="11" fill="#78350f">• SSP1-2.6 2100 CI low: 0.00119775 -&gt; 0.00120</text>
+  <text x="638" y="348" font-size="11" fill="#78350f">  (printed 0.00119 in Par11 &amp; Supp Table 5)</text>
+  <text x="638" y="366" font-size="11" fill="#78350f">• All 18 GWP values ~2.1% below Eq. (8)</text>
+
+  <!-- Arrows -->
+  <line x1="298" y1="220" x2="323" y2="220" stroke="#be123c" stroke-width="2"/>
+  <polygon points="323,220 315,215 315,225" fill="#be123c"/>
+  <line x1="595" y1="220" x2="620" y2="220" stroke="#15803d" stroke-width="2"/>
+  <polygon points="620,220 612,215 612,225" fill="#15803d"/>
+</svg>
