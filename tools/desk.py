@@ -1210,6 +1210,42 @@ def cmd_rank(args: argparse.Namespace) -> int:
     return 0
 
 
+def _plain_title(raw_title: Any) -> str:
+    txt = html_lib.unescape(str(raw_title or ""))
+    txt = re.sub(r"<[^>]+>", "", txt)
+    return " ".join(txt.split()).strip()
+
+
+def _normalize_inst_list(items: Any) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for inst in items or []:
+        if isinstance(inst, str):
+            nm = " ".join(inst.split()).strip()
+            if nm:
+                out.append({"name": nm, "ror": None})
+        elif isinstance(inst, dict):
+            nm = " ".join(str(inst.get("name") or "").split()).strip()
+            ror = str(inst.get("ror") or "").strip() or None
+            if nm or ror:
+                out.append({"name": nm, "ror": ror})
+    return out
+
+
+def _normalize_author_list(items: Any) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for au in items or []:
+        if isinstance(au, str):
+            nm = " ".join(au.split()).strip()
+            if nm:
+                out.append({"name": nm, "orcid": None, "institutions": []})
+        elif isinstance(au, dict):
+            cleaned = dict(au)
+            if "institutions" in cleaned:
+                cleaned["institutions"] = _normalize_inst_list(cleaned.get("institutions"))
+            out.append(cleaned)
+    return out
+
+
 def _build_starter_work_meta(work: dict[str, Any], cache_dir: Path | None = None) -> dict[str, Any]:
     jats_meta: dict[str, Any] = {}
     if cache_dir is not None:
@@ -1220,7 +1256,7 @@ def _build_starter_work_meta(work: dict[str, Any], cache_dir: Path | None = None
             except (OSError, json.JSONDecodeError):
                 jats_meta = {}
     return {
-        "title": str(work.get("title") or ""),
+        "title": _plain_title(work.get("title")),
         "doi": str(work.get("doi") or ""),
         "pmcid": str(work.get("pmcid") or ""),
         "openalex_id": work.get("openalex_id"),
@@ -1231,8 +1267,8 @@ def _build_starter_work_meta(work: dict[str, Any], cache_dir: Path | None = None
         "stratum": str(work.get("stratum") or "stratified_random"),
         "is_retracted": bool(work.get("is_retracted", False)),
         "nct_ids": list(jats_meta.get("nct_ids") or work.get("nct_ids") or []),
-        "authors": list(work.get("authors") or []),
-        "institutions": list(work.get("institutions") or []),
+        "authors": _normalize_author_list(work.get("authors") or []),
+        "institutions": _normalize_inst_list(work.get("institutions") or []),
         "funders": list(work.get("funders") or []),
         "editors": list(work.get("editors") or jats_meta.get("editors") or []),
         "review_timeline": dict(work.get("review_timeline") or jats_meta.get("review_timeline") or {}),
@@ -2341,7 +2377,7 @@ def cmd_custom(args: argparse.Namespace) -> int:
         "id": wid,
         "track": str(args.track or "psych-behavior"),
         "stratum": "bring_your_own",
-        "title": title,
+        "title": _plain_title(title),
         "doi": doi,
         "pmcid": pmcid,
         "journal_name": str(args.journal or resolved_meta.get("journal_name") or "Preprint / Author Manuscript"),
@@ -2349,8 +2385,8 @@ def cmd_custom(args: argparse.Namespace) -> int:
         "pub_year": int(args.pub_year) if args.pub_year else resolved_meta.get("pub_year"),
         "subfield": str(resolved_meta.get("subfield") or ""),
         "is_retracted": bool(resolved_meta.get("is_retracted", False)),
-        "authors": resolved_meta.get("authors") or [],
-        "institutions": resolved_meta.get("institutions") or [],
+        "authors": _normalize_author_list(resolved_meta.get("authors") or []),
+        "institutions": _normalize_inst_list(resolved_meta.get("institutions") or []),
         "funders": resolved_meta.get("funders") or [],
         "editors": jats_meta.get("editors") or [],
         "review_timeline": jats_meta.get("review_timeline") or {},
@@ -2974,7 +3010,12 @@ def cmd_manifest(args: argparse.Namespace) -> int:
     if not contrib_gh:
         contrib_gh = _gh_login()
     contrib_x = _sanitize_x_handle(getattr(args, "x_handle", "") or os.environ.get("ACADEMIC_AUDIT_X", ""))
-    work_meta = proof.get("work_meta") or {}
+    work_meta = dict(proof.get("work_meta") or {})
+    if work_meta:
+        if "authors" in work_meta:
+            work_meta["authors"] = _normalize_author_list(work_meta.get("authors"))
+        if "institutions" in work_meta:
+            work_meta["institutions"] = _normalize_inst_list(work_meta.get("institutions"))
     stratum = str(work_meta.get("stratum") or snap.get("stratum") or "stratified_random")
     existing_mf: dict[str, Any] = {}
     existing_mf_path = bdir / "manifest.json"
@@ -3206,7 +3247,7 @@ def cmd_submit(args: argparse.Namespace) -> int:
         wm = mf.get("work_meta") or {}
         _run(["git", "add", f"audits/{wid}", f"docs/audits/{wid}/index.html"])
         msg = f"Add verified audit {wid}"
-        pr_title = f"[AUDIT] {wid}: {str(wm.get('title') or wid)[:72]}"
+        pr_title = f"[AUDIT] {wid}: {(_plain_title(wm.get('title')) or wid)[:72]}"
         pr_body = "\n".join([
             f"Machine-verified computational audit `{wid}` (`{mf.get('track', '')}`).",
             "",

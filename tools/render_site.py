@@ -562,10 +562,14 @@ def _canonicalize_journals_and_institutions(records: list[dict[str, Any]]) -> No
             jkey_labels[temp_jkey][_clean_journal_display(raw_jname, j_slug)] += 1
 
         for inst in rec.get("institutions") or []:
-            if not isinstance(inst, dict):
+            if isinstance(inst, str):
+                raw_nm = _clean_inst_display(inst)
+                ror = ""
+            elif isinstance(inst, dict):
+                raw_nm = _clean_inst_display(str(inst.get("name") or ""))
+                ror = _normalize_ror_id(inst.get("ror"))
+            else:
                 continue
-            raw_nm = _clean_inst_display(str(inst.get("name") or ""))
-            ror = _normalize_ror_id(inst.get("ror"))
             cname = _clean_inst_key(raw_nm)
             if ror and cname:
                 inst_cname_to_rors[cname][ror] += 1
@@ -622,10 +626,14 @@ def _canonicalize_journals_and_institutions(records: list[dict[str, Any]]) -> No
         seen_ikeys: set[str] = set()
         alias_keys: set[str] = set()
         for inst in rec.get("institutions") or []:
-            if not isinstance(inst, dict):
+            if isinstance(inst, str):
+                raw_nm = _clean_inst_display(inst)
+                ror = ""
+            elif isinstance(inst, dict):
+                raw_nm = _clean_inst_display(str(inst.get("name") or ""))
+                ror = _normalize_ror_id(inst.get("ror"))
+            else:
                 continue
-            raw_nm = _clean_inst_display(str(inst.get("name") or ""))
-            ror = _normalize_ror_id(inst.get("ror"))
             cname = _clean_inst_key(raw_nm)
             if ror:
                 alias_keys.add(ror)

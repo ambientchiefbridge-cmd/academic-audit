@@ -1,0 +1,70 @@
+name: Rebuild Site Rollups
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "audits/**"
+      - "docs/audits/**"
+      - "catalog/works.json"
+      - "catalog/notifications_log.json"
+      - "tools/render_*.py"
+      - "tools/network_graph.py"
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: publish-site-main
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python3 -m pip install numpy scipy lxml Pillow pypdf fonttools
+
+      - name: Rebuild site rollups and trigger Pages build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+
+          repo = os.environ["REPO"]
+          subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+          subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+          for attempt in range(1, 4):
+              subprocess.run(["git", "fetch", "origin", "main"], check=True)
+              subprocess.run(["git", "reset", "--hard", "origin/main"], check=True)
+              subprocess.run(["python3", "tools/render_site.py"], check=True)
+              diff = subprocess.check_output(["git", "status", "--porcelain", "CATALOG.md", "docs/"], text=True).strip()
+              if not diff:
+                  print("Site rollups already up to date.")
+                  break
+              subprocess.run(["git", "add", "CATALOG.md", "docs/"], check=True)
+              subprocess.run(["git", "commit", "-m", "Rebuild adaptive priority queue and Pages rollups [skip ci]"], check=True)
+              if subprocess.run(["git", "push", "origin", "main"], check=False).returncode == 0:
+                  subprocess.run(["gh", "api", "-X", "POST", f"repos/{repo}/pages/builds"], check=False)
+                  print("Published rebuilt site rollups.")
+                  break
+              print(f"Push attempt {attempt} conflicted with concurrent main update; retrying...")
+          else:
+              raise RuntimeError("Failed to push rebuilt site rollups after 3 attempts")
+          PY

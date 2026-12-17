@@ -8,6 +8,7 @@ Gate C: Defamation-safe neutral vocabulary + confidentiality redaction + HTML + 
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 from pathlib import Path
 import re
@@ -104,6 +105,16 @@ REQUIRED_SECTIONS: tuple[str, ...] = (
     "Limitations & Scope of Verdict",
 )
 PLACEHOLDER_RE = re.compile(r"\b(?:TODO|TBD|FIXME|lorem\s+ipsum)\b|\[(?:insert|placeholder)[^\]]*\]", re.IGNORECASE)
+SUPPRESSION_RE = re.compile(
+    r"\b(?:discrepancies\s+were\s+observed\s+but\s+not\s+counted|"
+    r"observed\s+but\s+not\s+counted\s+as\s+(?:a\s+)?findings?|"
+    r"not\s+counted\s+as\s+(?:a\s+)?findings?|"
+    r"not\s+counted\s+on\s+review|"
+    r"rule\s+for\s+non-findings|"
+    r"under\s+the\s+brief'?s\s+(?:typo\s+)?rule|"
+    r"treated\s+as\s+a\s+single-cell\s+typo(?:\s+under)?)\b",
+    re.IGNORECASE,
+)
 SVG_REF_RE = re.compile(r"diagrams/[A-Za-z0-9._-]+\.svg")
 MIN_PROSE_WORDS = 420
 ALLOWED_BUNDLE_LICENSES = {
@@ -1550,28 +1561,61 @@ def _run_kernel_check(
         elif ctype == "reexecution_sandbox":
             if trusted_kernel_only:
                 # In base-branch auto-merge, untrusted contributor repro.py already ran inside Tier-1 isolated CI;
-                # validate repro script presence and dataset SHA-256 without executing untrusted PR code on main.
-                script_rel = str(params.get("script") or "repro.py")
-                script_src = bundle_dir / script_rel
-                if not script_src.is_file():
+                # validate repro script path/syntax, allowed verdict, and dataset SHA-256 without executing untrusted PR code on main.
+                script_rel = str(params.get("script") or "repro.py").strip()
+                script_p = Path(script_rel)
+                bundle_resolved = bundle_dir.resolve()
+                script_src = (bundle_resolved / script_p).resolve()
+                if script_p.is_absolute() or ".." in script_p.parts or not script_src.is_relative_to(bundle_resolved):
+                    errors.append(f"Gate A: unsafe reexecution_sandbox script path {script_rel!r}")
+                elif not script_src.is_file():
                     errors.append(f"Gate A: reexecution_sandbox missing reproduction script {script_rel!r}")
+                else:
+                    try:
+                        ast.parse(script_src.read_text(encoding="utf-8"), filename=script_rel)
+                    except SyntaxError as exc:
+                        errors.append(f"Gate A: reexecution_sandbox invalid Python syntax in {script_rel!r}: {exc}")
                 for ds in params.get("datasets") or []:
                     rel_name = str(ds.get("filename") or "").strip()
                     exp_sha = str(ds.get("sha256") or "").strip().lower()
                     if not rel_name or not exp_sha:
                         errors.append("Gate A: reexecution_sandbox dataset entry missing filename or sha256")
                         continue
-                    cand = next((p for p in (bundle_dir / rel_name, bundle_dir / "data" / rel_name) if p.is_file()), None)
+                    if not re.fullmatch(r"[0-9a-f]{64}", exp_sha):
+                        errors.append(f"Gate A: reexecution_sandbox dataset invalid sha256 for {rel_name!r}")
+                        continue
+                    ds_p = Path(rel_name)
+                    if ds_p.is_absolute() or ".." in ds_p.parts:
+                        errors.append(f"Gate A: unsafe reexecution_sandbox dataset path {rel_name!r}")
+                        continue
+                    cand = next(
+                        (
+                            p.resolve()
+                            for p in (bundle_resolved / ds_p, bundle_resolved / "data" / ds_p)
+                            if p.resolve().is_relative_to(bundle_resolved) and p.is_file()
+                        ),
+                        None,
+                    )
                     if cand is not None:
                         act_sha = sha256_file(cand).lower()
                         if act_sha != exp_sha:
                             errors.append(
                                 f"Gate A: reexecution_sandbox dataset SHA-256 mismatch for {rel_name}: expected {exp_sha}, got {act_sha}"
                             )
+                claimed_sandbox = str(check.get("claimed_verdict") or "").strip()
+                allowed_sandbox_verdicts = {
+                    "REPRODUCED_CLEAN",
+                    "UNDECLARED_SUBSET_DEPENDENCE",
+                    "PREPROCESSING_DATA_LEAKAGE",
+                }
+                if claimed_sandbox not in allowed_sandbox_verdicts:
+                    errors.append(
+                        f"Gate A: reexecution_sandbox invalid claimed_verdict {claimed_sandbox!r}"
+                    )
                 res = {
                     "check_type": "reexecution_sandbox",
                     "ok": not errors,
-                    "verdict_code": str(check.get("claimed_verdict") or "REPRODUCED_CLEAN"),
+                    "verdict_code": claimed_sandbox if claimed_sandbox in allowed_sandbox_verdicts else "REJECTED",
                     "note": "Verified in Tier-1 isolated PR sandbox; validated bundle files and skipped untrusted execution on trusted main runner",
                 }
             else:
@@ -1802,6 +1846,16 @@ def _run_gate_c(
             safety_hits.append({**hit, "file": f"sources/{hit['file']}"})
     for hit in safety_hits:
         errors.append(f"Gate C: safety/language rule '{hit['rule']}' triggered in {hit['file']} ({hit['match']!r})")
+
+    rpt_path_c = bundle_dir / "report.md"
+    if rpt_path_c.is_file():
+        rpt_prose_c = _strip_code_fences(rpt_path_c.read_text(encoding="utf-8", errors="replace"))
+        sup_match = SUPPRESSION_RE.search(rpt_prose_c)
+        if sup_match:
+            errors.append(
+                f"Gate C: report.md suppresses observed discrepancies ({sup_match.group(0)!r}); "
+                "seal every kernel-failing check as FINDING_CONFIRMED with headline_finding_impact"
+            )
 
     # 2. Rendered static page check
     html_path = root / "docs" / "audits" / work_id / "index.html"

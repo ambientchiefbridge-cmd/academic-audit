@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Network-isolated execution sandbox for dataset and code counterfactual mechanism proofs."""
+"""Best-effort isolated Python runner for dataset and code counterfactual mechanism proofs.
+
+Note: monkey-patching Python stdlib network/process hooks is NOT an OS-level security
+boundary. Untrusted PR scripts must run only in unprivileged CI without secrets.
+"""
 from __future__ import annotations
 
 import hashlib
@@ -15,19 +19,26 @@ from typing import Any
 SANDBOX_RUNNER = r'''
 import http.client
 import json
+import os
 import runpy
 import socket
+import subprocess
 import sys
 import urllib.request
 
 def _blocked(*args, **kwargs):
     raise RuntimeError("Network disabled in academic-audit forensic sandbox")
 
+def _blocked_proc(*args, **kwargs):
+    raise RuntimeError("Subprocess spawning disabled in academic-audit forensic sandbox")
+
 socket.socket = _blocked
 socket.create_connection = _blocked
 urllib.request.urlopen = _blocked
 http.client.HTTPConnection = _blocked
 http.client.HTTPSConnection = _blocked
+subprocess.Popen = _blocked_proc
+os.system = _blocked_proc
 
 script_path = sys.argv[1]
 sys.argv = [script_path] + sys.argv[2:]
@@ -46,6 +57,20 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def _safe_rel_path(base_dir: Path, raw_rel: str) -> Path | None:
+    rel = str(raw_rel or "").strip()
+    if not rel:
+        return None
+    p = Path(rel)
+    if p.is_absolute() or ".." in p.parts:
+        return None
+    base_resolved = base_dir.resolve()
+    candidate = (base_resolved / p).resolve()
+    if not candidate.is_relative_to(base_resolved):
+        return None
+    return candidate
+
+
 def run_reexecution_witness(
     bundle_dir: Path,
     spec: dict[str, Any],
@@ -54,7 +79,14 @@ def run_reexecution_witness(
 ) -> dict[str, Any]:
     """Run repro.py in a network-disabled temp dir and verify declared vs counterfactual runs."""
     script_rel = str(spec.get("script") or "repro.py")
-    script_src = bundle_dir / script_rel
+    script_src = _safe_rel_path(bundle_dir, script_rel)
+    if script_src is None:
+        return {
+            "check_type": "reexecution_sandbox",
+            "ok": False,
+            "error": f"Unsafe reproduction script path: {script_rel!r}",
+            "verdict_code": "REJECTED",
+        }
     if not script_src.is_file():
         return {
             "check_type": "reexecution_sandbox",
@@ -75,9 +107,23 @@ def run_reexecution_witness(
                 "error": "Dataset entry missing filename or sha256",
                 "verdict_code": "REJECTED",
             }
-        candidates = [bundle_dir / rel_name, bundle_dir / "data" / rel_name]
+        rel_p = Path(rel_name)
+        if rel_p.is_absolute() or ".." in rel_p.parts:
+            return {
+                "check_type": "reexecution_sandbox",
+                "ok": False,
+                "error": f"Unsafe dataset filename: {rel_name!r}",
+                "verdict_code": "REJECTED",
+            }
+        candidates = []
+        for base_cand in (bundle_dir, bundle_dir / "data"):
+            safe_cand = _safe_rel_path(base_cand, rel_name)
+            if safe_cand is not None:
+                candidates.append(safe_cand)
         if cache_dir is not None:
-            candidates.append(cache_dir / rel_name)
+            safe_cache = _safe_rel_path(cache_dir, rel_name)
+            if safe_cache is not None:
+                candidates.append(safe_cache)
             if len(expected_sha) == 64 and all(c in "0123456789abcdef" for c in expected_sha):
                 candidates.append(cache_dir / "verified" / expected_sha)
         found = next((p for p in candidates if p.is_file()), None)
@@ -105,7 +151,14 @@ def run_reexecution_witness(
         dest_script = work / Path(script_rel).name
         shutil.copy2(script_src, dest_script)
         for src_p, rel_name in dataset_files:
-            dest_p = work / rel_name
+            dest_p = _safe_rel_path(work, rel_name)
+            if dest_p is None:
+                return {
+                    "check_type": "reexecution_sandbox",
+                    "ok": False,
+                    "error": f"Unsafe dataset filename: {rel_name!r}",
+                    "verdict_code": "REJECTED",
+                }
             dest_p.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src_p, dest_p)
 
@@ -115,8 +168,9 @@ def run_reexecution_witness(
         minimal_env = {
             "PYTHONIOENCODING": "utf-8",
             "PATH": os.environ.get("PATH", ""),
+            "HOME": str(tmp),
         }
-        for key in ("SYSTEMROOT", "TEMP", "TMP", "HOME"):
+        for key in ("SYSTEMROOT", "TEMP", "TMP"):
             if os.environ.get(key):
                 minimal_env[key] = os.environ[key]
 

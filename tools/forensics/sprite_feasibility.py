@@ -144,6 +144,7 @@ def check_bounded_moment_feasibility(
         items_per_score=items_per_score,
         scale_min=scale_min,
         scale_max=scale_max,
+        max_returned_sums=2000,
     )
     if not grim["feasible"]:
         return {

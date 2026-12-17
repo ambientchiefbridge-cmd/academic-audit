@@ -917,7 +917,8 @@ def render_audit(root: Path, work_id: str, model_name: str = "") -> Path:
     report_md = (bundle_dir / "report.md").read_text(encoding="utf-8")
     work_meta = proof.get("work_meta") or {}
 
-    title = str(work_meta.get("title") or work_id)
+    raw_title = html.unescape(str(work_meta.get("title") or work_id))
+    title = " ".join(re.sub(r"<[^>]+>", "", raw_title).split()).strip() or work_id
     doi = str(work_meta.get("doi") or "").strip()
     pmcid = str(work_meta.get("pmcid") or "").strip()
     external_url = str(work_meta.get("external_url") or "").strip()

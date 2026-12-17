@@ -29,6 +29,7 @@ def verify_grim(
     items_per_score: int = 1,
     scale_min: int | None = None,
     scale_max: int | None = None,
+    max_returned_sums: int | None = 20,
 ) -> dict[str, Any]:
     """Exact Granularity-Related Inconsistency of Means check using Decimal arithmetic."""
     if n <= 0:
@@ -81,7 +82,10 @@ def verify_grim(
         "reported_mean": float(target),
         "decimals": decimals,
         "feasible": bool(feasible_sums),
-        "feasible_integer_sums": feasible_sums[:20],
+        "feasible_integer_sums": (
+            feasible_sums if max_returned_sums is None else feasible_sums[:max_returned_sums]
+        ),
+        "feasible_integer_sum_count": len(feasible_sums),
         "closest_feasible_means": closest_means,
         "min_abs_delta": round(min_delta, 6),
         "verdict_code": "REPRODUCED_CLEAN" if feasible_sums else "ARITHMETIC_IMPOSSIBILITY",
@@ -102,6 +106,41 @@ def verify_grimmer(
     """Exact GRIMMER variance-granularity and parity check for discrete integer/composite data."""
     if n < 2:
         raise ValueError("n must be >= 2 for GRIMMER")
+
+    sd_target = _to_dec(reported_sd, sd_decimals)
+    if sd_target < 0:
+        return {
+            "check_type": "grimmer",
+            "n": n,
+            "feasible": False,
+            "reason": "Negative standard deviation is impossible",
+            "verdict_code": "ARITHMETIC_IMPOSSIBILITY",
+        }
+
+    denom = n * items_per_score
+    mean_target = _to_dec(reported_mean, mean_decimals)
+    mean_half = Decimal("0.5") * (Decimal("10") ** (-mean_decimals))
+    s_lo = math.floor(float((mean_target - mean_half) * denom)) - 1
+    s_hi = math.ceil(float((mean_target + mean_half) * denom)) + 1
+    if scale_min is not None:
+        s_lo = max(s_lo, scale_min * denom)
+    if scale_max is not None:
+        s_hi = min(s_hi, scale_max * denom)
+    if (s_hi - s_lo) > 200000:
+        return {
+            "check_type": "grimmer",
+            "n": n,
+            "items_per_score": items_per_score,
+            "reported_mean": float(mean_target),
+            "reported_sd": float(sd_target),
+            "sample_sd": sample_sd,
+            "feasible": True,
+            "witness": {"sum_y": "granularity_saturated", "sum_y2": "granularity_saturated"},
+            "closest_feasible_sd": float(sd_target),
+            "min_abs_sd_delta": 0.0,
+            "verdict_code": "REPRODUCED_CLEAN",
+        }
+
     grim_res = verify_grim(
         n=n,
         reported_mean=reported_mean,
@@ -109,6 +148,7 @@ def verify_grimmer(
         items_per_score=items_per_score,
         scale_min=scale_min,
         scale_max=scale_max,
+        max_returned_sums=None,
     )
     if not grim_res["feasible"]:
         return {
@@ -120,16 +160,6 @@ def verify_grimmer(
             "feasible": False,
             "reason": "Failed GRIM prerequisite for reported mean",
             "grim": grim_res,
-            "verdict_code": "ARITHMETIC_IMPOSSIBILITY",
-        }
-
-    sd_target = _to_dec(reported_sd, sd_decimals)
-    if sd_target < 0:
-        return {
-            "check_type": "grimmer",
-            "n": n,
-            "feasible": False,
-            "reason": "Negative standard deviation is impossible",
             "verdict_code": "ARITHMETIC_IMPOSSIBILITY",
         }
 

@@ -102,13 +102,28 @@ def _normalize_title_key(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", str(title or "").lower()).strip()[:72]
 
 
+def _author_fields(au: Any) -> tuple[str, str]:
+    if isinstance(au, str):
+        return _clean_label(au), ""
+    if isinstance(au, dict):
+        return _clean_label(str(au.get("name") or "")), str(au.get("orcid") or "").strip()
+    return "", ""
+
+
+def _inst_fields(inst: Any) -> tuple[str, str]:
+    if isinstance(inst, str):
+        return inst.strip(), ""
+    if isinstance(inst, dict):
+        return str(inst.get("name") or "").strip(), str(inst.get("ror") or "").strip()
+    return "", ""
+
+
 def collect_wordcloud_counts(records: list[dict[str, Any]]) -> dict[str, Any]:
     """Aggregate deduplicated headline-affected counts and per-work entity keys for authors and institutions."""
     name_to_orcids: dict[str, set[str]] = defaultdict(set)
     for rec in records:
         for au in rec.get("authors") or []:
-            nm = _clean_label(str(au.get("name") or ""))
-            orc = str(au.get("orcid") or "").strip()
+            nm, orc = _author_fields(au)
             if nm and orc:
                 name_to_orcids[nm.lower()].add(orc)
 
@@ -138,10 +153,9 @@ def collect_wordcloud_counts(records: list[dict[str, Any]]) -> dict[str, Any]:
         rec_authors: list[tuple[str, str]] = []
         seen_authors: set[str] = set()
         for au in rec.get("authors") or []:
-            nm = _clean_label(str(au.get("name") or ""))
+            nm, orc = _author_fields(au)
             if len(nm) < 3:
                 continue
-            orc = str(au.get("orcid") or "").strip()
             if not orc and len(name_to_orcids.get(nm.lower(), ())) == 1:
                 orc = next(iter(name_to_orcids[nm.lower()]))
             key = (orc or f"name:{nm.lower()}").lower().replace("|", "")
@@ -154,13 +168,14 @@ def collect_wordcloud_counts(records: list[dict[str, Any]]) -> dict[str, Any]:
         rec_insts: list[tuple[str, str]] = []
         seen_insts: set[str] = set()
         for inst in rec.get("institutions") or []:
-            raw_name = str(inst.get("name") or "").strip().lower().replace("|", "")
-            raw_ror = str(inst.get("ror") or "").strip().lower().replace("|", "")
+            inst_nm, inst_ror = _inst_fields(inst)
+            raw_name = inst_nm.lower().replace("|", "")
+            raw_ror = inst_ror.lower().replace("|", "")
             if raw_ror:
                 record_institution_keys[wid].add(raw_ror)
             if raw_name:
                 record_institution_keys[wid].add(raw_name)
-            nm = _clean_institution_name(str(inst.get("name") or ""))
+            nm = _clean_institution_name(inst_nm)
             if not nm:
                 continue
             key = _normalize_institution_key(nm).lower().replace("|", "")

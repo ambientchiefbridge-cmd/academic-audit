@@ -10,42 +10,63 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
+          cache: pip
 
       - name: Install verification dependencies
-        run: python3 -m pip install --upgrade pip numpy scipy lxml Pillow pypdf fonttools
+        run: python3 -m pip install numpy scipy lxml Pillow pypdf fonttools
 
       - name: Enforce single-unit audit or rebuttal path scope and run deterministic gate
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR_NUM: ${{ github.event.pull_request.number }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           python3 - <<'PY'
-          import os, re, subprocess, sys
+          import json, os, re, subprocess, sys, tempfile
+          from pathlib import Path
 
-          changed = subprocess.check_output(
-              ["git", "diff", "--name-only", f"{os.environ['BASE_SHA']}...{os.environ['HEAD_SHA']}"],
+          repo = os.environ["REPO"]
+          pr_num = os.environ["PR_NUM"]
+          raw_pages = subprocess.check_output(
+              ["gh", "api", "--paginate", "--slurp", f"repos/{repo}/pulls/{pr_num}/files?per_page=100"],
               text=True,
-          ).splitlines()
-          changed = [c.strip() for c in changed if c.strip()]
+          )
+          pages = json.loads(raw_pages)
+          changed = [
+              str(f.get("filename") or "").strip()
+              for page in pages
+              for f in (page if isinstance(page, list) else [])
+              if str(f.get("filename") or "").strip()
+          ]
           if not changed:
               print("REJECTED: empty diff")
               sys.exit(1)
 
+          for path in changed:
+              p = Path(path)
+              if path.startswith("/") or p.is_absolute() or ".." in p.parts:
+                  print(f"REJECTED: unsafe path in PR: {path}")
+                  sys.exit(1)
+
           if changed == ["catalog/works.json"]:
-              import tempfile
-              base_raw = subprocess.check_output(["git", "show", f"{os.environ['BASE_SHA']}:catalog/works.json"])
+              base_sha = os.environ["BASE_SHA"]
+              subprocess.run(["git", "fetch", "--depth=1", "origin", base_sha], check=True)
+              base_raw = subprocess.check_output(["git", "show", f"{base_sha}:catalog/works.json"])
               with tempfile.NamedTemporaryFile(suffix=".json", delete=False) as tf:
                   tf.write(base_raw)
                   base_tmp = tf.name

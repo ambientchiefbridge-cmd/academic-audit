@@ -6,7 +6,7 @@ on:
     types: [completed]
 
 concurrency:
-  group: auto-merge-main
+  group: publish-site-main
   cancel-in-progress: false
 
 permissions:
@@ -19,35 +19,32 @@ jobs:
   merge-and-publish:
     if: ${{ github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      notify_wid: ${{ steps.merge.outputs.notify_wid }}
+      pr_num: ${{ steps.merge.outputs.pr_num }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: main
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
+          cache: pip
 
       - name: Install verification dependencies
-        run: python3 -m pip install --upgrade pip numpy scipy lxml Pillow pypdf fonttools
+        run: python3 -m pip install numpy scipy lxml Pillow pypdf fonttools
 
       - name: Re-verify PR data against trusted main kernel and auto-merge
+        id: merge
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RUN_ID: ${{ github.event.workflow_run.id }}
           REPO: ${{ github.repository }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_EMAIL_API_TOKEN: ${{ secrets.CLOUDFLARE_EMAIL_API_TOKEN }}
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          SMTP_HOST: ${{ secrets.SMTP_HOST }}
-          SMTP_PORT: ${{ secrets.SMTP_PORT }}
-          SMTP_USER: ${{ secrets.SMTP_USER }}
-          SMTP_PASS: ${{ secrets.SMTP_PASS }}
-          NOTIFY_FROM_ADDRESS: ${{ secrets.NOTIFY_FROM_ADDRESS }}
-          NOTIFY_REPLY_TO: ${{ secrets.NOTIFY_REPLY_TO }}
         run: |
           python3 - <<'PY'
-          import json, os, re, shutil, subprocess, sys, urllib.request
+          import json, os, re, subprocess, sys, urllib.parse, urllib.request
           from pathlib import Path
 
           sys.path.insert(0, "tools")
@@ -55,6 +52,22 @@ jobs:
 
           repo = os.environ["REPO"]
           run_id = os.environ["RUN_ID"]
+
+          def _safe_raw_url(raw_url: str, head_sha: str, allowed_repos: set[str]) -> bool:
+              parts = urllib.parse.urlsplit(str(raw_url or "").strip())
+              if parts.scheme != "https" or parts.hostname not in {"github.com", "raw.githubusercontent.com"}:
+                  return False
+              prefixes = tuple(
+                  p
+                  for r in allowed_repos
+                  if r
+                  for p in (f"/{r}/raw/{head_sha}/", f"/{r}/{head_sha}/")
+              )
+              return any(parts.path.startswith(pref) for pref in prefixes)
+
+          def _safe_repo_path(rel: str) -> bool:
+              p = Path(rel)
+              return bool(rel) and not rel.startswith("/") and not p.is_absolute() and ".." not in p.parts
 
           def _publish_site_rollups(commit_msg: str, add_paths: list[str]) -> None:
               subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
@@ -89,10 +102,17 @@ jobs:
           if any(f.get("status") not in {"added", "modified"} for f in files):
               sys.exit("Deletions or renames require manual review.")
           filenames = [f["filename"] for f in files]
+          for p in filenames:
+              if not _safe_repo_path(p):
+                  post_comment(repo, pr_num, f"REJECTED: unsafe path `{p}`")
+                  sys.exit(1)
+
+          head_repo = str(((pr.get("head") or {}).get("repo") or {}).get("full_name") or "").strip()
+          allowed_repos = {repo, head_repo} - {""}
 
           if filenames == ["catalog/works.json"]:
               raw_url = str(files[0].get("raw_url") or "")
-              if head_sha not in raw_url:
+              if not _safe_raw_url(raw_url, head_sha, allowed_repos):
                   post_comment(repo, pr_num, f"REJECTED: file raw_url not pinned to verified SHA `{head_sha}`")
                   sys.exit(1)
               req = urllib.request.Request(raw_url, headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}"})
@@ -127,7 +147,7 @@ jobs:
               post_comment(repo, pr_num, "\n".join(receipt_lines))
 
               _publish_site_rollups(
-                  "Rebuild adaptive priority queue and Pages rollups for queue addition",
+                  "Rebuild adaptive priority queue and Pages rollups for queue addition [skip ci]",
                   ["CATALOG.md", "docs/"],
               )
               sys.exit(0)
@@ -159,7 +179,7 @@ jobs:
           wid = next(iter(audit_ids))
           for f in files:
               raw_url = str(f.get("raw_url") or "")
-              if head_sha not in raw_url:
+              if not _safe_raw_url(raw_url, head_sha, allowed_repos):
                   post_comment(repo, pr_num, f"REJECTED: file raw_url not pinned to verified SHA `{head_sha}`")
                   sys.exit(1)
               dest = Path(f["filename"])
@@ -235,30 +255,93 @@ jobs:
                   ["python3", "tools/ingest_repro_crisis.py", "--expand-only", "--audit-id", wid, "--max-total", "6"],
                   check=False,
               )
-              notify_proc = subprocess.run(
-                  ["python3", "tools/notify_journal.py", "send", wid, "--ci"],
-                  text=True, capture_output=True, check=False,
-              )
-              notify_result = {}
-              for line in reversed((notify_proc.stdout or "").splitlines()):
-                  line = line.strip()
-                  if line.startswith("{"):
-                      try:
-                          notify_result = json.loads(line)
-                      except Exception:
-                          notify_result = {}
-                      break
-              if notify_result.get("log_written"):
-                  if "tools" not in sys.path:
-                      sys.path.insert(0, "tools")
-                  from render_audit import render_audit
-                  render_audit(Path("."), wid)
-              n_status = str(notify_result.get("status") or "")
-              if n_status and n_status != "skipped_not_qualifying":
-                  n_detail = str(notify_result.get("office_name") or notify_result.get("reason") or notify_result.get("error") or "")
-                  post_comment(repo, pr_num, f"Editorial notification status for `{wid}`: `{n_status}`" + (f" ({n_detail})" if n_detail else ""))
+              out_file = os.environ.get("GITHUB_OUTPUT")
+              if out_file:
+                  with open(out_file, "a", encoding="utf-8") as fh:
+                      fh.write(f"notify_wid={wid}\n")
+                      fh.write(f"pr_num={pr_num}\n")
           _publish_site_rollups(
-              f"Rebuild adaptive priority queue and Pages rollups for {wid}",
-              ["CATALOG.md", "catalog/works.json", "catalog/notifications_log.json", "docs/"],
+              f"Rebuild adaptive priority queue and Pages rollups for {wid} [skip ci]",
+              ["CATALOG.md", "catalog/works.json", "docs/"],
           )
+          PY
+
+  notify-journal:
+    needs: merge-and-publish
+    if: ${{ needs.merge-and-publish.outputs.notify_wid != '' && vars.ENABLE_JOURNAL_NOTIFICATIONS == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python3 -m pip install numpy scipy lxml Pillow pypdf fonttools
+
+      - name: Dispatch editorial notification
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          WID: ${{ needs.merge-and-publish.outputs.notify_wid }}
+          PR_NUM: ${{ needs.merge-and-publish.outputs.pr_num }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_EMAIL_API_TOKEN: ${{ secrets.CLOUDFLARE_EMAIL_API_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          NOTIFY_FROM_ADDRESS: ${{ secrets.NOTIFY_FROM_ADDRESS }}
+          NOTIFY_REPLY_TO: ${{ secrets.NOTIFY_REPLY_TO }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+
+          sys.path.insert(0, "tools")
+          from contribution_ci import post_comment
+          from render_audit import render_audit
+
+          repo = os.environ["REPO"]
+          wid = os.environ["WID"]
+          pr_num = int(os.environ["PR_NUM"])
+
+          notify_proc = subprocess.run(
+              ["python3", "tools/notify_journal.py", "send", wid, "--ci"],
+              text=True, capture_output=True, check=False,
+          )
+          notify_result = {}
+          for line in reversed((notify_proc.stdout or "").splitlines()):
+              line = line.strip()
+              if line.startswith("{"):
+                  try:
+                      notify_result = json.loads(line)
+                  except Exception:
+                      notify_result = {}
+                  break
+          if notify_result.get("log_written"):
+              render_audit(Path("."), wid)
+              subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+              subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+              subprocess.run(["git", "add", "catalog/notifications_log.json", f"audits/{wid}", f"docs/audits/{wid}"], check=True)
+              diff = subprocess.check_output(["git", "status", "--porcelain"], text=True).strip()
+              if diff:
+                  subprocess.run(["git", "commit", "-m", f"Record journal notification for {wid} [skip ci]"], check=True)
+                  for attempt in range(1, 4):
+                      if subprocess.run(["git", "push", "origin", "main"], check=False).returncode == 0:
+                          break
+                      subprocess.run(["git", "fetch", "origin", "main"], check=True)
+                      subprocess.run(["git", "rebase", "origin/main"], check=True)
+                  else:
+                      raise RuntimeError("Failed to push notification log after 3 attempts")
+          n_status = str(notify_result.get("status") or "")
+          if n_status and n_status != "skipped_not_qualifying":
+              n_detail = str(notify_result.get("office_name") or notify_result.get("reason") or notify_result.get("error") or "")
+              post_comment(repo, pr_num, f"Editorial notification status for `{wid}`: `{n_status}`" + (f" ({n_detail})" if n_detail else ""))
           PY
