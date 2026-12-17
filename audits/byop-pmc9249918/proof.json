@@ -1,0 +1,471 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "byop-pmc9249918",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "unclear",
+  "headline_finding_note": "Pinned repo omits 2018 LULC, snow .rds, and RCP4.5/8.5 kernels and batch_trf.R fails at row 121 of 160, preventing end-to-end RF re-execution; workbook numbers remain consistent.",
+  "severity_tier": "tier1_headline_structural",
+  "headline_evidence": {
+    "check_id": "chk_missing_release_artifacts",
+    "primary_claim": "Example codes written in R for computing RF were provided on GitHub https://github.com/ouyangzt/Urban_Albedo_RF and ref. 66",
+    "corrected_result": "Pinned commit f7491d4ca570cdb98f9a7481a6d2c21231223c7b contains batch_trf.R and RCP2.6 kernels only, omitting ./LULC/LULC2018_3.csv, ./Snow/Snowcover_2018.rds, ./Snow/rcp*_snow*.rds, and all RCP4.5/RCP8.5 kernels (Kernal_45_*.csv, Kernal_85_*.csv), so SSP2-4.5 and SSP5-8.5 radiative forcings cannot be recomputed from the public repository.",
+    "reason": "While Source_Data_of_Figures.xlsx and Supplementary Table 5 lognormal ECS propagation are internally consistent with the abstract's 0.00107 C (2050) and 0.00152 C (2100) SSP2-4.5 warming figures, missing baseline/kernel inputs and the 1:160 loop bug prevent independent verification of the underlying spatial RF calculation.",
+    "reviewed_by": "gemini-3-pro"
+  },
+  "plain_summary": "The shared computer code for this urban-heating study cannot run as published because required input files are missing and a scenario loop runs past its table. At commit f7491d4 of ouyangzt/Urban_Albedo_RF, batch_trf.R loops 160 times on a 120-row grid, omits 2018 baseline land cover, all snow files, and all RCP4.5 and RCP8.5 kernels, and divides by 12 using unscaled positive kernels contrary to Equations 1 and 6. The figure workbook reproduces 0.00133 W/m^2 for 2050 SSP2-4.5 across 17,726 grid cells, while Equation 8 gives 1.45 Gt CO2-eq versus the printed 1.42 Gt CO2-eq.",
+  "work_meta": {
+    "id": "byop-pmc9249918",
+    "track": "ml-compbio",
+    "stratum": "bring_your_own",
+    "title": "Albedo changes caused by future urbanization contribute to global warming",
+    "doi": "10.1038/s41467-022-31558-z",
+    "pmcid": "PMC9249918",
+    "journal_name": "Nature Communications",
+    "journal_issn": "2041-1723",
+    "pub_year": 2022,
+    "subfield": "Climate Science / Earth Observation",
+    "is_retracted": false,
+    "authors": [
+      {"name": "Zutao Ouyang", "position": "first", "is_corresponding": true},
+      {"name": "Pietro Sciusco", "position": "middle"},
+      {"name": "Tong Jiao", "position": "middle"},
+      {"name": "Sarah Feron", "position": "middle"},
+      {"name": "Cheyenne Lei", "position": "middle"},
+      {"name": "Fei Li", "position": "middle"},
+      {"name": "Ranjeet John", "position": "middle"},
+      {"name": "Peilei Fan", "position": "middle"},
+      {"name": "Xia Li", "position": "middle"},
+      {"name": "Christopher A. Williams", "position": "middle"},
+      {"name": "Guangzhao Chen", "position": "middle"},
+      {"name": "Chenghao Wang", "position": "middle"},
+      {"name": "Jiquan Chen", "position": "last", "is_corresponding": true}
+    ],
+    "institutions": [],
+    "funders": [
+      "NASA LCLUC program (80NSSC20K0410)"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": "2021-03-20",
+      "accepted_date": "2022-06-22",
+      "published_date": "2022-07-01",
+      "turnaround_days": 459
+    },
+    "version_links": {},
+    "rights_basis": "open_access",
+    "rights_license": "cc-by-4.0",
+    "local_only": false
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Global radiative forcing and 100-year warming under SSP1-2.6, SSP2-4.5, and SSP5-8.5 reproducible via shared GitHub R code",
+      "location": "Code Availability & Results (Par11, Par12)",
+      "status": "discrepancy",
+      "check_id": "chk_missing_release_artifacts"
+    },
+    {
+      "role": "abstract",
+      "claim": "SSP2-4.5 2050 100-year warming 0.00107 [0.00057, 0.00179] degC matches Results Par12",
+      "location": "Abstract (Par1) vs Results (Par12)",
+      "status": "pass",
+      "check_id": "chk_abstract_results_ssp2_consistency"
+    },
+    {
+      "role": "table",
+      "claim": "Source_Data_of_Figures.xlsx sheets (Figure3, Figure4, Figure5) free of XML formula overrides or row cloning",
+      "location": "GitHub repository Source_Data_of_Figures.xlsx",
+      "status": "pass",
+      "check_id": "chk_source_data_xlsx_forensics"
+    },
+    {
+      "role": "supplement",
+      "claim": "Results Par11 SSP1-2.6 2050 RF (0.00128 W/m2) matches Supplementary Table 3 (0.001281 W/m2)",
+      "location": "Results (Par11) vs MOESM1_ESM.pdf p.10 Supplementary Table 3",
+      "status": "pass",
+      "check_id": "chk_results_supp_ssp1_2050_consistency"
+    },
+    {
+      "role": "supplement",
+      "claim": "batch_trf.R scenario loop bounds match 5 SSPs x 8 periods x 3 RCPs (120 scenarios)",
+      "location": "batch_trf.R lines 7-43",
+      "status": "discrepancy",
+      "check_id": "chk_batch_trf_loop_bounds"
+    },
+    {
+      "role": "supplement",
+      "claim": "batch_trf.R kernel sign/scaling and 12-month averaging match Methods Eqs. (1) and (6)",
+      "location": "Methods Sec7 vs batch_trf.R lines 157-169",
+      "status": "discrepancy",
+      "check_id": "chk_kernel_scaling_and_annual_mean"
+    },
+    {
+      "role": "supplement",
+      "claim": "Kernel/Kernal_26_50.csv tabular integrity across 17,726 1-degree grid cells",
+      "location": "GitHub repository Kernel/Kernal_26_50.csv",
+      "status": "pass",
+      "check_id": "chk_kernel_26_50_csv_forensics"
+    },
+    {
+      "role": "supplement",
+      "claim": "LULC/ssp1_2050_mosaic_m.csv tabular integrity across 17,726 1-degree grid cells",
+      "location": "GitHub repository LULC/ssp1_2050_mosaic_m.csv",
+      "status": "pass",
+      "check_id": "chk_lulc_ssp1_2050_csv_forensics"
+    },
+    {
+      "role": "supplement",
+      "claim": "Sandbox reproduction of Source_Data_of_Figures.xlsx SSP2-4.5 2050 RF (0.00133 W/m2), grid-ID join, Eq. (8) GWP, and ECS lognormal propagation",
+      "location": "Source_Data_of_Figures.xlsx, Kernel/Kernal_26_50.csv, LULC/ssp1_2050_mosaic_m.csv",
+      "status": "pass",
+      "check_id": "chk_reexec_source_data_and_gwp"
+    },
+    {
+      "role": "registry_history",
+      "claim": "Clinical trial pre-registration history",
+      "location": "Methods and Declarations",
+      "status": "untested",
+      "reason": "Not applicable: PMC9249918 is an earth-science and climate-modeling study using MODIS land cover, albedo look-up maps, and CMIP5 projections rather than an interventional clinical trial."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk_missing_release_artifacts",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "source_locator": {
+        "source_id": "pmc_pmc9249918",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "10.15482/USDA.ADC/1523392 65 . Source data for figures are provided in ref. 66 . Code availability Example codes written in R for computing RF were provided on GitHub https://github.com/ouyangzt/Urban_Albedo_RF and ref. 66 , and more detailed codes will be",
+        "xpath": ".//notes"
+      },
+      "params": {
+        "mode": "missing_release_artifact",
+        "repo": "ouyangzt/Urban_Albedo_RF",
+        "commit_sha": "f7491d4ca570cdb98f9a7481a6d2c21231223c7b",
+        "tree_source_id": "gh_tree_f7491d4",
+        "script_path": "batch_trf.R",
+        "expected_artifact_globs": [
+          "*LULC2018_3.csv",
+          "*Snowcover_2018.rds",
+          "*Kernal_45_*.csv",
+          "*Kernal_85_*.csv",
+          "SW_Kernal/*",
+          "Albedo/*"
+        ]
+      },
+      "falsification_checks": {
+        "commit_sha_pinned_verified": "Resolved default branch main of ouyangzt/Urban_Albedo_RF via GitHub API to commit f7491d4ca570cdb98f9a7481a6d2c21231223c7b (64 blobs, truncated=false).",
+        "other_branches_or_configs_checked": "Inspected all 64 blobs across Albedo_LUM/, Kernel/, LULC/, Radiation/, Snow/, and root; repository has only branch main and lacks baseline LULC2018_3.csv, all .rds snow files, and all RCP4.5/RCP8.5 radiative kernels.",
+        "paper_version_matches_repo_timeline": "Published 2022-07-01 linking https://github.com/ouyangzt/Urban_Albedo_RF; single commit tree inspected at HEAD f7491d4ca570cdb98f9a7481a6d2c21231223c7b."
+      }
+    },
+    {
+      "id": "chk_batch_trf_loop_bounds",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "source_locator": {
+        "source_id": "pmc_pmc9249918",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "future socioeconomic and environmental conditions, so we included simulated urban lands under three scenarios (Supplementary Table 1 ): Sustainability -SSP1, Middle of the Road - SSP2, and Fossil-fueled Development - SSP5 53",
+        "xpath": ".//sec[@id='Sec7']",
+        "anchored_numbers": ["1"]
+      },
+      "additional_locators": [
+        {
+          "source_id": "gh_batch_trf",
+          "source_kind": "repo_code_file",
+          "verbatim_quote": "nddsf<-read.csv(\"./Radiation/nddsf.csv\") nbdsf<-read.csv(\"./Radiation/nbdsf.csv\") ##read kernel for(k in 1:160) { past<-read.csv(\"./LULC/LULC2018_3.csv\") ##read in land cover percentage data future<-read.csv(paste0(\"./LULC/\",trf[k,1],\"_\",2000+trf[k,2],\"_mosaic_m.csv\"))",
+          "line_start": 33,
+          "line_end": 43,
+          "anchored_numbers": ["1", "160"]
+        }
+      ],
+      "params": {
+        "mode": "parameter_or_logic_contradiction",
+        "repo": "ouyangzt/Urban_Albedo_RF",
+        "commit_sha": "f7491d4ca570cdb98f9a7481a6d2c21231223c7b",
+        "code_source_id": "gh_batch_trf",
+        "file_path": "batch_trf.R",
+        "line_start": 7,
+        "line_end": 43,
+        "required_code_substrings": [
+          "for(k in 1:160)",
+          "c(\"rcp26\",\"rcp45\",\"rcp85\")"
+        ],
+        "forbidden_override_substrings": [
+          "\"No_Change\","
+        ],
+        "paper_claim_contradicted": true
+      },
+      "falsification_checks": {
+        "commit_sha_pinned_verified": "SHA-256 of batch_trf.R at f7491d4ca570cdb98f9a7481a6d2c21231223c7b verified as b810645cd3b02d96df0e989f22458b3b8ec8e5f984b851a275604627d51a89a9.",
+        "other_branches_or_configs_checked": "Checked full 181-line batch_trf.R; expand.grid on lines 7-9 builds 5*8*3=120 rows (after removing 'No_Change' still referenced on lines 70 and 143), so iterations k=121..160 evaluate trf[k,] to NA.",
+        "paper_version_matches_repo_timeline": "Single R script in repository at f7491d4ca570cdb98f9a7481a6d2c21231223c7b linked from PMC9249918 Code availability."
+      }
+    },
+    {
+      "id": "chk_kernel_scaling_and_annual_mean",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "source_locator": {
+        "source_id": "pmc_pmc9249918",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "shortwave radiation; dividing by -100 is for matching the CESM1.1.2 kernel definition of a 0.01 change in surface albedo. Estimation of albedo change and RF We analyzed the RF in 2018 due to albedo changes caused",
+        "xpath": ".//sec[@id='Sec7']",
+        "anchored_numbers": ["0.01"]
+      },
+      "additional_locators": [
+        {
+          "source_id": "gh_batch_trf",
+          "source_kind": "repo_code_file",
+          "verbatim_quote": "deltaa=Albedo_f[[13]][,j+1]-Albedo_p[[i]][,j+1] forcings[,i+1]=forcings[,i+1]+deltap*deltaa*(kernal[,j+3]*(-1)) } forcings[,i+1]=forcings[,i+1]/12 } rf2<-forcings%>% replace(is.na(.), 0)%>% mutate(Total_rf=rowSums(.[2:18]))%>%left_join(m2,by=\"ID\")%>%",
+          "line_start": 162,
+          "line_end": 173,
+          "anchored_numbers": ["3", "1"]
+        }
+      ],
+      "params": {
+        "mode": "parameter_or_logic_contradiction",
+        "repo": "ouyangzt/Urban_Albedo_RF",
+        "commit_sha": "f7491d4ca570cdb98f9a7481a6d2c21231223c7b",
+        "code_source_id": "gh_batch_trf",
+        "file_path": "batch_trf.R",
+        "line_start": 157,
+        "line_end": 169,
+        "required_code_substrings": [
+          "kernal[,j+3]*(-1)",
+          "forcings[,i+1]=forcings[,i+1]/12"
+        ],
+        "forbidden_override_substrings": [
+          "/(-100)",
+          "/ (-100)",
+          "* 100"
+        ],
+        "paper_claim_contradicted": true
+      },
+      "falsification_checks": {
+        "commit_sha_pinned_verified": "batch_trf.R (SHA-256 b810645cd3b02d96df0e989f22458b3b8ec8e5f984b851a275604627d51a89a9) and Kernel/Kernal_26_50.csv (SHA-256 5b8f3530ace727e40ca6b0edd9683c66c7dfe42415141e2834ae4ff1900a456b) pinned at f7491d4ca570cdb98f9a7481a6d2c21231223c7b.",
+        "other_branches_or_configs_checked": "Inspected Kernel/Kernal_26_50.csv and Kernel/Kernal_26_100.csv directly: kernel values are positive unscaled [0.0, 332.271] W/m2 (mean 138.690), confirming the code cancels the printed Eq. (1) /(-100) typo and adds the /12 monthly average omitted from printed Eq. (6).",
+        "paper_version_matches_repo_timeline": "Methods Sec7 in published PMC9249918 JATS XML compared against batch_trf.R in the linked GitHub repo."
+      }
+    },
+    {
+      "id": "chk_source_data_xlsx_forensics",
+      "check_type": "spreadsheet_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9249918",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "10.15482/USDA.ADC/1523392 65 . Source data for figures are provided in ref. 66 .",
+        "xpath": ".//notes"
+      },
+      "params": {
+        "dataset_source_id": "gh_source_data_xlsx",
+        "filename": "Source_Data_of_Figures.xlsx",
+        "mode": "full"
+      },
+      "falsification_checks": {
+        "methods_quote": "Source data for figures are provided in ref. 66. Example codes written in R for computing RF were provided on GitHub https://github.com/ouyangzt/Urban_Albedo_RF"
+      }
+    },
+    {
+      "id": "chk_kernel_26_50_csv_forensics",
+      "check_type": "spreadsheet_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9249918",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "shortwave radiation; dividing by -100 is for matching the CESM1.1.2 kernel definition of a 0.01 change in surface albedo.",
+        "xpath": ".//sec[@id='Sec11']"
+      },
+      "params": {
+        "dataset_source_id": "gh_kernel_26_50",
+        "filename": "Kernal_26_50.csv",
+        "mode": "full"
+      },
+      "falsification_checks": {
+        "methods_quote": "we approximated the future kernels using an empirical parameterization following Bright et al.59"
+      }
+    },
+    {
+      "id": "chk_lulc_ssp1_2050_csv_forensics",
+      "check_type": "spreadsheet_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9249918",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "future socioeconomic and environmental conditions, so we included simulated urban lands under three scenarios (Supplementary Table 1 ): Sustainability -SSP1, Middle of the Road - SSP2, and Fossil-fueled Development - SSP5 53",
+        "xpath": ".//sec[@id='Sec7']"
+      },
+      "params": {
+        "dataset_source_id": "gh_lulc_ssp1_2050",
+        "filename": "ssp1_2050_mosaic_m.csv",
+        "mode": "full"
+      },
+      "falsification_checks": {
+        "methods_quote": "For future urban land cover distributions, we used the global urban land expansion products simulated under the SSPs for 2030-2100 (i.e., Chen-2020)4."
+      }
+    },
+    {
+      "id": "chk_reexec_source_data_and_gwp",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9249918",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "[0.00102,0.00206] W/m 2 (~1.37 [1.09, 2.20] Gt CO 2 -eq) under SSP1-2.6, and it increases to 0.00133 [0.00107, 0.00202] W/m 2 (~1.42 [1.15,2.16] Gt CO2-eq) under SSP2-4.5, and further increases",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": ["0.00133"]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "blob_gh_source_data_xlsx.xlsx",
+            "sha256": "112224b0266b0806086d98f01017d82b0f7e67fde71c8df6a81451daf58c831b"
+          },
+          {
+            "filename": "blob_gh_kernel_26_50.csv",
+            "sha256": "5b8f3530ace727e40ca6b0edd9683c66c7dfe42415141e2834ae4ff1900a456b"
+          },
+          {
+            "filename": "blob_gh_lulc_ssp1_2050.csv",
+            "sha256": "82c2e4a726d35af8f25684d0ec4f0fe159aafb363b04f5f87e94974a71acb077"
+          }
+        ],
+        "target_metric_key": "ssp2_2050_rf_m",
+        "published_target": 0.00133,
+        "tolerance": 0.00001,
+        "expected_mode": "clean_reproduction"
+      },
+      "falsification_checks": {
+        "methods_quote": "The estimated global RF is 0.00128 [0.00102,0.00206] W/m2 (~1.37 [1.09, 2.20] Gt CO2-eq) under SSP1-2.6, and it increases to 0.00133 [0.00107, 0.00202] W/m2 (~1.42 [1.15,2.16] Gt CO2-eq) under SSP2-4.5"
+      }
+    },
+    {
+      "id": "chk_abstract_results_ssp2_consistency",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9249918",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "intermediate emission scenario (SSP2-4.5) would yield a 100-year average warming effect of 0.00107 [0.00057,0.00179] °C and 0.00152 [0.00078,0.00259] °C, respectively, through altering the",
+        "xpath": ".//abstract",
+        "anchored_numbers": ["0.00107", "0.00057", "0.00179"]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9249918",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "equivalent to 0.00104 [0.00053,0.00177] °C of warming under the low emission scenario SSP1-2.6, 0.00107 [0.00057,0.00179] °C under the intermediate emission scenario SSP2-4.5, and 0.00128 [0.00068,0.00215]",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": ["0.00107", "0.00057", "0.00179"]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "100-year global mean surface temperature warming",
+            "arm": "SSP2-4.5",
+            "time": "2050 relative to 2018",
+            "population": "global terrestrial urban expansion",
+            "adjustment": "equilibrium climate sensitivity Monte Carlo",
+            "scale": "mean and 90% CI",
+            "unit": "degC",
+            "location": "Abstract",
+            "value": 0.00107,
+            "lower": 0.00057,
+            "upper": 0.00179,
+            "decimals": 5
+          },
+          "right": {
+            "endpoint": "100-year global mean surface temperature warming",
+            "arm": "SSP2-4.5",
+            "time": "2050 relative to 2018",
+            "population": "global terrestrial urban expansion",
+            "adjustment": "equilibrium climate sensitivity Monte Carlo",
+            "scale": "mean and 90% CI",
+            "unit": "degC",
+            "location": "Results Par12",
+            "value": 0.00107,
+            "lower": 0.00057,
+            "upper": 0.00179,
+            "decimals": 5
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {"locator": 0, "cell": "Abstract SSP2-4.5 2050 mean", "literal": "0.00107"},
+        "inputs.left.lower": {"locator": 0, "cell": "Abstract SSP2-4.5 2050 lower", "literal": "0.00057"},
+        "inputs.left.upper": {"locator": 0, "cell": "Abstract SSP2-4.5 2050 upper", "literal": "0.00179"},
+        "inputs.right.value": {"locator": 1, "cell": "Results Par12 SSP2-4.5 2050 mean", "literal": "0.00107"},
+        "inputs.right.lower": {"locator": 1, "cell": "Results Par12 SSP2-4.5 2050 lower", "literal": "0.00057"},
+        "inputs.right.upper": {"locator": 1, "cell": "Results Par12 SSP2-4.5 2050 upper", "literal": "0.00179"}
+      },
+      "falsification_checks": {
+        "methods_quote": "We then conducted Monte Carlo simulations that draw 5000 random samples from each distribution to jointly estimate the uncertainties of global mean surface air temperature changes."
+      }
+    },
+    {
+      "id": "chk_results_supp_ssp1_2050_consistency",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9249918",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "project more urban expansion and a higher temperature increase. The estimated global RF is 0.00128 [0.00102,0.00206] W/m 2 (~1.37 [1.09, 2.20] Gt CO 2 -eq) under SSP1-2.6, and it increases",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": ["0.00128"]
+      },
+      "additional_locators": [
+        {
+          "source_id": "si_moesm1",
+          "source_kind": "oa_pdf",
+          "page_start": 10,
+          "page_end": 10,
+          "verbatim_quote": "0.001281",
+          "anchored_numbers": ["0.001281"]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "global top-of-atmosphere radiative forcing",
+            "arm": "SSP1-2.6",
+            "time": "2050 relative to 2018",
+            "population": "global terrestrial urban expansion",
+            "adjustment": "NCEP diffuse and direct ratios",
+            "scale": "mean",
+            "unit": "W/m2",
+            "location": "Results Par11",
+            "value": 0.00128,
+            "decimals": 5
+          },
+          "right": {
+            "endpoint": "global top-of-atmosphere radiative forcing",
+            "arm": "SSP1-2.6",
+            "time": "2050 relative to 2018",
+            "population": "global terrestrial urban expansion",
+            "adjustment": "NCEP diffuse and direct ratios",
+            "scale": "mean",
+            "unit": "W/m2",
+            "location": "Supplementary Table 3",
+            "value": 0.001281,
+            "decimals": 6
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {"locator": 0, "cell": "Results Par11 SSP1-2.6 2050 RF mean", "literal": "0.00128"},
+        "inputs.right.value": {"locator": 1, "cell": "Supplementary Table 3 SSP1-2.6 2050-2018 RF", "literal": "0.001281"}
+      },
+      "falsification_checks": {
+        "methods_quote": "RF: the RF estimates based on NCEP diffuse and direct radiation ratios both for the present (2018) and for the future (2050, 2100)."
+      }
+    }
+  ]
+}
