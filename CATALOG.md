@@ -1,11 +1,12 @@
 # Academic audit catalog
 
-Verified audits: 1990 (479 confirmed findings, 1511 clean controls) | Open cohort works in queue: 64103
+Verified audits: 1991 (479 confirmed findings, 1512 clean controls) | Open cohort works in queue: 64102
 
 ## Published machine-verified audits
 
 | Work ID | Track | Verdict | Codes | Journal | Title | Plain-English Summary | Page |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `educ-pmc10607076` | `education-policy` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | Journal of Intelligence | Judgments of Learning Following Retrieval Practice Produce Minimal Reactivity Effect on Learning of  | The three experiments show no clear improvement from predicting recall. I recalculated the final-test statistics of 0.57, −0.15 and 0.97 from the records. Their one-sided probabilities are about 0.285, 0.559 and 0.167. None reaches 0.05. | [Audit](https://academicaudit.site/audits/educ-pmc10607076/) |
 | `educ-pmc12214691` | `education-policy` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | NPJ science of learning | Creativity supports learning through associative thinking | People who made more distant word associations generally recalled more words the next day. I reproduced the two reported correlations of 0.38 and 0.37. In the second study the correlation was 0.23 for goal-directed responses and only 0.01 for free responses. | [Audit](https://academicaudit.site/audits/educ-pmc12214691/) |
 | `educ-pmc11125466` | `education-policy` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | PloS one | ChatGPT-generated help produces learning gains equivalent to human tutor-authored help on mathematic | Students who got ChatGPT hints gained more than those who got no hints. The 274 records give average gains of 17.00, 11.62 and 1.85 percentage points with ChatGPT, human hints and no hints. The adjusted comparison between the two hint sources gives p = 0.416. This does not establish equivalence. | [Audit](https://academicaudit.site/audits/educ-pmc11125466/) |
 | `educ-pmc11235102` | `education-policy` | `FINDING_CONFIRMED` | `CLAIM_CONSISTENCY_MISMATCH, REPRODUCED_CLEAN, UNDECLARED_SUBSET_DEPENDENCE` | CBE life sciences education | Few LGBTQ+ Science and Engineering Instructors Come Out to Students, Despite Potential Benefits | The rapport result depends on which students are included. The posted code removes 149 of 666 students based on a response after the video. With that filter, 443 complete cases give an estimated increase of 0.137 and p = 0.025, matching Table S5. Keeping all 574 complete cases gives 0.051 and p = 0.373. The direction stays positive, but the broader comparison no longer gives clear evidence of an increase. | [Audit](https://academicaudit.site/audits/educ-pmc11235102/) |
