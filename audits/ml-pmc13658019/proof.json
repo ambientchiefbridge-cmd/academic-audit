@@ -1,0 +1,386 @@
+{
+  "schema": "academic-audit-proof.v2",
+  "work_id": "ml-pmc13658019",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Primary Bifidobacterium depletion, SCFA potential, IPA links, NYHA improvement, and grouped ML discrimination (AUC 0.93-0.95) stand; Figure 3a, ED Fig. 4c-d, ML reporting, and Table 1 contain verified errors.",
+  "severity_tier": "tier1_headline_structural",
+  "plain_summary": "The primary findings connecting Bifidobacterium depletion and indole-3-propionic acid to milder heart failure and functional improvement reproduce cleanly, and leak-free multi-omic models keep high discrimination. However, the Figure 3a microbiome-cytokine correlation matrix and Extended Data Figure 4c-d analyses pooled all 85 repeated-visit heart failure records instead of the 58 baseline subjects claimed in the text, causing the highlighted L-arginine/ornithine associations with TNF and CRP to lose significance when restricted to baseline. In addition, the published classifier code uses 976 features scaled inside cross-validation rather than 988 pre-split features (with an internal n = 132 vs 133 mismatch and 52% subject overlap across random splits), while Table 1 reports an impossible 96.7% beta-blocker proportion for n = 59 and wrong healthy GERD values relative to Supplementary Table 1.",
+  "what_still_stands": "The study's headline findings on lower gut microbial alpha-diversity, depletion of Bifidobacterium and short-chain fatty acid pathways, inverse associations with heart failure severity, longitudinal Bifidobacterium association with NYHA improvement (Padj = 0.024 across B. breve, B. longum, and B. pseudocatenulatum), in vitro Bifidobacterium IPA secretion (Padj = 0.035), and patient-grouped multi-omic classification performance (Pathways AUC ~0.932 and combined AUC ~0.934-0.954) remain intact.",
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Bifidobacterium species association with NYHA functional improvement and in vitro IPA secretion BH-adjusted FDR",
+      "location": "Results Sec12, Fig. 6a-c, Supplementary Tables 12 and 14, Source Data Fig. 6",
+      "status": "pass",
+      "check_id": "c1_primary_bifido_ipa_repro"
+    },
+    {
+      "role": "abstract",
+      "claim": "Heart failure microbiome pathway-cytokine correlations (n = 58 baseline HF) and L-arginine/ornithine-TNF/CRP links",
+      "location": "Abstract, Results Sec7, Fig. 3a, Extended Data Fig. 4c-d, Methods Sec34",
+      "status": "discrepancy",
+      "check_id": "c2_fig3a_baseline_subset_dependence"
+    },
+    {
+      "role": "supplement",
+      "claim": "Multi-omic ML model specification (988 features standardized pre-split vs 976 features scaled inside caret::train in pinned Rmd code)",
+      "location": "Methods Sec39 and archived main_code_file.Rmd lines 765-942",
+      "status": "discrepancy",
+      "check_id": "c3_ml_code_feature_and_scaling_drift"
+    },
+    {
+      "role": "figure",
+      "claim": "Code implementation of Fig. 3a HF Spearman correlation matrix slicing all visits [50:135] without baseline filtering",
+      "location": "Methods Sec34 and main_code_file.Rmd lines 683-689",
+      "status": "discrepancy",
+      "check_id": "c4_fig3a_code_row_slice_drift"
+    },
+    {
+      "role": "figure",
+      "claim": "Multi-omic ML sample count consistency across Methods Sec39 (n = 132) and Fig. 3b caption (n = 133)",
+      "location": "Methods Sec39 and Fig. 3b caption",
+      "status": "discrepancy",
+      "check_id": "c5_ml_sample_count_mismatch"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 baseline beta-blocker prevalence (96.7% of n = 59 HF subjects)",
+      "location": "Table 1 Medications section and Supplementary Table 1",
+      "status": "discrepancy",
+      "check_id": "c6_table1_beta_blocker_granularity"
+    },
+    {
+      "role": "table",
+      "claim": "HF clinical outcome subgroup partition (n = 47 no poor outcome + n = 12 poor outcome = 59 HF subjects)",
+      "location": "Fig. 5b, Fig. 5d, and Results Sec3",
+      "status": "pass",
+      "check_id": "c7_table_outcome_flow_clean"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1_primary_bifido_ipa_repro",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13658019",
+        "source_kind": "jats_xml",
+        "xpath": "//sec[@id='Sec12']",
+        "verbatim_quote": "Bifidobacterium longum (Fig. 6b ), Bifidobacterium breve and Bifidobacterium pseudocatenulatum were associated with between-visit NYHA class improvement ( P = 0.013, P = 0.014 and P = 0.018, respectively; P adj = 0.024 for all; Supplementary Table 12 )",
+        "anchored_numbers": ["0.013", "0.014", "0.018", "0.024"]
+      },
+      "params": {
+        "script": "repro_primary.py",
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "bif_longum_nyha_padj",
+        "published_target": 0.024,
+        "tolerance": 0.0005,
+        "datasets": [
+          {
+            "filename": "blob_s3_moesm3.xlsx",
+            "sha256": "c6ceb459a9997f54d208193a1667e312e910d95a00ffb10ee63c3ad02f84cb4b"
+          },
+          {
+            "filename": "blob_s3_moesm8.xlsx",
+            "sha256": "634da0d7e044e0a4c82cbb8f679ccd4d12da398d1df15aa0e65f6319045806e6"
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Bifidobacterium longum (Fig. 6b ), Bifidobacterium breve and Bifidobacterium pseudocatenulatum were associated with between-visit NYHA class improvement ( P = 0.013, P = 0.014 and P = 0.018, respectively; P adj = 0.024 for all; Supplementary Table 12 )"
+      }
+    },
+    {
+      "id": "c2_fig3a_baseline_subset_dependence",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "UNDECLARED_SUBSET_DEPENDENCE",
+      "source_locator": {
+        "source_id": "pmc_pmc13658019",
+        "source_kind": "jats_xml",
+        "xpath": "//fig[@id='Fig3']",
+        "verbatim_quote": "performed on pairwise Spearman correlations for the baseline samples from the HF cohort ( n = 58; left) and applied to the pathway-cytokine correlations within the healthy cohort ( n = 48; right).",
+        "anchored_numbers": ["58", "48"]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13658019",
+          "source_kind": "jats_xml",
+          "xpath": "//article-meta/abstract",
+          "verbatim_quote": "Here we show that patients with HF have depletion of anti-inflammatory Bifidobacterium and reduced short-chain fatty acid biosynthetic potential, alongside altered microbiome-immune system interactions.",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13658019",
+          "source_kind": "jats_xml",
+          "xpath": "//sec[@id='Sec34']",
+          "verbatim_quote": "Pairwise Spearman correlations between 100 most abundant microbial pathways and 76 cytokines were calculated for patients with HF ( n = 58) with hierarchical clustering at both pathway and cytokine levels.",
+          "anchored_numbers": ["100", "76", "58"]
+        }
+      ],
+      "params": {
+        "script": "repro.py",
+        "expected_mode": "mechanism_finding",
+        "mechanism_type": "undeclared_subset",
+        "target_metric_key": "spearman_pwy7184_sdf1a_b_cxcl12",
+        "published_target": 0.218089,
+        "tolerance": 0.001,
+        "divergence_threshold": 0.05,
+        "datasets": [
+          {
+            "filename": "blob_figshare_dataset.bin",
+            "sha256": "59b0413e3bbb8b306f64f25a4a32e11aa65b4747d9f21cc724ca50a557d26c3e"
+          },
+          {
+            "filename": "blob_s3_moesm5_fig3.xlsx",
+            "sha256": "f924e186fd1d35203af411ef6ecaafc08534dd2ee3c3c5f115719488e1808412"
+          },
+          {
+            "filename": "blob_s3_moesm13.xlsx",
+            "sha256": "35ea4ecfcd9eb9b1b9a50c43f3c13de9c03d25da5f49954ccb7e84a34830bbb0"
+          }
+        ]
+      },
+      "falsification_checks": {
+        "dataset_sha256_verified": true,
+        "exclusions_searched": true,
+        "methods_quote": "Pairwise Spearman correlations between 100 most abundant microbial pathways and 76 cytokines were calculated for patients with HF ( n = 58) with hierarchical clustering at both pathway and cytokine levels."
+      }
+    },
+    {
+      "id": "c3_ml_code_feature_and_scaling_drift",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "source_locator": {
+        "source_id": "pmc_pmc13658019",
+        "source_kind": "jats_xml",
+        "xpath": "//sec[@id='Sec39']",
+        "verbatim_quote": "This filtering left four data types for the analysis: laboratory tests ( n = 53), cytokines ( n = 76), microbial taxa ( n = 553) and pathways ( n = 306). Each of the 988 variables was first standardized (zero centered and scaled) among 132 individual data points (84 HF data points from 58 unique HF patients and 48 healthy participants), after which 80% of the samples were randomly selected from stratified groups as the training set.",
+        "anchored_numbers": ["53", "76", "553", "306", "988", "132", "84", "58", "48", "80"]
+      },
+      "params": {
+        "mode": "parameter_or_logic_contradiction",
+        "repo": "handuos/HF-GMB",
+        "commit_sha": "1da64b8b06869d7bd1d48670d1cc2e8dd27c7a0d",
+        "file_path": "main_code_file.Rmd",
+        "code_source_id": "zenodo_main_rmd",
+        "line_start": 765,
+        "line_end": 942,
+        "required_code_substrings": [
+          "preproc.md <- c(\"center\", \"scale\")",
+          "fit.all <- train(nyha_tf~., data=dataset, method=\"glmnet\", metric=metric, preProc=preproc.md, trControl=trainControl)",
+          "rep(\"Labs\", 45), rep(\"Cytokines\", 76), rep(\"Microbial_Pathways\", 306), rep(\"Microbial_Taxa\", 549)"
+        ],
+        "forbidden_override_substrings": [
+          "rep(\"Labs\", 53)",
+          "rep(\"Microbial_Taxa\", 553)"
+        ],
+        "paper_claim_contradicted": true
+      },
+      "falsification_checks": {
+        "commit_sha_pinned_verified": true,
+        "other_branches_or_configs_checked": true,
+        "paper_version_matches_repo_timeline": true
+      }
+    },
+    {
+      "id": "c4_fig3a_code_row_slice_drift",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "source_locator": {
+        "source_id": "pmc_pmc13658019",
+        "source_kind": "jats_xml",
+        "xpath": "//sec[@id='Sec34']",
+        "verbatim_quote": "Pairwise Spearman correlations between 100 most abundant microbial pathways and 76 cytokines were calculated for patients with HF ( n = 58) with hierarchical clustering at both pathway and cytokine levels.",
+        "anchored_numbers": ["100", "76", "58"]
+      },
+      "params": {
+        "mode": "parameter_or_logic_contradiction",
+        "repo": "handuos/HF-GMB",
+        "commit_sha": "1da64b8b06869d7bd1d48670d1cc2e8dd27c7a0d",
+        "file_path": "main_code_file.Rmd",
+        "code_source_id": "zenodo_main_rmd",
+        "line_start": 683,
+        "line_end": 689,
+        "required_code_substrings": [
+          "data1 = gmb_data[50:135, ]",
+          "cor1 = rcorr(as.matrix(data1), type = \"spearman\")"
+        ],
+        "forbidden_override_substrings": [
+          "visit_number == \"baseline\"",
+          "filter(visit_number"
+        ],
+        "paper_claim_contradicted": true
+      },
+      "falsification_checks": {
+        "commit_sha_pinned_verified": true,
+        "other_branches_or_configs_checked": true,
+        "paper_version_matches_repo_timeline": true
+      }
+    },
+    {
+      "id": "c5_ml_sample_count_mismatch",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc13658019",
+        "source_kind": "jats_xml",
+        "xpath": "//sec[@id='Sec39']",
+        "verbatim_quote": "among 132 individual data points (84 HF data points from 58 unique HF patients and 48 healthy participants)",
+        "anchored_numbers": ["132", "84", "58", "48"]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13658019",
+          "source_kind": "jats_xml",
+          "xpath": "//fig[@id='Fig3']",
+          "verbatim_quote": "The algorithm included clinical laboratory data (53 features), cytokines (76 features), and microbiome taxonomic (all ranks; 553 features) and functional pathway data (306 features) from all visits ( n = 133).",
+          "anchored_numbers": ["53", "76", "553", "306", "133"]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "unit": "observations",
+          "partition": true,
+          "parts": [84, 48],
+          "reported_total": 133
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Methods Sec39 HF observations",
+          "literal": "84"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Methods Sec39 healthy observations",
+          "literal": "48"
+        },
+        "inputs.reported_total": {
+          "locator": 1,
+          "cell": "Fig. 3b total visits",
+          "literal": "133"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": true,
+        "alternative_explanation_checked": true,
+        "methods_quote": "among 132 individual data points (84 HF data points from 58 unique HF patients and 48 healthy participants)"
+      }
+    },
+    {
+      "id": "c6_table1_beta_blocker_granularity",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13658019",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab1']",
+        "verbatim_quote": "Chronic HF ( n = 59; mean (s.d.), median [IQR] or %) Healthy ( n = 50; mean (s.d.), median [IQR] or %) P value",
+        "anchored_numbers": ["59", "50"]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13658019",
+          "source_kind": "jats_xml",
+          "xpath": "//table-wrap[@id='Tab1']",
+          "verbatim_quote": "Beta blocker 96.7% 8.0% 3.84 × 10 -26",
+          "anchored_numbers": ["96.7", "8.0", "3.84"]
+        },
+        {
+          "source_id": "pmc_pmc13658019",
+          "source_kind": "jats_xml",
+          "xpath": "//table-wrap[@id='Tab2']",
+          "verbatim_quote": "Total symptom score 92.7 [75, 100]",
+          "anchored_numbers": ["92.7", "75", "100"]
+        }
+      ],
+      "params": {
+        "n": 59,
+        "reported_mean": 0.967,
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "input_bindings": {
+        "reported_mean": {
+          "locator": 1,
+          "cell": "Table 1 Beta blocker HF proportion",
+          "literal": "96.7",
+          "operation": "ratio",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "Table 1 Beta blocker pct",
+              "literal": "96.7"
+            },
+            {
+              "locator": 2,
+              "cell": "Percentage unit divisor",
+              "literal": "100"
+            }
+          ]
+        }
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": true,
+        "items_quote": "Chronic HF ( n = 59; mean (s.d.), median [IQR] or %)",
+        "unweighted_sample_confirmed": true
+      }
+    },
+    {
+      "id": "c7_table_outcome_flow_clean",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13658019",
+        "source_kind": "jats_xml",
+        "xpath": "//fig[@id='Fig5']",
+        "verbatim_quote": "IPA (targeted metabolomics) was associated with lower risk of poor clinical outcome ( n = 47) and overall milder HF",
+        "anchored_numbers": ["47"]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13658019",
+          "source_kind": "jats_xml",
+          "xpath": "//fig[@id='Fig5']",
+          "verbatim_quote": "Total circulating glycocholic acid (primary conjugated BA) was associated with more severe HF (poor clinical outcome n = 12, NYHA III-IV n = 14, NT-proBNP n = 59)",
+          "anchored_numbers": ["12", "14", "59"]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "unit": "people",
+          "partition": true,
+          "parts": [47, 12],
+          "reported_total": 59
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Fig. 5b no poor outcome count",
+          "literal": "47"
+        },
+        "inputs.parts.1": {
+          "locator": 1,
+          "cell": "Fig. 5d poor outcome count",
+          "literal": "12"
+        },
+        "inputs.reported_total": {
+          "locator": 1,
+          "cell": "Fig. 5d total HF cohort",
+          "literal": "59"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "We recruited 59 adults with chronic systolic HF and 50 healthy controls."
+      }
+    }
+  ]
+}
