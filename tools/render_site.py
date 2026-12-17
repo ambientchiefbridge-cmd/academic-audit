@@ -251,6 +251,18 @@ def wilson_ci(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
     return round(max(0.0, center - half), 4), round(min(1.0, center + half), 4)
 
 
+def _institution_records(value: Any) -> list[dict[str, Any]]:
+    """Accept name-only affiliations in older bundles alongside ROR records."""
+    entries = value if isinstance(value, list) else [value]
+    records = []
+    for entry in entries:
+        if isinstance(entry, dict):
+            records.append(entry)
+        elif isinstance(entry, str) and entry.strip():
+            records.append({"name": entry.strip()})
+    return records
+
+
 def load_published_audits(root: Path) -> list[dict[str, Any]]:
     audits_dir = root / "audits"
     records: list[dict[str, Any]] = []
@@ -379,7 +391,7 @@ def load_published_audits(root: Path) -> list[dict[str, Any]]:
                 "prior_scrutiny_sources": ps_info["sources"],
                 "authors": work_meta.get("authors") or [],
                 "authors_truncated": bool(work_meta.get("authors_truncated", False)),
-                "institutions": work_meta.get("institutions") or [],
+                "institutions": _institution_records(work_meta.get("institutions")),
                 "editors": work_meta.get("editors") or [],
                 "turnaround_days": (work_meta.get("review_timeline") or {}).get("turnaround_days"),
             }

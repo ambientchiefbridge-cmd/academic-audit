@@ -16,7 +16,7 @@ TOOLS = ROOT / "tools"
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
-from render_site import render_site  # noqa: E402
+from render_site import _institution_records, render_site  # noqa: E402
 from render_wordclouds import (  # noqa: E402
     WC_HEIGHT,
     WC_WIDTH,
@@ -106,6 +106,13 @@ def _sample_records() -> list[dict]:
 
 
 class WordCloudTests(unittest.TestCase):
+    def test_name_only_institution_metadata(self) -> None:
+        record = {"name": "Example University", "ror": "00f54p054"}
+        legacy = {"name": "Sinop University, Sinop, Turkey"}
+        self.assertEqual(_institution_records(legacy["name"]), [legacy])
+        self.assertEqual(_institution_records([None, "", record, legacy["name"]]), [record, legacy])
+        self.assertEqual(_institution_records(None), [])
+
     def test_collect_counts_deduplicates_authors_and_institutions(self) -> None:
         counts = collect_wordcloud_counts(_sample_records())
         auth = counts["authors"]
@@ -219,7 +226,7 @@ class WordCloudTests(unittest.TestCase):
 
             fixtures = [
                 ("clin-pmc2001", "FINDING_CONFIRMED", "DECISION_P_MISMATCH", "affects_headline", [{"name": "Jane Doe", "orcid": "0000-0001-1111-1111"}], [{"name": "Stanford University", "ror": "00f54p054"}]),
-                ("clin-pmc2002", "FINDING_CONFIRMED", "DECISION_P_MISMATCH", "affects_headline", [{"name": "Jane Doe", "orcid": ""}], [{"name": "Department of Medicine, Stanford University", "ror": ""}]),
+                ("clin-pmc2002", "FINDING_CONFIRMED", "DECISION_P_MISMATCH", "affects_headline", [{"name": "Jane Doe", "orcid": ""}], ["Department of Medicine, Stanford University"]),
                 ("clin-pmc2003", "REPRODUCED_CLEAN", "REPRODUCED_CLEAN", "", [{"name": "Jane Doe", "orcid": "0000-0001-1111-1111"}], [{"name": "Stanford University", "ror": "00f54p054"}]),
                 ("clin-pmc2004", "FINDING_CONFIRMED", "MINOR_NHST_DRIFT", "does_not_affect_headline", [{"name": "Jane Doe", "orcid": "0000-0001-1111-1111"}], [{"name": "Stanford University", "ror": "00f54p054"}]),
             ]
