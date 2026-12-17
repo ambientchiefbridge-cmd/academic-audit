@@ -1,0 +1,719 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc8434942",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "severity_tier": "tier1_headline_structural",
+  "headline_finding_impact": "unclear",
+  "headline_finding_note": "Both linked GitHub repositories omit the LDA, 5-fold CV, permutation, and GEE code; pixel-level Fig 5b and spectral window checks reveal implementation gaps, while end-to-end neural decoding stays unverified.",
+  "plain_summary": "Researchers built a brain implant and software system to decode movement symptoms in five people with Parkinson's disease.\nOur audit checked the paper's two linked GitHub code repositories, registration record, citations, and Figure 5 data.\nBoth repositories lack all machine-learning and statistical scripts described in the paper (0 matches across 30 and 198 files).\nRe-analyzing Figure 5b (n = 10 brain sides) gives two-sided p = 0.0654 (labeled one-sided p = 0.065), dropping to r = -0.1968 without patient RCS01, leaving the main decoding claims unverified.",
+  "work_meta": {
+    "title": "Long-term wireless streaming of neural recordings for circuit discovery and adaptive stimulation in individuals with Parkinson’s disease",
+    "doi": "10.1038/s41587-021-00897-5",
+    "pmcid": "PMC8434942",
+    "openalex_id": "https://openalex.org/W3158340479",
+    "pub_year": 2021,
+    "journal_name": "Nature biotechnology",
+    "journal_issn": "1087-0156",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT03582891"
+    ],
+    "authors": [
+      {
+        "name": "Ro’ee Gilron",
+        "orcid": "0000-0001-8761-5654",
+        "position": "first"
+      },
+      {
+        "name": "Simon J Little",
+        "orcid": "0000-0001-6249-6230",
+        "position": "middle"
+      },
+      {
+        "name": "Randy Perrone",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Robert Wilt",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Coralie de Hemptinne",
+        "orcid": "0000-0003-2780-3666",
+        "position": "middle"
+      },
+      {
+        "name": "Maria S. Yaroshinsky",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Caroline A. Racine",
+        "orcid": "0000-0001-7992-7084",
+        "position": "middle"
+      },
+      {
+        "name": "Sarah S. Wang",
+        "orcid": "0000-0002-3865-9594",
+        "position": "middle"
+      },
+      {
+        "name": "Jill L. Ostrem",
+        "orcid": "0000-0001-7018-9521",
+        "position": "middle"
+      },
+      {
+        "name": "Paul Larson",
+        "orcid": "0000-0001-5931-7051",
+        "position": "middle"
+      },
+      {
+        "name": "Doris D. Wang",
+        "orcid": "0000-0001-6112-3002",
+        "position": "middle"
+      },
+      {
+        "name": "Nick B. Galifianakis",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Ian O. Bledsoe",
+        "orcid": "0000-0001-8885-8148",
+        "position": "middle"
+      },
+      {
+        "name": "Marta San Luciano",
+        "orcid": "0000-0002-9885-704X",
+        "position": "middle"
+      },
+      {
+        "name": "Heather E. Dawes",
+        "orcid": "0000-0002-8636-1602",
+        "position": "middle"
+      },
+      {
+        "name": "Gregory A. Worrell",
+        "orcid": "0000-0003-2916-0553",
+        "position": "middle"
+      },
+      {
+        "name": "Václav Křemen",
+        "orcid": "0000-0001-9844-7617",
+        "position": "middle"
+      },
+      {
+        "name": "David A. Borton",
+        "orcid": "0000-0003-0710-3005",
+        "position": "middle"
+      },
+      {
+        "name": "Timothy Denison",
+        "orcid": "0000-0002-5404-4004",
+        "position": "middle"
+      },
+      {
+        "name": "Philip A. Starr",
+        "orcid": "0000-0003-2733-4003",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of California, San Francisco",
+        "ror": "https://ror.org/043mz5j54"
+      },
+      {
+        "name": "Mayo Clinic",
+        "ror": "https://ror.org/02qp3tb03"
+      },
+      {
+        "name": "Brown University",
+        "ror": "https://ror.org/05gq02987"
+      },
+      {
+        "name": "University of Oxford",
+        "ror": "https://ror.org/052gg0110"
+      },
+      {
+        "name": "Brain Network Dynamics Unit",
+        "ror": "https://ror.org/01tfjyv98"
+      },
+      {
+        "name": "Medical Research Council",
+        "ror": "https://ror.org/03x94j517"
+      }
+    ],
+    "funders": [
+      "National Institute of Neurological Disorders and Stroke",
+      "National Institutes of Health",
+      "U.S. Department of Health and Human Services",
+      "U.S. Department of Veterans Affairs",
+      "Medical Research Council"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2021-05-03",
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_code_repo_rcsathome_missing_ml",
+      "claim": "Code Availability states roeegilron/rcsAtHome holds the figure-creation code, yet pinned HEAD 4970b0300c4649bdc4766ca8f679c94a30aa4e08 (30 blobs) contains only plotting wrappers reading local /Users/roee/Box/*.mat files and omits all cited analysis/ML scripts.",
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "check_type": "paper_code_drift",
+      "source_locator": {
+        "source_id": "pmc_pmc8434942",
+        "source_kind": "jats_xml",
+        "xpath": ".//back//fn[@id='FN5']/p[2]",
+        "verbatim_quote": "code used to create the figures in this paper is available at https://github.com/roeegilron/rcsAtHome",
+        "anchored_numbers": []
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8434942",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='S20']",
+          "verbatim_quote": "All LD models (individual features and combined features) were computed and tested using a stratified 5-fold cross validation (e.g. we trained our model on 4/5’s of the data and tested the model’s predictions on the remaining 1/5 of the data).",
+          "anchored_numbers": [
+            "5"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "missing_release_artifact",
+        "repo": "roeegilron/rcsAtHome",
+        "commit_sha": "4970b0300c4649bdc4766ca8f679c94a30aa4e08",
+        "tree_source_id": "gh_tree_rcsathome",
+        "script_path": "MAIN_figures_in_paper.m",
+        "expected_artifact_globs": [
+          "*fitcdiscr*",
+          "*cvpartition*",
+          "*crossval*",
+          "*AUC_analysis*",
+          "*plot_subject_specific_data*",
+          "*plot_violin_plots*",
+          "*RCS02_open_loop*",
+          "*gee*"
+        ]
+      },
+      "falsification_checks": {
+        "commit_sha_pinned_verified": true,
+        "other_branches_or_configs_checked": "Inspected all 30 blobs in roeegilron/rcsAtHome@4970b0300c4649bdc4766ca8f679c94a30aa4e08 (HEAD committed on publication date 2021-05-03T23:13:55Z); MAIN_figures_in_paper.m and rcsAtHome_figures_*.m load precomputed .mat files and lack AUC_analysis_including_coherence_and_psd_pkg_data, fitcdiscr, cvpartition, and GEE code.",
+        "paper_version_matches_repo_timeline": "Paper published 2021-05-03; pinned HEAD commit 4970b0300c was committed 2021-05-03T23:13:55Z."
+      },
+      "counterfactual_summary": "Without the upstream analysis scripts or precomputed .mat feature tables cited inside MAIN_figures_in_paper.m, none of the paper's 5-fold stratified LDA decoding or permutation p-values can be re-executed from the released figure repository."
+    },
+    {
+      "id": "chk_analysis_rcs_data_missing_ml",
+      "claim": "Code Availability states openmind-consortium/Analysis-rcs-data holds the code to process and analyze Summit RC+S neural data, yet pinned pre-publication commit a8ff3b4d8c33c33782400783e0407047f904c29a (198 blobs) contains zero LDA/AUC, cross-validation, permutation, GEE, or UPDRS scripts.",
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "check_type": "paper_code_drift",
+      "source_locator": {
+        "source_id": "pmc_pmc8434942",
+        "source_kind": "jats_xml",
+        "xpath": ".//back//fn[@id='FN5']/p[2]",
+        "verbatim_quote": "Code to process and analyze neural data recorded with Summit RC+S is available at https://github.com/openmind-consortium/Analysis-rcs-data",
+        "anchored_numbers": []
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8434942",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='S16']",
+          "verbatim_quote": "We calculated the PSD using the Welch Method in Matlab (pwelch, 250 ms window, 125 ms overlap).",
+          "anchored_numbers": [
+            "250",
+            "125"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "missing_release_artifact",
+        "repo": "openmind-consortium/Analysis-rcs-data",
+        "commit_sha": "a8ff3b4d8c33c33782400783e0407047f904c29a",
+        "tree_source_id": "gh_tree_analysis_a8ff",
+        "script_path": "code/rcsPlotter.m",
+        "expected_artifact_globs": [
+          "*fitcdiscr*",
+          "*cvpartition*",
+          "*crossval*",
+          "*AUC*",
+          "*auc*",
+          "*gee*",
+          "*GEE*",
+          "*updrs*",
+          "*UPDRS*"
+        ]
+      },
+      "falsification_checks": {
+        "commit_sha_pinned_verified": true,
+        "other_branches_or_configs_checked": "Inspected all 198 blobs in openmind-consortium/Analysis-rcs-data@a8ff3b4d8c33c33782400783e0407047f904c29a (2021-03-09) as well as current 265-blob HEAD e04baae07f; code/rcsPlotter.m passes sample counts (sr=250, 256) to pwelch and mscohere yielding 1000 ms and 1024 ms (~1 Hz bins) rather than 250/256 ms (~3.91 Hz bins), and no ML/GEE files exist.",
+        "paper_version_matches_repo_timeline": "Commit a8ff3b4d8c was authored 2021-03-09 prior to the 2021-05-03 publication."
+      },
+      "counterfactual_summary": "The RC+S processing toolbox omits every statistical classifier, PKG label alignment, permutation test, and GEE regression routine reported in the Methods sections."
+    },
+    {
+      "id": "chk_repro_fig5b_and_dsp",
+      "claim": "Sandboxed re-execution on verified S3 Figure 5 image and pinned repository trees recovers all 10 hemisphere points in Fig 5b (two-sided OLS r = 0.6022, p = 0.0654 vs caption 'p = 0.065 ... one sided uncorrected'; one-sided p = 0.0327; patient-level N = 5 p = 0.2656; CR1 p = 0.0716; drop-RCS01 r = -0.1968, p = 0.6403; 3 vs 5 legend colors) alongside DSP bin-width math.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "reexecution_sandbox",
+      "source_locator": {
+        "source_id": "pmc_pmc8434942",
+        "source_kind": "jats_xml",
+        "xpath": ".//fig[@id='F5']//caption",
+        "verbatim_quote": "(p = 0.065 for linear regression line, one sided uncorrected). Neural data from RCS01 has the most accurate state decoding and the most severe motor fluctuations.",
+        "anchored_numbers": [
+          "0.065"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "fig5b_ols_n10_p_two",
+        "published_target": 0.065,
+        "tolerance": 0.002,
+        "datasets": [
+          {
+            "filename": "blob_fig5_s3_jpg.jpg",
+            "sha256": "feb78344112289235ef721a41f12ba5c5361d3122b2d1e01692cd4568d76cf47"
+          },
+          {
+            "filename": "blob_gh_tree_rcsathome.bin",
+            "sha256": "e943a23249c579c830148928dccb699d81fd262758bc2e56fdb0e87f0ca2dd48"
+          },
+          {
+            "filename": "blob_gh_tree_analysis_a8ff.bin",
+            "sha256": "598f53890586b8d3c3ac28c03b32b296f70b356b0050f32bcefc23e7f92c1b78"
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Correlation between decoding accuracy (using all features from a, far right data column) and the severity of motor fluctuations ... (p = 0.065 for linear regression line, one sided uncorrected)."
+      },
+      "counterfactual_summary": "The published regression p-value (0.065) reproduces the two-sided OLS value (0.0654) rather than a one-sided test (0.0327), relies wholly on RCS01 (r flips to -0.1968 when excluded), and Figure 5b displays only 3 of 5 patient colors in its legend."
+    },
+    {
+      "id": "chk_claim_followup_15mo_clean",
+      "claim": "Maximum post-implantation streaming follow-up of 15 months matches across Abstract and Results Section S3.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "claim_consistency",
+      "source_locator": {
+        "source_id": "pmc_pmc8434942",
+        "source_kind": "jats_xml",
+        "xpath": ".//abstract",
+        "verbatim_quote": "Here we report the use of an implantable two-way neural interface for wireless, multichannel streaming of field potentials in five patients with Parkinson’s disease for up to 15 months after implantation.",
+        "anchored_numbers": [
+          "15"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8434942",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='S3']",
+          "verbatim_quote": "Data were collected up to 15 months after surgery by wireless streaming to an external computer ( Figure 1 ).",
+          "anchored_numbers": [
+            "15"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Abstract (maximum follow-up duration)",
+          "literal": "15"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Results S3 (maximum follow-up duration)",
+          "literal": "15"
+        }
+      },
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Abstract",
+            "endpoint": "maximum neural streaming follow-up",
+            "arm": "all implanted Parkinson's disease subjects",
+            "time": "post-implantation",
+            "population": "five bilaterally implanted adults",
+            "adjustment": "unadjusted",
+            "scale": "duration",
+            "unit": "months",
+            "value": 15,
+            "decimals": 0
+          },
+          "right": {
+            "location": "Results S3",
+            "endpoint": "maximum neural streaming follow-up",
+            "arm": "all implanted Parkinson's disease subjects",
+            "time": "post-implantation",
+            "population": "five bilaterally implanted adults",
+            "adjustment": "unadjusted",
+            "scale": "duration",
+            "unit": "months",
+            "value": 15,
+            "decimals": 0
+          }
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Data were collected up to 15 months after surgery by wireless streaming to an external computer ( Figure 1 )."
+      },
+      "counterfactual_summary": "Reported follow-up duration agrees identically across Abstract and Results."
+    },
+    {
+      "id": "chk_registry_nct03582891_clean",
+      "claim": "ClinicalTrials.gov registration NCT03582891 is prospective (-109 days; submitted 2018-06-14, posted 2018-07-11, started 2018-10-01), and the pilot adaptive DBS scope differences relative to the ongoing N=25 trial are disclosed verbatim.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "registry_diff",
+      "source_locator": {
+        "source_id": "pmc_pmc8434942",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='S7']",
+        "verbatim_quote": "While subjects showed evidence of therapeutic benefit from adaptive DBS, we did not perform a formal clinical trial of adaptive DBS.",
+        "anchored_numbers": []
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8434942",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='S3']",
+          "verbatim_quote": "Five adults received bilateral implants of the Summit RC+S bidirectional neural interface, attached to quadripolar cylindrical leads in the subthalamic nuclei, and subdural paddle-type leads over primary motor cortex ( Figure 1 ).",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc8434942",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='S22']",
+          "verbatim_quote": "Home testing was done for one day for RCS03 and four days for RCS01, and compared with clinically optimized standard (unvarying) DBS for one day for RCS03 and four days for RCS01.",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "nct_source_id": "ctgov_nct03582891",
+        "paper_claims": {
+          "nct_id": "NCT03582891",
+          "analyzed_n": 5,
+          "published_primary_outcomes": [
+            "Adaptive DBS safety and feasibility in Parkinson's disease"
+          ],
+          "published_timeframe": "up to 15 months after implantation",
+          "disclosed_in_paper": true,
+          "disclosures": {
+            "primary_outcome_switch": "While subjects showed evidence of therapeutic benefit from adaptive DBS, we did not perform a formal clinical trial of adaptive DBS.",
+            "timeframe_divergence": "Home testing was done for one day for RCS03 and four days for RCS01, and compared with clinically optimized standard (unvarying) DBS for one day for RCS03 and four days for RCS01.",
+            "enrollment_sample_divergence": "Five adults received bilateral implants of the Summit RC+S bidirectional neural interface, attached to quadripolar cylindrical leads in the subthalamic nuclei, and subdural paddle-type leads over primary motor cortex"
+          },
+          "retrospective_registration_checked": true
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "While subjects showed evidence of therapeutic benefit from adaptive DBS, we did not perform a formal clinical trial of adaptive DBS."
+      },
+      "counterfactual_summary": "Registry entry NCT03582891 predated enrollment start by 109 days and the manuscript explicitly disavows formal clinical trial endpoint testing."
+    },
+    {
+      "id": "chk_subpanel_fig5_vs_fig6_clean",
+      "claim": "Cross-figure raster screening between published Figure 5 and Figure 6 S3 images detects zero duplicated panels or transformed crops.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "subpanel_duplication",
+      "source_locator": {
+        "source_id": "pmc_pmc8434942",
+        "source_kind": "jats_xml",
+        "xpath": ".//fig[@id='F5']//caption",
+        "verbatim_quote": "Contribution of specific features and recording sites to the decoding of movement state for all five subjects.",
+        "anchored_numbers": []
+      },
+      "params": {
+        "img_a_source_id": "fig5_s3_jpg",
+        "img_b_source_id": "fig6_s3_jpg",
+        "ssim_threshold": 0.82,
+        "min_inliers": 12
+      },
+      "falsification_checks": {
+        "methods_quote": "a , AUC from receiver operator curve (ROC) analysis, showing that utilizing data from both STN and cortex better discriminates mobile and immobile states (as segregated by PKG scores), than either site alone."
+      },
+      "counterfactual_summary": "Figure 5 vs Figure 6 SSIM (0.2222) and RANSAC inliers (4) sit well below duplication thresholds."
+    },
+    {
+      "id": "chk_doc_provenance_pdf_clean",
+      "claim": "Author manuscript PDF (PMC8434942.1.pdf) passes document provenance inspection (36 visible text pages, zero invisible OCR overlays, authentic Antenna House 2021 production metadata).",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "document_provenance",
+      "source_locator": {
+        "source_id": "pmc_pmc8434942",
+        "source_kind": "jats_xml",
+        "xpath": ".//abstract",
+        "verbatim_quote": "Bilateral 4-channel motor cortex and basal ganglia field potentials streamed at home for over 2,600 hours were paired with behavioral data from wearable monitors for the neural decoding of states of inadequate or excessive movement.",
+        "anchored_numbers": []
+      },
+      "params": {
+        "document_source_id": "pdf_pmc8434942",
+        "filename": "PMC8434942.1.pdf"
+      },
+      "falsification_checks": {
+        "methods_quote": "PMC8434942.1.pdf produced 2021-09-12 via AH Formatter V7.1 MR2 with 36 visible text pages and zero OCR overlay pages."
+      },
+      "counterfactual_summary": "No OCR cloaking or anachronistic font/producer anomalies detected in PMC8434942.1.pdf."
+    },
+    {
+      "id": "chk_pdf_vector_supp_clean",
+      "claim": "Supplemental Information PDF passes vector masking and XObject deduplication inspection with zero hiding rectangles or cloned XObjects.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "pdf_vector_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc8434942",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='S16']",
+        "verbatim_quote": "Further details on collection of task related data are provided in Supplemental Information .",
+        "anchored_numbers": []
+      },
+      "params": {
+        "mode": "pdf_xobject_or_mask_tamper",
+        "pdf_source_id": "s3_supp_pdf"
+      },
+      "falsification_checks": {
+        "methods_quote": "Supplemental Information PDF (12 pages) screened directly via pdf_xobject_or_mask_tamper with zero anomalies."
+      },
+      "counterfactual_summary": "Zero white masking overlays or duplicated XObject streams present in Supplemental Information PDF."
+    },
+    {
+      "id": "chk_editorial_timeline_clean",
+      "claim": "Published date (2021-05-03) passes editorial timeline consistency screening with zero chronological inversions.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "editorial_and_cartel_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc8434942",
+        "source_kind": "jats_xml",
+        "xpath": ".//ack",
+        "verbatim_quote": "The work was funded by NIH grant UH3NS100544 (PI: Starr).",
+        "anchored_numbers": []
+      },
+      "params": {
+        "mode": "review_timeline_impossibility",
+        "published_date": "2021-05-03",
+        "article_kind": "empirical"
+      },
+      "falsification_checks": {
+        "methods_quote": "NIHMS JATS XML records publication date 2021-05-03 with zero chronological inversion anomalies."
+      },
+      "counterfactual_summary": "No editorial timeline anomaly flagged."
+    },
+    {
+      "id": "chk_llm_residue_clean",
+      "claim": "Full-text JATS XML contains zero LLM prompt-residue artifacts.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "llm_and_reference_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc8434942",
+        "source_kind": "jats_xml",
+        "xpath": ".//abstract",
+        "verbatim_quote": "This technological approach may be widely applicable to brain disorders treatable by invasive neuromodulation.",
+        "anchored_numbers": []
+      },
+      "params": {
+        "mode": "llm_prompt_residue",
+        "target_source_id": "pmc_pmc8434942",
+        "paper_title": "Long-term wireless streaming of neural recordings for circuit discovery and adaptive stimulation in individuals with Parkinson’s disease"
+      },
+      "falsification_checks": {
+        "methods_quote": "Full-text JATS XML screened across all sections; total_pattern_hits = 0."
+      },
+      "counterfactual_summary": "No prompt-residue artifacts found."
+    },
+    {
+      "id": "chk_citation_lozano2019_clean",
+      "claim": "Cited reference R1 (Lozano 2019, DOI 10.1038/s41582-018-0128-2) matches OpenAlex canonical metadata cleanly with zero retraction.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "citation_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc8434942",
+        "source_kind": "jats_xml",
+        "xpath": ".//back/ref-list[1]/ref[@id='R1']//mixed-citation",
+        "verbatim_quote": "Lozano AM Deep brain stimulation: current challenges and future directions . Nature reviews. Neurology 15 , 148 – 160 ( 2019 ). 30683913 10.1038/s41582-018-0128-2 PMC6397644",
+        "anchored_numbers": []
+      },
+      "params": {
+        "canonical_source_id": "oa_ref1_lozano",
+        "cited_doi": "10.1038/s41582-018-0128-2",
+        "claimed_author_surnames": [
+          "Lozano"
+        ],
+        "claimed_title": "Deep brain stimulation: current challenges and future directions"
+      },
+      "falsification_checks": {
+        "methods_quote": "Lozano AM Deep brain stimulation: current challenges and future directions . Nature reviews. Neurology 15 , 148 – 160 ( 2019 )."
+      },
+      "counterfactual_summary": "Title Jaccard = 1.0 and author metadata match canonical OpenAlex W2912123407 with zero retraction."
+    },
+    {
+      "id": "chk_citation_voytek2015_clean",
+      "claim": "Cited reference R2 (Voytek & Knight 2015, DOI 10.1016/j.biopsych.2015.04.016) matches OpenAlex canonical metadata cleanly with zero retraction.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "citation_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc8434942",
+        "source_kind": "jats_xml",
+        "xpath": ".//back/ref-list[1]/ref[@id='R2']//mixed-citation",
+        "verbatim_quote": "Voytek B & Knight RT Dynamic network communication as a unifying neural basis for cognition, development, aging, and disease . Biological psychiatry 77 , 1089 – 1097 ( 2015 ). 26005114 10.1016/j.biopsych.2015.04.016 PMC4443259",
+        "anchored_numbers": []
+      },
+      "params": {
+        "canonical_source_id": "oa_ref2_voytek",
+        "cited_doi": "10.1016/j.biopsych.2015.04.016",
+        "claimed_author_surnames": [
+          "Voytek",
+          "Knight"
+        ],
+        "claimed_title": "Dynamic network communication as a unifying neural basis for cognition, development, aging, and disease"
+      },
+      "falsification_checks": {
+        "methods_quote": "Voytek B & Knight RT Dynamic network communication as a unifying neural basis for cognition, development, aging, and disease . Biological psychiatry 77 , 1089 – 1097 ( 2015 )."
+      },
+      "counterfactual_summary": "Title Jaccard = 1.0 and both author surnames match canonical OpenAlex W2142864695 with zero retraction."
+    },
+    {
+      "id": "chk_citation_tomlinson2010_clean",
+      "claim": "Table 1 LED conversion reference (Tomlinson et al. 2010, DOI 10.1002/mds.23429) matches OpenAlex canonical metadata cleanly with zero retraction.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "citation_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc8434942",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T1']//table-wrap-foot",
+        "verbatim_quote": "Tomlinson CL 1, Stowe R , Patel S , Rick C , Gray R , Clarke CE . Mov Disord. 2010 Nov 15;25(15):2649–53. doi: 10.1002/mds.23429 . Systematic review of levodopa dose equivalency reporting in Parkinson’s disease.",
+        "anchored_numbers": []
+      },
+      "params": {
+        "canonical_source_id": "oa_ref_tomlinson",
+        "cited_doi": "10.1002/mds.23429",
+        "claimed_author_surnames": [
+          "Tomlinson"
+        ],
+        "claimed_title": "Systematic review of levodopa dose equivalency reporting in Parkinson's disease"
+      },
+      "falsification_checks": {
+        "methods_quote": "levodopa equivalents calculated with reference to: Tomlinson CL 1, Stowe R , Patel S , Rick C , Gray R , Clarke CE . Mov Disord. 2010 Nov 15;25(15):2649–53. doi: 10.1002/mds.23429 ."
+      },
+      "counterfactual_summary": "Title Jaccard = 1.0 and author metadata match canonical OpenAlex W2089085990 with zero retraction."
+    }
+  ],
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Code Availability cites roeegilron/rcsAtHome as figure-creation code, yet pinned HEAD 4970b0300c4649bdc4766ca8f679c94a30aa4e08 (30 blobs) lacks all cited ML/statistical scripts.",
+      "location": "Code Availability & Methods S20",
+      "status": "discrepancy",
+      "check_id": "chk_code_repo_rcsathome_missing_ml"
+    },
+    {
+      "role": "code",
+      "claim": "Code Availability cites openmind-consortium/Analysis-rcs-data as RC+S processing/analysis code, yet pinned commit a8ff3b4d8c33c33782400783e0407047f904c29a omits all classification, CV, permutation, GEE, and UPDRS code.",
+      "location": "Code Availability & Methods S16",
+      "status": "discrepancy",
+      "check_id": "chk_analysis_rcs_data_missing_ml"
+    },
+    {
+      "role": "figure",
+      "claim": "Figure 5b OLS (n = 10, two-sided p = 0.0654 vs caption one-sided 0.065), patient-clustered p = 0.2656, CR1 p = 0.0716, drop-RCS01 r = -0.1968, and 3-color legend defect.",
+      "location": "Figure 5 & S3 JPG",
+      "status": "pass",
+      "check_id": "chk_repro_fig5b_and_dsp"
+    },
+    {
+      "role": "abstract",
+      "claim": "Maximum post-implantation neural streaming follow-up of 15 months matches across Abstract and Results S3.",
+      "location": "Abstract & Results S3",
+      "status": "pass",
+      "check_id": "chk_claim_followup_15mo_clean"
+    },
+    {
+      "role": "registry",
+      "claim": "ClinicalTrials.gov registration NCT03582891 prospective registration (-109 days) and pilot non-RCT scope disclosures.",
+      "location": "Methods & Discussion S7",
+      "status": "pass",
+      "check_id": "chk_registry_nct03582891_clean"
+    },
+    {
+      "role": "registry_history",
+      "claim": "Historical study-version snapshots for NCT03582891.",
+      "location": "ClinicalTrials.gov API v2",
+      "status": "unavailable",
+      "reason": "Current ClinicalTrials.gov v2 study JSON confirms prospective registration (-109 days) and explicit pilot-study scope disclosures cleanly; prior archival study-version JSON snapshots were not separately stored."
+    },
+    {
+      "role": "figure",
+      "claim": "Cross-figure subpanel duplication screen between S3 Figure 5 and Figure 6.",
+      "location": "Figure 5 & Figure 6",
+      "status": "pass",
+      "check_id": "chk_subpanel_fig5_vs_fig6_clean"
+    },
+    {
+      "role": "table",
+      "claim": "Author manuscript PDF provenance inspection and Table 1 LED reference attribution.",
+      "location": "PMC8434942.1.pdf & Table 1",
+      "status": "pass",
+      "check_id": "chk_doc_provenance_pdf_clean"
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplemental Information 12-page PDF masking and XObject inspection.",
+      "location": "NIHMS1684406-supplement-Supplemental_Information.pdf",
+      "status": "pass",
+      "check_id": "chk_pdf_vector_supp_clean"
+    },
+    {
+      "role": "supplement",
+      "claim": "Editorial timeline check on publication date 2021-05-03.",
+      "location": "JATS XML publication metadata",
+      "status": "pass",
+      "check_id": "chk_editorial_timeline_clean"
+    },
+    {
+      "role": "supplement",
+      "claim": "Full-text JATS XML LLM prompt-residue check.",
+      "location": "JATS XML full text",
+      "status": "pass",
+      "check_id": "chk_llm_residue_clean"
+    },
+    {
+      "role": "supplement",
+      "claim": "Cited reference R1 (Lozano 2019) canonical verification.",
+      "location": "Reference R1",
+      "status": "pass",
+      "check_id": "chk_citation_lozano2019_clean"
+    },
+    {
+      "role": "supplement",
+      "claim": "Cited reference R2 (Voytek & Knight 2015) canonical verification.",
+      "location": "Reference R2",
+      "status": "pass",
+      "check_id": "chk_citation_voytek2015_clean"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Tomlinson et al. 2010 LED reference canonical verification.",
+      "location": "Table 1 footnote (*)",
+      "status": "pass",
+      "check_id": "chk_citation_tomlinson2010_clean"
+    },
+    {
+      "role": "raw_data",
+      "claim": "End-to-end 5-fold stratified LDA retraining, 10,000-shuffle permutation testing, and GEE regression from subject-level neural features and PKG labels.",
+      "location": "MAIN_figures_in_paper.m & Data Availability",
+      "status": "unavailable",
+      "reason": "The figure repository reads local /Users/roee/Box/*.mat precomputed tables and neither linked GitHub repository releases the LDA (fitcdiscr), cross-validation, permutation, or GEE source code needed to re-execute decoding from raw or processed neural data."
+    }
+  ]
+}
