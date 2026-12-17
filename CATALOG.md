@@ -1,11 +1,12 @@
 # Academic audit catalog
 
-Verified audits: 2058 (513 confirmed findings, 1545 clean controls) | Open cohort works in queue: 64035
+Verified audits: 2059 (513 confirmed findings, 1546 clean controls) | Open cohort works in queue: 64034
 
 ## Published machine-verified audits
 
 | Work ID | Track | Verdict | Codes | Journal | Title | Plain-English Summary | Page |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `educ-pmc10721808` | `education-policy` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | NPJ science of learning | Does students' awareness of school-track-related stereotypes exacerbate inequalities in education? | No test linking changes in stereotypes with changes in the three school outcomes survives correction. I checked 27 coefficients against the archived results and recalculated the adjusted probabilities. The smallest corrected probability for links between changes is 0.288. | [Audit](https://academicaudit.site/audits/educ-pmc10721808/) |
 | `educ-pmc5436832` | `education-policy` | `FINDING_CONFIRMED` | `REPRODUCED_CLEAN, UNDECLARED_SUBSET_DEPENDENCE` | PloS one | Profile formation of academic self-concept in elementary school students in grades 1 to 4 | The archive has many more fourth graders with reading scores than the table indicates. There are 862 with at least one response and 846 with all three. The printed count of 370 matches second grade. Grade correlations of 0.65 and 0.67 reproduce. | [Audit](https://academicaudit.site/audits/educ-pmc5436832/) |
 | `educ-pmc13781918` | `education-policy` | `FINDING_CONFIRMED` | `PSYCHOMETRIC_OR_SURVEY_IMPOSSIBILITY, REPRODUCED_CLEAN` | Frontiers in psychology | The association between socioeconomic status and career preparation of Sino-Kazakh college students: | The survey counts match, but several central relationships differ. Family resources and career exploration correlate at 0.336 in the file versus 0.08 reported. The three cross-country fit measures are about 0.058 under the group-adjusted formula and about 0.041 under a pooled formula. The claimed country differences need qualification. | [Audit](https://academicaudit.site/audits/educ-pmc13781918/) |
 | `educ-pmc12565165` | `education-policy` | `FINDING_CONFIRMED` | `RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY, REPRODUCED_CLEAN` | Journal of Intelligence | The Interplay of Vocabulary, Working Memory, and Math Anxiety in Predicting Early Math Performance | Both vocabulary measures correlate positively with math performance. The correlations round to 0.25 and 0.28. The school vulnerability averages imply 64.36 per child compared with 64.33 reported. The anxiety correlations and the precise indirect effects remain unresolved. | [Audit](https://academicaudit.site/audits/educ-pmc12565165/) |
