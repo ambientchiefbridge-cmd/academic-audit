@@ -2,8 +2,8 @@
   "schema_version": "academic-audit-evidence-guide-export/1",
   "target_exchange_schema": "0.3-draft",
   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "generated_at_utc": "2026-12-17T23:33:56Z",
-  "record_count": 2053,
+  "generated_at_utc": "2026-12-17T23:36:38Z",
+  "record_count": 2054,
   "entries": [
     {
       "idempotency_key": "academic-audit-alzh-pmc10258627-1a99fea8067ed4a9",
@@ -19362,6 +19362,101 @@
               "role": "method_output",
               "uri": "https://academicaudit.site/audits/byop-pmc9249918/",
               "text": "Deterministic base-branch forensic kernel verification bundle (work_id=byop-pmc9249918, payload_sha256=a23d7ba818085f45)."
+            }
+          ]
+        },
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "idempotency_key": "academic-audit-byop-pmc9910268-959b99831eb45ba7",
+      "work_id": "byop-pmc9910268",
+      "report_url": "https://academicaudit.site/audits/byop-pmc9910268/",
+      "record": {
+        "publication_status": "",
+        "is_retracted": false,
+        "check_ids": [
+          "streamflow_august_window_drift",
+          "ag_fieldcrops_trend_window_repro",
+          "ag_trend_window_design_mismatch",
+          "mortality_pnw_sum",
+          "streamflow_repo_artifacts",
+          "streamflow_08NK002_spreadsheet"
+        ],
+        "schema_version": "0.3-draft",
+        "source_record_id": "academic-audit:byop-pmc9910268",
+        "targets": [
+          {
+            "id": "paper",
+            "kind": "work",
+            "doi": "10.1038/s41467-023-36289-3",
+            "pmcid": "PMC9910268"
+          }
+        ],
+        "check": {
+          "family": "computational_reproducibility",
+          "method": {
+            "name": "Academic Audit Deterministic Forensic Kernel",
+            "uri": "https://academicaudit.site/methods/"
+          },
+          "target_refs": [
+            "paper"
+          ],
+          "coverage": "Examined: JATS full-text XML, open-access PDF text, published statistics and tables, supplementary spreadsheets and files, rerun with supplied data files, linked code repository. Not in scope: registry comparison, preprint-to-journal version alignment, citation and reference integrity, funding and competing-interest disclosures, textual overlap and paraphrasing."
+        },
+        "provenance": {
+          "mode": "automated",
+          "producer": {
+            "name": "Academic Audit",
+            "url": "https://academicaudit.site/"
+          },
+          "performed_at": "2026-12-17",
+          "components": [
+            {
+              "kind": "tool",
+              "name": "academic-audit-verifier",
+              "version": "1.0.0",
+              "version_status": "reported",
+              "commit": "94cf9fa7fc239b23fb5de27fee96ed80ca576ce6",
+              "commit_url": "https://github.com/ambientchiefbridge-cmd/academic-audit/commit/94cf9fa7fc239b23fb5de27fee96ed80ca576ce6"
+            },
+            {
+              "kind": "model",
+              "name": "gemini-3-pro",
+              "version": null,
+              "version_status": "reported"
+            }
+          ]
+        },
+        "execution": {
+          "status": "completed"
+        },
+        "result": {
+          "outcome": "flags_reported",
+          "summary": "The authors' shared computer code and supplementary figures do not match the methods described in the paper in two sections. First, the code for Supplementary Figure S6b computes late-summer river flow over 60 days from July 15 to September 12 instead of August 1 to 31, shifting Elk River from 98.1% to 87.6% of normal. Second, the crop yield code includes 2021 in the 1980-2021 trend fit despite Methods stating 1980-2020 (shifting BC spring wheat loss from 32.8% to the reported 30.7%), and plots harvested-area vegetable yields in Figure S4a rather than planted-area yields. Regional heat death t",
+          "findings": [
+            {
+              "id": "streamflow_august_window_drift",
+              "code": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+              "check_type": "paper_code_drift"
+            },
+            {
+              "id": "ag_fieldcrops_trend_window_repro",
+              "code": "UNDECLARED_SUBSET_DEPENDENCE",
+              "check_type": "reexecution_sandbox"
+            },
+            {
+              "id": "ag_trend_window_design_mismatch",
+              "code": "CLAIM_CONSISTENCY_MISMATCH",
+              "check_type": "claim_consistency"
+            }
+          ],
+          "evidence": [
+            {
+              "status": "available",
+              "role": "method_output",
+              "uri": "https://academicaudit.site/audits/byop-pmc9910268/",
+              "text": "Deterministic base-branch forensic kernel verification bundle (work_id=byop-pmc9910268, payload_sha256=959b99831eb45ba7)."
             }
           ]
         },
