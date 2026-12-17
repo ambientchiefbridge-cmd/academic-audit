@@ -1,11 +1,12 @@
 # Academic audit catalog
 
-Verified audits: 1964 (460 confirmed findings, 1504 clean controls) | Open cohort works in queue: 64129
+Verified audits: 1965 (461 confirmed findings, 1504 clean controls) | Open cohort works in queue: 64128
 
 ## Published machine-verified audits
 
 | Work ID | Track | Verdict | Codes | Journal | Title | Plain-English Summary | Page |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `educ-pmc7362993` | `education-policy` | `FINDING_CONFIRMED` | `DF_SAMPLE_SIZE_MISMATCH, REPRODUCED_CLEAN` | Frontiers in psychology | Home Literacy Activities and Children's Reading Skills, Independent Reading, and Interest in Literac | One analysis appears to use three fewer children than described. The paper gives 253 children in 4 groups. For teaching at home the reported 246 remaining degrees of freedom imply 250 children, while the shared reading test fits 253. All 7 reported probabilities agree with the printed statistics. | [Audit](https://academicaudit.site/audits/educ-pmc7362993/) |
 | `educ-pmc7125128` | `education-policy` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | NPJ science of learning | Children's neurodevelopment of reading is affected by China's language input system in the informati | Children who typed more often scored lower on two reading tests. For single characters the calculation gives p = 0.0476 against 0.048 in print. For two-character words it gives 0.00294 against 0.003. All 13 selected comparisons agree within rounding. The study cannot establish the cause of these differences. | [Audit](https://academicaudit.site/audits/educ-pmc7125128/) |
 | `educ-pmc6988906` | `education-policy` | `FINDING_CONFIRMED` | `MINOR_NHST_DRIFT, REPRODUCED_CLEAN` | PLoS ONE | Are scientists biased against Christians? Exploring real and perceived bias against Christians in ac | The main ratings comparison holds up. Six secondary tests give different probabilities from those printed. For example, F(5, 222) = 4.41 gives p = 0.000755 instead of 0.01. Using 2 instead of 5 in the first position gives 0.0132, which rounds to 0.01. None of these differences changes the decision at 0.05. | [Audit](https://academicaudit.site/audits/educ-pmc6988906/) |
 | `educ-pmc11612419` | `education-policy` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | NPJ science of learning | Structured interaction between teacher and student in the flipped classroom enhances learning and in | The three classes showed different learning gains. The key comparison gives F(2, 61) = 7.74 and a recalculated p of 0.00101, consistent with the reported 0.0010. All nine selected tests agree with the printed numbers. This check cannot establish why the classes differed. | [Audit](https://academicaudit.site/audits/educ-pmc11612419/) |
