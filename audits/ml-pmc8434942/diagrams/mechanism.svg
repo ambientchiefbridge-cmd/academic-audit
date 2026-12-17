@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 620" width="980" height="620" font-family="Arial, Helvetica, sans-serif">
+  <rect width="980" height="620" fill="#f8fafc"/>
+  <rect x="20" y="18" width="940" height="58" rx="8" fill="#0f172a"/>
+  <text x="490" y="44" fill="#ffffff" font-size="18" font-weight="bold" text-anchor="middle">PMC8434942 (Gilron et al., Nature Biotechnology 2021): Code &amp; Statistical Audit Summary</text>
+  <text x="490" y="64" fill="#cbd5e1" font-size="12" text-anchor="middle">Verified against pinned GitHub commit trees (rcsAtHome@4970b0300c, Analysis-rcs-data@a8ff3b4d8c), JATS XML, and S3 Figure 5 binary</text>
+
+  <!-- Left panel: Code Availability Drift -->
+  <rect x="20" y="92" width="460" height="248" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+  <rect x="20" y="92" width="460" height="34" rx="8" fill="#fef2f2"/>
+  <text x="36" y="114" fill="#991b1b" font-size="14" font-weight="bold">1. Missing ML/Statistical Code in Linked GitHub Repositories</text>
+
+  <text x="36" y="148" fill="#1e293b" font-size="12" font-weight="bold">roeegilron/rcsAtHome @ 4970b0300c (published 2021-05-03)</text>
+  <text x="36" y="166" fill="#334155" font-size="11.5">- Paper states repository contains "code used to create the figures".</text>
+  <text x="36" y="183" fill="#334155" font-size="11.5">- Tree contains 30 blobs (plotting helpers + local Box/*.mat loaders only).</text>
+  <text x="36" y="200" fill="#b91c1c" font-size="11.5">- 0 files implement LDA (fitcdiscr), 5-fold CV, 10,000-shuffle tests, or GEE.</text>
+  <text x="36" y="217" fill="#334155" font-size="11.5">- Scripts cited inside MAIN_figures_in_paper.m are absent from the repo.</text>
+
+  <line x1="36" y1="232" x2="464" y2="232" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="36" y="254" fill="#1e293b" font-size="12" font-weight="bold">openmind-consortium/Analysis-rcs-data @ a8ff3b4d8c (2021-03-09)</text>
+  <text x="36" y="272" fill="#334155" font-size="11.5">- Paper cites repo as code to "process and analyze neural data".</text>
+  <text x="36" y="289" fill="#334155" font-size="11.5">- 198 blobs in pre-publication tree (0 matching LDA, CV, AUC, GEE, UPDRS).</text>
+  <text x="36" y="306" fill="#b91c1c" font-size="11.5">- code/rcsPlotter.m passes samples (sr=250, 256) yielding 1000 ms / 1024 ms</text>
+  <text x="36" y="322" fill="#b91c1c" font-size="11.5">  windows (~1 Hz bins), contradicting Methods Section S16 (250/256 ms = 3.91 Hz).</text>
+
+  <!-- Right panel: Figure 5b Pixel Re-execution & Legend Bug -->
+  <rect x="500" y="92" width="460" height="248" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="500" y="92" width="460" height="34" rx="8" fill="#eff6ff"/>
+  <text x="516" y="114" fill="#1e40af" font-size="14" font-weight="bold">2. Figure 5b Regression &amp; Legend Re-execution (repro.py)</text>
+
+  <text x="516" y="148" fill="#1e293b" font-size="12" font-weight="bold">Calibrated S3 JPG Extraction (10 hemispheres across G = 5 subjects)</text>
+  <text x="516" y="168" fill="#334155" font-size="11.5">- Caption reports: "p = 0.065 for linear regression line, one sided uncorrected".</text>
+  <text x="516" y="186" fill="#1e3a8a" font-size="11.5">- Exact OLS (n = 10): r = 0.6022, R^2 = 0.3627, two-sided p = 0.0654</text>
+  <text x="516" y="203" fill="#334155" font-size="11.5">  (one-sided p = 0.0327; plotted caption value matches two-sided p).</text>
+  <text x="516" y="223" fill="#334155" font-size="11.5">- Clustered N = 5 patient-means OLS: two-sided p = 0.2656 (df = 3).</text>
+  <text x="516" y="241" fill="#334155" font-size="11.5">- CR1 cluster-robust SE (G = 5, df = 4): t = 2.4344, two-sided p = 0.0716.</text>
+  <text x="516" y="259" fill="#b91c1c" font-size="11.5">- Drop single subject RCS01 (n = 8): r = -0.1968, two-sided p = 0.6403.</text>
+  <line x1="516" y1="274" x2="944" y2="274" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="516" y="294" fill="#1e293b" font-size="12" font-weight="bold">Legend Handle Binding Defect (Panel a vs. Panel b)</text>
+  <text x="516" y="312" fill="#334155" font-size="11.5">- Panel a legend displays 5 distinct patient colors; Panel b displays 3.</text>
+  <text x="516" y="328" fill="#334155" font-size="11.5">- Cause: rcsAtHome_figures_figure5_2.m omits overwritten handle vector hscat.</text>
+
+  <!-- Bottom panel: Clean Verification & Scope Controls -->
+  <rect x="20" y="358" width="940" height="242" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+  <rect x="20" y="358" width="940" height="34" rx="8" fill="#f0fdfa"/>
+  <text x="36" y="380" fill="#115e59" font-size="14" font-weight="bold">3. Deterministic Control Checks Passed &amp; Audit Boundaries</text>
+
+  <text x="36" y="414" fill="#1e293b" font-size="12" font-weight="bold">Registry, Citations, Text &amp; Media Controls (All REPRODUCED_CLEAN)</text>
+  <text x="36" y="434" fill="#334155" font-size="11.5">- ClinicalTrials.gov NCT03582891: prospectively registered (-109 days; submitted 2018-06-14, posted 2018-07-11, started 2018-10-01);</text>
+  <text x="36" y="450" fill="#334155" font-size="11.5">  pilot sample size (n = 5 vs. 25), adaptive duration, and non-RCT status are explicitly disclosed in Discussion S7 &amp; Methods.</text>
+  <text x="36" y="468" fill="#334155" font-size="11.5">- Abstract &amp; Results S3 follow-up match cleanly (15 months); Table 1, Lozano 2019 (R1), Voytek 2015 (R2), and Tomlinson 2010 resolve</text>
+  <text x="36" y="484" fill="#334155" font-size="11.5">  in OpenAlex (title Jaccard = 1.0, 0 retractions); JATS XML (0 LLM residue hits), PMC8434942.1.pdf (36 visible pages), Supplement PDF</text>
+  <text x="36" y="500" fill="#334155" font-size="11.5">  masking scan (0 anomalies), and Fig. 5 vs Fig. 6 subpanel screen (SSIM = 0.222, RANSAC inliers = 4) all pass clean.</text>
+
+  <line x1="36" y1="518" x2="944" y2="518" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="36" y="540" fill="#1e293b" font-size="12" font-weight="bold">Overall Classification: FINDING_CONFIRMED (tier1_headline_structural; headline_finding_impact = unclear)</text>
+  <text x="36" y="559" fill="#334155" font-size="11.5">- Primary deterministic findings confirm missing statistical/ML scripts across both linked code repositories; headline clinical decoding</text>
+  <text x="36" y="576" fill="#334155" font-size="11.5">  claims remain un-reexecutable end-to-end without the omitted MATLAB modeling code and underlying patient/PKG feature matrices.</text>
+</svg>
