@@ -1,0 +1,302 @@
+{
+  "schema": "academic-audit-proof.v2",
+  "work_id": "psyc-pmc8149416",
+  "track": "psych-behavior",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Primary electric-field (<0.5 mV/mm), MOESM3 Fig. 4c/S9b controls, Fig. 1e/2p-q counts, and cortical Arnold tongue stand; MOESM1 Fig. S2-S4 unit captions and Fig. 5c/Fig. 2r reporting have verified errors.",
+  "severity_tier": "tier2_table_arithmetic",
+  "plain_summary": "The primary findings on endogenous cortical alpha oscillations, sub-0.5 mV/mm electric-field calibration in Figure 4c, and absent after-effects in Supplementary Figure S9b reproduce cleanly across the deposited Excel source data, alongside baseline Figure 1e neuron counts and Figure 2p-q correlations. However, Supplementary Figures S2 to S4 in MOESM1 omit 10 posterior parietal units within Animal 1 (382 + 229 = 611 versus 621 total) despite two-cluster k-means partitioning, and captions S3 and S4 repeat Animal 1's 621, 382, and 229 counts identically across Animals 2 and 3 even though those image panels print 511 (277 + 232) and 412 (192 + 219), inflating the summed supplemental broad-spiking count to 1,146 versus 864 in the main text (itself a transposition of 846 in Fig. 5c). Separately, Figure 2r reports n = 251, r = 0.35 with 2-sided p = 3.5e-7 and 95% CI [0.22, 0.46], whereas exact computation at n = 251 yields p = 1.208e-8 and CI [0.236, 0.454].",
+  "what_still_stands": "The study's primary results on subthreshold alpha-tACS electric field calibration (<0.50 mV/mm across 2,327 LP, 8,782 PPC, and 7,944 VC finite elements in Figure 4c), null prolonged-stimulation phase-locking carry-over across 10 single units in Supplementary Figure S9b (paired t-test p = 0.642, 0.497, 0.487), baseline PPC (689 + 850 = 1,539) and VC (416 + 285 = 701) spike-cluster conservation, Figure 2p-q Pearson correlations, and clean reference/grant records remain intact.",
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Simulated tACS electric field strength (<0.5 mV/mm; 0.22-0.30 mV/mm) across LP, PPC, and VC ROIs and null persistent synchrony in Supplementary Fig. S9b",
+      "location": "Abstract, Results Sec7, Sec10, Fig. 4c, MOESM1 Fig. S9b, MOESM3_ESM.xlsx",
+      "status": "pass",
+      "check_id": "c1_moesm3_efield_and_s9b_repro"
+    },
+    {
+      "role": "supplement",
+      "claim": "Animal 1 posterior parietal cortex unit partition in Supplementary Fig. S2 (621 total vs 382 broad + 229 narrow) under two-cluster k-means sorting",
+      "location": "MOESM1_ESM.pdf pages 2-3 (Fig. S2a, e, g) and Methods Sec37",
+      "status": "discrepancy",
+      "check_id": "c2_moesm1_s2_ppc_subgroup_conservation"
+    },
+    {
+      "role": "figure",
+      "claim": "Conservation of pooled broad-spiking PPC unit count across Supplementary Figs. S2-S4 captions vs Results Sec8",
+      "location": "Results Sec8 and MOESM1_ESM.pdf pages 2, 4, 6 (Figs. S2e, S3e, S4e)",
+      "status": "discrepancy",
+      "check_id": "c3_moesm1_copied_broad_vs_sec8"
+    },
+    {
+      "role": "abstract",
+      "claim": "Endogenous baseline PPC narrow-spiking (n = 689) and broad-spiking (n = 850) cluster counts conserving total n = 1,539 PPC units",
+      "location": "Results Sec3 and Fig. 1e",
+      "status": "pass",
+      "check_id": "c4_sec3_ppc_unit_conservation_clean"
+    },
+    {
+      "role": "table",
+      "claim": "VC narrow-spiking single-unit population coupling versus EEG alpha PLV Pearson correlation (n = 173, r = 0.06, p = 0.46)",
+      "location": "Fig. 2q caption",
+      "status": "pass",
+      "check_id": "c5_fig2q_vc_narrow_nhst_clean"
+    },
+    {
+      "role": "registry_history",
+      "claim": "Preclinical animal electrophysiology and computational modeling study with zero registered clinical trials",
+      "location": "Methods Sec20 (n = 3 ferrets) and editorial metadata",
+      "status": "untested",
+      "reason": "Non-trial preclinical animal neurophysiology study with no NCT registry identifiers."
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1_moesm3_efield_and_s9b_repro",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "s3_moesm1_pdf",
+        "source_kind": "oa_pdf",
+        "page": 12,
+        "verbatim_quote": "The differences in phase-locking values 111 between pre and post are not significant in all three regions (paired two-sided t-test, n=10 single 112 units, LP: p=0.64, PPC: p=0.50, VC: p=0.49",
+        "anchored_numbers": ["10", "0.64", "0.50", "0.49"]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8149416",
+          "source_kind": "jats_xml",
+          "xpath": "//fig[@id='Fig4']",
+          "verbatim_quote": "The number of samples in each ROI correspond to the number of finite elements: n = 2327, 8782, and 7944 for LP, PPC, and VC, respectively. These data demonstrate a relatively weak electric field of ~0.25 mV/mm in the ROIs.",
+          "anchored_numbers": ["2327", "8782", "7944", "0.25"]
+        }
+      ],
+      "params": {
+        "script": "repro.py",
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "lp_paired_t_p",
+        "published_target": 0.64,
+        "tolerance": 0.005,
+        "datasets": [
+          {
+            "filename": "blob_s3_moesm3_xlsx.xlsx",
+            "sha256": "489e8deeca3ff46c0a6472702887a4407cb2a9f452f71cc92b50539e106c13d9"
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "The differences in phase-locking values 111 between pre and post are not significant in all three regions (paired two-sided t-test, n=10 single 112 units, LP: p=0.64, PPC: p=0.50, VC: p=0.49"
+      }
+    },
+    {
+      "id": "c2_moesm1_s2_ppc_subgroup_conservation",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY",
+      "source_locator": {
+        "source_id": "s3_moesm1_pdf",
+        "source_kind": "oa_pdf",
+        "page": 2,
+        "verbatim_quote": "across 621 units) to tACS phase",
+        "anchored_numbers": ["621"]
+      },
+      "additional_locators": [
+        {
+          "source_id": "s3_moesm1_pdf",
+          "source_kind": "oa_pdf",
+          "page": 2,
+          "verbatim_quote": "e) Average PLV of broad-spiking PPC units (n=382).",
+          "anchored_numbers": ["382"]
+        },
+        {
+          "source_id": "s3_moesm1_pdf",
+          "source_kind": "oa_pdf",
+          "page": 3,
+          "verbatim_quote": "g) Average PLV of narrow-spiking PPC units (n=229).",
+          "anchored_numbers": ["229"]
+        },
+        {
+          "source_id": "s3_moesm1_pdf",
+          "source_kind": "oa_pdf",
+          "page": 6,
+          "verbatim_quote": "Average phase locking of PPC spikes (averaged across 621 units) to tACS phase",
+          "anchored_numbers": ["621"]
+        },
+        {
+          "source_id": "pmc_pmc8149416",
+          "source_kind": "jats_xml",
+          "xpath": "//sec[@id='Sec37']",
+          "verbatim_quote": "Next, we used spike half-width to perform k-means clustering of neurons to two putative subgroups of narrow- and broad-spiking neurons 70 . Increasing the number of clusters did not improve the clustering performance as measured by within-cluster sums of point to centroid distances.",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 621,
+        "supplement_subgroup_ns": [382, 229],
+        "declared_missing_or_excluded": 0,
+        "subgroup_labels": ["Broad-spiking PPC (S2e)", "Narrow-spiking PPC (S2g)"],
+        "partition_confirmed": true
+      },
+      "falsification_checks": {
+        "supplement_footnotes_checked": true,
+        "missing_data_or_covariate_rule_checked": true,
+        "methods_quote": "Next, we used spike half-width to perform k-means clustering of neurons to two putative subgroups of narrow- and broad-spiking neurons 70 . Increasing the number of clusters did not improve the clustering performance as measured by within-cluster sums of point to centroid distances."
+      }
+    },
+    {
+      "id": "c3_moesm1_copied_broad_vs_sec8",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY",
+      "source_locator": {
+        "source_id": "pmc_pmc8149416",
+        "source_kind": "jats_xml",
+        "xpath": "//sec[@id='Sec8']",
+        "verbatim_quote": "We performed the same analysis on clustered units in PPC based on spike shapes: the narrow-spiking neurons ( n = 685) displayed darker triangular regions when compared to their broad-spiking counterparts ( n = 864) (Fig. 5b, c , top).",
+        "anchored_numbers": ["685", "864"]
+      },
+      "additional_locators": [
+        {
+          "source_id": "s3_moesm1_pdf",
+          "source_kind": "oa_pdf",
+          "page": 2,
+          "verbatim_quote": "18 e) Average PLV of broad-spiking PPC units (n=382).",
+          "anchored_numbers": ["382"]
+        },
+        {
+          "source_id": "s3_moesm1_pdf",
+          "source_kind": "oa_pdf",
+          "page": 4,
+          "verbatim_quote": "33 e) Average PLV of broad-spiking PPC units (n=382).",
+          "anchored_numbers": ["382"]
+        },
+        {
+          "source_id": "s3_moesm1_pdf",
+          "source_kind": "oa_pdf",
+          "page": 6,
+          "verbatim_quote": "48 e) Average PLV of broad-spiking PPC units (n=382).",
+          "anchored_numbers": ["382"]
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 864,
+        "supplement_subgroup_ns": [382, 382, 382],
+        "declared_missing_or_excluded": 0,
+        "subgroup_labels": ["Animal 1 S2e caption", "Animal 2 S3e caption", "Animal 3 S4e caption"],
+        "partition_confirmed": true
+      },
+      "falsification_checks": {
+        "supplement_footnotes_checked": true,
+        "missing_data_or_covariate_rule_checked": true,
+        "methods_quote": "First, we analyzed the phase-locking of all spikes to the tACS waveform regardless of spike shape in a pooled data set for all three animals (see Supplementary Figs. S2-S4 for individual animals)."
+      }
+    },
+    {
+      "id": "c4_sec3_ppc_unit_conservation_clean",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8149416",
+        "source_kind": "jats_xml",
+        "xpath": "//sec[@id='Sec3']",
+        "verbatim_quote": "To analyze the endogenous oscillations at the neuronal level, we extracted the extracellular spikes ( n = 1539, 701, 391 units in PPC, VC, and LP, respectively)",
+        "anchored_numbers": ["1539"]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8149416",
+          "source_kind": "jats_xml",
+          "xpath": "//fig[@id='Fig1']",
+          "verbatim_quote": "e Color-coded spike waveforms (mean ± SEM) were calculated for two identified clusters of narrow-spiking (red, n = 689 in PPC, n = 416 in VC) and broad-spiking (blue, n = 850 in PPC, n = 285 in VC) neurons in PPC and VC.",
+          "anchored_numbers": ["689", "850"]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "unit": "observations",
+          "partition": true,
+          "parts": [689, 850],
+          "reported_total": 1539
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "Fig. 1e PPC narrow-spiking units",
+          "literal": "689"
+        },
+        "inputs.parts.1": {
+          "locator": 1,
+          "cell": "Fig. 1e PPC broad-spiking units",
+          "literal": "850"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Sec3 total PPC units",
+          "literal": "1539"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Next, we used spike half-width to perform k-means clustering of neurons to two putative subgroups of narrow- and broad-spiking neurons"
+      }
+    },
+    {
+      "id": "c5_fig2q_vc_narrow_nhst_clean",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8149416",
+        "source_kind": "jats_xml",
+        "xpath": "//fig[@id='Fig2']",
+        "verbatim_quote": "Population correlation and large-scale alpha synchrony do not correlate in VC (narrow-spiking: red, n = 173, Pearson correlation test, r = 0.06, 2-sided p = 0.46, 95% CI [-0.09, 0.21], and broad-spiking: blue, n = 221, Pearson correlation test, r = 0.01, p = 0.88, 95% CI [-0.12, 0.14]).",
+        "anchored_numbers": ["173", "0.06", "0.46"]
+      },
+      "params": {
+        "test_type": "r",
+        "stat": 0.06,
+        "df1": 171,
+        "tails": 2,
+        "reported_p": 0.46,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "stat_decimals": 2
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Fig. 2q VC narrow Pearson r",
+          "literal": "0.06"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Fig. 2q VC narrow df = n - 2",
+          "literal": "173",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "Fig. 2q VC narrow n",
+              "literal": "173"
+            },
+            {
+              "locator": 0,
+              "cell": "Two-sided df offset",
+              "literal": "2"
+            }
+          ]
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Fig. 2q VC narrow 2-sided p",
+          "literal": "0.46"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Significant correlations were tested by a two-sided Pearson correlation test. No multiple comparison adjustment for p-value was performed."
+      }
+    }
+  ]
+}
