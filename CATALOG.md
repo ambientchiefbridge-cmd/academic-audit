@@ -1,11 +1,12 @@
 # Academic audit catalog
 
-Verified audits: 1968 (464 confirmed findings, 1504 clean controls) | Open cohort works in queue: 64125
+Verified audits: 1969 (464 confirmed findings, 1505 clean controls) | Open cohort works in queue: 64124
 
 ## Published machine-verified audits
 
 | Work ID | Track | Verdict | Codes | Journal | Title | Plain-English Summary | Page |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `educ-pmc11739481` | `education-policy` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | NPJ science of learning | Effects of described demonstrator ability on brain and behavior when learning from others | People copied the demonstrator described as more skilled more often. The reported test score of 3.30 gives p = 0.000967, consistent with p below 0.001. All nine selected checks agree within rounding. Copying more often does not imply making better choices. | [Audit](https://academicaudit.site/audits/educ-pmc11739481/) |
 | `educ-pmc9240028` | `education-policy` | `FINDING_CONFIRMED` | `REGRESSION_CI_STAT_IMPOSSIBILITY, REPRODUCED_CLEAN` | NPJ science of learning | Instructor-learner body coupling reflects instruction and learning | One small result about who moved first does not add up. The paper lists 0.00004 divided by 0.01 alongside a test score of 0.03. Even after rounding, the ratio cannot exceed 0.009. The main comparisons of teaching methods still fit the reported numbers. | [Audit](https://academicaudit.site/audits/educ-pmc9240028/) |
 | `educ-pmc7595383` | `education-policy` | `FINDING_CONFIRMED` | `CLAIM_CONSISTENCY_MISMATCH, REPRODUCED_CLEAN` | PloS one | Predictors of academic efficacy and dropout intention in university students: Can engagement suppres | One step in the model comparison does not add up. The table goes from 4,364 to 4,400 degrees of freedom, a change of 36, but lists 45. The other 11 changes agree. This discrepancy does not overturn the reported link between student burnout and plans to leave university. | [Audit](https://academicaudit.site/audits/educ-pmc7595383/) |
 | `educ-pmc12318014` | `education-policy` | `FINDING_CONFIRMED` | `REGRESSION_CI_STAT_IMPOSSIBILITY, REPRODUCED_CLEAN` | NPJ science of learning | The neurocognitive mechanism underlying math avoidance among math anxious people | One result about rewards points in two directions. The paper gives a positive estimate of 0.35 with a standard error of 0.03, but a negative test score of −10.16. Rounding cannot change the sign. The main result about difficulty still holds with a test score of 4.69 and p below 0.001. | [Audit](https://academicaudit.site/audits/educ-pmc12318014/) |
