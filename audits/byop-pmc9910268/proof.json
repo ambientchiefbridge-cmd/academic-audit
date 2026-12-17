@@ -1,0 +1,397 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "byop-pmc9910268",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Main temperature record (49.6 C), 868 attributed deaths, and qualitative crop/glacier impacts stand; errors affect Supplementary Fig. S6b August flow percentages and Fig. S4 crop trend window/denominator consistency.",
+  "severity_tier": "tier1_headline_structural",
+  "headline_evidence": {
+    "check_id": "streamflow_august_window_drift",
+    "primary_claim": "Total August streamflow in 2021 as a percentage of the 1979-2020 median against basin percentage glacier coverage",
+    "corrected_result": "Code slices days 75:135 (Jul 15-Sep 12) instead of 92:123 (Aug 1-31), shifting Elk River from 98.07% (true Aug) to 87.56% (-10.50 pp); qualitative glacier-buffering gradient remains intact.",
+    "reason": "Although individual basin percentages shift by up to 10.50 percentage points and zero-glacier Salmo River is omitted on the log x-axis, highly glaciated basins still sustain 102.5-110.7% normal August flow vs 39.0% for Oyster River.",
+    "reviewed_by": "gemini-3-pro"
+  },
+  "plain_summary": "The authors' shared computer code and supplementary figures do not match the methods described in the paper in two sections. First, the code for Supplementary Figure S6b computes late-summer river flow over 60 days from July 15 to September 12 instead of August 1 to 31, shifting Elk River from 98.1% to 87.6% of normal. Second, the crop yield code includes 2021 in the 1980-2021 trend fit despite Methods stating 1980-2020 (shifting BC spring wheat loss from 32.8% to the reported 30.7%), and plots harvested-area vegetable yields in Figure S4a rather than planted-area yields. Regional heat death totals (619 + 66 + 100 + 83 = 868) and raw gauge data check out.",
+  "work_meta": {
+    "id": "byop-pmc9910268",
+    "track": "ml-compbio",
+    "stratum": "bring_your_own",
+    "title": "The unprecedented Pacific Northwest heatwave of June 2021",
+    "doi": "10.1038/s41467-023-36289-3",
+    "pmcid": "PMC9910268",
+    "journal_name": "Nature Communications",
+    "journal_issn": "2041-1723",
+    "pub_year": 2023,
+    "subfield": "Natural hazards; Climate sciences",
+    "is_retracted": false,
+    "authors": [
+      {"name": "Rachel H. White", "orcid": "0000-0002-3650-3019", "position": "first"},
+      {"name": "Sam Anderson", "orcid": "0000-0001-6757-6846", "position": "middle"},
+      {"name": "James F. Booth", "position": "middle"},
+      {"name": "Ginni Braich", "position": "middle"},
+      {"name": "Christina Draeger", "orcid": "0000-0002-2182-2519", "position": "middle"},
+      {"name": "Cuiyi Fei", "position": "middle"},
+      {"name": "Christopher D. G. Harley", "orcid": "0000-0003-4099-943X", "position": "middle"},
+      {"name": "Sarah B. Henderson", "orcid": "0000-0002-3329-184X", "position": "middle"},
+      {"name": "Matthias Jakob", "orcid": "0000-0002-1691-7513", "position": "middle"},
+      {"name": "Carie-Ann Lau", "position": "middle"},
+      {"name": "Lualawi Mareshet Admasu", "position": "middle"},
+      {"name": "Veeshan Narinesingh", "position": "middle"},
+      {"name": "Christopher Rodell", "position": "middle"},
+      {"name": "Eliott Roocroft", "position": "middle"},
+      {"name": "Kate R. Weinberger", "position": "middle"},
+      {"name": "Greg West", "position": "last"}
+    ],
+    "institutions": [
+      {"name": "University of British Columbia"}
+    ],
+    "funders": [
+      "NSERC",
+      "Alberta Innovates",
+      "Health Canada",
+      "Natural Resources Canada",
+      "BC Hydro",
+      "Mitacs"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": "2022-06-30",
+      "accepted_date": "2023-01-24",
+      "published_date": "2023-02-09",
+      "turnaround_days": 208
+    },
+    "version_links": {},
+    "rights_basis": "open_access",
+    "rights_license": "cc-by-4.0",
+    "local_only": false
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Regional heat-attributable deaths across BC (619), Alberta (66), Washington (100), and Oregon (83) sum to at least 868 across the PNW",
+      "location": "Results, Human health, paragraph 2",
+      "status": "pass",
+      "check_id": "mortality_pnw_sum"
+    },
+    {
+      "role": "abstract",
+      "claim": "Canadian national record 49.6 C and multi-sector impacts (upstream diabatic heating, forecasts, marine die-offs, wildfires, landslides)",
+      "location": "Abstract, paragraph 1",
+      "status": "untested",
+      "reason": "Lytton 49.6 C station record verified directly in MOESM2 Lytton_Tmax.csv (49.6 C on 2021-06-29 vs prior 44.4 C station record), while ERA5 reanalysis, HYSPLIT, S2S forecast, and PAMIP netCDF archives are external multi-GB datasets not bundled in the supplement."
+    },
+    {
+      "role": "table",
+      "claim": "BC spring wheat yield reduced by 31% (1.9 SD) relative to a 1980-2020 linear trend",
+      "location": "Results, Agricultural yields, paragraph 2 and Methods, paragraph 4",
+      "status": "discrepancy",
+      "check_id": "ag_fieldcrops_trend_window_repro"
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Fig. S6b reports total August 2021 streamflow as a percentage of the 1979-2020 median against basin glacier coverage",
+      "location": "MOESM1_ESM.pdf page 6 (Fig. S6b) and andersonsam/pacific_northwest_heatwave main.ipynb Cell 14",
+      "status": "discrepancy",
+      "check_id": "streamflow_august_window_drift"
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Fig. S4 caption states anomalies use a linear trend through all available data vs Methods stating 1980-2020 and 2002-2020",
+      "location": "MOESM1_ESM.pdf page 5 (Fig. S4a) vs Methods, Agricultural yields, paragraph 3",
+      "status": "discrepancy",
+      "check_id": "ag_trend_window_design_mismatch"
+    },
+    {
+      "role": "supplement",
+      "claim": "All 9 station 2021 and historical streamflow CSVs plus station_data.csv and main.ipynb exist in pinned GitHub commit",
+      "location": "andersonsam/pacific_northwest_heatwave tree at commit 6bd30b3deede707cdd4e88410edc1a16620ac385",
+      "status": "pass",
+      "check_id": "streamflow_repo_artifacts"
+    },
+    {
+      "role": "supplement",
+      "claim": "Historical daily hydrometric CSV for Elk River at Fernie (08NK002_hist.csv) has intact tabular structure",
+      "location": "andersonsam/pacific_northwest_heatwave Data/08NK002_hist.csv",
+      "status": "pass",
+      "check_id": "streamflow_08NK002_spreadsheet"
+    },
+    {
+      "role": "registry_history",
+      "claim": "Clinical trial pre-registration comparison",
+      "location": "Title, Abstract, and Methods",
+      "status": "untested",
+      "reason": "Observational climate, hydrology, ecology, and agricultural impact study; clinical trial registries (ClinicalTrials.gov, ISRCTN, WHO ICTRP) do not apply."
+    }
+  ],
+  "checks": [
+    {
+      "id": "streamflow_august_window_drift",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "source_locator": {
+        "source_id": "moesm1_pdf",
+        "source_kind": "oa_pdf",
+        "page_start": 6,
+        "page_end": 6,
+        "verbatim_quote": "River, Oyster River, Elk River, Chilliwack River (lower left), Salmo River (lower right). b) Total August streamflow in 2021 as a percentage of the 1979-2020 median against basin percentage glacier coverage. Basins",
+        "anchored_numbers": [
+          "2021"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9910268",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "and analysis for the Agricultural Yields section are available in the attached data file. Code to reproduce Fig. 9 and S6 and analysis for the Glacier and Snow Melt section is available on GitHub: https://github.com/andersonsam/pacific_northwest_heatwave",
+          "xpath": ".//notes",
+          "anchored_numbers": [
+            "9"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "parameter_or_logic_contradiction",
+        "repo": "andersonsam/pacific_northwest_heatwave",
+        "commit_sha": "6bd30b3deede707cdd4e88410edc1a16620ac385",
+        "code_source_id": "gh_andersonsam_main_ipynb",
+        "file_path": "main.ipynb",
+        "line_start": 604,
+        "line_end": 626,
+        "paper_value": 92,
+        "code_numeric_pattern": "ind_start\\s*=\\s*(\\d+)",
+        "rel_tol": 0.01,
+        "abs_tol": 0.5,
+        "required_code_substrings": [
+          "ind_start = 75",
+          "ind_end = 135",
+          "ax.set_ylabel('% Normal August Flow', fontsize = fs)"
+        ],
+        "paper_claim_contradicted": true
+      },
+      "falsification_checks": {
+        "commit_sha_pinned_verified": "Resolved default branch main of andersonsam/pacific_northwest_heatwave to 40-char commit SHA 6bd30b3deede707cdd4e88410edc1a16620ac385; SHA-256 of main.ipynb is 556319e5a141bf4d4fac94e10c942259cd0c66c48b92f40e601045468655aed1.",
+        "other_branches_or_configs_checked": "Repository has only default branch main; commented Cell 16 (lines 718-731) in main.ipynb also uses identical ind_start = 75 and ind_end = 135.",
+        "paper_version_matches_repo_timeline": "Repo README cites White et al. (submitted 2022) and Cell 14 saved output PNG matches Supplementary Fig. S6b layout and y-axis labels."
+      }
+    },
+    {
+      "id": "ag_fieldcrops_trend_window_repro",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "UNDECLARED_SUBSET_DEPENDENCE",
+      "source_locator": {
+        "source_id": "pmc_pmc9910268",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "density. In British Columbia, estimated field crop yields are substantially lower than predicted for many crops, with spring wheat reduced by 31% (1.9σ), barley by 30% (2σ), and canola by 21% (1.6σ). Oat yields saw smaller declines with 2021 yields only 5%",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "31"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9910268",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "deviations from the long-term average were determined by first calculating linear annual yield growth rates for each crop (1980-2020 for field crops; 2002-2020 for fruit and vegetables, with the exception of apricots, cranberries, sweet cherries, Brussel sprouts, pumpkins,",
+          "xpath": ".//sec[@id='Sec15']",
+          "anchored_numbers": [
+            "1980",
+            "2020"
+          ]
+        }
+      ],
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "bcab_fieldcrops.csv",
+            "sha256": "bbf6c55bc2cb64debc1b6befd2ab0be45d52aa98144e684170dde7a9221b4257"
+          },
+          {
+            "filename": "bc_veg.csv",
+            "sha256": "a08030b7da0ffc94b8ca56e947186a890bb4a5636b60e067f6f84334b015852b"
+          }
+        ],
+        "target_metric_key": "bc_spring_wheat_pct_loss",
+        "published_target": 31.0,
+        "tolerance": 0.5,
+        "divergence_threshold": 1.5,
+        "mechanism_type": "undeclared_subset"
+      },
+      "falsification_checks": {
+        "dataset_sha256_verified": "Both agricultural CSVs verified byte-for-byte from MOESM2_ESM.zip (SHA-256 02a44a70f9c1a9a261a4494c102c3421a73fb71291169536d5f01a128b2e9164); 08NK002_hist.csv is pinned separately in source_snapshot.json.",
+        "exclusions_searched": "Tested pre-2021 out-of-sample OLS fit (1980-2020: 32.79% loss, -2.14 sigma for BC spring wheat; 31.56%, -2.19 sigma for BC barley) vs in-sample 1980-2021 OLS fit (30.70%, -1.94 sigma; 29.52%, -1.98 sigma), matching ndvi_yieldanomalies_bcab.R.",
+        "methods_quote": "first calculating linear annual yield growth rates for each crop (1980-2020 for field crops; 2002-2020 for fruit and vegetables"
+      }
+    },
+    {
+      "id": "ag_trend_window_design_mismatch",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc9910268",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "deviations from the long-term average were determined by first calculating linear annual yield growth rates for each crop (1980-2020 for field crops; 2002-2020 for fruit and vegetables, with the exception of apricots, cranberries, sweet cherries, Brussel sprouts, pumpkins,",
+        "xpath": ".//sec[@id='Sec15']",
+        "anchored_numbers": [
+          "1980",
+          "2020"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "moesm1_pdf",
+          "source_kind": "oa_pdf",
+          "page_start": 5,
+          "page_end": 5,
+          "verbatim_quote": "crops for Alberta (AB, red) and British Columbia (BC; blue). Anomalies are relative to the predicted 2021 value based on a linear trend through all available data (see Methods for more details). -2, +/-1 and 0 are highlighted with dotted, dashed, and solid lines respectively. b-d) estimated"
+        }
+      ],
+      "params": {
+        "mode": "design",
+        "inputs": {
+          "specified": {
+            "preprocessing_fit_set": "1980-2020"
+          },
+          "implemented": {
+            "preprocessing_fit_set": "all available data"
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.specified.preprocessing_fit_set": {
+          "locator": 0,
+          "cell": "Methods Agricultural yields trend window",
+          "literal": "1980-2020"
+        },
+        "inputs.implemented.preprocessing_fit_set": {
+          "locator": 1,
+          "cell": "MOESM1 Fig S4a caption trend window",
+          "literal": "all available data"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both Methods and Supplementary Fig. S4 describe the exact same linear trend used to compute 2021 crop yield predictions and anomalies.",
+        "alternative_explanation_checked": "Checked whether SD denominator also changed; ndvi_yieldanomalies_bcab.R filters REF_DATE < 2021 only for residual SD, whereas lmList fits across all years including 2021."
+      }
+    },
+    {
+      "id": "mortality_pnw_sum",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9910268",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "increase in population mortality over an 8-day period. Thus far, the BC Coroners Service has attributed 619 deaths to the extreme heatwave event, with most (93%) of these deaths occurring between 25 June and",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "619"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9910268",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "regions, reports indicate at least 66 attributable deaths in Alberta 50 , 100 heat-related deaths in Washington State 51 , and 83 heat-related deaths in Oregon State 52 , giving a total preliminary estimate of at least 868 deaths across the PNW that have been attributed to this heatwave.",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "83"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            619,
+            66,
+            100,
+            83
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 868
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Results Human health BC Coroners deaths",
+          "literal": "619"
+        },
+        "inputs.parts.1": {
+          "locator": 1,
+          "cell": "Results Human health Alberta deaths",
+          "literal": "66"
+        },
+        "inputs.parts.2": {
+          "locator": 1,
+          "cell": "Results Human health Washington deaths",
+          "literal": "100"
+        },
+        "inputs.parts.3": {
+          "locator": 1,
+          "cell": "Results Human health Oregon deaths",
+          "literal": "83"
+        },
+        "inputs.reported_total": {
+          "locator": 1,
+          "cell": "Results Human health PNW total",
+          "literal": "868"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Thus far, the BC Coroners Service has attributed 619 deaths to the extreme heatwave event... at least 66 attributable deaths in Alberta, 100 heat-related deaths in Washington State, and 83 heat-related deaths in Oregon State, giving a total preliminary estimate of at least 868 deaths"
+      }
+    },
+    {
+      "id": "streamflow_repo_artifacts",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9910268",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "and analysis for the Agricultural Yields section are available in the attached data file. Code to reproduce Fig. 9 and S6 and analysis for the Glacier and Snow Melt section is available on GitHub: https://github.com/andersonsam/pacific_northwest_heatwave",
+        "xpath": ".//notes",
+        "anchored_numbers": [
+          "9"
+        ]
+      },
+      "params": {
+        "mode": "missing_release_artifact",
+        "repo": "andersonsam/pacific_northwest_heatwave",
+        "commit_sha": "6bd30b3deede707cdd4e88410edc1a16620ac385",
+        "tree_source_id": "gh_andersonsam_tree",
+        "script_path": "main.ipynb",
+        "expected_artifact_globs": [
+          "Data/station_data.csv",
+          "Data/*_2021.csv",
+          "Data/*_hist.csv"
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Code to reproduce Fig. 9 and S6 and analysis for the Glacier and Snow Melt section is available on GitHub: https://github.com/andersonsam/pacific_northwest_heatwave"
+      }
+    },
+    {
+      "id": "streamflow_08NK002_spreadsheet",
+      "check_type": "spreadsheet_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9910268",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/index2021-eng.cfm?year=21 . Glacier and snow melt Streamflow data were extracted from the Environment and Climate Change Canada Real-time Hydrometric data website 124 . Snow water equivalent data were taken from",
+        "xpath": ".//sec[@id='Sec15']"
+      },
+      "params": {
+        "dataset_source_id": "gh_andersonsam_08NK002_hist",
+        "filename": "08NK002_hist.csv",
+        "has_header": true
+      },
+      "falsification_checks": {
+        "methods_quote": "Streamflow data were extracted from the Environment and Climate Change Canada Real-time Hydrometric data website"
+      }
+    }
+  ]
+}
