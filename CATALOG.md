@@ -1,11 +1,12 @@
 # Academic audit catalog
 
-Verified audits: 1966 (462 confirmed findings, 1504 clean controls) | Open cohort works in queue: 64127
+Verified audits: 1967 (463 confirmed findings, 1504 clean controls) | Open cohort works in queue: 64126
 
 ## Published machine-verified audits
 
 | Work ID | Track | Verdict | Codes | Journal | Title | Plain-English Summary | Page |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `educ-pmc7595383` | `education-policy` | `FINDING_CONFIRMED` | `CLAIM_CONSISTENCY_MISMATCH, REPRODUCED_CLEAN` | PloS one | Predictors of academic efficacy and dropout intention in university students: Can engagement suppres | One step in the model comparison does not add up. The table goes from 4,364 to 4,400 degrees of freedom, a change of 36, but lists 45. The other 11 changes agree. This discrepancy does not overturn the reported link between student burnout and plans to leave university. | [Audit](https://academicaudit.site/audits/educ-pmc7595383/) |
 | `educ-pmc12318014` | `education-policy` | `FINDING_CONFIRMED` | `REGRESSION_CI_STAT_IMPOSSIBILITY, REPRODUCED_CLEAN` | NPJ science of learning | The neurocognitive mechanism underlying math avoidance among math anxious people | One result about rewards points in two directions. The paper gives a positive estimate of 0.35 with a standard error of 0.03, but a negative test score of −10.16. Rounding cannot change the sign. The main result about difficulty still holds with a test score of 4.69 and p below 0.001. | [Audit](https://academicaudit.site/audits/educ-pmc12318014/) |
 | `educ-pmc7362993` | `education-policy` | `FINDING_CONFIRMED` | `DF_SAMPLE_SIZE_MISMATCH, REPRODUCED_CLEAN` | Frontiers in psychology | Home Literacy Activities and Children's Reading Skills, Independent Reading, and Interest in Literac | One analysis appears to use three fewer children than described. The paper gives 253 children in 4 groups. For teaching at home the reported 246 remaining degrees of freedom imply 250 children, while the shared reading test fits 253. All 7 reported probabilities agree with the printed statistics. | [Audit](https://academicaudit.site/audits/educ-pmc7362993/) |
 | `educ-pmc7125128` | `education-policy` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | NPJ science of learning | Children's neurodevelopment of reading is affected by China's language input system in the informati | Children who typed more often scored lower on two reading tests. For single characters the calculation gives p = 0.0476 against 0.048 in print. For two-character words it gives 0.00294 against 0.003. All 13 selected comparisons agree within rounding. The study cannot establish the cause of these differences. | [Audit](https://academicaudit.site/audits/educ-pmc7125128/) |
