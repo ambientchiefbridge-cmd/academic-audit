@@ -1,11 +1,12 @@
 # Academic audit catalog
 
-Verified audits: 2054 (509 confirmed findings, 1545 clean controls) | Open cohort works in queue: 64039
+Verified audits: 2055 (510 confirmed findings, 1545 clean controls) | Open cohort works in queue: 64038
 
 ## Published machine-verified audits
 
 | Work ID | Track | Verdict | Codes | Journal | Title | Plain-English Summary | Page |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `educ-pmc5436832` | `education-policy` | `FINDING_CONFIRMED` | `REPRODUCED_CLEAN, UNDECLARED_SUBSET_DEPENDENCE` | PloS one | Profile formation of academic self-concept in elementary school students in grades 1 to 4 | The archive has many more fourth graders with reading scores than the table indicates. There are 862 with at least one response and 846 with all three. The printed count of 370 matches second grade. Grade correlations of 0.65 and 0.67 reproduce. | [Audit](https://academicaudit.site/audits/educ-pmc5436832/) |
 | `educ-pmc13781918` | `education-policy` | `FINDING_CONFIRMED` | `PSYCHOMETRIC_OR_SURVEY_IMPOSSIBILITY, REPRODUCED_CLEAN` | Frontiers in psychology | The association between socioeconomic status and career preparation of Sino-Kazakh college students: | The survey counts match, but several central relationships differ. Family resources and career exploration correlate at 0.336 in the file versus 0.08 reported. The three cross-country fit measures are about 0.058 under the group-adjusted formula and about 0.041 under a pooled formula. The claimed country differences need qualification. | [Audit](https://academicaudit.site/audits/educ-pmc13781918/) |
 | `educ-pmc12952588` | `education-policy` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | PloS one | Revealing undergraduate biology students' conception of variability and error bars within graphing | Students who drew bars with error bars used more descriptive terms on average. The six-group comparison gives 249.23, and the confidence test gives 102.49. All four published comparisons of code counts match the data. | [Audit](https://academicaudit.site/audits/educ-pmc12952588/) |
 | `educ-pmc13843145` | `education-policy` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | BMC psychology | PE-class-referenced body surveillance scores and physical activity enjoyment: a four-wave random-int | Students who watched their appearance more than usual tended to report less enjoyment later. The common three-week estimate was −0.053. The reverse estimate was 0.022. Both match the paper, as do all 12 standardized lag estimates. | [Audit](https://academicaudit.site/audits/educ-pmc13843145/) |
