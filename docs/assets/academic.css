@@ -315,3 +315,23 @@ main th,main th button { overflow-wrap:normal; word-break:normal }
   .directory summary::after { margin-left:6px }
   .intro h1 { font-size:31px }
 }
+
+/* The homepage shows one link per active subject. The explorer draws the full graph. */
+.subject-map { margin-top:18px; border-block:1px solid var(--rule) }
+.subject-key { display:flex; align-items:center; gap:18px; padding:13px 0; font:14px var(--sans); color:var(--muted) }
+.subject-key strong { margin-right:auto; color:var(--ink) }
+.subject-key span::before { content:""; display:inline-block; width:10px; height:10px; margin-right:6px; border-radius:50%; background:var(--crimson) }
+.subject-key span:last-child::before { background:var(--link) }
+.subject-map ul { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; list-style:none; margin:0; padding:10px 0 18px }
+.subject-map li { margin:0; padding:0 }
+.subject-map a { display:flex; align-items:center; gap:14px; height:100%; padding:13px 10px; border-radius:8px; text-decoration:none; color:var(--ink); font:600 17px/1.28 var(--serif); text-wrap:balance }
+.subject-map a:is(:hover,:focus-visible) { background:var(--paper-tint); color:var(--link); text-decoration:underline }
+.subject-count { display:grid; place-items:center; flex:0 0 58px; height:58px; border-radius:50%; background:radial-gradient(closest-side,var(--paper) 79%,transparent 82%),conic-gradient(var(--crimson) var(--share),var(--link) 0); font:600 16px var(--sans); font-variant-numeric:tabular-nums }
+@media (max-width:1120px) { .subject-map ul { grid-template-columns:repeat(3,minmax(0,1fr)) } }
+@media (max-width:850px) { .subject-map ul { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media (max-width:660px) {
+  .subject-key { gap:10px; font-size:12px; flex-wrap:wrap }
+  .subject-map ul { gap:10px 6px }
+  .subject-map a { flex-direction:column; gap:6px; text-align:center; font:600 14px/1.28 var(--sans); padding:6px 0 }
+  .subject-count { width:46px; flex-basis:46px; font-size:15px }
+}
