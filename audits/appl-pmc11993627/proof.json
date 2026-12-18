@@ -1,0 +1,527 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc11993627",
+  "track": "applied-econ",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "The main weekly rainfall estimate holds, but some units in the results differ. A centimetre more rain per week corresponds to about 3.5 fewer minutes walking. The text also calls this a daily increase. For rural households with electricity the estimate is 0.32 minutes per centimetre after conversion, compared with 0.03 in the paper.",
+  "work_meta": {
+    "title": "Temperature and precipitation affect the water fetching time burden in Sub-Saharan Africa.",
+    "doi": "10.1038/s41467-025-58780-9",
+    "pmcid": "PMC11993627",
+    "openalex_id": "",
+    "pub_year": 2025,
+    "journal_name": "Nature communications",
+    "journal_issn": "2041-1723",
+    "subfield": "Economics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Abigail Harvey Paulos",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "David A Carroll",
+        "orcid": "0000-0001-5634-592X",
+        "position": "middle"
+      },
+      {
+        "name": "Julie Powers",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Jake Campolo",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Amy J Pickering",
+        "orcid": "0000-0001-6193-2221",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of California",
+        "ror": null
+      },
+      {
+        "name": "USA. pickering@berkeley.edu",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Tufts University"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Electricity, min per cm",
+      "location": "Article / Electricity, min per cm",
+      "check_id": "replay-electric",
+      "status": "discrepancy"
+    },
+    {
+      "role": "result",
+      "claim": "No electricity, min per cm",
+      "location": "Article / No electricity, min per cm",
+      "check_id": "replay-without",
+      "status": "pass"
+    },
+    {
+      "role": "primary",
+      "claim": "Daily rain, 7 days",
+      "location": "Article / Daily rain, 7 days",
+      "check_id": "replay-daily7",
+      "status": "discrepancy"
+    },
+    {
+      "role": "primary",
+      "claim": "Daily rain, 365 days",
+      "location": "Article / Daily rain, 365 days",
+      "check_id": "replay-daily365",
+      "status": "discrepancy"
+    },
+    {
+      "role": "result",
+      "claim": "Weekly rain, 365 days",
+      "location": "Article / Weekly rain, 365 days",
+      "check_id": "replay-water365",
+      "status": "pass"
+    },
+    {
+      "role": "result",
+      "claim": "Heat, 7 days",
+      "location": "Article / Heat, 7 days",
+      "check_id": "replay-heat7",
+      "status": "pass"
+    },
+    {
+      "role": "result",
+      "claim": "Heat, 365 days",
+      "location": "Article / Heat, 365 days",
+      "check_id": "replay-heat365",
+      "status": "pass"
+    },
+    {
+      "role": "table",
+      "claim": "Remaining table entries",
+      "location": "table",
+      "status": "untested",
+      "reason": "This review starts from fitted coefficient summaries. It does not rematch households, refit all spatial regressions or establish a causal effect of electricity access. The annual temperature estimate refers to mean daily maxima over the window. I did not test how the source choice regressions or any future climate forecasts would change under a different specification."
+    },
+    {
+      "role": "abstract",
+      "claim": "Does the estimated response of water collection time to rainfall use a consistent unit? I checked the duration and depth units in the abstract, the Figure 4 caption, the results text and the analysis code",
+      "location": "abstract",
+      "status": "inconclusive",
+      "reason": "This review starts from fitted coefficient summaries. It does not rematch households, refit all spatial regressions or establish a causal effect of electricity access. The annual temperature estimate refers to mean daily maxima over the window. I did not test how the source choice regressions or any future climate forecasts would change under a different specification."
+    },
+    {
+      "role": "supplement",
+      "claim": "Other deposited material",
+      "location": "supplement",
+      "status": "untested",
+      "reason": "This review starts from fitted coefficient summaries. It does not rematch households, refit all spatial regressions or establish a causal effect of electricity access. The annual temperature estimate refers to mean daily maxima over the window. I did not test how the source choice regressions or any future climate forecasts would change under a different specification."
+    },
+    {
+      "role": "registry_history",
+      "claim": "Changes to analysis plans",
+      "location": "registry history",
+      "status": "untested",
+      "reason": "This audit compares public data with the paper. It does not establish which analysis decisions were made before observing results."
+    }
+  ],
+  "checks": [
+    {
+      "id": "replay-electric",
+      "description": "Electricity, min per cm",
+      "check_type": "reexecution_sandbox",
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "blob_file4.xlsx",
+            "sha256": "ece2aa297b07e412c84f27dbbac192599bb7c077d5cc7782b845d420d0b12860"
+          },
+          {
+            "filename": "blob_file112.bin",
+            "sha256": "d2696e1ac386f392bdb841d2685c121f51f8185f7d8c7da31e33ede495fbd8aa"
+          }
+        ],
+        "expected_mode": "mechanism_finding",
+        "target_metric_key": "electric",
+        "published_target": 0.03,
+        "tolerance": 0.0050000000010000005,
+        "divergence_threshold": 0.00501,
+        "mechanism_type": "unit_conversion"
+      },
+      "claimed_verdict": "UNDECLARED_SUBSET_DEPENDENCE",
+      "source_locator": {
+        "source_id": "pmc_pmc11993627",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(-5.9 versus 0.03 min/cm",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "5.9",
+          "0.03"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11993627",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "minute/centimeter/week)",
+          "xpath": ".//sec[@id='Sec2']"
+        }
+      ],
+      "input_bindings": {
+        "published_target": {
+          "locator": 0,
+          "cell": "Electricity, min per cm",
+          "literal": "0.03"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "minute/centimeter/week)",
+        "dataset_sha256_verified": "Deposited files checked against SHA-256 digests before execution.",
+        "exclusions_searched": "The figure labels rainfall per week, consistent with the divisor in the R script and with the abstract. The results prose says daily for both windows. Leaving the electricity slope at 0.03186 reproduces the printed value, while applying the factor of ten used for the other group yields 0.31859. The comparison uses the same direction, duration and rainfall variable in both groups."
+      },
+      "counterfactual": "Electricity, min per cm. Printed 0.03. The common centimetre conversion gives 0.3185895. Leaving this slope in millimetres gives 0.03185895."
+    },
+    {
+      "id": "replay-without",
+      "description": "No electricity, min per cm",
+      "check_type": "reexecution_sandbox",
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "blob_file4.xlsx",
+            "sha256": "ece2aa297b07e412c84f27dbbac192599bb7c077d5cc7782b845d420d0b12860"
+          },
+          {
+            "filename": "blob_file112.bin",
+            "sha256": "d2696e1ac386f392bdb841d2685c121f51f8185f7d8c7da31e33ede495fbd8aa"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "without",
+        "published_target": -5.9,
+        "tolerance": 0.050000000001
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11993627",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(-5.9 versus 0.03 min/cm",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "5.9",
+          "0.03"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11993627",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "minute/centimeter/week)",
+          "xpath": ".//sec[@id='Sec2']"
+        }
+      ],
+      "input_bindings": {
+        "published_target": {
+          "locator": 0,
+          "cell": "No electricity, min per cm",
+          "literal": "-5.9"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "minute/centimeter/week)",
+        "dataset_sha256_verified": "Deposited files checked against SHA-256 digests before execution."
+      },
+      "counterfactual": "No electricity, min per cm. The paper gives -5.9. The calculation gives -5.885331."
+    },
+    {
+      "id": "replay-daily7",
+      "description": "Daily rain, 7 days",
+      "check_type": "reexecution_sandbox",
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "blob_file4.xlsx",
+            "sha256": "ece2aa297b07e412c84f27dbbac192599bb7c077d5cc7782b845d420d0b12860"
+          },
+          {
+            "filename": "blob_file112.bin",
+            "sha256": "d2696e1ac386f392bdb841d2685c121f51f8185f7d8c7da31e33ede495fbd8aa"
+          }
+        ],
+        "expected_mode": "mechanism_finding",
+        "target_metric_key": "daily7",
+        "published_target": 0.2,
+        "tolerance": 0.050000000001,
+        "divergence_threshold": 0.05001,
+        "mechanism_type": "time_unit"
+      },
+      "claimed_verdict": "UNDECLARED_SUBSET_DEPENDENCE",
+      "source_locator": {
+        "source_id": "pmc_pmc11993627",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.2 min decrease in walk time,",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "0.2"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11993627",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "minute/centimeter/week)",
+          "xpath": ".//sec[@id='Sec2']"
+        }
+      ],
+      "input_bindings": {
+        "published_target": {
+          "locator": 0,
+          "cell": "Daily rain, 7 days",
+          "literal": "0.2"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "minute/centimeter/week)",
+        "dataset_sha256_verified": "Deposited files checked against SHA-256 digests before execution.",
+        "exclusions_searched": "The figure labels rainfall per week, consistent with the divisor in the R script and with the abstract. The results prose says daily for both windows. Leaving the electricity slope at 0.03186 reproduces the printed value, while applying the factor of ten used for the other group yields 0.31859. The comparison uses the same direction, duration and rainfall variable in both groups."
+      },
+      "counterfactual": "Daily rain, 7 days. Printed 0.2. One additional centimetre every day gives 1.263028. One additional centimetre per week gives 0.1804325."
+    },
+    {
+      "id": "replay-daily365",
+      "description": "Daily rain, 365 days",
+      "check_type": "reexecution_sandbox",
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "blob_file4.xlsx",
+            "sha256": "ece2aa297b07e412c84f27dbbac192599bb7c077d5cc7782b845d420d0b12860"
+          },
+          {
+            "filename": "blob_file112.bin",
+            "sha256": "d2696e1ac386f392bdb841d2685c121f51f8185f7d8c7da31e33ede495fbd8aa"
+          }
+        ],
+        "expected_mode": "mechanism_finding",
+        "target_metric_key": "daily365",
+        "published_target": 3.5,
+        "tolerance": 0.050000000001,
+        "divergence_threshold": 0.05001,
+        "mechanism_type": "time_unit"
+      },
+      "claimed_verdict": "UNDECLARED_SUBSET_DEPENDENCE",
+      "source_locator": {
+        "source_id": "pmc_pmc11993627",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "3.5 min decrease in walk time",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "3.5"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11993627",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "minute/centimeter/week)",
+          "xpath": ".//sec[@id='Sec2']"
+        }
+      ],
+      "input_bindings": {
+        "published_target": {
+          "locator": 0,
+          "cell": "Daily rain, 365 days",
+          "literal": "3.5"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "minute/centimeter/week)",
+        "dataset_sha256_verified": "Deposited files checked against SHA-256 digests before execution.",
+        "exclusions_searched": "The figure labels rainfall per week, consistent with the divisor in the R script and with the abstract. The results prose says daily for both windows. Leaving the electricity slope at 0.03186 reproduces the printed value, while applying the factor of ten used for the other group yields 0.31859. The comparison uses the same direction, duration and rainfall variable in both groups."
+      },
+      "counterfactual": "Daily rain, 365 days. Printed 3.5. One additional centimetre every day gives 24.82357. One additional centimetre per week gives 3.546225."
+    },
+    {
+      "id": "replay-water365",
+      "description": "Weekly rain, 365 days",
+      "check_type": "reexecution_sandbox",
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "blob_file4.xlsx",
+            "sha256": "ece2aa297b07e412c84f27dbbac192599bb7c077d5cc7782b845d420d0b12860"
+          },
+          {
+            "filename": "blob_file112.bin",
+            "sha256": "d2696e1ac386f392bdb841d2685c121f51f8185f7d8c7da31e33ede495fbd8aa"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "water365",
+        "published_target": 3.5,
+        "tolerance": 0.050000000001
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11993627",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "decreases walking time by 3.5 min.",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "3.5"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11993627",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "minute/centimeter/week)",
+          "xpath": ".//sec[@id='Sec2']"
+        }
+      ],
+      "input_bindings": {
+        "published_target": {
+          "locator": 0,
+          "cell": "Weekly rain, 365 days",
+          "literal": "3.5"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "minute/centimeter/week)",
+        "dataset_sha256_verified": "Deposited files checked against SHA-256 digests before execution."
+      },
+      "counterfactual": "Weekly rain, 365 days. The paper gives 3.5. The calculation gives 3.546225."
+    },
+    {
+      "id": "replay-heat7",
+      "description": "Heat, 7 days",
+      "check_type": "reexecution_sandbox",
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "blob_file4.xlsx",
+            "sha256": "ece2aa297b07e412c84f27dbbac192599bb7c077d5cc7782b845d420d0b12860"
+          },
+          {
+            "filename": "blob_file112.bin",
+            "sha256": "d2696e1ac386f392bdb841d2685c121f51f8185f7d8c7da31e33ede495fbd8aa"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "heat7",
+        "published_target": 0.47,
+        "tolerance": 0.0050000000010000005
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11993627",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.47 or 0.76 min increase",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "0.47",
+          "0.76"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11993627",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "minute/centimeter/week)",
+          "xpath": ".//sec[@id='Sec2']"
+        }
+      ],
+      "input_bindings": {
+        "published_target": {
+          "locator": 0,
+          "cell": "Heat, 7 days",
+          "literal": "0.47"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "minute/centimeter/week)",
+        "dataset_sha256_verified": "Deposited files checked against SHA-256 digests before execution."
+      },
+      "counterfactual": "Heat, 7 days. The paper gives 0.47. The calculation gives 0.4677765."
+    },
+    {
+      "id": "replay-heat365",
+      "description": "Heat, 365 days",
+      "check_type": "reexecution_sandbox",
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "blob_file4.xlsx",
+            "sha256": "ece2aa297b07e412c84f27dbbac192599bb7c077d5cc7782b845d420d0b12860"
+          },
+          {
+            "filename": "blob_file112.bin",
+            "sha256": "d2696e1ac386f392bdb841d2685c121f51f8185f7d8c7da31e33ede495fbd8aa"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "heat365",
+        "published_target": 0.76,
+        "tolerance": 0.0050000000010000005
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11993627",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.47 or 0.76 min increase",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "0.47",
+          "0.76"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11993627",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "minute/centimeter/week)",
+          "xpath": ".//sec[@id='Sec2']"
+        }
+      ],
+      "input_bindings": {
+        "published_target": {
+          "locator": 0,
+          "cell": "Heat, 365 days",
+          "literal": "0.76"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "minute/centimeter/week)",
+        "dataset_sha256_verified": "Deposited files checked against SHA-256 digests before execution."
+      },
+      "counterfactual": "Heat, 365 days. The paper gives 0.76. The calculation gives 0.7618923."
+    }
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The weekly estimate and main temperature association survive. The unit corrections change magnitudes in the text while retaining the smaller rainfall response among households with electricity."
+}
