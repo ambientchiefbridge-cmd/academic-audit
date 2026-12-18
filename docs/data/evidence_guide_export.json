@@ -2,8 +2,8 @@
   "schema_version": "academic-audit-evidence-guide-export/1",
   "target_exchange_schema": "0.3-draft",
   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "generated_at_utc": "2026-12-18T08:08:05Z",
-  "record_count": 2106,
+  "generated_at_utc": "2026-12-18T08:15:56Z",
+  "record_count": 2107,
   "entries": [
     {
       "idempotency_key": "academic-audit-alzh-pmc10258627-1a99fea8067ed4a9",
@@ -120100,6 +120100,96 @@
               "role": "method_output",
               "uri": "https://academicaudit.site/audits/nutr-pmc5528124/",
               "text": "Completed deterministic verification checks within stated scope (Examined: JATS full-text XML, published statistics and tables. Not in scope: registry comparison, preprint-to-journal version alignment, citation and reference integrity, funding and competing-interest disclosures, textual overlap and paraphrasing.)."
+            }
+          ]
+        },
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "idempotency_key": "academic-audit-nutr-pmc5533753-02f1d70defd74e94",
+      "work_id": "nutr-pmc5533753",
+      "report_url": "https://academicaudit.site/audits/nutr-pmc5533753/",
+      "record": {
+        "publication_status": "",
+        "is_retracted": false,
+        "check_ids": [
+          "chk_table1_hypothyroidism_pct",
+          "chk_supp_table3_waist_ci",
+          "chk_headline_hr_log_ci",
+          "chk_table2_incidence_conservation",
+          "chk_table3_component_conservation",
+          "chk_llm_prompt_residue"
+        ],
+        "schema_version": "0.3-draft",
+        "source_record_id": "academic-audit:nutr-pmc5533753",
+        "targets": [
+          {
+            "id": "paper",
+            "kind": "work",
+            "doi": "10.1038/s41598-017-07004-2",
+            "pmcid": "PMC5533753"
+          }
+        ],
+        "check": {
+          "family": "statistical_consistency",
+          "method": {
+            "name": "Academic Audit Deterministic Forensic Kernel",
+            "uri": "https://academicaudit.site/methods/"
+          },
+          "target_refs": [
+            "paper"
+          ],
+          "coverage": "Examined: JATS full-text XML, published statistics and tables, citation and reference integrity. Not in scope: registry comparison, preprint-to-journal version alignment, funding and competing-interest disclosures, textual overlap and paraphrasing, supplementary spreadsheets and files."
+        },
+        "provenance": {
+          "mode": "automated",
+          "producer": {
+            "name": "Academic Audit",
+            "url": "https://academicaudit.site/"
+          },
+          "performed_at": "2026-12-18",
+          "components": [
+            {
+              "kind": "tool",
+              "name": "academic-audit-verifier",
+              "version": "1.0.0",
+              "version_status": "reported",
+              "commit": "20032ff6c7ca1380a3f6425c5233dc774e558619",
+              "commit_url": "https://github.com/ambientchiefbridge-cmd/academic-audit/commit/20032ff6c7ca1380a3f6425c5233dc774e558619"
+            },
+            {
+              "kind": "model",
+              "name": "antigravity-hourly",
+              "version": null,
+              "version_status": "reported"
+            }
+          ]
+        },
+        "execution": {
+          "status": "completed"
+        },
+        "result": {
+          "outcome": "flags_reported",
+          "summary": "Two secondary entries in this Scientific Reports cohort study fail arithmetic consistency, while the primary longitudinal result remains intact. Table 1 reports 886 of 57,306 control participants with baseline hypothyroidism as 1.6% rather than 1.5% (exact 1.546%), and Supplementary Table 3 prints an inverted 95% confidence interval (1.99-1.64) around adjusted HR 1.28 for high waist circumference in men. The primary longitudinal finding (adjusted HR 1.21, 95% CI 1.03-1.42 for incident subclinical hypothyroidism) and Table 2 and Table 3 counts reproduce cleanly.",
+          "findings": [
+            {
+              "id": "chk_table1_hypothyroidism_pct",
+              "code": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+              "check_type": "contingency"
+            },
+            {
+              "id": "chk_supp_table3_waist_ci",
+              "code": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+              "check_type": "table_ratio_and_subgroup"
+            }
+          ],
+          "evidence": [
+            {
+              "status": "available",
+              "role": "method_output",
+              "uri": "https://academicaudit.site/audits/nutr-pmc5533753/",
+              "text": "Deterministic base-branch forensic kernel verification bundle (work_id=nutr-pmc5533753, payload_sha256=02f1d70defd74e94)."
             }
           ]
         },
