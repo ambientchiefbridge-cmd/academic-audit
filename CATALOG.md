@@ -1,11 +1,12 @@
 # Academic audit catalog
 
-Verified audits: 2084 (527 confirmed findings, 1557 clean controls) | Open cohort works in queue: 64012
+Verified audits: 2085 (528 confirmed findings, 1557 clean controls) | Open cohort works in queue: 64011
 
 ## Published machine-verified audits
 
 | Work ID | Track | Verdict | Codes | Journal | Title | Plain-English Summary | Page |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| `nutr-pmc6961838` | `nutrition-epi` | `FINDING_CONFIRMED` | `REPRODUCED_CLEAN, UNDECLARED_SUBSET_DEPENDENCE` | PloS one | Extreme mortality and reproductive failure of common murres resulting from the northeast Pacific mar | The records support the reported bird count. Monthly surveys, rehabilitation records and other published counts combine to 62,035 encounters. The same reconstruction gives 8,273.13 kilometres of survey effort versus 8,253 printed. Most of the distance gap comes from the Gulf of Alaska and Salish Sea. | [Audit](https://academicaudit.site/audits/nutr-pmc6961838/) |
 | `ml-pmc8924258` | `ml-compbio` | `FINDING_CONFIRMED` | `REPRODUCED_CLEAN, UNDECLARED_SUBSET_DEPENDENCE` | Nature communications | Projected climate-driven changes in pollen emission season length and magnitude over the continental | The annual pollen projections hold up across all five regions. Recalculated increases range from 16.06% in the Northeast to 39.64% in the Southeast. The smallest season extension for early flowering plants under high warming is 1.04 days for maple. The paper gives a lower limit of 2 days. | [Audit](https://academicaudit.site/audits/ml-pmc8924258/) |
 | `psyc-pmc6357745` | `psych-behavior` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | Science advances | Twentieth century redistribution in climatic drivers of global tree growth. | The reported shifts in forest growth conditions add up. The area with a positive temperature response fell by 8.7 million square kilometres. The area with a negative response to atmospheric water demand rose by the same amount. The monthly temperature changes in the climate supplement span −0.99 to +1.15 degrees Celsius. | [Audit](https://academicaudit.site/audits/psyc-pmc6357745/) |
 | `ml-pmc13376166` | `ml-compbio` | `REPRODUCED_CLEAN` | `REPRODUCED_CLEAN` | Nature communications | Global patterns of urban heat shaped by climate and morphology. | Climate was the larger projected driver in about seven out of ten cities. I counted 1,531 of 2,213 cities by day and 1,517 by night. Independent grouping of the temperature data reproduced the high categories for 11.48% of cities by day and 6.87% by night. | [Audit](https://academicaudit.site/audits/ml-pmc13376166/) |
