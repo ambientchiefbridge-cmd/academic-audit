@@ -515,12 +515,16 @@ class TestSiteAndActorRollups(unittest.TestCase):
             self.assertEqual(tax_rows.get("REPRODUCED_CLEAN"), 1)
             self.assertEqual(tax_rows.get("DECISION_P_MISMATCH"), 1)
 
-            # Homepage Audit Map sidebar lists ALL active tracks (not sliced to 8)
+            # Only the full explorer needs the graph. Every active subject links into it.
             home_html = (tmp / "docs" / "index.html").read_text(encoding="utf-8")
             m_ins = re.search(r'<aside id="home-network-inspector".*?</aside>', home_html, re.S)
             self.assertIsNotNone(m_ins)
+            self.assertNotIn('class="net-toolbar"', m_ins.group(0))
+            self.assertNotIn('academic-audit-network-graph.v2', home_html)
+            self.assertEqual(m_ins.group(0).count('class="subject-count"'), len(tracks))
             for t in tracks:
                 tid = t["id"]
+                self.assertIn(f'network/index.html?subject=sub%3A{tid}#full-network-canvas', m_ins.group(0))
                 self.assertIn(f'data-region-id="sub:{tid}"', m_ins.group(0), f"Missing track {tid} in homepage Audit Map sidebar")
 
             # About page dynamically states ten active tracks

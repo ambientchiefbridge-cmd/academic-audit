@@ -2229,6 +2229,10 @@ def _network_canvas_js(
     window.addEventListener('resize', draw);
     bindInspectorFocusButtons();
     rebuildVisible();
+    var subject = new URLSearchParams(location.search).get('subject');
+    if (subject && Object.prototype.hasOwnProperty.call(regionMap, subject)) {
+      focusRegion(subject);
+    }
 
     if (!prefersReducedMotion && window.requestAnimationFrame) {
       function tick(now) {
@@ -3660,30 +3664,25 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
     active_regions = [r for r in net_regions if r.get("status") != "frontier"]
     n_active_areas = len(active_regions) or len(tracks_list) or 10
     n_frontier_areas = max(0, len(net_regions) - len(active_regions))
-    if net_regions:
-        def _reg_stat_html(reg: dict[str, Any]) -> str:
-            if reg.get("status") == "frontier":
-                return '<span class="net-center-stat">Open frontier</span>'
-            if reg["audited_count"] > 0:
-                cls = "is-finding" if reg["heat_polarity"] > 0.15 else ("is-clean" if reg["heat_polarity"] < -0.15 else "")
-                return f'<span class="net-center-stat {cls}">{reg["finding_count"]}F / {reg["clean_count"]}C</span>'
-            return f'<span class="net-center-stat">{reg["catalog_total"]:,} queued</span>'
-
-        home_centers_lis = "".join(
-            f'<li><button type="button" class="net-focus-link" data-map-focus="home-network-canvas" data-region-id="{html.escape(reg["id"], quote=True)}">'
-            f'{html.escape(reg["label"])}</button>{_reg_stat_html(reg)}</li>'
-            for reg in active_regions
+    def _home_subject(reg: dict[str, Any]) -> str:
+        label = reg["label"]
+        if label.islower():
+            label = label.capitalize()
+        total = reg["audited_count"]
+        findings = reg["finding_count"]
+        share = 100 * findings / total if total else 0
+        stats = f'{total:,} audited, {findings:,} with discrepancies, {reg["clean_count"]:,} clean'
+        target = urllib.parse.urlencode({"subject": reg["id"]})
+        return (
+            f'<li><a href="network/index.html?{target}#full-network-canvas" '
+            f'data-region-id="{html.escape(reg["id"], quote=True)}" '
+            f'title="{stats}" aria-label="{html.escape(label, quote=True)}, {stats}">'
+            f'<span class="subject-count" style="--share:{share:.3f}%">{total:,}</span>'
+            f'<span>{html.escape(label)}</span></a></li>'
         )
-    else:
-        home_centers_lis = '<li><span>No academic subjects mapped yet.</span></li>'
 
-    home_net_js = _network_canvas_js(
-        canvas_id="home-network-canvas",
-        inspector_id="home-network-inspector",
-        prefix="",
-        compact=True,
-        data_script_id="home-network-graph-data",
-    )
+    subjects = sorted(active_regions, key=lambda r: (-r["audited_count"], r["label"]))
+    home_subjects = "".join(map(_home_subject, subjects)) or "<li>No subjects mapped yet.</li>"
     net_embedded_json = net_graph_json_str.replace("</", "<\\/")
 
     def _wc_card_html(title: str, link_href: str, link_label: str, info: dict[str, Any], noun_pl: str, filter_param: str) -> str:
@@ -3787,39 +3786,16 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
     <h2 id="network-home-heading">Audit Map</h2>
     <a href="network/index.html">Explore full map &rarr;</a>
   </div>
-  <p class="col-note">Select a subject to explore {net_summary['institution_nodes']} institutions and {net_summary['researcher_nodes']} researchers across {n_active_areas} active research areas. Queued papers have no verdict.</p>
-  <div class="network-workspace is-compact">
-    <div class="network-stage">
-      <canvas id="home-network-canvas" aria-label="Interactive Audit Map of academic subjects, institutions, and researchers"></canvas>
-      <div id="home-network-canvas-lod" class="net-lod-hint"></div>
-      <div id="home-network-canvas-tooltip" class="net-tooltip" role="tooltip"></div>
-      <div class="net-toolbar">
-        <button type="button" id="home-network-canvas-zin" title="Zoom in">+</button>
-        <button type="button" id="home-network-canvas-zout" title="Zoom out">-</button>
-        <button type="button" id="home-network-canvas-reset" title="Reset view">Reset</button>
+  <p class="col-note">Select a subject to explore its papers, institutions and researchers.</p>
+  <aside id="home-network-inspector" aria-labelledby="network-home-heading">
+    <div id="home-network-canvas" class="subject-map">
+      <div class="subject-key">
+        <strong>Audited papers</strong>
+        <span>Discrepancy</span><span>Clean</span>
       </div>
-      <div class="net-legend">
-        <span class="net-leg-item"><span class="net-swatch circle-find"></span>Discrepancy</span>
-        <span class="net-leg-item"><span class="net-swatch circle-clean"></span>Clean</span>
-        <span class="net-leg-item"><span class="net-swatch circle-queue"></span>Queued lead</span>
-        <span class="net-leg-item"><span class="net-swatch sq-inst"></span>Institution</span>
-        <span class="net-leg-item"><span class="net-swatch diamond-res"></span>Researcher</span>
-      </div>
+      <ul id="home-network-graph-data">{home_subjects}</ul>
     </div>
-    <aside id="home-network-inspector" class="network-inspector" aria-label="Academic subject and hub inspector">
-      <div>
-        <div class="net-ins-eyebrow is-finding">Academic subjects</div>
-        <h3 class="net-ins-title">Zoom from subjects to researchers</h3>
-        <p class="net-ins-meta">Click any subject below or scroll to zoom into institutions and researchers inside each discipline.</p>
-        <ul class="net-center-list">{home_centers_lis}</ul>
-      </div>
-      <div class="net-ins-actions">
-        <a class="btn" href="network/index.html">Open full explorer</a>
-        <a class="btn btn-sec" href="data/network_clusters.csv">Download CSV</a>
-        <a class="btn btn-sec" href="data/network_graph.json">JSON</a>
-      </div>
-    </aside>
-  </div>
+  </aside>
 </section>
   <aside class="prompt-sheet" aria-label="Contribute with a coding agent">
     <h2 class="sheet-title">Run an audit with a coding agent</h2>
@@ -4255,8 +4231,6 @@ def render_site(root: Path, min_actor_papers: int = 5, *, force_audit_cards: boo
 }})();
 </script>
 {live_checkout_js}
-<script id="home-network-graph-data" type="application/json">{net_embedded_json}</script>
-{home_net_js}
 """
     (docs_dir / "index.html").write_text(
         _base_html("Overview", "Overview", index_body, depth=0, extra_head=index_extra_head),
