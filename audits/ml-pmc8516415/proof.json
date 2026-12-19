@@ -1,0 +1,329 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc8516415",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This audit checks a 2021 eLife paper describing YASA, a free tool that scores sleep stages automatically from recordings. The paper reports how closely the tool matches human scorers and how accuracy changes with age, apnea severity, and the tool's own confidence. Three sealed checks recomputed printed numbers: one F-test, which gives p = 0.021 for F(3, 581) = 3.281, and two dataset-size reconciliations, which sum to 3163 and 585 nights. Seven correlation p-values also reproduce by hand but are not sealed. A swapped night-count row in Table 1 and an unallocated exclusion in the sleep-apnea sample are listed in the report but not counted.",
+  "work_meta": {
+    "title": "An open-source, high-performance tool for automated sleep staging.",
+    "doi": "10.7554/elife.70092",
+    "pmcid": "PMC8516415",
+    "openalex_id": "",
+    "pub_year": 2021,
+    "journal_name": "eLife",
+    "journal_issn": "2050-084X",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT03657329"
+    ],
+    "authors": [
+      {
+        "name": "Raphael Vallat",
+        "orcid": "0000-0003-1779-7653",
+        "position": "first"
+      },
+      {
+        "name": "Matthew P Walker",
+        "orcid": "0000-0002-7839-6389",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of California",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [
+      {
+        "name": "Adrien Peyrache",
+        "orcid": null,
+        "role": "reviewing_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib[1]"
+      },
+      {
+        "name": "Christian Büchel",
+        "orcid": null,
+        "role": "senior_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib[2]"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Median accuracy of YASA on testing set 1 (87.46 percent) and agreement with human scoring",
+      "location": "Results, testing set 1 paragraph (page 12 of the JATS text)",
+      "status": "untested",
+      "reason": "Median accuracy is computed per night and per-night values are not printed, so it cannot be recomputed from printed values. Recorded in report.md only."
+    },
+    {
+      "role": "secondary",
+      "claim": "Race as predictor of accuracy, ANOVA F(3, 581) = 3.281, p = 0.021",
+      "location": "Results, moderator paragraph (Figure 2D)",
+      "status": "pass",
+      "check_id": "chk-1"
+    },
+    {
+      "role": "primary",
+      "claim": "AHI negatively correlated with accuracy, r = -0.29, p < 0.001",
+      "location": "Results, moderator paragraph (Figure 2E)",
+      "status": "untested",
+      "reason": "Recomputed by hand and reproduces at printed precision, but not sealed: the kernel's correlation mode needs a degrees-of-freedom binding (n minus 2) that the paper does not print. Recorded in report.md only."
+    },
+    {
+      "role": "secondary",
+      "claim": "Age correlation with accuracy, r = -0.128, p = 0.002",
+      "location": "Results, moderator paragraph (Figure 2A)",
+      "status": "untested",
+      "reason": "Recomputed by hand and reproduces at printed precision, but not sealed: the kernel's correlation mode needs a degrees-of-freedom binding (n minus 2) that the paper does not print. Recorded in report.md only."
+    },
+    {
+      "role": "secondary",
+      "claim": "Transition percentage correlated with AHI, r = 0.427, p < 0.001",
+      "location": "Results, moderator paragraph",
+      "status": "untested",
+      "reason": "Recomputed by hand and reproduces at printed precision, but not sealed: the kernel's correlation mode needs a degrees-of-freedom binding (n minus 2) that the paper does not print. Recorded in report.md only."
+    },
+    {
+      "role": "secondary",
+      "claim": "Accuracy correlated with confidence, r = 0.76, p < 0.001",
+      "location": "Results, confidence paragraph (Figure 1B)",
+      "status": "untested",
+      "reason": "Recomputed by hand and reproduces at printed precision, but not sealed: the kernel's correlation mode needs a degrees-of-freedom binding (n minus 2) that the paper does not print. Recorded in report.md only."
+    },
+    {
+      "role": "secondary",
+      "claim": "Body composition correlation, r = -0.001, p = 0.97",
+      "location": "Results, moderator paragraph (Figure 2B)",
+      "status": "untested",
+      "reason": "Recomputed by hand and reproduces at printed precision, but not sealed: the kernel's correlation mode needs a degrees-of-freedom binding (n minus 2) that the paper does not print. Recorded in report.md only."
+    },
+    {
+      "role": "secondary",
+      "claim": "Overall confidence correlated with AHI, r = -0.339, p < 0.001",
+      "location": "Results, moderator paragraph",
+      "status": "untested",
+      "reason": "Recomputed by hand and reproduces at printed precision, but not sealed: the kernel's correlation mode needs a degrees-of-freedom binding (n minus 2) that the paper does not print. Recorded in report.md only."
+    },
+    {
+      "role": "secondary",
+      "claim": "Unanimity and high-confidence epochs correlated, r = 0.561, p < 0.001 (n = 75 nights)",
+      "location": "Results, combined dataset paragraph",
+      "status": "untested",
+      "reason": "Recomputed by hand and reproduces at printed precision, but not sealed: the kernel's correlation mode needs a degrees-of-freedom binding (n minus 2) that the paper does not print. Recorded in report.md only."
+    },
+    {
+      "role": "secondary",
+      "claim": "Training set: 3163 nights across seven datasets (414, 586, 351, 82, 575, 565, 590)",
+      "location": "Results, training set paragraph",
+      "status": "pass",
+      "check_id": "chk-2"
+    },
+    {
+      "role": "secondary",
+      "claim": "Testing set 1: 585 nights across six datasets (100, 99, 100, 97, 90, 99)",
+      "location": "Results, testing set 1 paragraph",
+      "status": "pass",
+      "check_id": "chk-3"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 'No. nights' row: 561 (training) and 3163 (testing)",
+      "location": "Table 1 (page 4 of JATS text)",
+      "status": "inconclusive",
+      "reason": "Printed row conflicts with the text (3163 training nights, 585 testing nights) and with the sex percentages; a swapped or mistyped cell. Recorded in report.md only."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 testing-set comorbidity percentages: insomnia 4.50, depression 13.158, diabetes 17.99, hypertension 35.27",
+      "location": "Table 1 (page 4 of JATS text)",
+      "status": "inconclusive",
+      "reason": "Nearest integer counts at n = 585 reproduce each value within 0.06 point, below the 0.2-point threshold. Recorded in report.md only."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Welch p-values for age (<0.001), BMI (0.013), AHI (0.166)",
+      "location": "Table 1 (page 4 of JATS text)",
+      "status": "untested",
+      "reason": "Welch t statistics are not printed; the t values derived from printed means, SDs and group sizes reproduce the p-values, but derived t values are not kernel-checked."
+    },
+    {
+      "role": "table",
+      "claim": "Tables 2 and 3: median and interquartile-range values for accuracy and F1 scores",
+      "location": "Table 2 and Table 3",
+      "status": "untested",
+      "reason": "Medians and interquartile ranges are not recomputable from printed summaries; per-night values are not printed."
+    },
+    {
+      "role": "secondary",
+      "claim": "Sex moderator: Welch T = -1.635, p = 0.103",
+      "location": "Results, moderator paragraph (Figure 2C)",
+      "status": "untested",
+      "reason": "Welch degrees of freedom are not printed, so the test cannot be bound. Recorded in report.md only."
+    },
+    {
+      "role": "secondary",
+      "claim": "DOD-Obstructive sample: 55 OSA nights in text against n = 50 in Table 3 after five exclusions",
+      "location": "Methods DOD paragraph; Results DOD paragraph; Table 3",
+      "status": "inconclusive",
+      "reason": "Allocation of the five excluded nights to groups is not stated, so no conservation check was run. Recorded in report.md only."
+    },
+    {
+      "role": "supplement",
+      "claim": "Five supplementary files (hypnograms, code and tables)",
+      "location": "Supplementary files listed in JATS",
+      "status": "untested",
+      "reason": "Supplementary files were not retrieved or opened by this audit."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract performance and comparison statements",
+      "location": "Abstract (JATS)",
+      "status": "untested",
+      "reason": "Abstract values restate Results values that are either per-night medians (not recomputable) or checked in the entries above."
+    },
+    {
+      "role": "secondary",
+      "claim": "NCT03657329 registration timing flagged by precheck (113 retrospective days)",
+      "location": "ClinicalTrials.gov record cached with the JATS text",
+      "status": "untested",
+      "reason": "The text states no registered primary outcome that the audit could compare, so no registry comparison was run. Recorded in report.md only."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8516415",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "the AHI ( r = 0.427, p<0.001). Finally, race was a significant predictor of accuracy (ANOVA, F(3, 581) = 3.281, p=0.021, Figure 2D ). Pairwise post hoc tests adjusted for multiple comparisons with Tukey’s method",
+        "xpath": ".//sec[@id='s2']",
+        "anchored_numbers": [
+          "3",
+          "581",
+          "3.281",
+          "0.021"
+        ]
+      },
+      "params": {
+        "test_type": "f",
+        "stat": 3.281,
+        "stat_decimals": 3,
+        "reported_p": 0.021,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "df1": 3,
+        "df2": 581,
+        "tails": 2,
+        "alpha": 0.05
+      },
+      "falsification_checks": {
+        "methods_quote": "Pairwise post hoc tests adjusted for multiple comparisons with Tukey"
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "ANOVA F (race)",
+          "literal": "3.281"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "ANOVA numerator df",
+          "literal": "3"
+        },
+        "df2": {
+          "locator": 0,
+          "cell": "ANOVA denominator df",
+          "literal": "581"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "ANOVA p",
+          "literal": "0.021"
+        }
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8516415",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Descriptive statistics The training set consisted of more than 31,000 hr of PSG data across 3163 unique full-night PSG recordings from seven different datasets (Cleveland Children’s Sleep and Health Study [CCSHS], n = 414; Cleveland Family Study [CFS], n = 586; Childhood Adenotonsillectomy Trial [CHAT], n = 351; Home Positive Airway Pressure [HomePAP], n = 82; Multi-Ethnic Study of Atherosclerosis [MESA], n = 575; Osteoporotic Fractures in Men Study [MrOS], n = 565; Sleep Heart Health Study [SHHS], n = 590). All these datasets are publicly available from the National Sleep Research Resource (NSRR)",
+        "xpath": ".//sec[@id='s2']",
+        "anchored_numbers": [
+          "3163",
+          "414",
+          "586",
+          "351",
+          "82",
+          "575"
+        ]
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 3163,
+        "supplement_subgroup_ns": [
+          414,
+          586,
+          351,
+          82,
+          575,
+          565,
+          590
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "falsification_checks": {
+        "methods_quote": "Each dataset was randomly split into training"
+      }
+    },
+    {
+      "id": "chk-3",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8516415",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "17.99 0.260 0.018 Hypertension (%) 38.83 35.27 0.152 0.023 The testing set 1 consisted of 585 unique full-night PSG recordings from six different datasets (CCSHS, n = 100; CFS, n = 99; CHAT, n = 100; MESA, n = 97; MrOS, n = 90; SHHS, n = 99). The testing nights were randomly selected from a subset of nights that were not included",
+        "xpath": ".//sec[@id='s2']",
+        "anchored_numbers": [
+          "585",
+          "100",
+          "99",
+          "97",
+          "90"
+        ]
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 585,
+        "supplement_subgroup_ns": [
+          100,
+          99,
+          100,
+          97,
+          90,
+          99
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "falsification_checks": {
+        "methods_quote": "Each dataset was randomly split into training"
+      }
+    }
+  ]
+}
