@@ -1,0 +1,359 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc13623378",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Core gastruloid atlas and L-score logic hold. Methods/code, caption, and threshold mismatches affect reproducibility from text and two secondary panels.",
+  "severity_tier": "tier2_table_arithmetic",
+  "plain_summary": "This 2026 eLife paper maps gene activity across 26 mouse embryo models and proposes a score for whether two genes avoid sharing the same cells. Core sample counts add up (529 screened models, 26 imaged models, 220 probe genes), but the Methods text contradicts itself and the authors' own code. One Methods section defines the spatial grid differently from another section and the released code, and the code keeps cells meeting a cutoff for either gene rather than both. Secondary plots also omit two samples (n=24, not 26) and loosen a variance cutoff from 5% to 10%.",
+  "what_still_stands": "Brightfield screening plate counts sum to 529 (88+86+93+84+88+90), seqFISH runs sum to 26 gastruloids (8+18, matching 6-5+8-1+18 in s4-6), the probe panel sums to 220 genes (200+20), mean nuclei counts match (131,112/26=5,042.77; 79,607/26=3,061.81), 24/54=44.44%, Fig. 3-fig. supp. 4 symmetrized scL means match Discussion s3, and Pecam1 Welch t=11.2249 reproduces BH q=8.4857e-22 (m=17).",
+  "work_meta": {
+    "title": "Single-cell spatial mapping reveals reproducible cell type organization and spatially dependent gene expression in gastruloids.",
+    "doi": "10.7554/elife.109268",
+    "pmcid": "PMC13623378",
+    "openalex_id": "https://openalex.org/W7214771770",
+    "pub_year": 2026,
+    "journal_name": "eLife",
+    "journal_issn": "2050-084X",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Catherine Triandafillou",
+        "orcid": "0000-0002-6715-3795",
+        "position": "first"
+      },
+      {
+        "name": "Pranav Sompalle",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Yael Heyman",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Arjun Raj",
+        "orcid": "0000-0002-2915-6960",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Pennsylvania",
+        "ror": null
+      },
+      {
+        "name": "Perelman School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCI NIH HHS",
+      "Damon Runyon Cancer Research Foundation",
+      "The John Templeton Foundation",
+      "NIGMS NIH HHS",
+      "NIDDK NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Rio Sugimura",
+        "orcid": null,
+        "role": "reviewing_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib[1]"
+      },
+      {
+        "name": "Aleksandra M Walczak",
+        "orcid": null,
+        "role": "senior_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib[2]"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2026-09-29",
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Spatial L-score grid bin side length defined in duplicated Methods section s4-17 vs s4-15 (and s4-23)",
+      "location": "Methods s4-15, s4-17, and s4-23",
+      "status": "discrepancy",
+      "check_id": "chk_s4_17_vs_s4_15_spatial_grid"
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract reports 26 individual gastruloids matching Methods s4-2 run totals (8 + 18)",
+      "location": "Abstract and Methods s4-2",
+      "status": "pass",
+      "check_id": "chk_s4_2_gastruloid_total"
+    },
+    {
+      "role": "methods_screen",
+      "claim": "Six brightfield plates in Methods s4-7 (88, 86, 93, 84, 88, 90) sum to 529 total gastruloids in Results s2-1",
+      "location": "Methods s4-7 and Results s2-1",
+      "status": "pass",
+      "check_id": "chk_s4_7_plate_total"
+    },
+    {
+      "role": "table",
+      "claim": "Key resources table row 3 lists 220-gene seqFISH probe panel matching 200 barcoded + 20 serial genes in Methods s4-5",
+      "location": "Key resources table row 3 and Methods s4-5",
+      "status": "pass",
+      "check_id": "chk_s4_5_probe_panel_sum"
+    },
+    {
+      "role": "code_and_notebook_audit",
+      "claim": "Deposited code/notebooks vs Methods s4-16 (OR vs AND), s4-26 (max_genes=6000 vs <6000), s4-18 (average vs ward), s4-13-2 (alpha=0.1 vs 0.05), s2-3 (radius=400 px), Fig. 1e/1s4e (n=24 vs 26), and Fig. 6d (|log2FC| sort and Apoe omission)",
+      "location": "GitHub l-metric@249ee0f2, Zenodo 10.5281/zenodo.22233771, PMC S3 figures, and Appendix 1 table 2",
+      "status": "inconclusive",
+      "reason": "raw.githubusercontent.com closed connections in this local Windows environment, so external code/notebook checks are documented in report.md and repro.py rather than live-fetched repo_code_file kernel blobs."
+    },
+    {
+      "role": "supplement",
+      "claim": "MDAR checklist and multi-GB Zenodo raw archives (data.zip, extractedData.zip)",
+      "location": "JATS supplementary-material mdar and Zenodo 10.5281/zenodo.22233771",
+      "status": "untested",
+      "reason": "MDAR checklist is administrative reporting metadata; data.zip (5.4 GB), extractedData.zip (12.4 GB), and BioImage Archive S-BIAD3844 were not downloaded."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk_s4_17_vs_s4_15_spatial_grid",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Duplicate Methods section s4-17 defines the spatial L-score grid bin side length as twice the median nearest-neighbor distance between detected spots, contradicting Methods section s4-15 (and deposited spatialutils.py) which defines the grid square side length as half of the average cell diameter.",
+      "params": {
+        "mode": "design",
+        "inputs": {
+          "specified": {
+            "analysis_unit": "square grid with side length equal to twice the median nearest-neighbor distance between detected spots"
+          },
+          "implemented": {
+            "analysis_unit": "square grid with side length equal to half of the average cell diameter"
+          }
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13623378",
+        "source_kind": "jats_xml",
+        "locator_type": "xpath",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[17]/p",
+        "verbatim_quote": "Bin side length was set to twice the median nearest-neighbor distance between detected spots, calculated separately for each gastruloid."
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13623378",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[15]/p",
+          "verbatim_quote": "a grid containing square elements, each with side length equal to half of the average cell diameter"
+        },
+        {
+          "source_id": "pmc_pmc13623378",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[23]/p",
+          "verbatim_quote": "Throughout, we report values for bins at two times the nearest-neighbor distance (which was calculated on a per-gastruloid basis)."
+        }
+      ],
+      "falsification_checks": {
+        "matched_context": "All three quoted Methods paragraphs (s4-15, s4-17, s4-23) describe constructing the same 2D KDE evaluation grid for the spatial L-score within each gastruloid from the May 7, 2025 dataset.",
+        "alternative_explanation_checked": "Checked whether s4-17 described a separate sensitivity-analysis grid. Zenodo extractionScripts.zip (calculate-L-metric-matrices-df.py lines 42 and 85, spatialutils.py lines 164, 296, 309, and 350-351) uses only make_grid_in_hull(c=0.5) for grid side length (half average dilated nucleus diameter) and calculate_kde(scale=2) for KDE bandwidth (twice mean cell-centroid nearest-neighbor distance), matching s4-15 rather than s4-17. Section s4-17 duplicates the exact title of s4-23."
+      }
+    },
+    {
+      "id": "chk_s4_7_plate_total",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "The six brightfield 96-well plate counts in Methods s4-7 (88 + 86 + 93 + 84 + 88 + 90) sum exactly to the 529 total gastruloids reported in Results s2-1.",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "unit": "observations",
+          "partition": true,
+          "parts": [
+            88,
+            86,
+            93,
+            84,
+            88,
+            90
+          ],
+          "reported_total": 529
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13623378",
+        "source_kind": "jats_xml",
+        "locator_type": "xpath",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[7]/p",
+        "verbatim_quote": "one plate from January 19, 2024, one plate from September 1, 2024, and four plates from April 4, 2025 containing 88, 86, 93, 84, 88, and 90 gastruloids, respectively."
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13623378",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p[2]",
+          "verbatim_quote": "we examined brightfield images of all the gastruloids generated for each experiment (529 total gastruloids across 6 plates on 3 different days)"
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "literal": "88",
+          "cell": "Methods s4-7 plate 1 count"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "literal": "86",
+          "cell": "Methods s4-7 plate 2 count"
+        },
+        "inputs.parts.2": {
+          "locator": 0,
+          "literal": "93",
+          "cell": "Methods s4-7 plate 3 count"
+        },
+        "inputs.parts.3": {
+          "locator": 0,
+          "literal": "84",
+          "cell": "Methods s4-7 plate 4 count"
+        },
+        "inputs.parts.4": {
+          "locator": 0,
+          "literal": "88",
+          "cell": "Methods s4-7 plate 5 count"
+        },
+        "inputs.parts.5": {
+          "locator": 0,
+          "literal": "90",
+          "cell": "Methods s4-7 plate 6 count"
+        },
+        "inputs.reported_total": {
+          "locator": 1,
+          "literal": "529",
+          "cell": "Results s2-1 total screened gastruloids"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "one plate from January 19, 2024, one plate from September 1, 2024, and four plates from April 4, 2025 containing 88, 86, 93, 84, 88, and 90 gastruloids, respectively."
+      }
+    },
+    {
+      "id": "chk_s4_2_gastruloid_total",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "The seqFISH run totals in Methods s4-2 (8 gastruloids from the first two 300-cell runs plus 18 gastruloids from the final 100-cell run) sum exactly to the 26 individual gastruloids reported in the Abstract.",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "unit": "observations",
+          "partition": true,
+          "parts": [
+            8,
+            18
+          ],
+          "reported_total": 26
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13623378",
+        "source_kind": "jats_xml",
+        "locator_type": "xpath",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[2]/p",
+        "verbatim_quote": "The first two seqFISH runs used 300 cell gastruloids (n=8 total) and the last used 100 cell gastruloids (n=18)."
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13623378",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/front/article-meta/abstract/p",
+          "verbatim_quote": "Here, we report a spatially resolved, single-cell molecular catalog of the transcriptomes of 26 individual gastruloids."
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "literal": "8",
+          "cell": "Methods s4-2 first two seqFISH runs"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "literal": "18",
+          "cell": "Methods s4-2 final seqFISH run"
+        },
+        "inputs.reported_total": {
+          "locator": 1,
+          "literal": "26",
+          "cell": "Abstract total imaged gastruloids"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The first two seqFISH runs used 300 cell gastruloids (n=8 total) and the last used 100 cell gastruloids (n=18)."
+      }
+    },
+    {
+      "id": "chk_s4_5_probe_panel_sum",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "The sequentially barcoded (200) and serially detected (20) genes in Methods s4-5 sum exactly to the 220-gene seqFISH probe panel listed in the Key resources table.",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "unit": "observations",
+          "partition": true,
+          "parts": [
+            200,
+            20
+          ],
+          "reported_total": 220
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13623378",
+        "source_kind": "jats_xml",
+        "locator_type": "xpath",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[5]/p",
+        "verbatim_quote": "200 of the genes were detected via a sequential barcoding scheme (see Eng et al., 2019 for details), and 20 were serially detected as in traditional smRNA-FISH ( Raj et al., 2008 )."
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13623378",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[4]/table-wrap/table/tbody/tr[3]/td[2]",
+          "verbatim_quote": "220-gene seqFISH probe panel"
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "literal": "200",
+          "cell": "Methods s4-5 barcoded genes"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "literal": "20",
+          "cell": "Methods s4-5 serial genes"
+        },
+        "inputs.reported_total": {
+          "locator": 1,
+          "literal": "220",
+          "cell": "Key resources table row 3 probe panel"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "200 of the genes were detected via a sequential barcoding scheme (see Eng et al., 2019 for details), and 20 were serially detected as in traditional smRNA-FISH ( Raj et al., 2008 )."
+      }
+    }
+  ]
+}
