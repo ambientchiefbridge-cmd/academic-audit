@@ -1,0 +1,41 @@
+# Audit Report: Classification Accuracy of Curriculum-Based Measures for Beginning Writers in First Grade
+
+- Work ID: `educ-ej1179491`
+- Track: `education-policy`
+- DOI: `10.1177/1534508417730823`
+- PMCID: not assigned in the cached record
+- Journal: Assessment for Effective Intervention
+
+## Target Work & Canonical Source Anchors
+
+- `pdf_educ-ej1179491` (`oa_pdf`): `https://files.eric.ed.gov/fulltext/EJ1179491.pdf` (SHA-256: `0555d404bd99c52872f1a45ff81feda6ffc9b1fa7a59c28908e85b35f1f2c37e`)
+
+The target is Jung and McMaster (2018), "Classification Accuracy of Curriculum-Based Measures for Beginning Writers in First Grade," Assessment for Effective Intervention 43(3), 131 to 143, DOI 10.1177/1534508417730823. The canonical source is the open-access PDF cached for this audit (13 pages, source identifier `pdf_educ-ej1179491`). The design is a diagnostic-accuracy study. Picture Word CBM-W scores (words written, words spelled correctly, and correct word sequences) were compared with dichotomized Test of Written Language, Third Edition (TOWL-3) subtest outcomes, using the 15th percentile as the at-risk cut. Table 1 describes 132 students with demographic data, from a stated total of 133 (48 from one 2009 study and 85 from one 2011 study). Table 3 gives the four classification cells for each screener and criterion. Table 5 gives sensitivity, specificity, predictive values, AUC and confidence intervals.
+
+## Audited Claims & Verbatim Quotes
+
+Three groups of claims were recomputed. First, the Table 1 splits (age, sex, race, free or reduced lunch, special education, English learner status and home language) should each add to the same 132 students, with one student's demographic record missing as the text states. Second, the Table 5 sensitivity, specificity, PPV and NPV values for the six screener and criterion pairs should follow from the Table 3 counts; the Methods define PPV and NPV, and the quote is in each check's falsification field. Third, the Results text gives at-risk counts (22 on Contextual Language and 17 on Story Construction) and percentages for the TOWL-3 base rates. The first two groups are sealed. The third group was examined and is reported below without being counted. Verbatim quotes for each sealed check are stored in the source locators of `proof.json`.
+
+## Deterministic Forensic Verification
+
+Rows run through the kernel: 7. Rows sealed: 7, each as REPRODUCED_CLEAN. Checks chk-1 to chk-7 are denominator reconciliations for the seven Table 1 splits against a main count of 133 with one declared missing record. Every split sums to 132. Sibling review: no split failed, so none needed to be listed as a failure. The school-level columns also sum to 47, 37 and 48. The six Table 3 two-by-two blocks were recomputed by hand against the four Table 5 metrics for each block but were not sealed. The contingency check needs every denominator to appear as a printed token, and Table 5 prints the percentages without their denominators, so no kernel binding is possible. Every printed value reproduces at its printed precision. For Contextual Language, WW gives sensitivity 18/20 = 90.0, specificity 42/92 = 45.7, PPV 18/68 = 26.5 and NPV 42/44 = 95.5. WSC gives 94.7, 58.7, 32.1 and 98.2. CWS gives 94.7, 26.1, 20.9 and 96.0. Story Construction WW matches the Contextual Language WW cells, WSC gives 94.7, 39.1, 24.3 and 97.3, and CWS matches the Contextual Language CWS cells.
+
+Rounding and near-threshold rows that reproduce or miss by less than 0.2 point were not counted. The Table 1 total column has five such rows: Age 4 years (printed 0.7, computed 0.76), Age 6 years (47.8 printed, 47.73 computed), French and Somali (0.7 printed, 0.76 computed), Spanish (15.3 printed, 15.15 computed), and School 3 Age 6 years (41.6 printed, 41.67 computed). School 1 "No FRL 35 (75)" reproduces within 0.03 point on a denominator of 47.
+
+Discrepancies not counted, in order of importance. The text gives 22 students (18 percent) at risk on Contextual Language and 17 (20 percent) on Story Construction. Table 3 shows 20, 19 and 19 criterion-positive students for the three screeners on Contextual Language, and the same totals on Story Construction. The criterion-negative totals are 92 in every column. The 22 reconciles only with a base of about 123 students, and the paper does not state that base. The 17 is below the 19 or 20 students shown in Table 3, so no subset of those students can produce it. Table 3 column totals also differ (112 for WW, 111 for WSC and CWS), which points to screener-specific missing data the paper does not report. Table 4 gives r = .53 for Contextual Conventions with WW under a note that all ps are at least .05; with n = 133, r = .53 gives p below .001, and the text contradicts the cell. Table 1 has two single-cell issues. School 1 percentages reproduce on a denominator of 48 while the column header says 47, which is consistent with one student with missing demographics. The School 1 Others cell prints 4 (10.4), but 4/48 is 8.3 and 10.4 corresponds to 5/48; the total column and the zeros in Schools 2 and 3 give 4. The School 3 cell for 7 years does not extract legibly; the School 3 age column reconciles only with a zero.
+
+Other printed values not counted. The Table 5 p value of 0.002 for Story Construction CWS is not tied to a named test, and the interval implies a two-sided z-test p near 0.001; no p-value check was run. Table 5 AUC intervals contain their AUC values, which is containment only and is not substantive. The Table 2 means are consistent with integer sums at n = 133, but two-decimal means at this sample size are too coarse to count. Table 4 coefficients other than the one above were not tested because the test and pair-level sample sizes are not reported.
+
+## Counterfactual Mechanism & Sensitivity Analysis
+
+![Mechanism diagram](diagrams/mechanism.svg)
+
+The diagram shows the two reconciliation paths: Table 1 denominators against the 133-student main count with one declared missing record, and Table 3 cells against Table 5 classification metrics. No counterfactual value is asserted. Printed values are the Table 1 counts and percentages, the Table 3 cells, the Table 5 metrics, the 132 demographic total and the text counts. Derived values are the split sums, the Table 5 metrics computed as TP over TP plus FN, TN over TN plus FP, TP over TP plus FP and TN over TN plus FN, and the Wald-type z used for the Table 5 Story Construction CWS p value. No value was read off the figure images. With zero missing records the split sums would fall one short of the main count of 133, which is why the declared exclusion is needed.
+
+## Falsification Checks & Alternative Explanations
+
+The denominator checks use the declared missing record in the Results text, not a value inferred from the sum. The Table 5 recomputation uses only the Table 3 cells and the Methods definitions, so the classification figures are internally consistent with the printed counts. Benign alternatives considered for the text counts were a 123-student base for TOWL-3 percentages, a School 1 base of 48, and screener-specific missing data. The paper states none of these, and the Story Construction count of 17 is not explained by any of them. For that reason the text count discrepancies are reported and not sealed. The Table 4 r = .53 cell is described as a probable single-cell typo, because the text and the sample size both contradict it and no other cell in the row is affected.
+
+## Limitations & Scope of Verdict
+
+The verdict covers the seven sealed Table 1 checks. The Table 5 recomputation is reported above but is not sealed. It does not cover the AUC values, which need item-level scores, nor the Table 4 correlations beyond the cell discussed above, nor the Table 2 descriptives, nor the two figures. The text count discrepancies are the least certain part of this audit. The Story Construction count of 17 cannot be reconciled with Table 3, and I have not decided whether it is a text typo, a different cut, or a table error; the orchestrator should decide whether it counts. The audit tests arithmetic consistency only. It does not evaluate the 15th-percentile criterion, the decision to exclude the Total score for its 92 percent base rate, or the clinical use of the screen.
