@@ -2,8 +2,8 @@
   "schema_version": "academic-audit-evidence-guide-export/1",
   "target_exchange_schema": "0.3-draft",
   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "generated_at_utc": "2026-12-19T01:03:17Z",
-  "record_count": 2172,
+  "generated_at_utc": "2026-12-19T01:49:52Z",
+  "record_count": 2173,
   "entries": [
     {
       "idempotency_key": "academic-audit-alzh-pmc10258627-1a99fea8067ed4a9",
@@ -95908,6 +95908,83 @@
               "role": "method_output",
               "uri": "https://academicaudit.site/audits/ml-pmc10802164/",
               "text": "Completed deterministic verification checks within stated scope (Examined: JATS full-text XML, published statistics and tables. Not in scope: registry comparison, preprint-to-journal version alignment, citation and reference integrity, funding and competing-interest disclosures, textual overlap and paraphrasing.)."
+            }
+          ]
+        },
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "idempotency_key": "academic-audit-ml-pmc10830423-95bcca7bd4c35d33",
+      "work_id": "ml-pmc10830423",
+      "report_url": "https://academicaudit.site/audits/ml-pmc10830423/",
+      "record": {
+        "publication_status": "",
+        "is_retracted": false,
+        "check_ids": [
+          "chk_ed3e_caption_p_swap",
+          "chk_ctrl_fig2d_median",
+          "chk_ctrl_fig4g_p56s_median",
+          "chk_ctrl_fig3f_me_log10_dunnett"
+        ],
+        "schema_version": "0.3-draft",
+        "source_record_id": "academic-audit:ml-pmc10830423",
+        "targets": [
+          {
+            "id": "paper",
+            "kind": "work",
+            "doi": "10.1038/s41586-023-06956-y",
+            "pmcid": "PMC10830423"
+          }
+        ],
+        "check": {
+          "family": "computational_reproducibility",
+          "method": {
+            "name": "Academic Audit Deterministic Forensic Kernel",
+            "uri": "https://academicaudit.site/methods/"
+          },
+          "target_refs": [
+            "paper"
+          ],
+          "coverage": "Examined: JATS full-text XML, rerun with supplied data files. Not in scope: published statistics and tables, registry comparison, preprint-to-journal version alignment, citation and reference integrity, funding and competing-interest disclosures."
+        },
+        "provenance": {
+          "mode": "automated",
+          "producer": {
+            "name": "Academic Audit",
+            "url": "https://academicaudit.site/"
+          },
+          "performed_at": "2026-12-19",
+          "components": [
+            {
+              "kind": "tool",
+              "name": "academic-audit-verifier",
+              "version": "1.0.0",
+              "version_status": "reported",
+              "commit": "db639616ab55298bf5759edb79455cda3c581a01",
+              "commit_url": "https://github.com/ambientchiefbridge-cmd/academic-audit/commit/db639616ab55298bf5759edb79455cda3c581a01"
+            }
+          ]
+        },
+        "execution": {
+          "status": "completed"
+        },
+        "result": {
+          "outcome": "flags_reported",
+          "summary": "A Nature cell-biology paper on the VAPB protein swaps two statistical labels in an Extended Data caption while printing the right values on the chart itself. In Extended Data Figure 3e, the caption reports p = 0.2028 for total VAPB and p = 0.0316 for VAPB at contact sites with 22 degrees of freedom. Re-running the published Excel sheet gives p = 0.0316 for total VAPB (24 cells, 22 degrees of freedom) and p = 0.2028 for contact sites (23 cells, 21 degrees of freedom). The chart matches the Excel data, and Figures 2d, 3f, and 4g all reproduce, leaving the main conclusions intact.",
+          "findings": [
+            {
+              "id": "chk_ed3e_caption_p_swap",
+              "code": "UNDECLARED_SUBSET_DEPENDENCE",
+              "check_type": "reexecution_sandbox"
+            }
+          ],
+          "evidence": [
+            {
+              "status": "available",
+              "role": "method_output",
+              "uri": "https://academicaudit.site/audits/ml-pmc10830423/",
+              "text": "Deterministic base-branch forensic kernel verification bundle (work_id=ml-pmc10830423, payload_sha256=95bcca7bd4c35d33)."
             }
           ]
         },
