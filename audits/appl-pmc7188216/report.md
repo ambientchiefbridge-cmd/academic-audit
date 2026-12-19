@@ -1,0 +1,53 @@
+# Audit report: appl-pmc7188216
+
+## Target Work & Canonical Source Anchors
+
+This audit examines "Investigating the early impact of the Trump Administration's Global Gag Rule on sexual and reproductive health service delivery in Uganda," published in PloS one on 2020-04-28 (DOI `10.1371/journal.pone.0231960`, PMCID `PMC7188216`, PMID `32343713`, OpenAlex `W3020188465`). Six authors appear in JATS `contrib-group[1]`: Margaret Giorgio (`0000-0003-0006-9465`, corresponding), Fredrick Makumbi (`0000-0002-6460-7325`), Simon Peter Sebina Kibira (`0000-0002-7385-423X`), Suzanne Bell (`0000-0002-7650-5940`), Selena Anjur-Dietrich (`0000-0001-5986-1858`, omitted from the initial catalog scaffold), and Elizabeth Sully (`0000-0002-0736-2237`). Affiliations span the Guttmacher Institute (`https://ror.org/01yrmk064`), Makerere University (`https://ror.org/03dmz0111`, omitted from the initial scaffold), and Johns Hopkins Bloomberg School of Public Health (`https://ror.org/00za53h95`).
+
+JATS `contrib-group[2]` verifies David A. Larsen (`contrib-type="editor"`, `role="Editor"`, Syracuse University) as the handling editor. The publication timeline records received 2019-10-10, accepted 2020-04-03, and published 2020-04-28 (176 days from receipt to acceptance). Funding discloses grants from an anonymous foundation, The David and Lucile Packard Foundation, and The William and Flora Hewlett Foundation. No competing interests, retractions, corrections, errata, or PubPeer notices were found via Crossref, OpenAlex, or web search. All 20 references carrying PMIDs returned clean publication types in PubMed E-utilities.
+
+Canonical files pinned in `source_snapshot.json` are the Europe PMC JATS XML (`sha256: ee069b1cc884cf464bab16fbd46bf7a62481138675700caf4407944ad3f0063c`), the PMC Open Data plain-text rendition `PMC7188216.1.txt` (`sha256: 5b758ecee96be65abf17e24cc629503f9b713fafa037f43798ec153993f8f0ec`), supplementary DOCX tables `pone.0231960.s001.docx` (embedded PNG, `sha256: 034c4e5adc5fa9c07b517781880e47d2b5b945dbc8527ee98fa2ef91215e7e4d`) and `pone.0231960.s002.docx` (embedded EMF, `sha256: c971a960b43eebf1245cbb7e2eb4f50604ed3d05f10d19a90f27e057509cb9fa`), and the Figshare exposure deposit `UGR56-SQ_for_public_use.dta` (`https://doi.org/10.6084/m9.figshare.11832930.v1`, `sha256: b56cd7f93c9eeaf988d7be6af80135dcb201045596198b4d9aa2a3413cbb1737`).
+
+Priority profiling recorded one `same_journal` link to prior confirmed PloS one audit `educ-pmc9387834` (handling editor Heng Luo), which involved `CLAIM_CONSISTENCY_MISMATCH`, `CONTINGENCY_MARGIN_IMPOSSIBILITY`, and `MINOR_NHST_DRIFT`. No authors, editors, funders, or institutions overlap between the two papers, and the cross-audit check found only the venue in common.
+
+## Audited Claims & Verbatim Quotes
+
+Six bound claims cover the headline estimate, Table 1 baseline counts, the deposited exposure file, and secondary reporting in S1 and S2 Tables.
+
+Table 1 (`pone.0231960.t001`) states: "Offers FP and HIV services, n(%) 236 (82%) 119 (82%) 117 (82%) 0.94". No exclusion footnote marks that row. Methods `sec009` states: "Dichotomous outcomes were fitted using logit models, the continuous quality of care score outcome model was fit using OLS regression". Yet S1 Table reports 2017 adjusted predicted probabilities of 0.57 (more exposed) and 0.55 (less exposed), with DiD -0.04 (95% CI [-0.22, 0.15], p = 0.71), and S2 Table reports 0.56 (2017), 0.59 (2018), difference +0.03 (95% CI [-0.06, 0.12], p = 0.537).
+
+For the baseline quality of care index, Table 1 (`PMC7188216.1.txt`) reads: "Quality of care index,† mean(range) 0.9 (-6.46–6.92) 0.7 (-6.30–6.92) 1.2 (-6.46–6.77) 0.45". Results `sec010` writes: "The mean quality of care index score at baseline was 0.9 (range -6.0–7.0)."
+
+For positive controls, the Abstract states: "engaging 3.8 fewer CHWs post-GGR (95% CI:-7.31,-0.32)." Methods `sec008` states: "which resulted in 145 “more exposed” SDPs and 142 “less exposed” SDPs in the final sample." Table 1 reports facility type (p = 0.54) and managing authority (p = 0.59) counts summing to 145 exposed and 142 less-exposed facilities.
+
+## Deterministic Forensic Verification
+
+Two checks return objective discrepancies and four checks reproduce cleanly.
+
+`chk_fp_hiv_s2_variance_ceiling` (`reexecution_sandbox`, `UNDECLARED_SUBSET_DEPENDENCE`) runs `repro.py` on `blob_supp_s002.docx`, parsing the EMF `EMR_EXTTEXTOUTW` records for "Offers FP and HIV services". The S2 Table 95% CI [-0.06, 0.12] implies SE = 0.04592. For a paired binary pre-post proportion difference with baseline p = 236/287 = 0.82230 and N = 287, the absolute mathematical variance ceiling (even if every non-offering facility switched status) yields SE <= sqrt(2 * (1 - 0.82230) / 287) = 0.03520. The observed S2 SE exceeds that ceiling and implies an impossible within-facility correlation of rho = -1.05 (whereas the paper specifies clustering only by SDP across two rounds). S1 Table's 95% CI [-0.22, 0.15] likewise implies SE = 0.09439, more than double the N = 287 binomial baseline (0.0454).
+
+`chk_qoc_range_results_vs_table1` (`claim_consistency`, `CLAIM_CONSISTENCY_MISMATCH`) compares the matched baseline 2017 quality of care index range across Table 1 (-6.46 to 6.92, 2 decimals) and Results `sec010` (-6.0 to 7.0, 1 decimal). The lower bound differs by 0.46 and the upper bound differs by 0.08, both exceeding the 0.055 combined rounding tolerance.
+
+Four positive controls pass. `chk_figshare_exposure_dta` (`repro_dta.py`) parses Stata release 118 binary `UGR56-SQ_for_public_use.dta`, confirming 574 facility-round rows (290 exposed = 145 SDPs, 284 unexposed = 142 SDPs) across 105 unique `EA_ID`s with 0 mixed-exposure EAs and 0 odd-row-count EAs. `chk_table1_facility_type_chi2` yields exact Pearson chi-square p = 0.5351 (printed 0.54). `chk_table1_authority_chi2` yields exact Pearson chi-square p = 0.5935 (printed 0.59). `chk_table1_region_chi2` verifies Table 1's 10-region distribution (summing to 145 exposed and 142 less-exposed facilities, exact Pearson chi-square p = 7.88e-14, printed p < 0.001). Separately, Table 1's Offers FP and HIV services row checks cleanly (119/145 vs. 117/142, exact chi-square p = 0.9425, printed 0.94), and the headline CHW DiD estimate in the Abstract (-3.8, rounded from S1 Table's -3.82) matches the midpoint (-3.815) of 95% CI [-7.31, -0.32] (implied SE = 1.7832, z = -2.142, two-sided p = 0.0322, printed 0.03).
+
+Additional cross-checks outside the six bound checks are consistent with rounding or minor editing: every Table 1 row percentage on non-`§` rows matches N = 287, Fig. 2 flow arithmetic reconciles cleanly (348 - 7 = 341, 341 - 38 = 303, 361 - 7 = 354, 354 - 51 = 303, 303 - 16 = 287), and all S1 and S2 weighted averages agree within 0.045. Three reporting notes merit record: S1 and S2 stock-out footnotes add "beads" absent from Methods `sec008` and Table 1 footnote `‡`, Fig. 4 labels its x-axis "Estimated Difference in Difference (predicted probabilities)" for count and z-score outcomes spanning -8.0 to 2.0, and the Figshare dataset contains 105 unique EAs from the 110 sampled EAs described in Methods `sec007`.
+
+![Comparison of Table 1 baseline 2017 proportions and S2 Table adjusted 2017 predicted probabilities across eight binary outcomes](diagrams/mechanism.svg)
+
+## Counterfactual Mechanism & Sensitivity Analysis
+
+Comparing Table 1 against S2 Table across all eight binary outcomes reveals a coherent separation pattern. If Stata's `logit` silently drops perfectly predicted strata without disclosure, dropping the 31 pharmacies/chemists (17 exposed, 14 less exposed) at 0% prevalence shifts IUDs from 144/287 = 0.5017 to 144/256 = 0.5625 (S2: 0.55) and implants from 172/287 = 0.5993 to 172/256 = 0.6719 (S2: 0.66).
+
+For "Offers FP and HIV services", dropping the 173 higher-tier facilities in Table 1 (43 hospitals + 54 Health Center IV + 76 Health Center III = 173, assuming 100% FP and HIV offering) leaves N = 114 facilities (58 exposed, 56 less exposed) and 63 affirmative responses. That arithmetic counterfactual gives 63/114 = 0.5526 overall (S2: 0.56), 32/58 = 0.5517 more exposed (S1: 0.57), and 31/56 = 0.5536 less exposed (S1: 0.55). At N = 114 and p = 0.5526, the observed S2 SE of 0.04592 corresponds to an implied within-SDP correlation of rho = +0.51, closely matching FP and PAC integration (+0.53) and implants (+0.55). The remaining six binary outcomes imply correlations between +0.08 and +0.88.
+
+## Falsification Checks & Alternative Explanations
+
+We tested whether `margins, atmeans` (instead of average marginal predictions) could lower the FP and HIV baseline probability from 0.8223 to 0.56 on the full N = 287 panel. Setting 256 non-pharmacies at p = 0.9219 (log-odds +2.468) requires pharmacies to sit at log-odds -18.15 (p = 1.31e-08) to pull sigmoid(E[eta]) to 0.56, and near-separation testing yielded `atmeans` values of 0.941 and 0.880 (moving upward, not downward). The same `atmeans` hypothesis lowers IUDs (0.422 to 0.502) and implants (0.525 to 0.604), contradicting the upward shifts observed in S1 and S2.
+
+For Table 1 footnote `§` rows, raw denominators below N = 256 explain the printed percentages and p-values: CHWs (68/117 = 58.1%, 73/122 = 59.8%, 141/239 = 59.0%, Pearson chi-square p = 0.7874, printed 0.79) and mobile outreach (94/125 = 75.2%, 101/122 = 82.8%, 195/247 = 79.0%, p = 0.1437, printed 0.14). Those rows are classified as `explained` undisclosed item-missingness, not arithmetic errors.
+
+## Limitations & Scope of Verdict
+
+The underlying 2017 and 2018 PMA2020 Uganda Service Delivery Point survey microdata require registration and request approval on `pmadata.org`. Accordingly, this audit cannot row-verify which exact facilities entered the Stata `logit` estimation samples for IUDs, implants, or FP and HIV services, nor can it distinguish an exact 173-facility separation drop from an alternative ~171-facility drop or a variable-coding shift between Table 1 and S1/S2. What is established unconditionally from the pinned open files alone is the -26.2 percentage point shift on FP and HIV, the S2 SE violation above the N = 287 mathematical ceiling, and the baseline quality of care range mismatch in Results `sec010`.
+
+The overall verdict is `FINDING_CONFIRMED` (`tier2_table_arithmetic`, `does_not_affect_headline`). No evidence here alters the headline CHW count finding (-3.82, 95% CI [-7.31, -0.32], p = 0.03), and this report makes no inference about author intent. Audit prose and structured outputs are released under `CC0-1.0` and accompanying scripts under `Apache-2.0`. Drafting and verification used AI assistance via model `antigravity-hourly`.
