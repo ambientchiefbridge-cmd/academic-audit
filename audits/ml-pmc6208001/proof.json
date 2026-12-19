@@ -1,0 +1,646 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc6208001",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "severity_tier": "tier2_table_arithmetic",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Figure 2 caption vs. Results mismatches and 100 vs. 1,000 replication counts do not alter the empirical Table 1 results or the age-adjustment conclusion.",
+  "plain_summary": "In a 2018 brain-age simulation paper, Figure 2's caption disagrees with the Results text and the manuscript gives two conflicting simulation counts. For the simulated test set (Figure 2b), the caption lists MAE = 5.15 and R2 = 0.841, while Results reports MAE = 4.58 and R2 = 0.71. For empirical testing (Figure 2a), the caption lists MAE = 4.78 versus 4.84 in Results, Discussion, and the authors' knitted R notebook (4.842). Methods states 1,000 replications twice (and Table S2 agrees) but 100 once (matching Figure 4, Results, and the R script). Empirical tests and Table 1 pass, leaving the main age-adjustment advice intact.",
+  "work_meta": {
+    "title": "A Nonlinear Simulation Framework Supports Adjusting for Age When Analyzing BrainAGE.",
+    "doi": "10.3389/fnagi.2018.00317",
+    "pmcid": "PMC6208001",
+    "openalex_id": "",
+    "pub_year": 2018,
+    "journal_name": "Frontiers in Aging Neuroscience",
+    "journal_issn": "1663-4365",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Trang T. Le",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Rayus T. Kuplicki",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Brett A. McKinney",
+        "orcid": "0000-0002-9494-8833",
+        "position": "middle"
+      },
+      {
+        "name": "Hung-Wen Yeh",
+        "orcid": "0000-0002-9904-3275",
+        "position": "middle"
+      },
+      {
+        "name": "Wesley K. Thompson",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Martin P. Paulus",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Laureate Institute for Brain Research",
+        "ror": null
+      },
+      {
+        "name": "University of Tulsa",
+        "ror": null
+      },
+      {
+        "name": "University of California, San Diego",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "William K. Warren Foundation",
+      "National Institute of Mental Health",
+      "National Institute of General Medical Sciences"
+    ],
+    "editors": [
+      {
+        "name": "Katja Franke",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/author-notes/fn[1]"
+      }
+    ],
+    "review_timeline": {
+      "received_date": "2018-03-30",
+      "accepted_date": "2018-09-21",
+      "published_date": "2018-10-24",
+      "turnaround_days": 175
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "BrainAGE correlates negatively with chronological age and age adjustment reduces false positives in simulated and empirical analyses (n = 489 test)",
+      "location": "Abstract and Discussion",
+      "status": "untested",
+      "reason": "Individual-level T1000 neuroimaging and covariate CSV files are not published in the GitHub repository or supplement, so SVR training and Table 1 correlations cannot be refitted from raw inputs."
+    },
+    {
+      "role": "table",
+      "claim": "Figure 2a caption MAE (4.78 years) vs. Results MAE (4.84 years) on the empirical testing dataset",
+      "location": "Figure 2 caption and Results",
+      "status": "discrepancy",
+      "check_id": "chk_fig2a_vs_results_emp_mae"
+    },
+    {
+      "role": "table",
+      "claim": "Figure 2b caption MAE (5.15 years) vs. Results MAE (4.58 years) on the simulated testing dataset",
+      "location": "Figure 2 caption and Results",
+      "status": "discrepancy",
+      "check_id": "chk_fig2b_vs_results_sim_mae"
+    },
+    {
+      "role": "table",
+      "claim": "Figure 2b caption R2 (0.841) vs. Results R2 (0.71) on the simulated testing dataset",
+      "location": "Figure 2 caption and Results",
+      "status": "discrepancy",
+      "check_id": "chk_fig2b_vs_results_sim_r2"
+    },
+    {
+      "role": "abstract",
+      "claim": "Simulation replication count reported as 1,000 in Methods overview, Methods steps 3-4, and Table S2 vs. 100 in Methods regression step, Figure 4, Results, and R code",
+      "location": "Methods, Figure 4, Results, and Table S2",
+      "status": "discrepancy",
+      "check_id": "chk_methods_replications_1000_vs_100"
+    },
+    {
+      "role": "table",
+      "claim": "Training vs. testing sex composition comparison (259/475 vs. 312/489, chi2 = 8.2, p = 0.004)",
+      "location": "Methods, Tulsa 1000 paragraph",
+      "status": "pass",
+      "check_id": "chk_ctrl_methods_sex_chi2"
+    },
+    {
+      "role": "table",
+      "claim": "Empirical testing MAE consistency between Results (4.84) and Discussion (4.84)",
+      "location": "Results and Discussion",
+      "status": "pass",
+      "check_id": "chk_ctrl_results_vs_disc_emp_mae"
+    },
+    {
+      "role": "table",
+      "claim": "Training cross-validated R2 consistency between Results (0.59) and Discussion (0.59)",
+      "location": "Results and Discussion",
+      "status": "pass",
+      "check_id": "chk_ctrl_results_vs_disc_train_r2"
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary DOCX (Data_Sheet_1.docx) and GitHub repo (lelaboratoire/BrainAGE-simulation, commit 32be913e) inspected for Table S2, Figure S3 basis constants, age range U(20, 56) vs. U(20, 80), R formula syntax, and knitted HTML outputs",
+      "location": "Data_Sheet_1.docx and GitHub repository",
+      "status": "untested",
+      "reason": "raw.githubusercontent.com dropped TLS connections during local live-fetch testing, and Data_Sheet_1.docx is a Word archive rather than JATS XML; both SHA-256 hashes and exact findings are documented in report.md."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk_fig2a_vs_results_emp_mae",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc6208001",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/sec[2]/fig/caption/p",
+        "verbatim_quote": "mean absolute error (MAE) of 4.78 years and R 2 = 0.65 in (a)"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6208001",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/sec[2]/p",
+          "verbatim_quote": "SVR achieved a mean absolute error of 4.84 years and explained 64% of the variance in age in the testing dataset"
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Empirical testing MAE",
+            "arm": "T1000 SVR",
+            "time": "testing",
+            "population": "T1000 n=489",
+            "adjustment": "unadjusted",
+            "scale": "MAE",
+            "unit": "years",
+            "location": "Figure 2a caption",
+            "value": 4.78,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Empirical testing MAE",
+            "arm": "T1000 SVR",
+            "time": "testing",
+            "population": "T1000 n=489",
+            "adjustment": "unadjusted",
+            "scale": "MAE",
+            "unit": "years",
+            "location": "Results section",
+            "value": 4.84,
+            "decimals": 2
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Figure 2a caption MAE",
+          "literal": "4.78"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Results testing MAE",
+          "literal": "4.84"
+        }
+      },
+      "falsification_checks": {
+        "matched_endpoint_and_population_verified": "Both statements explicitly describe the same Figure 2a empirical testing dataset (T1000, n=489) evaluated with the trained radial SVR model.",
+        "rounding_tolerance_checked": "Combined 2-decimal rounding tolerance is 0.005 + 0.005 = 0.01 years. Observed difference |4.78 - 4.84| = 0.06 years exceeds tolerance sixfold. Discussion (4.84) and knitted GitHub HTML (4.8423) agree with Results rather than Figure 2a caption.",
+        "methods_quote": "The final best model (cost = 2) was then applied to the testing set to produce one predicted age for each participant.",
+        "matched_context": "Both statements explicitly describe the same Figure 2a empirical testing dataset (T1000, n=489) evaluated with the trained radial SVR model.",
+        "alternative_explanation_checked": "Combined 2-decimal rounding tolerance is 0.005 + 0.005 = 0.01 years. Observed difference |4.78 - 4.84| = 0.06 years exceeds tolerance sixfold. Discussion (4.84) and knitted GitHub HTML (4.8423) agree with Results rather than Figure 2a caption."
+      }
+    },
+    {
+      "id": "chk_fig2b_vs_results_sim_mae",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc6208001",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/sec[2]/fig/caption/p",
+        "verbatim_quote": "MAE = 5.15, R 2 = 0.841 in (b)"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6208001",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[3]/sec[2]/sec[1]/p",
+          "verbatim_quote": "The simulated testing data had MAE of 4.58 years and R 2 of 0.71"
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Simulated testing MAE",
+            "arm": "Simulated SVR",
+            "time": "testing",
+            "population": "simulated test set",
+            "adjustment": "unadjusted",
+            "scale": "MAE",
+            "unit": "years",
+            "location": "Figure 2b caption",
+            "value": 5.15,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Simulated testing MAE",
+            "arm": "Simulated SVR",
+            "time": "testing",
+            "population": "simulated test set",
+            "adjustment": "unadjusted",
+            "scale": "MAE",
+            "unit": "years",
+            "location": "Results section",
+            "value": 4.58,
+            "decimals": 2
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Figure 2b caption MAE",
+          "literal": "5.15"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Results simulated MAE",
+          "literal": "4.58"
+        }
+      },
+      "falsification_checks": {
+        "matched_endpoint_and_population_verified": "Both quotes reference Figure 2b specifically (simulated testing data). Neither quote refers to training CV (5.1 years) or empirical testing (4.84 years).",
+        "rounding_tolerance_checked": "Combined 2-decimal rounding tolerance is 0.01 years. Observed difference |5.15 - 4.58| = 0.57 years exceeds rounding tolerance 57-fold.",
+        "methods_quote": "Randomly apply 50% of the (age, volumetric) data for training and 50% for validation.",
+        "matched_context": "Both quotes reference Figure 2b specifically (simulated testing data). Neither quote refers to training CV (5.1 years) or empirical testing (4.84 years).",
+        "alternative_explanation_checked": "Combined 2-decimal rounding tolerance is 0.01 years. Observed difference |5.15 - 4.58| = 0.57 years exceeds rounding tolerance 57-fold."
+      }
+    },
+    {
+      "id": "chk_fig2b_vs_results_sim_r2",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc6208001",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/sec[2]/fig/caption/p",
+        "verbatim_quote": "MAE = 5.15, R 2 = 0.841 in (b)"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6208001",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[3]/sec[2]/sec[1]/p",
+          "verbatim_quote": "The simulated testing data had MAE of 4.58 years and R 2 of 0.71"
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Simulated testing R2",
+            "arm": "Simulated SVR",
+            "time": "testing",
+            "population": "simulated test set",
+            "adjustment": "unadjusted",
+            "scale": "R2",
+            "unit": "proportion",
+            "location": "Figure 2b caption",
+            "value": 0.841,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "Simulated testing R2",
+            "arm": "Simulated SVR",
+            "time": "testing",
+            "population": "simulated test set",
+            "adjustment": "unadjusted",
+            "scale": "R2",
+            "unit": "proportion",
+            "location": "Results section",
+            "value": 0.71,
+            "decimals": 2
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Figure 2b caption R2",
+          "literal": "0.841"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Results simulated R2",
+          "literal": "0.71"
+        }
+      },
+      "falsification_checks": {
+        "matched_endpoint_and_population_verified": "Both quotes explicitly cite Figure 2b simulated testing data R2.",
+        "rounding_tolerance_checked": "Combined rounding tolerance is 0.0005 + 0.005 = 0.0055. Observed difference |0.841 - 0.71| = 0.131 exceeds tolerance 23.8-fold, and Figure 2b cannot simultaneously have higher MAE (5.15 vs. 4.58) and higher R2 (0.841 vs. 0.71) on identical simulated age variance.",
+        "methods_quote": "Randomly apply 50% of the (age, volumetric) data for training and 50% for validation.",
+        "matched_context": "Both quotes explicitly cite Figure 2b simulated testing data R2.",
+        "alternative_explanation_checked": "Combined rounding tolerance is 0.0005 + 0.005 = 0.0055. Observed difference |0.841 - 0.71| = 0.131 exceeds tolerance 23.8-fold, and Figure 2b cannot simultaneously have higher MAE (5.15 vs. 4.58) and higher R2 (0.841 vs. 0.71) on identical simulated age variance."
+      }
+    },
+    {
+      "id": "chk_methods_replications_1000_vs_100",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc6208001",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[3]/p",
+        "verbatim_quote": "With 1,000 replications, we assessed the significance of the contribution from the independent variables"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6208001",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[2]/sec[3]/sec[1]/sec[2]/p[7]",
+          "verbatim_quote": "Over 100 replications, we assessed the detectability of the covariates as significant contributors to BrainAGE"
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Simulation replication count",
+            "arm": "BrainAGE simulation",
+            "time": "design",
+            "population": "synthetic datasets",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "replications",
+            "location": "Methods overview",
+            "value": 1000,
+            "decimals": 0
+          },
+          "right": {
+            "endpoint": "Simulation replication count",
+            "arm": "BrainAGE simulation",
+            "time": "design",
+            "population": "synthetic datasets",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "replications",
+            "location": "Methods regression step",
+            "value": 100,
+            "decimals": 0
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Methods overview replication count",
+          "literal": "1,000"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Methods regression step replication count",
+          "literal": "100"
+        }
+      },
+      "falsification_checks": {
+        "matched_endpoint_and_population_verified": "Both passages describe the same Monte Carlo simulation replication count used to evaluate covariate p-value distributions. Elsewhere the paper prints 1,000 in Methods step 3-4 ('1,000 replicate data sets') and Supplementary Table 2 ('1,000 simulations of each type'), versus 100 in Figure 4 caption, Results, and pinned BrainAGEsimulation.Rmd line 28 (nruns <- 100).",
+        "rounding_tolerance_checked": "Exact integer counts: 1,000 vs. 100 is a tenfold discrepancy (rounding tolerance 1.0).",
+        "methods_quote": "With 1,000 replications, we assessed the significance of the contribution from the independent variables",
+        "matched_context": "Both passages describe the same Monte Carlo simulation replication count used to evaluate covariate p-value distributions. Elsewhere the paper prints 1,000 in Methods step 3-4 ('1,000 replicate data sets') and Supplementary Table 2 ('1,000 simulations of each type'), versus 100 in Figure 4 caption, Results, and pinned BrainAGEsimulation.Rmd line 28 (nruns <- 100).",
+        "alternative_explanation_checked": "Exact integer counts: 1,000 vs. 100 is a tenfold discrepancy (rounding tolerance 1.0)."
+      }
+    },
+    {
+      "id": "chk_ctrl_methods_sex_chi2",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6208001",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[2]/sec[1]/p",
+        "verbatim_quote": "475 healthy volunteers (mean age ± sd = 30.5 ± 10.3 years; age range = 18–60 years; 259 female)"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6208001",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[2]/sec[2]/sec[2]/p[1]",
+          "verbatim_quote": "489 (mean age ± sd = 34.6 ± 10.6 years; age range = 18–56 years; 312 female)"
+        },
+        {
+          "source_id": "pmc_pmc6208001",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[2]/sec[2]/sec[2]/p[1]",
+          "verbatim_quote": "sex composition (χ 2 = 8.2, p = 0.004)"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            259,
+            216
+          ],
+          [
+            312,
+            177
+          ]
+        ],
+        "reported_p": 0.004,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "test_method": "chi2_yates"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Training females",
+          "literal": "259"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Training males = 475 - 259",
+          "literal": "475",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "Training total",
+              "literal": "475"
+            },
+            {
+              "locator": 0,
+              "cell": "Training females",
+              "literal": "259"
+            }
+          ]
+        },
+        "table.1.0": {
+          "locator": 1,
+          "cell": "Testing females",
+          "literal": "312"
+        },
+        "table.1.1": {
+          "locator": 1,
+          "cell": "Testing males = 489 - 312",
+          "literal": "489",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "Testing total",
+              "literal": "489"
+            },
+            {
+              "locator": 1,
+              "cell": "Testing females",
+              "literal": "312"
+            }
+          ]
+        },
+        "reported_p": {
+          "locator": 2,
+          "cell": "Sex composition p-value",
+          "literal": "0.004"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Testing and training sets differed on mean age (t = 6.2, p < 0.0001, mean difference 4.2 years) and sex composition (χ 2 = 8.2, p = 0.004)."
+      }
+    },
+    {
+      "id": "chk_ctrl_results_vs_disc_emp_mae",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6208001",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/sec[2]/p",
+        "verbatim_quote": "SVR achieved a mean absolute error of 4.84 years and explained 64%"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6208001",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec/p[2]",
+          "verbatim_quote": "R 2 of 0.59 and MAE of 5.1 years, compared to 0.64 and 4.84"
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Empirical testing MAE",
+            "arm": "T1000 SVR",
+            "time": "testing",
+            "population": "T1000 n=489",
+            "adjustment": "unadjusted",
+            "scale": "MAE",
+            "unit": "years",
+            "location": "Results",
+            "value": 4.84,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Empirical testing MAE",
+            "arm": "T1000 SVR",
+            "time": "testing",
+            "population": "T1000 n=489",
+            "adjustment": "unadjusted",
+            "scale": "MAE",
+            "unit": "years",
+            "location": "Discussion",
+            "value": 4.84,
+            "decimals": 2
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results testing MAE",
+          "literal": "4.84"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Discussion testing MAE",
+          "literal": "4.84"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The final best model (cost = 2) was then applied to the testing set to produce one predicted age for each participant."
+      }
+    },
+    {
+      "id": "chk_ctrl_results_vs_disc_train_r2",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6208001",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/sec[2]/p",
+        "verbatim_quote": "where MAE was 5.1 years and R 2 was 0.59"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6208001",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec/p[2]",
+          "verbatim_quote": "R 2 of 0.59 and MAE of 5.1 years, compared to 0.64 and 4.84"
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Training CV R2",
+            "arm": "Healthy training SVR",
+            "time": "5x10-fold CV",
+            "population": "Training n=475",
+            "adjustment": "unadjusted",
+            "scale": "R2",
+            "unit": "proportion",
+            "location": "Results",
+            "value": 0.59,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Training CV R2",
+            "arm": "Healthy training SVR",
+            "time": "5x10-fold CV",
+            "population": "Training n=475",
+            "adjustment": "unadjusted",
+            "scale": "R2",
+            "unit": "proportion",
+            "location": "Discussion",
+            "value": 0.59,
+            "decimals": 2
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results training CV R2",
+          "literal": "0.59"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Discussion training CV R2",
+          "literal": "0.59"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The final best model (cost = 2) was then applied to the testing set to produce one predicted age for each participant."
+      }
+    }
+  ]
+}
