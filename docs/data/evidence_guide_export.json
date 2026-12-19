@@ -2,8 +2,8 @@
   "schema_version": "academic-audit-evidence-guide-export/1",
   "target_exchange_schema": "0.3-draft",
   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "generated_at_utc": "2026-12-19T04:24:15Z",
-  "record_count": 2185,
+  "generated_at_utc": "2026-12-19T04:47:53Z",
+  "record_count": 2186,
   "entries": [
     {
       "idempotency_key": "academic-audit-alzh-pmc10258627-1a99fea8067ed4a9",
@@ -115840,6 +115840,95 @@
               "role": "method_output",
               "uri": "https://academicaudit.site/audits/nutr-pmc13139674/",
               "text": "Completed deterministic verification checks within stated scope (Examined: JATS full-text XML, published statistics and tables. Not in scope: registry comparison, preprint-to-journal version alignment, citation and reference integrity, funding and competing-interest disclosures, textual overlap and paraphrasing.)."
+            }
+          ]
+        },
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "idempotency_key": "academic-audit-nutr-pmc13170878-193fa3df3aed9cbe",
+      "work_id": "nutr-pmc13170878",
+      "report_url": "https://academicaudit.site/audits/nutr-pmc13170878/",
+      "record": {
+        "publication_status": "",
+        "is_retracted": false,
+        "check_ids": [
+          "chk_vlas_bias_se_copy",
+          "chk_vlas_bias_ci_asymmetry",
+          "chk_abstract_vs_results_breeds",
+          "chk_ctrl_vhs_pearson_r",
+          "chk_ctrl_vlas_pearson_r",
+          "chk_ctrl_s1_breeds_total"
+        ],
+        "schema_version": "0.3-draft",
+        "source_record_id": "academic-audit:nutr-pmc13170878",
+        "targets": [
+          {
+            "id": "paper",
+            "kind": "work",
+            "doi": "10.1371/journal.pone.0337679",
+            "pmcid": "PMC13170878"
+          }
+        ],
+        "check": {
+          "family": "computational_reproducibility",
+          "method": {
+            "name": "Academic Audit Deterministic Forensic Kernel",
+            "uri": "https://academicaudit.site/methods/"
+          },
+          "target_refs": [
+            "paper"
+          ],
+          "coverage": "Examined: JATS full-text XML, published statistics and tables, rerun with supplied data files. Not in scope: registry comparison, preprint-to-journal version alignment, citation and reference integrity, funding and competing-interest disclosures, textual overlap and paraphrasing."
+        },
+        "provenance": {
+          "mode": "automated",
+          "producer": {
+            "name": "Academic Audit",
+            "url": "https://academicaudit.site/"
+          },
+          "performed_at": "2026-12-19",
+          "components": [
+            {
+              "kind": "tool",
+              "name": "academic-audit-verifier",
+              "version": "1.0.0",
+              "version_status": "reported",
+              "commit": "ec4bfc9e36a4e1ef584c1a7ae006b1f9dedc27f9",
+              "commit_url": "https://github.com/ambientchiefbridge-cmd/academic-audit/commit/ec4bfc9e36a4e1ef584c1a7ae006b1f9dedc27f9"
+            }
+          ]
+        },
+        "execution": {
+          "status": "completed"
+        },
+        "result": {
+          "outcome": "flags_reported",
+          "summary": "A veterinary study testing the RadAnalyzer heart-sizing app on 1,058 dogs reports the wrong average error for one heart metric and the wrong breed count in its abstract. The abstract, results, and discussion state a mean bias of 0.007 vertebrae for left atrial size (VLAS), which is actually the standard error (0.00733). Re-running the published raw CSV gives a true mean bias of 0.01063 vertebrae (0.011, matching Fig. 4's rounded 0.01). The abstract lists 80 breeds instead of 106. Overall correlations reproduce (0.917 and 0.873), though VLAS bias shifts by 0.114 vertebrae between Cavalier King ",
+          "findings": [
+            {
+              "id": "chk_vlas_bias_se_copy",
+              "code": "UNDECLARED_SUBSET_DEPENDENCE",
+              "check_type": "reexecution_sandbox"
+            },
+            {
+              "id": "chk_vlas_bias_ci_asymmetry",
+              "code": "REGRESSION_CI_STAT_IMPOSSIBILITY",
+              "check_type": "regression_consistency"
+            },
+            {
+              "id": "chk_abstract_vs_results_breeds",
+              "code": "CLAIM_CONSISTENCY_MISMATCH",
+              "check_type": "claim_consistency"
+            }
+          ],
+          "evidence": [
+            {
+              "status": "available",
+              "role": "method_output",
+              "uri": "https://academicaudit.site/audits/nutr-pmc13170878/",
+              "text": "Deterministic base-branch forensic kernel verification bundle (work_id=nutr-pmc13170878, payload_sha256=193fa3df3aed9cbe)."
             }
           ]
         },
