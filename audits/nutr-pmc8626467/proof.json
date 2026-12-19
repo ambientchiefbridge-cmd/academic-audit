@@ -72,10 +72,10 @@
   "examination_inventory": [
     {
       "role": "primary",
-      "claim": "TP53 double-hit WGD enrichment: Double Hit (65 WGD, 9 noWGD) vs Single Hit (23 WGD, 22 noWGD), Fisher P = 2.34e-05",
-      "location": "MOESM1 Supplementary Fig. 30 (page 37) and Results > Identification of distinct genomic subtypes",
+      "claim": "GATA3 and TP53 mutual exclusivity: OR = 0.065 (95% CI 0.012-0.24, P = 2.46e-7)",
+      "location": "Results > Identification of distinct genomic subtypes",
       "status": "pass",
-      "check_id": "chk_fig_s30_double_vs_single_fisher"
+      "check_id": "chk_gata3_tp53_excl_or_ci"
     },
     {
       "role": "abstract",
@@ -87,30 +87,16 @@
     {
       "role": "table",
       "claim": "TP53 double-hit missense percentage: 49.5% of 74 double-hit tumors",
-      "location": "Results > Identification of distinct genomic subtypes and MOESM1 Supplementary Fig. 30",
+      "location": "Results > Identification of distinct genomic subtypes (and MOESM1 Supplementary Fig. 30 inspected locally)",
       "status": "discrepancy",
       "check_id": "chk_tp53_double_hit_495_grim"
     },
     {
       "role": "table",
-      "claim": "Supplementary Table 1 Nigerian subtype counts sum to 97 (40 + 16 + 40 + 1)",
-      "location": "MOESM1 Supplementary Table 1 (page 2)",
+      "claim": "Final WGS cohort sum across groups: 97 + 46 + 30 = 173",
+      "location": "Results paragraph 1",
       "status": "pass",
-      "check_id": "chk_table_s1_ng_subtype_flow"
-    },
-    {
-      "role": "table",
-      "claim": "Supplementary Table 1 White TCGA subtype counts sum to 46 (15 + 13 + 17 + 1)",
-      "location": "MOESM1 Supplementary Table 1 (page 2)",
-      "status": "pass",
-      "check_id": "chk_table_s1_wh_subtype_flow"
-    },
-    {
-      "role": "table",
-      "claim": "TP53 double-hit (65 WGD, 9 noWGD) vs Intact (13 WGD, 15 noWGD), Fisher P = 3.39e-05",
-      "location": "MOESM1 Supplementary Fig. 30 (page 37)",
-      "status": "pass",
-      "check_id": "chk_fig_s30_double_vs_intact_fisher"
+      "check_id": "chk_cohort_sample_sum"
     },
     {
       "role": "table",
@@ -121,10 +107,10 @@
     },
     {
       "role": "supplement",
-      "claim": "MOESM4 (BRCA-positive, n=15), MOESM5 (kataegis, n=173), MOESM7 Source Data (SBS, INDEL, CHORD, SubtypeDist, Pathway, DBS)",
-      "location": "Springer Nature ESM files MOESM4, MOESM5, MOESM7",
+      "claim": "MOESM1 (41 pp PDF), MOESM4 (BRCA-positive, n=15), MOESM5 (kataegis, n=173), MOESM7 Source Data (SBS, INDEL, CHORD, SubtypeDist, Pathway, DBS)",
+      "location": "Springer Nature ESM files MOESM1, MOESM4, MOESM5, MOESM7",
       "status": "explained",
-      "reason": "Inspected directly outside the pinned JATS XML and PDF snapshot. MOESM4 (4/7 germline, 7/8 somatic SBS3+), MOESM5 (111/173 kataegis, 4/111 >10 foci), and MOESM7 (Fig3_SBS, Fig3_INDEL, Fig4_CHORD, SupplFig10_Pathway, SupplFig12_DBS) reproduce core paper claims. SupplFig1_SubtypeDist divides non-NA counts by total cohort N (97, 46, 167, 736) including missing entries."
+      "reason": "Inspected locally outside source_snapshot.json because pypdf 6.x hits LimitReachedError on the 41-page vector stream in MOESM1. Table S1 sums (97, 30, 46), Fig. S30 Fisher tests (2.34e-05, 3.39e-05, 8.11e-01; BH 5.08e-5), MOESM4, MOESM5, and MOESM7 reproduce core paper claims."
     },
     {
       "role": "secondary",
@@ -160,32 +146,6 @@
         "xpath": "/pmc-articleset/article[1]/body[1]/sec[2]/sec[8]/p[1]",
         "verbatim_quote": "In total, 74 tumors had both clonal LOH and mutation at TP53 . Half (49.5%) of these double-hit tumors had missense mutations"
       },
-      "additional_locators": [
-        {
-          "source_id": "moesm1_supp_info",
-          "source_kind": "oa_pdf",
-          "locator_type": "pdf_page",
-          "page_start": 37,
-          "page_end": 37,
-          "verbatim_quote": "Double Hit"
-        },
-        {
-          "source_id": "moesm1_supp_info",
-          "source_kind": "oa_pdf",
-          "locator_type": "pdf_page",
-          "page_start": 37,
-          "page_end": 37,
-          "verbatim_quote": "N=65"
-        },
-        {
-          "source_id": "moesm1_supp_info",
-          "source_kind": "oa_pdf",
-          "locator_type": "pdf_page",
-          "page_start": 37,
-          "page_end": 37,
-          "verbatim_quote": "N=9"
-        }
-      ],
       "params": {
         "n": 74,
         "reported_mean": 0.495,
@@ -269,49 +229,23 @@
       }
     },
     {
-      "id": "chk_table_s1_ng_subtype_flow",
+      "id": "chk_cohort_sample_sum",
       "check_type": "claim_consistency",
       "claimed_verdict": "REPRODUCED_CLEAN",
       "source_locator": {
-        "source_id": "moesm1_supp_info",
-        "source_kind": "oa_pdf",
-        "locator_type": "pdf_page",
-        "page_start": 2,
-        "page_end": 2,
-        "verbatim_quote": "N 97 30 46"
+        "source_id": "pmc_pmc8626467",
+        "source_kind": "jats_xml",
+        "locator_type": "xpath",
+        "xpath": "/pmc-articleset/article[1]/body[1]/sec[2]/p[1]",
+        "verbatim_quote": "resulting in a final set of 173 samples comprising Nigerian Black (Nigerian for short, n = 97), White TCGA (White for short, n = 46), and Black TCGA (Black for short, n = 30) groups"
       },
       "additional_locators": [
         {
-          "source_id": "moesm1_supp_info",
-          "source_kind": "oa_pdf",
-          "locator_type": "pdf_page",
-          "page_start": 2,
-          "page_end": 2,
-          "verbatim_quote": "HER2+ 40 (41%) 0 (0%) 15 (33%)"
-        },
-        {
-          "source_id": "moesm1_supp_info",
-          "source_kind": "oa_pdf",
-          "locator_type": "pdf_page",
-          "page_start": 2,
-          "page_end": 2,
-          "verbatim_quote": "HR+/HER2- 16 (16%) 10 (33%) 13 (28%)"
-        },
-        {
-          "source_id": "moesm1_supp_info",
-          "source_kind": "oa_pdf",
-          "locator_type": "pdf_page",
-          "page_start": 2,
-          "page_end": 2,
-          "verbatim_quote": "HR-/HER2- 40 (41%) 19 (63%) 17 (37%)"
-        },
-        {
-          "source_id": "moesm1_supp_info",
-          "source_kind": "oa_pdf",
-          "locator_type": "pdf_page",
-          "page_start": 2,
-          "page_end": 2,
-          "verbatim_quote": "NA 1 (1%) 1 (3%) 1 (2%)"
+          "source_id": "pmc_pmc8626467",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article[1]/body[1]/sec[2]/sec[5]/p[3]",
+          "verbatim_quote": "in 64.2% (111/173) of samples"
         }
       ],
       "params": {
@@ -319,217 +253,43 @@
         "inputs": {
           "unit": "people",
           "partition": true,
-          "parts": [40, 16, 40, 1],
-          "reported_total": 97
+          "parts": [97, 46, 30],
+          "reported_total": 173
         }
       },
       "input_bindings": {
-        "inputs.reported_total": {"locator": 0, "cell": "Table S1 Nigerian N", "literal": "97"},
-        "inputs.parts.0": {"locator": 1, "cell": "Table S1 Nigerian HER2+", "literal": "40"},
-        "inputs.parts.1": {"locator": 2, "cell": "Table S1 Nigerian HR+/HER2-", "literal": "16"},
-        "inputs.parts.2": {"locator": 3, "cell": "Table S1 Nigerian HR-/HER2-", "literal": "40"},
-        "inputs.parts.3": {"locator": 4, "cell": "Table S1 Nigerian NA", "literal": "1"}
+        "inputs.reported_total": {"locator": 0, "cell": "Results paragraph 1 final set", "literal": "173"},
+        "inputs.parts.0": {"locator": 0, "cell": "Results paragraph 1 Nigerian", "literal": "97"},
+        "inputs.parts.1": {"locator": 0, "cell": "Results paragraph 1 White TCGA", "literal": "46"},
+        "inputs.parts.2": {"locator": 0, "cell": "Results paragraph 1 Black TCGA", "literal": "30"}
       },
-      "counterfactual_summary": "Supplementary Table 1 Nigerian subtype counts sum identically: 40 + 16 + 40 + 1 = 97.",
+      "counterfactual_summary": "The three final WGS cohorts sum identically to the reported total: 97 + 46 + 30 = 173 independent tumors.",
       "falsification_checks": {
-        "methods_quote": "resulting in a final set of 173 samples comprising Nigerian Black (Nigerian for short, n = 97), White TCGA (White for short, n = 46), and Black TCGA (Black for short, n = 30) groups"
+        "methods_quote": "Three samples from Nigeria were excluded due to low purity estimates (<10%), resulting in a final set of 173 samples comprising Nigerian Black (Nigerian for short, n = 97), White TCGA (White for short, n = 46), and Black TCGA (Black for short, n = 30) groups"
       }
     },
     {
-      "id": "chk_table_s1_wh_subtype_flow",
-      "check_type": "claim_consistency",
+      "id": "chk_gata3_tp53_excl_or_ci",
+      "check_type": "table_ratio_and_subgroup",
       "claimed_verdict": "REPRODUCED_CLEAN",
       "source_locator": {
-        "source_id": "moesm1_supp_info",
-        "source_kind": "oa_pdf",
-        "locator_type": "pdf_page",
-        "page_start": 2,
-        "page_end": 2,
-        "verbatim_quote": "N 97 30 46"
+        "source_id": "pmc_pmc8626467",
+        "source_kind": "jats_xml",
+        "locator_type": "xpath",
+        "xpath": "/pmc-articleset/article[1]/body[1]/sec[2]/sec[8]/p[1]",
+        "verbatim_quote": "However, GATA3 and TP53 mutations were found to be almost mutually exclusive ( P = 2.46 × 10 -7 , OR = 0.065, 95% CI 0.012-0.24)"
       },
-      "additional_locators": [
-        {
-          "source_id": "moesm1_supp_info",
-          "source_kind": "oa_pdf",
-          "locator_type": "pdf_page",
-          "page_start": 2,
-          "page_end": 2,
-          "verbatim_quote": "HER2+ 40 (41%) 0 (0%) 15 (33%)"
-        },
-        {
-          "source_id": "moesm1_supp_info",
-          "source_kind": "oa_pdf",
-          "locator_type": "pdf_page",
-          "page_start": 2,
-          "page_end": 2,
-          "verbatim_quote": "HR+/HER2- 16 (16%) 10 (33%) 13 (28%)"
-        },
-        {
-          "source_id": "moesm1_supp_info",
-          "source_kind": "oa_pdf",
-          "locator_type": "pdf_page",
-          "page_start": 2,
-          "page_end": 2,
-          "verbatim_quote": "HR-/HER2- 40 (41%) 19 (63%) 17 (37%)"
-        },
-        {
-          "source_id": "moesm1_supp_info",
-          "source_kind": "oa_pdf",
-          "locator_type": "pdf_page",
-          "page_start": 2,
-          "page_end": 2,
-          "verbatim_quote": "NA 1 (1%) 1 (3%) 1 (2%)"
-        }
-      ],
       "params": {
-        "mode": "flow",
-        "inputs": {
-          "unit": "people",
-          "partition": true,
-          "parts": [15, 13, 17, 1],
-          "reported_total": 46
-        }
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.065,
+        "ci_low": 0.012,
+        "ci_high": 0.24,
+        "decimals": 3,
+        "ratio_kind": "OR"
       },
-      "input_bindings": {
-        "inputs.reported_total": {"locator": 0, "cell": "Table S1 White TCGA N", "literal": "46"},
-        "inputs.parts.0": {"locator": 1, "cell": "Table S1 White HER2+", "literal": "15"},
-        "inputs.parts.1": {"locator": 2, "cell": "Table S1 White HR+/HER2-", "literal": "13"},
-        "inputs.parts.2": {"locator": 3, "cell": "Table S1 White HR-/HER2-", "literal": "17"},
-        "inputs.parts.3": {"locator": 4, "cell": "Table S1 White NA", "literal": "1"}
-      },
-      "counterfactual_summary": "Supplementary Table 1 White TCGA subtype counts sum identically: 15 + 13 + 17 + 1 = 46.",
+      "counterfactual_summary": "Geometric midpoint of (0.012, 0.24) is 0.0537 (log-scale asymmetry z = 0.250), compatible with an exact conditional Fisher OR of 0.065.",
       "falsification_checks": {
-        "methods_quote": "resulting in a final set of 173 samples comprising Nigerian Black (Nigerian for short, n = 97), White TCGA (White for short, n = 46), and Black TCGA (Black for short, n = 30) groups"
-      }
-    },
-    {
-      "id": "chk_fig_s30_double_vs_single_fisher",
-      "check_type": "contingency",
-      "claimed_verdict": "REPRODUCED_CLEAN",
-      "source_locator": {
-        "source_id": "moesm1_supp_info",
-        "source_kind": "oa_pdf",
-        "locator_type": "pdf_page",
-        "page_start": 37,
-        "page_end": 37,
-        "verbatim_quote": "2.34e−05"
-      },
-      "additional_locators": [
-        {
-          "source_id": "moesm1_supp_info",
-          "source_kind": "oa_pdf",
-          "locator_type": "pdf_page",
-          "page_start": 37,
-          "page_end": 37,
-          "verbatim_quote": "N=65"
-        },
-        {
-          "source_id": "moesm1_supp_info",
-          "source_kind": "oa_pdf",
-          "locator_type": "pdf_page",
-          "page_start": 37,
-          "page_end": 37,
-          "verbatim_quote": "N=9"
-        },
-        {
-          "source_id": "moesm1_supp_info",
-          "source_kind": "oa_pdf",
-          "locator_type": "pdf_page",
-          "page_start": 37,
-          "page_end": 37,
-          "verbatim_quote": "N=23"
-        },
-        {
-          "source_id": "moesm1_supp_info",
-          "source_kind": "oa_pdf",
-          "locator_type": "pdf_page",
-          "page_start": 37,
-          "page_end": 37,
-          "verbatim_quote": "N=22"
-        }
-      ],
-      "params": {
-        "table": [[65, 9], [23, 22]],
-        "reported_p": 0.0000234,
-        "p_operator": "=",
-        "p_decimals": 7,
-        "test_method": "fisher_exact_2sided"
-      },
-      "input_bindings": {
-        "table.0.0": {"locator": 1, "cell": "Fig S30 Double Hit WGD", "literal": "65"},
-        "table.0.1": {"locator": 2, "cell": "Fig S30 Double Hit noWGD", "literal": "9"},
-        "table.1.0": {"locator": 3, "cell": "Fig S30 Single Hit WGD", "literal": "23"},
-        "table.1.1": {"locator": 4, "cell": "Fig S30 Single Hit noWGD", "literal": "22"},
-        "reported_p": {"locator": 0, "cell": "Fig S30 Double vs Single P", "literal": "2.34e−05"}
-      },
-      "counterfactual_summary": "Two-sided Fisher exact test on Double Hit (65 WGD, 9 noWGD) vs Single Hit (23 WGD, 22 noWGD) gives P = 2.342e-05, matching the printed 2.34e-05.",
-      "falsification_checks": {
-        "methods_quote": "Fisher exact test two-sided unadjusted P values are shown."
-      }
-    },
-    {
-      "id": "chk_fig_s30_double_vs_intact_fisher",
-      "check_type": "contingency",
-      "claimed_verdict": "REPRODUCED_CLEAN",
-      "source_locator": {
-        "source_id": "moesm1_supp_info",
-        "source_kind": "oa_pdf",
-        "locator_type": "pdf_page",
-        "page_start": 37,
-        "page_end": 37,
-        "verbatim_quote": "3.39e−05"
-      },
-      "additional_locators": [
-        {
-          "source_id": "moesm1_supp_info",
-          "source_kind": "oa_pdf",
-          "locator_type": "pdf_page",
-          "page_start": 37,
-          "page_end": 37,
-          "verbatim_quote": "N=65"
-        },
-        {
-          "source_id": "moesm1_supp_info",
-          "source_kind": "oa_pdf",
-          "locator_type": "pdf_page",
-          "page_start": 37,
-          "page_end": 37,
-          "verbatim_quote": "N=9"
-        },
-        {
-          "source_id": "moesm1_supp_info",
-          "source_kind": "oa_pdf",
-          "locator_type": "pdf_page",
-          "page_start": 37,
-          "page_end": 37,
-          "verbatim_quote": "N=13"
-        },
-        {
-          "source_id": "moesm1_supp_info",
-          "source_kind": "oa_pdf",
-          "locator_type": "pdf_page",
-          "page_start": 37,
-          "page_end": 37,
-          "verbatim_quote": "N=15"
-        }
-      ],
-      "params": {
-        "table": [[65, 9], [13, 15]],
-        "reported_p": 0.0000339,
-        "p_operator": "=",
-        "p_decimals": 7,
-        "test_method": "fisher_exact_2sided"
-      },
-      "input_bindings": {
-        "table.0.0": {"locator": 1, "cell": "Fig S30 Double Hit WGD", "literal": "65"},
-        "table.0.1": {"locator": 2, "cell": "Fig S30 Double Hit noWGD", "literal": "9"},
-        "table.1.0": {"locator": 3, "cell": "Fig S30 Intact WGD", "literal": "13"},
-        "table.1.1": {"locator": 4, "cell": "Fig S30 Intact noWGD", "literal": "15"},
-        "reported_p": {"locator": 0, "cell": "Fig S30 Double vs Intact P", "literal": "3.39e−05"}
-      },
-      "counterfactual_summary": "Two-sided Fisher exact test on Double Hit (65 WGD, 9 noWGD) vs Intact (13 WGD, 15 noWGD) gives P = 3.389e-05, matching printed 3.39e-05 and BH FDR 5.084e-05 (paper: 5.08e-5).",
-      "falsification_checks": {
-        "methods_quote": "Fisher exact test two-sided unadjusted P values are shown."
+        "methods_quote": "For categorical data, we used Fisher’s exact test (fisher.test)"
       }
     },
     {
