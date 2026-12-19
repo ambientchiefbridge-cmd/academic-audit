@@ -1,0 +1,489 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc7026167",
+  "track": "nutrition-epi",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Results text prints p < 0.0001 for medication non-users versus p = 0.0002 in Table 2, and Figure 1 marks Q3 vs Q4 p < 0.0001. Primary inverse creatine-depression estimates reproduce cleanly.",
+  "severity_tier": "tier2_table_arithmetic",
+  "plain_summary": "One p-value in this diet-and-depression study disagrees between the text and Table 2, and a bar chart reports much smaller p-values between adjacent quartiles than its error bars allow, though the overall inverse trend holds up. For adults not taking antidepressants or anxiolytics (adjusted OR = 0.58, 95% CI 0.43-0.77), the text reports p < 0.0001 while Table 2 reports 0.0002 (exact Wald p = 0.000247). Figure 1 prints p < 0.0001 for Q3 versus Q4 (6.92% vs 5.98%, digitized Wald p = 0.204). Table 1 counts (1,696 + 17,665 = 19,361) and Table 2 log-odds confidence intervals reproduce cleanly.",
+  "work_meta": {
+    "title": "Dietary creatine intake and depression risk among U.S. adults.",
+    "doi": "10.1038/s41398-020-0741-x",
+    "pmcid": "PMC7026167",
+    "openalex_id": "https://openalex.org/W3003159546",
+    "pub_year": 2020,
+    "journal_name": "Translational psychiatry",
+    "journal_issn": "2158-3188",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Amanda V Bakian",
+        "orcid": "0000-0001-6805-1160",
+        "position": "first"
+      },
+      {
+        "name": "Rebekah S Huber",
+        "orcid": "0000-0002-6718-9683",
+        "position": "middle"
+      },
+      {
+        "name": "Lindsay Scholl",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Perry F Renshaw",
+        "orcid": "0000-0002-8888-4503",
+        "position": "middle"
+      },
+      {
+        "name": "Douglas Kondo",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Utah School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIMH NIH HHS",
+      "U.S. Department of Health & Human Services | NIH | National Institute of Mental Health",
+      "U.S. Department of Health & Human Services | NIH | National Institute of Mental Health (NIMH)",
+      "Utah Science Technology and Research"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": "2019-04-12",
+      "accepted_date": "2019-11-01",
+      "published_date": "2020-02-03",
+      "turnaround_days": 203
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Overall adjusted logistic regression of dietary creatine intake and depression in NHANES 2005-2012 (aOR = 0.68, 95% CI 0.52-0.88, p = 0.004).",
+      "location": "Results Sec12 prose and Table 2 row 1",
+      "status": "pass",
+      "check_id": "chk_ent_adj_or_match"
+    },
+    {
+      "role": "abstract",
+      "claim": "Depression prevalence in Q1 (10.23/100, 95% CI 8.64-11.83) vs Q4 (5.98/100, 95% CI 4.97-6.98), overall aOR = 0.68 (0.52-0.88), and stratified aORs.",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "Abstract repeats summary estimates without standalone test statistics beyond those audited in Results, Table 1, Table 2, and Figure 1. Raw NHANES individual-level multiple-imputation models were not re-estimated."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 PHQ-9 participant counts (1,696 depressed + 17,665 not depressed) sum to N = 19,361.",
+      "location": "Table 1 header vs Results Sec10",
+      "status": "pass",
+      "check_id": "chk_t1_depression_split_sum"
+    },
+    {
+      "role": "table",
+      "claim": "PHQ-9 sex counts (9,549 males + 9,812 females) sum to N = 19,361.",
+      "location": "Results Sec10",
+      "status": "pass",
+      "check_id": "chk_t1_sex_counts_sum"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 adjusted OR log-scale CI symmetry and Wald p consistency for entire population (0.68, 0.52-0.88, p = 0.004).",
+      "location": "Table 2 row 1 and Results Sec12 prose",
+      "status": "pass",
+      "check_id": "chk_ent_adj_log_ratio_ci"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 adjusted OR log-scale CI symmetry and Wald p consistency for antidepressant/anxiolytic non-users (0.58, 0.43-0.77, p = 0.0002).",
+      "location": "Table 2 row 11",
+      "status": "pass",
+      "check_id": "chk_med_no_adj_log_ratio_ci"
+    },
+    {
+      "role": "secondary",
+      "claim": "Adjusted p-value for antidepressant/anxiolytic non-users (aOR = 0.58, 95% CI 0.43-0.77): Results prose prints p < 0.0001 while Table 2 prints p = 0.0002.",
+      "location": "Results Sec12 prose vs Table 2 row 11 col 5",
+      "status": "discrepancy",
+      "check_id": "chk_med_no_adj_p_mismatch"
+    },
+    {
+      "role": "secondary",
+      "claim": "Discussion relative-percent statements (42% higher in Q1 vs Q4, 31% lower risk in Q4 vs Q1, 18% lower odds for women) and Female Q3 vs Q1 p = 0.003.",
+      "location": "Results Sec12 paragraph 2 and Discussion paragraphs 1 and 3",
+      "status": "explained",
+      "reason": "Checked in repro.py without a formal kernel binding because composite ratios are not literal source tokens. Q1/Q4 prevalence ratio is +71.1% higher (Q4 is 41.5% lower than Q1). OR = 0.71 equals 29.0% lower odds (26.8% lower Zhang-Yu risk). Female Q3 vs Q1 (0.66, 0.49-0.89) gives rounding box [0.00431, 0.00905] vs printed p = 0.003."
+    },
+    {
+      "role": "figure",
+      "claim": "Figure 1 quartile depression prevalence bars, 95% CIs, and pairwise p-value brackets.",
+      "location": "Fig. 1 (41398_2020_741_Fig1_HTML.png)",
+      "status": "explained",
+      "reason": "Digitized bars calibrate to y-axis ticks within 0.006 pp (Q1 10.24% [8.65, 11.84], Q2 8.19% [6.86, 9.51], Q3 6.92% [5.87, 7.96], Q4 5.98% [4.98, 6.99]). Pairwise z-tests match Q1 vs Q4 (<0.0001) and Q1 vs Q3 (0.001), but Q2 vs Q4 gives p = 0.0092 (printed <0.0001) and Q3 vs Q4 gives p = 0.204 (unweighted chi2 p = 0.074, printed <0.0001). Kept in repro.py because bar CIs are not tabulated in XML."
+    },
+    {
+      "role": "supplement",
+      "claim": "MOESM1_ESM.docx Supplementary Tables S1 (meat creatine averages), S2 (MyPyramid subgroup averages), and S3 (fish-adjusted models).",
+      "location": "PMC S3 supplement 41398_2020_741_MOESM1_ESM.docx",
+      "status": "explained",
+      "reason": "All 17 S1 food rows and 7 S2 subgroup columns were verified in repro.py. S1 Beef computes 4.9946 g/kg (printed 4.85 g/kg, 0.1446 g/kg lower) and Pork computes 4.6740 g/kg (printed 4.69 g/kg, 0.0160 g/kg higher). Recomputed S2 g/oz factors stay unchanged (M_MEAT 0.13, M_MPF 0.11 g/oz). S2 footnote 6 duplicates 'high in the n-3' for M_FISH_LO. S3 OR/CI/p rows match rounding boxes."
+    },
+    {
+      "role": "citation",
+      "claim": "Retraction status of target article and 76 extracted reference DOIs.",
+      "location": "OpenAlex, PubMed, and reference list",
+      "status": "inconclusive",
+      "reason": "OpenAlex (W3003159546) reports is_retracted = false and PubMed (PMID 32066709) lists no CommentsCorrections notices. Batch reference retraction screening returned HTTP 429 from OpenAlex and Crossref for the 76 extracted DOIs."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk_med_no_adj_p_mismatch",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Results prose prints p < 0.0001 for antidepressant/anxiolytic non-users (aOR = 0.58, 95% CI 0.43-0.77), contradicting Table 2 row 11 (p = 0.0002).",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "p-value (no antidepressant/anxiolytic use, adjusted OR=0.58)",
+            "arm": "no medication",
+            "time": "cross-sectional",
+            "population": "NHANES 2005-2012",
+            "adjustment": "multivariable",
+            "scale": "p-value",
+            "unit": "probability",
+            "location": "Results Sec12 prose",
+            "value": 0.0001,
+            "decimals": 4,
+            "qualifier": "<"
+          },
+          "right": {
+            "endpoint": "p-value (no antidepressant/anxiolytic use, adjusted OR=0.58)",
+            "arm": "no medication",
+            "time": "cross-sectional",
+            "population": "NHANES 2005-2012",
+            "adjustment": "multivariable",
+            "scale": "p-value",
+            "unit": "probability",
+            "location": "Table 2 row 11 col 5",
+            "value": 0.0002,
+            "decimals": 4,
+            "qualifier": "="
+          }
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7026167",
+        "source_kind": "jats_xml",
+        "locator_type": "xpath",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[3]/p[1]",
+        "verbatim_quote": "adjusted OR = 0.58, 95% CI: 0.43–0.77, p < 0.0001"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7026167",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[3]/sec[3]/p[1]/table-wrap/table/tbody/tr[11]/td[5]",
+          "verbatim_quote": "0.0002"
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results Sec12 non-users adjusted p threshold",
+          "literal": "0.0001"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 2 row 11 col 5 adjusted p-value",
+          "literal": "0.0002"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both statements report the exact same multivariable model for antidepressant/anxiolytic non-users with identical aOR = 0.58 and 95% CI 0.43-0.77 (NHANES 2005-2012, imputed data).",
+        "alternative_explanation_checked": "Rounding of 0.58 (0.43-0.77) cannot reach p < 0.0001: the exact Wald p is 0.0002473 with rounding box [0.00012, 0.00047] under normal reference and [0.00028, 0.00086] under t(64). Finite Rubin-pooled degrees of freedom increase p further above 0.0001."
+      }
+    },
+    {
+      "id": "chk_t1_depression_split_sum",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 1 depressed (1,696) and not-depressed (17,665) participant counts sum exactly to N = 19,361.",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "unit": "people",
+          "partition": true,
+          "parts": [1696, 17665],
+          "reported_total": 19361
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7026167",
+        "source_kind": "jats_xml",
+        "locator_type": "xpath",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/p[1]",
+        "verbatim_quote": "19,361 adult participants"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7026167",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/p[1]/table-wrap/table/thead/tr[1]/th[2]",
+          "verbatim_quote": "N = 1696"
+        },
+        {
+          "source_id": "pmc_pmc7026167",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/p[1]/table-wrap/table/thead/tr[1]/th[3]",
+          "verbatim_quote": "N = 17,665"
+        }
+      ],
+      "input_bindings": {
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Results Sec10 PHQ-9 sample total",
+          "literal": "19,361"
+        },
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "Table 1 Depressed N",
+          "literal": "1696"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "Table 1 Not Depressed N",
+          "literal": "17,665"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Table 1 partitions PHQ-9 respondents (N = 19,361) into Depressed (N = 1,696) and Not Depressed (N = 17,665)."
+      }
+    },
+    {
+      "id": "chk_t1_sex_counts_sum",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "PHQ-9 respondent counts by sex (9,549 males + 9,812 females) sum exactly to N = 19,361.",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "unit": "people",
+          "partition": true,
+          "parts": [9549, 9812],
+          "reported_total": 19361
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7026167",
+        "source_kind": "jats_xml",
+        "locator_type": "xpath",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/p[1]",
+        "verbatim_quote": "19,361 adult participants"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7026167",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/p[1]",
+          "verbatim_quote": "N males = 9549"
+        },
+        {
+          "source_id": "pmc_pmc7026167",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/p[1]",
+          "verbatim_quote": "N females = 9812"
+        }
+      ],
+      "input_bindings": {
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Results Sec10 PHQ-9 sample total",
+          "literal": "19,361"
+        },
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "Results Sec10 N males",
+          "literal": "9549"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "Results Sec10 N females",
+          "literal": "9812"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Results Sec10 splits the 19,361 adult PHQ-9 respondents into 9,549 males and 9,812 females."
+      }
+    },
+    {
+      "id": "chk_ent_adj_or_match",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Overall adjusted OR and 95% CI match exactly between Results prose and Table 2 row 1 (0.68, 0.52-0.88).",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "depression (PHQ-9 >= 10)",
+            "arm": "entire population",
+            "time": "cross-sectional",
+            "population": "NHANES 2005-2012",
+            "adjustment": "multivariable",
+            "scale": "odds ratio",
+            "unit": "ratio",
+            "location": "Results Sec12 prose",
+            "value": 0.68,
+            "lower": 0.52,
+            "upper": 0.88,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "depression (PHQ-9 >= 10)",
+            "arm": "entire population",
+            "time": "cross-sectional",
+            "population": "NHANES 2005-2012",
+            "adjustment": "multivariable",
+            "scale": "odds ratio",
+            "unit": "ratio",
+            "location": "Table 2 row 1 col 4",
+            "value": 0.68,
+            "lower": 0.52,
+            "upper": 0.88,
+            "decimals": 2
+          }
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7026167",
+        "source_kind": "jats_xml",
+        "locator_type": "xpath",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[3]/p[1]",
+        "verbatim_quote": "adjusted OR = 0.68, 95% CI: 0.52–0.88, p = 0.004"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7026167",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[3]/sec[3]/p[1]/table-wrap/table/tbody/tr[1]/td[4]",
+          "verbatim_quote": "0.68 (0.52–0.88)"
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results Sec12 entire aOR",
+          "literal": "0.68"
+        },
+        "inputs.left.lower": {
+          "locator": 0,
+          "cell": "Results Sec12 entire aOR CI low",
+          "literal": "0.52"
+        },
+        "inputs.left.upper": {
+          "locator": 0,
+          "cell": "Results Sec12 entire aOR CI high",
+          "literal": "0.88"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 2 row 1 entire aOR",
+          "literal": "0.68"
+        },
+        "inputs.right.lower": {
+          "locator": 1,
+          "cell": "Table 2 row 1 entire aOR CI low",
+          "literal": "0.52"
+        },
+        "inputs.right.upper": {
+          "locator": 1,
+          "cell": "Table 2 row 1 entire aOR CI high",
+          "literal": "0.88"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Both Results Sec12 and Table 2 row 1 report the same multivariable-adjusted logistic regression for the full imputed sample."
+      }
+    },
+    {
+      "id": "chk_ent_adj_log_ratio_ci",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Overall adjusted OR 0.68 (95% CI 0.52-0.88, p = 0.004) satisfies log-scale CI midpoint symmetry and Wald p agreement.",
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.68,
+        "ci_low": 0.52,
+        "ci_high": 0.88,
+        "decimals": 2,
+        "ratio_kind": "aOR",
+        "reported_p": 0.004,
+        "p_operator": "=",
+        "p_decimals": 3
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7026167",
+        "source_kind": "jats_xml",
+        "locator_type": "xpath",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[3]/p[1]",
+        "verbatim_quote": "adjusted OR = 0.68, 95% CI: 0.52–0.88, p = 0.004"
+      },
+      "additional_locators": [],
+      "falsification_checks": {
+        "methods_quote": "Table 2 reports multivariable logistic regression adjusted OR = 0.68 (95% CI 0.52-0.88, p = 0.004)."
+      }
+    },
+    {
+      "id": "chk_med_no_adj_log_ratio_ci",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 2 medication non-user adjusted OR 0.58 (95% CI 0.43-0.77, p = 0.0002) satisfies log-scale CI midpoint symmetry and Wald p agreement.",
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.58,
+        "ci_low": 0.43,
+        "ci_high": 0.77,
+        "decimals": 2,
+        "ratio_kind": "aOR",
+        "reported_p": 0.0002,
+        "p_operator": "=",
+        "p_decimals": 4
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7026167",
+        "source_kind": "jats_xml",
+        "locator_type": "xpath",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[3]/p[1]/table-wrap/table/tbody/tr[11]/td[4]",
+        "verbatim_quote": "0.58 (0.43–0.77)"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7026167",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[3]/sec[3]/p[1]/table-wrap/table/tbody/tr[11]/td[5]",
+          "verbatim_quote": "0.0002"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "Table 2 row 11 reports adjusted OR = 0.58 (95% CI 0.43-0.77, p = 0.0002) for participants not taking antidepressant or anxiolytic medication."
+      }
+    }
+  ]
+}
