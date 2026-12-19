@@ -1,0 +1,361 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc13170878",
+  "track": "nutrition-epi",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "severity_tier": "tier2_table_arithmetic",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "VLAS mean bias is printed as 0.007 (its SE) instead of 0.011, and Abstract says 80 breeds instead of 106; overall VHS/VLAS correlations (0.917, 0.873) reproduce, while CKCS vs. other-breed VLAS bias differs by 0.114.",
+  "plain_summary": "A veterinary study testing the RadAnalyzer heart-sizing app on 1,058 dogs reports the wrong average error for one heart metric and the wrong breed count in its abstract. The abstract, results, and discussion state a mean bias of 0.007 vertebrae for left atrial size (VLAS), which is actually the standard error (0.00733). Re-running the published raw CSV gives a true mean bias of 0.01063 vertebrae (0.011, matching Fig. 4's rounded 0.01). The abstract lists 80 breeds instead of 106. Overall correlations reproduce (0.917 and 0.873), though VLAS bias shifts by 0.114 vertebrae between Cavalier King Charles Spaniels and other breeds.",
+  "work_meta": {
+    "title": "Validation of deep learning enabled web based and smartphone optimized application RadAnalyzer to measure vertebral heart size and vertebral left atrial size in dogs.",
+    "doi": "10.1371/journal.pone.0337679",
+    "pmcid": "PMC13170878",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Sonya Gordon",
+        "orcid": "0000-0001-7733-7662",
+        "position": "first"
+      },
+      {
+        "name": "Tomas Reyes",
+        "orcid": "0000-0002-8165-8650",
+        "position": "middle"
+      },
+      {
+        "name": "Tabitha Baibos-Reyes",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Katharine Tess Sykes",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Sukjung Lim",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Alice Watson",
+        "orcid": "0009-0001-1048-6521",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Texas A&M University",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [
+      {
+        "name": "Sanaullah Sajid",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": "2025-11-11",
+      "accepted_date": "2026-04-08",
+      "published_date": "2026-05-13",
+      "turnaround_days": 148
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "VHS Pearson correlation between human and RadAnalyzer (n = 1,058, r = 0.917)",
+      "location": "Abstract, Results (id=sec013), and Fig. 2A",
+      "status": "pass",
+      "check_id": "chk_ctrl_vhs_pearson_r"
+    },
+    {
+      "role": "primary",
+      "claim": "VLAS Pearson correlation between human and RadAnalyzer (n = 981, r = 0.873)",
+      "location": "Abstract, Results (id=sec013), and Fig. 4A",
+      "status": "pass",
+      "check_id": "chk_ctrl_vlas_pearson_r"
+    },
+    {
+      "role": "primary",
+      "claim": "VLAS Bland-Altman mean bias reported as 0.007 (SE 0.007; 95% CI -0.004 to 0.025) vs. recomputed bias 0.01063",
+      "location": "Abstract, Results (id=sec013), Discussion (id=sec015), and S1 File",
+      "status": "discrepancy",
+      "check_id": "chk_vlas_bias_se_copy"
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract states 80 breeds across 1,058 dogs vs. Results stating 106 breeds (matching S1 Table and S1 File)",
+      "location": "Abstract vs. Results (id=sec013)",
+      "status": "discrepancy",
+      "check_id": "chk_abstract_vs_results_breeds"
+    },
+    {
+      "role": "table",
+      "claim": "S1 Table (pone.0337679.s001.csv) breed counts sum to 1,058 dogs across 106 breed strings",
+      "location": "S1 Table (pone.0337679.s001.csv)",
+      "status": "pass",
+      "check_id": "chk_ctrl_s1_breeds_total"
+    },
+    {
+      "role": "result",
+      "claim": "VLAS bias 95% CI (-0.004 to 0.025) algebraic symmetry check against printed bias 0.007 and SE 0.007",
+      "location": "Results (id=sec013)",
+      "status": "discrepancy",
+      "check_id": "chk_vlas_bias_ci_asymmetry"
+    },
+    {
+      "role": "supplement",
+      "claim": "S1 File (pone.0337679.s003.csv) and S2 Code (pone.0337679.s002.R) deterministic re-execution, including CKCS vs. non-CKCS VLAS bias (-0.0706 vs. +0.0434) and Spearman vs. Pearson method text check",
+      "location": "S1 File and S2 Code",
+      "status": "discrepancy",
+      "check_id": "chk_vlas_bias_se_copy"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk_vlas_bias_se_copy",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "UNDECLARED_SUBSET_DEPENDENCE",
+      "source_locator": {
+        "source_id": "pmc_pmc13170878",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec013']",
+        "verbatim_quote": "for the slope and 0.13 to 0.25 for the intercept. Bland-Altman analysis ( Fig 4B ) showed a bias of 0.007 (SE 0.007; 95% CI -0.004 to 0.025) between VLAS-AI and VLAS-M with limits of agreement between"
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "blob_supp_s001_csv.csv",
+            "sha256": "c07b691e04bf0ccc92b7c4a07abdd9ccac4d8c6693e450c14924eb709fa53a8e"
+          },
+          {
+            "filename": "blob_supp_s002_r.R",
+            "sha256": "49bdf9e84b39deb3c345cf3213ec677c56d8aeef7a527d1812821143d1317f9c"
+          },
+          {
+            "filename": "blob_supp_s003_csv.csv",
+            "sha256": "a67e2614321de4596db906e675c3a22826a9db31cbbcc90bcbaf9ff38358e8ef"
+          }
+        ],
+        "expected_mode": "mechanism_finding",
+        "mechanism_type": "undeclared_subset",
+        "target_metric_key": "vlas_bias",
+        "published_target": 0.007,
+        "tolerance": 0.0005,
+        "divergence_threshold": 0.003
+      },
+      "falsification_checks": {
+        "dataset_sha256_verified": true,
+        "exclusions_searched": "Checked literal '0' count across all columns of pone.0337679.s003.csv because pone.0337679.s002.R sets na.strings = c('','NA','na','0'): zero literal '0' entries exist. Paired VLAS count is exactly n = 981 (4 missing VLAS.M, 73 missing VLAS.Rad, 0 both missing), matching the manuscript. True mean bias (VLAS.M - VLAS.Rad) is 0.01063 (95% CI -0.00375 to 0.02501, LoA -0.4392 to 0.4605). True SE is 0.00733 (rounds to 0.007). Fig. 4 caption prints 'mean bias of 0.01 vertebrae', confirming the text copied SE (0.007) into the bias field.",
+        "methods_quote": "Bland-Altman plots [21] were constructed using the blandr package and Passing-Bablok regression using the mcr package used to assess agreement between methods."
+      }
+    },
+    {
+      "id": "chk_vlas_bias_ci_asymmetry",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REGRESSION_CI_STAT_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13170878",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec013']",
+        "verbatim_quote": "for the slope and 0.13 to 0.25 for the intercept. Bland-Altman analysis ( Fig 4B ) showed a bias of 0.007 (SE 0.007; 95% CI -0.004 to 0.025) between VLAS-AI and VLAS-M with limits of agreement between"
+      },
+      "params": {
+        "beta": 0.007,
+        "se": 0.007,
+        "ci_low": -0.004,
+        "ci_high": 0.025,
+        "reference": "normal",
+        "ci_level": 0.95,
+        "ci_tol": 0.002,
+        "beta_decimals": 3,
+        "se_decimals": 3
+      },
+      "input_bindings": {
+        "beta": {"locator": 0, "cell": "Results VLAS Bland-Altman bias", "literal": "0.007"},
+        "se": {"locator": 0, "cell": "Results VLAS Bland-Altman SE", "literal": "0.007"},
+        "ci_low": {"locator": 0, "cell": "Results VLAS bias 95% CI lower", "literal": "-0.004"},
+        "ci_high": {"locator": 0, "cell": "Results VLAS bias 95% CI upper", "literal": "0.025"}
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "methods_quote": "Bland-Altman plots [21] were constructed using the blandr package and Passing-Bablok regression using the mcr package used to assess agreement between methods."
+      }
+    },
+    {
+      "id": "chk_abstract_vs_results_breeds",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc13170878",
+        "source_kind": "jats_xml",
+        "xpath": ".//abstract",
+        "verbatim_quote": "to a trained observer. Animals High-quality radiographs from 1058 client-owned dogs, across 80 breeds with a variety of heart sizes and thoracic confirmations. Methods Retrospective, single center,"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13170878",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='sec013']",
+          "verbatim_quote": "Results Radiographs from 1058 dogs representing 106 breeds were included in this study with the most common breeds including: Cavalier King Charles Spaniel"
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "unique breed count",
+            "arm": "all dogs",
+            "time": "study cohort",
+            "population": "1058 dogs",
+            "adjustment": "unadjusted",
+            "scale": "count",
+            "unit": "breeds",
+            "location": "Abstract",
+            "value": 80,
+            "decimals": 0
+          },
+          "right": {
+            "endpoint": "unique breed count",
+            "arm": "all dogs",
+            "time": "study cohort",
+            "population": "1058 dogs",
+            "adjustment": "unadjusted",
+            "scale": "count",
+            "unit": "breeds",
+            "location": "Results",
+            "value": 106,
+            "decimals": 0
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {"locator": 0, "cell": "Abstract breed count", "literal": "80"},
+        "inputs.right.value": {"locator": 1, "cell": "Results breed count", "literal": "106"}
+      },
+      "falsification_checks": {
+        "matched_context": "Both Abstract and Results refer to the exact same 1,058-dog cohort. S1 Table (pone.0337679.s001.csv) and S1 File (pone.0337679.s003.csv) both contain 106 distinct raw breed strings summing to 1,058 dogs.",
+        "alternative_explanation_checked": "Checked whether deduplicating naming variants (such as 'Mixed Breed' and 'Canine, Mixed Dog') reduces 106 to 80; no deduplication rule is mentioned in Methods, Results, or S2 Code (which groups raw Breed strings directly)."
+      }
+    },
+    {
+      "id": "chk_ctrl_vhs_pearson_r",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13170878",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec013']",
+        "verbatim_quote": "VHS-AI were available from right lateral radiographic views. For VHS, Pearson’s correlation was 0.917 (95% CI 0.907 to 0.926, p < 0.001). Passing-Bablok analysis ( Fig 2A ) yielded the equation"
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "blob_supp_s001_csv.csv",
+            "sha256": "c07b691e04bf0ccc92b7c4a07abdd9ccac4d8c6693e450c14924eb709fa53a8e"
+          },
+          {
+            "filename": "blob_supp_s002_r.R",
+            "sha256": "49bdf9e84b39deb3c345cf3213ec677c56d8aeef7a527d1812821143d1317f9c"
+          },
+          {
+            "filename": "blob_supp_s003_csv.csv",
+            "sha256": "a67e2614321de4596db906e675c3a22826a9db31cbbcc90bcbaf9ff38358e8ef"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "vhs_pearson_r",
+        "published_target": 0.917,
+        "tolerance": 0.001
+      },
+      "falsification_checks": {
+        "methods_quote": "For VHS, Pearson’s correlation was 0.917 (95% CI 0.907 to 0.926, p < 0.001)."
+      }
+    },
+    {
+      "id": "chk_ctrl_vlas_pearson_r",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13170878",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec013']",
+        "verbatim_quote": "VLAS-AI were available from right lateral radiographic views and Pearson’s correlation was 0.873 (95% CI 0.857 to 0.887 p < 0.001). Passing-Bablok analysis ( Fig 4A ) yielded the equation"
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "blob_supp_s001_csv.csv",
+            "sha256": "c07b691e04bf0ccc92b7c4a07abdd9ccac4d8c6693e450c14924eb709fa53a8e"
+          },
+          {
+            "filename": "blob_supp_s002_r.R",
+            "sha256": "49bdf9e84b39deb3c345cf3213ec677c56d8aeef7a527d1812821143d1317f9c"
+          },
+          {
+            "filename": "blob_supp_s003_csv.csv",
+            "sha256": "a67e2614321de4596db906e675c3a22826a9db31cbbcc90bcbaf9ff38358e8ef"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "vlas_pearson_r",
+        "published_target": 0.873,
+        "tolerance": 0.001
+      },
+      "falsification_checks": {
+        "methods_quote": "VLAS-AI were available from right lateral radiographic views and Pearson’s correlation was 0.873 (95% CI 0.857 to 0.887 p < 0.001)."
+      }
+    },
+    {
+      "id": "chk_ctrl_s1_breeds_total",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13170878",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec013']",
+        "verbatim_quote": "Results Radiographs from 1058 dogs representing 106 breeds were included in this study with the most common breeds including: Cavalier King Charles Spaniel"
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "blob_supp_s001_csv.csv",
+            "sha256": "c07b691e04bf0ccc92b7c4a07abdd9ccac4d8c6693e450c14924eb709fa53a8e"
+          },
+          {
+            "filename": "blob_supp_s002_r.R",
+            "sha256": "49bdf9e84b39deb3c345cf3213ec677c56d8aeef7a527d1812821143d1317f9c"
+          },
+          {
+            "filename": "blob_supp_s003_csv.csv",
+            "sha256": "a67e2614321de4596db906e675c3a22826a9db31cbbcc90bcbaf9ff38358e8ef"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "s1_total_dogs",
+        "published_target": 1058,
+        "tolerance": 0.1
+      },
+      "falsification_checks": {
+        "methods_quote": "Radiographs from 1058 dogs representing 106 breeds were included in this study with the most common breeds including: Cavalier King Charles Spaniel"
+      }
+    }
+  ]
+}
