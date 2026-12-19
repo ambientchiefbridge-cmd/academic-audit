@@ -1,0 +1,335 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc13831160",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Confirmed discrepancy: main text claims <5% NI/DR change on the permuted simulated dataset, whereas DataSheet1.pdf reports a 17.7% average DR drop. Core GT-recovery gains over baseline methods remain intact.",
+  "severity_tier": "tier2_table_arithmetic",
+  "plain_summary": "A machine-learning paper reports a smaller change in performance than its own supplement lists when data columns are shuffled.\nThe main text states that shuffling the simulated dataset changed both clustering metrics by less than 5%, whereas Supplementary Material DataSheet1.pdf (page 1) reports a 17.7% drop in average distance ratio (3.54 times that bound).\nSeparately, Figure S1A and the authors' deposited files show 6.20% error in simulated input bases rather than the 21% stated in text, and OC and TNBC sparsity fell by 36.7% and 32.7% rather than over 50%.\nCell counts in Figures 5 and 6 reproduce cleanly.",
+  "work_meta": {
+    "title": "De novo transformer modeling improves recovery of genetic cell types from sparse single-cell RNA sequencing.",
+    "doi": "10.3389/fbinf.2026.1962436",
+    "pmcid": "PMC13831160",
+    "openalex_id": "https://openalex.org/W7201988922",
+    "pub_year": 2026,
+    "journal_name": "Frontiers in bioinformatics",
+    "journal_issn": "2673-7647",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Jack M Craig",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "M Erfan Mowlaei",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Sayaka Miura",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Xinghua Shi",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Sudhir Kumar",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Institute for Genomics and Evolutionary Medicine",
+        "ror": null
+      },
+      {
+        "name": "Temple University",
+        "ror": null
+      },
+      {
+        "name": "University of Mississippi",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Institutes of Health (GM139540-06)"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": "2026-08-08",
+      "accepted_date": "2026-10-27",
+      "published_date": "2026-11-19",
+      "turnaround_days": 80
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "ssSTICI improves genetic type recovery (NI and DR) across simulated (5 GT), OC (2 GT), and TNBC (6 GT) datasets relative to BEAM, CellPhy, and PhylinSic",
+      "location": "Results > Simulated dataset, Ovarian cancer dataset, Triple-negative breast cancer dataset; Figures 2, 5, and 6",
+      "status": "untested",
+      "reason": "Trained model checkpoints, predicted FASTAs, top_probability_per_site.tsv outputs, and inferred FastTree Newick files are not deposited, so end-to-end NI and DR values cannot be re-executed from primary trees."
+    },
+    {
+      "role": "abstract",
+      "claim": "Sample-specific STICI (ssSTICI) models predict missing bases with high imputation probabilities and improve GT recovery across one simulated and two tumor datasets",
+      "location": "Abstract > Results and discussion",
+      "status": "untested",
+      "reason": "End-to-end neural network training and FastTree tree inference require deposited predictions or GPU re-training, which are outside the static bundle; descriptive counts and internal consistency claims were checked instead."
+    },
+    {
+      "role": "supplement",
+      "claim": "Permuting the simulated CV alignment changes average NI and DR by <5% (Results s2-2-1) versus average NI -2.1% and average DR -17.7% (DataSheet1.pdf p. 1)",
+      "location": "Results > Simulated dataset (sec s2-2-1) vs DataSheet1.pdf page 1 (Sensitivity to alignment order)",
+      "status": "discrepancy",
+      "check_id": "chk_perm_sim_dr_bound_mismatch"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 completeness percentages match Predicted base calls / 2,500,000 for all seven TBP thresholds (e.g., 23,75,078 = 95.0% and 16,76,209 = 67.0%)",
+      "location": "Table 1 (T1)",
+      "status": "explained",
+      "reason": "Reproduced cleanly offline in repro.py (all seven rows match within 0.05 percentage points), and row 1 matches the exact 2,375,078 missing symbols in deposited Simulated.fasta. Not encoded as a flow/contingency kernel check because Table 1 omits complementary counts."
+    },
+    {
+      "role": "figure",
+      "claim": "OC GT cell counts sum to total: GT1 (1,058) + GT2 (769) = 1,827 cells",
+      "location": "Figure 5 caption vs Methods s4-2",
+      "status": "pass",
+      "check_id": "chk_oc_cell_count_flow"
+    },
+    {
+      "role": "figure",
+      "claim": "TNBC GT cell counts sum to total: GT1 (1,309) + GT2 (750) + GT3 (104) + GT4 (400) + GT5 (449) + GT6 (413) = 3,425 cells",
+      "location": "Figure 6 caption vs Methods s4-2",
+      "status": "pass",
+      "check_id": "chk_tnbc_cell_count_flow"
+    },
+    {
+      "role": "supplement",
+      "claim": "Simulated observed training bases contain 21% errors (Results s2-2-1) versus 6.20% error (93.80% accuracy) in Figure S1A and deposited Simulated.fasta vs REFERENCE",
+      "location": "Results s2-2-1 vs DataSheet1.pdf Figure S1A (p. 3) and GitHub commit 5af2a16d1559e886223b1e7d7a536b2543398341",
+      "status": "explained",
+      "reason": "Reproduced offline in repro.py from GitHub API-fetched FASTAs matching all 16 cells of raster Figure S1A (FP=0.87% over 90,376 WT bases; FN=20.14% over 34,546 mutant bases). Not encoded as a kernel check because Figure S1A has no PDF text layer and raw.githubusercontent.com is blocked in this local sandbox."
+    },
+    {
+      "role": "text",
+      "claim": "Sparsity reduction >50% in every alignment tested (Results s2-2-1) versus OC 86.0% to 54.4% (-31.6 pp / -36.7% rel) and TNBC 92% to 61.9% (-30.1 pp / -32.7% rel)",
+      "location": "Results s2-2-1, s2-2-2, and s2-2-3",
+      "status": "explained",
+      "reason": "Arithmetic verified offline in repro.py; OC sparsity matches OC.fasta (1,843 sequences including normal + 15 unassigned cells: 86.04% to 54.38%). Not encoded as a claim_consistency binding because the derived reduction values (36.7%, 32.7%) are not literally printed tokens in the XML."
+    },
+    {
+      "role": "supplement",
+      "claim": "Threefold CV shows only a marginal decrease in average NI and DR across clones (Results s2-2-1) versus Table S2 (DataSheet1.pdf p. 6)",
+      "location": "Results s2-2-1 vs DataSheet1.pdf Table S2 (p. 6)",
+      "status": "explained",
+      "reason": "Raster Table S2 reports fold averages NI = 0.80, 0.81, 0.81 (mean 0.807, -5.1% vs 0.85) and DR = 2.71, 3.15, 3.14 (mean 3.00, -39.5% vs 4.96). Kept outside kernel checks because Table S2 is embedded as an image with no PDF text layer."
+    },
+    {
+      "role": "figure",
+      "claim": "Figure 5D CellPhy DR average (1.17 vs unweighted 1.195 / weighted 1.178) and Figure 6H Raw DR average (1.06 vs unweighted 1.043 / weighted 1.056)",
+      "location": "Figure 5D and Figure 6H captions and bar charts",
+      "status": "inconclusive",
+      "reason": "Other caption averages in Figures 2, 5, and 6 match unweighted means of printed bars, whereas those two values match cell-weighted means within rounding (1.178 and 1.056). Without deposited per-GT CSV tables, weighting choice cannot be separated from stale numbers."
+    },
+    {
+      "role": "code",
+      "claim": "Methods vs GitHub code: NI tie-breaking, training loss scope, callback patience, and permutation row randomization",
+      "location": "Methods s4-4, s4-5, Results s2-2-1 vs ErfanMowlaei/ssSTICI commit 5af2a16d1559e886223b1e7d7a536b2543398341",
+      "status": "explained",
+      "reason": "Inspected via GitHub API: tree_metrics.r:288 scores ties >= 0.5 as same-GT rather than random; ssSTICI.py:798-826 evaluates loss on all observed bases without a validation split (documented in README.md); ssSTICI.py:943,949 sets patience 5/15 vs README.md 15/50. Not pinned in source_snapshot.json because raw.githubusercontent.com is blocked locally."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk_perm_sim_dr_bound_mismatch",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc13831160",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='s2']",
+        "verbatim_quote": "and used ssSTICI to predict missing base calls (see Supplementary Material ). We observed only marginal changes in NI and DR (<5%), suggesting that ssSTICI was robust to changing the alignment order in this case. To"
+      },
+      "additional_locators": [
+        {
+          "source_id": "datasheet1_pdf",
+          "source_kind": "oa_pdf",
+          "page": 1,
+          "verbatim_quote": "The simulated dataset showed marginal changes (average NI decreased by 2.1%, DR by 17.7%)"
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "simulated_permutation_abs_pct_change_DR",
+            "arm": "ssSTICI_simulated_5GT",
+            "time": "permuted_vs_unaltered",
+            "population": "5000_simulated_cells_500_sites",
+            "adjustment": "unadjusted_mean_across_5_GTs",
+            "scale": "percent_change_magnitude",
+            "unit": "percent",
+            "location": "Results s2-2-1",
+            "value": 5.0,
+            "decimals": 0
+          },
+          "right": {
+            "endpoint": "simulated_permutation_abs_pct_change_DR",
+            "arm": "ssSTICI_simulated_5GT",
+            "time": "permuted_vs_unaltered",
+            "population": "5000_simulated_cells_500_sites",
+            "adjustment": "unadjusted_mean_across_5_GTs",
+            "scale": "percent_change_magnitude",
+            "unit": "percent",
+            "location": "DataSheet1.pdf p. 1",
+            "value": 17.7,
+            "decimals": 1
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results s2-2-1 permutation bound (<5%)",
+          "literal": "5"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "DataSheet1.pdf p. 1 simulated DR change (17.7%)",
+          "literal": "17.7"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both passages evaluate the exact same simulated 5-GT dataset (5,000 cells, 500 sites) after random column permutation, and Results s2-2-1 explicitly cross-references Supplementary Material (DataSheet1.pdf p. 1, Sensitivity to alignment order). Comparing the stated upper bound 5% against the reported 17.7% mean DR decrease establishes a gap of at least 12.7 percentage points (3.54 times the bound).",
+        "alternative_explanation_checked": "Checked rounding tolerance (combined half-step 0.55 pp vs 12.7 pp gap), alternative metrics (NI changed by 2.1%, which fits <5%, whereas DR fell by 17.7%), and absolute vs relative scale (17.7% of baseline DR 4.96 is 0.88 units, also not <5%). Also verified that DataSheet1.pdf p. 1 contains only one alignment-order permutation test on the simulated dataset, and additionally differs on procedure (main text says randomizing column and row order; supplement says randomizing column order while retaining the same random seed for row processing order)."
+      }
+    },
+    {
+      "id": "chk_oc_cell_count_flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13831160",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='s2']",
+        "verbatim_quote": "GTs in the empirical OC dataset. For each GT (A, B) , color-coded), the corresponding cells (GT1 = 1,058 cells; GT2 = 769 cells) are highlighted on the phylogeny inferred 1) from the raw scRNA-seq dataset;"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13831160",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='s4-2']",
+          "verbatim_quote": "0.5% were retained for phylogenetic inference. After processing, the OC dataset contained 1,827 cells and 2,970 SNVs, whereas the TNBC dataset contained 3,425 cells and 19,576 SNVs."
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [1058, 769],
+          "unit": "observations",
+          "partition": true,
+          "reported_total": 1827
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Figure 5 caption GT1 cell count",
+          "literal": "1,058"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Figure 5 caption GT2 cell count",
+          "literal": "769"
+        },
+        "inputs.reported_total": {
+          "locator": 1,
+          "cell": "Methods s4-2 OC total cells",
+          "literal": "1,827"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "0.5% were retained for phylogenetic inference. After processing, the OC dataset contained 1,827 cells and 2,970 SNVs, whereas the TNBC dataset contained 3,425 cells and 19,576 SNVs."
+      }
+    },
+    {
+      "id": "chk_tnbc_cell_count_flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13831160",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='s2']",
+        "verbatim_quote": "triple-negative breast cancer dataset. For each GT (A-F) , color-coded), the corresponding cells (GT1 = 1,309 cells; GT2 = 750 cells; GT3 = 104 cells; GT4 = 400 cells; GT5 = 449 cells; GT6 = 413 cells) are"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13831160",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='s4-2']",
+          "verbatim_quote": "0.5% were retained for phylogenetic inference. After processing, the OC dataset contained 1,827 cells and 2,970 SNVs, whereas the TNBC dataset contained 3,425 cells and 19,576 SNVs."
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [1309, 750, 104, 400, 449, 413],
+          "unit": "observations",
+          "partition": true,
+          "reported_total": 3425
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Figure 6 caption GT1 cell count",
+          "literal": "1,309"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Figure 6 caption GT2 cell count",
+          "literal": "750"
+        },
+        "inputs.parts.2": {
+          "locator": 0,
+          "cell": "Figure 6 caption GT3 cell count",
+          "literal": "104"
+        },
+        "inputs.parts.3": {
+          "locator": 0,
+          "cell": "Figure 6 caption GT4 cell count",
+          "literal": "400"
+        },
+        "inputs.parts.4": {
+          "locator": 0,
+          "cell": "Figure 6 caption GT5 cell count",
+          "literal": "449"
+        },
+        "inputs.parts.5": {
+          "locator": 0,
+          "cell": "Figure 6 caption GT6 cell count",
+          "literal": "413"
+        },
+        "inputs.reported_total": {
+          "locator": 1,
+          "cell": "Methods s4-2 TNBC total cells",
+          "literal": "3,425"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "0.5% were retained for phylogenetic inference. After processing, the OC dataset contained 1,827 cells and 2,970 SNVs, whereas the TNBC dataset contained 3,425 cells and 19,576 SNVs."
+      }
+    }
+  ]
+}
