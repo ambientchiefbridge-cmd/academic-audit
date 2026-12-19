@@ -12,7 +12,6 @@ from pathlib import Path
 
 EXPECTED_SHA256 = {
     "blob_supp_s001_csv.csv": "c07b691e04bf0ccc92b7c4a07abdd9ccac4d8c6693e450c14924eb709fa53a8e",
-    "blob_supp_s002_r.R": "49bdf9e84b39deb3c345cf3213ec677c56d8aeef7a527d1812821143d1317f9c",
     "blob_supp_s003_csv.csv": "a67e2614321de4596db906e675c3a22826a9db31cbbcc90bcbaf9ff38358e8ef",
 }
 

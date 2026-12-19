@@ -8,10 +8,9 @@ All automated checks anchor to SHA-256-verified public open-access sources from 
 
 - JATS XML (`pmc_pmc13170878`): 67,519 bytes, SHA-256 `784b05d74bec02c211ecc7a125ce182bcc01726ca2b61c724a3c17eede028d58`
 - S1 Table (`pone.0337679.s001.csv`, sandbox alias `blob_supp_s001_csv.csv`): 2,879 bytes, SHA-256 `c07b691e04bf0ccc92b7c4a07abdd9ccac4d8c6693e450c14924eb709fa53a8e`
-- S2 Code (`pone.0337679.s002.R`, sandbox alias `blob_supp_s002_r.R`): 11,247 bytes, SHA-256 `49bdf9e84b39deb3c345cf3213ec677c56d8aeef7a527d1812821143d1317f9c`
 - S1 File (`pone.0337679.s003.csv`, sandbox alias `blob_supp_s003_csv.csv`): 61,001 bytes, SHA-256 `a67e2614321de4596db906e675c3a22826a9db31cbbcc90bcbaf9ff38358e8ef`
 
-Visual inspection also checked Fig. 2 (`pone.0337679.g002.jpg`, 86,738 bytes) and Fig. 4 (`pone.0337679.g004.jpg`, 83,758 bytes), neither committed to git. All 23 PMID-indexed references checked clean via PubMed E-utilities with zero retractions or errata. Web search found no retraction, correction, erratum, or PubPeer entry for `10.1371/journal.pone.0337679`. Cross-audit context in `priority_profile.json` lists one confirmed link via `same_journal` (`PloS one`) to `educ-pmc9387834` (2022, unrelated authors and institution). That prior audit flagged `CLAIM_CONSISTENCY_MISMATCH`, `CONTINGENCY_MARGIN_IMPOSSIBILITY`, and `MINOR_NHST_DRIFT`.
+Inspection also examined S2 Code (`pone.0337679.s002.R`, 11,247 bytes, SHA-256 `49bdf9e84b39deb3c345cf3213ec677c56d8aeef7a527d1812821143d1317f9c`, omitted from the automated dataset list because `repro.py` reads the CSV tables directly), Fig. 2 (`pone.0337679.g002.jpg`, 86,738 bytes), and Fig. 4 (`pone.0337679.g004.jpg`, 83,758 bytes), none committed to git. All 23 PMID-indexed references checked clean via PubMed E-utilities with zero retractions or errata. Web search found no retraction, correction, erratum, or PubPeer entry for `10.1371/journal.pone.0337679`. Cross-audit context in `priority_profile.json` lists one confirmed link via `same_journal` (`PloS one`) to `educ-pmc9387834` (2022, unrelated authors and institution). That prior audit flagged `CLAIM_CONSISTENCY_MISMATCH`, `CONTINGENCY_MARGIN_IMPOSSIBILITY`, and `MINOR_NHST_DRIFT`.
 
 ## Audited Claims & Verbatim Quotes
 
@@ -35,7 +34,7 @@ VHS and VLAS correlation claims (`.//sec[@id='sec013']`):
 
 ## Deterministic Forensic Verification
 
-Six formal kernel checks ran against `pmc_pmc13170878` and the three SHA-256-verified supplements using the pure-stdlib witness script `audits/nutr-pmc13170878/repro.py` (`csv`, `hashlib`, `io`, `json`, `math`, `statistics`), `regression_consistency`, and `claim_consistency`. Three confirm discrepancies and three pass as positive controls.
+Six formal kernel checks ran against `pmc_pmc13170878` and the two SHA-256-verified CSV supplements using the pure-stdlib witness script `audits/nutr-pmc13170878/repro.py` (`csv`, `hashlib`, `io`, `json`, `math`, `statistics`), `regression_consistency`, and `claim_consistency`. Three confirm discrepancies and three pass as positive controls.
 
 ![Raw CSV re-execution of VLAS bias, CKCS breed divergence, and breed count in PMC13170878](diagrams/mechanism.svg)
 
