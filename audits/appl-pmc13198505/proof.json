@@ -1,0 +1,627 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc13198505",
+  "track": "applied-econ",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Table 1 age and ethnicity sums and Delta RMSEA text values contain discrepancies. Table 2, CFA fit, reliability, and ANOVA results remain consistent with a unidimensional scale.",
+  "severity_tier": "tier2_table_arithmetic",
+  "plain_summary": "Three number checks in this gun-violence survey validation paper do not match across its tables, text, and charts, though the main measurement results hold up. In Table 1 (N = 5,311), age group counts sum to 2,311 (3,000 below 5,311, consistent with a dropped digit on 3,269) and Hispanic/Latino rows sum to 5,253 (58 omitted without a missing row). Results text prints Delta RMSEA = 0.001, while Figure 3 prints +0.004 (matching 0.06465 minus 0.06121 = +0.00344). Table 2 rates, 2PL IRT marginal rates, train/test sizes (1,593 + 3,718 = 5,311), and ANOVA/correlation p-values reproduce cleanly.",
+  "work_meta": {
+    "title": "Measuring Exposure to Gun Violence and Risky Behavior: Psychometric Validation and Analysis of the Gun Violence Exposure (Gun-X) Scale.",
+    "doi": "10.1007/s11121-026-01916-0",
+    "pmcid": "PMC13198505",
+    "openalex_id": "https://openalex.org/W7159622752",
+    "pub_year": 2026,
+    "journal_name": "Prevention science : the official journal of the Society for Prevention Research",
+    "journal_issn": "1389-4986",
+    "subfield": "Economics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Kimberly J Mitchell",
+        "orcid": "0000-0003-1974-1637",
+        "position": "first"
+      },
+      {
+        "name": "Victoria Banyard",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Patrick J Guziewicz",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Bruce G Taylor",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of New Hampshire",
+        "ror": null
+      },
+      {
+        "name": "NORC at the University of Chicago",
+        "ror": null
+      },
+      {
+        "name": "Rutgers University",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Centers for Disease Control and Prevention",
+      "CDC HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": "2025-10-29",
+      "accepted_date": "2026-04-09",
+      "published_date": "2026-05-01",
+      "turnaround_days": 162
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Unidimensional 10-item Gun-X Scale psychometric structure, EGA/IRT/CFA fit, and convergent/discriminant validity across N = 5,311 youth and young adults.",
+      "location": "Methods Sec11 and Results Sec13-Sec20",
+      "status": "untested",
+      "reason": "Individual-level AmeriSpeak survey responses are embargoed until December 31, 2026 pending IRB and DUA approval, so raw EGA, 2PL IRT, and WLSMV CFA models could not be re-estimated. Summary-level Table 2, 2PL IRT marginals, EGA density, and RMSEA derivations were verified in repro.py."
+    },
+    {
+      "role": "abstract",
+      "claim": "Nationally representative sample of 5,311 youth and young adults (ages 10-34) with unidimensional 10-item scale, good reliability, consistent train/validation fit, and convergent/discriminant validity.",
+      "location": "Abstract (Abs1)",
+      "status": "untested",
+      "reason": "Abstract reports summary claims and sample size without standalone test statistics beyond N = 5,311 and 10 items. Underlying numeric claims are audited in body, table, and figure entries."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 age category unweighted counts (1,189 + 853 + 269) sum to N = 5,311.",
+      "location": "Table 1, rows 3-5 vs row 1",
+      "status": "discrepancy",
+      "check_id": "chk_t1_age_sum_mismatch"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Hispanic/Latino unweighted counts (1,104 + 4,149) sum to N = 5,311.",
+      "location": "Table 1, rows 27-28 vs row 1",
+      "status": "discrepancy",
+      "check_id": "chk_t1_hispanic_sum_mismatch"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 birth sex unweighted counts (3,282 + 1,908 + 17 + 104) sum to N = 5,311.",
+      "location": "Table 1, rows 8-11 vs row 1",
+      "status": "pass",
+      "check_id": "chk_t1_sex_sum"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 community type unweighted counts (2,260 + 2,311 + 740) sum to N = 5,311.",
+      "location": "Table 1, rows 36-38 vs row 1",
+      "status": "pass",
+      "check_id": "chk_t1_community_sum"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 gender identity, race, and household income sums and Table 2 item endorsements, percentages, and 2PL IRT parameters.",
+      "location": "Table 1 (rows 13-34) and Table 2",
+      "status": "explained",
+      "reason": "Gender identity (3,174+1,870+166+101=5,311), race (5,311), and household income (5,311) all sum exactly to 5,311. Every Table 2 %Yes matches n(Yes)/5,311 within 0.04 percentage points and every 2PL IRT marginal P(Y=1) matches within 0.25 percentage points in repro.py."
+    },
+    {
+      "role": "secondary",
+      "claim": "CFA cross-validation Delta RMSEA reported as 0.001 in Results Sec17 and Sec19 vs +0.004 in Figure 3 caption and table.",
+      "location": "Results Sec17, Sec19, and Fig. 3 caption",
+      "status": "discrepancy",
+      "check_id": "chk_drmsea_text_vs_fig3_caption"
+    },
+    {
+      "role": "secondary",
+      "claim": "30/70 CFA train/test split sizes (1,593 + 3,718) sum to N = 5,311.",
+      "location": "Results Sec17 and Table 1 row 1",
+      "status": "pass",
+      "check_id": "chk_train_test_split_sum"
+    },
+    {
+      "role": "secondary",
+      "claim": "One-way ANOVA across age groups reports F(2, 5308) = 129.2, p < 0.001.",
+      "location": "Results Sec21",
+      "status": "pass",
+      "check_id": "chk_nhst_sec21_f"
+    },
+    {
+      "role": "secondary",
+      "claim": "Age correlation with Gun-X total score reports r = 0.177, p < 0.001.",
+      "location": "Results Sec21",
+      "status": "explained",
+      "reason": "Verified independently in repro.py at df = 5,309 (t = 13.10, exact p = 1.24e-38) and omitted from proof.json checks because df = 5,309 is not printed directly as a source cell token."
+    },
+    {
+      "role": "figure",
+      "claim": "Fig. 3 Bland-Altman caption claim (all items inside +/-0.05, self-harm largest) and Fig. 4 color legend mapping.",
+      "location": "Fig. 1-4 PNG images vs captions",
+      "status": "explained",
+      "reason": "Pixel measurement of Fig. 3 (11121_2026_1916_Fig3_HTML.png) shows 3 of 10 green dots outside +/-0.05 (Self-Harm +0.0527, School/Work -0.0551, Heard Shots -0.0575). Fig. 4 plots green as Discriminant (12 items) and blue as Convergent (19 items), swapped relative to its caption. Documented in report.md without a plot-digitizer kernel check because raw loadings are not tabulated."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary files and public dataset availability.",
+      "location": "PMC record and Data Availability statement",
+      "status": "unavailable",
+      "reason": "No supplementary files are attached in PMC (supplement_files_found = 0). Individual participant data are scheduled for controlled access on December 31, 2026 and future posting at https://osf.io/ 12 months after project completion."
+    },
+    {
+      "role": "citation",
+      "claim": "Retraction and correction status of the target article and 35 cited reference DOIs.",
+      "location": "OpenAlex, PubMed, and reference list",
+      "status": "inconclusive",
+      "reason": "OpenAlex (W7159622752) reports is_retracted = false and PubMed (PMID 42062672) lists no CommentsCorrections notices, but batch reference retraction screening returned HTTP 429 from both Crossref and OpenAlex."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk_t1_age_sum_mismatch",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Table 1 age category unweighted counts (1,189 + 853 + 269 = 2,311) fall 3,000 short of the stated total N = 5,311.",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "unit": "people",
+          "partition": true,
+          "parts": [1189, 853, 269],
+          "reported_total": 5311
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13198505",
+        "source_kind": "jats_xml",
+        "locator_type": "xpath",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p/table-wrap/table/tbody/tr[1]/td[2]",
+        "verbatim_quote": "N = 5311"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13198505",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p/table-wrap/table/tbody/tr[3]/td[2]",
+          "verbatim_quote": "1189 (30.2)"
+        },
+        {
+          "source_id": "pmc_pmc13198505",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p/table-wrap/table/tbody/tr[4]/td[2]",
+          "verbatim_quote": "853 (28.2)"
+        },
+        {
+          "source_id": "pmc_pmc13198505",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p/table-wrap/table/tbody/tr[5]/td[2]",
+          "verbatim_quote": "269 (41.6)"
+        }
+      ],
+      "input_bindings": {
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Table 1 All participants total",
+          "literal": "5311"
+        },
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "Table 1 Age 10-17 count",
+          "literal": "1189"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "Table 1 Age 18-24 count",
+          "literal": "853"
+        },
+        "inputs.parts.2": {
+          "locator": 3,
+          "cell": "Table 1 Age 25-34 count",
+          "literal": "269"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "All three age category cells and the header total come from the same Table 1 column of unweighted counts (footnote: Weighted percentages, unweighted N).",
+        "alternative_explanation_checked": "Missing-data omission is ruled out because weighted percentages sum to 100.0% (30.2 + 28.2 + 41.6) with no Missing row, and n3 = 269 cannot produce the printed mean age of 25.07 (bin maximum 21.56) or ANOVA F(2, 5308) = 129.2. Substituting n3 = 3,269 restores N = 5,311, yields age bounds [20.52, 28.59], F(2, 5308) = 130.09 (eta2 = 0.0467), and grand mean 2.3838 (matching Table 2 sum(Yes)/5,311 = 2.3813)."
+      }
+    },
+    {
+      "id": "chk_t1_hispanic_sum_mismatch",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Table 1 Hispanic/Latino unweighted counts (1,104 + 4,149 = 5,253) fall 58 short of N = 5,311 without a Missing row.",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "unit": "people",
+          "partition": true,
+          "parts": [1104, 4149],
+          "reported_total": 5311
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13198505",
+        "source_kind": "jats_xml",
+        "locator_type": "xpath",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p/table-wrap/table/tbody/tr[1]/td[2]",
+        "verbatim_quote": "N = 5311"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13198505",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p/table-wrap/table/tbody/tr[27]/td[2]",
+          "verbatim_quote": "1104 (22.4)"
+        },
+        {
+          "source_id": "pmc_pmc13198505",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p/table-wrap/table/tbody/tr[28]/td[2]",
+          "verbatim_quote": "4149 (77.6)"
+        }
+      ],
+      "input_bindings": {
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Table 1 All participants total",
+          "literal": "5311"
+        },
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "Table 1 Hispanic or Latino count",
+          "literal": "1104"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "Table 1 Not Hispanic or Latino count",
+          "literal": "4149"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both Hispanic/Latino rows and the N = 5,311 header sit in the same Table 1 unweighted-count column.",
+        "alternative_explanation_checked": "58 omitted item non-responses are a plausible cause, but Table 1 prints explicit Missing or Prefer not to answer rows for Birth sex (104), Gender identity (101), Race (140), and Household income (40), whereas Hispanic/Latino drops 58 respondents without a Missing row or footnote while scaling percentages to 100.0%."
+      }
+    },
+    {
+      "id": "chk_drmsea_text_vs_fig3_caption",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Results Sec17 and Sec19 print Delta RMSEA = 0.001, contradicting Figure 3 caption and table (+0.004) and exact RMSEA difference (+0.00344).",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Delta RMSEA",
+            "arm": "test minus train",
+            "time": "cross-validation",
+            "population": "N=5311",
+            "adjustment": "WLSMV",
+            "scale": "RMSEA",
+            "unit": "index",
+            "location": "Results Sec17/Sec19",
+            "value": 0.001,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "Delta RMSEA",
+            "arm": "test minus train",
+            "time": "cross-validation",
+            "population": "N=5311",
+            "adjustment": "WLSMV",
+            "scale": "RMSEA",
+            "unit": "index",
+            "location": "Figure 3 caption",
+            "value": 0.004,
+            "decimals": 3
+          }
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13198505",
+        "source_kind": "jats_xml",
+        "locator_type": "xpath",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[5]/p[1]",
+        "verbatim_quote": "ΔRMSEA = 0.001"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13198505",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[3]/sec[5]/p[1]/fig/caption/p",
+          "verbatim_quote": "ΔRMSEA = + 0.004"
+        },
+        {
+          "source_id": "pmc_pmc13198505",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[3]/sec[5]/sec[2]/p",
+          "verbatim_quote": "ΔRMSEA = 0.001"
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results Sec17 Delta RMSEA",
+          "literal": "0.001"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Figure 3 caption Delta RMSEA",
+          "literal": "0.004"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both statements summarize the same 30/70 WLSMV single-factor CFA split (training n = 1,593, test n = 3,718, df = 35).",
+        "alternative_explanation_checked": "Recomputing RMSEA directly from reported chi2, df = 35, and N gives 0.06121 (train) and 0.06465 (test), a difference of +0.00344 (+0.004 from rounded 0.065 minus 0.061). Neither rounding nor alternative scaling yields 0.001."
+      }
+    },
+    {
+      "id": "chk_t1_sex_sum",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 1 birth sex unweighted counts (3,282 + 1,908 + 17 + 104) sum exactly to N = 5,311.",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "unit": "people",
+          "partition": true,
+          "parts": [3282, 1908, 17, 104],
+          "reported_total": 5311
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13198505",
+        "source_kind": "jats_xml",
+        "locator_type": "xpath",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p/table-wrap/table/tbody/tr[1]/td[2]",
+        "verbatim_quote": "N = 5311"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13198505",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p/table-wrap/table/tbody/tr[8]/td[2]",
+          "verbatim_quote": "3282 (49.6)"
+        },
+        {
+          "source_id": "pmc_pmc13198505",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p/table-wrap/table/tbody/tr[9]/td[2]",
+          "verbatim_quote": "1908 (47.9)"
+        },
+        {
+          "source_id": "pmc_pmc13198505",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p/table-wrap/table/tbody/tr[10]/td[2]",
+          "verbatim_quote": "17 (0.3)"
+        },
+        {
+          "source_id": "pmc_pmc13198505",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p/table-wrap/table/tbody/tr[11]/td[2]",
+          "verbatim_quote": "104 (2.3)"
+        }
+      ],
+      "input_bindings": {
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Table 1 All participants total",
+          "literal": "5311"
+        },
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "Table 1 Female count",
+          "literal": "3282"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "Table 1 Male count",
+          "literal": "1908"
+        },
+        "inputs.parts.2": {
+          "locator": 3,
+          "cell": "Table 1 Intersex count",
+          "literal": "17"
+        },
+        "inputs.parts.3": {
+          "locator": 4,
+          "cell": "Table 1 Birth sex missing count",
+          "literal": "104"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Table 1 reports unweighted counts across mutually exclusive birth sex categories including Missing."
+      }
+    },
+    {
+      "id": "chk_t1_community_sum",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 1 community type unweighted counts (2,260 + 2,311 + 740) sum exactly to N = 5,311.",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "unit": "people",
+          "partition": true,
+          "parts": [2260, 2311, 740],
+          "reported_total": 5311
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13198505",
+        "source_kind": "jats_xml",
+        "locator_type": "xpath",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p/table-wrap/table/tbody/tr[1]/td[2]",
+        "verbatim_quote": "N = 5311"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13198505",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p/table-wrap/table/tbody/tr[36]/td[2]",
+          "verbatim_quote": "2260 (36.9)"
+        },
+        {
+          "source_id": "pmc_pmc13198505",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p/table-wrap/table/tbody/tr[37]/td[2]",
+          "verbatim_quote": "2311 (48.8)"
+        },
+        {
+          "source_id": "pmc_pmc13198505",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p/table-wrap/table/tbody/tr[38]/td[2]",
+          "verbatim_quote": "740 (14.3)"
+        }
+      ],
+      "input_bindings": {
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Table 1 All participants total",
+          "literal": "5311"
+        },
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "Table 1 Urban count",
+          "literal": "2260"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "Table 1 Suburban count",
+          "literal": "2311"
+        },
+        "inputs.parts.2": {
+          "locator": 3,
+          "cell": "Table 1 Rural count",
+          "literal": "740"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Table 1 reports unweighted counts across mutually exclusive community types (Urban, Suburban, Rural)."
+      }
+    },
+    {
+      "id": "chk_train_test_split_sum",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "CFA 30/70 train and test sets (1,593 + 3,718) sum exactly to N = 5,311.",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "unit": "people",
+          "partition": true,
+          "parts": [1593, 3718],
+          "reported_total": 5311
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13198505",
+        "source_kind": "jats_xml",
+        "locator_type": "xpath",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p/table-wrap/table/tbody/tr[1]/td[2]",
+        "verbatim_quote": "N = 5311"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13198505",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": "/pmc-articleset/article/body/sec[3]/sec[5]/p[1]",
+          "verbatim_quote": "training set ( n = 1593) and then validated on a completely independent test set ( n = 3,718)"
+        }
+      ],
+      "input_bindings": {
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Table 1 All participants total",
+          "literal": "5311"
+        },
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "Results Sec17 training set n",
+          "literal": "1593"
+        },
+        "inputs.parts.1": {
+          "locator": 1,
+          "cell": "Results Sec17 test set n",
+          "literal": "3,718"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Results Sec17 splits the N = 5,311 sample into a 30% training set (1,593) and a 70% test set (3,718)."
+      }
+    },
+    {
+      "id": "chk_nhst_sec21_f",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Reported age-group ANOVA F(2, 5308) = 129.2, p < 0.001 is consistent with exact F distribution p-value.",
+      "params": {
+        "test_type": "f",
+        "stat": 129.2,
+        "df1": 2,
+        "df2": 5308,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "stat_decimals": 1
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13198505",
+        "source_kind": "jats_xml",
+        "locator_type": "xpath",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[7]/p[1]",
+        "verbatim_quote": "F (2, 5308) = 129.2, p < 0.001"
+      },
+      "additional_locators": [],
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Results Sec21 F statistic",
+          "literal": "129.2"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Results Sec21 F df1",
+          "literal": "2"
+        },
+        "df2": {
+          "locator": 0,
+          "cell": "Results Sec21 F df2",
+          "literal": "5308"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Results Sec21 F p threshold",
+          "literal": "0.001"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Results Sec21 compares the three developmental age groups with one-way ANOVA F(2, 5308) = 129.2, p < 0.001."
+      }
+    }
+  ]
+}
