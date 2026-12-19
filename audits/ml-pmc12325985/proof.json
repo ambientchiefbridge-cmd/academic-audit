@@ -1,0 +1,277 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc12325985",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This study built a labelled set of gain-of-function and loss-of-function gene variants and trained a model to predict which kind a variant is. The audit checked the two tables against the totals the paper states: the gain-of-function source counts (765, 669, 199, 56, 45, 309) add to 2043, the loss-of-function source counts (4571, 1232, 1506, 57, 7, 516) add to 7889, and the training pathogenic and benign counts (64,480, 51,494, 32,350) add to 148,324. All three sums reproduce exactly. Per-source gene counts overlap between sources and were not summed to a total, and the model performance values in the figures were not recomputed.",
+  "work_meta": {
+    "title": "PreMode predicts mode-of-action of missense variants by deep graph representation learning of protein sequence and structural context.",
+    "doi": "10.1038/s41467-025-62318-4",
+    "pmcid": "PMC12325985",
+    "openalex_id": "",
+    "pub_year": 2025,
+    "journal_name": "Nature communications",
+    "journal_issn": "2041-1723",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Guojie Zhong",
+        "orcid": "0000-0001-5664-9069",
+        "position": "first"
+      },
+      {
+        "name": "Yige Zhao",
+        "orcid": "0000-0003-4876-1573",
+        "position": "middle"
+      },
+      {
+        "name": "Demi Zhuang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Wendy K Chung",
+        "orcid": "0000-0003-3438-5685",
+        "position": "middle"
+      },
+      {
+        "name": "Yufeng Shen",
+        "orcid": "0000-0002-1299-5979",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Columbia University Irving Medical Center",
+        "ror": null
+      },
+      {
+        "name": "Columbia University",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NICHD NIH HHS",
+      "Simons Foundation",
+      "U.S. Department of Health & Human Services | NIH | National Institute of General Medical Sciences",
+      "NIGMS NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "claim": "PreMode predicts gain-of-function and loss-of-function variants with an AUC of around 0.80 in most proteins",
+      "location": "Discussion, first paragraph; Results, G/LoF prediction",
+      "role": "primary",
+      "status": "untested",
+      "reason": "AUC values are shown in figures from five random splits with standard errors; they cannot be recomputed from printed counts in the cached text."
+    },
+    {
+      "claim": "PreMode reaches state-of-the-art performance in multiple types of mode-of-action predictions by efficient transfer-learning",
+      "location": "Abstract",
+      "role": "abstract",
+      "status": "untested",
+      "reason": "Comparative performance claim that rests on figure-level metrics and baseline comparisons, which are not recomputable from printed counts in the cached text."
+    },
+    {
+      "claim": "Table 1 GoF variant source counts sum to 2043",
+      "location": "Table 1, GoF rows, variant number column",
+      "role": "table",
+      "status": "pass",
+      "check_id": "chk-1"
+    },
+    {
+      "claim": "Table 1 LoF variant source counts sum to 7889",
+      "location": "Table 1, LoF rows, variant number column",
+      "role": "table",
+      "status": "pass",
+      "check_id": "chk-2"
+    },
+    {
+      "claim": "Training set totals 148,324 missense variants: 64,480 pathogenic, 51,494 benign PrimateAI, 32,350 benign ClinVar",
+      "location": "Methods, Pathogenicity Prediction Task; Table 2 training rows",
+      "role": "table",
+      "status": "pass",
+      "check_id": "chk-3"
+    },
+    {
+      "claim": "Testing set has 533 pathogenic and 533 benign variants",
+      "location": "Table 2, Testing rows; Results, pretraining section",
+      "role": "table",
+      "status": "explained",
+      "reason": "Printed counts are equal, as the text states; no total is printed, so there is no sum to reconcile."
+    },
+    {
+      "claim": "Per-gene counts in Table 1 for GoF and LoF",
+      "location": "Table 1, Gene Number per-source columns",
+      "role": "table",
+      "status": "inconclusive",
+      "reason": "Per-source gene counts overlap between sources and sum above the printed unique-gene totals (272 against 247 for GoF; 1247 against 1189 for LoF); a gene can appear in more than one source, so the columns are not partitions and were not counted."
+    },
+    {
+      "claim": "Table 2 gene counts for pathogenic and benign training variants (3703 and 13,748)",
+      "location": "Table 2, Gene Number column",
+      "role": "table",
+      "status": "untested",
+      "reason": "Gene counts overlap across datasets and no total is printed; not summed."
+    },
+    {
+      "claim": "Discussion refers to 17 selected genes; GoF/LoF evaluation uses nine genes",
+      "location": "Discussion, first paragraph; Results, G/LoF prediction",
+      "role": "text",
+      "status": "inconclusive",
+      "reason": "Text-level count difference. The cited passages do not state how the 17 genes relate to the nine evaluated genes, so no recomputation applies and nothing was counted."
+    },
+    {
+      "claim": "Figure 5 legend: 13704 benign variants from the same set of genes",
+      "location": "Figure 5 legend",
+      "role": "supplement",
+      "status": "untested",
+      "reason": "The comparison gene set is not restated in the text; not recomputable from the cached text."
+    },
+    {
+      "claim": "Supplementary Data: per-gene amounts of training and testing data",
+      "location": "Results, per-gene split; Supplementary Data",
+      "role": "supplement",
+      "status": "unavailable",
+      "reason": "Supplementary files were not present in the cached bundle; not audited."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12325985",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "GoF Bayrak et al. 45 765 a 2043 209 247 Clinical Knowledge Base 53 669 22 cBioportal cancer hotspots 50 199 27 Flanagan et al. 48 56 3 Kagawa et al. 49 45 1 Heyne et al. 37 309 10 LoF",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "2043",
+          "765",
+          "669",
+          "199",
+          "56",
+          "45",
+          "309"
+        ]
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 2043,
+        "supplement_subgroup_ns": [
+          765,
+          669,
+          199,
+          56,
+          45,
+          309
+        ],
+        "subgroup_labels": [
+          "Bayrak et al.",
+          "Clinical Knowledge Base",
+          "cBioportal cancer hotspots",
+          "Flanagan et al.",
+          "Kagawa et al.",
+          "Heyne et al."
+        ],
+        "declared_missing_or_excluded": 0,
+        "partition_confirmed": true
+      },
+      "falsification_checks": {
+        "methods_quote": "We removed the duplicated variants in Bayrak et al. that overlapped with other datasets."
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12325985",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "LoF Bayrak et al. 45 4571 a 7889 948 1189 Clinical Knowledge Base 53 1232 40 cBioportal cancer hotspots 50 1,506 248 Flanagan et al. 48 57 3 Kagawa et al. 49 7 1 Heyne et al. 37 516 7",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "7889",
+          "4571",
+          "1232",
+          "1,506",
+          "57",
+          "7",
+          "516"
+        ]
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 7889,
+        "supplement_subgroup_ns": [
+          4571,
+          1232,
+          1506,
+          57,
+          7,
+          516
+        ],
+        "subgroup_labels": [
+          "Bayrak et al.",
+          "Clinical Knowledge Base",
+          "cBioportal cancer hotspots",
+          "Flanagan et al.",
+          "Kagawa et al.",
+          "Heyne et al."
+        ],
+        "declared_missing_or_excluded": 0,
+        "partition_confirmed": true
+      },
+      "falsification_checks": {
+        "methods_quote": "We removed the duplicated variants in Bayrak et al. that overlapped with other datasets."
+      }
+    },
+    {
+      "id": "chk-3",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12325985",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "We collected a total of 148,324 missense variants for training, including 51,494 benign variants from PrimateAI 18 and 32,350 non-overlapping benign variants from ClinVar 59 with at least one-star non-conflict submits that labeled as “benign” or “likely-benign”; 64,480 “pathogenic”",
+        "xpath": ".//sec[@id='Sec11']",
+        "anchored_numbers": [
+          "148,324",
+          "51,494",
+          "32,350",
+          "64,480"
+        ]
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 148324,
+        "supplement_subgroup_ns": [
+          64480,
+          51494,
+          32350
+        ],
+        "subgroup_labels": [
+          "pathogenic (ClinVar and HGMD)",
+          "benign (PrimateAI)",
+          "benign (ClinVar, non-overlapping)"
+        ],
+        "declared_missing_or_excluded": 0,
+        "partition_confirmed": true
+      },
+      "falsification_checks": {
+        "methods_quote": "We collected a total of 148,324 missense variants for training, including 51,494 benign variants from PrimateAI 18 and 32,350 non-overlapping benign variants from ClinVar 59"
+      }
+    }
+  ]
+}
