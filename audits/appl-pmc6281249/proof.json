@@ -1,0 +1,304 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc6281249",
+  "track": "applied-econ",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "severity_tier": "tier2_table_arithmetic",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "S1 Appendix marks 17 countries excluded (61 left, max 854 obs < 887), Fig 2 prose miscounts 13 countries as 12, and Table 3 duplicates two Spec (2) rows. Core affordability elasticity (-0.191) is unaffected.",
+  "plain_summary": "A PLoS ONE study of cigarette affordability across 78 countries has three internal errors, though its main finding holds. Appendix S1 marks 17 countries as excluded from regression, leaving 61 countries and at most 854 country-year rows, below the 887 rows analyzed (text claims 64 countries and 14 excluded). The text also counts 13 countries where cigarettes became more affordable as 12 (7 lower middle-income listed as 6), and Table 3 repeats identical values for age share and female share in Specification 2. Appendix S1's 72-country real-price count and Table 4's row sum (565 + 322 = 887) match.",
+  "work_meta": {
+    "title": "The association between cigarette affordability and consumption: An update.",
+    "doi": "10.1371/journal.pone.0200665",
+    "pmcid": "PMC6281249",
+    "openalex_id": "",
+    "pub_year": 2018,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Economics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Yanyun He",
+        "orcid": "0000-0001-6279-6102",
+        "position": "first"
+      },
+      {
+        "name": "Ce Shang",
+        "orcid": "0000-0002-8838-4250",
+        "position": "middle"
+      },
+      {
+        "name": "Frank J. Chaloupka",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Illinois at Chicago",
+        "ror": null
+      },
+      {
+        "name": "Institute for Health Research and Policy",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [
+      {
+        "name": "Muhammad Jami Husain",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": "2018-06-22",
+      "accepted_date": "2018-11-01",
+      "published_date": "2018-12-05",
+      "turnaround_days": 132
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Table 4 Specification (1) stratified observation counts sum to overall panel size (LMICs 565 + HICs 322 = 887)",
+      "location": "Table 4 (id=pone.0200665.t004)",
+      "status": "pass",
+      "check_id": "chk_ctrl_table4_n_sum"
+    },
+    {
+      "role": "primary",
+      "claim": "Main regression sample size: 64 of 78 countries included (14 excluded) in Specification (1) 2001-2014 (N = 887)",
+      "location": "Regression results (id=sec015) and S1 Appendix",
+      "status": "discrepancy",
+      "check_id": "chk_s1_country_count_mismatch"
+    },
+    {
+      "role": "abstract",
+      "claim": "78 countries analyzed across 16 low-income, 19 lower middle-income, 13 upper middle-income, and 30 high-income economies",
+      "location": "Abstract and Methods (id=sec006)",
+      "status": "pass",
+      "check_id": "chk_ctrl_s1_economy_sum"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 Specification (2) duplicates identical (coef, SE, stars) tuples (.113*** (.015), .112*** (.016)) across Population aged 15-64 and Population female rows",
+      "location": "Table 3 (id=pone.0200665.t003) vs. S2 Appendix and bioRxiv 10.1101/361287",
+      "status": "untested",
+      "reason": "Documented qualitatively and compared against S2 Appendix (.107/.106 vs. .102/.100) and bioRxiv 361287 T3.medium.gif in report.md; no exact p-values or raw data are published, so no regression_consistency or synthetic_data_forensics kernel check applies without misusing a (mean, SD) check."
+    },
+    {
+      "role": "result",
+      "claim": "Fig. 2 prose states cigarettes became more affordable in 12 countries (4 low-income, 6 lower middle-income, 2 high-income) while naming 7 lower middle-income countries (13 total, matching 13 negative bars in Fig. 2)",
+      "location": "Results (id=sec013) and Fig. 2 (pone.0200665.g002.jpg)",
+      "status": "untested",
+      "reason": "Verified visually against pone.0200665.g002.jpg (4 + 7 + 2 = 13 negative bars) and documented in report.md; claim_consistency flow mode requires single printed numeric tokens for each operand, and '7' is expressed as a 7-item name list rather than a numeral."
+    },
+    {
+      "role": "supplement",
+      "claim": "S1 Appendix (pone.0200665.s001.docx) lists 78 countries with 17 '*' exclusions (61 remaining, max 854 country-years < 887) vs. 64 claimed in main text",
+      "location": "S1 Appendix (pone.0200665.s001.docx)",
+      "status": "discrepancy",
+      "check_id": "chk_s1_country_count_mismatch"
+    },
+    {
+      "role": "supplement",
+      "claim": "S1 Appendix (pone.0200665.s001.docx) marks 6 countries with dagger ('missing CPI'), leaving 72 countries for Fig. 4 real-price analysis",
+      "location": "S1 Appendix and Results (id=sec013)",
+      "status": "pass",
+      "check_id": "chk_s1_fig4_cpi_clean"
+    },
+    {
+      "role": "supplement",
+      "claim": "S2 Appendix (pone.0200665.s002.docx) ALL consumption Specification (2) shows distinct Population aged 15-64 (.107) and Population female (.102) coefficients",
+      "location": "S2 Appendix (pone.0200665.s002.docx)",
+      "status": "pass",
+      "check_id": "chk_s2_spec2_rows_distinct"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk_s1_country_count_mismatch",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "UNDECLARED_SUBSET_DEPENDENCE",
+      "source_locator": {
+        "source_id": "pmc_pmc6281249",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec015']",
+        "verbatim_quote": "summary statistics of the variables used in specification (1) and (2). For the 2001-2014 sample, 64 out of 78 countries were included in the regression because 14 countries had missing values on other"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6281249",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='sec006']",
+          "verbatim_quote": "low-income, lower middle-income, upper middle-income, and high-income economies consisted of 16, 19, 13, and 30 countries, respectively. The detailed country list of each category was shown in S1 Appendix"
+        }
+      ],
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "blob_supp_s001_docx.docx",
+            "sha256": "84b76ad8d68316e2ee94b004cc54a7386d412f50d67537c42fad1b35dfb8d652"
+          },
+          {
+            "filename": "blob_supp_s002_docx.docx",
+            "sha256": "a292aa05c4ec184232611d8f43f7c680a386e222d87af755d298c48cc8996463"
+          }
+        ],
+        "expected_mode": "mechanism_finding",
+        "mechanism_type": "undeclared_subset",
+        "target_metric_key": "included_countries",
+        "published_target": 64,
+        "tolerance": 0.1,
+        "divergence_threshold": 1.0
+      },
+      "falsification_checks": {
+        "dataset_sha256_verified": true,
+        "exclusions_searched": "Parsed S1 Appendix (pone.0200665.s001.docx) row by row. Total listed countries = 16 + 19 + 13 + 30 = 78. Asterisk ('* denotes countries that were excluded from regression analysis due to the missing of consumption data.') appears on 17 countries: 7 low-income (Bangladesh, Cambodia, Cote d'Ivoire, Nepal, Nigeria, Papua New Guinea, Senegal), 2 lower middle-income (Paraguay, Sri Lanka), 2 upper middle-income (Oman, Panama), and 6 high-income (Australia, Bahrain, Iceland, Kuwait, Luxembourg, New Zealand). Remaining = 61 countries (37 LMICs, 24 HICs). Over 14 years (2001-2014), 61 countries yield at most 854 country-year rows (< N = 887 in Tables 2-4), and 37 LMICs yield at most 518 rows (< N = 565 in Table 4). Libya appears in Fig. 2 (79 countries) but is absent from S1 Appendix. No disclosure reconciles 17 starred exclusions with the 14 stated in main text.",
+        "methods_quote": "For the 2001-2014 sample, 64 out of 78 countries were included in the regression because 14 countries had missing values on other covariates."
+      }
+    },
+    {
+      "id": "chk_s1_fig4_cpi_clean",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6281249",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec013']",
+        "verbatim_quote": "included in the analysis. This results in 78 countries in the analysis of nominal price and 72 countries in the analysis of real price (See S1 Appendix ). Six countries were excluded from the real"
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "blob_supp_s001_docx.docx",
+            "sha256": "84b76ad8d68316e2ee94b004cc54a7386d412f50d67537c42fad1b35dfb8d652"
+          },
+          {
+            "filename": "blob_supp_s002_docx.docx",
+            "sha256": "a292aa05c4ec184232611d8f43f7c680a386e222d87af755d298c48cc8996463"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "fig4_real_price_countries",
+        "published_target": 72,
+        "tolerance": 0.1
+      },
+      "falsification_checks": {
+        "methods_quote": "This results in 78 countries in the analysis of nominal price and 72 countries in the analysis of real price (See S1 Appendix )."
+      }
+    },
+    {
+      "id": "chk_s2_spec2_rows_distinct",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6281249",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec015']",
+        "verbatim_quote": "cigarette affordability on per capita all consumption, which included illicit trade, were shown in S2 Appendix . A smaller affordability elasticity of demand was observed when illicit sales of cigarettes"
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "blob_supp_s001_docx.docx",
+            "sha256": "84b76ad8d68316e2ee94b004cc54a7386d412f50d67537c42fad1b35dfb8d652"
+          },
+          {
+            "filename": "blob_supp_s002_docx.docx",
+            "sha256": "a292aa05c4ec184232611d8f43f7c680a386e222d87af755d298c48cc8996463"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "s2_age_minus_female_spec2_n",
+        "published_target": 0.005,
+        "tolerance": 0.0005
+      },
+      "falsification_checks": {
+        "methods_quote": "The regression results that examined the effect of cigarette affordability on per capita all consumption, which included illicit trade, were shown in S2 Appendix ."
+      }
+    },
+    {
+      "id": "chk_ctrl_table4_n_sum",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6281249",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pone.0200665.t004']",
+        "verbatim_quote": "total labor force .040 * (.015) .035 † (.018) .045 ** (.014) Year fixed effects Y Y Y N 887 565 322 Note: Standard errors are clustered at country level. Significance level: * p<0.05, ** p<0.01,"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6281249",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='pone.0200665.t003']",
+          "verbatim_quote": ".028 * (.011) Composite MPOWER Score -.017 (.015) -.013 (.018) Year fixed effects N Y N Y N 887 887 519 519 Note: Standard errors are clustered at country level. Significance level: * p<0.05,"
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [565, 322],
+          "unit": "observations",
+          "partition": true,
+          "reported_total": 887
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {"locator": 0, "cell": "Table 4 LMICs N", "literal": "565"},
+        "inputs.parts.1": {"locator": 0, "cell": "Table 4 HICs N", "literal": "322"},
+        "inputs.reported_total": {"locator": 0, "cell": "Table 4 Overall N", "literal": "887"}
+      },
+      "falsification_checks": {
+        "methods_quote": "To see whether the affordability elasticity of demand will differ across country categories, we grouped all countries into two groups, -HICs and LMICs, and stratified the analysis of specification (1)."
+      }
+    },
+    {
+      "id": "chk_ctrl_s1_economy_sum",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6281249",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='sec006']",
+        "verbatim_quote": "low-income, lower middle-income, upper middle-income, and high-income economies consisted of 16, 19, 13, and 30 countries, respectively. The detailed country list of each category was shown in S1 Appendix"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6281249",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='sec015']",
+          "verbatim_quote": "summary statistics of the variables used in specification (1) and (2). For the 2001-2014 sample, 64 out of 78 countries were included in the regression because 14 countries had missing values on other"
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [16, 19, 13, 30],
+          "unit": "clusters",
+          "partition": true,
+          "reported_total": 78
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {"locator": 0, "cell": "Low-income economies count", "literal": "16"},
+        "inputs.parts.1": {"locator": 0, "cell": "Lower middle-income economies count", "literal": "19"},
+        "inputs.parts.2": {"locator": 0, "cell": "Upper middle-income economies count", "literal": "13"},
+        "inputs.parts.3": {"locator": 0, "cell": "High-income economies count", "literal": "30"},
+        "inputs.reported_total": {"locator": 1, "cell": "Total countries in 2001-2014 sample", "literal": "78"}
+      },
+      "falsification_checks": {
+        "methods_quote": "Specifically, low-income, lower middle-income, upper middle-income, and high-income economies consisted of 16, 19, 13, and 30 countries, respectively."
+      }
+    }
+  ]
+}
