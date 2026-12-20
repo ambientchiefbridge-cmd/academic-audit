@@ -1,0 +1,634 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "psyc-pmc8939766",
+  "track": "psych-behavior",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "report_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "contributor_model": "antigravity-hourly",
+  "plain_summary": "Re-executing the deposited CC BY 4.0 Data file S1 (n = 48 health care workers, 960 NT50 measurements) against Evans et al. (2022) identifies two subset/complement discrepancies reproduced by deterministic sandbox checks: (1) Results reports 25.0% (12 of 48) below the limit of detection (NT50 < 100) for Omicron after the second dose, whereas Data file S1 and Fig. 1G show 75.0% (36 of 48) below 100 and 25.0% (12 of 48) at or above 100; (2) Fig. 3A's caption describes combining all time points, but its printed means (1094 vs 496) omit Pre and use only the three post-vaccination time points (all four time points give 827.89 vs 379.28). Separately, Fig. 1E prints Beta post-second mean 916 instead of 996.10, propagating into two Results fold-change values (3.2 vs 2.90 and 3.5 vs 3.77), and Results prints R2 = 0.0452 instead of Fig. 1I's 0.452.",
+  "work_meta": {
+    "title": "Neutralizing antibody responses elicited by SARS-CoV-2 mRNA vaccination wane over time and are boosted by breakthrough infection.",
+    "doi": "10.1126/scitranslmed.abn8057",
+    "pmcid": "PMC8939766",
+    "pmid": "35166573",
+    "openalex_id": "https://openalex.org/W4213257347",
+    "pub_year": 2022,
+    "published_date": "2022-02-15",
+    "journal_name": "Science Translational Medicine",
+    "license": "CC-BY-4.0",
+    "oa_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8939766/",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "John P. Evans",
+        "orcid": "0000-0001-8644-5825",
+        "position": "first"
+      },
+      {
+        "name": "Cong Zeng",
+        "orcid": "0000-0003-4423-3634",
+        "position": "middle"
+      },
+      {
+        "name": "Claire Carlin",
+        "orcid": "0000-0002-8344-0575",
+        "position": "middle"
+      },
+      {
+        "name": "Gerard Lozanski",
+        "orcid": "0000-0002-5095-0456",
+        "position": "middle"
+      },
+      {
+        "name": "Linda J. Saif",
+        "orcid": "0000-0002-3224-9009",
+        "position": "middle"
+      },
+      {
+        "name": "Eugene M. Oltz",
+        "orcid": "0000-0002-2513-7156",
+        "position": "middle"
+      },
+      {
+        "name": "Richard J. Gumina",
+        "orcid": "0000-0001-8298-1129",
+        "position": "middle"
+      },
+      {
+        "name": "Shan-Lu Liu",
+        "orcid": "0000-0003-1620-3817",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "The Ohio State University",
+        "ror": "https://ror.org/00rs6vg23"
+      }
+    ],
+    "funders": [
+      "NIAID NIH HHS",
+      "NCI NIH HHS",
+      "NHLBI NIH HHS",
+      "NICHD NIH HHS",
+      "Ohio State University"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": "2021-12-21",
+      "accepted_date": "2022-02-03",
+      "published_date": "2022-02-15",
+      "turnaround_days": 44
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_omicron_post2nd_lod_inversion",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "UNDECLARED_SUBSET_DEPENDENCE",
+      "description": "Re-execution of Data file S1 (NT50 B.1.1.529 - Post 2nd, n=48) comparing the literal below-LOD fraction (NT50 < 100) against the complement subset (NT50 >= 100) reproducing the published 25.0% figure.",
+      "source_locator": {
+        "source_id": "pmc_pmc8939766",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p[3]",
+        "verbatim_quote": "Once again, 25.0% (12 of 48) of samples remained below the detection limit for Omicron for the post-second dose, and the overall increase in NT 50 was not significant compared to the first dose (p > 0.05, Fig. 1G ).",
+        "anchored_numbers": [
+          "25.0%",
+          "12",
+          "48"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "sources/data_file_s1_nt50.csv",
+            "sha256": "8bc54452850c2e548157362b9e1f64f311ba36fb600d85e6179d80b3b315a526"
+          }
+        ],
+        "target_metric_key": "omicron_p2_below_lod_pct",
+        "published_target": 25.0,
+        "tolerance": 0.1,
+        "divergence_threshold": 10.0,
+        "mechanism_type": "undeclared_subset_complement_inversion"
+      },
+      "falsification_checks": {
+        "dataset_sha256_verified": "Verified scitranslmed.abn8057_data_file_s1.xlsx SHA-256 455f8f37825fd6ff916d30f3a7f4836ac734faf3f46cb24add707b70c592dfc9 inside Europe PMC supplementaryFiles archive 5c72a0984072c1866a2c0f23ab8eb9713bc794e37b84c466c28fdd53cf1a7007; exported CSV sources/data_file_s1_nt50.csv SHA-256 8bc54452850c2e548157362b9e1f64f311ba36fb600d85e6179d80b3b315a526.",
+        "exclusions_searched": "Checked all 48 participant rows in Data file S1 with zero exclusions and zero boundary ties at exactly NT50 = 100 (highest below-LOD value is 94.79 for Participant 3; lowest above-LOD value is 104.59 for Participant 48). Checked PubMed, Europe PMC, OpenAlex, and Crossref for errata or corrections; zero exist. Visual inspection of Fig. 1G confirms 12 points above the dashed NT50 = 100 line and 36 points below it.",
+        "methods_quote": "Mean NT 50 values are shown at the top of the plots, and NT 50 values below 100 were considered background, as indicated by a dashed line; significance was determined by one-way repeated measures ANOVA with Bonferroni’s correction."
+      }
+    },
+    {
+      "id": "chk_fig3a_pre_exclusion_subset",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "UNDECLARED_SUBSET_DEPENDENCE",
+      "description": "Re-execution of Fig. 3A Moderna mean comparing all 4 time points (n=440) stated in the caption against the 3 post-vaccination time points excluding Pre (n=330) that reproduce printed means 1094 (Moderna) and 496 (Pfizer).",
+      "source_locator": {
+        "source_id": "pmc_pmc8939766",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[3]/fig/caption",
+        "verbatim_quote": "HCWs were divided by types of mRNA vaccine received, either Moderna mRNA-1273 (n = 22) or Pfizer/BioNTech BNT162b2 (n = 26), and NT 50 values were combined for all variants at all time points.",
+        "anchored_numbers": [
+          "22",
+          "26"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "sources/data_file_s1_nt50.csv",
+            "sha256": "8bc54452850c2e548157362b9e1f64f311ba36fb600d85e6179d80b3b315a526"
+          }
+        ],
+        "target_metric_key": "moderna_fig3a_mean",
+        "published_target": 1094.0,
+        "tolerance": 1.0,
+        "divergence_threshold": 50.0,
+        "mechanism_type": "undeclared_subset_pre_timepoint_excluded"
+      },
+      "falsification_checks": {
+        "dataset_sha256_verified": "Verified CSV sources/data_file_s1_nt50.csv SHA-256 8bc54452850c2e548157362b9e1f64f311ba36fb600d85e6179d80b3b315a526 exported from Data file S1.",
+        "exclusions_searched": "Compared Fig. 3A caption ('combined for all variants at all time points') against Fig. 3C caption ('at post-first dose, post-second dose, and six months post-second dose combined'). Excluding Pre changes Moderna mean from 827.89 (n=440) to 1093.97 (n=330, printed 1094) and Pfizer mean from 379.28 (n=520) to 496.43 (n=390, printed 496). The Moderna/Pfizer ratio stays essentially unchanged (2.18 vs 2.20), so this reflects an unstated caption scope restriction rather than an effect reversal.",
+        "methods_quote": "HCWs were divided by types of mRNA vaccine received, either Moderna mRNA-1273 (n = 22) or Pfizer/BioNTech BNT162b2 (n = 26), and NT 50 values were combined for all variants at all time points."
+      }
+    },
+    {
+      "id": "chk_d614g_post1st_mean_repro",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Clean reproduction of Fig. 1C D614G Post 1st mean NT50 (reported 1140) from Data file S1.",
+      "source_locator": {
+        "source_id": "pmc_pmc8939766",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p[3]",
+        "verbatim_quote": "including against D614G (mean = 1140, 95% CI = 317-1963, range = 100-15954)",
+        "anchored_numbers": [
+          "1140",
+          "317",
+          "1963",
+          "15954"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "sources/data_file_s1_nt50.csv",
+            "sha256": "8bc54452850c2e548157362b9e1f64f311ba36fb600d85e6179d80b3b315a526"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "d614g_p1_mean",
+        "published_target": 1140.0,
+        "tolerance": 1.0
+      },
+      "falsification_checks": {
+        "methods_quote": "including against D614G (mean = 1140, 95% CI = 317-1963, range = 100-15954). Data file S1 yields mean = 1140.12 (z-CI 317.45-1962.79; t-CI 295.73-1984.51; raw min 5.77 floored at LOD 100)."
+      }
+    },
+    {
+      "id": "chk_d614g_post2nd_mean_repro",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Clean reproduction of Fig. 1C D614G Post 2nd mean NT50 (2888.23 vs printed 2888) from Data file S1.",
+      "source_locator": {
+        "source_id": "pmc_pmc8939766",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p[3]",
+        "verbatim_quote": "Overall, we found that, following two vaccine doses, the Alpha, Beta, Delta, and Omicron VOCs exhibited a 1.3- (p < 0.01), 3.2- (p < 0.001), 2.2- (p < 0.001), and 28.6-fold (p < 0.001) lower NT 50 values compared to D614G, respectively ( Fig. 1C to G ).",
+        "anchored_numbers": [
+          "1.3",
+          "3.2",
+          "2.2",
+          "28.6"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "sources/data_file_s1_nt50.csv",
+            "sha256": "8bc54452850c2e548157362b9e1f64f311ba36fb600d85e6179d80b3b315a526"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "d614g_p2_mean",
+        "published_target": 2888.0,
+        "tolerance": 1.0
+      },
+      "falsification_checks": {
+        "methods_quote": "Data file S1 yields D614G Post 2nd mean = 2888.23, matching Fig. 1C printed mean 2888."
+      }
+    },
+    {
+      "id": "chk_delta_post2nd_mean_repro",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Clean reproduction of Fig. 1F Delta Post 2nd mean NT50 (1293.22 vs printed 1293) from Data file S1.",
+      "source_locator": {
+        "source_id": "pmc_pmc8939766",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p[3]",
+        "verbatim_quote": "Overall, we found that, following two vaccine doses, the Alpha, Beta, Delta, and Omicron VOCs exhibited a 1.3- (p < 0.01), 3.2- (p < 0.001), 2.2- (p < 0.001), and 28.6-fold (p < 0.001) lower NT 50 values compared to D614G, respectively ( Fig. 1C to G ).",
+        "anchored_numbers": [
+          "1.3",
+          "3.2",
+          "2.2",
+          "28.6"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "sources/data_file_s1_nt50.csv",
+            "sha256": "8bc54452850c2e548157362b9e1f64f311ba36fb600d85e6179d80b3b315a526"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "delta_p2_mean",
+        "published_target": 1293.0,
+        "tolerance": 1.0
+      },
+      "falsification_checks": {
+        "methods_quote": "Data file S1 yields Delta Post 2nd mean = 1293.22, matching Fig. 1F printed mean 1293 (D614G/Delta = 2.23, reported as 2.2-fold)."
+      }
+    },
+    {
+      "id": "chk_fig2b_post2nd_antin_neg_repro",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Clean reproduction of Fig. 2B Post 2nd anti-N-negative pooled mean (1188.58 vs printed 1189, n=200), corroborating Beta Post 2nd = 996.10 rather than 916.",
+      "source_locator": {
+        "source_id": "pmc_pmc8939766",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[2]/fig/caption",
+        "verbatim_quote": "post-second vaccine dose (n = 40 anti-N protein positive; n = 200 anti-N protein negative)",
+        "anchored_numbers": [
+          "40",
+          "200"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "sources/data_file_s1_nt50.csv",
+            "sha256": "8bc54452850c2e548157362b9e1f64f311ba36fb600d85e6179d80b3b315a526"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "fig2b_p2_antin_neg_mean",
+        "published_target": 1189.0,
+        "tolerance": 1.0
+      },
+      "falsification_checks": {
+        "methods_quote": "post-second vaccine dose (n = 40 anti-N protein positive; n = 200 anti-N protein negative). Reproduces 1188.58 exactly."
+      }
+    },
+    {
+      "id": "chk_fig2b_post2nd_antin_pos_repro",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Clean reproduction of Fig. 2B Post 2nd anti-N-positive pooled mean (3039.77 vs printed 3040, n=40), jointly confirming overall Post 2nd mean = 1497.11.",
+      "source_locator": {
+        "source_id": "pmc_pmc8939766",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[2]/fig/caption",
+        "verbatim_quote": "post-second vaccine dose (n = 40 anti-N protein positive; n = 200 anti-N protein negative)",
+        "anchored_numbers": [
+          "40",
+          "200"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "sources/data_file_s1_nt50.csv",
+            "sha256": "8bc54452850c2e548157362b9e1f64f311ba36fb600d85e6179d80b3b315a526"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "fig2b_p2_antin_pos_mean",
+        "published_target": 3040.0,
+        "tolerance": 1.0
+      },
+      "falsification_checks": {
+        "methods_quote": "post-second vaccine dose (n = 40 anti-N protein positive; n = 200 anti-N protein negative). Reproduces 3039.77 exactly; weighted average with 1188.58 equals 1497.11, matching Beta Post 2nd = 996.10."
+      }
+    },
+    {
+      "id": "chk_6mo_delta_antin_contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Verification of 6-month Delta below-LOD counts and percentages reported in Results: 3 of 12 (25.0%) anti-N-positive vs 24 of 36 (66.7%) anti-N-negative.",
+      "source_locator": {
+        "source_id": "pmc_pmc8939766",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[2]/p[2]",
+        "verbatim_quote": "Notably, for anti-N protein negative HCWs, between 41.7% (15 of 36) and 66.7% (24 of 36) of individuals exhibited nAb titers against all variants except Omicron that were below the detection limit at six months, in contrast to anti-N protein positive individuals, who were between 8.3% (1 of 12) and 25.0% (3 of 12) ( Fig. 2C ).",
+        "anchored_numbers": [
+          "66.7%",
+          "24",
+          "36",
+          "25.0%",
+          "3",
+          "12"
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "literal": "3",
+          "cell": "Results 6mo anti-N-positive max below-LOD count (Delta)"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "literal": "12",
+          "cell": "Derived 6mo anti-N-positive above-LOD count: 12 minus 3",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 0,
+              "literal": "12",
+              "cell": "Results anti-N-positive denominator"
+            },
+            {
+              "locator": 0,
+              "literal": "3",
+              "cell": "Results anti-N-positive below-LOD count"
+            }
+          ]
+        },
+        "table.1.0": {
+          "locator": 0,
+          "literal": "24",
+          "cell": "Results 6mo anti-N-negative max below-LOD count (Delta)"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "literal": "12",
+          "cell": "Derived 6mo anti-N-negative above-LOD count: 36 minus 24",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 0,
+              "literal": "36",
+              "cell": "Results anti-N-negative denominator"
+            },
+            {
+              "locator": 0,
+              "literal": "24",
+              "cell": "Results anti-N-negative below-LOD count"
+            }
+          ]
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "literal": "12",
+          "cell": "Results anti-N-positive group size"
+        },
+        "reported_row_totals.1": {
+          "locator": 0,
+          "literal": "36",
+          "cell": "Results anti-N-negative group size"
+        },
+        "stated_subject_n": {
+          "locator": 0,
+          "literal": "12",
+          "cell": "Derived total HCW cohort: 12 anti-N-positive plus 36 anti-N-negative",
+          "operation": "sum",
+          "operands": [
+            {
+              "locator": 0,
+              "literal": "12",
+              "cell": "Results anti-N-positive group size"
+            },
+            {
+              "locator": 0,
+              "literal": "36",
+              "cell": "Results anti-N-negative group size"
+            }
+          ]
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "literal": "3",
+          "cell": "Results anti-N-positive upper below-LOD count"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "literal": "12",
+          "cell": "Results anti-N-positive denominator"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "literal": "25.0",
+          "cell": "Results anti-N-positive upper below-LOD percentage"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "literal": "24",
+          "cell": "Results anti-N-negative upper below-LOD count"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 0,
+          "literal": "36",
+          "cell": "Results anti-N-negative denominator"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "literal": "66.7",
+          "cell": "Results anti-N-negative upper below-LOD percentage"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "literal": "15",
+          "cell": "Results anti-N-negative lower below-LOD count"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 0,
+          "literal": "36",
+          "cell": "Results anti-N-negative denominator"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "literal": "41.7",
+          "cell": "Results anti-N-negative lower below-LOD percentage"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "literal": "1",
+          "cell": "Results anti-N-positive lower below-LOD count"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 0,
+          "literal": "12",
+          "cell": "Results anti-N-positive denominator"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "literal": "8.3",
+          "cell": "Results anti-N-positive lower below-LOD percentage"
+        }
+      },
+      "params": {
+        "table": [
+          [
+            3,
+            9
+          ],
+          [
+            24,
+            12
+          ]
+        ],
+        "reported_row_totals": [
+          12,
+          36
+        ],
+        "reported_percentages": [
+          {
+            "count": 3,
+            "denominator": 12,
+            "reported_pct": 25.0,
+            "decimals": 1
+          },
+          {
+            "count": 24,
+            "denominator": 36,
+            "reported_pct": 66.7,
+            "decimals": 1
+          },
+          {
+            "count": 15,
+            "denominator": 36,
+            "reported_pct": 41.7,
+            "decimals": 1
+          },
+          {
+            "count": 1,
+            "denominator": 12,
+            "reported_pct": 8.3,
+            "decimals": 1
+          }
+        ],
+        "stated_subject_n": 48
+      },
+      "falsification_checks": {
+        "methods_quote": "Notably, for anti-N protein negative HCWs, between 41.7% (15 of 36) and 66.7% (24 of 36) of individuals exhibited nAb titers against all variants except Omicron that were below the detection limit at six months, in contrast to anti-N protein positive individuals, who were between 8.3% (1 of 12) and 25.0% (3 of 12) ( Fig. 2C )."
+      }
+    }
+  ],
+  "examination_inventory": [
+    {
+      "claim": "Primary finding: nAb titers wane from 1 to 6 months post-second mRNA vaccine dose and are lowest against Omicron (Fig. 1C-G)",
+      "location": "Abstract and Results, SARS-CoV-2-specific immunity wanes over time",
+      "role": "primary",
+      "status": "untested",
+      "reason": "Overall longitudinal waning direction and Omicron neutralization escape remain consistent with Data file S1; raw luminescence curves used to fit individual NT50 values were not deposited."
+    },
+    {
+      "claim": "Omicron post-second-dose below-LOD rate reported as 25.0% (12 of 48) in Results vs 75.0% (36 of 48) in Data file S1 and Fig. 1G",
+      "location": "Results, paragraph 3; Fig. 1G; Data file S1",
+      "role": "claim",
+      "check_id": "chk_omicron_post2nd_lod_inversion",
+      "status": "discrepancy"
+    },
+    {
+      "claim": "Fig. 3A combined Moderna (1094) vs Pfizer (496) means state 'all time points' but exclude Pre (all 4 time points yield 827.89 vs 379.28)",
+      "location": "Fig. 3A caption; Data file S1",
+      "role": "figure",
+      "check_id": "chk_fig3a_pre_exclusion_subset",
+      "status": "discrepancy"
+    },
+    {
+      "claim": "D614G post-first-dose mean NT50 = 1140",
+      "location": "Results, paragraph 3; Fig. 1C; Data file S1",
+      "role": "claim",
+      "check_id": "chk_d614g_post1st_mean_repro",
+      "status": "pass"
+    },
+    {
+      "claim": "D614G post-second-dose mean NT50 = 2888",
+      "location": "Fig. 1C; Data file S1",
+      "role": "figure",
+      "check_id": "chk_d614g_post2nd_mean_repro",
+      "status": "pass"
+    },
+    {
+      "claim": "Delta post-second-dose mean NT50 = 1293",
+      "location": "Fig. 1F; Data file S1",
+      "role": "figure",
+      "check_id": "chk_delta_post2nd_mean_repro",
+      "status": "pass"
+    },
+    {
+      "claim": "Fig. 2B post-second-dose anti-N-negative pooled mean NT50 = 1189 (n = 200)",
+      "location": "Fig. 2B; Data file S1",
+      "role": "figure",
+      "check_id": "chk_fig2b_post2nd_antin_neg_repro",
+      "status": "pass"
+    },
+    {
+      "claim": "Fig. 2B post-second-dose anti-N-positive pooled mean NT50 = 3040 (n = 40)",
+      "location": "Fig. 2B; Data file S1",
+      "role": "figure",
+      "check_id": "chk_fig2b_post2nd_antin_pos_repro",
+      "status": "pass"
+    },
+    {
+      "claim": "6-month anti-N-stratified below-LOD counts and percentages (15/36 = 41.7%, 24/36 = 66.7%, 1/12 = 8.3%, 3/12 = 25.0%)",
+      "location": "Results, Breakthrough SARS-CoV-2 infection boosts nAb responses; Fig. 2C",
+      "role": "claim",
+      "check_id": "chk_6mo_delta_antin_contingency",
+      "status": "pass"
+    },
+    {
+      "claim": "Fig. 1E Beta post-second-dose printed mean 916 vs Data file S1 mean 996.10 and derived fold changes (3.2 vs 2.90; 3.5 vs 3.77)",
+      "location": "Fig. 1E; Results, paragraph 3; Data file S1",
+      "role": "figure",
+      "status": "inconclusive",
+      "reason": "Data file S1 sums to 47,812.64 (mean 996.10), corroborated by Fig. 2B weighted average (1497.11), whereas Fig. 1E prints 916; the single-row or label-transcription origin of 916 cannot be deterministically attributed to one subset exclusion."
+    },
+    {
+      "claim": "Results linear-decay R2 range prints 0.0452 to 0.594 vs Fig. 1I printed 0.452",
+      "location": "Results, paragraph 4; Fig. 1I",
+      "role": "claim",
+      "status": "unavailable",
+      "reason": "Exact per-participant sample collection days are absent from Data file S1; median days (26 and 194) yield R2 = 0.4436 for Alpha, matching Fig. 1I's 0.452 rather than the Results typo 0.0452."
+    },
+    {
+      "claim": "Fig. 3C sex-stratified pooled Welch t-test (male n = 390 vs female n = 330)",
+      "location": "Fig. 3C; Results, Vaccine type and sex",
+      "role": "figure",
+      "status": "unavailable",
+      "reason": "Participant sex is omitted from Data file S1, so the test cannot be re-executed at the participant level (n = 26 vs n = 22)."
+    },
+    {
+      "claim": "Abstract statements summarizing waning nAb titers, ~2-fold mRNA-1273 vs BNT162b2 difference, and Omicron escape",
+      "location": "Abstract",
+      "role": "abstract",
+      "status": "untested",
+      "reason": "Qualitative abstract summaries; quantitative verification targets Results, figures, and Data file S1."
+    },
+    {
+      "claim": "Main-text tables (none present in PMC8939766 JATS XML; table_count = 0)",
+      "location": "Main text",
+      "role": "table",
+      "status": "untested",
+      "reason": "Not applicable: the article contains zero main-text tables."
+    },
+    {
+      "claim": "Supplementary PDF Figs. S1 (sex by variant/time point) and S2 (age regression) plus Data file S1",
+      "location": "Supplementary Materials (scitranslmed.abn8057_sm.pdf, scitranslmed.abn8057_data_file_s1.xlsx)",
+      "role": "supplement",
+      "status": "unavailable",
+      "reason": "Data file S1 NT50 values were verified verbatim via sources/data_file_s1_nt50.csv; participant sex (Fig. S1) and age/exact sampling dates (Fig. S2) are not included in Data file S1."
+    }
+  ]
+}
