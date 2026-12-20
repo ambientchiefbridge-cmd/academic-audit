@@ -1,0 +1,59 @@
+# Audit Report: Improving adherence to healthy dietary patterns, genetic risk, and long term weight gain: gene-diet interaction analysis in two prospective cohort studies.
+
+- Work ID: `psyc-pmc5759092`
+- Track: `psych-behavior`
+- DOI: `10.1136/bmj.j5644`
+- PMCID: `PMC5759092`
+- Journal: BMJ (Clinical research ed.)
+
+## Target Work & Canonical Source Anchors
+
+The target is a 2018 BMJ prospective cohort analysis by Wang and colleagues that tests whether changes in three diet quality scores (AHEI-2010, DASH and AMED) modify the association between a 77-variant genetic risk score for body mass index and four-year changes in body mass index and weight. The analysis pools 8,828 women from the Nurses' Health Study (NHS) and 5,218 men from the Health Professionals Follow-up Study (HPFS), a total of 14,046 participants. The canonical source is the PMC JATS XML record, anchored as `pmc_pmc5759092` (SHA-256 `b126e74c359eea2f3a49211c4632a782ff1feed95a304efdc2bafa538dd21319`). The audit uses two printed tables: Table 1, which lists baseline characteristics and first four-year changes by thirds of each diet score, and Table 2, which lists the per-10-allele BMI change by thirds of diet-score change, with cohort-specific estimates and a pooled fixed-effects result.
+
+The precheck reports one supplement file and three figure blobs in the cache. No figure image was used as a source of any number in this report. The supplementary tables (A to H) are cited by the paper but were not in the cache, so no value was read from them. Crossref lists one published correction, dated 2018-02-12 (DOI 10.1136/bmj.k693). That notice was not reviewed here and is recorded in `proof.json` under `prior_scrutiny`.
+
+## Audited Claims & Verbatim Quotes
+
+The Methods state the analytic population directly: "This analysis included 8828 women and 5218 men of European ancestry who had complete baseline information and available genotype data based." The same population sizes appear in the Table 1 row labels, which read "Nurses’ Health Study (n=8828)" and "Health Professionals Follow-up Study (n=5218)." Each Table 1 cohort block then gives three diet-score thirds per score, with the printed participant counts "2942 2943 2943" (NHS, AHEI-2010), "3010 2903 2915" (NHS, DASH), "3189 2308 3331" (NHS, AMED), "1739 1740 1739" (HPFS, AHEI-2010), "1526 1922 1770" (HPFS, DASH) and "1842 1599 1777" (HPFS, AMED).
+
+The audited claims are the denominators of these thirds, and the printed percentages in the current-smoker row, which the paper reports as "Current smoker, No (%)". The Table 2 claims are the pooled per-10-allele estimates. For example, the Results give the pooled AHEI-2010 estimate in the lowest third as "0.07 (SE 0.02)" and in the highest third as "−0.01 (0.02)". The Table 2 footnote states that the pooled columns use inverse variance weighted fixed effects, and that all heterogeneity P values exceed 0.05.
+
+## Deterministic Forensic Verification
+
+Table 1 count reconciliation. Six within-cohort splits were run as flow checks: three diet scores in each of two cohorts. Each split is a partition whose three parts must sum to the cohort total printed in the row label. All six reconcile exactly: NHS 2942 + 2943 + 2943 = 8828, 3010 + 2903 + 2915 = 8828, 3189 + 2308 + 3331 = 8828, and HPFS 1739 + 1740 + 1739 = 5218, 1526 + 1922 + 1770 = 5218, 1842 + 1599 + 1777 = 5218. The two cohort totals also sum to the title total: 8828 + 5218 = 14046. This total row has no printed percentage, so it was reconciled but not sealed as a separate check. Six checks were run, and six were sealed.
+
+Table 1 percentages. Each current-smoker and remained-current-smoker count was divided by its printed third size and rounded to one decimal. This gave 36 printed percentages (two rows, nine thirds, two cohorts). Thirty-four reproduce exactly at one decimal. Two do not, and both are listed below under discrepancies. Derived values are the counts divided by the printed denominators. Printed values are the one-decimal figures in the table. No value was read from a figure image.
+
+Discrepancies inside the kernel tolerance, reported for transparency and not flagged by the kernel. (1) NHS, DASH third 3, current smoker: 564 of 2915 is 19.348 percent, which rounds to 19.3, while the table prints 19.4. The difference from the printed value is 0.052 percentage points. (2) HPFS, DASH third 2, remained current smoker: 122 of 1922 is 6.348 percent, which rounds to 6.3, while the table prints 6.4. The difference is 0.052 percentage points. Each difference is larger than one half-unit at one decimal (0.05 percentage points) but smaller than the kernel flag threshold of two half-units (0.10 percentage points), so neither is flagged. In each cell the printed percentage corresponds to a count one or two higher than the printed count (565 or 566 for the NHS cell, and 123 for the HPFS cell). The printed counts were used as given.
+
+Table 2 pooled cells. The nine pooled cells were recomputed from the printed cohort estimates and SEs using inverse variance weighting. The two cohort SEs are equal (0.03) in each row, so the pooled estimate is the mean of the two cohort estimates and the pooled SE is 0.0212, which prints as 0.02 in every row. Six pooled estimates reproduce exactly at two decimals (AHEI-2010 first third, DASH second and third, and all three AMED thirds). Three sit at a rounding tie or at the tolerance edge. The AHEI-2010 second-third pool derives to 0.010 and prints 0.02, a difference of 0.01. The AHEI-2010 third-third pool derives to -0.005 and prints -0.01. The DASH first-third pool derives to 0.035 and prints 0.04. Each difference equals or is below two half-units at two decimals (0.01), so none exceeds the kernel tolerance. These nine cells were not sealed as substantive checks, because the inputs are printed at two decimals and rounding alone can move a derived pool by one unit.
+
+Interaction P values. The printed interaction P values (0.001 NHS, 0.005 HPFS, below 0.001 pooled, 0.01 and 0.33 for DASH and AMED) were not recomputed as checks, because the paper tests interaction through a continuous score-by-genotype term whose covariance is not printed. The printed interaction estimates in the Figure 3 text are compatible with the reported P values within rounding. For AHEI-2010, the estimate of -0.05 with a 95 percent CI of -0.08 to -0.03 implies a P value below 0.01 across the rounding range, which contains the printed P below 0.001. For DASH, the estimate of -0.04 with a CI of -0.07 to -0.01 implies a P value between about 0.0004 and 0.05, which contains the printed 0.005. These are containment checks only and were not counted.
+
+Weight-change conversions. The paper converts BMI changes to kilograms (for example 0.07 BMI units to 0.16 kg). The conversion needs participant height, which is not printed as a pooled value, so the conversion was not recomputed.
+
+Row count. Table 1 contributed six count checks and 36 percentage cells. Table 2 contributed nine pooled cells and 18 printed inputs (estimate and SE for each cohort). Six checks were sealed. Nine pooled cells and the interaction P values were run and reported but not sealed.
+
+## Counterfactual Mechanism & Sensitivity Analysis
+
+![Mechanism diagram](diagrams/mechanism.svg)
+
+The mechanism diagram shows the audit path from the printed cohort totals, through the six Table 1 partition checks, to the verdict. Nothing in the diagram is an estimate. It records the arithmetic that was run.
+
+Sensitivity of the two percentage discrepancies. A one-decimal percentage of 19.4 with denominator 2915 requires a count of 565 or 566, since 565 gives 19.383 and 566 gives 19.417, while 564 gives 19.348. The printed count of 564 therefore falls one or two people short of the printed percentage. A one-decimal percentage of 6.4 with denominator 1922 requires a count of 123, since 123 gives 6.400 and 122 gives 6.348. The printed count of 122 falls one person short. In both cells, the printed percentage and the row total point to a count one higher than the printed count. The two gaps are within the rounding tolerance and are not findings. The count-sum checks do not depend on these cells, since they reconcile on participant totals and not on smoker counts.
+
+Sensitivity of the pooled estimates. Inverse variance pooling with equal cohort SEs reduces to a simple mean. For the AHEI-2010 second third, the printed pooled value 0.02 would require the two cohort estimates to sum to at least 0.03. The printed rounding intervals allow a maximum sum of 0.030 (NHS at -0.005 and HPFS at 0.035). The printed pooled value therefore lies on the outer edge of the rounding range. A DerSimonian-Laird pool was not recomputed. The paper reports heterogeneity P values above 0.05 for every pooled cell, and no between-cohort variance is printed.
+
+Sensitivity of the count checks to the denominator. Each flow check uses the printed third sizes as parts. If a third's denominator had excluded missing values, the sum would fall below the cohort total. Every sum equals the printed cohort total exactly, so no exclusion is implied by the counts. The Methods say missing categorical values were coded as an indicator category rather than dropped, which is consistent with the full-third denominators used for the smoker percentages.
+
+## Falsification Checks & Alternative Explanations
+
+Each sealed check is a partition of printed participant counts into the diet-score thirds of one cohort, tested against the cohort total in the same row label. Benign alternatives were considered. (a) A different unit, such as person-years or observations, would not change a count sum that reconciles exactly. (b) A different denominator, such as analyzed participants after exclusions, would make the sums fall short of the total, which did not occur for any of the six splits. (c) A rounding convention could move a printed one-decimal percentage by one unit in the last place. The two percentage gaps are 0.052 points, above one half-unit (0.05) but below the kernel flag threshold of two half-units (0.10), so they are not treated as findings. (d) A different pooling model would change the pooled Table 2 values only through the weights; with equal cohort SEs the weights are equal, and the fixed-effects result is the mean under any weighting that uses the same SEs.
+
+The sibling rule was applied to the Table 1 splits. All six count sums reconcile, so no sibling split fails on counts. Two percentage cells in the DASH blocks miss by less than 0.1 point and are listed as discrepancies above. The AHEI-2010 and AMED blocks reproduce every printed percentage. The DASH blocks are sealed on the same count test as the other four, and the two percentage cells are reported as within tolerance.
+
+The prior correction notice was recorded but not reviewed. A notice dated 2018-02-12 could concern any part of the paper, so the verdict is limited to the arithmetic checked here.
+
+## Limitations & Scope of Verdict
+
+The verdict covers the internal arithmetic of Table 1 (participant counts by diet-score third and the smoker percentages) and the recomputation of Table 2 pooled estimates from printed cohort estimates and SEs. It does not assess the causal interpretation, the genetic risk score construction, the choice of covariates, the repeated-measures model, or the interaction tests, whose covariance is not printed. The supplementary tables were not in the cache and were not parsed. Figure values were not used. The prior correction notice (2018-02-12) was not reviewed. The two percentage discrepancies and the three boundary pooled cells are reported as discrepancies within the kernel tolerance and do not change the verdict. The verdict is REPRODUCED_CLEAN on six substantive count checks, each with a methods quote. It does not state that the study's conclusions are correct.
