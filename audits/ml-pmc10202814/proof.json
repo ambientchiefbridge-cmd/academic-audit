@@ -1,0 +1,415 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc10202814",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This study trains a machine learning model on years of hospital diagnosis codes to estimate a patient's later risk of pancreatic cancer. The audit recomputed four sum checks on the sex breakdowns printed in Table 1: the male and female counts add exactly to each printed total, and the printed percentages reproduce at one decimal place. The model's AUROC and relative-risk figures could not be recomputed from the printed numbers. One Veterans Affairs case count (3,869 in Table 1) differs from the Methods final count (3,418); this is reported, not scored.",
+  "work_meta": {
+    "title": "A deep learning algorithm to predict risk of pancreatic cancer from disease trajectories.",
+    "doi": "10.1038/s41591-023-02332-5",
+    "pmcid": "PMC10202814",
+    "openalex_id": "",
+    "pub_year": 2023,
+    "journal_name": "Nature medicine",
+    "journal_issn": "1078-8956",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Davide Placido",
+        "orcid": "0000-0002-8327-8838",
+        "position": "first"
+      },
+      {
+        "name": "Bo Yuan",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Jessica X Hjaltelin",
+        "orcid": "0000-0002-7878-7830",
+        "position": "middle"
+      },
+      {
+        "name": "Chunlei Zheng",
+        "orcid": "0000-0002-9737-461X",
+        "position": "middle"
+      },
+      {
+        "name": "Chris Sander",
+        "orcid": "0000-0001-6059-6270",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Harvard Medical School",
+        "ror": null
+      },
+      {
+        "name": "Dana-Farber Cancer Institute",
+        "ror": null
+      },
+      {
+        "name": "Broad Institute of MIT and Harvard",
+        "ror": null
+      },
+      {
+        "name": "Boston University School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "U.S. Department of Health & Human Services | National Institutes of Health",
+      "EIF | Stand Up To Cancer",
+      "NCI NIH HHS",
+      "Novo Nordisk Fonden",
+      "Novo Nordisk Foundation Center for Protein Research"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "check_id": "C01_danish_all_sex_sum",
+      "role": "primary",
+      "claim": "4,030,504 + 4,080,202 = 8,110,706 Danish patients (male and female), against the printed total",
+      "location": "Table 1, General cohort information (Danish column)",
+      "status": "pass",
+      "reason": "Printed parts sum exactly to the printed total. Printed percentages 49.7% and 50.3% reproduce (derived 49.6936 and 50.3064)."
+    },
+    {
+      "check_id": "C02_usva_all_sex_sum",
+      "role": "table",
+      "claim": "2,538,762 + 423,621 = 2,962,383 US-VA patients (male and female), against the printed total",
+      "location": "Table 1, General cohort information (US-VA column)",
+      "status": "pass",
+      "reason": "Printed parts sum exactly to the printed total. Printed percentages 85.7% and 14.3% reproduce (derived 85.7000 and 14.3000)."
+    },
+    {
+      "check_id": "C03_danish_pc_sex_sum",
+      "role": "table",
+      "claim": "11,880 + 12,105 = 23,985 Danish pancreatic cancer patients (male and female), against the printed total",
+      "location": "Table 1, PC cohort information (Danish column)",
+      "status": "pass",
+      "reason": "Printed parts sum exactly to the printed total. Printed percentages 49.5% and 50.5% reproduce (derived 49.5310 and 50.4690)."
+    },
+    {
+      "check_id": "C04_usva_pc_sex_sum",
+      "role": "table",
+      "claim": "3,741 + 128 = 3,869 US-VA pancreatic cancer patients (male and female), against the printed total",
+      "location": "Table 1, PC cohort information (US-VA column)",
+      "status": "pass",
+      "reason": "Printed parts sum exactly to the printed total. Printed percentages 96.7% and 3.3% reproduce (derived 96.6917 and 3.3083). The Methods give a different final US-VA case count (3,418); reported in report.md, not counted."
+    },
+    {
+      "check_id": "NR01_auroc_rr",
+      "role": "result",
+      "claim": "AUROC 0.879 (0.877-0.880), test-set AUROC 0.775 (0.772-0.778), RR 104.7 and RR 80.4 at N1000",
+      "location": "Results and Fig. 3 / Fig. 4 text",
+      "status": "unavailable",
+      "reason": "The paper does not print the test-set positive counts, the prediction-window counts, or the per-patient predictions needed to recompute AUROC, bootstrap intervals, or RR."
+    },
+    {
+      "check_id": "NR02_us_va_count_discrepancy",
+      "role": "table",
+      "claim": "US-VA final dataset in Methods (1,948,209 patients, 3,418 PC) versus Table 1 (2,962,383 patients, 3,869 PC) and Results (3.0 million, 3,864 PC)",
+      "location": "Methods (sec 13), Table 1, Results (sec 2)",
+      "status": "inconclusive",
+      "reason": "A plausible reading treats Table 1 as the pre-exclusion sample (sampled subset 2,975,110). The paper does not state which population Table 1 describes, so the discrepancy is reported and not scored."
+    },
+    {
+      "check_id": "NR03_danish_population_discrepancy",
+      "role": "abstract",
+      "claim": "Results state 6.2 million DNPR patients after standard filtering and the abstract states 6 million; Table 1 and Methods state 8,110,706",
+      "location": "Results (sec 2), abstract, Table 1, Methods (sec 13)",
+      "status": "inconclusive",
+      "reason": "The Methods describe the 8,110,706 total as the DNPR dataset before filtering. Table 1 does not label its general block as pre- or post-filter. Reported, not scored."
+    },
+    {
+      "check_id": "NR04_disease_code_windows",
+      "role": "sibling",
+      "claim": "Disease-code counts by pre-PC window (0-3, 3-6, 6-12, >12 months)",
+      "location": "Table 1, PC cohort information, lower rows",
+      "status": "untested",
+      "reason": "No total for these windows is printed, so no conservation check is possible. Sums computed for reference only: Danish 641,428; US-VA 1,467,613."
+    },
+    {
+      "check_id": "NR05_icd_split",
+      "role": "sibling",
+      "claim": "82% ICD-10 and 18% ICD-8 split of 23,985 Danish positive patients",
+      "location": "Methods (sec 13)",
+      "status": "explained",
+      "reason": "No exact split is printed. The stated percentages imply ICD-10 between 19,548 and 19,787 and ICD-8 between 4,198 and 4,437; both fall below the pre-filter counts 23,601 and 14,720. Consistent; no check."
+    },
+    {
+      "check_id": "ABS01_abstract_counts",
+      "role": "abstract",
+      "claim": "Abstract: 6 million Danish patients (24,000 PC cases) and 3 million US-VA patients (3,900 cases)",
+      "location": "Abstract",
+      "status": "explained",
+      "reason": "The abstract figures are rounded forms of the Table 1 PC counts (23,985 and 3,869) and of the Results population figures. The unresolved US-VA population question is recorded under NR02."
+    },
+    {
+      "check_id": "SUP01_supplementary_tables",
+      "role": "supplement",
+      "claim": "Supplementary Table 1 (training positives) and Supplementary Table 3 (model comparisons) are cited",
+      "location": "Results and Methods (sec 13)",
+      "status": "unavailable",
+      "reason": "Supplementary tables were not part of the JATS source used for this audit, so they were not examined."
+    }
+  ],
+  "checks": [
+    {
+      "id": "C01_danish_all_sex_sum",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            4030504,
+            4080202
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 8110706
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc10202814",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "dataset Dataset timeline 1977-2018 1999-2020 Total n patients 8,110,706 2,962,383 Male (%) 4,030,504 (49.7%) 2,538,762 (85.7%) Female (%) 4,080,202 (50.3%) 423,621 (14.3%) Median n disease codes",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "4",
+          "030",
+          "504"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10202814",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "dataset used for training The DNPR dataset comprised a total of 8,110,706 patients, of whom 23,601 had the ICD-10 pancreatic cancer code C25 and 14,720 had the ICD-8 pancreatic cancer code 157. We used both",
+          "xpath": ".//sec[@id='Sec13']",
+          "anchored_numbers": [
+            "23",
+            "601",
+            "10"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Male (%) (Danish dataset, all patients)",
+          "literal": "4,030,504"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Female (%) (Danish dataset, all patients)",
+          "literal": "4,080,202"
+        },
+        "inputs.reported_total": {
+          "locator": 1,
+          "cell": "Total n patients (Danish dataset)",
+          "literal": "8,110,706"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "dataset used for training The DNPR dataset comprised a total of 8,110,706 patients, of whom 23,601 had the ICD-10 pancreatic cancer code C25 and 14,720 had the ICD-8 pancreatic cancer code 157. We used both"
+      }
+    },
+    {
+      "id": "C02_usva_all_sex_sum",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            2538762,
+            423621
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 2962383
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc10202814",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "timeline 1977-2018 1999-2020 Total n patients 8,110,706 2,962,383 Male (%) 4,030,504 (49.7%) 2,538,762 (85.7%) Female (%) 4,080,202 (50.3%) 423,621 (14.3%) Median n disease codes per patient 22",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "2",
+          "538",
+          "762"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10202814",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Danish dataset US-VA dataset Dataset timeline 1977-2018 1999-2020 Total n patients 8,110,706 2,962,383 Male (%) 4,030,504 (49.7%) 2,538,762 (85.7%) Female (%) 4,080,202 (50.3%) 423,621 (14.3%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "2",
+            "962",
+            "383"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Male (%) (US-VA dataset, all patients)",
+          "literal": "2,538,762"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Female (%) (US-VA dataset, all patients)",
+          "literal": "423,621"
+        },
+        "inputs.reported_total": {
+          "locator": 1,
+          "cell": "Total n patients (US-VA dataset)",
+          "literal": "2,962,383"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "research study database, we randomly sampled a subset of approximately 3 million patients (2,975,110) owing to limitations of the computational resources available. Based on the considerations"
+      }
+    },
+    {
+      "id": "C03_danish_pc_sex_sum",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            11880,
+            12105
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 23985
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc10202814",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "trajectory in years 23.0 12.0 PC cohort information Total n patients 23,985 3,869 Male (%) 11,880 (49.5%) 3,741 (96.7%) Female (%) 12,105 (50.5%) 128 (3.3%) Median n disease codes per patient",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "11",
+          "880"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10202814",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "events). The number of positive patients used for training after applying the length filter are 23,985 (82% ICD-10 and 18% ICD-8) (Fig. 2 and Supplementary Table 1 ). Coincidentally, this resulted in a more strict filtering",
+          "xpath": ".//sec[@id='Sec13']",
+          "anchored_numbers": [
+            "23",
+            "985",
+            "82",
+            "10",
+            "18",
+            "8"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Male (%) (Danish PC cohort)",
+          "literal": "11,880"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Female (%) (Danish PC cohort)",
+          "literal": "12,105"
+        },
+        "inputs.reported_total": {
+          "locator": 1,
+          "cell": "Total n patients (Danish PC cohort)",
+          "literal": "23,985"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "events). The number of positive patients used for training after applying the length filter are 23,985 (82% ICD-10 and 18% ICD-8) (Fig. 2 and Supplementary Table 1 ). Coincidentally, this resulted in a more strict filtering"
+      }
+    },
+    {
+      "id": "C04_usva_pc_sex_sum",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            3741,
+            128
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 3869
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc10202814",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "years 23.0 12.0 PC cohort information Total n patients 23,985 3,869 Male (%) 11,880 (49.5%) 3,741 (96.7%) Female (%) 12,105 (50.5%) 128 (3.3%) Median n disease codes per patient 18 121 Median",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "3",
+          "741"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10202814",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Median length of trajectory in years 23.0 12.0 PC cohort information Total n patients 23,985 3,869 Male (%) 11,880 (49.5%) 3,741 (96.7%) Female (%) 12,105 (50.5%) 128 (3.3%) Median n disease",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "3",
+            "869"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Male (%) (US-VA PC cohort)",
+          "literal": "3,741"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Female (%) (US-VA PC cohort)",
+          "literal": "128"
+        },
+        "inputs.reported_total": {
+          "locator": 1,
+          "cell": "Total n patients (US-VA PC cohort)",
+          "literal": "3,869"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "trajectories (<5 events), as in the Danish dataset. This resulted in a final VA dataset of 1,948,209 patients total, including 3,418 patients with pancreatic cancer (Extended Data Fig. 3 and"
+      }
+    }
+  ]
+}
