@@ -1,0 +1,280 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc5612458",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "The paper trains a computer model that judges whether a brain scan image is good enough to use, then tests it on 265 scans from a separate dataset. Its main results table (Table 4) counts how the model accepted or rejected each scan. The precision, recall and F1 score for both labels, the overall 76 percent accuracy, and the row and column totals were recomputed from the printed counts, and each matched its printed value within rounding. One cell in the bias column of Table 3 did not agree with the other cells in its row; it was recorded in the report and not counted as a finding.",
+  "work_meta": {
+    "title": "MRIQC: Advancing the automatic prediction of image quality in MRI from unseen sites.",
+    "doi": "10.1371/journal.pone.0184661",
+    "pmcid": "PMC5612458",
+    "openalex_id": "",
+    "pub_year": 2017,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Oscar Esteban",
+        "orcid": "0000-0001-8435-6191",
+        "position": "first"
+      },
+      {
+        "name": "Daniel Birman",
+        "orcid": "0000-0003-3748-6289",
+        "position": "middle"
+      },
+      {
+        "name": "Marie Schaer",
+        "orcid": "0000-0001-8479-6365",
+        "position": "middle"
+      },
+      {
+        "name": "Oluwasanmi O Koyejo",
+        "orcid": "0000-0002-4023-419X",
+        "position": "middle"
+      },
+      {
+        "name": "Krzysztof J Gorgolewski",
+        "orcid": "0000-0003-3321-7583",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Stanford University",
+        "ror": null
+      },
+      {
+        "name": "University of Illinois at Urbana-Champaign",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Swiss National Science Foundation",
+      "Laura and John Arnold Foundation (US)"
+    ],
+    "editors": [
+      {
+        "name": "Boris C Bernhardt",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Held-out DS030 accuracy 76 percent with per-class precision, recall and F1 from the confusion matrix",
+      "location": "Results, DS030 evaluation paragraph; Table 4 accept row",
+      "status": "pass",
+      "check_id": "chk-1"
+    },
+    {
+      "role": "table",
+      "claim": "Exclude-class precision 0.68, recall 0.28 and F1 0.40",
+      "location": "Table 4, exclude row",
+      "status": "pass",
+      "check_id": "chk-2"
+    },
+    {
+      "role": "table",
+      "claim": "Support totals 190 and 75 and predicted-column totals 234 and 31 sum to 265",
+      "location": "Table 4, support column and avg/total row",
+      "status": "pass",
+      "check_id": "chk-3"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 row 1 bias ACC printed as 7.0 (ABIDE 83.75 minus DS030 75.7)",
+      "location": "Table 3, row 1 (10-Fold outer, 5-Fold inner), bias ACC column",
+      "status": "explained",
+      "reason": "Derived difference is 8.05 with bounds 8.00 to 8.10. The printed cell is contradicted by the other cells of its row, so it is a single-cell discrepancy recorded in report.md and not counted."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract accuracy of 76 percent plus or minus 13 percent on new sites",
+      "location": "Abstract; Results Fig 6 text (RFC ACC 76.15% plus or minus 13.38%)",
+      "status": "explained",
+      "reason": "Consistent with the Results text values at the abstract's rounding. Text-only value, not a kernel check."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary S1 File Block 5 class balances and Block 2 acquisition table",
+      "location": "S1 File (not retrieved)",
+      "status": "untested",
+      "reason": "The S1 File was not retrieved. Class balances quoted in the main text were recomputed by hand and not counted."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5612458",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "experiment. Performance scores Predicted Support precision recall F1 score accept exclude True accept 0.77 0.95 0.85 180 10 190 exclude 0.68 0.28 0.40 54 21 75 avg / total 0.74 0.76 0.72 234 31 265",
+        "xpath": ".//table-wrap[@id='pone.0184661.t004']",
+        "anchored_numbers": [
+          "0.77",
+          "0.95",
+          "0.85",
+          "180",
+          "10",
+          "190"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 180,
+        "fp": 54,
+        "tn": 21,
+        "fn": 10,
+        "reported_accuracy": 0.76,
+        "reported_precision": 0.77,
+        "reported_recall": 0.95,
+        "reported_f1": 0.85,
+        "decimals": 2,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "Additionally, we report the classification accuracy (ACC) as implemented in scikit-learn"
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5612458",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "experiment. Performance scores Predicted Support precision recall F1 score accept exclude True accept 0.77 0.95 0.85 180 10 190 exclude 0.68 0.28 0.40 54 21 75 avg / total 0.74 0.76 0.72 234 31 265",
+        "xpath": ".//table-wrap[@id='pone.0184661.t004']",
+        "anchored_numbers": [
+          "0.77",
+          "0.95",
+          "0.85",
+          "180",
+          "10",
+          "190"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 21,
+        "fp": 10,
+        "tn": 180,
+        "fn": 54,
+        "reported_precision": 0.68,
+        "reported_recall": 0.28,
+        "reported_f1": 0.4,
+        "decimals": 2,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "Additionally, we report the classification accuracy (ACC) as implemented in scikit-learn"
+      }
+    },
+    {
+      "id": "chk-3",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5612458",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "experiment. Performance scores Predicted Support precision recall F1 score accept exclude True accept 0.77 0.95 0.85 180 10 190 exclude 0.68 0.28 0.40 54 21 75 avg / total 0.74 0.76 0.72 234 31 265",
+        "xpath": ".//table-wrap[@id='pone.0184661.t004']",
+        "anchored_numbers": [
+          "0.77",
+          "0.95",
+          "0.85",
+          "180",
+          "10",
+          "190"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            180,
+            10
+          ],
+          [
+            54,
+            21
+          ]
+        ],
+        "reported_row_totals": [
+          190,
+          75
+        ],
+        "reported_col_totals": [
+          234,
+          31
+        ],
+        "stated_subject_n": 265
+      },
+      "falsification_checks": {
+        "methods_quote": "Additionally, we report the classification accuracy (ACC) as implemented in scikit-learn"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 4 row accept, col accept (predicted)",
+          "literal": "180"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 4 row accept, col exclude (predicted)",
+          "literal": "10"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 4 row exclude, col accept (predicted)",
+          "literal": "54"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 4 row exclude, col exclude (predicted)",
+          "literal": "21"
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "Table 4 support, accept",
+          "literal": "190"
+        },
+        "reported_row_totals.1": {
+          "locator": 0,
+          "cell": "Table 4 support, exclude",
+          "literal": "75"
+        },
+        "reported_col_totals.0": {
+          "locator": 0,
+          "cell": "Table 4 avg/total row, predicted accept",
+          "literal": "234"
+        },
+        "reported_col_totals.1": {
+          "locator": 0,
+          "cell": "Table 4 avg/total row, predicted exclude",
+          "literal": "31"
+        },
+        "stated_subject_n": {
+          "locator": 0,
+          "cell": "Table 4 avg/total support",
+          "literal": "265"
+        }
+      }
+    }
+  ]
+}
