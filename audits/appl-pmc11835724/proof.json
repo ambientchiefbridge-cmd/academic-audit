@@ -1,0 +1,961 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc11835724",
+  "track": "applied-econ",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This study re-runs a machine-learning emulation of cancer drug trials on real-world patient records, and the patient-count tables were checked here. For ECOG status and year of diagnosis, the printed counts add exactly to the cohort total in all four cancers, and the aNSCLC practice-type counts do too. Race, region, insurance, and practice-type rows in the other blocks add to less than the cohort total with no missing row printed, so they were reported and not counted. The survival-benefit results depend on patient-level data that are not in the cached source, so they were not recomputed.",
+  "work_meta": {
+    "title": "Evaluating generalizability of oncology trial results to real-world patients using machine learning-based trial emulations.",
+    "doi": "10.1038/s41591-024-03352-5",
+    "pmcid": "PMC11835724",
+    "openalex_id": "",
+    "pub_year": 2025,
+    "journal_name": "Nature medicine",
+    "journal_issn": "1078-8956",
+    "subfield": "Economics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Xavier Orcutt",
+        "orcid": "0009-0005-3024-8298",
+        "position": "first"
+      },
+      {
+        "name": "Kan Chen",
+        "orcid": "0000-0003-4519-1894",
+        "position": "middle"
+      },
+      {
+        "name": "Ronac Mamtani",
+        "orcid": "0000-0002-8267-5356",
+        "position": "middle"
+      },
+      {
+        "name": "Qi Long",
+        "orcid": "0000-0003-0660-5230",
+        "position": "middle"
+      },
+      {
+        "name": "Ravi B Parikh",
+        "orcid": "0000-0003-2692-6306",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Emory University School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "Winship Cancer Institute",
+        "ror": null
+      },
+      {
+        "name": "Harvard University",
+        "ror": null
+      },
+      {
+        "name": "Perelman School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Table 1 ECOG score categories for aNSCLC sum to the printed cohort n",
+      "location": "Table 1, ECOG score rows",
+      "status": "pass",
+      "check_id": "chk-t1-ecog-ansclc-partition"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 ECOG score categories for mBC sum to the printed cohort n",
+      "location": "Table 1, ECOG score rows",
+      "status": "pass",
+      "check_id": "chk-t1-ecog-mbc-partition"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 ECOG score categories for mPC sum to the printed cohort n",
+      "location": "Table 1, ECOG score rows",
+      "status": "pass",
+      "check_id": "chk-t1-ecog-mpc-partition"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 ECOG score categories for mCRC sum to the printed cohort n",
+      "location": "Table 1, ECOG score rows",
+      "status": "pass",
+      "check_id": "chk-t1-ecog-mcrc-partition"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Year of metastatic diagnosis categories for aNSCLC sum to the printed cohort n",
+      "location": "Table 1, Year of metastatic diagnosis rows",
+      "status": "pass",
+      "check_id": "chk-t1-year-ansclc-partition"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Year of metastatic diagnosis categories for mBC sum to the printed cohort n",
+      "location": "Table 1, Year of metastatic diagnosis rows",
+      "status": "pass",
+      "check_id": "chk-t1-year-mbc-partition"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Year of metastatic diagnosis categories for mPC sum to the printed cohort n",
+      "location": "Table 1, Year of metastatic diagnosis rows",
+      "status": "pass",
+      "check_id": "chk-t1-year-mpc-partition"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Year of metastatic diagnosis categories for mCRC sum to the printed cohort n",
+      "location": "Table 1, Year of metastatic diagnosis rows",
+      "status": "pass",
+      "check_id": "chk-t1-year-mcrc-partition"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Practice type categories for aNSCLC sum to the printed cohort n",
+      "location": "Table 1, Practice type rows",
+      "status": "pass",
+      "check_id": "chk-t1-practice-ansclc-partition"
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: real-world median overall survival treatment benefit about 3 months lower than RCTs on average, with high-risk phenotypes faring worse",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "The average depends on a weighting across trials and phenotypes that the paper does not print; not recomputed from the printed table"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2: treatment minus control equals the printed Delta Arms column within printed rounding",
+      "location": "Table 2, all phenotype blocks",
+      "status": "untested",
+      "reason": "Checked by hand for 43 trial-phenotype rows with all three values printed; all within +/-0.1 (rounding of both arms). No kernel mode expresses a difference, so not counted"
+    },
+    {
+      "role": "secondary",
+      "claim": "Text: three of eleven low- and medium-risk trials and seven of eleven high-risk trials failed to reach a greater-than-3-month mOS benefit",
+      "location": "Results, paragraph after Table 2 discussion",
+      "status": "explained",
+      "reason": "High-risk count reproduces: 7 of 11 printed deltas are 3 months or less. Low-risk gives 3 of 10 computable rows (LATITUDE low-risk delta is n/a) and medium-risk gives 3 of 11; the sentence's combined grouping cannot be reproduced; reported, not counted"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 race rows (White, Black, Asian, Other) sum to the printed n in each cancer",
+      "location": "Table 1, Race row block",
+      "status": "inconclusive",
+      "reason": "Sums are below n by 7,678 (aNSCLC), 3,197 (mBC), 2,138 (mPC) and 3,648 (mCRC) with no missing or unknown row printed; the block is not a verified partition, so the kernel cannot run; not counted"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 region rows sum to the printed n in aNSCLC, mBC and mCRC",
+      "location": "Table 1, Region row block",
+      "status": "inconclusive",
+      "reason": "Sums are below n by 9,292 (aNSCLC), 7,258 (mBC) and 6,853 (mCRC); no missing row printed; not a verified partition; not counted"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 insurance rows (Commercial, Medicare, Medicaid) sum to the printed n in each cancer",
+      "location": "Table 1, Insurance row block",
+      "status": "inconclusive",
+      "reason": "Sums are below n by 13,986 (aNSCLC), 4,700 (mBC), 1,039 (mPC) and 5,416 (mCRC); no missing row printed; not a verified partition; not counted"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 practice-type rows sum to the printed n in mBC, mPC and mCRC",
+      "location": "Table 1, Practice type row block",
+      "status": "inconclusive",
+      "reason": "Sums are below n by 404 (mBC), 323 (mPC) and 317 (mCRC); no missing row printed; not a verified partition; not counted. The aNSCLC block reconciles exactly and is sealed"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 male sex percentages for each cancer",
+      "location": "Table 1, Male sex row",
+      "status": "untested",
+      "reason": "Single printed category per cancer (female not shown), so not a partition; percentages reproduce at one decimal from the printed counts (aNSCLC 52.29, mBC 1.18, mPC 100.00, mCRC 55.01); not counted"
+    },
+    {
+      "role": "supplement",
+      "claim": "Extended Data Tables 1-3 (hazard ratios, agreement metrics, RMST) and Supplementary Table 1 (model discrimination)",
+      "location": "Extended data; Supplementary information",
+      "status": "unavailable",
+      "reason": "Not present as parsed tables in the cached JATS source; the HR-based agreement claims and the AUC values were not checked"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-t1-ecog-ansclc-partition",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11835724",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "10,254 (54.2) 12,340 (36.0) Medicaid 3,281 (4.8) 2,746 (8.7) 705 (3.7) 2,794 (8.1) ECOG score 0 10,482 (15.3) 6,813 (21.5) 2,680 (14.2) 7,261 (21.2) 1 14,357 (21.0) 4,908 (15.5) 2,343 (12.4) 6,200 (18.1)",
+        "anchored_numbers": [
+          "10,482"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "patients with advanced cancer in the Flatiron Health dataset Characteristic aNSCLC mBC mPC mCRC n 68,483 31,677 18,927 34,315 Age at metastatic diagnosis, median (IQR) 70 (62-76) 64 (54-73) 74 (66-78) 65",
+          "anchored_numbers": [
+            "68,483"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "705 (3.7) 2,794 (8.1) ECOG score 0 10,482 (15.3) 6,813 (21.5) 2,680 (14.2) 7,261 (21.2) 1 14,357 (21.0) 4,908 (15.5) 2,343 (12.4) 6,200 (18.1) ≥2 7,358 (10.7) 2,363 (7.5) 1,049 (5.5) 2,323 (6.8)",
+          "anchored_numbers": [
+            "14,357"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "(21.5) 2,680 (14.2) 7,261 (21.2) 1 14,357 (21.0) 4,908 (15.5) 2,343 (12.4) 6,200 (18.1) ≥2 7,358 (10.7) 2,363 (7.5) 1,049 (5.5) 2,323 (6.8) Unknown 36,286 (53.0) 17,593 (55.5) 12,855 (67.9) 18,531",
+          "anchored_numbers": [
+            "7,358"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "(15.5) 2,343 (12.4) 6,200 (18.1) ≥2 7,358 (10.7) 2,363 (7.5) 1,049 (5.5) 2,323 (6.8) Unknown 36,286 (53.0) 17,593 (55.5) 12,855 (67.9) 18,531 (54.0) Year of metastatic diagnosis 2011-2014 24,112 (35.2)",
+          "anchored_numbers": [
+            "36,286"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 68483,
+        "supplement_subgroup_ns": [
+          10482,
+          14357,
+          7358,
+          36286
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "input_bindings": {
+        "main_text_n": {
+          "locator": 1,
+          "cell": "Table 1 n, aNSCLC",
+          "literal": "68,483"
+        },
+        "supplement_subgroup_ns.1": {
+          "locator": 2,
+          "cell": "Table 1 ECOG 1, aNSCLC",
+          "literal": "14,357"
+        },
+        "supplement_subgroup_ns.2": {
+          "locator": 3,
+          "cell": "Table 1 ECOG ≥2, aNSCLC",
+          "literal": "7,358"
+        },
+        "supplement_subgroup_ns.3": {
+          "locator": 4,
+          "cell": "Table 1 ECOG Unknown, aNSCLC",
+          "literal": "36,286"
+        },
+        "supplement_subgroup_ns.0": {
+          "locator": 0,
+          "cell": "Table 1 ECOG 0, aNSCLC",
+          "literal": "10,482"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The final cohort comprised 68,483 patients with aNSCLC, 31,677 patients with mBC, 18,927 patients with mPC and 34,315 patients"
+      },
+      "counterfactual_summary": "Table 1, ECOG, aNSCLC. Printed n = 68,483. Printed mutually exclusive rows: 0 10,482 (15.3%); 1 14,357 (21.0%); ≥2 7,358 (10.7%); Unknown 36,286 (53.0%). Derived: the rows sum to 68,483, a gap of +0 against the printed n. Derived percentages from the printed counts, 15.306, 20.964, 10.744, 52.985, round to the printed 15.3, 21.0, 10.7, 53.0 at one decimal (tolerance 0.05). Partition basis: the table prints an explicit Unknown row, so the rows are exhaustive by the table's own labels. Declared missing or excluded = 0 because no excluded count is printed for this block. Kernel test: exact integer equality of the sum with the printed n."
+    },
+    {
+      "id": "chk-t1-ecog-mbc-partition",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11835724",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "12,340 (36.0) Medicaid 3,281 (4.8) 2,746 (8.7) 705 (3.7) 2,794 (8.1) ECOG score 0 10,482 (15.3) 6,813 (21.5) 2,680 (14.2) 7,261 (21.2) 1 14,357 (21.0) 4,908 (15.5) 2,343 (12.4) 6,200 (18.1) ≥2 7,358",
+        "anchored_numbers": [
+          "6,813"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "patients with advanced cancer in the Flatiron Health dataset Characteristic aNSCLC mBC mPC mCRC n 68,483 31,677 18,927 34,315 Age at metastatic diagnosis, median (IQR) 70 (62-76) 64 (54-73) 74 (66-78) 65",
+          "anchored_numbers": [
+            "31,677"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "2,794 (8.1) ECOG score 0 10,482 (15.3) 6,813 (21.5) 2,680 (14.2) 7,261 (21.2) 1 14,357 (21.0) 4,908 (15.5) 2,343 (12.4) 6,200 (18.1) ≥2 7,358 (10.7) 2,363 (7.5) 1,049 (5.5) 2,323 (6.8) Unknown 36,286",
+          "anchored_numbers": [
+            "4,908"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "(14.2) 7,261 (21.2) 1 14,357 (21.0) 4,908 (15.5) 2,343 (12.4) 6,200 (18.1) ≥2 7,358 (10.7) 2,363 (7.5) 1,049 (5.5) 2,323 (6.8) Unknown 36,286 (53.0) 17,593 (55.5) 12,855 (67.9) 18,531 (54.0) Year",
+          "anchored_numbers": [
+            "2,363"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "(12.4) 6,200 (18.1) ≥2 7,358 (10.7) 2,363 (7.5) 1,049 (5.5) 2,323 (6.8) Unknown 36,286 (53.0) 17,593 (55.5) 12,855 (67.9) 18,531 (54.0) Year of metastatic diagnosis 2011-2014 24,112 (35.2) 9,880 (31.2)",
+          "anchored_numbers": [
+            "17,593"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 31677,
+        "supplement_subgroup_ns": [
+          6813,
+          4908,
+          2363,
+          17593
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "input_bindings": {
+        "main_text_n": {
+          "locator": 1,
+          "cell": "Table 1 n, mBC",
+          "literal": "31,677"
+        },
+        "supplement_subgroup_ns.1": {
+          "locator": 2,
+          "cell": "Table 1 ECOG 1, mBC",
+          "literal": "4,908"
+        },
+        "supplement_subgroup_ns.2": {
+          "locator": 3,
+          "cell": "Table 1 ECOG ≥2, mBC",
+          "literal": "2,363"
+        },
+        "supplement_subgroup_ns.3": {
+          "locator": 4,
+          "cell": "Table 1 ECOG Unknown, mBC",
+          "literal": "17,593"
+        },
+        "supplement_subgroup_ns.0": {
+          "locator": 0,
+          "cell": "Table 1 ECOG 0, mBC",
+          "literal": "6,813"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The final cohort comprised 68,483 patients with aNSCLC, 31,677 patients with mBC, 18,927 patients with mPC and 34,315 patients"
+      },
+      "counterfactual_summary": "Table 1, ECOG, mBC. Printed n = 31,677. Printed mutually exclusive rows: 0 6,813 (21.5%); 1 4,908 (15.5%); ≥2 2,363 (7.5%); Unknown 17,593 (55.5%). Derived: the rows sum to 31,677, a gap of +0 against the printed n. Derived percentages from the printed counts, 21.508, 15.494, 7.460, 55.539, round to the printed 21.5, 15.5, 7.5, 55.5 at one decimal (tolerance 0.05). Partition basis: the table prints an explicit Unknown row, so the rows are exhaustive by the table's own labels. Declared missing or excluded = 0 because no excluded count is printed for this block. Kernel test: exact integer equality of the sum with the printed n."
+    },
+    {
+      "id": "chk-t1-ecog-mpc-partition",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11835724",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "Medicaid 3,281 (4.8) 2,746 (8.7) 705 (3.7) 2,794 (8.1) ECOG score 0 10,482 (15.3) 6,813 (21.5) 2,680 (14.2) 7,261 (21.2) 1 14,357 (21.0) 4,908 (15.5) 2,343 (12.4) 6,200 (18.1) ≥2 7,358 (10.7) 2,363",
+        "anchored_numbers": [
+          "2,680"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "patients with advanced cancer in the Flatiron Health dataset Characteristic aNSCLC mBC mPC mCRC n 68,483 31,677 18,927 34,315 Age at metastatic diagnosis, median (IQR) 70 (62-76) 64 (54-73) 74 (66-78) 65",
+          "anchored_numbers": [
+            "18,927"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "score 0 10,482 (15.3) 6,813 (21.5) 2,680 (14.2) 7,261 (21.2) 1 14,357 (21.0) 4,908 (15.5) 2,343 (12.4) 6,200 (18.1) ≥2 7,358 (10.7) 2,363 (7.5) 1,049 (5.5) 2,323 (6.8) Unknown 36,286 (53.0) 17,593",
+          "anchored_numbers": [
+            "2,343"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "(21.2) 1 14,357 (21.0) 4,908 (15.5) 2,343 (12.4) 6,200 (18.1) ≥2 7,358 (10.7) 2,363 (7.5) 1,049 (5.5) 2,323 (6.8) Unknown 36,286 (53.0) 17,593 (55.5) 12,855 (67.9) 18,531 (54.0) Year of metastatic",
+          "anchored_numbers": [
+            "1,049"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "(18.1) ≥2 7,358 (10.7) 2,363 (7.5) 1,049 (5.5) 2,323 (6.8) Unknown 36,286 (53.0) 17,593 (55.5) 12,855 (67.9) 18,531 (54.0) Year of metastatic diagnosis 2011-2014 24,112 (35.2) 9,880 (31.2) 3,553 (18.8)",
+          "anchored_numbers": [
+            "12,855"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 18927,
+        "supplement_subgroup_ns": [
+          2680,
+          2343,
+          1049,
+          12855
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "input_bindings": {
+        "main_text_n": {
+          "locator": 1,
+          "cell": "Table 1 n, mPC",
+          "literal": "18,927"
+        },
+        "supplement_subgroup_ns.1": {
+          "locator": 2,
+          "cell": "Table 1 ECOG 1, mPC",
+          "literal": "2,343"
+        },
+        "supplement_subgroup_ns.2": {
+          "locator": 3,
+          "cell": "Table 1 ECOG ≥2, mPC",
+          "literal": "1,049"
+        },
+        "supplement_subgroup_ns.3": {
+          "locator": 4,
+          "cell": "Table 1 ECOG Unknown, mPC",
+          "literal": "12,855"
+        },
+        "supplement_subgroup_ns.0": {
+          "locator": 0,
+          "cell": "Table 1 ECOG 0, mPC",
+          "literal": "2,680"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The final cohort comprised 68,483 patients with aNSCLC, 31,677 patients with mBC, 18,927 patients with mPC and 34,315 patients"
+      },
+      "counterfactual_summary": "Table 1, ECOG, mPC. Printed n = 18,927. Printed mutually exclusive rows: 0 2,680 (14.2%); 1 2,343 (12.4%); ≥2 1,049 (5.5%); Unknown 12,855 (67.9%). Derived: the rows sum to 18,927, a gap of +0 against the printed n. Derived percentages from the printed counts, 14.160, 12.379, 5.542, 67.919, round to the printed 14.2, 12.4, 5.5, 67.9 at one decimal (tolerance 0.05). Partition basis: the table prints an explicit Unknown row, so the rows are exhaustive by the table's own labels. Declared missing or excluded = 0 because no excluded count is printed for this block. Kernel test: exact integer equality of the sum with the printed n."
+    },
+    {
+      "id": "chk-t1-ecog-mcrc-partition",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11835724",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "(4.8) 2,746 (8.7) 705 (3.7) 2,794 (8.1) ECOG score 0 10,482 (15.3) 6,813 (21.5) 2,680 (14.2) 7,261 (21.2) 1 14,357 (21.0) 4,908 (15.5) 2,343 (12.4) 6,200 (18.1) ≥2 7,358 (10.7) 2,363 (7.5) 1,049 (5.5)",
+        "anchored_numbers": [
+          "7,261"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "patients with advanced cancer in the Flatiron Health dataset Characteristic aNSCLC mBC mPC mCRC n 68,483 31,677 18,927 34,315 Age at metastatic diagnosis, median (IQR) 70 (62-76) 64 (54-73) 74 (66-78) 65",
+          "anchored_numbers": [
+            "34,315"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "10,482 (15.3) 6,813 (21.5) 2,680 (14.2) 7,261 (21.2) 1 14,357 (21.0) 4,908 (15.5) 2,343 (12.4) 6,200 (18.1) ≥2 7,358 (10.7) 2,363 (7.5) 1,049 (5.5) 2,323 (6.8) Unknown 36,286 (53.0) 17,593 (55.5) 12,855",
+          "anchored_numbers": [
+            "6,200"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "14,357 (21.0) 4,908 (15.5) 2,343 (12.4) 6,200 (18.1) ≥2 7,358 (10.7) 2,363 (7.5) 1,049 (5.5) 2,323 (6.8) Unknown 36,286 (53.0) 17,593 (55.5) 12,855 (67.9) 18,531 (54.0) Year of metastatic diagnosis",
+          "anchored_numbers": [
+            "2,323"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "(10.7) 2,363 (7.5) 1,049 (5.5) 2,323 (6.8) Unknown 36,286 (53.0) 17,593 (55.5) 12,855 (67.9) 18,531 (54.0) Year of metastatic diagnosis 2011-2014 24,112 (35.2) 9,880 (31.2) 3,553 (18.8) 6,960 (20.3)",
+          "anchored_numbers": [
+            "18,531"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 34315,
+        "supplement_subgroup_ns": [
+          7261,
+          6200,
+          2323,
+          18531
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "input_bindings": {
+        "main_text_n": {
+          "locator": 1,
+          "cell": "Table 1 n, mCRC",
+          "literal": "34,315"
+        },
+        "supplement_subgroup_ns.1": {
+          "locator": 2,
+          "cell": "Table 1 ECOG 1, mCRC",
+          "literal": "6,200"
+        },
+        "supplement_subgroup_ns.2": {
+          "locator": 3,
+          "cell": "Table 1 ECOG ≥2, mCRC",
+          "literal": "2,323"
+        },
+        "supplement_subgroup_ns.3": {
+          "locator": 4,
+          "cell": "Table 1 ECOG Unknown, mCRC",
+          "literal": "18,531"
+        },
+        "supplement_subgroup_ns.0": {
+          "locator": 0,
+          "cell": "Table 1 ECOG 0, mCRC",
+          "literal": "7,261"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The final cohort comprised 68,483 patients with aNSCLC, 31,677 patients with mBC, 18,927 patients with mPC and 34,315 patients"
+      },
+      "counterfactual_summary": "Table 1, ECOG, mCRC. Printed n = 34,315. Printed mutually exclusive rows: 0 7,261 (21.2%); 1 6,200 (18.1%); ≥2 2,323 (6.8%); Unknown 18,531 (54.0%). Derived: the rows sum to 34,315, a gap of +0 against the printed n. Derived percentages from the printed counts, 21.160, 18.068, 6.770, 54.003, round to the printed 21.2, 18.1, 6.8, 54.0 at one decimal (tolerance 0.05). Partition basis: the table prints an explicit Unknown row, so the rows are exhaustive by the table's own labels. Declared missing or excluded = 0 because no excluded count is printed for this block. Kernel test: exact integer equality of the sum with the printed n."
+    },
+    {
+      "id": "chk-t1-year-ansclc-partition",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11835724",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "36,286 (53.0) 17,593 (55.5) 12,855 (67.9) 18,531 (54.0) Year of metastatic diagnosis 2011-2014 24,112 (35.2) 9,880 (31.2) 3,553 (18.8) 6,960 (20.3) 2015-2018 30,871 (45.1) 12,259 (38.7) 8,236 (43.5)",
+        "anchored_numbers": [
+          "24,112"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "patients with advanced cancer in the Flatiron Health dataset Characteristic aNSCLC mBC mPC mCRC n 68,483 31,677 18,927 34,315 Age at metastatic diagnosis, median (IQR) 70 (62-76) 64 (54-73) 74 (66-78) 65",
+          "anchored_numbers": [
+            "68,483"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "metastatic diagnosis 2011-2014 24,112 (35.2) 9,880 (31.2) 3,553 (18.8) 6,960 (20.3) 2015-2018 30,871 (45.1) 12,259 (38.7) 8,236 (43.5) 15,470 (45.1) 2019-2022 13,500 (19.7) 9,538 (30.1) 7,138 (37.7)",
+          "anchored_numbers": [
+            "30,871"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "(18.8) 6,960 (20.3) 2015-2018 30,871 (45.1) 12,259 (38.7) 8,236 (43.5) 15,470 (45.1) 2019-2022 13,500 (19.7) 9,538 (30.1) 7,138 (37.7) 11,885 (34.6) Weight loss > 10%, n (%) 6,305 (9.2) 1,856 (5.9) 429",
+          "anchored_numbers": [
+            "13,500"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 68483,
+        "supplement_subgroup_ns": [
+          24112,
+          30871,
+          13500
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "input_bindings": {
+        "main_text_n": {
+          "locator": 1,
+          "cell": "Table 1 n, aNSCLC",
+          "literal": "68,483"
+        },
+        "supplement_subgroup_ns.1": {
+          "locator": 2,
+          "cell": "Table 1 Year 2015-2018, aNSCLC",
+          "literal": "30,871"
+        },
+        "supplement_subgroup_ns.2": {
+          "locator": 3,
+          "cell": "Table 1 Year 2019-2022, aNSCLC",
+          "literal": "13,500"
+        },
+        "supplement_subgroup_ns.0": {
+          "locator": 0,
+          "cell": "Table 1 Year 2011-2014, aNSCLC",
+          "literal": "24,112"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The final cohort comprised 68,483 patients with aNSCLC, 31,677 patients with mBC, 18,927 patients with mPC and 34,315 patients"
+      },
+      "counterfactual_summary": "Table 1, Year, aNSCLC. Printed n = 68,483. Printed mutually exclusive rows: 2011-2014 24,112 (35.2%); 2015-2018 30,871 (45.1%); 2019-2022 13,500 (19.7%). Derived: the rows sum to 68,483, a gap of +0 against the printed n. Derived percentages from the printed counts, 35.209, 45.078, 19.713, round to the printed 35.2, 45.1, 19.7 at one decimal (tolerance 0.05). Partition basis: the printed rows are the only categories shown for this variable; the sum equals the printed n exactly. Declared missing or excluded = 0 because no excluded count is printed for this block. Kernel test: exact integer equality of the sum with the printed n."
+    },
+    {
+      "id": "chk-t1-year-mbc-partition",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11835724",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "17,593 (55.5) 12,855 (67.9) 18,531 (54.0) Year of metastatic diagnosis 2011-2014 24,112 (35.2) 9,880 (31.2) 3,553 (18.8) 6,960 (20.3) 2015-2018 30,871 (45.1) 12,259 (38.7) 8,236 (43.5) 15,470 (45.1)",
+        "anchored_numbers": [
+          "9,880"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "patients with advanced cancer in the Flatiron Health dataset Characteristic aNSCLC mBC mPC mCRC n 68,483 31,677 18,927 34,315 Age at metastatic diagnosis, median (IQR) 70 (62-76) 64 (54-73) 74 (66-78) 65",
+          "anchored_numbers": [
+            "31,677"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "diagnosis 2011-2014 24,112 (35.2) 9,880 (31.2) 3,553 (18.8) 6,960 (20.3) 2015-2018 30,871 (45.1) 12,259 (38.7) 8,236 (43.5) 15,470 (45.1) 2019-2022 13,500 (19.7) 9,538 (30.1) 7,138 (37.7) 11,885 (34.6)",
+          "anchored_numbers": [
+            "12,259"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "(20.3) 2015-2018 30,871 (45.1) 12,259 (38.7) 8,236 (43.5) 15,470 (45.1) 2019-2022 13,500 (19.7) 9,538 (30.1) 7,138 (37.7) 11,885 (34.6) Weight loss > 10%, n (%) 6,305 (9.2) 1,856 (5.9) 429 (2.3) 3,140",
+          "anchored_numbers": [
+            "9,538"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 31677,
+        "supplement_subgroup_ns": [
+          9880,
+          12259,
+          9538
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "input_bindings": {
+        "main_text_n": {
+          "locator": 1,
+          "cell": "Table 1 n, mBC",
+          "literal": "31,677"
+        },
+        "supplement_subgroup_ns.1": {
+          "locator": 2,
+          "cell": "Table 1 Year 2015-2018, mBC",
+          "literal": "12,259"
+        },
+        "supplement_subgroup_ns.2": {
+          "locator": 3,
+          "cell": "Table 1 Year 2019-2022, mBC",
+          "literal": "9,538"
+        },
+        "supplement_subgroup_ns.0": {
+          "locator": 0,
+          "cell": "Table 1 Year 2011-2014, mBC",
+          "literal": "9,880"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The final cohort comprised 68,483 patients with aNSCLC, 31,677 patients with mBC, 18,927 patients with mPC and 34,315 patients"
+      },
+      "counterfactual_summary": "Table 1, Year, mBC. Printed n = 31,677. Printed mutually exclusive rows: 2011-2014 9,880 (31.2%); 2015-2018 12,259 (38.7%); 2019-2022 9,538 (30.1%). Derived: the rows sum to 31,677, a gap of +0 against the printed n. Derived percentages from the printed counts, 31.190, 38.700, 30.110, round to the printed 31.2, 38.7, 30.1 at one decimal (tolerance 0.05). Partition basis: the printed rows are the only categories shown for this variable; the sum equals the printed n exactly. Declared missing or excluded = 0 because no excluded count is printed for this block. Kernel test: exact integer equality of the sum with the printed n."
+    },
+    {
+      "id": "chk-t1-year-mpc-partition",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11835724",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "12,855 (67.9) 18,531 (54.0) Year of metastatic diagnosis 2011-2014 24,112 (35.2) 9,880 (31.2) 3,553 (18.8) 6,960 (20.3) 2015-2018 30,871 (45.1) 12,259 (38.7) 8,236 (43.5) 15,470 (45.1) 2019-2022 13,500",
+        "anchored_numbers": [
+          "3,553"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "patients with advanced cancer in the Flatiron Health dataset Characteristic aNSCLC mBC mPC mCRC n 68,483 31,677 18,927 34,315 Age at metastatic diagnosis, median (IQR) 70 (62-76) 64 (54-73) 74 (66-78) 65",
+          "anchored_numbers": [
+            "18,927"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "24,112 (35.2) 9,880 (31.2) 3,553 (18.8) 6,960 (20.3) 2015-2018 30,871 (45.1) 12,259 (38.7) 8,236 (43.5) 15,470 (45.1) 2019-2022 13,500 (19.7) 9,538 (30.1) 7,138 (37.7) 11,885 (34.6) Weight loss",
+          "anchored_numbers": [
+            "8,236"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "30,871 (45.1) 12,259 (38.7) 8,236 (43.5) 15,470 (45.1) 2019-2022 13,500 (19.7) 9,538 (30.1) 7,138 (37.7) 11,885 (34.6) Weight loss > 10%, n (%) 6,305 (9.2) 1,856 (5.9) 429 (2.3) 3,140 (9.2) Labs,",
+          "anchored_numbers": [
+            "7,138"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 18927,
+        "supplement_subgroup_ns": [
+          3553,
+          8236,
+          7138
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "input_bindings": {
+        "main_text_n": {
+          "locator": 1,
+          "cell": "Table 1 n, mPC",
+          "literal": "18,927"
+        },
+        "supplement_subgroup_ns.1": {
+          "locator": 2,
+          "cell": "Table 1 Year 2015-2018, mPC",
+          "literal": "8,236"
+        },
+        "supplement_subgroup_ns.2": {
+          "locator": 3,
+          "cell": "Table 1 Year 2019-2022, mPC",
+          "literal": "7,138"
+        },
+        "supplement_subgroup_ns.0": {
+          "locator": 0,
+          "cell": "Table 1 Year 2011-2014, mPC",
+          "literal": "3,553"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The final cohort comprised 68,483 patients with aNSCLC, 31,677 patients with mBC, 18,927 patients with mPC and 34,315 patients"
+      },
+      "counterfactual_summary": "Table 1, Year, mPC. Printed n = 18,927. Printed mutually exclusive rows: 2011-2014 3,553 (18.8%); 2015-2018 8,236 (43.5%); 2019-2022 7,138 (37.7%). Derived: the rows sum to 18,927, a gap of +0 against the printed n. Derived percentages from the printed counts, 18.772, 43.515, 37.713, round to the printed 18.8, 43.5, 37.7 at one decimal (tolerance 0.05). Partition basis: the printed rows are the only categories shown for this variable; the sum equals the printed n exactly. Declared missing or excluded = 0 because no excluded count is printed for this block. Kernel test: exact integer equality of the sum with the printed n."
+    },
+    {
+      "id": "chk-t1-year-mcrc-partition",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11835724",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "18,531 (54.0) Year of metastatic diagnosis 2011-2014 24,112 (35.2) 9,880 (31.2) 3,553 (18.8) 6,960 (20.3) 2015-2018 30,871 (45.1) 12,259 (38.7) 8,236 (43.5) 15,470 (45.1) 2019-2022 13,500 (19.7) 9,538",
+        "anchored_numbers": [
+          "6,960"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "patients with advanced cancer in the Flatiron Health dataset Characteristic aNSCLC mBC mPC mCRC n 68,483 31,677 18,927 34,315 Age at metastatic diagnosis, median (IQR) 70 (62-76) 64 (54-73) 74 (66-78) 65",
+          "anchored_numbers": [
+            "34,315"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "9,880 (31.2) 3,553 (18.8) 6,960 (20.3) 2015-2018 30,871 (45.1) 12,259 (38.7) 8,236 (43.5) 15,470 (45.1) 2019-2022 13,500 (19.7) 9,538 (30.1) 7,138 (37.7) 11,885 (34.6) Weight loss > 10%, n (%) 6,305",
+          "anchored_numbers": [
+            "15,470"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "12,259 (38.7) 8,236 (43.5) 15,470 (45.1) 2019-2022 13,500 (19.7) 9,538 (30.1) 7,138 (37.7) 11,885 (34.6) Weight loss > 10%, n (%) 6,305 (9.2) 1,856 (5.9) 429 (2.3) 3,140 (9.2) Labs, n (%) Creatinine",
+          "anchored_numbers": [
+            "11,885"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 34315,
+        "supplement_subgroup_ns": [
+          6960,
+          15470,
+          11885
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "input_bindings": {
+        "main_text_n": {
+          "locator": 1,
+          "cell": "Table 1 n, mCRC",
+          "literal": "34,315"
+        },
+        "supplement_subgroup_ns.1": {
+          "locator": 2,
+          "cell": "Table 1 Year 2015-2018, mCRC",
+          "literal": "15,470"
+        },
+        "supplement_subgroup_ns.2": {
+          "locator": 3,
+          "cell": "Table 1 Year 2019-2022, mCRC",
+          "literal": "11,885"
+        },
+        "supplement_subgroup_ns.0": {
+          "locator": 0,
+          "cell": "Table 1 Year 2011-2014, mCRC",
+          "literal": "6,960"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The final cohort comprised 68,483 patients with aNSCLC, 31,677 patients with mBC, 18,927 patients with mPC and 34,315 patients"
+      },
+      "counterfactual_summary": "Table 1, Year, mCRC. Printed n = 34,315. Printed mutually exclusive rows: 2011-2014 6,960 (20.3%); 2015-2018 15,470 (45.1%); 2019-2022 11,885 (34.6%). Derived: the rows sum to 34,315, a gap of +0 against the printed n. Derived percentages from the printed counts, 20.283, 45.082, 34.635, round to the printed 20.3, 45.1, 34.6 at one decimal (tolerance 0.05). Partition basis: the printed rows are the only categories shown for this variable; the sum equals the printed n exactly. Declared missing or excluded = 0 because no excluded count is printed for this block. Kernel test: exact integer equality of the sum with the printed n."
+    },
+    {
+      "id": "chk-t1-practice-ansclc-partition",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11835724",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "4,128 (12.0) West 10,171 (14.9) 4,882 (15.4) n/a 5,498 (16.0) Practice type, n (%) Community 61,870 (90.3) 26,002 (82.1) 16,134 (85.2) 29,246 (85.2) Academic 6,613 (9.7) 5,271 (16.6) 2,470 (13.1) 4,752",
+        "anchored_numbers": [
+          "61,870"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "patients with advanced cancer in the Flatiron Health dataset Characteristic aNSCLC mBC mPC mCRC n 68,483 31,677 18,927 34,315 Age at metastatic diagnosis, median (IQR) 70 (62-76) 64 (54-73) 74 (66-78) 65",
+          "anchored_numbers": [
+            "68,483"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11835724",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "verbatim_quote": "Practice type, n (%) Community 61,870 (90.3) 26,002 (82.1) 16,134 (85.2) 29,246 (85.2) Academic 6,613 (9.7) 5,271 (16.6) 2,470 (13.1) 4,752 (13.8) Insurance, n (%) Commercial 27,701 (40.4) 13,143 (41.5)",
+          "anchored_numbers": [
+            "6,613"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 68483,
+        "supplement_subgroup_ns": [
+          61870,
+          6613
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "input_bindings": {
+        "main_text_n": {
+          "locator": 1,
+          "cell": "Table 1 n, aNSCLC",
+          "literal": "68,483"
+        },
+        "supplement_subgroup_ns.1": {
+          "locator": 2,
+          "cell": "Table 1 Practice Academic, aNSCLC",
+          "literal": "6,613"
+        },
+        "supplement_subgroup_ns.0": {
+          "locator": 0,
+          "cell": "Table 1 Practice Community, aNSCLC",
+          "literal": "61,870"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The final cohort comprised 68,483 patients with aNSCLC, 31,677 patients with mBC, 18,927 patients with mPC and 34,315 patients"
+      },
+      "counterfactual_summary": "Table 1, Practice, aNSCLC. Printed n = 68,483. Printed mutually exclusive rows: Community 61,870 (90.3%); Academic 6,613 (9.7%). Derived: the rows sum to 68,483, a gap of +0 against the printed n. Derived percentages from the printed counts, 90.344, 9.656, round to the printed 90.3, 9.7 at one decimal (tolerance 0.05). Partition basis: the printed rows are the only categories shown for this variable; the sum equals the printed n exactly. Declared missing or excluded = 0 because no excluded count is printed for this block. Kernel test: exact integer equality of the sum with the printed n."
+    }
+  ]
+}
