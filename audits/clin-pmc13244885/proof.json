@@ -1,0 +1,256 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc13244885",
+  "track": "clinical-trials",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This study checks whether a blood-test and computer-score method can tell two kinds of heart attack apart. Of 123 patients, the paper reports 72 with type 1 and 51 with type 2 heart attacks, and those counts add up to 123 with the printed percentages. Its table also splits 46 women into 24 with type 1 and 22 with type 2, which also adds up. Other rows were recomputed or left unsealed, and one height mean misses its printed value by about 0.13 inch, which was recorded as a non-finding.",
+  "work_meta": {
+    "title": "Differentiating Type 1 and Type 2 myocardial infarction using a machine learning algorithm and biomarkers.",
+    "doi": "10.1016/j.ajem.2025.08.019",
+    "pmcid": "PMC13244885",
+    "openalex_id": "",
+    "pub_year": 2025,
+    "journal_name": "The American journal of emergency medicine",
+    "journal_issn": "0735-6757",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT01931852"
+    ],
+    "authors": [
+      {
+        "name": "Anna Snavely",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Laurel Jackson",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Christian John Hunter",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Gillian Murtagh",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Simon A Mahler",
+        "orcid": "0000-0003-2199-4078",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Wake Forest University School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "University of Maryland",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NHLBI NIH HHS",
+      "National Heart Lung and Blood Institute",
+      "Abbott Laboratories Inc",
+      "NCATS NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "check_id": "C01_type_split_partition",
+      "role": "primary",
+      "claim": "72 + 51 = 123 adjudicated MI patients by type (58.5% and 41.5%)",
+      "location": "Abstract, Results sentence",
+      "status": "pass",
+      "reason": "Printed type counts sum to the printed N, and both printed shares reproduce at the printed rounding."
+    },
+    {
+      "check_id": "C02_female_by_type_partition",
+      "role": "table",
+      "claim": "24 + 22 = 46 female patients by type, against 46 overall (37.4%)",
+      "location": "Table 1, Sex row",
+      "status": "pass",
+      "reason": "Printed type-specific counts sum to the overall count, and the printed shares reproduce at the printed rounding."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Hypertension row: 47 + 41 = 88 by type, with printed shares 65.3%, 80.4% and 71.5%",
+      "location": "Table 1, Hypertension row",
+      "status": "inconclusive",
+      "reason": "The count sum and all three printed shares reproduce at printed rounding. Not sealed: the sealing gate requires two distinct anchored quotes, and the hypertension counts appear only in this table row."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: N = 123, 37.4% female, 58.5% type 1, 41.5% type 2; AUC and CI values",
+      "location": "Abstract, Results",
+      "status": "pass",
+      "check_id": "C01_type_split_partition",
+      "reason": "Used as the source of the N and type counts in C01. AUC and CI values were not sealed (see report.md)."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 continuous rows (age, weight, height) by type",
+      "location": "Table 1, Age, Weight and Height rows",
+      "status": "inconclusive",
+      "reason": "Raw type-weighted means were recomputed. Age and weight reproduce within rounding bounds. Height misses the printed value by about 0.13 inch, below the 0.2 threshold, and is recorded as a non-finding. Not sealed: mean conservation is not counted here."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 AUC values with 95% CIs and DeLong p-values",
+      "location": "Table 2",
+      "status": "untested",
+      "reason": "CI midpoints are symmetric around each printed AUC, which is containment-only. DeLong p-values need patient-level data that are not in the paper."
+    },
+    {
+      "role": "table",
+      "claim": "Tables 3 and 4 sensitivity, specificity, PPV, NPV and likelihood ratios",
+      "location": "Tables 3 and 4",
+      "status": "inconclusive",
+      "reason": "A 2x2 reconstruction reproduces the printed sensitivity, specificity, PPV, NPV and LR values at printed rounding. The cell counts are not printed, so they cannot be bound to source text and are not sealed."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary material listed by precheck",
+      "location": "Precheck supplement list (one file)",
+      "status": "unavailable",
+      "reason": "Precheck listed one supplement file. It was not examined in this bundle."
+    }
+  ],
+  "checks": [
+    {
+      "id": "C01_type_split_partition",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            72,
+            51
+          ],
+          "unit": "observations",
+          "partition": true,
+          "reported_total": 123
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13244885",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Among 123 patients with adjudicated MI, the mean age was 60±12 years and 37.4% (46/123) were female. Type 1 MI occurred in 58.5% (72/123) and type 2 MI in 41.5% (51/123).",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "123",
+          "72",
+          "51"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13244885",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Among these patients, type 1 MI occurred in 58.5 % (72/123) and type 2 MI in 41.5 % (51/123).",
+          "xpath": ".//sec[@id='S13']",
+          "anchored_numbers": [
+            "72",
+            "51",
+            "123"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Type 1 MI patients (72/123, 58.5%)",
+          "literal": "72"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Type 2 MI patients (51/123, 41.5%)",
+          "literal": "51"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Adjudicated MI patients (N = 123)",
+          "literal": "123"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Methods: We conducted a secondary analysis of the multisite CMR-IMPACT trial, which prospectively enrolled adults with symptoms of acute"
+      }
+    },
+    {
+      "id": "C02_female_by_type_partition",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            24,
+            22
+          ],
+          "unit": "observations",
+          "partition": true,
+          "reported_total": 46
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13244885",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Sex Female 46 (37.4 %) 24 (33.3 %) 22 (43.1 %)",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "46",
+          "24",
+          "22"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13244885",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Among 123 patients with adjudicated MI, the mean age was 60±12 years and 37.4% (46/123) were female. Type 1 MI occurred in 58.5% (72/123) and type 2 MI in 41.5% (51/123).",
+          "xpath": ".//abstract",
+          "anchored_numbers": [
+            "46",
+            "123"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Type 1 female (n = 24, 33.3%)",
+          "literal": "24"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Type 2 female (n = 22, 43.1%)",
+          "literal": "22"
+        },
+        "inputs.reported_total": {
+          "locator": 1,
+          "cell": "Overall female (n = 46, 37.4%)",
+          "literal": "46"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Methods: We conducted a secondary analysis of the multisite CMR-IMPACT trial, which prospectively enrolled adults with symptoms of acute"
+      }
+    }
+  ]
+}
