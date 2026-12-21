@@ -1,0 +1,776 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc6993992",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This audit re-checks the performance table of a tool that converts clinical notes into a standard health-record format. For 17 of 19 element results, the printed F score matches the printed precision and recall within rounding, and the abstract's score ranges match the table. Two results sit within 0.2 point of their rounding bounds and are not counted. The claim that performance does not decline against the original tools was not settled, because three elements fall below the printed baseline range.",
+  "work_meta": {
+    "title": "Developing a scalable FHIR-based clinical data normalization pipeline for standardizing and integrating unstructured and structured electronic health record data.",
+    "doi": "10.1093/jamiaopen/ooz056",
+    "pmcid": "PMC6993992",
+    "openalex_id": "W2980488626",
+    "pub_year": 2019,
+    "journal_name": "JAMIA Open",
+    "journal_issn": "2574-2531",
+    "subfield": "Health Information Management",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Na Hong",
+        "orcid": "0000-0001-6798-1761",
+        "position": "first",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Mayo Clinic",
+            "ror": "02qp3tb03"
+          }
+        ]
+      },
+      {
+        "name": "Andrew Wen",
+        "orcid": "0000-0001-9090-8028",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Mayo Clinic",
+            "ror": "02qp3tb03"
+          }
+        ]
+      },
+      {
+        "name": "Feichen Shen",
+        "orcid": "0000-0002-7803-2331",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Mayo Clinic",
+            "ror": "02qp3tb03"
+          }
+        ]
+      },
+      {
+        "name": "Sunghwan Sohn",
+        "orcid": "0000-0001-8256-2602",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Mayo Clinic",
+            "ror": "02qp3tb03"
+          }
+        ]
+      },
+      {
+        "name": "Chen Wang",
+        "orcid": "0000-0003-2638-3081",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Mayo Clinic",
+            "ror": "02qp3tb03"
+          }
+        ]
+      },
+      {
+        "name": "Hongfang Liu",
+        "orcid": "0000-0003-2570-3741",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Mayo Clinic",
+            "ror": "02qp3tb03"
+          }
+        ]
+      },
+      {
+        "name": "Guoqian Jiang",
+        "orcid": "0000-0003-2940-0019",
+        "position": "last",
+        "is_corresponding": true,
+        "institutions": [
+          {
+            "name": "Mayo Clinic",
+            "ror": "02qp3tb03"
+          }
+        ]
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Mayo Clinic",
+        "ror": "02qp3tb03"
+      }
+    ],
+    "funders": [
+      "NIH",
+      "National Institutes of Health",
+      "NHGRI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": "2019-06-25",
+      "accepted_date": "2019-10-01",
+      "published_date": "2019-10-18",
+      "turnaround_days": 98
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "The NLP2FHIR pipeline does not cause a decrease in performance relative to the original NLP tools",
+      "location": "Results, paragraph after Table 5",
+      "status": "inconclusive",
+      "reason": "no check tests the comparison directly; three elements sit below the printed baseline range for their resource (Condition.bodySite 0.718, Condition.severity 0.690, Procedure.code 0.746 against cTAKES 0.768-0.954)"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 row MedicationStatement.medicationCodeableConcept: printed F score 0.988 matches printed precision 0.996 and recall 0.982 within rounding",
+      "location": "Table 5",
+      "status": "pass",
+      "check_id": "chk-1"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 row Dosage.timing.repeat.frequency: printed F score 0.832 matches printed precision 0.795 and recall 0.873 within rounding",
+      "location": "Table 5",
+      "status": "pass",
+      "check_id": "chk-2"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 row Dosage.timing.repeat.period: printed F score 0.936 matches printed precision 0.959 and recall 0.914 within rounding",
+      "location": "Table 5",
+      "status": "pass",
+      "check_id": "chk-3"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 row Dosage.timing.repeat.duration: printed F score 0.750 matches printed precision 0.600 and recall 1 within rounding",
+      "location": "Table 5",
+      "status": "pass",
+      "check_id": "chk-4"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 row Medication.ingredient.amount.numerator.quantity.value: printed F score 0.869 matches printed precision 0.930 and recall 0.815 within rounding",
+      "location": "Table 5",
+      "status": "pass",
+      "check_id": "chk-5"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 row Medication.form: printed F score 0.779 matches printed precision 0.871 and recall 0.704 within rounding",
+      "location": "Table 5",
+      "status": "pass",
+      "check_id": "chk-6"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 row Dosage.timing.repeat.when: printed F score 0.727 matches printed precision 1 and recall 0.571 within rounding",
+      "location": "Table 5",
+      "status": "pass",
+      "check_id": "chk-7"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 row Dosage.asNeededBoolean: printed F score 0.712 matches printed precision 0.913 and recall 0.583 within rounding",
+      "location": "Table 5",
+      "status": "pass",
+      "check_id": "chk-8"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 row Condition.code: printed F score 0.771 matches printed precision 0.865 and recall 0.696 within rounding",
+      "location": "Table 5",
+      "status": "pass",
+      "check_id": "chk-9"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 row Condition.bodySite: printed F score 0.718 matches printed precision 0.871 and recall 0.611 within rounding",
+      "location": "Table 5",
+      "status": "pass",
+      "check_id": "chk-10"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 row Condition.severity: printed F score 0.690 matches printed precision 0.909 and recall 0.556 within rounding",
+      "location": "Table 5",
+      "status": "pass",
+      "check_id": "chk-11"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 row Condition.extension.negated_modifier: printed F score 0.995 matches printed precision 0.992 and recall 0.998 within rounding",
+      "location": "Table 5",
+      "status": "pass",
+      "check_id": "chk-12"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 row Procedure.code: printed F score 0.746 matches printed precision 0.889 and recall 0.643 within rounding",
+      "location": "Table 5",
+      "status": "pass",
+      "check_id": "chk-13"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 row Procedure.bodySite: printed F score 0.844 matches printed precision 0.895 and recall 0.798 within rounding",
+      "location": "Table 5",
+      "status": "pass",
+      "check_id": "chk-14"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 row FamilyMemberHistory.condition.code: printed F score 0.813 matches printed precision 0.940 and recall 0.716 within rounding",
+      "location": "Table 5",
+      "status": "pass",
+      "check_id": "chk-15"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 row FamilyMemberHistory.extension.negated_modifier: printed F score 0.952 matches printed precision 0.937 and recall 0.967 within rounding",
+      "location": "Table 5",
+      "status": "pass",
+      "check_id": "chk-16"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 row FamilyMemberHistory.relationship: printed F score 0.747 matches printed precision 0.756 and recall 0.739 within rounding",
+      "location": "Table 5",
+      "status": "pass",
+      "check_id": "chk-17"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 row Dosage.route: printed F 0.878 against precision 0.957 and recall 0.816",
+      "location": "Table 5",
+      "status": "explained",
+      "reason": "derived F 0.8809 with rounding bounds 0.8804 to 0.8814; the miss is 0.19 point, under the 0.2 point threshold, so not counted"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 row numerator.quantity.unit: printed F 0.911 against precision 0.926 and recall 0.899",
+      "location": "Table 5",
+      "status": "explained",
+      "reason": "derived F 0.9123 with rounding bounds 0.9118 to 0.9128; the miss is 0.03 point, under the 0.2 point threshold, so not counted"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 baseline column ranges (MedXN 0.581-0.954; cTAKES 0.768-0.954; MedTime 0.880)",
+      "location": "Table 5",
+      "status": "untested",
+      "reason": "baseline values are printed as ranges or single values from other tools and cannot be recomputed here"
+    },
+    {
+      "role": "table",
+      "claim": "Table 4 normalization rule counts 25, 10, 13 and 14 sum to 62, the total in the Results text",
+      "location": "Table 4 and Results",
+      "status": "untested",
+      "reason": "count-sum; the flow mode does not accept the unit 'rules', so reconciled by hand only (25+10+13+14=62)"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 lists 11 NLP-specific FHIR extensions, matching the text",
+      "location": "Table 2 and Results",
+      "status": "explained",
+      "reason": "eleven rows counted by hand; no printed numeric value to test"
+    },
+    {
+      "role": "table",
+      "claim": "Tables 1 and 3 describe mapping rules and structured data elements",
+      "location": "Tables 1 and 3",
+      "status": "untested",
+      "reason": "no printed numeric values to test"
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: F scores range from 0.69 to 0.99 across element groups, with per-group ranges",
+      "location": "Abstract",
+      "status": "explained",
+      "reason": "per-group ranges match Table 5 after rounding; the maximum 0.995 is printed as 0.99 (truncation pattern, not counted)"
+    },
+    {
+      "role": "abstract",
+      "claim": "Methods: standard precision, recall and F score measures against the annotation gold standard",
+      "location": "Methods",
+      "status": "untested",
+      "reason": "methods statement only; no printed confusion counts exist, so accuracy or confusion-matrix checks are not possible"
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Material S2 value sets and data type conformations",
+      "location": "Supplementary material",
+      "status": "untested",
+      "reason": "supplement not read and not in the cached source"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6993992",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Baseline F Score MedicationStatement and Medication MedicationStatement.medicationCodeableConcept 0.996 0.982 0.988 MedXN: 0.581-0.954MedTime: 0.880 Dosage.timing.repeat.frequency 0.795 0.873 0.832 Dosage.timing.repeat.period",
+        "xpath": ".//table-wrap[@id='ooz056-T5']",
+        "anchored_numbers": [
+          "0.996",
+          "0.982",
+          "0.988"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.996,
+        "reported_recall": 0.982,
+        "reported_f1": 0.988,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "We used standard measures (precision, recall, and F score)"
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6993992",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "MedicationStatement.medicationCodeableConcept 0.996 0.982 0.988 MedXN: 0.581-0.954MedTime: 0.880 Dosage.timing.repeat.frequency 0.795 0.873 0.832 Dosage.timing.repeat.period 0.959 0.914 0.936 Dosage.timing.repeat.duration 0.600 1 0.750",
+        "xpath": ".//table-wrap[@id='ooz056-T5']",
+        "anchored_numbers": [
+          "0.795",
+          "0.873",
+          "0.832"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.795,
+        "reported_recall": 0.873,
+        "reported_f1": 0.832,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "We used standard measures (precision, recall, and F score)"
+      }
+    },
+    {
+      "id": "chk-3",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6993992",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.581-0.954MedTime: 0.880 Dosage.timing.repeat.frequency 0.795 0.873 0.832 Dosage.timing.repeat.period 0.959 0.914 0.936 Dosage.timing.repeat.duration 0.600 1 0.750 Dosage.route 0.957 0.816 0.878 Medication.ingredient.amount.numerator.quantity.value",
+        "xpath": ".//table-wrap[@id='ooz056-T5']",
+        "anchored_numbers": [
+          "0.959",
+          "0.914",
+          "0.936"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.959,
+        "reported_recall": 0.914,
+        "reported_f1": 0.936,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "We used standard measures (precision, recall, and F score)"
+      }
+    },
+    {
+      "id": "chk-4",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6993992",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.795 0.873 0.832 Dosage.timing.repeat.period 0.959 0.914 0.936 Dosage.timing.repeat.duration 0.600 1 0.750 Dosage.route 0.957 0.816 0.878 Medication.ingredient.amount.numerator.quantity.value 0.930",
+        "xpath": ".//table-wrap[@id='ooz056-T5']",
+        "anchored_numbers": [
+          "0.600",
+          "1",
+          "0.750"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.6,
+        "reported_recall": 1.0,
+        "reported_f1": 0.75,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "We used standard measures (precision, recall, and F score)"
+      }
+    },
+    {
+      "id": "chk-5",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6993992",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.750 Dosage.route 0.957 0.816 0.878 Medication.ingredient.amount.numerator.quantity.value 0.930 0.815 0.869 Medication.ingredient.amount.numerator.quantity.unit 0.926 0.899 0.911 Medication.form 0.871",
+        "xpath": ".//table-wrap[@id='ooz056-T5']",
+        "anchored_numbers": [
+          "0.930",
+          "0.815",
+          "0.869"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.93,
+        "reported_recall": 0.815,
+        "reported_f1": 0.869,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "We used standard measures (precision, recall, and F score)"
+      }
+    },
+    {
+      "id": "chk-6",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6993992",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.869 Medication.ingredient.amount.numerator.quantity.unit 0.926 0.899 0.911 Medication.form 0.871 0.704 0.779 Dosage.timing.repeat.when 1 0.571 0.727 Dosage.asNeededBoolean 0.913 0.583 0.712 Condition",
+        "xpath": ".//table-wrap[@id='ooz056-T5']",
+        "anchored_numbers": [
+          "0.871",
+          "0.704",
+          "0.779"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.871,
+        "reported_recall": 0.704,
+        "reported_f1": 0.779,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "We used standard measures (precision, recall, and F score)"
+      }
+    },
+    {
+      "id": "chk-7",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6993992",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Medication.ingredient.amount.numerator.quantity.unit 0.926 0.899 0.911 Medication.form 0.871 0.704 0.779 Dosage.timing.repeat.when 1 0.571 0.727 Dosage.asNeededBoolean 0.913 0.583 0.712 Condition Condition.code 0.865 0.696 0.771 cTAKES:",
+        "xpath": ".//table-wrap[@id='ooz056-T5']",
+        "anchored_numbers": [
+          "1",
+          "0.571",
+          "0.727"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 1.0,
+        "reported_recall": 0.571,
+        "reported_f1": 0.727,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "We used standard measures (precision, recall, and F score)"
+      }
+    },
+    {
+      "id": "chk-8",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6993992",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Medication.form 0.871 0.704 0.779 Dosage.timing.repeat.when 1 0.571 0.727 Dosage.asNeededBoolean 0.913 0.583 0.712 Condition Condition.code 0.865 0.696 0.771 cTAKES: 0.768-0.954 Condition.bodySite 0.871 0.611",
+        "xpath": ".//table-wrap[@id='ooz056-T5']",
+        "anchored_numbers": [
+          "0.913",
+          "0.583",
+          "0.712"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.913,
+        "reported_recall": 0.583,
+        "reported_f1": 0.712,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "We used standard measures (precision, recall, and F score)"
+      }
+    },
+    {
+      "id": "chk-9",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6993992",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Dosage.timing.repeat.when 1 0.571 0.727 Dosage.asNeededBoolean 0.913 0.583 0.712 Condition Condition.code 0.865 0.696 0.771 cTAKES: 0.768-0.954 Condition.bodySite 0.871 0.611 0.718 Condition.severity 0.909 0.556 0.690",
+        "xpath": ".//table-wrap[@id='ooz056-T5']",
+        "anchored_numbers": [
+          "0.865",
+          "0.696",
+          "0.771"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.865,
+        "reported_recall": 0.696,
+        "reported_f1": 0.771,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "We used standard measures (precision, recall, and F score)"
+      }
+    },
+    {
+      "id": "chk-10",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6993992",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.583 0.712 Condition Condition.code 0.865 0.696 0.771 cTAKES: 0.768-0.954 Condition.bodySite 0.871 0.611 0.718 Condition.severity 0.909 0.556 0.690 Condition.extension.negated_modifier 0.992 0.998 0.995",
+        "xpath": ".//table-wrap[@id='ooz056-T5']",
+        "anchored_numbers": [
+          "0.871",
+          "0.611",
+          "0.718"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.871,
+        "reported_recall": 0.611,
+        "reported_f1": 0.718,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "We used standard measures (precision, recall, and F score)"
+      }
+    },
+    {
+      "id": "chk-11",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6993992",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.865 0.696 0.771 cTAKES: 0.768-0.954 Condition.bodySite 0.871 0.611 0.718 Condition.severity 0.909 0.556 0.690 Condition.extension.negated_modifier 0.992 0.998 0.995 Procedure Procedure.code 0.889 0.643",
+        "xpath": ".//table-wrap[@id='ooz056-T5']",
+        "anchored_numbers": [
+          "0.909",
+          "0.556",
+          "0.690"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.909,
+        "reported_recall": 0.556,
+        "reported_f1": 0.69,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "We used standard measures (precision, recall, and F score)"
+      }
+    },
+    {
+      "id": "chk-12",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6993992",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.871 0.611 0.718 Condition.severity 0.909 0.556 0.690 Condition.extension.negated_modifier 0.992 0.998 0.995 Procedure Procedure.code 0.889 0.643 0.746 cTAKES: 0.768-0.954 Procedure.bodySite 0.895 0.798",
+        "xpath": ".//table-wrap[@id='ooz056-T5']",
+        "anchored_numbers": [
+          "0.992",
+          "0.998",
+          "0.995"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.992,
+        "reported_recall": 0.998,
+        "reported_f1": 0.995,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "We used standard measures (precision, recall, and F score)"
+      }
+    },
+    {
+      "id": "chk-13",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6993992",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.556 0.690 Condition.extension.negated_modifier 0.992 0.998 0.995 Procedure Procedure.code 0.889 0.643 0.746 cTAKES: 0.768-0.954 Procedure.bodySite 0.895 0.798 0.844 FamilyMemberHistory FamilyMemberHistory.condition.code",
+        "xpath": ".//table-wrap[@id='ooz056-T5']",
+        "anchored_numbers": [
+          "0.889",
+          "0.643",
+          "0.746"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.889,
+        "reported_recall": 0.643,
+        "reported_f1": 0.746,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "We used standard measures (precision, recall, and F score)"
+      }
+    },
+    {
+      "id": "chk-14",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6993992",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.998 0.995 Procedure Procedure.code 0.889 0.643 0.746 cTAKES: 0.768-0.954 Procedure.bodySite 0.895 0.798 0.844 FamilyMemberHistory FamilyMemberHistory.condition.code 0.940 0.716 0.813 cTAKES: 0.768-0.954",
+        "xpath": ".//table-wrap[@id='ooz056-T5']",
+        "anchored_numbers": [
+          "0.895",
+          "0.798",
+          "0.844"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.895,
+        "reported_recall": 0.798,
+        "reported_f1": 0.844,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "We used standard measures (precision, recall, and F score)"
+      }
+    },
+    {
+      "id": "chk-15",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6993992",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Procedure.bodySite 0.895 0.798 0.844 FamilyMemberHistory FamilyMemberHistory.condition.code 0.940 0.716 0.813 cTAKES: 0.768-0.954 FamilyMemberHistory.extension.negated_modifier 0.937 0.967 0.952 FamilyMemberHistory.relationship",
+        "xpath": ".//table-wrap[@id='ooz056-T5']",
+        "anchored_numbers": [
+          "0.940",
+          "0.716",
+          "0.813"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.94,
+        "reported_recall": 0.716,
+        "reported_f1": 0.813,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "We used standard measures (precision, recall, and F score)"
+      }
+    },
+    {
+      "id": "chk-16",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6993992",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "FamilyMemberHistory.condition.code 0.940 0.716 0.813 cTAKES: 0.768-0.954 FamilyMemberHistory.extension.negated_modifier 0.937 0.967 0.952 FamilyMemberHistory.relationship 0.756 0.739 0.747 Abbreviations: FHIR: Fast Healthcare Interoperability",
+        "xpath": ".//table-wrap[@id='ooz056-T5']",
+        "anchored_numbers": [
+          "0.937",
+          "0.967",
+          "0.952"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.937,
+        "reported_recall": 0.967,
+        "reported_f1": 0.952,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "We used standard measures (precision, recall, and F score)"
+      }
+    },
+    {
+      "id": "chk-17",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6993992",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "FamilyMemberHistory.extension.negated_modifier 0.937 0.967 0.952 FamilyMemberHistory.relationship 0.756 0.739 0.747 Abbreviations: FHIR: Fast Healthcare Interoperability Resources; NLP: natural language processing.",
+        "xpath": ".//table-wrap[@id='ooz056-T5']",
+        "anchored_numbers": [
+          "0.756",
+          "0.739",
+          "0.747"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.756,
+        "reported_recall": 0.739,
+        "reported_f1": 0.747,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "We used standard measures (precision, recall, and F score)"
+      }
+    }
+  ]
+}
