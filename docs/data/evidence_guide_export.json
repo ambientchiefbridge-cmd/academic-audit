@@ -2,8 +2,8 @@
   "schema_version": "academic-audit-evidence-guide-export/1",
   "target_exchange_schema": "0.3-draft",
   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "generated_at_utc": "2026-12-21T00:10:42Z",
-  "record_count": 2314,
+  "generated_at_utc": "2026-12-21T00:42:09Z",
+  "record_count": 2315,
   "entries": [
     {
       "idempotency_key": "academic-audit-alzh-pmc10258627-1a99fea8067ed4a9",
@@ -111076,6 +111076,97 @@
               "role": "method_output",
               "uri": "https://academicaudit.site/audits/ml-pmc9249733/",
               "text": "Deterministic base-branch forensic kernel verification bundle (work_id=ml-pmc9249733, payload_sha256=c3e0d2c305df89cb)."
+            }
+          ]
+        },
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "idempotency_key": "academic-audit-ml-pmc9447932-b5722382c31e9cce",
+      "work_id": "ml-pmc9447932",
+      "report_url": "https://academicaudit.site/audits/ml-pmc9447932/",
+      "record": {
+        "publication_status": "",
+        "is_retracted": false,
+        "check_ids": [
+          "c1_v3_bias_nhst_2tailed",
+          "c2_v3_bias_nhst_1tailed",
+          "c3_fmri_dog_1tailed_clean",
+          "c4_beh_prec_1tailed_clean",
+          "c5_enc_fit_2tailed_clean",
+          "c6_model_baware_var_1tailed_clean"
+        ],
+        "schema_version": "0.3-draft",
+        "source_record_id": "academic-audit:ml-pmc9447932",
+        "targets": [
+          {
+            "id": "paper",
+            "kind": "work",
+            "doi": "10.1371/journal.pbio.3001711",
+            "pmid": "36067148",
+            "pmcid": "PMC9447932"
+          }
+        ],
+        "check": {
+          "family": "statistical_consistency",
+          "method": {
+            "name": "Academic Audit Deterministic Forensic Kernel",
+            "uri": "https://academicaudit.site/methods/"
+          },
+          "target_refs": [
+            "paper"
+          ],
+          "coverage": "Examined: JATS full-text XML, published statistics and tables. Not in scope: registry comparison, preprint-to-journal version alignment, citation and reference integrity, funding and competing-interest disclosures, textual overlap and paraphrasing."
+        },
+        "provenance": {
+          "mode": "automated",
+          "producer": {
+            "name": "Academic Audit",
+            "url": "https://academicaudit.site/"
+          },
+          "performed_at": "2026-12-21",
+          "components": [
+            {
+              "kind": "tool",
+              "name": "academic-audit-verifier",
+              "version": "1.0.0",
+              "version_status": "reported",
+              "commit": "352a8a620770ae7251230f36b321f5190489f2ce",
+              "commit_url": "https://github.com/ambientchiefbridge-cmd/academic-audit/commit/352a8a620770ae7251230f36b321f5190489f2ce"
+            },
+            {
+              "kind": "model",
+              "name": "antigravity-hourly",
+              "version": null,
+              "version_status": "reported"
+            }
+          ]
+        },
+        "execution": {
+          "status": "completed"
+        },
+        "result": {
+          "outcome": "flags_reported",
+          "summary": "This audit found that a reported p-value differs from the exact value implied by the paper's test statistic without changing statistical significance. For t(5) = -3.56 (rounding interval [-3.565, -3.555)), the exact two-sided Student t p-value is 0.01621456 (range [0.016129, 0.016301]), exceeding printed p = 0.0029 by 0.01331456. Even under the one-tailed test implemented in fMRI_mainAnalysis.ipynb Cell 53 (this_p = this_t[1]/2), t(5) = -3.56 yields exact p = 0.00810728 (rounding interval [0.008064, 0.008150]), which exceeds printed p. 4 other checks in the same paper reproduced cleanly.",
+          "findings": [
+            {
+              "id": "c1_v3_bias_nhst_2tailed",
+              "code": "MINOR_NHST_DRIFT",
+              "check_type": "nhst"
+            },
+            {
+              "id": "c2_v3_bias_nhst_1tailed",
+              "code": "MINOR_NHST_DRIFT",
+              "check_type": "nhst"
+            }
+          ],
+          "evidence": [
+            {
+              "status": "available",
+              "role": "method_output",
+              "uri": "https://academicaudit.site/audits/ml-pmc9447932/",
+              "text": "Deterministic base-branch forensic kernel verification bundle (work_id=ml-pmc9447932, payload_sha256=b5722382c31e9cce)."
             }
           ]
         },
