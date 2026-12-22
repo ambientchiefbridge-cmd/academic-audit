@@ -1,0 +1,57 @@
+# Audit Report: Maternal prescribed opioid analgesic use during pregnancy and associations with adverse birth outcomes: A population-based study
+
+- Work ID: `appl-pmc6886755`
+- Track: `applied-econ`
+- DOI: `10.1371/journal.pmed.1002980`
+- PMCID: `PMC6886755`
+- Journal: PLoS medicine
+
+## Target Work & Canonical Source Anchors
+
+The canonical source is the PMC JATS XML, source id `pmc_pmc6886755` (SHA-256 `851fda2e7ae38806f08b83082472f35f5e1a4d225705d94fa93ab3846d3687d8`). The study is a retrospective cohort of Swedish births from July 1, 2007 to December 31, 2013, linked across national registers. The Methods start from 711,986 births. Six exclusions are listed: 2,648 invalid child identifiers, 107 invalid maternal identifiers, 6 invalid sex entries, 19,844 multiple births, 173 births missing gestational age, and 276 births exposed to buprenorphine or methadone for treatment. These sum to 23,054 (computed) and leave a target sample of 688,932 (computed). A further 68,474 infants with missing covariate data were removed, leaving the analytic sample of 620,458 (computed; the text describes it as approximately 90% of the target sample, and 620,458 / 688,932 = 90.06%).
+
+Table 1 is labelled as describing the target sample. Its column totals are 658,580 unexposed and 30,352 exposed, which sum to 688,932 and so match the target sample. Table 2 is labelled as the analytic sample. All eight of its percentages reproduce against a denominator of 620,458 (computed). The 16 supplementary files listed in the precheck inventory were not retrieved, and the Extended Data and supplementary tables were not read.
+
+## Audited Claims & Verbatim Quotes
+
+Three printed passages were tested. The first is the Methods sentence that defines the missing-covariate exclusion: "To create the analytic sample from the target sample, we excluded 68,474 infants with missing covariate data." The second is the Table 1 family income block, which prints the five quintile rows (the lowest-income row reads "1st quintile (lowest income) 55,036 (8.36) 2,183 (7.19)") and then "Missing 2,005 (0.30) 39 (0.13)". The third is the neighborhood deprivation block, which prints "Missing 1,189 (0.18) 43 (0.14)" after its five quintile rows. The Results sentence "In the final analytic sample, 4.4% of infants were exposed to POAs anytime during pregnancy, with 3.7% exposed in a single trimester and 0.7% exposed in multiple trimesters (Table 2)" was also tested against Table 2 and reproduces.
+
+## Deterministic Forensic Verification
+
+Scope. Nine blocks of Table 1 list rows that form a complete partition of the column. Each was run for both the unexposed and exposed columns, which gives 18 column-level conservation runs. Each run compares the sum of the printed subgroup counts, including any Missing row, with the printed column total. Three further blocks were not run because the paper prints only some of their categories: maternal country of origin (Sweden and Missing only), paternal country of origin (Sweden and Missing only), and parental cohabitation (not cohabitating and Missing only). Their omitted categories cannot be reconciled from the printed text.
+
+Rows run and sealed. Of the 18 runs, 17 are sealed in proof.json: 4 as FINDING_CONFIRMED and 13 as REPRODUCED_CLEAN. The one run not sealed is the unexposed maternal education column, which is a sibling split that fails (see below).
+
+Family income (sealed as FINDING_CONFIRMED, unexposed and exposed). The five quintile rows sum exactly to 658,580 unexposed and 30,352 exposed, which equal the column totals. Adding the printed Missing rows gives 660,585 and 30,391, so each column sums 2,005 and 39 above its total (computed). The quintile percentages reproduce only with 658,580 as the denominator: the unexposed lowest-income percentage is 8.36 with that denominator, and would print as 8.38 with 656,575 and 8.33 with 660,585 (computed). The 660,585 alternative would close the sum, but it does not reproduce the printed percentages, so it was not accepted as a benign alternative. Neither alternative denominator passes both the sum and the printed percentages.
+
+Neighborhood deprivation (sealed as FINDING_CONFIRMED, unexposed and exposed). The same pattern holds. The quintile rows sum to 658,580 and 30,352 (computed), and the Missing rows of 1,189 and 43 lift the block sums to 659,769 and 30,395. The quintile percentages (for example 14.61 and 28.91 unexposed) reproduce only with the 658,580 total.
+
+Sibling splits that pass (sealed as REPRODUCED_CLEAN): birth order (both columns), year of birth (both), maternal smoking (both), maternal age (both), maternal education (exposed column), paternal age (both), and paternal education (both). Each of these sums to its printed column total and each printed percentage reproduces within rounding.
+
+Sibling split that fails and is recorded in this report only: the unexposed maternal education column sums to 658,582, which is 2 above the total. Changing the final digit of the 19,895 cell from 5 to 3 closes the gap exactly and leaves every printed percentage in that block unchanged. This is a single-cell typo candidate, and it is not sealed.
+
+Ratios recomputed from the printed counts. The ratio column of Table 1 was recomputed for each category against its reference row, and for each binary row against the unexposed group, using Wald intervals (computed). Of 44 ratio point estimates, 38 reproduce at two decimals. Six do not: family income Q1 (0.81 from counts, 0.83 printed), family income Missing (0.40 from counts, 0.48 printed), neighborhood Missing (0.80 from counts, 0.83 printed), exposure to other psychiatric medications (4.06 from counts, 3.74 printed), schizophrenia or bipolar disorder before conception (2.41 from counts, 2.42 printed), and paternal opioid use disorder (2.25 from counts, 2.26 printed). The first three sit in the same blocks as the sealed findings, and the printed counts account for them (computed). Removing the income Missing births from the lowest-income row leaves 53,031 unexposed and 2,144 exposed, and the ratio against the third quintile becomes 0.827, which matches the printed 0.83. Removing them from any other single quintile does not reproduce the printed ratios. The income Missing row then gives 0.481 against that reduced lowest-income row, which matches the printed 0.48; against the unreduced row it gives 0.490. The neighborhood Missing row gives 0.83 against the first quintile, with or without the Missing births removed. So the printed income ratios fit a table in which births with missing income were also counted in the lowest-income row. The psychiatric-medication row is the largest gap and stays unexplained, and the paper does not state whether Table 1 ratios are crude or adjusted. These six are recorded in this report only, because no kernel verifies a ratio from its counts.
+
+Table 2 arithmetic, recorded here without a sealed check. Anytime exposure equals the sum of single-trimester and multiple-trimester exposure (27,559 = 23,211 + 4,348), and acetaminophen anytime exposure equals its two trimester rows (13,116 = 10,293 + 2,823). Both sums reconcile.
+
+![Mechanism diagram](diagrams/mechanism.svg)
+
+## Counterfactual Mechanism & Sensitivity Analysis
+
+The diagram shows the arithmetic in the family income block. The quintile rows already fill the column total, so the Missing row has no room left to fill. A count that would reconcile the block must be zero. The printed percentages do not allow zero: 0.30% of 658,580 bounds the unexposed Missing count between 1,943 and 2,008 (computed), and 0.13% of 30,352 bounds the exposed count between 38 and 40 (computed). The neighborhood block behaves the same way, with unexposed Missing bounded between 1,153 and 1,218 and exposed Missing between 41 and 44 (computed). In every case the printed percentage and the printed quintile counts point to a non-zero Missing row that the quintiles already account for.
+
+Rounding sensitivity. The printed percentages carry two decimals, so each count is known only to within half a unit of its last printed place. The quintile percentages in both blocks reproduce within that tolerance, so the discrepancy is in the Missing rows and not in the rounding of the quintiles. Of the 44 ratio estimates, the six listed above fall outside a two-decimal match, and the largest gap is 0.32 on the psychiatric-medication row. None of these gaps is used to reach a headline conclusion.
+
+Headline impact. The recorded impact is does_not_affect_headline. Table 1 is descriptive. The paper's headline associations are the adjusted and sibling-comparison odds ratios in Table 3, and those were not recomputed here because their outcome counts are not printed in the main text. The paper's sensitivity analysis removes family income and neighborhood deprivation from the fully adjusted model, which indicates that both are covariates in it, so the count mismatch in the descriptive block does not, by itself, change the adjusted estimates. The Table 3 estimates were not checked, so this is a statement about the descriptive block only.
+
+## Falsification Checks & Alternative Explanations
+
+Alternative denominators were tested for the two findings. A denominator of 656,575 (total less the Missing count) fails the sum by the full Missing amount and does not reproduce the printed quintile percentages. A denominator of 660,585 (total plus the Missing count) reconciles the sum but gives printed-percentage differences of about 0.01 to 0.10 points across the quintile rows, so it does not reproduce the table. The Table 1 title identifies the table as the target sample, which by construction includes infants with missing covariates, so removing the analytic-sample exclusion does not remove the Missing rows from Table 1.
+
+Overlap between the rows was tested as an explanation. For family income, the printed ratios indicate that the Missing births are also inside the lowest-income row, as computed above. That identifies a likely source of the excess but does not reconcile the table: the same births appear in two rows, the lowest-income count and percentage include births with no recorded income, and the main text does not disclose it. For neighborhood deprivation, the printed ratios do not identify which quintile row holds the Missing births. A supplementary table could describe the categories further; the 16 supplementary files were not retrieved, so this was not checked. The footnote of Table 1 defines only CI and OR.
+
+Maternal education (unexposed, +2) is consistent with a single-cell digit error, as described above, and it does not affect any sealed check. The six ratio mismatches are not sealed. Three are accounted for by the row overlap and a first-quintile reference for the Missing rows; the cause of the other three is not identified.
+
+## Limitations & Scope of Verdict
+
+The verdict covers the arithmetic of the Table 1 denominators and the ratio column of Table 1, as read from the JATS XML table text. It does not cover Table 3, the Cox or logistic model estimates, the sibling comparison, or any figure. The 16 supplementary files and the Extended Data images were not retrieved. No patient-level data were available, so no model was re-estimated. The findings are limited to two blocks, and the verdict makes no statement about the adjusted estimates or the study's conclusions. The FINDING_CONFIRMED verdict is provisional: the supplementary tables may explain how the Missing rows were coded, and that check was not performed.
