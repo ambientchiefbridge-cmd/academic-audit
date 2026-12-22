@@ -1,0 +1,277 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc9792464",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This paper introduces GatorTron, a family of language models trained on clinical notes to read medical records. The audit recomputed the F1 score of the largest model on four clinical text tasks from the precision and recall printed in Table 1, and all four agree within rounding (for example, 0.8996 printed and 0.899645 recomputed). Two text statements differ slightly from the tables: a claimed 9.6-point accuracy gain computes to 9.7 points, and one exact-match score in the text (0.9301) differs from the table (0.9310); neither was counted as a finding.",
+  "work_meta": {
+    "title": "A large language model for electronic health records.",
+    "doi": "10.1038/s41746-022-00742-2",
+    "pmcid": "PMC9792464",
+    "openalex_id": "",
+    "pub_year": 2022,
+    "journal_name": "NPJ digital medicine",
+    "journal_issn": "2398-6352",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Xi Yang",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Aokun Chen",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Nima PourNejatian",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Hoo Chang Shin",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Yonghui Wu",
+        "orcid": "0000-0002-6780-6135",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "College of Medicine",
+        "ror": null
+      },
+      {
+        "name": "University of Florida Health Cancer Center",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "U.S. Department of Health & Human Services | NIH | National Cancer Institute",
+      "NCATS NIH HHS",
+      "Patient-Centered Outcomes Research Institute",
+      "U.S. Department of Health & Human Services | NIH | National Institute on Aging",
+      "NIA NIH HHS",
+      "NCI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "GatorTron-large F1 on the 2010 i2b2 concept task (printed 0.8996) equals the harmonic mean of its printed precision 0.8880 and recall 0.9116.",
+      "location": "Table 1 (Tab1), GatorTron-large row",
+      "status": "pass",
+      "check_id": "chk-t1-gl-i2b2-2010-f1"
+    },
+    {
+      "role": "primary",
+      "claim": "GatorTron-large F1 on the 2012 i2b2 concept task (printed 0.8091) equals the harmonic mean of its printed precision 0.7862 and recall 0.8333.",
+      "location": "Table 1 (Tab1), GatorTron-large row",
+      "status": "pass",
+      "check_id": "chk-t1-gl-i2b2-2012-f1"
+    },
+    {
+      "role": "primary",
+      "claim": "GatorTron-large F1 on the 2018 n2c2 concept task (printed 0.9000) equals the harmonic mean of its printed precision 0.8979 and recall 0.9021.",
+      "location": "Table 1 (Tab1), GatorTron-large row",
+      "status": "pass",
+      "check_id": "chk-t1-gl-n2c2-2018-concept-f1"
+    },
+    {
+      "role": "primary",
+      "claim": "GatorTron-large F1 on the 2018 n2c2 relation task (printed 0.9627) equals the harmonic mean of its printed precision 0.9776 and recall 0.9482.",
+      "location": "Table 1 (Tab1), GatorTron-large row",
+      "status": "pass",
+      "check_id": "chk-t1-gl-n2c2-2018-relation-f1"
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: 9.6% and 9.5% improvement in accuracy for NLI and MQA; 110 million to 8.9 billion parameters",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "Abstract percentages compared with Table 2 in report.md: the 9.6 NLI gain derives to 9.70 points and is reported, not counted; the 110 million starting count conflicts with 345 million in Table 3 and is flagged for review. No kernel check was sealed for these statements."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 (STS, MedNLI accuracy, emrQA F1 and exact match): printed scores for seven models",
+      "location": "Table 2 (Tab2)",
+      "status": "untested",
+      "reason": "Table 2 prints no precision or recall, so the F1 harmonic-mean algebra cannot be applied; the text comparisons against Table 2 are reported in report.md without a sealed kernel check."
+    },
+    {
+      "role": "table",
+      "claim": "Table 3: layers, hidden size, attention heads and parameter counts for three GatorTron models",
+      "location": "Table 3 (Tab3)",
+      "status": "untested",
+      "reason": "The kernel has no architecture-count mode. Derived hidden size divided by head count is 64 in all three rows, and the 3.9 billion versus 345 million ratio (11.3) is reported in report.md as derived arithmetic, not as a sealed check."
+    },
+    {
+      "role": "supplement",
+      "claim": "Two supplementary files listed in the JATS",
+      "location": "Supplementary information (JATS back matter)",
+      "status": "unavailable",
+      "reason": "The supplementary files were not retrieved into this bundle. None of the four sealed checks depend on them."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-t1-gl-i2b2-2010-f1",
+      "claim": "GatorTron-large F1 on the 2010 i2b2 concept task (printed 0.8996) equals the harmonic mean of its printed precision 0.8880 and recall 0.9116.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc9792464",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "GatorTron-medium 0.8869 0.9122 0.8994 0.7812 0.8245 0.8022 0.8954 0.9035 0.8994 0.9721 0.9503 0.9611 GatorTron-large 0.8880 0.9116 0.8996 0.7862 0.8333 0.8091 0.8979 0.9021 0.9000 0.9776 0.9482 0.9627 Clinical concepts in 2010 i2b2",
+        "anchored_numbers": [
+          "0.8880",
+          "0.9116",
+          "0.8996"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.888,
+        "reported_recall": 0.9116,
+        "reported_f1": 0.8996,
+        "decimals": 4
+      },
+      "falsification_checks": {
+        "methods_quote": "We used precision, recall, and F1 score for evaluation."
+      },
+      "counterfactual_summary": "Printed precision 0.8880, recall 0.9116 and F1 0.8996 (all three printed in Table 1). Derived F1 = 2PR/(P+R) = 0.899645. With precision and recall each allowed to move by half a unit in the fourth decimal (0.00005), the true F1 is confined to [0.899595, 0.899650], and the printed 0.8996 is reachable from inside that range. Printed minus derived = -0.45 x 1e-4. All 26 precision/recall/F1 rows of Table 1 were recomputed; this row is one of the four headline GatorTron-large rows."
+    },
+    {
+      "id": "chk-t1-gl-i2b2-2012-f1",
+      "claim": "GatorTron-large F1 on the 2012 i2b2 concept task (printed 0.8091) equals the harmonic mean of its printed precision 0.7862 and recall 0.8333.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc9792464",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "0.8245 0.8022 0.8954 0.9035 0.8994 0.9721 0.9503 0.9611 GatorTron-large 0.8880 0.9116 0.8996 0.7862 0.8333 0.8091 0.8979 0.9021 0.9000 0.9776 0.9482 0.9627 Clinical concepts in 2010 i2b2 and 2012 i2b2 challenges:",
+        "anchored_numbers": [
+          "0.7862",
+          "0.8333",
+          "0.8091"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.7862,
+        "reported_recall": 0.8333,
+        "reported_f1": 0.8091,
+        "decimals": 4
+      },
+      "falsification_checks": {
+        "methods_quote": "We used precision, recall, and F1 score for evaluation."
+      },
+      "counterfactual_summary": "Printed precision 0.7862, recall 0.8333 and F1 0.8091 (all three printed in Table 1). Derived F1 = 2PR/(P+R) = 0.809065. With precision and recall each allowed to move by half a unit in the fourth decimal (0.00005), the true F1 is confined to [0.809050, 0.809115], and the printed 0.8091 is reachable from inside that range. Printed minus derived = +0.35 x 1e-4. The text states this F1 as the best score for the 2012 task, which the printed value matches."
+    },
+    {
+      "id": "chk-t1-gl-n2c2-2018-concept-f1",
+      "claim": "GatorTron-large F1 on the 2018 n2c2 concept task (printed 0.9000) equals the harmonic mean of its printed precision 0.8979 and recall 0.9021.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc9792464",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "0.9035 0.8994 0.9721 0.9503 0.9611 GatorTron-large 0.8880 0.9116 0.8996 0.7862 0.8333 0.8091 0.8979 0.9021 0.9000 0.9776 0.9482 0.9627 Clinical concepts in 2010 i2b2 and 2012 i2b2 challenges: problems, treatments,",
+        "anchored_numbers": [
+          "0.8979",
+          "0.9021",
+          "0.9000"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.8979,
+        "reported_recall": 0.9021,
+        "reported_f1": 0.9,
+        "decimals": 4
+      },
+      "falsification_checks": {
+        "methods_quote": "We used precision, recall, and F1 score for evaluation."
+      },
+      "counterfactual_summary": "Printed precision 0.8979, recall 0.9021 and F1 0.9000 (all three printed in Table 1). Derived F1 = 2PR/(P+R) = 0.899995. With precision and recall each allowed to move by half a unit in the fourth decimal (0.00005), the true F1 is confined to [0.899950, 0.900045], and the printed 0.9000 is reachable from inside that range. Printed minus derived = +0.05 x 1e-4. The derived value lies within 0.00005 of the printed value; the feasible interval is wider than the gap."
+    },
+    {
+      "id": "chk-t1-gl-n2c2-2018-relation-f1",
+      "claim": "GatorTron-large F1 on the 2018 n2c2 relation task (printed 0.9627) equals the harmonic mean of its printed precision 0.9776 and recall 0.9482.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc9792464",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "0.9503 0.9611 GatorTron-large 0.8880 0.9116 0.8996 0.7862 0.8333 0.8091 0.8979 0.9021 0.9000 0.9776 0.9482 0.9627 Clinical concepts in 2010 i2b2 and 2012 i2b2 challenges: problems, treatments, lab tests;",
+        "anchored_numbers": [
+          "0.9776",
+          "0.9482",
+          "0.9627"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.9776,
+        "reported_recall": 0.9482,
+        "reported_f1": 0.9627,
+        "decimals": 4
+      },
+      "falsification_checks": {
+        "methods_quote": "We used precision, recall, and F1 score for evaluation."
+      },
+      "counterfactual_summary": "Printed precision 0.9776, recall 0.9482 and F1 0.9627 (all three printed in Table 1). Derived F1 = 2PR/(P+R) = 0.962676. With precision and recall each allowed to move by half a unit in the fourth decimal (0.00005), the true F1 is confined to [0.962650, 0.962726], and the printed 0.9627 is reachable from inside that range. Printed minus derived = +0.24 x 1e-4. The text states this value as the best F1 for the relation task, which the printed value matches."
+    }
+  ],
+  "examination_scope": {
+    "schema": "academic-audit-scope.v1",
+    "examined_layers": [
+      "jats_xml",
+      "statistical_tables"
+    ],
+    "source_kinds_available": [
+      "jats_xml"
+    ],
+    "unexamined_layers": [
+      "figures_and_plots",
+      "supplementary_files",
+      "linked_code_repository",
+      "raw_dataset_reexecution",
+      "trial_registry",
+      "funding_and_coi",
+      "plagiarism_and_overlap"
+    ],
+    "examined_labels": [
+      "JATS full-text XML",
+      "published statistics and tables"
+    ],
+    "unexamined_labels": [
+      "figure panels",
+      "supplementary files",
+      "linked code repositories",
+      "rerun with the clinical training or benchmark data",
+      "registry comparison",
+      "funding and competing-interest disclosures",
+      "textual overlap and paraphrasing"
+    ],
+    "scope_summary": "Examined: JATS full-text XML, Tables 1 to 3, and the printed text claims that restate table values. Recomputed F1 from printed precision and recall for 26 Table 1 rows and sealed four headline GatorTron-large rows. Not examined: figure images, supplementary files, linked code repositories, and model re-execution."
+  }
+}
