@@ -1,0 +1,1204 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc10950787",
+  "track": "nutrition-epi",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "Table 1 of this Nature Aging paper lists how many people fall into each sex and race/ethnicity category, for the full control and AD groups and for a matched example cohort. The check added up each block and recomputed every printed percentage. Seven of the eight blocks add up exactly and every printed percentage reproduces to one decimal place. The control race/ethnicity block adds up only if its White count is read as 157,794, because the printed value 15,7794 has a misplaced comma, so it is noted in the report but not counted. The control group has n = 250,545 and the AD group has n = 749.",
+  "work_meta": {
+    "title": "Leveraging electronic health records and knowledge networks for Alzheimer's disease prediction and sex-specific biological insights.",
+    "doi": "10.1038/s43587-024-00573-8",
+    "pmcid": "PMC10950787",
+    "openalex_id": "",
+    "pub_year": 2024,
+    "journal_name": "Nature aging",
+    "journal_issn": "2662-8465",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Alice S Tang",
+        "orcid": "0000-0003-4745-0714",
+        "position": "first"
+      },
+      {
+        "name": "Katherine P Rankin",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Gabriel Cerono",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Silvia Miramontes",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Marina Sirota",
+        "orcid": "0000-0002-7246-6083",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Bakar Computational Health Sciences Institute",
+        "ror": null
+      },
+      {
+        "name": "University of California",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIA NIH HHS",
+      "NIGMS NIH HHS",
+      "U.S. Department of Health & Human Services | National Institutes of Health",
+      "National Science Foundation",
+      "Heidrich Family and Friends Endownment",
+      "National Multiple Sclerosis Society"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Random forest models predict AD onset (mean AUC 0.72 to 0.81) in the UCSF EHR cohort",
+      "location": "Abstract; Results (model performance)",
+      "status": "untested",
+      "reason": "Model performance values are pipeline outputs. The code repository was not run and the Table 1 checks do not test them."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract cohort of 749 individuals with AD and 250,545 controls",
+      "location": "Abstract, first results sentence",
+      "status": "untested",
+      "reason": "Cohort sizes match the Table 1 n values used as denominators in the checks; the sentence itself was not a separate check."
+    },
+    {
+      "role": "table",
+      "claim": "Control column, sex counts sum to 250,545 and percentages reproduce",
+      "location": "Table 1 (Tab1), top half, Sex rows, first numeric column",
+      "status": "pass",
+      "check_id": "chk-1"
+    },
+    {
+      "role": "table",
+      "claim": "AD column, sex counts sum to 749 and percentages reproduce",
+      "location": "Table 1 (Tab1), top half, Sex rows, second numeric column",
+      "status": "pass",
+      "check_id": "chk-2"
+    },
+    {
+      "role": "table",
+      "claim": "AD column, race and ethnicity counts sum to 749 and percentages reproduce",
+      "location": "Table 1 (Tab1), top half, R&E rows, second numeric column",
+      "status": "pass",
+      "check_id": "chk-3"
+    },
+    {
+      "role": "table",
+      "claim": "Matched control, sex counts sum to 4,184 and percentages reproduce",
+      "location": "Table 1 (Tab1), bottom half, Sex rows, Control column",
+      "status": "pass",
+      "check_id": "chk-4"
+    },
+    {
+      "role": "table",
+      "claim": "Matched control, race and ethnicity counts sum to 4,184 and percentages reproduce",
+      "location": "Table 1 (Tab1), bottom half, R&E rows, Control column",
+      "status": "pass",
+      "check_id": "chk-5"
+    },
+    {
+      "role": "table",
+      "claim": "Matched AD, sex counts sum to 523 and percentages reproduce",
+      "location": "Table 1 (Tab1), bottom half, Sex rows, AD column",
+      "status": "pass",
+      "check_id": "chk-6"
+    },
+    {
+      "role": "table",
+      "claim": "Matched AD, race and ethnicity counts sum to 523 and percentages reproduce",
+      "location": "Table 1 (Tab1), bottom half, R&E rows, AD column",
+      "status": "pass",
+      "check_id": "chk-7"
+    },
+    {
+      "role": "table",
+      "claim": "Control column, race and ethnicity counts sum to 250,545",
+      "location": "Table 1 (Tab1), top half, R&E rows, first numeric column, White cell printed as 15,7794 (63.0)",
+      "status": "explained",
+      "reason": "Single-cell formatting typo. Removing the misplaced comma gives 157,794, which closes the column exactly at 250,545 and reproduces the printed 63.0 percent. Reported in report.md only, not counted as a check."
+    },
+    {
+      "role": "table",
+      "claim": "SMD column of the matched cohort",
+      "location": "Table 1 (Tab1), bottom half, SMD column",
+      "status": "untested",
+      "reason": "The legend does not state the SD convention for the SMD, and the means and SDs are printed to one decimal, so the SMD was not recomputed."
+    },
+    {
+      "role": "table",
+      "claim": "Mean (s.d.) rows of the continuous variables",
+      "location": "Table 1 (Tab1), birth year, age, visit and log rows",
+      "status": "untested",
+      "reason": "Summary statistics with no printed test statistic; not used as checks."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary material (15 supplement files), including Supplementary Tables 3 and 4 cited by Table 1",
+      "location": "Supplementary information cited in the Table 1 legend and Results",
+      "status": "untested",
+      "reason": "Supplementary files were not examined in this pass."
+    },
+    {
+      "role": "figure",
+      "claim": "Figure panels (13 figure entries)",
+      "location": "Figures 1 to 5 and supplementary figures",
+      "status": "untested",
+      "reason": "Figures were not read and no figure values were used."
+    },
+    {
+      "role": "code_repository",
+      "claim": "Linked code repository al1563/ADprediction_code",
+      "location": "Data availability statement",
+      "status": "untested",
+      "reason": "Repository was not run or inspected in this pass."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc10950787",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "1945.5 (10.2) 1933.9 (5.3) First visit age, mean (s.d.) 51.2 (11.4) 57.0 (10.4) Sex, n (%) Female 139,548 (55.7) 468 (62.5) Male 110,829 (44.2) 281 (37.5) Nonbinary/unknown 168 (0.1) R&E, n (%) Asian/NHPI",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "139,548",
+          "110,829",
+          "168"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10950787",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "years; Methods ) and filtering for availability of at least 7 years of longitudinal data, 749 individuals with AD and 250,545 controls were identified (demographics shown in Table 1 ). Of those, 30% were held out for model evaluation and 70%",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "250,545"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            139548
+          ],
+          [
+            110829
+          ],
+          [
+            168
+          ]
+        ],
+        "reported_col_totals": [
+          250545
+        ],
+        "reported_percentages": [
+          {
+            "count": 139548,
+            "denominator": 250545,
+            "reported_pct": 55.7,
+            "decimals": 1
+          },
+          {
+            "count": 110829,
+            "denominator": 250545,
+            "reported_pct": 44.2,
+            "decimals": 1
+          },
+          {
+            "count": 168,
+            "denominator": 250545,
+            "reported_pct": 0.1,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Control column, sex (n = 250,545): Female count",
+          "literal": "139,548"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Control column, sex (n = 250,545): Female count",
+          "literal": "139,548"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Control column, sex (n = 250,545): printed n",
+          "literal": "250,545"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Control column, sex (n = 250,545): Female printed percent",
+          "literal": "55.7"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Control column, sex (n = 250,545): Male count",
+          "literal": "110,829"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Control column, sex (n = 250,545): Male count",
+          "literal": "110,829"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Control column, sex (n = 250,545): printed n",
+          "literal": "250,545"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Control column, sex (n = 250,545): Male printed percent",
+          "literal": "44.2"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "Control column, sex (n = 250,545): Nonbinary/unknown count",
+          "literal": "168"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Control column, sex (n = 250,545): Nonbinary/unknown count",
+          "literal": "168"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "Control column, sex (n = 250,545): printed n",
+          "literal": "250,545"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Control column, sex (n = 250,545): Nonbinary/unknown printed percent",
+          "literal": "0.1"
+        },
+        "reported_col_totals.0": {
+          "locator": 1,
+          "cell": "Control column, sex (n = 250,545): printed n",
+          "literal": "250,545"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "years; Methods ) and filtering for availability of at least 7 years of longitudinal data, 749 individuals with AD and 250,545 controls were identified (demographics shown in Table 1 ). Of those, 30% were held out for model evaluation and 70%"
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc10950787",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "1945.5 (10.2) 1933.9 (5.3) First visit age, mean (s.d.) 51.2 (11.4) 57.0 (10.4) Sex, n (%) Female 139,548 (55.7) 468 (62.5) Male 110,829 (44.2) 281 (37.5) Nonbinary/unknown 168 (0.1) R&E, n (%) Asian/NHPI",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "468",
+          "281"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10950787",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "years; Methods ) and filtering for availability of at least 7 years of longitudinal data, 749 individuals with AD and 250,545 controls were identified (demographics shown in Table 1 ). Of those, 30% were held out for model evaluation and 70%",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "749"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            468
+          ],
+          [
+            281
+          ]
+        ],
+        "reported_col_totals": [
+          749
+        ],
+        "reported_percentages": [
+          {
+            "count": 468,
+            "denominator": 749,
+            "reported_pct": 62.5,
+            "decimals": 1
+          },
+          {
+            "count": 281,
+            "denominator": 749,
+            "reported_pct": 37.5,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "AD column, sex (n = 749): Female count",
+          "literal": "468"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "AD column, sex (n = 749): Female count",
+          "literal": "468"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "AD column, sex (n = 749): printed n",
+          "literal": "749"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "AD column, sex (n = 749): Female printed percent",
+          "literal": "62.5"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "AD column, sex (n = 749): Male count",
+          "literal": "281"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "AD column, sex (n = 749): Male count",
+          "literal": "281"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "AD column, sex (n = 749): printed n",
+          "literal": "749"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "AD column, sex (n = 749): Male printed percent",
+          "literal": "37.5"
+        },
+        "reported_col_totals.0": {
+          "locator": 1,
+          "cell": "AD column, sex (n = 749): printed n",
+          "literal": "749"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "years; Methods ) and filtering for availability of at least 7 years of longitudinal data, 749 individuals with AD and 250,545 controls were identified (demographics shown in Table 1 ). Of those, 30% were held out for model evaluation and 70%"
+      }
+    },
+    {
+      "id": "chk-3",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc10950787",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Nonbinary/unknown 168 (0.1) R&E, n (%) Asian/NHPI 32,427 (12.9) 151 (20.2) Black 17,111 (6.8) 62 (8.3) Latinx 15,036 (6.0) 53 (7.1) Other/unknown 28,177 (11.2) 45 (6.0) White 15,7794 (63.0) 438 (58.5) Matched train individuals",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "151",
+          "62",
+          "53",
+          "45",
+          "438"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10950787",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "years; Methods ) and filtering for availability of at least 7 years of longitudinal data, 749 individuals with AD and 250,545 controls were identified (demographics shown in Table 1 ). Of those, 30% were held out for model evaluation and 70%",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "749"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            151
+          ],
+          [
+            62
+          ],
+          [
+            53
+          ],
+          [
+            45
+          ],
+          [
+            438
+          ]
+        ],
+        "reported_col_totals": [
+          749
+        ],
+        "reported_percentages": [
+          {
+            "count": 151,
+            "denominator": 749,
+            "reported_pct": 20.2,
+            "decimals": 1
+          },
+          {
+            "count": 62,
+            "denominator": 749,
+            "reported_pct": 8.3,
+            "decimals": 1
+          },
+          {
+            "count": 53,
+            "denominator": 749,
+            "reported_pct": 7.1,
+            "decimals": 1
+          },
+          {
+            "count": 45,
+            "denominator": 749,
+            "reported_pct": 6.0,
+            "decimals": 1
+          },
+          {
+            "count": 438,
+            "denominator": 749,
+            "reported_pct": 58.5,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "AD column, race and ethnicity (n = 749): Asian/NHPI count",
+          "literal": "151"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "AD column, race and ethnicity (n = 749): Asian/NHPI count",
+          "literal": "151"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "AD column, race and ethnicity (n = 749): printed n",
+          "literal": "749"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "AD column, race and ethnicity (n = 749): Asian/NHPI printed percent",
+          "literal": "20.2"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "AD column, race and ethnicity (n = 749): Black count",
+          "literal": "62"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "AD column, race and ethnicity (n = 749): Black count",
+          "literal": "62"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "AD column, race and ethnicity (n = 749): printed n",
+          "literal": "749"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "AD column, race and ethnicity (n = 749): Black printed percent",
+          "literal": "8.3"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "AD column, race and ethnicity (n = 749): Latinx count",
+          "literal": "53"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "AD column, race and ethnicity (n = 749): Latinx count",
+          "literal": "53"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "AD column, race and ethnicity (n = 749): printed n",
+          "literal": "749"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "AD column, race and ethnicity (n = 749): Latinx printed percent",
+          "literal": "7.1"
+        },
+        "table.3.0": {
+          "locator": 0,
+          "cell": "AD column, race and ethnicity (n = 749): Other/unknown count",
+          "literal": "45"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "AD column, race and ethnicity (n = 749): Other/unknown count",
+          "literal": "45"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "AD column, race and ethnicity (n = 749): printed n",
+          "literal": "749"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "AD column, race and ethnicity (n = 749): Other/unknown printed percent",
+          "literal": "6.0"
+        },
+        "table.4.0": {
+          "locator": 0,
+          "cell": "AD column, race and ethnicity (n = 749): White count",
+          "literal": "438"
+        },
+        "reported_percentages.4.count": {
+          "locator": 0,
+          "cell": "AD column, race and ethnicity (n = 749): White count",
+          "literal": "438"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 1,
+          "cell": "AD column, race and ethnicity (n = 749): printed n",
+          "literal": "749"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 0,
+          "cell": "AD column, race and ethnicity (n = 749): White printed percent",
+          "literal": "58.5"
+        },
+        "reported_col_totals.0": {
+          "locator": 1,
+          "cell": "AD column, race and ethnicity (n = 749): printed n",
+          "literal": "749"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "extracted before the index time for the AD and control cohort from the UCSF OMOP EHR database. Race and ethnicity is a single variable derived from an algorithm developed by the UCSF Data Equity Taskforce to codify aggregated sociopolitical categorizations"
+      }
+    },
+    {
+      "id": "chk-4",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc10950787",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(1.4) 0.108 log(days since first event), mean (s.d.) 8.5 (0.4) 8.5 (0.4) 0.043 Sex, n (%) 0.094 Female 2,343 (56.0) 317 (60.6) Male 1,841 (44.0) 206 (39.4) R&E, n (%) 0.219 Asian/NHPI 705 (16.8) 112",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "2,343",
+          "1,841"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10950787",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "15,036 (6.0) 53 (7.1) Other/unknown 28,177 (11.2) 45 (6.0) White 15,7794 (63.0) 438 (58.5) Matched train individuals for -1-year model Control AD SMD n 4,184 523 Birth year, mean (s.d.) 1934.2 (5.6) 1934.0 (5.3)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "4,184"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            2343
+          ],
+          [
+            1841
+          ]
+        ],
+        "reported_col_totals": [
+          4184
+        ],
+        "reported_percentages": [
+          {
+            "count": 2343,
+            "denominator": 4184,
+            "reported_pct": 56.0,
+            "decimals": 1
+          },
+          {
+            "count": 1841,
+            "denominator": 4184,
+            "reported_pct": 44.0,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Matched control, sex (n = 4,184): Female count",
+          "literal": "2,343"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Matched control, sex (n = 4,184): Female count",
+          "literal": "2,343"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Matched control, sex (n = 4,184): printed n",
+          "literal": "4,184"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Matched control, sex (n = 4,184): Female printed percent",
+          "literal": "56.0"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Matched control, sex (n = 4,184): Male count",
+          "literal": "1,841"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Matched control, sex (n = 4,184): Male count",
+          "literal": "1,841"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Matched control, sex (n = 4,184): printed n",
+          "literal": "4,184"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Matched control, sex (n = 4,184): Male printed percent",
+          "literal": "44.0"
+        },
+        "reported_col_totals.0": {
+          "locator": 1,
+          "cell": "Matched control, sex (n = 4,184): printed n",
+          "literal": "4,184"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "models were either trained for AD onset prediction or trained on the AD cohort and a subset of propensity score-matched controls for hypothesis generation, where balancing was performed on demographics (sex, race and ethnicity, birth year, age)"
+      }
+    },
+    {
+      "id": "chk-5",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc10950787",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.219 Asian/NHPI 705 (16.8) 112 (21.4) Black 520 (12.4) 35 (6.7) Latinx 280 (6.7) 39 (7.5) Other/unknown 223 (5.3) 32 (6.1) White 2,456 (58.7) 305 (58.3) The top half of the table shows characteristics of individuals in the UCSF",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "705",
+          "520",
+          "280",
+          "223",
+          "2,456"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10950787",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "15,036 (6.0) 53 (7.1) Other/unknown 28,177 (11.2) 45 (6.0) White 15,7794 (63.0) 438 (58.5) Matched train individuals for -1-year model Control AD SMD n 4,184 523 Birth year, mean (s.d.) 1934.2 (5.6) 1934.0 (5.3)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "4,184"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            705
+          ],
+          [
+            520
+          ],
+          [
+            280
+          ],
+          [
+            223
+          ],
+          [
+            2456
+          ]
+        ],
+        "reported_col_totals": [
+          4184
+        ],
+        "reported_percentages": [
+          {
+            "count": 705,
+            "denominator": 4184,
+            "reported_pct": 16.8,
+            "decimals": 1
+          },
+          {
+            "count": 520,
+            "denominator": 4184,
+            "reported_pct": 12.4,
+            "decimals": 1
+          },
+          {
+            "count": 280,
+            "denominator": 4184,
+            "reported_pct": 6.7,
+            "decimals": 1
+          },
+          {
+            "count": 223,
+            "denominator": 4184,
+            "reported_pct": 5.3,
+            "decimals": 1
+          },
+          {
+            "count": 2456,
+            "denominator": 4184,
+            "reported_pct": 58.7,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Matched control, race and ethnicity (n = 4,184): Asian/NHPI count",
+          "literal": "705"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Matched control, race and ethnicity (n = 4,184): Asian/NHPI count",
+          "literal": "705"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Matched control, race and ethnicity (n = 4,184): printed n",
+          "literal": "4,184"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Matched control, race and ethnicity (n = 4,184): Asian/NHPI printed percent",
+          "literal": "16.8"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Matched control, race and ethnicity (n = 4,184): Black count",
+          "literal": "520"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Matched control, race and ethnicity (n = 4,184): Black count",
+          "literal": "520"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Matched control, race and ethnicity (n = 4,184): printed n",
+          "literal": "4,184"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Matched control, race and ethnicity (n = 4,184): Black printed percent",
+          "literal": "12.4"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "Matched control, race and ethnicity (n = 4,184): Latinx count",
+          "literal": "280"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Matched control, race and ethnicity (n = 4,184): Latinx count",
+          "literal": "280"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "Matched control, race and ethnicity (n = 4,184): printed n",
+          "literal": "4,184"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Matched control, race and ethnicity (n = 4,184): Latinx printed percent",
+          "literal": "6.7"
+        },
+        "table.3.0": {
+          "locator": 0,
+          "cell": "Matched control, race and ethnicity (n = 4,184): Other/unknown count",
+          "literal": "223"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "Matched control, race and ethnicity (n = 4,184): Other/unknown count",
+          "literal": "223"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "Matched control, race and ethnicity (n = 4,184): printed n",
+          "literal": "4,184"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "Matched control, race and ethnicity (n = 4,184): Other/unknown printed percent",
+          "literal": "5.3"
+        },
+        "table.4.0": {
+          "locator": 0,
+          "cell": "Matched control, race and ethnicity (n = 4,184): White count",
+          "literal": "2,456"
+        },
+        "reported_percentages.4.count": {
+          "locator": 0,
+          "cell": "Matched control, race and ethnicity (n = 4,184): White count",
+          "literal": "2,456"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 1,
+          "cell": "Matched control, race and ethnicity (n = 4,184): printed n",
+          "literal": "4,184"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 0,
+          "cell": "Matched control, race and ethnicity (n = 4,184): White printed percent",
+          "literal": "58.7"
+        },
+        "reported_col_totals.0": {
+          "locator": 1,
+          "cell": "Matched control, race and ethnicity (n = 4,184): printed n",
+          "literal": "4,184"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "extracted before the index time for the AD and control cohort from the UCSF OMOP EHR database. Race and ethnicity is a single variable derived from an algorithm developed by the UCSF Data Equity Taskforce to codify aggregated sociopolitical categorizations"
+      }
+    },
+    {
+      "id": "chk-6",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc10950787",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(1.4) 0.108 log(days since first event), mean (s.d.) 8.5 (0.4) 8.5 (0.4) 0.043 Sex, n (%) 0.094 Female 2,343 (56.0) 317 (60.6) Male 1,841 (44.0) 206 (39.4) R&E, n (%) 0.219 Asian/NHPI 705 (16.8) 112",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "317",
+          "206"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10950787",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "15,036 (6.0) 53 (7.1) Other/unknown 28,177 (11.2) 45 (6.0) White 15,7794 (63.0) 438 (58.5) Matched train individuals for -1-year model Control AD SMD n 4,184 523 Birth year, mean (s.d.) 1934.2 (5.6) 1934.0 (5.3)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "523",
+            "523"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            317
+          ],
+          [
+            206
+          ]
+        ],
+        "reported_col_totals": [
+          523
+        ],
+        "reported_percentages": [
+          {
+            "count": 317,
+            "denominator": 523,
+            "reported_pct": 60.6,
+            "decimals": 1
+          },
+          {
+            "count": 206,
+            "denominator": 523,
+            "reported_pct": 39.4,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Matched AD, sex (n = 523): Female count",
+          "literal": "317"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Matched AD, sex (n = 523): Female count",
+          "literal": "317"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Matched AD, sex (n = 523): printed n",
+          "literal": "523"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Matched AD, sex (n = 523): Female printed percent",
+          "literal": "60.6"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Matched AD, sex (n = 523): Male count",
+          "literal": "206"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Matched AD, sex (n = 523): Male count",
+          "literal": "206"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Matched AD, sex (n = 523): printed n",
+          "literal": "523"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Matched AD, sex (n = 523): Male printed percent",
+          "literal": "39.4"
+        },
+        "reported_col_totals.0": {
+          "locator": 1,
+          "cell": "Matched AD, sex (n = 523): printed n",
+          "literal": "523"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "models were either trained for AD onset prediction or trained on the AD cohort and a subset of propensity score-matched controls for hypothesis generation, where balancing was performed on demographics (sex, race and ethnicity, birth year, age)"
+      }
+    },
+    {
+      "id": "chk-7",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc10950787",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.219 Asian/NHPI 705 (16.8) 112 (21.4) Black 520 (12.4) 35 (6.7) Latinx 280 (6.7) 39 (7.5) Other/unknown 223 (5.3) 32 (6.1) White 2,456 (58.7) 305 (58.3) The top half of the table shows characteristics of individuals in the UCSF",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "112",
+          "35",
+          "39",
+          "32",
+          "305"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10950787",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "15,036 (6.0) 53 (7.1) Other/unknown 28,177 (11.2) 45 (6.0) White 15,7794 (63.0) 438 (58.5) Matched train individuals for -1-year model Control AD SMD n 4,184 523 Birth year, mean (s.d.) 1934.2 (5.6) 1934.0 (5.3)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "523",
+            "523"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            112
+          ],
+          [
+            35
+          ],
+          [
+            39
+          ],
+          [
+            32
+          ],
+          [
+            305
+          ]
+        ],
+        "reported_col_totals": [
+          523
+        ],
+        "reported_percentages": [
+          {
+            "count": 112,
+            "denominator": 523,
+            "reported_pct": 21.4,
+            "decimals": 1
+          },
+          {
+            "count": 35,
+            "denominator": 523,
+            "reported_pct": 6.7,
+            "decimals": 1
+          },
+          {
+            "count": 39,
+            "denominator": 523,
+            "reported_pct": 7.5,
+            "decimals": 1
+          },
+          {
+            "count": 32,
+            "denominator": 523,
+            "reported_pct": 6.1,
+            "decimals": 1
+          },
+          {
+            "count": 305,
+            "denominator": 523,
+            "reported_pct": 58.3,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Matched AD, race and ethnicity (n = 523): Asian/NHPI count",
+          "literal": "112"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Matched AD, race and ethnicity (n = 523): Asian/NHPI count",
+          "literal": "112"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Matched AD, race and ethnicity (n = 523): printed n",
+          "literal": "523"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Matched AD, race and ethnicity (n = 523): Asian/NHPI printed percent",
+          "literal": "21.4"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Matched AD, race and ethnicity (n = 523): Black count",
+          "literal": "35"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Matched AD, race and ethnicity (n = 523): Black count",
+          "literal": "35"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Matched AD, race and ethnicity (n = 523): printed n",
+          "literal": "523"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Matched AD, race and ethnicity (n = 523): Black printed percent",
+          "literal": "6.7"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "Matched AD, race and ethnicity (n = 523): Latinx count",
+          "literal": "39"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Matched AD, race and ethnicity (n = 523): Latinx count",
+          "literal": "39"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "Matched AD, race and ethnicity (n = 523): printed n",
+          "literal": "523"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Matched AD, race and ethnicity (n = 523): Latinx printed percent",
+          "literal": "7.5"
+        },
+        "table.3.0": {
+          "locator": 0,
+          "cell": "Matched AD, race and ethnicity (n = 523): Other/unknown count",
+          "literal": "32"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "Matched AD, race and ethnicity (n = 523): Other/unknown count",
+          "literal": "32"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "Matched AD, race and ethnicity (n = 523): printed n",
+          "literal": "523"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "Matched AD, race and ethnicity (n = 523): Other/unknown printed percent",
+          "literal": "6.1"
+        },
+        "table.4.0": {
+          "locator": 0,
+          "cell": "Matched AD, race and ethnicity (n = 523): White count",
+          "literal": "305"
+        },
+        "reported_percentages.4.count": {
+          "locator": 0,
+          "cell": "Matched AD, race and ethnicity (n = 523): White count",
+          "literal": "305"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 1,
+          "cell": "Matched AD, race and ethnicity (n = 523): printed n",
+          "literal": "523"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 0,
+          "cell": "Matched AD, race and ethnicity (n = 523): White printed percent",
+          "literal": "58.3"
+        },
+        "reported_col_totals.0": {
+          "locator": 1,
+          "cell": "Matched AD, race and ethnicity (n = 523): printed n",
+          "literal": "523"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "extracted before the index time for the AD and control cohort from the UCSF OMOP EHR database. Race and ethnicity is a single variable derived from an algorithm developed by the UCSF Data Equity Taskforce to codify aggregated sociopolitical categorizations"
+      }
+    }
+  ]
+}
