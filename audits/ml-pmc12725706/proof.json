@@ -1,0 +1,257 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc12725706",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This audit checked Sharma et al. (2025, PMC12725706) against the Apache-2.0 feature datasets deposited at commit 13213cf3844d334c9f32076a5658a1fc0fa33341 on GitHub. Two Table 1 Wilcoxon rank-sum p-values are exactly transposed between CSA HM and AH:Q: published Table 1 lists p = 0.1317 for CSA HM and p = 0.4056 for AH:Q, whereas the deposited Cross_section_area.xlsx yields p = 0.405601 for HM_CSA and p = 0.131712 for A_H:Q (delta = 0.2739, non-flipping at alpha = 0.05). The three Excel columns run A_H:Q, QM_CSA, HM_CSA, while Table 1 reverses those rows to CSA HM, CSA QM, AH:Q. All 28 checked continuous means and standard deviations match 2-decimal floor truncation, Prior injury counts (17/67 vs 5/4) conserve N = 93, and Anant Madabhushi discloses AstraZeneca and Bristol Myers-Squibb research agreements in the competing-interests footnote.",
+  "work_meta": {
+    "title": "Integrating intramuscular fat radiomics with hamstrings-to-quadriceps structure and function ratios to predict future hamstring strain injury.",
+    "doi": "10.1371/journal.pdig.0001144",
+    "pmcid": "PMC12725706",
+    "pmid": "41433243",
+    "openalex_id": "",
+    "pub_year": 2025,
+    "journal_name": "PLOS digital health",
+    "journal_issn": "2767-3170",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Akanksha Sharma",
+        "orcid": "0000-0002-2351-8545",
+        "position": "first",
+        "is_corresponding": false
+      },
+      {
+        "name": "Daniel R Smith",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false
+      },
+      {
+        "name": "Alexis B Slutsky-Ganesh",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false
+      },
+      {
+        "name": "Jed A Diekfuss",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false
+      },
+      {
+        "name": "Anant Madabhushi",
+        "orcid": "0000-0002-5741-0399",
+        "position": "last",
+        "is_corresponding": false
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Georgia Institute of Technology & Emory University",
+        "ror": null
+      },
+      {
+        "name": "Emory University School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "University of North Carolina at Greensboro",
+        "ror": null
+      },
+      {
+        "name": "Atlanta VA Medical Center",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCI NIH HHS",
+      "BLRD VA",
+      "NIBIB NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Cleva Villanueva",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": "2025-06-03",
+      "accepted_date": "2025-12-03",
+      "published_date": "2025-12-23",
+      "turnaround_days": 183
+    }
+  },
+  "examination_inventory": [
+    {
+      "claim": "Primary finding: integrated hamstring IMF radiomics with muscle imbalance and injury profile (Mr+b+iH) achieves cross-validated AUC 0.7879 (95% CI 0.78-0.80) for predicting future HSI",
+      "location": "Abstract; Results; Table 2",
+      "role": "primary",
+      "status": "untested",
+      "reason": "The repository does not deposit a fixed random seed for the 250 x 3-fold KNN splits or the full PyRadiomics MRI masks beyond Sample_MRI/Sub1; distributional leakage bounds were checked by hand only."
+    },
+    {
+      "claim": "Abstract reports cohort size N = 93 (84 uninjured, 9 injured) and future HSI prediction metrics across models",
+      "location": "Abstract",
+      "role": "abstract",
+      "status": "untested",
+      "reason": "Summary model AUCs lack fixed CV seeds for exact replay; cohort size N = 93 (84 HS-, 9 HS+) is verified under Table 1."
+    },
+    {
+      "claim": "Table 1 CSA HM and AH:Q Wilcoxon rank-sum p-values (0.1317 and 0.4056) match Cross_section_area.xlsx",
+      "location": "Table 1, rows 8 and 10",
+      "role": "table",
+      "status": "discrepancy",
+      "check_id": "chk_csa_pvalue_transposition"
+    },
+    {
+      "claim": "Table 1 Prior injury counts (17 yes | 67 no in HS-; 5 yes | 4 no in HS+) conserve group and cohort totals",
+      "location": "Table 1, row 5",
+      "role": "table",
+      "status": "pass",
+      "check_id": "chk_table1_prior_injury_margins"
+    },
+    {
+      "claim": "Supplementary files S1-S6 (3D volumes, feature descriptions, supplementary results tables)",
+      "location": "Supporting information S1-S6",
+      "role": "supplement",
+      "status": "untested",
+      "reason": "Supporting DOCX/MP4 files are outside the pinned GitHub repository checked by this audit."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk_csa_pvalue_transposition",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "UNDECLARED_SUBSET_DEPENDENCE",
+      "affected_elements": [
+        "Table 1 CSA HM p-value (0.1317 vs 0.405601)",
+        "Table 1 AH:Q p-value (0.4056 vs 0.131712)"
+      ],
+      "claim_summary": "Published Table 1 reports Wilcoxon rank-sum p = 0.1317 for CSA HM and p = 0.4056 for AH:Q, while the deposited Cross_section_area.xlsx (N = 93: 84 uninjured, 9 injured) produces p = 0.405601 for HM_CSA and p = 0.131712 for A_H:Q.",
+      "counterfactual_summary": "Evaluating the Wilcoxon rank-sum test in Cross_section_area.xlsx column order (A_H:Q, QM_CSA, HM_CSA) and pasting those results onto reversed Table 1 row order (CSA HM, CSA QM, AH:Q) reproduces published CSA HM p = 0.1317 within 0.000012 and AH:Q p = 0.4056 within 0.000001.",
+      "source_locator": {
+        "source_id": "pmc_pmc12725706",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/table-wrap",
+        "verbatim_quote": "CSA HM (µ ± σ), 16229.01 ± 2384.29 15392.88 ± 2545.90 0.1317",
+        "anchored_numbers": [
+          "16229.01",
+          "2384.29",
+          "15392.88",
+          "2545.90",
+          "0.1317"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "data/Cross_section_area.xlsx",
+            "sha256": "f2ff0b61949df234f752e86b3da9178bfd8ca30a84e0c21b7ad04399d8179b59"
+          }
+        ],
+        "target_metric_key": "csa_hm_wilcoxon_p",
+        "published_target": 0.1317,
+        "tolerance": 0.001,
+        "divergence_threshold": 0.05,
+        "expected_mode": "mechanism_finding",
+        "mechanism_type": "column_row_transposition"
+      },
+      "falsification_checks": {
+        "dataset_sha256_verified": true,
+        "exclusions_searched": "Checked all 93 participant IDs across all five deposited Excel files (Cross_section_area.xlsx, Torque_features.xlsx, Injury_profile_features.xlsx, Hamstring_radiomics_features.xlsx, Quadricep_radiomics_features.xlsx). Identical 84 HS- and 9 HS+ participant sets with zero overlap and identical ordering; 19 exclusions from the 112 enrolled cohort are explicitly enumerated in Methods (7 + 6 + 3 + 2 + 1 = 19).",
+        "methods_quote": "P-value stated using Wilcoxon ranksum test."
+      }
+    },
+    {
+      "id": "chk_table1_prior_injury_margins",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affected_elements": [
+        "Table 1 Prior injury (yes | no)"
+      ],
+      "claim_summary": "Prior hamstring strain injury counts in Table 1 (17 yes and 67 no in HS-; 5 yes and 4 no in HS+) sum to the stated group totals (84 and 9) and cohort size (93).",
+      "counterfactual_summary": "All margins match Injury_profile_features.xlsx exactly with zero arithmetic anomalies (uncorrected chi-square p = 0.0178, Fisher exact two-sided p = 0.0315).",
+      "source_locator": {
+        "source_id": "pmc_pmc12725706",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/table-wrap/alternatives/table/tbody/tr[5]",
+        "verbatim_quote": "Prior injury, yes | no 17 yes | 67 no 5 yes | 4 no",
+        "anchored_numbers": [
+          "17",
+          "67",
+          "5",
+          "4"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12725706",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/table-wrap/alternatives/table/tbody/tr[1]",
+          "verbatim_quote": "Count (n) 84 9",
+          "anchored_numbers": [
+            "84",
+            "9"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12725706",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p[1]",
+          "verbatim_quote": "Of the 93 athletes included in the final analysis",
+          "anchored_numbers": [
+            "93"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {"locator": 0, "cell": "Table 1 Prior injury HS- yes", "literal": "17"},
+        "table.0.1": {"locator": 0, "cell": "Table 1 Prior injury HS- no", "literal": "67"},
+        "table.1.0": {"locator": 0, "cell": "Table 1 Prior injury HS+ yes", "literal": "5"},
+        "table.1.1": {"locator": 0, "cell": "Table 1 Prior injury HS+ no", "literal": "4"},
+        "reported_row_totals.0": {"locator": 1, "cell": "Table 1 Count (n) HS-", "literal": "84"},
+        "reported_row_totals.1": {"locator": 1, "cell": "Table 1 Count (n) HS+", "literal": "9"},
+        "reported_col_totals.0": {
+          "locator": 0,
+          "cell": "Prior injury yes total (17 + 5)",
+          "literal": "17",
+          "operation": "sum",
+          "operands": [
+            {"locator": 0, "cell": "HS- yes", "literal": "17"},
+            {"locator": 0, "cell": "HS+ yes", "literal": "5"}
+          ]
+        },
+        "reported_col_totals.1": {
+          "locator": 0,
+          "cell": "Prior injury no total (67 + 4)",
+          "literal": "67",
+          "operation": "sum",
+          "operands": [
+            {"locator": 0, "cell": "HS- no", "literal": "67"},
+            {"locator": 0, "cell": "HS+ no", "literal": "4"}
+          ]
+        },
+        "stated_subject_n": {"locator": 2, "cell": "Methods final cohort size", "literal": "93"}
+      },
+      "params": {
+        "table": [
+          [17, 67],
+          [5, 4]
+        ],
+        "reported_row_totals": [84, 9],
+        "reported_col_totals": [22, 71],
+        "stated_subject_n": 93
+      },
+      "falsification_checks": {
+        "methods_quote": "Of the 93 athletes included in the final analysis, nine participants (prior HSI = 5) developed an in-season HSI [referred to as injured (HS+)], and 84 participants (prior HSI = 17) had no in-season HSI [referred to as uninjured (HS−)]."
+      }
+    }
+  ]
+}
