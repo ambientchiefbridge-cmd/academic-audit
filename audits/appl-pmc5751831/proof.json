@@ -1,0 +1,606 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc5751831",
+  "track": "applied-econ",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "A table in this ovarian cancer study says tumour grade was similarly distributed in 2011 and 2012 in the comparison regions, but its own counts do not give the printed P value. The printed P is 0.10; the stated Pearson test on the printed counts gives about 0.00000009. The gap comes from cases of unknown grade, which rose from 21.5% to 28.7%; leaving them out gives 0.27, which is also not 0.10. Four other checks reproduce, including the main hazard ratio of 0.81 against its interval. Smaller printed discrepancies are described in the report.",
+  "work_meta": {
+    "title": "Effect of adoption of neoadjuvant chemotherapy for advanced ovarian cancer on all cause mortality: quasi-experimental study.",
+    "doi": "10.1136/bmj.j5463",
+    "pmcid": "PMC5751831",
+    "openalex_id": "",
+    "pub_year": 2018,
+    "journal_name": "BMJ (Clinical research ed.)",
+    "journal_issn": "0959-8138",
+    "subfield": "Economics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Alexander Melamed",
+        "orcid": "0000-0002-0654-0863",
+        "position": "first"
+      },
+      {
+        "name": "Günther Fink",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Alexi A Wright",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Nancy L Keating",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "J Alejandro Rauh-Hain",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Massachusetts General Hospital",
+        "ror": null
+      },
+      {
+        "name": "The University of Texas MD Anderson Cancer Center",
+        "ror": null
+      },
+      {
+        "name": "Harvard TH Chan School of Public Health",
+        "ror": null
+      },
+      {
+        "name": "Dana-Farber Cancer Institute",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-1-control-grade-distribution-p",
+      "check_type": "contingency",
+      "claimed_verdict": "DECISION_P_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc5751831",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.55 0.46 3C 407 69.1 393 69.2 1,541 64.5 1,603 65.5 4 182 30.9 175 30.8 849 35.5 845 34.5 Grade: 0.67 0.10 1 9 1.5 8 1.4 74 3.1 65 2.7 2 46 7.8 39 6.9 195 8.2 155 6.3 3 375 63.7 350 61.6",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": []
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "control grade count row 0 col 0",
+          "literal": "74"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "control grade count row 0 col 1",
+          "literal": "195"
+        },
+        "table.0.2": {
+          "locator": 1,
+          "cell": "control grade count row 0 col 2",
+          "literal": "1,607"
+        },
+        "table.0.3": {
+          "locator": 1,
+          "cell": "control grade count row 0 col 3",
+          "literal": "514"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "control grade count row 1 col 0",
+          "literal": "65"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "control grade count row 1 col 1",
+          "literal": "155"
+        },
+        "table.1.2": {
+          "locator": 1,
+          "cell": "control grade count row 1 col 2",
+          "literal": "1,526"
+        },
+        "table.1.3": {
+          "locator": 1,
+          "cell": "control grade count row 1 col 3",
+          "literal": "702"
+        },
+        "reported_row_totals.0": {
+          "locator": 2,
+          "cell": "control grade year total 0",
+          "literal": "2390"
+        },
+        "reported_row_totals.1": {
+          "locator": 2,
+          "cell": "control grade year total 1",
+          "literal": "2448"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "control grade printed P value",
+          "literal": "0.10"
+        }
+      },
+      "params": {
+        "table": [
+          [
+            74,
+            195,
+            1607,
+            514
+          ],
+          [
+            65,
+            155,
+            1526,
+            702
+          ]
+        ],
+        "reported_row_totals": [
+          2390,
+          2448
+        ],
+        "reported_p": 0.1,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "alpha": 0.05,
+        "test_method": "chi2_uncorrected"
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "tailedness_verified": true,
+        "methods_quote": "frequency of neoadjuvant chemotherapy in these regions did not change between 2011 and 2012. ‡ P values are based on Pearson χ 2 tests. § Hospital volume is the mean number of cases of advanced ovarian cancer per year"
+      },
+      "counterfactual_summary": "Recomputed from the printed counts (rows 2011 and 2012; grade 1, 2, 3 and Unknown): Pearson chi-square p = 0.0000000899, against a printed P of 0.10. Excluding the Unknown column leaves p = 0.274, which is also not 0.10. The G-test on the full table gives p = 0.0000000847. A single-cell change would need to alter a count by roughly 150 or more to reach p near 0.10. The Unknown share is 21.5% (514 of 2390) in 2011 and 28.7% (702 of 2448) in 2012, and both printed percentages reproduce from these counts. Excluding Unknown makes the recomputed P non-significant; the adopting-region grade P in the same row reproduces only with Unknown included.",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5751831",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "39 6.9 195 8.2 155 6.3 3 375 63.7 350 61.6 1,607 67.2 1,526 62.3 Unknown 159 27.0 171 30.1 514 21.5 702 28.7 Hospital volume§: 0.37 0.12 <5 119 20.2 131 23.1 491 20.5 533 21.8 6-19 301 51.1",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "514",
+            "21.5"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5751831",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "census divisions* South Atlantic, west north central, and east north central census divisions† 2011 (n=589) 2012 (n=568) P value‡ 2011 (n=2390) 2012 (n=2448) P value‡ Age group (years): 0.85 0.77 <40",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "2011",
+            "589"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chk-2-ne-esc-grade-distribution-p",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5751831",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.55 0.46 3C 407 69.1 393 69.2 1,541 64.5 1,603 65.5 4 182 30.9 175 30.8 849 35.5 845 34.5 Grade: 0.67 0.10 1 9 1.5 8 1.4 74 3.1 65 2.7 2 46 7.8 39 6.9 195 8.2 155 6.3 3 375 63.7 350 61.6",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": []
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "NE/ESC grade count row 0 col 0",
+          "literal": "9"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "NE/ESC grade count row 0 col 1",
+          "literal": "46"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "NE/ESC grade count row 0 col 2",
+          "literal": "375"
+        },
+        "table.0.3": {
+          "locator": 1,
+          "cell": "NE/ESC grade count row 0 col 3",
+          "literal": "159"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "NE/ESC grade count row 1 col 0",
+          "literal": "8"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "NE/ESC grade count row 1 col 1",
+          "literal": "39"
+        },
+        "table.1.2": {
+          "locator": 0,
+          "cell": "NE/ESC grade count row 1 col 2",
+          "literal": "350"
+        },
+        "table.1.3": {
+          "locator": 1,
+          "cell": "NE/ESC grade count row 1 col 3",
+          "literal": "171"
+        },
+        "reported_row_totals.0": {
+          "locator": 2,
+          "cell": "NE/ESC grade year total 0",
+          "literal": "589"
+        },
+        "reported_row_totals.1": {
+          "locator": 2,
+          "cell": "NE/ESC grade year total 1",
+          "literal": "568"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "NE/ESC grade printed P value",
+          "literal": "0.67"
+        }
+      },
+      "params": {
+        "table": [
+          [
+            9,
+            46,
+            375,
+            159
+          ],
+          [
+            8,
+            39,
+            350,
+            171
+          ]
+        ],
+        "reported_row_totals": [
+          589,
+          568
+        ],
+        "reported_p": 0.67,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "alpha": 0.05,
+        "test_method": "chi2_uncorrected"
+      },
+      "falsification_checks": {
+        "methods_quote": "frequency of neoadjuvant chemotherapy in these regions did not change between 2011 and 2012. ‡ P values are based on Pearson χ 2 tests. § Hospital volume is the mean number of cases of advanced ovarian cancer per year"
+      },
+      "counterfactual_summary": "Recomputed Pearson chi-square p for the 2 by 4 grade table (Unknown included) is 0.6701, against the printed 0.67. The row sums reconcile to the printed year totals 589 and 568.",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5751831",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "39 6.9 195 8.2 155 6.3 3 375 63.7 350 61.6 1,607 67.2 1,526 62.3 Unknown 159 27.0 171 30.1 514 21.5 702 28.7 Hospital volume§: 0.37 0.12 <5 119 20.2 131 23.1 491 20.5 533 21.8 6-19 301 51.1",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "514",
+            "21.5"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5751831",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "census divisions* South Atlantic, west north central, and east north central census divisions† 2011 (n=589) 2012 (n=568) P value‡ 2011 (n=2390) 2012 (n=2448) P value‡ Age group (years): 0.85 0.77 <40",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "2011",
+            "589"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chk-3-control-stage-p",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5751831",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "74.8 1,829 74.7 Other adenocarcinoma 120 20.4 141 24.8 401 16.8 416 17.0 Stage: 0.55 0.46 3C 407 69.1 393 69.2 1,541 64.5 1,603 65.5 4 182 30.9 175 30.8 849 35.5 845 34.5 Grade: 0.67 0.10 1 9",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": [
+          "407",
+          "69.1"
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "control stage count row 0 col 0",
+          "literal": "1,541"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "control stage count row 0 col 1",
+          "literal": "849"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "control stage count row 1 col 0",
+          "literal": "1,603"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "control stage count row 1 col 1",
+          "literal": "845"
+        },
+        "reported_row_totals.0": {
+          "locator": 1,
+          "cell": "control stage year total 0",
+          "literal": "2390"
+        },
+        "reported_row_totals.1": {
+          "locator": 1,
+          "cell": "control stage year total 1",
+          "literal": "2448"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "control stage printed P value",
+          "literal": "0.46"
+        }
+      },
+      "params": {
+        "table": [
+          [
+            1541,
+            849
+          ],
+          [
+            1603,
+            845
+          ]
+        ],
+        "reported_row_totals": [
+          2390,
+          2448
+        ],
+        "reported_p": 0.46,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "alpha": 0.05,
+        "test_method": "chi2_uncorrected"
+      },
+      "falsification_checks": {
+        "methods_quote": "frequency of neoadjuvant chemotherapy in these regions did not change between 2011 and 2012. ‡ P values are based on Pearson χ 2 tests. § Hospital volume is the mean number of cases of advanced ovarian cancer per year"
+      },
+      "counterfactual_summary": "Recomputed Pearson chi-square p for the 2 by 2 stage table without continuity correction is 0.4637, against the printed 0.46. The row sums reconcile to the printed year totals 2390 and 2448.",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5751831",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "census divisions* South Atlantic, west north central, and east north central census divisions† 2011 (n=589) 2012 (n=568) P value‡ 2011 (n=2390) 2012 (n=2448) P value‡ Age group (years): 0.85 0.77 <40",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "2011",
+            "589"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chk-4-hr-ne-esc-2007-12-midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5751831",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Participants¶ 1 2011-12 0.82 (0.76 to 0.89) 1156 1.00 (0.95 to 1.05) 4836 <0.001 2 2007-12 0.81 (0.71 to 0.94) 3014 1.02 (0.93 to 1.12) 15 400 0.001 * Relative hazards of death from any cause among women",
+        "xpath": ".//table-wrap[@id='tbl2']",
+        "anchored_numbers": [
+          "0.81",
+          "0.71",
+          "0.94"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.81,
+        "ci_low": 0.71,
+        "ci_high": 0.94,
+        "decimals": 2,
+        "ratio_kind": "HR",
+        "ci_level": 0.95
+      },
+      "falsification_checks": {
+        "methods_quote": "to 1.05) 4836 <0.001 2 2007-12 0.81 (0.71 to 0.94) 3014 1.02 (0.93 to 1.12) 15 400 0.001 * Relative hazards of death from any cause among women treated in 2012 compared with prior years were estimated with Cox proportional hazard models. Model 1 estimates"
+      },
+      "counterfactual_summary": "The printed hazard ratio 0.81 with CI 0.71 to 0.94 has a log-scale midpoint of 0.8169. Allowing the ratio and each CI bound to move by half a unit in the last printed place, the feasible midpoint range overlaps the printed 0.81 (about 0.8119 to 0.815), so the printed values are consistent with symmetry on the log scale within rounding."
+    },
+    {
+      "id": "chk-5-or-text-1-41-midpoint-p",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5751831",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "2012 had 41% greater odds of receiving NACT than those with a diagnosis in previous years (odds ratio 1.41, 95% confidence interval 1.16 to 1.71, P=0.001). In comparison, the bottom panel in figure 1 illustrates that in control regions",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "1.41",
+          "95",
+          "1.16",
+          "1.71"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.41,
+        "ci_low": 1.16,
+        "ci_high": 1.71,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "ci_level": 0.95,
+        "reported_p": 0.001,
+        "p_operator": "=",
+        "p_decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "rather than by patients who received chemotherapy only (12.6% to 12.0%, see appendix table B). Adjusting for linear time trends in NACT use, patients with a diagnosis in 2012 had 41% greater odds of receiving NACT than those with"
+      },
+      "counterfactual_summary": "The text odds ratio 1.41 with CI 1.16 to 1.71 has a log-scale midpoint of 1.4084, consistent with the printed 1.41 (difference 0.0016, within the half-unit rounding of 0.005). The Wald p implied by that CI is about 0.0005, which rounds to the printed 0.001 at three decimals."
+    }
+  ],
+  "headline_finding_impact": "unclear",
+  "examination_inventory": [
+    {
+      "claim": "Hazard ratio 0.81 (0.71 to 0.94) for 2012 versus prior years in adopting regions",
+      "location": "Abstract; Table 2, model 2; Results",
+      "role": "primary",
+      "status": "pass",
+      "check_id": "chk-4-hr-ne-esc-2007-12-midpoint"
+    },
+    {
+      "claim": "Hazard ratio 0.81 in adopting regions (abstract restatement)",
+      "location": "Abstract, Results",
+      "role": "abstract",
+      "status": "pass",
+      "check_id": "chk-4-hr-ne-esc-2007-12-midpoint"
+    },
+    {
+      "claim": "Odds ratio 1.41 (95% CI 1.16 to 1.71, P=0.001) for NACT uptake in 2012",
+      "location": "Results, Table 1 discussion; Figure 1 text",
+      "role": "results",
+      "status": "pass",
+      "check_id": "chk-5-or-text-1-41-midpoint-p"
+    },
+    {
+      "claim": "No difference in grade between 2011 and 2012 in control regions",
+      "location": "Results, Table 1 paragraph; Table 1 grade block",
+      "role": "table",
+      "status": "discrepancy",
+      "check_id": "chk-1-control-grade-distribution-p"
+    },
+    {
+      "claim": "No difference in grade between 2011 and 2012 in New England and east south central regions",
+      "location": "Table 1, grade block",
+      "role": "table",
+      "status": "pass",
+      "check_id": "chk-2-ne-esc-grade-distribution-p"
+    },
+    {
+      "claim": "No difference in stage between 2011 and 2012 in control regions",
+      "location": "Table 1, stage block",
+      "role": "table",
+      "status": "pass",
+      "check_id": "chk-3-control-stage-p"
+    },
+    {
+      "claim": "Control-region total of 4878 women",
+      "location": "Abstract; Results, Table 1 header and paragraph",
+      "role": "table",
+      "status": "explained",
+      "reason": "Printed year totals 2390 and 2448 sum to 4838, and Table 2 reports 4836 control participants with two missing (4838 minus 2). The 4878 total differs from the sum by a single digit (3 in place of 7). Read as a typo in the total. Reported only, not counted."
+    },
+    {
+      "claim": "New England and east south central comorbidity index 0 in 2012 is 80.0%",
+      "location": "Table 1, comorbidity block",
+      "role": "table",
+      "status": "explained",
+      "reason": "443 of 568 is 78.0%. With 78.0 the printed 2012 percentages sum to 100.0 (78.0 plus 19.2 plus 2.8); with 80.0 they sum to 102.0. Read as a single-cell typo. Reported only, not counted."
+    },
+    {
+      "claim": "Control-region comorbidity index 0 in 2012 is 78.2%",
+      "location": "Table 1, comorbidity block",
+      "role": "table",
+      "status": "explained",
+      "reason": "1913 of 2448 is 78.145%, which rounds to 78.1. The gap is 0.055 points, under the 0.2-point rounding tolerance. Reported only, not counted."
+    },
+    {
+      "claim": "Control-region hospital type Academic in 2011 is 39.9%",
+      "location": "Table 1, hospital type block",
+      "role": "table",
+      "status": "explained",
+      "reason": "952 of 2389 is 39.85%, which rounds to 39.8 (39.83 of 2390). The gap is under 0.2 points. Reported only, not counted."
+    },
+    {
+      "claim": "Pearson P value for New England and east south central stage distribution is 0.55",
+      "location": "Table 1, stage block",
+      "role": "table",
+      "status": "explained",
+      "reason": "Recomputed Pearson P is 0.974 (Yates-corrected and Fisher values are 1.0). The printed value does not change the significance decision (both non-significant). Reported only, not counted."
+    },
+    {
+      "claim": "Pearson P value for New England and east south central hospital volume is 0.37",
+      "location": "Table 1, hospital volume block",
+      "role": "table",
+      "status": "explained",
+      "reason": "Recomputed Pearson P is 0.485. The printed value does not change the significance decision (both non-significant). Reported only, not counted."
+    },
+    {
+      "claim": "Pearson P value for control-region race distribution is 0.18",
+      "location": "Table 1, race block",
+      "role": "table",
+      "status": "explained",
+      "reason": "Recomputed Pearson P is 0.215 with the Unknown row and 0.1785 without it; the latter rounds to the printed 0.18, so excluding Unknown explains the value."
+    },
+    {
+      "claim": "Figure 1 odds ratio 1.41 with 95% CI 1.25 to 1.72, P<0.001",
+      "location": "Figure 1 caption",
+      "role": "results",
+      "status": "inconclusive",
+      "reason": "The caption CI is not symmetric on the log scale about 1.41 (its log-scale midpoint is 1.466), while the text gives 1.16 to 1.71 for the same odds ratio. The two stated intervals and P values differ and the paper does not say which model produced the caption. Not counted as a finding; the author should state the model."
+    },
+    {
+      "claim": "Difference-in-differences P = 0.001 for model 2 hazard ratios",
+      "location": "Table 2, P value column; Results",
+      "role": "table",
+      "status": "inconclusive",
+      "reason": "Reconstructing the test from the two printed regional CIs as independent estimates gives a Wald P near 0.007. The paper fits a joint difference-in-differences Cox model, whose covariance between regions is not printed, so the reconstruction is not a valid kernel test. Not counted."
+    },
+    {
+      "claim": "NACT followed by interval debulking and chemotherapy-only components explain the whole increase in NACT use",
+      "location": "Results, first paragraph",
+      "role": "results",
+      "status": "inconclusive",
+      "reason": "The printed components change by 8.6 points (9.2 minus 0.6) against a total change of 9.9 points in New England and east south central (36.2 to 46.1). A residual of about 1.3 points is not described. Not counted."
+    },
+    {
+      "claim": "Patient counts in the adopting regions: 1156 analysed women and 1157 in Table 1",
+      "location": "Abstract; Results; Table 1 header; Table 2",
+      "role": "table",
+      "status": "explained",
+      "reason": "Table 2 footnote states one patient with missing survival information in the adopting regions, so 1157 minus 1 gives 1156. Consistent."
+    },
+    {
+      "claim": "Hospital counts with cases in 2011 and 2012 (92 versus 95; 374 versus 378) and their P values",
+      "location": "Results, Table 1 paragraph",
+      "role": "table",
+      "status": "untested",
+      "reason": "The hospital-level denominators and test structure are not printed, so the P values cannot be recomputed."
+    },
+    {
+      "claim": "Supplementary web figure 1 and tables A to E",
+      "location": "Extra material supplied by authors",
+      "role": "supplement",
+      "status": "unavailable",
+      "reason": "The supplementary material was not in the cached canonical source."
+    }
+  ]
+}
