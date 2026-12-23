@@ -1,0 +1,474 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc7759466",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "verdict_codes": [
+    "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+    "UNDECLARED_SUBSET_DEPENDENCE"
+  ],
+  "summary": "Deterministic cross-checking of the open-access Europe PMC JATS XML for Choudhury et al. (Nature 2020, DOI 10.1038/s41586-020-2859-7) against its CC-BY-4.0 supplementary workbook (MOESM3_ESM.xlsx) confirms three kernel-verified discrepancies: (1) inverted Known (62) and Novel (45) CLR selection gene counts in Abstract and Results relative to Supplementary Table 7 and Supplementary Table 10 highlighting; (2) 13 duplicated variant keys inside Supplementary Table 20 inflating the reported ClinVar pathogenic/likely pathogenic MAF > 5% unique variant count from 41 (15.65%) to 54 (20.61%), and gnomAD Uncommon/RARE count from 12 to 13; and (3) a partition-sum discrepancy for MAL-BSZ in Supplementary Table 17 (626 + 19 + 0 = 645 versus reported All = 636, delta = -9). Additional verified discrepancies outside existing kernel check types are documented in report.md.",
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "CLR selection gene novelty count (107 genes: reported 62 novel [58%], 45 previously identified vs. Supp T7 45 novel [42.06%], 62 known)",
+      "location": "PMC7759466 JATS XML Abstract and Results; MOESM3_ESM.xlsx Supp T7 and Supp T10",
+      "status": "discrepancy",
+      "check_id": "chk_t7_novel_known_inversion"
+    },
+    {
+      "role": "primary",
+      "claim": "ClinVar pathogenic/likely pathogenic variants with MAF > 0.05 (reported 54 of 262 unique variants vs. 41 unique variants across 54 rows in Supp T20)",
+      "location": "PMC7759466 JATS XML Results; MOESM3_ESM.xlsx Supp T20",
+      "status": "discrepancy",
+      "check_id": "chk_t20_clinvar_duplicate_rows"
+    },
+    {
+      "role": "secondary",
+      "claim": "Pairwise HDV partition conservation for MAL-BSZ (reported All = 636 vs. Without MHC/HBB 626 + MHC Only 19 + HBB Only 0 = 645)",
+      "location": "PMC7759466 JATS XML Results; MOESM3_ESM.xlsx Supp T17",
+      "status": "discrepancy",
+      "check_id": "chk_t17_mal_bsz_partition"
+    },
+    {
+      "role": "secondary",
+      "claim": "Multiallelic site count conservation (189,900 triallelic + 655 third-reference-allele = 190,555)",
+      "location": "PMC7759466 JATS XML Results: Revealing further genomic variation",
+      "status": "pass",
+      "check_id": "chk_multiallelic_clean"
+    },
+    {
+      "role": "secondary",
+      "claim": "Sequenced cohort depth total (314 high-depth + 112 medium-depth = 426 post-QC individuals)",
+      "location": "PMC7759466 JATS XML Main; MOESM3_ESM.xlsx Supp Meth T1",
+      "status": "pass",
+      "check_id": "chk_sample_depth_clean"
+    },
+    {
+      "role": "secondary",
+      "claim": "SNV QC exclusion arithmetic (1,801,483 + 84,758 + 25,352,806 + 14,406,889 = 41,645,936)",
+      "location": "PMC7759466 JATS XML Methods: SNV level quality control",
+      "status": "pass",
+      "check_id": "chk_snv_qc_clean"
+    },
+    {
+      "role": "secondary",
+      "claim": "Fig. 3d Pearson correlation between novel SNVs and KS ancestry in BOT (R = 0.9, n = 24, df = 22, P = 1.4e-9)",
+      "location": "PMC7759466 JATS XML Results and Fig. 3d caption",
+      "status": "untested",
+      "reason": "Inline JATS markup splits the printed correlation token from its exponent; verified directly in Python (n = 24, df = 22: R = 0.90 gives p = 2.16e-9 vs. 1.4e-9; R = 0.93 gives p = 4.92e-11 vs. 2.6e-11) and reported in report.md."
+    },
+    {
+      "role": "secondary",
+      "claim": "Fig. 3e Pearson correlation between novel SNVs and RFF ancestry in CAM (R = 0.93, n = 24, df = 22, P = 2.6e-11)",
+      "location": "PMC7759466 JATS XML Results and Fig. 3e caption",
+      "status": "untested",
+      "reason": "Inline JATS markup splits the printed correlation token from its exponent; verified directly in Python (n = 24, df = 22: R = 0.90 gives p = 2.16e-9 vs. 1.4e-9; R = 0.93 gives p = 4.92e-11 vs. 2.6e-11) and reported in report.md."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supp T18 Wilcoxon signed-rank N = 1,000 p-value floor (9.33e-302 and 6.86e-209 vs. 1.663e-165), WHO year label (2017 vs. 2016), Supp T21 HbS/HLA-B*5701 text-table mismatches and AFR/ACB-ASW duplication, Supp T10 iHS threshold drift and SMYD3 percentage",
+      "location": "MOESM3_ESM.xlsx Supp T10, Supp T18, Supp T21",
+      "status": "untested",
+      "reason": "These verified supplementary discrepancies do not have a matching check_type in the current base-branch kernel and are reported with exact computed quantities in report.md and repro.py secondary_checks."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract claim of 62 previously unreported loci under strong selection (inverted relative to Supp T7: 62 Known, 45 Novel) and headline migration/medical summary",
+      "location": "PMC7759466 JATS XML Abstract",
+      "status": "discrepancy",
+      "check_id": "chk_t7_novel_known_inversion"
+    },
+    {
+      "role": "table",
+      "claim": "Main manuscript XML tables (0 XML tables in PMC7759466_fullText.xml; all tabular data reside in MOESM3_ESM.xlsx)",
+      "location": "PMC7759466 JATS XML body",
+      "status": "untested",
+      "reason": "Main JATS XML contains zero embedded table-wrap elements; supplementary Excel tables Supp T7, T10, T17, T18, T20, T21, and Meth T1 were audited separately."
+    },
+    {
+      "role": "raw_data",
+      "claim": "Raw whole-genome sequencing BAM/VCF files (EGA accession EGAS00001002976), MOESM1_ESM.pdf, MOESM2_ESM.pdf, and external Procrustes/MALDER repositories",
+      "location": "Controlled-access EGA repository and external GitHub links",
+      "status": "untested",
+      "reason": "Raw sequencing data are under controlled access via H3Africa DBAC and external scripts were not re-executed."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk_t7_novel_known_inversion",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_jats",
+        "source_kind": "jats_xml",
+        "section": "Results: Identifying new signatures of selection",
+        "verbatim_quote": "Collectively, these regions mapped to 107 genes, of which 62 (58%) were novel, and 45 were identified previously",
+        "anchored_numbers": [
+          "107",
+          "62",
+          "58",
+          "45"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "moesm3_summary",
+          "source_kind": "authorized_text",
+          "verbatim_quote": "\"known_gene_count\": 62,\n    \"novel_gene_count\": 45,\n    \"total_genes\": 107",
+          "anchored_numbers": [
+            "62",
+            "45",
+            "107"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            45,
+            62
+          ]
+        ],
+        "reported_row_totals": [
+          107
+        ],
+        "reported_percentages": [
+          {
+            "count": 45,
+            "denominator": 107,
+            "reported_pct": 58,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 1,
+          "cell": "Supp T7 Novel gene count",
+          "literal": "45"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "Supp T7 Known gene count",
+          "literal": "62"
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "Results total CLR genes",
+          "literal": "107"
+        },
+        "reported_percentages.0.count": {
+          "locator": 1,
+          "cell": "Supp T7 Novel gene count",
+          "literal": "45"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Results total CLR genes",
+          "literal": "107"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Results reported novel %",
+          "literal": "58"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Supplementary Table 7 defines Known as loci reported in previous selection scans (62 unique genes) and Novel as loci detected only in the present study (45 unique genes), with zero overlap. Supplementary Table 10 cell fills corroborate the Supplementary Table 7 assignment: 11 of 13 green (previously reported) entries belong to Known (including HBD, TRAF2, C5AR1, TSSC1, METTL25, CCNF, METTL22, and PTBP3) and 12 of 14 blue (novel) entries belong to Novel."
+      }
+    },
+    {
+      "id": "chk_t20_clinvar_duplicate_rows",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "UNDECLARED_SUBSET_DEPENDENCE",
+      "source_locator": {
+        "source_id": "pmc_jats",
+        "source_kind": "jats_xml",
+        "section": "Results: Context for medically relevant variation",
+        "verbatim_quote": "around 21% (54 out of 262) had a minor allele frequency (MAF) > 0.05 in at least one HC-WGS population",
+        "anchored_numbers": [
+          "21",
+          "54",
+          "262",
+          "0.05"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "data/moesm3_extract.json",
+            "sha256": "88c740ef939a0dd60838e82aa17820e4efb6b1fc59f6827036c055624c6cebb2"
+          }
+        ],
+        "target_metric_key": "unique_variant_count",
+        "published_target": 54,
+        "tolerance": 0.5,
+        "divergence_threshold": 5.0,
+        "expected_mode": "mechanism_finding",
+        "mechanism_type": "undeclared_subset_row_concatenation"
+      },
+      "falsification_checks": {
+        "dataset_sha256_verified": true,
+        "exclusions_searched": true,
+        "methods_quote": "Among the 262 unique variants annotated as pathogenic or likely pathogenic (level 4), around 21% (54 out of 262) had a minor allele frequency (MAF) > 0.05 in at least one HC-WGS population (Fig. 4c and Supplementary Table 20) and, of these, 13 (4.9%) had a MAF < 0.05 across all population groups in gnomAD. No footnote in Supplementary Table 20 discloses that 13 variant keys are duplicated across stacked per-population blocks (Npathogenic = 55, 66, 74, 77, 78, 85)."
+      }
+    },
+    {
+      "id": "chk_t17_mal_bsz_partition",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_jats",
+        "source_kind": "jats_xml",
+        "section": "Results: Highly differentiated variants in African genomes",
+        "verbatim_quote": "were observed between BOT (southern Africa) and MAL (northwest Africa)",
+        "anchored_numbers": []
+      },
+      "additional_locators": [
+        {
+          "source_id": "moesm3_summary",
+          "source_kind": "authorized_text",
+          "verbatim_quote": "\"all_hdvs\": 636,\n    \"without_mhc_hbb\": 626,\n    \"mhc_only\": 19,\n    \"hbb_only\": 0",
+          "anchored_numbers": [
+            "636",
+            "626",
+            "19",
+            "0"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            626,
+            19,
+            0
+          ]
+        ],
+        "reported_row_totals": [
+          636
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 1,
+          "cell": "Supp T17 MAL-BSZ Without MHC/HBB",
+          "literal": "626"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "Supp T17 MAL-BSZ MHC Only",
+          "literal": "19"
+        },
+        "table.0.2": {
+          "locator": 1,
+          "cell": "Supp T17 MAL-BSZ HBB Only",
+          "literal": "0"
+        },
+        "reported_row_totals.0": {
+          "locator": 1,
+          "cell": "Supp T17 MAL-BSZ All HDVs",
+          "literal": "636"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Supplementary Table 17 defines MHC (chromosome 6) and HBB (chromosome 11) as mutually exclusive regions removed to form Without MHC/HBB. Twenty of 21 pairwise comparisons satisfy All = Without MHC/HBB + MHC Only + HBB Only exactly; only MAL-BSZ diverges (626 + 19 + 0 = 645 versus All = 636, delta = -9). No footnote explains the 9-variant overlap or discrepancy."
+      }
+    },
+    {
+      "id": "chk_multiallelic_clean",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_jats",
+        "source_kind": "jats_xml",
+        "section": "Results: Revealing further genomic variation",
+        "verbatim_quote": "most of which (more than 90%, n = 189,900) included three alleles in the dataset",
+        "anchored_numbers": [
+          "189,900"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_jats",
+          "source_kind": "jats_xml",
+          "section": "Results: Revealing further genomic variation",
+          "verbatim_quote": "655) were biallelic in the dataset",
+          "anchored_numbers": [
+            "655"
+          ]
+        },
+        {
+          "source_id": "pmc_jats",
+          "source_kind": "jats_xml",
+          "section": "Results: Revealing further genomic variation",
+          "verbatim_quote": "total of 190,555 potentially multiallelic sites",
+          "anchored_numbers": [
+            "190,555"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            189900,
+            655
+          ]
+        ],
+        "reported_row_totals": [
+          190555
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Results triallelic sites",
+          "literal": "189,900"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "Results biallelic with third reference allele",
+          "literal": "655"
+        },
+        "reported_row_totals.0": {
+          "locator": 2,
+          "cell": "Results total multiallelic sites",
+          "literal": "190,555"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Variant calling revealed 190,555 potentially multiallelic sites: 189,900 triallelic plus 655 biallelic with a third reference allele sum exactly to 190,555 (99.66% > 90%)."
+      }
+    },
+    {
+      "id": "chk_sample_depth_clean",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_jats",
+        "source_kind": "jats_xml",
+        "section": "Main",
+        "verbatim_quote": "generated in 426 individuals from ongoing H3Africa studies, including 314 high-depth",
+        "anchored_numbers": [
+          "426",
+          "314"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "moesm3_summary",
+          "source_kind": "authorized_text",
+          "verbatim_quote": "\"sample_depth_medium\": 112",
+          "anchored_numbers": [
+            "112"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            314,
+            112
+          ]
+        ],
+        "reported_row_totals": [
+          426
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Main high-depth individuals",
+          "literal": "314"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "Supp Meth T1 medium-depth individuals",
+          "literal": "112"
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "Main total post-QC individuals",
+          "literal": "426"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "314 high-depth (H3A-Baylor 298 plus SAHGP SOT/XHS 16) plus 112 medium-depth (TrypanoGEN UNS/UBS/DRC/CIV/SSG) sum exactly to 426 post-QC individuals in Supplementary Methods Table 1."
+      }
+    },
+    {
+      "id": "chk_snv_qc_clean",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_jats",
+        "source_kind": "jats_xml",
+        "section": "Methods: SNV level quality control",
+        "verbatim_quote": "Of the initial 41,645,936 SNVs, we removed 1,801,483 with call rate <99%; 84,758 SNVs",
+        "anchored_numbers": [
+          "41,645,936",
+          "1,801,483",
+          "84,758"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "moesm3_summary",
+          "source_kind": "authorized_text",
+          "verbatim_quote": "\"snv_qc_retained\": 14406889,\n  \"snv_qc_maf_lt_001\": 25352806",
+          "anchored_numbers": [
+            "14406889",
+            "25352806"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            1801483,
+            84758,
+            25352806,
+            14406889
+          ]
+        ],
+        "reported_row_totals": [
+          41645936
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Methods SNVs call rate <99%",
+          "literal": "1,801,483"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Methods SNVs HWE p<1e-6",
+          "literal": "84,758"
+        },
+        "table.0.2": {
+          "locator": 1,
+          "cell": "Methods SNVs MAF <0.01",
+          "literal": "25352806"
+        },
+        "table.0.3": {
+          "locator": 1,
+          "cell": "Methods retained SNVs",
+          "literal": "14406889"
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "Methods initial SNVs",
+          "literal": "41,645,936"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The three enumerated exclusions plus retained SNVs sum exactly to 41,645,936; Methods also mentions removing A/T and C/G ambiguous SNVs without a separate count."
+      }
+    }
+  ]
+}
