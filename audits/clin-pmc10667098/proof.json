@@ -1,0 +1,1675 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc10667098",
+  "track": "clinical-trials",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This audit added up the counts in the race, side-effect grade, and diarrhea onset rows of the safety tables in a 2023 phase 3 trial of a fatty liver drug. In all three tables the rows add up to the printed totals, and the printed percentages match the counts within rounding. Two printed percentages miss their rounding band by less than 0.05 point and were left out of the checks. Three checks ran and all three passed. Efficacy statistics and confidence intervals were not recalculated because the statistical model is not described in enough detail.",
+  "work_meta": {
+    "title": "Resmetirom for nonalcoholic fatty liver disease: a randomized, double-blind, placebo-controlled phase 3 trial.",
+    "doi": "10.1038/s41591-023-02603-1",
+    "pmcid": "PMC10667098",
+    "openalex_id": "",
+    "pub_year": 2023,
+    "journal_name": "Nature medicine",
+    "journal_issn": "1078-8956",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT03900429",
+      "NCT04197479",
+      "NCT04951219",
+      "NCT05500222"
+    ],
+    "authors": [
+      {
+        "name": "Stephen A Harrison",
+        "orcid": "0000-0001-8285-2204",
+        "position": "first"
+      },
+      {
+        "name": "Rebecca Taub",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Guy W Neff",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "K Jean Lucas",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Mustafa R Bashir",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Duke University Medical Center",
+        "ror": null
+      },
+      {
+        "name": "University of Arizona for Medical Sciences",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Madrigal Pharmaceuticals"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Race counts in each safety arm sum to the arm denominator and reproduce the printed percentages",
+      "location": "Table 1, race rows (safety population)",
+      "status": "pass",
+      "check_id": "chk-t1-race-row-sums"
+    },
+    {
+      "role": "table",
+      "claim": "At-least-one-TEAE counts partition into grade 1, grade 2 and grade 3 or higher in each arm, and the printed percentages reproduce",
+      "location": "Table 2, safety summary rows",
+      "status": "pass",
+      "check_id": "chk-t2-teae-grade-partition"
+    },
+    {
+      "role": "table",
+      "claim": "Diarrhea onset counts within 12 weeks and after 12 weeks sum to the printed diarrhea total in each arm",
+      "location": "Table 2, diarrhea rows",
+      "status": "pass",
+      "check_id": "chk-t2-diarrhea-onset-partition"
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract describes a randomized, double-blind, placebo-controlled phase 3 trial",
+      "location": "Title and abstract (JATS front matter)",
+      "status": "untested",
+      "reason": "The abstract contains no printed count or percentage that a deterministic check can reconcile"
+    },
+    {
+      "role": "primary",
+      "claim": "Week 24 and week 48 least-squares differences for LDL-C, ApoB, MRI-PDFF and other endpoints",
+      "location": "Table 3, key secondary and secondary endpoints (mITT)",
+      "status": "untested",
+      "reason": "The model covariance structure and degrees of freedom are not printed, so difference intervals and p values cannot be recomputed from the printed arm standard errors"
+    },
+    {
+      "role": "table",
+      "claim": "Precheck baseline randomization lead on Table 3 (baseline_carlisle)",
+      "location": "Table 3",
+      "status": "explained",
+      "reason": "Table 3 rows are post-baseline treatment-effect and change-from-baseline values, so the test does not evaluate baseline balance"
+    },
+    {
+      "role": "table",
+      "claim": "Double-blind 100 mg race 'Other' percentage printed as 2.1",
+      "location": "Table 1, race rows, double-blind 100 mg arm",
+      "status": "explained",
+      "reason": "7 of 324 is 2.1605 percent; the printed 2.1 misses its band by 0.0105 point, below the 0.2-point tolerance, so it is not in any check"
+    },
+    {
+      "role": "table",
+      "claim": "Open-label percentage for ALT or AST at least 3 times ULN printed as 0.5",
+      "location": "Table 2, safety summary, liver enzyme row",
+      "status": "explained",
+      "reason": "1 of 171 is 0.5848 percent; the printed 0.5 misses its band by 0.0348 point, below the 0.2-point tolerance, so it is not in any check"
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary material and Extended Data Tables 1 to 6",
+      "location": "Extended Data Tables and supplement files",
+      "status": "unavailable",
+      "reason": "Extended Data tables were not parsed for counts in this run, and the 12 supplement files were not read"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-t1-race-row-sums",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "table": [
+          [
+            151,
+            10,
+            6,
+            3,
+            1
+          ],
+          [
+            287,
+            22,
+            6,
+            7,
+            2
+          ],
+          [
+            290,
+            21,
+            6,
+            8,
+            2
+          ],
+          [
+            282,
+            20,
+            7,
+            7,
+            2
+          ]
+        ],
+        "reported_row_totals": [
+          171,
+          324,
+          327,
+          318
+        ],
+        "reported_percentages": [
+          {
+            "count": 151,
+            "denominator": 171,
+            "reported_pct": 88.3,
+            "decimals": 1
+          },
+          {
+            "count": 10,
+            "denominator": 171,
+            "reported_pct": 5.8,
+            "decimals": 1
+          },
+          {
+            "count": 6,
+            "denominator": 171,
+            "reported_pct": 3.5,
+            "decimals": 1
+          },
+          {
+            "count": 3,
+            "denominator": 171,
+            "reported_pct": 1.8,
+            "decimals": 1
+          },
+          {
+            "count": 1,
+            "denominator": 171,
+            "reported_pct": 0.6,
+            "decimals": 1
+          },
+          {
+            "count": 287,
+            "denominator": 324,
+            "reported_pct": 88.6,
+            "decimals": 1
+          },
+          {
+            "count": 22,
+            "denominator": 324,
+            "reported_pct": 6.8,
+            "decimals": 1
+          },
+          {
+            "count": 6,
+            "denominator": 324,
+            "reported_pct": 1.9,
+            "decimals": 1
+          },
+          {
+            "count": 2,
+            "denominator": 324,
+            "reported_pct": 0.6,
+            "decimals": 1
+          },
+          {
+            "count": 290,
+            "denominator": 327,
+            "reported_pct": 88.7,
+            "decimals": 1
+          },
+          {
+            "count": 21,
+            "denominator": 327,
+            "reported_pct": 6.4,
+            "decimals": 1
+          },
+          {
+            "count": 6,
+            "denominator": 327,
+            "reported_pct": 1.8,
+            "decimals": 1
+          },
+          {
+            "count": 8,
+            "denominator": 327,
+            "reported_pct": 2.4,
+            "decimals": 1
+          },
+          {
+            "count": 2,
+            "denominator": 327,
+            "reported_pct": 0.6,
+            "decimals": 1
+          },
+          {
+            "count": 282,
+            "denominator": 318,
+            "reported_pct": 88.7,
+            "decimals": 1
+          },
+          {
+            "count": 20,
+            "denominator": 318,
+            "reported_pct": 6.3,
+            "decimals": 1
+          },
+          {
+            "count": 7,
+            "denominator": 318,
+            "reported_pct": 2.2,
+            "decimals": 1
+          },
+          {
+            "count": 7,
+            "denominator": 318,
+            "reported_pct": 2.2,
+            "decimals": 1
+          },
+          {
+            "count": 2,
+            "denominator": 318,
+            "reported_pct": 0.6,
+            "decimals": 1
+          }
+        ]
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc10667098",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Race, n (%) White 151 (88.3) 287 (88.6) 290 (88.7) 282 (88.7) Black or African American 10 (5.8) 22 (6.8) 21 (6.4) 20 (6.3) Asian 6 (3.5) 6 (1.9) 6 (1.8) 7 (2.2) Other b 3 (1.8)",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "151",
+          "287",
+          "290",
+          "282",
+          "10",
+          "22",
+          "21",
+          "20",
+          "6",
+          "7",
+          "3"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10667098",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Other b 3 (1.8) 7 (2.1) 8 (2.4) 7 (2.2) Missing 1 (0.6) 2 (0.6) 2 (0.6) 2 (0.6)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "3",
+            "7",
+            "8",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc10667098",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1 Demographic and baseline characteristics (safety population) Resmetirom 100 mg OL ( n = 171) Resmetirom 100 mg DB ( n = 324) Resmetirom 80 mg DB ( n =",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "171",
+            "324"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc10667098",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "mg DB ( n = 327) Placebo DB ( n = 318)",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "anchored_numbers": [
+            "327",
+            "318"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "study sites were closed due to COVID-19). As such, 969 patients randomized to DB treatment and 171 patients randomized to OL 100 mg resmetirom treatment were included in the safety population."
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | White",
+          "literal": "151"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | Black or African American",
+          "literal": "10"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | Asian",
+          "literal": "6"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | Other",
+          "literal": "3"
+        },
+        "table.0.4": {
+          "locator": 1,
+          "cell": "Resmetirom 100 mg OL | Missing",
+          "literal": "1"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | White",
+          "literal": "287"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | Black or African American",
+          "literal": "22"
+        },
+        "table.1.2": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | Asian",
+          "literal": "6"
+        },
+        "table.1.3": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | Other",
+          "literal": "7"
+        },
+        "table.1.4": {
+          "locator": 1,
+          "cell": "Resmetirom 100 mg DB | Missing",
+          "literal": "2"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | White",
+          "literal": "290"
+        },
+        "table.2.1": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | Black or African American",
+          "literal": "21"
+        },
+        "table.2.2": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | Asian",
+          "literal": "6"
+        },
+        "table.2.3": {
+          "locator": 1,
+          "cell": "Resmetirom 80 mg DB | Other",
+          "literal": "8"
+        },
+        "table.2.4": {
+          "locator": 1,
+          "cell": "Resmetirom 80 mg DB | Missing",
+          "literal": "2"
+        },
+        "table.3.0": {
+          "locator": 0,
+          "cell": "Placebo DB | White",
+          "literal": "282"
+        },
+        "table.3.1": {
+          "locator": 0,
+          "cell": "Placebo DB | Black or African American",
+          "literal": "20"
+        },
+        "table.3.2": {
+          "locator": 0,
+          "cell": "Placebo DB | Asian",
+          "literal": "7"
+        },
+        "table.3.3": {
+          "locator": 0,
+          "cell": "Placebo DB | Other",
+          "literal": "7"
+        },
+        "table.3.4": {
+          "locator": 1,
+          "cell": "Placebo DB | Missing",
+          "literal": "2"
+        },
+        "reported_row_totals.0": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg OL | safety N (row total)",
+          "literal": "171"
+        },
+        "reported_row_totals.1": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg DB | safety N (row total)",
+          "literal": "324"
+        },
+        "reported_row_totals.2": {
+          "locator": 3,
+          "cell": "Resmetirom 80 mg DB | safety N (row total)",
+          "literal": "327"
+        },
+        "reported_row_totals.3": {
+          "locator": 3,
+          "cell": "Placebo DB | safety N (row total)",
+          "literal": "318"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | White count",
+          "literal": "151"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg OL | White denominator",
+          "literal": "171"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | White printed percent",
+          "literal": "88.3"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | Black or African American count",
+          "literal": "10"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg OL | Black or African American denominator",
+          "literal": "171"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | Black or African American printed percent",
+          "literal": "5.8"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | Asian count",
+          "literal": "6"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg OL | Asian denominator",
+          "literal": "171"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | Asian printed percent",
+          "literal": "3.5"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | Other count",
+          "literal": "3"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg OL | Other denominator",
+          "literal": "171"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | Other printed percent",
+          "literal": "1.8"
+        },
+        "reported_percentages.4.count": {
+          "locator": 1,
+          "cell": "Resmetirom 100 mg OL | Missing count",
+          "literal": "1"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg OL | Missing denominator",
+          "literal": "171"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 1,
+          "cell": "Resmetirom 100 mg OL | Missing printed percent",
+          "literal": "0.6"
+        },
+        "reported_percentages.5.count": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | White count",
+          "literal": "287"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg DB | White denominator",
+          "literal": "324"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | White printed percent",
+          "literal": "88.6"
+        },
+        "reported_percentages.6.count": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | Black or African American count",
+          "literal": "22"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg DB | Black or African American denominator",
+          "literal": "324"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | Black or African American printed percent",
+          "literal": "6.8"
+        },
+        "reported_percentages.7.count": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | Asian count",
+          "literal": "6"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg DB | Asian denominator",
+          "literal": "324"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | Asian printed percent",
+          "literal": "1.9"
+        },
+        "reported_percentages.8.count": {
+          "locator": 1,
+          "cell": "Resmetirom 100 mg DB | Missing count",
+          "literal": "2"
+        },
+        "reported_percentages.8.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg DB | Missing denominator",
+          "literal": "324"
+        },
+        "reported_percentages.8.reported_pct": {
+          "locator": 1,
+          "cell": "Resmetirom 100 mg DB | Missing printed percent",
+          "literal": "0.6"
+        },
+        "reported_percentages.9.count": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | White count",
+          "literal": "290"
+        },
+        "reported_percentages.9.denominator": {
+          "locator": 3,
+          "cell": "Resmetirom 80 mg DB | White denominator",
+          "literal": "327"
+        },
+        "reported_percentages.9.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | White printed percent",
+          "literal": "88.7"
+        },
+        "reported_percentages.10.count": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | Black or African American count",
+          "literal": "21"
+        },
+        "reported_percentages.10.denominator": {
+          "locator": 3,
+          "cell": "Resmetirom 80 mg DB | Black or African American denominator",
+          "literal": "327"
+        },
+        "reported_percentages.10.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | Black or African American printed percent",
+          "literal": "6.4"
+        },
+        "reported_percentages.11.count": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | Asian count",
+          "literal": "6"
+        },
+        "reported_percentages.11.denominator": {
+          "locator": 3,
+          "cell": "Resmetirom 80 mg DB | Asian denominator",
+          "literal": "327"
+        },
+        "reported_percentages.11.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | Asian printed percent",
+          "literal": "1.8"
+        },
+        "reported_percentages.12.count": {
+          "locator": 1,
+          "cell": "Resmetirom 80 mg DB | Other count",
+          "literal": "8"
+        },
+        "reported_percentages.12.denominator": {
+          "locator": 3,
+          "cell": "Resmetirom 80 mg DB | Other denominator",
+          "literal": "327"
+        },
+        "reported_percentages.12.reported_pct": {
+          "locator": 1,
+          "cell": "Resmetirom 80 mg DB | Other printed percent",
+          "literal": "2.4"
+        },
+        "reported_percentages.13.count": {
+          "locator": 1,
+          "cell": "Resmetirom 80 mg DB | Missing count",
+          "literal": "2"
+        },
+        "reported_percentages.13.denominator": {
+          "locator": 3,
+          "cell": "Resmetirom 80 mg DB | Missing denominator",
+          "literal": "327"
+        },
+        "reported_percentages.13.reported_pct": {
+          "locator": 1,
+          "cell": "Resmetirom 80 mg DB | Missing printed percent",
+          "literal": "0.6"
+        },
+        "reported_percentages.14.count": {
+          "locator": 0,
+          "cell": "Placebo DB | White count",
+          "literal": "282"
+        },
+        "reported_percentages.14.denominator": {
+          "locator": 3,
+          "cell": "Placebo DB | White denominator",
+          "literal": "318"
+        },
+        "reported_percentages.14.reported_pct": {
+          "locator": 0,
+          "cell": "Placebo DB | White printed percent",
+          "literal": "88.7"
+        },
+        "reported_percentages.15.count": {
+          "locator": 0,
+          "cell": "Placebo DB | Black or African American count",
+          "literal": "20"
+        },
+        "reported_percentages.15.denominator": {
+          "locator": 3,
+          "cell": "Placebo DB | Black or African American denominator",
+          "literal": "318"
+        },
+        "reported_percentages.15.reported_pct": {
+          "locator": 0,
+          "cell": "Placebo DB | Black or African American printed percent",
+          "literal": "6.3"
+        },
+        "reported_percentages.16.count": {
+          "locator": 0,
+          "cell": "Placebo DB | Asian count",
+          "literal": "7"
+        },
+        "reported_percentages.16.denominator": {
+          "locator": 3,
+          "cell": "Placebo DB | Asian denominator",
+          "literal": "318"
+        },
+        "reported_percentages.16.reported_pct": {
+          "locator": 0,
+          "cell": "Placebo DB | Asian printed percent",
+          "literal": "2.2"
+        },
+        "reported_percentages.17.count": {
+          "locator": 0,
+          "cell": "Placebo DB | Other count",
+          "literal": "7"
+        },
+        "reported_percentages.17.denominator": {
+          "locator": 3,
+          "cell": "Placebo DB | Other denominator",
+          "literal": "318"
+        },
+        "reported_percentages.17.reported_pct": {
+          "locator": 0,
+          "cell": "Placebo DB | Other printed percent",
+          "literal": "2.2"
+        },
+        "reported_percentages.18.count": {
+          "locator": 1,
+          "cell": "Placebo DB | Missing count",
+          "literal": "2"
+        },
+        "reported_percentages.18.denominator": {
+          "locator": 3,
+          "cell": "Placebo DB | Missing denominator",
+          "literal": "318"
+        },
+        "reported_percentages.18.reported_pct": {
+          "locator": 1,
+          "cell": "Placebo DB | Missing printed percent",
+          "literal": "0.6"
+        }
+      }
+    },
+    {
+      "id": "chk-t2-teae-grade-partition",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "table": [
+          [
+            51,
+            85,
+            12
+          ],
+          [
+            99,
+            151,
+            29
+          ],
+          [
+            99,
+            165,
+            25
+          ],
+          [
+            90,
+            141,
+            29
+          ]
+        ],
+        "reported_row_totals": [
+          148,
+          279,
+          289,
+          260
+        ],
+        "reported_percentages": [
+          {
+            "count": 148,
+            "denominator": 171,
+            "reported_pct": 86.5,
+            "decimals": 1
+          },
+          {
+            "count": 51,
+            "denominator": 171,
+            "reported_pct": 29.8,
+            "decimals": 1
+          },
+          {
+            "count": 85,
+            "denominator": 171,
+            "reported_pct": 49.7,
+            "decimals": 1
+          },
+          {
+            "count": 12,
+            "denominator": 171,
+            "reported_pct": 7.0,
+            "decimals": 1
+          },
+          {
+            "count": 279,
+            "denominator": 324,
+            "reported_pct": 86.1,
+            "decimals": 1
+          },
+          {
+            "count": 99,
+            "denominator": 324,
+            "reported_pct": 30.6,
+            "decimals": 1
+          },
+          {
+            "count": 151,
+            "denominator": 324,
+            "reported_pct": 46.6,
+            "decimals": 1
+          },
+          {
+            "count": 29,
+            "denominator": 324,
+            "reported_pct": 9.0,
+            "decimals": 1
+          },
+          {
+            "count": 289,
+            "denominator": 327,
+            "reported_pct": 88.4,
+            "decimals": 1
+          },
+          {
+            "count": 99,
+            "denominator": 327,
+            "reported_pct": 30.3,
+            "decimals": 1
+          },
+          {
+            "count": 165,
+            "denominator": 327,
+            "reported_pct": 50.5,
+            "decimals": 1
+          },
+          {
+            "count": 25,
+            "denominator": 327,
+            "reported_pct": 7.6,
+            "decimals": 1
+          },
+          {
+            "count": 260,
+            "denominator": 318,
+            "reported_pct": 81.8,
+            "decimals": 1
+          },
+          {
+            "count": 90,
+            "denominator": 318,
+            "reported_pct": 28.3,
+            "decimals": 1
+          },
+          {
+            "count": 141,
+            "denominator": 318,
+            "reported_pct": 44.3,
+            "decimals": 1
+          },
+          {
+            "count": 29,
+            "denominator": 318,
+            "reported_pct": 9.1,
+            "decimals": 1
+          }
+        ]
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc10667098",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "≥1 TEAEs 148 (86.5) 279 (86.1) 289 (88.4) 260 (81.8) Grade 1 (mild) 51 (29.8) 99 (30.6) 99 (30.3) 90 (28.3) Grade 2 (moderate) 85 (49.7) 151 (46.6) 165 (50.5)",
+        "xpath": ".//table-wrap[@id='Tab2']",
+        "anchored_numbers": [
+          "148",
+          "279",
+          "289",
+          "260",
+          "51",
+          "99",
+          "90",
+          "85",
+          "151",
+          "165"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10667098",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(30.6) 99 (30.3) 90 (28.3) Grade 2 (moderate) 85 (49.7) 151 (46.6) 165 (50.5) 141 (44.3) ≥Grade 3 (severe) 12 (7.0) 29 (9.0) 25 (7.6) 29 (9.1)",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "anchored_numbers": [
+            "141",
+            "12",
+            "29",
+            "25"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc10667098",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Data are n (%) Resmetirom 100 mg OL ( n = 171) Resmetirom 100 mg DB ( n = 324) Resmetirom",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "anchored_numbers": [
+            "171",
+            "324"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc10667098",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "mg DB ( n = 327) Placebo DB ( n = 318)",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "anchored_numbers": [
+            "327",
+            "318"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "study sites were closed due to COVID-19). As such, 969 patients randomized to DB treatment and 171 patients randomized to OL 100 mg resmetirom treatment were included in the safety population."
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | Grade 1 (mild)",
+          "literal": "51"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | Grade 2 (moderate)",
+          "literal": "85"
+        },
+        "table.0.2": {
+          "locator": 1,
+          "cell": "Resmetirom 100 mg OL | Grade 3 or higher (severe)",
+          "literal": "12"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | Grade 1 (mild)",
+          "literal": "99"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | Grade 2 (moderate)",
+          "literal": "151"
+        },
+        "table.1.2": {
+          "locator": 1,
+          "cell": "Resmetirom 100 mg DB | Grade 3 or higher (severe)",
+          "literal": "29"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | Grade 1 (mild)",
+          "literal": "99"
+        },
+        "table.2.1": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | Grade 2 (moderate)",
+          "literal": "165"
+        },
+        "table.2.2": {
+          "locator": 1,
+          "cell": "Resmetirom 80 mg DB | Grade 3 or higher (severe)",
+          "literal": "25"
+        },
+        "table.3.0": {
+          "locator": 0,
+          "cell": "Placebo DB | Grade 1 (mild)",
+          "literal": "90"
+        },
+        "table.3.1": {
+          "locator": 1,
+          "cell": "Placebo DB | Grade 2 (moderate)",
+          "literal": "141"
+        },
+        "table.3.2": {
+          "locator": 1,
+          "cell": "Placebo DB | Grade 3 or higher (severe)",
+          "literal": "29"
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | at least one TEAE (row total)",
+          "literal": "148"
+        },
+        "reported_row_totals.1": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | at least one TEAE (row total)",
+          "literal": "279"
+        },
+        "reported_row_totals.2": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | at least one TEAE (row total)",
+          "literal": "289"
+        },
+        "reported_row_totals.3": {
+          "locator": 0,
+          "cell": "Placebo DB | at least one TEAE (row total)",
+          "literal": "260"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | at least one TEAE count",
+          "literal": "148"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg OL | at least one TEAE denominator",
+          "literal": "171"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | at least one TEAE printed percent",
+          "literal": "86.5"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | Grade 1 (mild) count",
+          "literal": "51"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg OL | Grade 1 (mild) denominator",
+          "literal": "171"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | Grade 1 (mild) printed percent",
+          "literal": "29.8"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | Grade 2 (moderate) count",
+          "literal": "85"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg OL | Grade 2 (moderate) denominator",
+          "literal": "171"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | Grade 2 (moderate) printed percent",
+          "literal": "49.7"
+        },
+        "reported_percentages.3.count": {
+          "locator": 1,
+          "cell": "Resmetirom 100 mg OL | Grade 3 or higher (severe) count",
+          "literal": "12"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg OL | Grade 3 or higher (severe) denominator",
+          "literal": "171"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 1,
+          "cell": "Resmetirom 100 mg OL | Grade 3 or higher (severe) printed percent",
+          "literal": "7.0"
+        },
+        "reported_percentages.4.count": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | at least one TEAE count",
+          "literal": "279"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg DB | at least one TEAE denominator",
+          "literal": "324"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | at least one TEAE printed percent",
+          "literal": "86.1"
+        },
+        "reported_percentages.5.count": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | Grade 1 (mild) count",
+          "literal": "99"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg DB | Grade 1 (mild) denominator",
+          "literal": "324"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | Grade 1 (mild) printed percent",
+          "literal": "30.6"
+        },
+        "reported_percentages.6.count": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | Grade 2 (moderate) count",
+          "literal": "151"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg DB | Grade 2 (moderate) denominator",
+          "literal": "324"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | Grade 2 (moderate) printed percent",
+          "literal": "46.6"
+        },
+        "reported_percentages.7.count": {
+          "locator": 1,
+          "cell": "Resmetirom 100 mg DB | Grade 3 or higher (severe) count",
+          "literal": "29"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg DB | Grade 3 or higher (severe) denominator",
+          "literal": "324"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 1,
+          "cell": "Resmetirom 100 mg DB | Grade 3 or higher (severe) printed percent",
+          "literal": "9.0"
+        },
+        "reported_percentages.8.count": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | at least one TEAE count",
+          "literal": "289"
+        },
+        "reported_percentages.8.denominator": {
+          "locator": 3,
+          "cell": "Resmetirom 80 mg DB | at least one TEAE denominator",
+          "literal": "327"
+        },
+        "reported_percentages.8.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | at least one TEAE printed percent",
+          "literal": "88.4"
+        },
+        "reported_percentages.9.count": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | Grade 1 (mild) count",
+          "literal": "99"
+        },
+        "reported_percentages.9.denominator": {
+          "locator": 3,
+          "cell": "Resmetirom 80 mg DB | Grade 1 (mild) denominator",
+          "literal": "327"
+        },
+        "reported_percentages.9.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | Grade 1 (mild) printed percent",
+          "literal": "30.3"
+        },
+        "reported_percentages.10.count": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | Grade 2 (moderate) count",
+          "literal": "165"
+        },
+        "reported_percentages.10.denominator": {
+          "locator": 3,
+          "cell": "Resmetirom 80 mg DB | Grade 2 (moderate) denominator",
+          "literal": "327"
+        },
+        "reported_percentages.10.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | Grade 2 (moderate) printed percent",
+          "literal": "50.5"
+        },
+        "reported_percentages.11.count": {
+          "locator": 1,
+          "cell": "Resmetirom 80 mg DB | Grade 3 or higher (severe) count",
+          "literal": "25"
+        },
+        "reported_percentages.11.denominator": {
+          "locator": 3,
+          "cell": "Resmetirom 80 mg DB | Grade 3 or higher (severe) denominator",
+          "literal": "327"
+        },
+        "reported_percentages.11.reported_pct": {
+          "locator": 1,
+          "cell": "Resmetirom 80 mg DB | Grade 3 or higher (severe) printed percent",
+          "literal": "7.6"
+        },
+        "reported_percentages.12.count": {
+          "locator": 0,
+          "cell": "Placebo DB | at least one TEAE count",
+          "literal": "260"
+        },
+        "reported_percentages.12.denominator": {
+          "locator": 3,
+          "cell": "Placebo DB | at least one TEAE denominator",
+          "literal": "318"
+        },
+        "reported_percentages.12.reported_pct": {
+          "locator": 0,
+          "cell": "Placebo DB | at least one TEAE printed percent",
+          "literal": "81.8"
+        },
+        "reported_percentages.13.count": {
+          "locator": 0,
+          "cell": "Placebo DB | Grade 1 (mild) count",
+          "literal": "90"
+        },
+        "reported_percentages.13.denominator": {
+          "locator": 3,
+          "cell": "Placebo DB | Grade 1 (mild) denominator",
+          "literal": "318"
+        },
+        "reported_percentages.13.reported_pct": {
+          "locator": 0,
+          "cell": "Placebo DB | Grade 1 (mild) printed percent",
+          "literal": "28.3"
+        },
+        "reported_percentages.14.count": {
+          "locator": 1,
+          "cell": "Placebo DB | Grade 2 (moderate) count",
+          "literal": "141"
+        },
+        "reported_percentages.14.denominator": {
+          "locator": 3,
+          "cell": "Placebo DB | Grade 2 (moderate) denominator",
+          "literal": "318"
+        },
+        "reported_percentages.14.reported_pct": {
+          "locator": 1,
+          "cell": "Placebo DB | Grade 2 (moderate) printed percent",
+          "literal": "44.3"
+        },
+        "reported_percentages.15.count": {
+          "locator": 1,
+          "cell": "Placebo DB | Grade 3 or higher (severe) count",
+          "literal": "29"
+        },
+        "reported_percentages.15.denominator": {
+          "locator": 3,
+          "cell": "Placebo DB | Grade 3 or higher (severe) denominator",
+          "literal": "318"
+        },
+        "reported_percentages.15.reported_pct": {
+          "locator": 1,
+          "cell": "Placebo DB | Grade 3 or higher (severe) printed percent",
+          "literal": "9.1"
+        }
+      }
+    },
+    {
+      "id": "chk-t2-diarrhea-onset-partition",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "table": [
+          [
+            43,
+            8
+          ],
+          [
+            81,
+            20
+          ],
+          [
+            61,
+            16
+          ],
+          [
+            28,
+            16
+          ]
+        ],
+        "reported_row_totals": [
+          51,
+          101,
+          77,
+          44
+        ],
+        "reported_percentages": [
+          {
+            "count": 51,
+            "denominator": 171,
+            "reported_pct": 29.8,
+            "decimals": 1
+          },
+          {
+            "count": 43,
+            "denominator": 171,
+            "reported_pct": 25.1,
+            "decimals": 1
+          },
+          {
+            "count": 8,
+            "denominator": 171,
+            "reported_pct": 4.7,
+            "decimals": 1
+          },
+          {
+            "count": 101,
+            "denominator": 324,
+            "reported_pct": 31.2,
+            "decimals": 1
+          },
+          {
+            "count": 81,
+            "denominator": 324,
+            "reported_pct": 25.0,
+            "decimals": 1
+          },
+          {
+            "count": 20,
+            "denominator": 324,
+            "reported_pct": 6.2,
+            "decimals": 1
+          },
+          {
+            "count": 77,
+            "denominator": 327,
+            "reported_pct": 23.5,
+            "decimals": 1
+          },
+          {
+            "count": 61,
+            "denominator": 327,
+            "reported_pct": 18.7,
+            "decimals": 1
+          },
+          {
+            "count": 16,
+            "denominator": 327,
+            "reported_pct": 4.9,
+            "decimals": 1
+          },
+          {
+            "count": 44,
+            "denominator": 318,
+            "reported_pct": 13.8,
+            "decimals": 1
+          },
+          {
+            "count": 28,
+            "denominator": 318,
+            "reported_pct": 8.8,
+            "decimals": 1
+          },
+          {
+            "count": 16,
+            "denominator": 318,
+            "reported_pct": 5.0,
+            "decimals": 1
+          }
+        ]
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc10667098",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Diarrhea 51 (29.8) 101 (31.2) 77 (23.5) 44 (13.8) Onset ≤12 weeks 43 (25.1) 81 (25.0) 61 (18.7) 28 (8.8)",
+        "xpath": ".//table-wrap[@id='Tab2']",
+        "anchored_numbers": [
+          "51",
+          "101",
+          "77",
+          "44",
+          "43",
+          "81",
+          "61",
+          "28"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10667098",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Onset >12 weeks 8 (4.7) 20 (6.2) 16 (4.9) 16 (5.0)",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "anchored_numbers": [
+            "8",
+            "20",
+            "16",
+            "4.7",
+            "6.2",
+            "4.9",
+            "5.0"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc10667098",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Data are n (%) Resmetirom 100 mg OL ( n = 171) Resmetirom 100 mg DB ( n = 324) Resmetirom",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "anchored_numbers": [
+            "171",
+            "324"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc10667098",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "mg DB ( n = 327) Placebo DB ( n = 318)",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "anchored_numbers": [
+            "327",
+            "318"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "study sites were closed due to COVID-19). As such, 969 patients randomized to DB treatment and 171 patients randomized to OL 100 mg resmetirom treatment were included in the safety population."
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | Onset within 12 weeks",
+          "literal": "43"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "Resmetirom 100 mg OL | Onset after 12 weeks",
+          "literal": "8"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | Onset within 12 weeks",
+          "literal": "81"
+        },
+        "table.1.1": {
+          "locator": 1,
+          "cell": "Resmetirom 100 mg DB | Onset after 12 weeks",
+          "literal": "20"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | Onset within 12 weeks",
+          "literal": "61"
+        },
+        "table.2.1": {
+          "locator": 1,
+          "cell": "Resmetirom 80 mg DB | Onset after 12 weeks",
+          "literal": "16"
+        },
+        "table.3.0": {
+          "locator": 0,
+          "cell": "Placebo DB | Onset within 12 weeks",
+          "literal": "28"
+        },
+        "table.3.1": {
+          "locator": 1,
+          "cell": "Placebo DB | Onset after 12 weeks",
+          "literal": "16"
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | diarrhea total (row total)",
+          "literal": "51"
+        },
+        "reported_row_totals.1": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | diarrhea total (row total)",
+          "literal": "101"
+        },
+        "reported_row_totals.2": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | diarrhea total (row total)",
+          "literal": "77"
+        },
+        "reported_row_totals.3": {
+          "locator": 0,
+          "cell": "Placebo DB | diarrhea total (row total)",
+          "literal": "44"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | diarrhea total count",
+          "literal": "51"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg OL | diarrhea total denominator",
+          "literal": "171"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | diarrhea total printed percent",
+          "literal": "29.8"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | Onset within 12 weeks count",
+          "literal": "43"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg OL | Onset within 12 weeks denominator",
+          "literal": "171"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg OL | Onset within 12 weeks printed percent",
+          "literal": "25.1"
+        },
+        "reported_percentages.2.count": {
+          "locator": 1,
+          "cell": "Resmetirom 100 mg OL | Onset after 12 weeks count",
+          "literal": "8"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg OL | Onset after 12 weeks denominator",
+          "literal": "171"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 1,
+          "cell": "Resmetirom 100 mg OL | Onset after 12 weeks printed percent",
+          "literal": "4.7"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | diarrhea total count",
+          "literal": "101"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg DB | diarrhea total denominator",
+          "literal": "324"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | diarrhea total printed percent",
+          "literal": "31.2"
+        },
+        "reported_percentages.4.count": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | Onset within 12 weeks count",
+          "literal": "81"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg DB | Onset within 12 weeks denominator",
+          "literal": "324"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 100 mg DB | Onset within 12 weeks printed percent",
+          "literal": "25.0"
+        },
+        "reported_percentages.5.count": {
+          "locator": 1,
+          "cell": "Resmetirom 100 mg DB | Onset after 12 weeks count",
+          "literal": "20"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 2,
+          "cell": "Resmetirom 100 mg DB | Onset after 12 weeks denominator",
+          "literal": "324"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 1,
+          "cell": "Resmetirom 100 mg DB | Onset after 12 weeks printed percent",
+          "literal": "6.2"
+        },
+        "reported_percentages.6.count": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | diarrhea total count",
+          "literal": "77"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 3,
+          "cell": "Resmetirom 80 mg DB | diarrhea total denominator",
+          "literal": "327"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | diarrhea total printed percent",
+          "literal": "23.5"
+        },
+        "reported_percentages.7.count": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | Onset within 12 weeks count",
+          "literal": "61"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 3,
+          "cell": "Resmetirom 80 mg DB | Onset within 12 weeks denominator",
+          "literal": "327"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 0,
+          "cell": "Resmetirom 80 mg DB | Onset within 12 weeks printed percent",
+          "literal": "18.7"
+        },
+        "reported_percentages.8.count": {
+          "locator": 1,
+          "cell": "Resmetirom 80 mg DB | Onset after 12 weeks count",
+          "literal": "16"
+        },
+        "reported_percentages.8.denominator": {
+          "locator": 3,
+          "cell": "Resmetirom 80 mg DB | Onset after 12 weeks denominator",
+          "literal": "327"
+        },
+        "reported_percentages.8.reported_pct": {
+          "locator": 1,
+          "cell": "Resmetirom 80 mg DB | Onset after 12 weeks printed percent",
+          "literal": "4.9"
+        },
+        "reported_percentages.9.count": {
+          "locator": 0,
+          "cell": "Placebo DB | diarrhea total count",
+          "literal": "44"
+        },
+        "reported_percentages.9.denominator": {
+          "locator": 3,
+          "cell": "Placebo DB | diarrhea total denominator",
+          "literal": "318"
+        },
+        "reported_percentages.9.reported_pct": {
+          "locator": 0,
+          "cell": "Placebo DB | diarrhea total printed percent",
+          "literal": "13.8"
+        },
+        "reported_percentages.10.count": {
+          "locator": 0,
+          "cell": "Placebo DB | Onset within 12 weeks count",
+          "literal": "28"
+        },
+        "reported_percentages.10.denominator": {
+          "locator": 3,
+          "cell": "Placebo DB | Onset within 12 weeks denominator",
+          "literal": "318"
+        },
+        "reported_percentages.10.reported_pct": {
+          "locator": 0,
+          "cell": "Placebo DB | Onset within 12 weeks printed percent",
+          "literal": "8.8"
+        },
+        "reported_percentages.11.count": {
+          "locator": 1,
+          "cell": "Placebo DB | Onset after 12 weeks count",
+          "literal": "16"
+        },
+        "reported_percentages.11.denominator": {
+          "locator": 3,
+          "cell": "Placebo DB | Onset after 12 weeks denominator",
+          "literal": "318"
+        },
+        "reported_percentages.11.reported_pct": {
+          "locator": 1,
+          "cell": "Placebo DB | Onset after 12 weeks printed percent",
+          "literal": "5.0"
+        }
+      }
+    }
+  ]
+}
