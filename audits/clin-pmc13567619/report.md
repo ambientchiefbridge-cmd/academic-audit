@@ -14,6 +14,8 @@
 
 The target is a 2026 report of a six-week, double-blind feeding trial with three parallel arms (control, whole grain oat, whole grain barley), registered as NCT01293604. The Results state that 72 participants were randomized, that four withdrew, and that 68 completed the protocol: 21 control, 23 oat and 24 barley. The audit used the JATS full text with its eleven tables. Figure 1, the participant flow diagram, is an image and was not read.
 
+Registry source note (2026-12-23): the retrieved ClinicalTrials.gov record for NCT01293604 no longer matched the SHA-256 saved at first retrieval. It was retrieved again and the current SHA-256 is recorded. No check in this audit reads that record.
+
 ## Audited Claims & Verbatim Quotes
 
 - Results: "Approximately 16% of subjects ( n = 10) used antihypertensive medications, with 14.3% ( n = 3) in the control arm, 17.4% ( n = 4) in the oat arm, and 16.7% ( n = 4) in the barley arm."
