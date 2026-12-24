@@ -1,0 +1,242 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc10031179",
+  "track": "applied-econ",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "work_meta": {
+    "title": "The Local and Aggregated Impacts of Stay-at-Home Orders on State Level Unemployment Outcomes",
+    "doi": "10.1057/s41302-023-00243-4",
+    "pmcid": "PMC10031179",
+    "pub_year": 2023,
+    "journal_name": "Eastern Economic Journal",
+    "journal_issn": "0094-5056",
+    "subfield": "Economics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "authors": [
+      {
+        "name": "Allen S. Bellas",
+        "orcid": "0000-0003-2329-9706",
+        "position": "first",
+        "is_corresponding": true,
+        "institutions": [
+          {
+            "name": "Metropolitan State University",
+            "ror": "056rp9e47"
+          }
+        ]
+      },
+      {
+        "name": "Lea-Rachel D. Kosnik",
+        "orcid": "0000-0001-7307-1756",
+        "position": "last",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Missouri-St. Louis",
+            "ror": "037cnag11"
+          }
+        ]
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Metropolitan State University",
+        "ror": "056rp9e47"
+      },
+      {
+        "name": "University of Missouri-St. Louis",
+        "ror": "037cnag11"
+      }
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2023-03-22",
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Table 4 estimates of pxgdp versus own-state saho coefficients across initial claims, FD continuing claims, and FD unemployment rate",
+      "location": "Table 4 (PMC10031179 JATS XML //table-wrap[@id='Tab4'])",
+      "status": "untested",
+      "reason": "Table 4 reports coefficients and p-values without standard errors, t-statistics, or a deposited replication dataset; all six printed pxgdp/saho ratios reproduce to three decimals outside the kernel."
+    },
+    {
+      "role": "abstract",
+      "claim": "National-level SAHO implementation across other states had a larger impact on state unemployment outcomes than own-state SAHOs",
+      "location": "Abstract (PMC10031179 JATS XML //abstract)",
+      "status": "untested",
+      "reason": "Abstract summarizes the Table 4 regression estimates qualitatively; no standalone numeric statistic independent of Table 4 is testable without raw panel data or standard errors."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 binary saho mean 0.138 across N = 1,800 state-weeks",
+      "location": "Table 2 (//table-wrap[@id='Tab2'])",
+      "status": "pass",
+      "check_id": "chk-grim-saho-binary"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 binary saho sample SD 0.345 paired with mean 0.138 across N = 1,800",
+      "location": "Table 2 (//table-wrap[@id='Tab2'])",
+      "status": "pass",
+      "check_id": "chk-grimmer-saho-binary"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 binary saho bounded distribution feasibility on [0, 1]",
+      "location": "Table 2 (//table-wrap[@id='Tab2'])",
+      "status": "pass",
+      "check_id": "chk-sprite-saho-binary"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 ex-state GDP SAHO (pxsaho) mean 0.161 and SD 0.318 bounded feasibility on [0, 1]",
+      "location": "Table 2 (//table-wrap[@id='Tab2'])",
+      "status": "pass",
+      "check_id": "chk-sprite-pxsaho-bounds"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 state-order counts (42 statewide, 3 city-level, 5 none; 1,787 total days)",
+      "location": "Table 1 (//table-wrap[@id='Tab1'])",
+      "status": "unavailable",
+      "reason": "Table 1 enumerates individual state rows without printed subtotal cells; manual verification confirms 42 + 3 + 5 = 50 states and all 42 day lengths match end date minus initiation date."
+    },
+    {
+      "role": "supplement",
+      "claim": "Springer electronic supplementary material MOESM1_ESM.pdf Panels 1-8 unstandardized and standardized regression tables",
+      "location": "Supplementary file 1 (41302_2023_243_MOESM1_ESM.pdf, SHA-256 f2a4ebb8411d47c1e36dcbf0decdf5db267557075dbdd48a067c9ca34bb17412)",
+      "status": "inconclusive",
+      "reason": "Scale-invariance p-value mismatches appear between unstandardized and standardized panels (Panel 1 vs 2 cases: 0.235 vs 0.000; Panels 5/7 vs 6/8 saho: 0.041 vs 0.006), but without standard errors, t-statistics, or replication files it is impossible to adjudicate which printed p-value reflects the underlying estimation output."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-grim-saho-binary",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc10031179",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab2']",
+        "verbatim_quote": "SAHO Week Dummy Variable ( saho ) 1800 0.138 0.345 0 1",
+        "anchored_numbers": [
+          "1800",
+          "0.138",
+          "0.345"
+        ]
+      },
+      "params": {
+        "n": 1800,
+        "reported_mean": 0.138,
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "methods_quote": "A SAHO ( saho ) is defined as a governor issued state-wide stay-at-home order. SAHOs that pertained only to particular cities are not utilized as data points in this analysis."
+      },
+      "counterfactual_summary": "Binary indicator saho across N = 1,800 state-weeks matches integer sums k = 248 (mean 0.137778) and k = 249 (mean 0.138333) when rounded to three decimal places."
+    },
+    {
+      "id": "chk-grimmer-saho-binary",
+      "check_type": "grimmer",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc10031179",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab2']",
+        "verbatim_quote": "SAHO Week Dummy Variable ( saho ) 1800 0.138 0.345 0 1",
+        "anchored_numbers": [
+          "1800",
+          "0.138",
+          "0.345"
+        ]
+      },
+      "params": {
+        "n": 1800,
+        "reported_mean": 0.138,
+        "reported_sd": 0.345,
+        "mean_decimals": 3,
+        "sd_decimals": 3,
+        "items_per_score": 1,
+        "sample_sd": true,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "methods_quote": "Data from several sources are used to construct a balanced longitudinal dataset with each of the fifty US states observed over thirty-six weeks from the beginning of December 2019 through August 2020."
+      },
+      "counterfactual_summary": "Exact parity check confirms sum(y) = sum(y^2) = 248 produces sample SD 0.344762, rounding to 0.345."
+    },
+    {
+      "id": "chk-sprite-saho-binary",
+      "check_type": "sprite_milp",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc10031179",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab2']",
+        "verbatim_quote": "SAHO Week Dummy Variable ( saho ) 1800 0.138 0.345 0 1",
+        "anchored_numbers": [
+          "1800",
+          "0.138",
+          "0.345"
+        ]
+      },
+      "params": {
+        "n": 1800,
+        "scale_min": 0,
+        "scale_max": 1,
+        "reported_mean": 0.138,
+        "reported_sd": 0.345,
+        "mean_decimals": 3,
+        "sd_decimals": 3,
+        "items_per_score": 1,
+        "sample_sd": true
+      },
+      "falsification_checks": {
+        "methods_quote": "A SAHO ( saho ) is defined as a governor issued state-wide stay-at-home order. SAHOs that pertained only to particular cities are not utilized as data points in this analysis."
+      },
+      "counterfactual_summary": "HiGHS integer histogram MILP returns an exact witness histogram of 1,552 zeros and 248 ones matching reported mean 0.138 and sample SD 0.345."
+    },
+    {
+      "id": "chk-sprite-pxsaho-bounds",
+      "check_type": "sprite_milp",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc10031179",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab2']",
+        "verbatim_quote": "Ex-State GDP SAHO ( pxsaho ) 1800 0.161 0.318 0 0.962",
+        "anchored_numbers": [
+          "1800",
+          "0.161",
+          "0.318",
+          "0.962"
+        ]
+      },
+      "params": {
+        "n": 1800,
+        "scale_min": 0,
+        "scale_max": 1,
+        "reported_mean": 0.161,
+        "reported_sd": 0.318,
+        "mean_decimals": 3,
+        "sd_decimals": 3,
+        "items_per_score": 1000,
+        "sample_sd": true
+      },
+      "falsification_checks": {
+        "methods_quote": "The prevalence of SAHOs in the rest of the country outside a given state ( pxsaho ) is calculated uniquely for each state and is equal to the sum of the GDP of all other states with a SAHO in that week, divided by the total GDP of the 49 other states"
+      },
+      "counterfactual_summary": "Bhatia-Davis variance bound on [0, 1] permits SD up to 0.368094 at mean 0.161; reported SD 0.318 lies below the upper bound."
+    }
+  ]
+}
