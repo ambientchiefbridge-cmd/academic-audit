@@ -1,0 +1,619 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc9348750",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "The paper asks where the earliest COVID-19 cases clustered and whether live animals were sold at the Huanan market in late 2019. Seven printed percentages that pair a count with its base were recomputed: six reproduce, and one small rounding mismatch was found. The printed 0.04% for 120 of 262,233 check-ins rounds to 0.05%, a difference of about 0.006 percentage points. Most of the paper's spatial results rest on statistics that this audit did not recompute.",
+  "work_meta": {
+    "title": "The Huanan Seafood Wholesale Market in Wuhan was the early epicenter of the COVID-19 pandemic.",
+    "doi": "10.1126/science.abp8715",
+    "pmcid": "PMC9348750",
+    "openalex_id": "",
+    "pub_year": 2022,
+    "journal_name": "Science (New York, N.Y.)",
+    "journal_issn": "0036-8075",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Michael Worobey",
+        "orcid": "0000-0002-3578-1367",
+        "position": "first"
+      },
+      {
+        "name": "Joshua I Levy",
+        "orcid": "0000-0001-7573-7793",
+        "position": "middle"
+      },
+      {
+        "name": "Lorena Malpica Serrano",
+        "orcid": "0000-0002-4598-7385",
+        "position": "middle"
+      },
+      {
+        "name": "Alexander Crits-Christoph",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Kristian G Andersen",
+        "orcid": "0000-0001-6431-5982",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Arizona",
+        "ror": null
+      },
+      {
+        "name": "The Scripps Research Institute",
+        "ror": null
+      },
+      {
+        "name": "Scripps Research Translational Institute",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Medical Research Council",
+      "NIAID NIH HHS",
+      "NCI NIH HHS",
+      "NHGRI NIH HHS",
+      "Wellcome Trust",
+      "European Research Council"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "The earliest known COVID-19 cases were geographically centered on the Huanan market",
+      "location": "Abstract; Results, first section",
+      "status": "untested",
+      "reason": "The claim rests on kernel-density contours, median distances, center-points and p-values that are printed without the underlying test statistics. No kernel check applies to them."
+    },
+    {
+      "role": "abstract",
+      "claim": "Live SARS-CoV-2 susceptible mammals were sold at the market in late 2019",
+      "location": "Abstract; Results, Table 1",
+      "status": "untested",
+      "reason": "Table 1 lists species with Y or N markers and no counts or base. No kernel mode applies to a presence list."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1: live mammals observed at the Huanan market in November 2019 (Y/N per species)",
+      "location": "Table 1",
+      "status": "untested",
+      "reason": "Presence and susceptibility markers only, with no printed counts, totals or percentages."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary material (science.abp8715_sm.pdf), cited for Tables S1 to S11 and data S1 and S2",
+      "location": "PMC media manifest",
+      "status": "unavailable",
+      "reason": "The supplementary PDF is listed in the manifest but was not retrieved into the cache, and downloads need the user's permission. Claims that depend on the supplement were not checked."
+    },
+    {
+      "role": "result",
+      "claim": "The Huanan market accounted for 0.12% (120 of 98,146) of check-ins to markets at least as visited",
+      "location": "Results, mobility paragraph",
+      "status": "pass",
+      "check_id": "chk-checkins-0.12pct-of-98146",
+      "reason": "120/98,146 = 0.12227%, which rounds to the printed 0.12%."
+    },
+    {
+      "role": "result",
+      "claim": "The four live-animal markets accounted for 0.21% (206 of 98,146) of market visits",
+      "location": "Results, mobility paragraph",
+      "status": "pass",
+      "check_id": "chk-checkins-0.21pct-of-98146",
+      "reason": "206/98,146 = 0.20989%, which rounds to the printed 0.21%."
+    },
+    {
+      "role": "result",
+      "claim": "0.079% (206 of 262,233) of visits to the 430 potential superspreader sites",
+      "location": "Results, mobility paragraph",
+      "status": "pass",
+      "check_id": "chk-checkins-0.079pct-of-262233",
+      "reason": "206/262,233 = 0.07856%, which rounds to the printed 0.079%."
+    },
+    {
+      "role": "result",
+      "claim": "The Huanan market accounted for 0.04% (120 of 262,233) of check-ins to more than 400 superspreader-candidate sites",
+      "location": "Results, mobility paragraph",
+      "status": "discrepancy",
+      "check_id": "chk-checkins-0.04pct-of-262233",
+      "reason": "120/262,233 = 0.04576%, which rounds to 0.05%. The printed 0.04% accepts exact values only up to 0.045%."
+    },
+    {
+      "role": "result",
+      "claim": "Removing 98 (63%) of the 155 mapped cases leaves the market within the test limit",
+      "location": "Results, robustness paragraph",
+      "status": "pass",
+      "check_id": "chk-median-remove-98-of-155",
+      "reason": "98/155 = 63.23%, which rounds to the printed 63%."
+    },
+    {
+      "role": "result",
+      "claim": "For the 120 unlinked cases, removing 36 (30%) preserves significance",
+      "location": "Results, robustness paragraph",
+      "status": "pass",
+      "check_id": "chk-unlinked-remove-36-of-120",
+      "reason": "36/120 = 30.00%, matching the printed 30%."
+    },
+    {
+      "role": "result",
+      "claim": "For the 120 unlinked cases, removing 81 (68%) preserves significance",
+      "location": "Results, robustness paragraph",
+      "status": "pass",
+      "check_id": "chk-unlinked-remove-81-of-120",
+      "reason": "81/120 = 67.5%, a tie that rounds half-up to the printed 68%. The kernel accepts it."
+    },
+    {
+      "role": "result",
+      "claim": "Discussion: removing 'the two-thirds of the unlinked cases residing nearest the market'",
+      "location": "Discussion, third paragraph",
+      "status": "inconclusive",
+      "reason": "The phrase approximates 81/120 = 67.5%. No printed percentage is attached to it, so no check was written."
+    },
+    {
+      "role": "result",
+      "claim": "35 epidemiologically linked cases and 120 not linked, of 155 mapped cases",
+      "location": "Methods, spatial analyses of COVID-19 cases",
+      "status": "inconclusive",
+      "reason": "The sum 35 + 120 = 155 is consistent. It is a count-only partition with no printed percentage, so it is recorded here rather than sealed."
+    },
+    {
+      "role": "result",
+      "claim": "Median distance and p-value for eleven lineage B cases (8.30 km, p = 0.017) and the lineage A cases",
+      "location": "Results, lineage paragraph",
+      "status": "untested",
+      "reason": "Medians and p-values are printed without the distances or test statistics that would allow a deterministic recomputation."
+    },
+    {
+      "role": "result",
+      "claim": "At least 70 other markets and 430 superspreader-candidate locations received more check-ins than the market",
+      "location": "Results, mobility paragraph",
+      "status": "untested",
+      "reason": "Counts of sites with no printed base, and the check-in dataset is not in the cache."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-checkins-0.12pct-of-98146",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9348750",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "received more check-ins than the Huanan market ( Fig. 3 , inset). The Huanan market accounted for 0.12% (120 of 98,146) of social media check-ins to markets in the data set that received at least as many check-ins",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "120",
+          "98,146",
+          "0.12"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            120
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 120,
+            "denominator": 98146,
+            "reported_pct": 0.12,
+            "decimals": 2
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "count",
+          "literal": "120"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "count",
+          "literal": "120"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "printed base",
+          "literal": "98,146"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed percentage",
+          "literal": "0.12"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "human traffic to the Huanan market compared to other locations within the city of Wuhan, we utilized a location-specific dataset of social media check-ins in the Sina Visitor System as shared by Li et al . 2015 ( 33 ). This dataset is based on 1,491,499"
+      },
+      "counterfactual_summary": "Huanan market check-ins: 120 of 98,146 = 0.1223%, which rounds to the printed 0.12%."
+    },
+    {
+      "id": "chk-checkins-0.21pct-of-98146",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9348750",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "check-ins to all four markets selling live, wild animals in Wuhan (combined), they accounted for 0.21% (206 of 98,146) of market visits and 0.079% (206 of 262,233) of visits to the 430 potential superspreader",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "206",
+          "98,146",
+          "0.21"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            206
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 206,
+            "denominator": 98146,
+            "reported_pct": 0.21,
+            "decimals": 2
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "count",
+          "literal": "206"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "count",
+          "literal": "206"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "printed base",
+          "literal": "98,146"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed percentage",
+          "literal": "0.21"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "human traffic to the Huanan market compared to other locations within the city of Wuhan, we utilized a location-specific dataset of social media check-ins in the Sina Visitor System as shared by Li et al . 2015 ( 33 ). This dataset is based on 1,491,499"
+      },
+      "counterfactual_summary": "All four live-animal markets: 206 of 98,146 = 0.2099%, which rounds to the printed 0.21%."
+    },
+    {
+      "id": "chk-checkins-0.079pct-of-262233",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9348750",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "animals in Wuhan (combined), they accounted for 0.21% (206 of 98,146) of market visits and 0.079% (206 of 262,233) of visits to the 430 potential superspreader sites, where a new respiratory disease might",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "206",
+          "262,233",
+          "0.079"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            206
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 206,
+            "denominator": 262233,
+            "reported_pct": 0.079,
+            "decimals": 3
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "count",
+          "literal": "206"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "count",
+          "literal": "206"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "printed base",
+          "literal": "262,233"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed percentage",
+          "literal": "0.079"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "human traffic to the Huanan market compared to other locations within the city of Wuhan, we utilized a location-specific dataset of social media check-ins in the Sina Visitor System as shared by Li et al . 2015 ( 33 ). This dataset is based on 1,491,499"
+      },
+      "counterfactual_summary": "Four live-animal markets against superspreader sites: 206 of 262,233 = 0.0786%, which rounds to the printed 0.079%."
+    },
+    {
+      "id": "chk-checkins-0.04pct-of-262233",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc9348750",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "set that received at least as many check-ins as the Huanan market. The market accounted for 0.04% (120 of 262,233) of all social media check-ins to the >400 sites in Wuhan identified as especially likely to",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "120",
+          "262,233",
+          "0.04"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            120
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 120,
+            "denominator": 262233,
+            "reported_pct": 0.04,
+            "decimals": 2
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "count",
+          "literal": "120"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "count",
+          "literal": "120"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "printed base",
+          "literal": "262,233"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed percentage",
+          "literal": "0.04"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "of social media check-ins in the Sina Visitor System as shared by Li et al . 2015 ( 33 ). This dataset is based on 1,491,499 individual check-in events across the city of Wuhan from the years 2013-2014 (5-6 years before the start of the COVID-19"
+      },
+      "counterfactual_summary": "Huanan market check-ins: 120 of 262,233 = 0.04575%. Rounded to two decimals this is 0.05%, not the printed 0.04%. The printed 0.04% implies a count between 92 and 118 (0.035% to 0.045% of 262,233)."
+    },
+    {
+      "id": "chk-median-remove-98-of-155",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9348750",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "significance at the α =0.05 level (fig. S12). For the ‘median distance to Huanan market’ test, we could remove 98 (63%) ( r= 5.8km). For cases not directly linked to the Huanan market (n=120), we could remove 36",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "98",
+          "63"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            98
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 98,
+            "denominator": 155,
+            "reported_pct": 63,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "count",
+          "literal": "98"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "count",
+          "literal": "98"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "printed base",
+          "literal": "155"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed percentage",
+          "literal": "63"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9348750",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "tested the robustness of our results to the possibility of ascertainment bias ( 25 ). For all mapped cases ( n =155), under the ‘center-point distance to the Huanan market’ test, the 38 cases residing closest",
+          "xpath": ".//body",
+          "anchored_numbers": [
+            "155"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "distances to the Huanan market were calculated for each of the geolocated December 2019 cases. Center-points and median distances from cases to the Huanan market were calculated separately for (1) all 155 cases, (2) the 35 cases epidemiologically"
+      },
+      "counterfactual_summary": "Median-distance test, all 155 mapped cases: removing 98 cases leaves 63.2%, which rounds to the printed 63%."
+    },
+    {
+      "id": "chk-unlinked-remove-36-of-120",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9348750",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "could remove 98 (63%) ( r= 5.8km). For cases not directly linked to the Huanan market (n=120), we could remove 36 (30%) ( r= 1.5km) and 81 (68%) ( r= 4.3km) for the two tests, respectively, before losing significance",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "36",
+          "120",
+          "30"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            36
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 36,
+            "denominator": 120,
+            "reported_pct": 30,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "count",
+          "literal": "36"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "count",
+          "literal": "36"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "printed base",
+          "literal": "120"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed percentage",
+          "literal": "30"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "distances to the Huanan market were calculated for each of the geolocated December 2019 cases. Center-points and median distances from cases to the Huanan market were calculated separately for (1) all 155 cases, (2) the 35 cases epidemiologically"
+      },
+      "counterfactual_summary": "Center-point test, 120 unlinked cases: removing 36 leaves 30.0%, which matches the printed 30%."
+    },
+    {
+      "id": "chk-unlinked-remove-81-of-120",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9348750",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "not directly linked to the Huanan market (n=120), we could remove 36 (30%) ( r= 1.5km) and 81 (68%) ( r= 4.3km) for the two tests, respectively, before losing significance at the α =0.05 level",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "81",
+          "120",
+          "68"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            81
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 81,
+            "denominator": 120,
+            "reported_pct": 68,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "count",
+          "literal": "81"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "count",
+          "literal": "81"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "printed base",
+          "literal": "120"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed percentage",
+          "literal": "68"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "distances to the Huanan market were calculated for each of the geolocated December 2019 cases. Center-points and median distances from cases to the Huanan market were calculated separately for (1) all 155 cases, (2) the 35 cases epidemiologically"
+      },
+      "counterfactual_summary": "Median-distance test, 120 unlinked cases: removing 81 leaves 67.5%, a tie that rounds half-up to the printed 68%. Half-even rounding also gives 68%."
+    }
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "One rounding mismatch in a descriptive check-in share; the spatial conclusions rest on statistics not recomputed here.",
+  "severity_tier": "tier3_minor_rounding",
+  "prior_scrutiny": {
+    "status": "prior_scrutiny",
+    "kinds": [
+      "published_correction",
+      "pubpeer_or_public_critique"
+    ],
+    "sources": [
+      "https://doi.org/10.1126/science.adp1133",
+      "https://pubpeer.com/publications/0D1339AED585932C9BCF7E29265F39",
+      "https://pubmed.ncbi.nlm.nih.gov/38484083/"
+    ],
+    "summary": "Crossref lists a correction dated 2024-03-14 and a PubPeer thread (2 comments, last 2026-10-19) before this audit.",
+    "earliest_date": "2024-03-14"
+  }
+}
