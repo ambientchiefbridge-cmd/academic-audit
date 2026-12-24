@@ -6,6 +6,8 @@
 - PMCID: `PMC7472405`
 - Journal: BMC public health
 
+Correction (2026-12-23): this audit was first published as reproducing cleanly; it now records nine confirmed discrepancies. The first version listed most of them but set them aside as typing slips or as too small to change a conclusion. They are now sealed. Three statements in the first version were also wrong. It said that 28 participants were unaccounted for, because it overlooked 27 people who withdrew; the gap is one. It said that the biking comparison did not reproduce, because it used 112 girls; with the printed 111 the test reproduces and only the percentage is off. It also missed the two different mean ages. One earlier check, jogging by age group, is replaced by jogging by sex, because the age-group sizes are not printed in the paper.
+
 ## Target Work & Canonical Source Anchors
 
 - `pmc_pmc7472405` (`jats_xml`): `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7472405&retmode=xml` (SHA-256: `38205461e972773857a659b6cfd947f0197591a5d1ee80fdbec5a935d58c0a9d`)
@@ -18,56 +20,71 @@ The methods section states that the tests were chi-square and independent-sample
 
 ## Audited Claims & Verbatim Quotes
 
-The methods sentence used for the chi-square checks is verbatim: "chi-square and independent samples t-tests compared rates and means for participation in the specific types of PA and SB during the early-COVID-19 period". The Table 2 row for sports practice is printed as "Sports practice/training 41 (19.4) 26 (26.0) 15 (13.5) 5.24 .022". The Table 3 row for playing computer or video games is printed as "Playing computer or video games 50.5 (69.4) 66.3 (79.7) 36.3 (55.2) 2.80 .006". The Table 2 row for jogging is printed as "Jogging/running 43 (20.4) 20 (20.0) 23 (20.7) 0.02 .897 25 (21.2) 18 (19.4) 0.11 0.743". The Table 5 row for the child-age term is printed as "Child age 9-13 years (vs. 5-8 years) 0.838 (0.277) 0.003 2.312 [1.342, 3.979]". The Results text gives the same odds ratio in words: parents of children aged 9 to 13 were "over twice as likely (OR = 2.31, 95% CI [1.34, 3.98])" to report a change toward less activity.
+The methods sentence used for the chi-square checks is verbatim: "chi-square and independent samples t-tests compared rates and means for participation in the specific types of PA and SB during the early-COVID-19 period". The Table 2 row for sports practice is printed as "Sports practice/training 41 (19.4) 26 (26.0) 15 (13.5) 5.24 .022". The Table 3 row for playing computer or video games is printed as "Playing computer or video games 50.5 (69.4) 66.3 (79.7) 36.3 (55.2) 2.80 .006". The Table 5 row for female sex is printed as "-0.269 (0.274) 0.327 0.068 [0.447, 1.307]". The recruitment paragraph says that "257 individuals agreed to participate in the study", that thirty-one cases were removed and that "14 participants were missing data on child PA and SB, leaving an analytic sample size of 211". The Table 2 row for jogging is printed as "Jogging/running 43 (20.4) 20 (20.0) 23 (20.7) 0.02 .897 25 (21.2) 18 (19.4) 0.11 0.743". The Table 5 row for the child-age term is printed as "Child age 9-13 years (vs. 5-8 years) 0.838 (0.277) 0.003 2.312 [1.342, 3.979]". The Results text gives the same odds ratio in words: parents of children aged 9 to 13 were "over twice as likely (OR = 2.31, 95% CI [1.34, 3.98])" to report a change toward less activity.
 
-Each quote above was extracted with the verified-quote tool and each corresponds to a check in proof.json. Three of the four checks use a Table 2 or Table 3 row directly. The fourth uses the Table 5 row.
+Each quote above was located in the source XML and corresponds to a check in proof.json.
 
 ## Deterministic Forensic Verification
 
-Four checks were sealed at REPRODUCED_CLEAN. Each recomputes a value from printed inputs and compares it to the printed value.
+Fourteen checks are sealed: five reproduce and nine are confirmed discrepancies.
 
-1. Contingency, Table 2, sports practice by sex. The 2 by 2 table is 26 of 100 boys and 15 of 111 girls, using the row totals printed in Table 1 and the percentages printed in the row. The reproduced percentages are 26.0 and 13.5, matching the printed values. The uncorrected Pearson chi-square is 5.239 (derived), which rounds to the printed 5.24. The two-sided p is 0.0221 (derived), which rounds to the printed .022. The Yates-corrected p would be about 0.034 and the Fisher exact p about 0.024; the printed value matches the uncorrected Pearson test. Verdict REPRODUCED_CLEAN.
+Reproducing checks:
 
-2. Two-sample t statistic, Table 3, playing computer or video games by sex. The printed t is 2.80 and the printed p is .006. The degrees of freedom used are 205, derived from the footnote sample of n = 207 minus two groups. The two-sided p is 0.0056 (derived), which rounds to the printed .006. The check uses only the printed t statistic, because the t-test was run on square-root transformed data that the source does not provide. Verdict REPRODUCED_CLEAN.
+1. Sports practice by sex, Table 2 (chk-1). 26 of 100 boys and 15 of 111 girls give 26.0 and 13.5 percent, a Pearson chi-square of 5.239 and p = 0.0221, matching the printed 5.24 and .022.
+2. Video games by sex, Table 3 (chk-2). t = 2.80 with 205 degrees of freedom (n = 207 less two groups) gives p = 0.0056, matching .006.
+3. Child age in the activity model, Table 5 (chk-3 and chk-5). The estimate 0.838 with SE 0.277 gives p = 0.0025, matching 0.003. The odds ratio 2.312 agrees with its interval, 1.342 to 3.979.
+4. Jogging by sex, Table 2 (chk-4). 20 of 100 boys and 23 of 111 girls give p = 0.897, as printed.
 
-3. Regression consistency, Table 5, child age term in the activity model. The printed coefficient is 0.838 with standard error 0.277, both on the log-odds scale. The Wald z is 3.025 (derived). The log-odds confidence interval implied by the printed odds-ratio interval is [0.2942, 1.3810] (derived from the printed [1.342, 3.979]). The coefficient lies inside that interval, and the interval half-width of 1.96 times 0.277 reproduces the printed standard error. The coefficient's own 95% interval computed from the printed inputs is [1.343, 3.979] on the odds-ratio scale. Verdict REPRODUCED_CLEAN.
+Confirmed discrepancies:
 
-4. Contingency, Table 2, jogging by age group. The 5 to 8 year group is 25 of 118 children and the 9 to 13 year group is 18 of 93 children (row totals derived from the printed percentages 21.2 and 19.4). The reproduced percentages match. The uncorrected Pearson chi-square is 0.108 (derived), which rounds to the printed 0.11, and the two-sided p is 0.7430 (derived), which matches the printed 0.743. Verdict REPRODUCED_CLEAN.
+| Check | Item | Printed | Recomputed |
+| --- | --- | --- | --- |
+| chk-6 | Table 5, activity, female: odds ratio | 0.068 [0.447, 1.307] | 0.764 from the estimate |
+| chk-7 | Table 5, activity, income $55,000-$94,999: upper limit | 3.540 | 2.336 |
+| chk-8 | Table 3, television by sex, t = -1.42: p | .456 | .157 |
+| chk-9 | Table 3, car travel by sex, t = -0.32: p | .831 | .749 |
+| chk-10 | Table 5, sedentary, intercept 1, -0.210 (1.404): p | 0.613 | 0.881 |
+| chk-11 | Table 5, sedentary, income below $24,999, 1.001 (0.987): p | 0.316 | 0.310 |
+| chk-12 | Table 2, biking, 46 of 111 girls | 41.1% | 41.4% |
+| chk-13 | Participants left from 257 after removing 31 and 14 | 211 | 212 |
+| chk-14 | Mean child age | 8.71 (text) | 8.73 (Table 1, abstract) |
 
-Rounding bounds were computed, not asserted. For check 3, the printed estimate and standard error each carry three decimals, so the true values lie within 0.0005 of the printed ones. Over that range the lower odds-ratio bound lies between 1.3412 and 1.3452, and the upper bound lies between 3.9727 and 3.9845. The printed bounds 1.342 and 3.979 both fall inside these ranges.
+For biking, the printed chi-square of 0.92 and p of .337 reproduce with 35 of 100 boys and 46 of 111 girls.
 
 ## Counterfactual Mechanism & Sensitivity Analysis
 
 ![Mechanism diagram](diagrams/mechanism.svg)
 
-The mechanism is a chain of printed inputs, a stated test, and a printed output. For the contingency checks, the printed p matches the uncorrected Pearson test in both rows checked. If a Yates correction had been applied, the sports-by-sex p would be about 0.034 instead of the printed .022, which is a value the audit did not find in the table. For the t-test check, the printed p would have to be about .0056 to round to .006, which it does. For the regression check, the printed standard error limits how far the interval can move, and the rounding bounds above show that the printed interval is consistent.
+Each check takes printed inputs, applies the stated test and compares the result with the printed output. Rounding of the inputs was allowed for in every comparison.
 
-Several other printed values could not be reproduced exactly, and they are not counted as findings (see the falsification section). Each one was checked against the alternative explanations that could account for it. Most do not change a significance decision. The one exception is the sidewalks and roads odds ratio in the Results text: if its printed upper bound of 4.60 were taken at face value, its p value would be about 0.09 rather than the printed .038. That bound is recorded as a single-cell typo because the same sentence's Wald statistic and p value contradict it, and a reviewer may wish to confirm it against the published article.
+In Table 5, the odds ratio is the exponential of the estimate. For female sex this gives 0.7638 to 0.7645, and the midpoint of the printed interval is 0.7643. Both point to 0.764 and neither to 0.068. For the $55,000 to $94,999 row, the lower limit reproduces at 0.554 but the upper limit does not. The printed 3.540 also appears as the upper limit of the income-below-$24,999 row.
+
+For the sedentary model's lowest income row, an SE of 0.997 in place of 0.987 would reproduce the printed p of 0.316 and the printed interval of 0.385 to 19.20. For the two t-tests, the printed p values are larger than any choice of degrees of freedom could give: with a single degree of freedom, t = -1.42 gives 0.39 and t = -0.32 gives 0.80.
+
+All of the corrected p values stay above 0.05, as the printed ones do. The corrected intervals still include 1. No conclusion about statistical significance changes.
 
 ## Falsification Checks & Alternative Explanations
 
-The methods quote required for each REPRODUCED_CLEAN verdict is recorded in proof.json. The falsification checks below list the alternatives that were considered and the discrepancies that were recorded but not counted. Each value is printed unless marked derived.
+Transformed data. Table 3 prints raw means, while the t-tests used square-root transformed data. That prevents the t statistics from being recomputed, so they were not tested. It does not affect the step from a printed t to its p value. It also means that two t values whose signs look reversed against the raw means (reading by sex, time with friends by age) cannot be judged.
 
-Discrepancies not counted, with reasons:
+Interval method. The paper does not name one. The Results text reports Wald statistics for the ordinal models, and the other Table 5 rows reproduce with a Wald calculation, so a different method for single cells is unlikely.
 
-- Table 5, PA model, female term. The printed odds ratio is 0.068. The printed coefficient -0.269 gives an odds ratio of 0.764 (derived), and the printed interval [0.447, 1.307] has a geometric midpoint of 0.764 (derived). The other cells contradict the printed 0.068, so this is treated as a single-cell typo and not counted.
-- Table 5, sedentary model, intercept 1. The printed p is .613. The printed estimate -0.210 with SE 1.404 gives a Wald p of 0.881 (derived). Both values are non-significant, so the decision is unchanged and the value is not counted.
-- Table 5, sedentary model, income below $24,999. The printed p is .316 against a Wald p of 0.310 (derived). The printed odds-ratio interval [0.385, 19.20] differs from the Wald interval [0.393, 18.83] (derived). The paper does not state its interval method, so a profile-likelihood interval could explain the difference, and it is not counted.
-- Table 5, activity model, income $55,000 to $94,999. The printed interval is [0.554, 3.54], but the printed coefficient 0.129 with SE 0.367 gives an upper bound of 2.336 (derived). The upper bound 3.54 is the same value printed for the income-below-$24,999 row, so this is a single-cell typo that the other cells contradict, and it is not counted.
-- Table 5, activity model, Hispanic term. The printed odds ratio is 2.389 against 2.380 (derived) from the printed coefficient 0.867. The difference is 0.009 and is below the counting threshold.
-- Table 3, t-test p values. For playing games the p is counted above. For watching television by sex the printed p is .456 against a derived p of 0.157 from t = -1.42 with 205 degrees of freedom. For riding or driving in a car the printed p is .831 against a derived p of 0.749. Neither difference changes a significance decision.
-- Table 3, t-test signs. Reading a book by sex has a printed t of +1.33, but the printed male mean (34.7) is below the female mean (47.2). Hanging out with friends by age has a printed t of -0.22, but the 5 to 8 year mean (64.8) is above the 9 to 13 year mean (58.8). Because the tests were run on square-root transformed data that is not printed, the sign cannot be recomputed from the printed summaries, and the values are not counted.
-- Table 2, biking by sex. The printed chi-square is 0.92 with p .337. Using the printed counts (35 of 100 boys, 46 of 112 girls, where 112 is implied by the printed 41.1 percent) the uncorrected chi-square is 0.82 (derived) with p 0.364. The gap is under 0.2 units, so it is not counted.
-- Table 2, age-column p values. Several printed age p values match Fisher's exact test rather than Pearson's chi-square, while the printed chi-square values match Pearson. For the classes row the printed chi-square is 3.97 and the printed p is .053; Pearson gives 0.046 and Fisher gives 0.053. For the other-activities row the printed p is .067; Pearson gives 0.039 and Fisher gives 0.067. The paper does not disclose which test produced each p, so the mixed scheme is treated as an undisclosed alternative and not counted.
-- Text, sign of the age coefficients. The Results text gives an ordered log-odds estimate of -.838 for the activity model and .623 for the sedentary model. Table 5 prints +0.838 and -0.623. The odds ratios in the text (2.31 and 0.54) agree with the table signs, so the sign difference is treated as a convention difference and not counted.
-- Text, sidewalks and roads odds ratio. The Results text gives OR = 1.92, 95% CI [1.04, 4.60], Wald = 4.28, p = .038. The printed odds ratio and Wald statistic imply an upper bound of about 3.56 (derived), and an upper bound of 4.60 would imply a p of about 0.09 (derived). The upper bound 4.60 is repeated from the home-location interval in the same paragraph, so it is treated as a single-cell typo contradicted by the same sentence's statistics and is not counted. A reviewer may wish to confirm this value against the source.
-- Participant flow. The text states 325 parents expressed interest, 41 were not eligible, 31 were removed for incomplete baselines, and 14 lacked child PA and SB data, leaving 211. Those numbers subtract to 239 (derived), not 211. The difference of 28 would be explained by an exclusion the paper does not describe, so it is not counted.
-- Table 1, child age is printed as "8.73 + 2.58". The plus sign is presumably the plus-minus symbol. This is a typesetting issue and is not a statistic.
+Denominators. The biking percentage would fit 112 girls, but Table 1 has 111 and the row's own test uses 111. Participants with missing demographic data were kept in the sample, so missing data do not explain the one-person gap in the recruitment count. The 27 people who lost interest are accounted for before the 257.
+
+Mean age. The text's 8.71 could describe a slightly different group, but the paragraph is about the analytic sample and the SD of 2.58 is the same as in Table 1.
+
+Points that are not sealed:
+
+- Sidewalks and roads in the neighborhood. The text gives OR = 1.92, 95% CI [1.04, 4.60], Wald = 4.28, p = .038. The odds ratio and Wald statistic imply an upper limit of about 3.56. The value 4.60 is also the upper limit for home locations in the same sentence. The numbers do not fit together, but the interval check allows some asymmetry and passes this row narrowly (0.344 against a limit of 0.35). The lower limit and p value both support the reported increase.
+- Hispanic term, activity model. The estimate 0.867 gives an odds ratio of 2.379 to 2.381, against the printed 2.389. The interval check passes this row.
+- Age-group p values in Table 2. Seven of them (for example .053 for classes and .067 for other activities) match the Fisher exact test, while the statistics are Pearson chi-squares. For those two rows the Pearson p values would be .046 and .039. An exact test is a reasonable choice for small counts, but the paper does not say it was used.
+- Signs of the age coefficients. The text prints -.838 and .623 where Table 5 prints 0.838 and -0.623. The odds ratios agree, which is what a change of reference category would produce.
+- Table 1 prints age as "8.73 + 2.58", where a plus-minus sign is presumably meant.
 
 ## Limitations & Scope of Verdict
 
-The verdict covers four checks: two chi-square comparisons, one t-statistic p value, and one regression coefficient interval. It does not cover the Table 3 means and standard deviations, because the source does not provide the square-root transformed data needed to reproduce the t statistics. It does not cover the Table 4 coefficients, because only the coefficients and model R-squared values are printed, without standard errors. The model-level p values in Table 4 are consistent with an F test on the printed R-squared values with eight predictors and n = 187, but that comparison is derived from an assumed predictor count and was not sealed as a check.
+The verdict covers fourteen checks on printed numbers. The main finding, that parents of older children were more likely to report a decrease in activity, rests on the Table 5 age term, which reproduces. The discrepancies lie in other rows, in descriptive figures and in the recruitment count. The audit cannot tell which stage of preparation produced them.
 
-Row denominators vary across the paper. The printed Table 2 percentages imply different male and female denominators in several rows (for example 99 boys for the free-play row and 112 girls for the biking row), and the analytic sample is stated as 211 overall. Each sealed check uses the denominators implied by its own printed percentages, which is stated in its parameters.
+The verdict does not cover the Table 3 means and standard deviations or the Table 4 coefficients, because the transformed data and the standard errors are not printed. Some Table 2 rows have smaller denominators than Table 1; the free-play row, for example, fits 99 boys. Those rows were not sealed.
 
-No supplementary tables, no analysis code, and no raw data were available to this audit. The verdict describes only what the printed tables reproduce. It does not assess the measurement design, the parent-report method, or whether the survey sample represents U.S. children, which the paper itself discusses as a limitation.
+No supplementary tables, analysis code or raw data were available. The audit does not assess the measurement design, the parent-report method or whether the sample represents U.S. children, which the paper itself discusses as a limitation.
