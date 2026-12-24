@@ -1,0 +1,609 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc13242072",
+  "track": "nutrition-epi",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The discrepancies are the abstract's total sample size (2,540 against 5,080) and the Table 1 age-at-index row (70.2 and 70.4 against 64.1 and 64.4 in the text). Neither changes the reported associations.",
+  "severity_tier": "tier2_table_arithmetic",
+  "plain_summary": "This study compared adults given anthracycline cancer drugs who were readmitted within 30 days, by whether they developed a new irregular heartbeat (atrial fibrillation). The audit recalculated the printed risks, ratios and intervals, and they reproduce. Two labeling mismatches were found. The abstract gives 2,540 patients for the matched cohort, while the results give 5,080, or 2,540 in each of two groups. Table 1 gives mean age at index as 70.2 and 70.4 years, while the text gives 64.1 and 64.4 and calls the higher values current age. Neither changes the reported comparisons.",
+  "work_meta": {
+    "title": "New-Onset Atrial Fibrillation as an Early Marker of Anthracycline-Associated Cardiotoxicity and Mortality: A Retrospective Study.",
+    "doi": "10.7759/cureus.108414",
+    "pmcid": "PMC13242072",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "Cureus",
+    "journal_issn": "2168-8184",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Anna Homeniuk",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Gokul Karthikeyan",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Anas Atrash",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Pittsburgh Medical Center (UPMC)",
+        "ror": null
+      },
+      {
+        "name": "Drexel University College of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [
+      {
+        "name": "Alexander Muacevic",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[1]/contrib[1]"
+      },
+      {
+        "name": "John R Adler",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[1]/contrib[2]"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "check_id": "chk_abstract_total_n_flow",
+      "role": "abstract",
+      "claim": "The final matched cohort included 2,540 patients.",
+      "location": "Abstract",
+      "status": "discrepancy",
+      "reason": "Flow check of the two mutually exclusive cohorts of 2,540 each returns 5,080, not the 2,540 stated."
+    },
+    {
+      "role": "result",
+      "claim": "After propensity score matching, 5,080 patients were included (2,540 per cohort).",
+      "location": "Results, first paragraph",
+      "status": "explained",
+      "reason": "The Results total equals the sum of the two stated cohort sizes and matches the Table 1 headers. It is the reference value for the abstract discrepancy."
+    },
+    {
+      "role": "methods",
+      "claim": "Two mutually exclusive cohorts were constructed.",
+      "location": "Materials and methods, cohort construction",
+      "status": "explained",
+      "reason": "Supplies the partition condition used in the flow check."
+    },
+    {
+      "check_id": "chk_hf_rr_log_midpoint",
+      "role": "primary",
+      "claim": "Heart failure hospitalization risk ratio 0.385 (0.341 to 0.435).",
+      "location": "Results; Table 3",
+      "status": "pass",
+      "reason": "Interval symmetric on the log scale within rounding; the risk ratio equals the ratio of printed-count risks 0.1189/0.3087 = 0.385."
+    },
+    {
+      "check_id": "chk_mort_rr_log_midpoint",
+      "role": "primary",
+      "claim": "All-cause mortality risk ratio 0.709 (0.669 to 0.750).",
+      "location": "Results; Table 5",
+      "status": "pass",
+      "reason": "Interval symmetric on the log scale within rounding; ratio of printed-count risks 0.4098/0.5783 = 0.709."
+    },
+    {
+      "check_id": "chk_hf_or_log_midpoint",
+      "role": "table",
+      "claim": "Heart failure odds ratio 0.302 (0.261 to 0.350).",
+      "location": "Results; Table 3",
+      "status": "pass",
+      "reason": "Interval symmetric on the log scale within rounding; recomputed odds ratio 0.302 from the counts."
+    },
+    {
+      "check_id": "chk_mort_or_log_midpoint",
+      "role": "table",
+      "claim": "Mortality odds ratio 0.506 (0.453 to 0.566).",
+      "location": "Results; Table 5",
+      "status": "pass",
+      "reason": "Interval symmetric on the log scale within rounding; recomputed odds ratio 0.506 from the counts."
+    },
+    {
+      "role": "table",
+      "claim": "Heart failure risks 302 (11.9%) and 784 (30.9%) of 2,540; mortality 1,041 (41.0%) and 1,469 (57.8%) of 2,540",
+      "location": "Results; Tables 2 and 4",
+      "status": "untested",
+      "reason": "Recomputed by hand: 11.89%, 30.87%, 40.98%, 57.83% reproduce. Not sealed: a contingency check needs non-event counts that are not printed, so no printed-token binding exists."
+    },
+    {
+      "role": "table",
+      "claim": "Risk difference -0.190 (-0.212 to -0.168) and -0.169 (-0.196 to -0.141); absolute increases 19.0% and 16.8%",
+      "location": "Results; Tables 3 and 5; text",
+      "status": "untested",
+      "reason": "Recomputed by hand: Wald intervals reproduce. The 16.8-point increase is 16.85 from exact counts; the printed 41.0% and 57.8% bound it to 16.70 to 16.90, so it is inside rounding. Not sealed as a kernel check."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 percentages (18 values) and standardized differences (10 values)",
+      "location": "Table 1",
+      "status": "untested",
+      "reason": "Recomputed by hand from the counts over 2,540 and the printed means and SDs; all reproduce. Not sealed as kernel checks."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 race rows (excluding Hispanic) sum to 2,547 in each cohort against 2,540",
+      "location": "Table 1, race block",
+      "status": "inconclusive",
+      "reason": "The paper does not state that the race rows are mutually exclusive, so a sum above the total is not a finding and the block cannot be a conservation check."
+    },
+    {
+      "role": "result",
+      "claim": "Heart failure hazard ratio 0.273 (0.238 to 0.311); log-rank chi-square 417.93",
+      "location": "Results, Kaplan-Meier paragraph",
+      "status": "inconclusive",
+      "reason": "Hazard ratio bounds are within rounding of the point estimate. The test producing the chi-square and the interval is not stated; the Wald chi-square implied by the interval (about 362) differs from the reported log-rank value."
+    },
+    {
+      "role": "result",
+      "claim": "Mortality hazard ratio 0.536 (0.495 to 0.580); log-rank chi-square 244.48",
+      "location": "Results, Kaplan-Meier paragraph",
+      "status": "untested",
+      "reason": "Geometric midpoint of the printed bounds reproduces 0.536. Not sealed because the test is not stated."
+    },
+    {
+      "role": "result",
+      "claim": "End-of-follow-up survival 65.70% vs 21.80% (heart failure); 33.97% vs 16.55% (mortality)",
+      "location": "Results",
+      "status": "inconclusive",
+      "reason": "The follow-up time and risk window are not stated, so these survival values cannot be compared with the cumulative risks."
+    },
+    {
+      "role": "discussion",
+      "claim": "Nearly a threefold higher cumulative incidence of heart failure hospitalization",
+      "location": "Discussion, first paragraph",
+      "status": "inconclusive",
+      "reason": "The printed risk ratio gives a factor of 2.60. This is a characterization of a printed ratio, not a kernel check."
+    },
+    {
+      "role": "result",
+      "claim": "Mean heart failure event instances 14.80 vs 7.92",
+      "location": "Results, number-of-instances paragraph",
+      "status": "inconclusive",
+      "reason": "No dispersion or denominator is printed, so no check is possible."
+    },
+    {
+      "role": "figure",
+      "claim": "Kaplan-Meier curves (Figure 1)",
+      "location": "Results, Figure 1",
+      "status": "unavailable",
+      "reason": "The figure image was not read; no values were taken from it."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary material",
+      "location": "PMC record properties",
+      "status": "unavailable",
+      "reason": "The PMC record lists no supplement for this article."
+    },
+    {
+      "check_id": "chk_age_at_index_cohort1",
+      "role": "table",
+      "claim": "Mean age at index, Cohort 1: 70.2 in Table 1",
+      "location": "Table 1; Results, first paragraph",
+      "status": "discrepancy",
+      "reason": "The Results text prints 64.1 for age at index and labels 70.2 as current age."
+    },
+    {
+      "check_id": "chk_age_at_index_cohort2",
+      "role": "table",
+      "claim": "Mean age at index, Cohort 2: 70.4 in Table 1",
+      "location": "Table 1; Results, first paragraph",
+      "status": "discrepancy",
+      "reason": "The Results text prints 64.4 for age at index and labels 70.4 as current age."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk_abstract_total_n_flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "The abstract's total N (2,540) does not equal the sum of the two mutually exclusive matched cohorts (2,540 + 2,540 = 5,080) reported in the Results.",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "unit": "people",
+          "partition": true,
+          "parts": [
+            2540,
+            2540
+          ],
+          "reported_total": 2540
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13242072",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "performed. The outcomes of interest were heart failure hospitalization and all-cause mortality. The final matched cohort included 2,540 patients. Among patients with 30-day readmission, new-onset atrial fibrillation was associated with",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "2",
+          "540"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13242072",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "values below 1 indicate a higher risk in Cohort 2. Results After propensity score matching, 5,080 patients were included (2,540 per cohort). Matched cohorts were similar in age (mean current age 70.2 vs 70.4 years;",
+          "xpath": ".//body",
+          "anchored_numbers": [
+            "5",
+            "080"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Abstract: final matched cohort total",
+          "literal": "2,540"
+        },
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "Results: Cohort 1 size (2,540 per cohort)",
+          "literal": "2,540"
+        },
+        "inputs.parts.1": {
+          "locator": 1,
+          "cell": "Results: Cohort 2 size (2,540 per cohort)",
+          "literal": "2,540"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both statements describe the same matched analytic sample after 1:1 propensity score matching: the abstract's 'final matched cohort' and the Results' 'after propensity score matching, 5,080 patients'. The Methods state 'Two mutually exclusive cohorts were constructed' and 'after matching, both cohorts included 2,540 patients'. The unit is patients in both places.",
+        "alternative_explanation_checked": "A per-cohort reading of the abstract was rerun: the flow check on parts [2540] alone returns 2,540 and does not flag. That reading is not what the abstract sentence says ('the final matched cohort included 2,540 patients'), and the Results state the total explicitly as 5,080. The printed counts are exact integers with no missing-data row, so rounding and omitted-item explanations do not apply. The check is sealed as FINDING_CONFIRMED and is provisional."
+      }
+    },
+    {
+      "id": "chk_hf_rr_log_midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Heart failure risk ratio 0.385 with 95% CI 0.341 to 0.435 (Table 3). The interval is symmetric on the log scale around the point estimate within rounding.",
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.385,
+        "ci_low": 0.341,
+        "ci_high": 0.435,
+        "decimals": 3,
+        "ratio_kind": "RR"
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13242072",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "cohorts Measure Value Risk difference (95% CI) -0.190 (-0.212 to -0.168) Risk ratio (95% CI) 0.385 (0.341 to 0.435) Odds ratio (95% CI) 0.302 (0.261 to 0.350) p-value <0.001",
+        "xpath": ".//table-wrap[@id='TAB3']",
+        "anchored_numbers": [
+          "0.385",
+          "0.341",
+          "0.435"
+        ]
+      },
+      "additional_locators": [],
+      "input_bindings": {
+        "ratio": {
+          "locator": 0,
+          "cell": "Table 3 heart failure risk ratio point estimate",
+          "literal": "0.385"
+        },
+        "ci_low": {
+          "locator": 0,
+          "cell": "Table 3 heart failure risk ratio lower bound",
+          "literal": "0.341"
+        },
+        "ci_high": {
+          "locator": 0,
+          "cell": "Table 3 heart failure risk ratio upper bound",
+          "literal": "0.435"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "In TriNetX outputs, risk ratios and hazard ratios are presented as Cohort 1 divided by Cohort 2; therefore, values below 1 indicate a higher risk in Cohort 2."
+      }
+    },
+    {
+      "id": "chk_hf_or_log_midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Heart failure odds ratio 0.302 with 95% CI 0.261 to 0.350 (Table 3), symmetric on the log scale within rounding.",
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.302,
+        "ci_low": 0.261,
+        "ci_high": 0.35,
+        "decimals": 3,
+        "ratio_kind": "OR"
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13242072",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "CI) -0.190 (-0.212 to -0.168) Risk ratio (95% CI) 0.385 (0.341 to 0.435) Odds ratio (95% CI) 0.302 (0.261 to 0.350) p-value <0.001",
+        "xpath": ".//table-wrap[@id='TAB3']",
+        "anchored_numbers": [
+          "0.302",
+          "0.261",
+          "0.350"
+        ]
+      },
+      "additional_locators": [],
+      "input_bindings": {
+        "ratio": {
+          "locator": 0,
+          "cell": "Table 3 heart failure odds ratio point estimate",
+          "literal": "0.302"
+        },
+        "ci_low": {
+          "locator": 0,
+          "cell": "Table 3 heart failure odds ratio lower bound",
+          "literal": "0.261"
+        },
+        "ci_high": {
+          "locator": 0,
+          "cell": "Table 3 heart failure odds ratio upper bound",
+          "literal": "0.350"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "In TriNetX outputs, risk ratios and hazard ratios are presented as Cohort 1 divided by Cohort 2; therefore, values below 1 indicate a higher risk in Cohort 2."
+      }
+    },
+    {
+      "id": "chk_mort_rr_log_midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "All-cause mortality risk ratio 0.709 with 95% CI 0.669 to 0.750 (Table 5), symmetric on the log scale within rounding.",
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.709,
+        "ci_low": 0.669,
+        "ci_high": 0.75,
+        "decimals": 3,
+        "ratio_kind": "RR"
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13242072",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Risk difference (95% CI) -0.169 95% CI (-0.196, -0.141) p < 0.001 Risk ratio (95% CI) 0.709 95% CI (0.669, 0.750) - Odds ratio (95% CI) 0.506 95% CI (0.453, 0.566) -",
+        "xpath": ".//table-wrap[@id='TAB5']",
+        "anchored_numbers": [
+          "95",
+          "0.669",
+          "0.750"
+        ]
+      },
+      "additional_locators": [],
+      "input_bindings": {
+        "ratio": {
+          "locator": 0,
+          "cell": "Table 5 mortality risk ratio point estimate",
+          "literal": "0.709"
+        },
+        "ci_low": {
+          "locator": 0,
+          "cell": "Table 5 mortality risk ratio lower bound",
+          "literal": "0.669"
+        },
+        "ci_high": {
+          "locator": 0,
+          "cell": "Table 5 mortality risk ratio upper bound",
+          "literal": "0.750"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "In TriNetX outputs, risk ratios and hazard ratios are presented as Cohort 1 divided by Cohort 2; therefore, values below 1 indicate a higher risk in Cohort 2."
+      }
+    },
+    {
+      "id": "chk_mort_or_log_midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "All-cause mortality odds ratio 0.506 with 95% CI 0.453 to 0.566 (Table 5), symmetric on the log scale within rounding.",
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.506,
+        "ci_low": 0.453,
+        "ci_high": 0.566,
+        "decimals": 3,
+        "ratio_kind": "OR"
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13242072",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "-0.141) p < 0.001 Risk ratio (95% CI) 0.709 95% CI (0.669, 0.750) - Odds ratio (95% CI) 0.506 95% CI (0.453, 0.566) -",
+        "xpath": ".//table-wrap[@id='TAB5']",
+        "anchored_numbers": [
+          "95",
+          "0.453",
+          "0.566"
+        ]
+      },
+      "additional_locators": [],
+      "input_bindings": {
+        "ratio": {
+          "locator": 0,
+          "cell": "Table 5 mortality odds ratio point estimate",
+          "literal": "0.506"
+        },
+        "ci_low": {
+          "locator": 0,
+          "cell": "Table 5 mortality odds ratio lower bound",
+          "literal": "0.453"
+        },
+        "ci_high": {
+          "locator": 0,
+          "cell": "Table 5 mortality odds ratio upper bound",
+          "literal": "0.566"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "In TriNetX outputs, risk ratios and hazard ratios are presented as Cohort 1 divided by Cohort 2; therefore, values below 1 indicate a higher risk in Cohort 2."
+      }
+    },
+    {
+      "id": "chk_age_at_index_cohort1",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Mean age at index for matched Cohort 1 is 70.2 years in Table 1 and 64.1 years in the Results text.",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "mean age at index",
+            "arm": "Cohort 1",
+            "time": "index event",
+            "population": "matched cohort, n = 2,540",
+            "adjustment": "none",
+            "scale": "mean",
+            "unit": "years",
+            "location": "Table 1",
+            "value": 70.2,
+            "decimals": 1
+          },
+          "right": {
+            "endpoint": "mean age at index",
+            "arm": "Cohort 1",
+            "time": "index event",
+            "population": "matched cohort, n = 2,540",
+            "adjustment": "none",
+            "scale": "mean",
+            "unit": "years",
+            "location": "Results, first paragraph",
+            "value": 64.1,
+            "decimals": 1
+          }
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13242072",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "score matching Characteristic Cohort 1 - No AF (n = 2,540) Cohort 2 - AF (n = 2,540) Std diff Age at index, mean ± SD (years) 70.2 ± 14.0 70.4 ± 13.9 0.014 Female 1,098 (43.2%) 1,098 (43.2%) <0.001 White",
+        "xpath": ".//table-wrap[@id='TAB1']",
+        "anchored_numbers": [
+          "70.2"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13242072",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(2,540 per cohort). Matched cohorts were similar in age (mean current age 70.2 vs 70.4 years; mean age at index 64.1 vs 64.4 years) and sex (43.2% female in both cohorts). Heart failure hospitalization occurred",
+          "xpath": ".//body",
+          "anchored_numbers": [
+            "64.1"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 1, Age at index, Cohort 1",
+          "literal": "70.2"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Results, mean age at index, Cohort 1",
+          "literal": "64.1"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both places label the value mean age at index, in years, for the same matched Cohort 1 of 2,540 patients.",
+        "alternative_explanation_checked": "The Results text and the Methods print 70.2 as the mean current age, so the Table 1 row label appears to name the wrong age variable. That reading explains the source of the difference but does not remove it: the printed row label 'Age at index' and the printed Results value for age at index still disagree by 6.1 years, against a rounding tolerance of 0.1."
+      }
+    },
+    {
+      "id": "chk_age_at_index_cohort2",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Mean age at index for matched Cohort 2 is 70.4 years in Table 1 and 64.4 years in the Results text.",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "mean age at index",
+            "arm": "Cohort 2",
+            "time": "index event",
+            "population": "matched cohort, n = 2,540",
+            "adjustment": "none",
+            "scale": "mean",
+            "unit": "years",
+            "location": "Table 1",
+            "value": 70.4,
+            "decimals": 1
+          },
+          "right": {
+            "endpoint": "mean age at index",
+            "arm": "Cohort 2",
+            "time": "index event",
+            "population": "matched cohort, n = 2,540",
+            "adjustment": "none",
+            "scale": "mean",
+            "unit": "years",
+            "location": "Results, first paragraph",
+            "value": 64.4,
+            "decimals": 1
+          }
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc13242072",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "score matching Characteristic Cohort 1 - No AF (n = 2,540) Cohort 2 - AF (n = 2,540) Std diff Age at index, mean ± SD (years) 70.2 ± 14.0 70.4 ± 13.9 0.014 Female 1,098 (43.2%) 1,098 (43.2%) <0.001 White",
+        "xpath": ".//table-wrap[@id='TAB1']",
+        "anchored_numbers": [
+          "70.4"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13242072",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(2,540 per cohort). Matched cohorts were similar in age (mean current age 70.2 vs 70.4 years; mean age at index 64.1 vs 64.4 years) and sex (43.2% female in both cohorts). Heart failure hospitalization occurred",
+          "xpath": ".//body",
+          "anchored_numbers": [
+            "64.4"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 1, Age at index, Cohort 2",
+          "literal": "70.4"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Results, mean age at index, Cohort 2",
+          "literal": "64.4"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both places label the value mean age at index, in years, for the same matched Cohort 2 of 2,540 patients.",
+        "alternative_explanation_checked": "The Results text and the Methods print 70.4 as the mean current age, so the Table 1 row label appears to name the wrong age variable. That reading explains the source of the difference but does not remove it: the printed row label 'Age at index' and the printed Results value for age at index still disagree by 6.0 years, against a rounding tolerance of 0.1."
+      }
+    }
+  ]
+}
