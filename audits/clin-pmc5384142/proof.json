@@ -1,0 +1,2051 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc5384142",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This audit checked a small early-stage pancreatic cancer vaccine study of 12 treated patients against the numbers printed in its own tables and text. The adverse-event table reproduces exactly, and the median progression-free survival of 3.0 months reproduces from the patient-level table. Two statements disagree with the paper's own tables: the text gives a 28-month survival for one long-term patient while the table gives 34.3 months, and the CD14 cutoff is printed as under 50 percent in the Methods but under 25 percent in Table 4.",
+  "work_meta": {
+    "title": "Vaccination with poly(IC:LC) and peptide-pulsed autologous dendritic cells in patients with pancreatic cancer.",
+    "doi": "10.1186/s13045-017-0459-2",
+    "pmcid": "PMC5384142",
+    "openalex_id": "",
+    "pub_year": 2017,
+    "journal_name": "Journal of hematology & oncology",
+    "journal_issn": "1756-8722",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT01410968"
+    ],
+    "authors": [
+      {
+        "name": "Shikhar Mehrotra",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Carolyn D Britten",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Steve Chin",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Elizabeth Garrett-Mayer",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "David J Cole",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Medical University of South Carolina",
+        "ror": null
+      },
+      {
+        "name": "Present address: Gibbs Cancer Center and Research Institute",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCATS NIH HHS",
+      "NCI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "table",
+      "claim": "Table 1 (n = 12): sex 4:8, race 10+2, ECOG 2+10, disease burden 3+9, prior surgery 1+11, prior radiation 6+6, prior regimens 0/6/5/1 sum to 12",
+      "location": "Table 1",
+      "status": "explained",
+      "reason": "Count-only sums with no printed percentages are not tested further. Recorded here only."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 cross-reconciliation with Table 1: 9 metastatic and 3 locally advanced; 6 patients with concurrent capecitabine and radiation; prior regimen counts 6/5/1 under the stated footnote reading",
+      "location": "Table 1 and Table 2",
+      "status": "explained",
+      "reason": "Count-only reconciliation that depends on a reading of regimen names; not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 response at day 56: 4 progression, 4 stable disease, 4 not done; text states eight imaged",
+      "location": "Table 2 and Results",
+      "status": "explained",
+      "reason": "Count-only reconciliation; not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 adverse-event grade counts reproduce each printed Total and each Total (%) with denominator 12",
+      "location": "Table 3",
+      "status": "pass",
+      "check_id": "chk-1"
+    },
+    {
+      "role": "primary",
+      "claim": "Results: median progression-free survival 3.0 months",
+      "location": "Results, Anti-tumor activity and survival",
+      "status": "pass",
+      "check_id": "chk-3"
+    },
+    {
+      "role": "primary",
+      "claim": "Results: median overall survival 7.7 months",
+      "location": "Results, Anti-tumor activity and survival",
+      "status": "untested",
+      "reason": "Reproduces under the averaging convention (mean of 6.3 and 9.1 months, the 6th and 7th of 12 OS values) but not under the Kaplan-Meier convention that picks the first time with survival at or below 0.5 (6.3 months). The paper states only that OS is described with Kaplan-Meier curves, so the convention is not stated and the comparison is not deterministic. Not sealed."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: one patient survived for 28 months post leukapheresis",
+      "location": "Abstract, Results",
+      "status": "discrepancy",
+      "check_id": "chk-2"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 patient 13: OS 34.3 months, PFS 34.3 months",
+      "location": "Table 2 row 13",
+      "status": "discrepancy",
+      "check_id": "chk-2"
+    },
+    {
+      "role": "table",
+      "claim": "Table 4 CD14 cutoff printed as under 25 percent; Methods print under 50 percent for the same lot-release marker",
+      "location": "Table 4 and Methods, DC lot-release criteria",
+      "status": "discrepancy",
+      "check_id": "chk-4"
+    },
+    {
+      "role": "table",
+      "claim": "Table 4 header N = 13 DC preparations characterized; Results state 12 patients underwent apheresis and vaccines were manufactured from all of them; registry ACTUAL enrollment 12",
+      "location": "Table 4 header; Results, Patients and treatment",
+      "status": "untested",
+      "reason": "A one-unit integer difference. The kernel's matched mode applies a tolerance of a full unit to whole-number counts, so a difference of exactly 1 is not flagged, and no other sealed mode compares two integer counts across locations. This is a kernel limit, not a verified agreement. Reported in report.md only."
+    },
+    {
+      "role": "primary",
+      "claim": "Results: thirteen patients enrolled, one withdrew before apheresis (patient 7); 8 completed, 3 withdrew for progression, 1 for hospice (8 + 3 + 1 = 12)",
+      "location": "Results, Patients and treatment",
+      "status": "explained",
+      "reason": "Count-only sum; consistent with Table 2 (four not done at day 56). Not sealed."
+    },
+    {
+      "role": "methods",
+      "claim": "Adverse events graded by NCI-CTCAE version 4.0; overall survival defined from leukapheresis",
+      "location": "Methods",
+      "status": "untested",
+      "reason": "Methods text used as context for the time origin and the grading scheme; no numeric recomputation."
+    },
+    {
+      "role": "figure",
+      "claim": "Figure 1b, Figure 2 Kaplan-Meier curves, Figure 3 and Figure 4 plotted values",
+      "location": "Figures 1 to 4",
+      "status": "untested",
+      "reason": "Figure images were not read and no value is taken from them."
+    },
+    {
+      "role": "supplement",
+      "claim": "Additional file 1 (Figures S1 to S3)",
+      "location": "Supplementary material",
+      "status": "unavailable",
+      "reason": "Not present in the cache; only the main-text JATS XML and the ClinicalTrials.gov JSON record were read."
+    },
+    {
+      "role": "registry_history",
+      "claim": "NCT01410968 enrollment ACTUAL 12; primary outcomes feasibility and safety; completion 2015-05",
+      "location": "ClinicalTrials.gov record (cached JSON)",
+      "status": "untested",
+      "reason": "Registry record read; the registry_diff check was not run because the paper states no numeric primary-outcome claim to compare. Enrollment comparison is in the N = 13 row above."
+    },
+    {
+      "role": "citation_integrity",
+      "claim": "68 reference DOIs extracted for citation checks",
+      "location": "Reference list",
+      "status": "unavailable",
+      "reason": "The citation integrity lookup returned HTTP 429 (too many requests); zero references were checked. Nothing sealed on citations."
+    },
+    {
+      "role": "table",
+      "claim": "Results text lists stable-disease patients as 5, 6, 11 and 13; Table 2 shows 5, 10, 11 and 13 (patient 6 has progression)",
+      "location": "Results, tetramer paragraph; Table 2",
+      "status": "untested",
+      "reason": "These are patient labels, not quantities, and no kernel mode compares label lists. A later sentence in the same paragraph lists 5, 10, 11 and 13. Reported in report.md."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affected_elements": [
+        "Table 3"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc5384142",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "event Number of patients experiencing adverse event Grade 1 Grade 2 Grade 3 Grade 4 Total (%) Fatigue 5 1 0 0 6 (50) Hypoalbuminemia 2 4 0 0 6 (50) Hyponatremia 6 0 0 0 6 (50) Anemia 3 1 1 0 5 (42) Elevated",
+        "xpath": ".//table-wrap[@id='Tab3']",
+        "anchored_numbers": [
+          "5",
+          "1",
+          "0",
+          "6",
+          "50"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1 Patient characteristics Characteristic Study population ( n = 12) Median age, years (range) 64 (50-72) Male:female 4:8 Race Caucasian 10 Black 2 ECOG performance",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "12"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "event Number of patients experiencing adverse event Grade 1 Grade 2 Grade 3 Grade 4 Total (%) Fatigue 5 1 0 0 6 (50) Hypoalbuminemia 2 4 0 0 6 (50) Hyponatremia 6 0 0 0 6 (50) Anemia 3 1 1 0 5 (42) Elevated",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "5",
+            "1",
+            "0",
+            "6",
+            "50"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "experiencing adverse event Grade 1 Grade 2 Grade 3 Grade 4 Total (%) Fatigue 5 1 0 0 6 (50) Hypoalbuminemia 2 4 0 0 6 (50) Hyponatremia 6 0 0 0 6 (50) Anemia 3 1 1 0 5 (42) Elevated transaminases 3 2 0 0 5 (42) Fever",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "2",
+            "4",
+            "0",
+            "6",
+            "50"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "1 Grade 2 Grade 3 Grade 4 Total (%) Fatigue 5 1 0 0 6 (50) Hypoalbuminemia 2 4 0 0 6 (50) Hyponatremia 6 0 0 0 6 (50) Anemia 3 1 1 0 5 (42) Elevated transaminases 3 2 0 0 5 (42) Fever 4 1 0 0 5 (42) Elevated",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "6",
+            "0",
+            "50"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Total (%) Fatigue 5 1 0 0 6 (50) Hypoalbuminemia 2 4 0 0 6 (50) Hyponatremia 6 0 0 0 6 (50) Anemia 3 1 1 0 5 (42) Elevated transaminases 3 2 0 0 5 (42) Fever 4 1 0 0 5 (42) Elevated alkaline phosphatase 2",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "3",
+            "1",
+            "0",
+            "5",
+            "42"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0 6 (50) Hypoalbuminemia 2 4 0 0 6 (50) Hyponatremia 6 0 0 0 6 (50) Anemia 3 1 1 0 5 (42) Elevated transaminases 3 2 0 0 5 (42) Fever 4 1 0 0 5 (42) Elevated alkaline phosphatase 2 0 2 0 4 (33) Lymphopenia 3 1 0 0 4 (33)",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "3",
+            "2",
+            "0",
+            "5",
+            "42"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(50) Hyponatremia 6 0 0 0 6 (50) Anemia 3 1 1 0 5 (42) Elevated transaminases 3 2 0 0 5 (42) Fever 4 1 0 0 5 (42) Elevated alkaline phosphatase 2 0 2 0 4 (33) Lymphopenia 3 1 0 0 4 (33) Injection site reaction",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "4",
+            "1",
+            "0",
+            "5",
+            "42"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0 6 (50) Anemia 3 1 1 0 5 (42) Elevated transaminases 3 2 0 0 5 (42) Fever 4 1 0 0 5 (42) Elevated alkaline phosphatase 2 0 2 0 4 (33) Lymphopenia 3 1 0 0 4 (33) Injection site reaction 3 1 0 0 4 (33) Hypocalcemia 2 1 0 0 3 (25)",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "2",
+            "0",
+            "4",
+            "33"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "transaminases 3 2 0 0 5 (42) Fever 4 1 0 0 5 (42) Elevated alkaline phosphatase 2 0 2 0 4 (33) Lymphopenia 3 1 0 0 4 (33) Injection site reaction 3 1 0 0 4 (33) Hypocalcemia 2 1 0 0 3 (25) Myalgia 3 0 0 0 3 (25)",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "3",
+            "1",
+            "0",
+            "4",
+            "33"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Fever 4 1 0 0 5 (42) Elevated alkaline phosphatase 2 0 2 0 4 (33) Lymphopenia 3 1 0 0 4 (33) Injection site reaction 3 1 0 0 4 (33) Hypocalcemia 2 1 0 0 3 (25) Myalgia 3 0 0 0 3 (25) Neutropenia 3 0 0 0 3 (25) Chills 2 0 0",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "3",
+            "1",
+            "0",
+            "4",
+            "33"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "phosphatase 2 0 2 0 4 (33) Lymphopenia 3 1 0 0 4 (33) Injection site reaction 3 1 0 0 4 (33) Hypocalcemia 2 1 0 0 3 (25) Myalgia 3 0 0 0 3 (25) Neutropenia 3 0 0 0 3 (25) Chills 2 0 0 0 2 (17) Flu-like symptoms",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "2",
+            "1",
+            "0",
+            "3",
+            "25"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Lymphopenia 3 1 0 0 4 (33) Injection site reaction 3 1 0 0 4 (33) Hypocalcemia 2 1 0 0 3 (25) Myalgia 3 0 0 0 3 (25) Neutropenia 3 0 0 0 3 (25) Chills 2 0 0 0 2 (17) Flu-like symptoms 2 0 0 0 2 (17) Leukopenia",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "3",
+            "0",
+            "25"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Injection site reaction 3 1 0 0 4 (33) Hypocalcemia 2 1 0 0 3 (25) Myalgia 3 0 0 0 3 (25) Neutropenia 3 0 0 0 3 (25) Chills 2 0 0 0 2 (17) Flu-like symptoms 2 0 0 0 2 (17) Leukopenia 2 0 0 0 2 (17) Arthritis",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "3",
+            "0",
+            "25"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "1 0 0 4 (33) Hypocalcemia 2 1 0 0 3 (25) Myalgia 3 0 0 0 3 (25) Neutropenia 3 0 0 0 3 (25) Chills 2 0 0 0 2 (17) Flu-like symptoms 2 0 0 0 2 (17) Leukopenia 2 0 0 0 2 (17) Arthritis 1 0 0 0 1 (8) Decreased",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "2",
+            "0",
+            "17"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Hypocalcemia 2 1 0 0 3 (25) Myalgia 3 0 0 0 3 (25) Neutropenia 3 0 0 0 3 (25) Chills 2 0 0 0 2 (17) Flu-like symptoms 2 0 0 0 2 (17) Leukopenia 2 0 0 0 2 (17) Arthritis 1 0 0 0 1 (8) Decreased BUN 1 0 0 0 1 (8) Hypertension",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "2",
+            "0",
+            "17"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0 3 (25) Neutropenia 3 0 0 0 3 (25) Chills 2 0 0 0 2 (17) Flu-like symptoms 2 0 0 0 2 (17) Leukopenia 2 0 0 0 2 (17) Arthritis 1 0 0 0 1 (8) Decreased BUN 1 0 0 0 1 (8) Hypertension 0 0 1 0 1 (8) Hot flashes",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "2",
+            "0",
+            "17"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0 3 (25) Chills 2 0 0 0 2 (17) Flu-like symptoms 2 0 0 0 2 (17) Leukopenia 2 0 0 0 2 (17) Arthritis 1 0 0 0 1 (8) Decreased BUN 1 0 0 0 1 (8) Hypertension 0 0 1 0 1 (8) Hot flashes 1 0 0 0 1 (8) Hyperbilirubinemia",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "1",
+            "0",
+            "8"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "2 (17) Flu-like symptoms 2 0 0 0 2 (17) Leukopenia 2 0 0 0 2 (17) Arthritis 1 0 0 0 1 (8) Decreased BUN 1 0 0 0 1 (8) Hypertension 0 0 1 0 1 (8) Hot flashes 1 0 0 0 1 (8) Hyperbilirubinemia 1 0 0 0 1 (8) Hypercalcemia",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "1",
+            "0",
+            "8"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0 0 0 2 (17) Leukopenia 2 0 0 0 2 (17) Arthritis 1 0 0 0 1 (8) Decreased BUN 1 0 0 0 1 (8) Hypertension 0 0 1 0 1 (8) Hot flashes 1 0 0 0 1 (8) Hyperbilirubinemia 1 0 0 0 1 (8) Hypercalcemia 1 0 0 0 1 (8) Night",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "0",
+            "1",
+            "8"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0 0 2 (17) Arthritis 1 0 0 0 1 (8) Decreased BUN 1 0 0 0 1 (8) Hypertension 0 0 1 0 1 (8) Hot flashes 1 0 0 0 1 (8) Hyperbilirubinemia 1 0 0 0 1 (8) Hypercalcemia 1 0 0 0 1 (8) Night sweats 1 0 0 0 1 (8) Pain",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "1",
+            "0",
+            "8"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0 0 1 (8) Decreased BUN 1 0 0 0 1 (8) Hypertension 0 0 1 0 1 (8) Hot flashes 1 0 0 0 1 (8) Hyperbilirubinemia 1 0 0 0 1 (8) Hypercalcemia 1 0 0 0 1 (8) Night sweats 1 0 0 0 1 (8) Pain 1 0 0 0 1 (8) Pain in extremity",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "1",
+            "0",
+            "8"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(8) Hypertension 0 0 1 0 1 (8) Hot flashes 1 0 0 0 1 (8) Hyperbilirubinemia 1 0 0 0 1 (8) Hypercalcemia 1 0 0 0 1 (8) Night sweats 1 0 0 0 1 (8) Pain 1 0 0 0 1 (8) Pain in extremity 1 0 0 0 1 (8)",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "1",
+            "0",
+            "8"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(8) Hot flashes 1 0 0 0 1 (8) Hyperbilirubinemia 1 0 0 0 1 (8) Hypercalcemia 1 0 0 0 1 (8) Night sweats 1 0 0 0 1 (8) Pain 1 0 0 0 1 (8) Pain in extremity 1 0 0 0 1 (8)",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "1",
+            "0",
+            "8"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(8) Hyperbilirubinemia 1 0 0 0 1 (8) Hypercalcemia 1 0 0 0 1 (8) Night sweats 1 0 0 0 1 (8) Pain 1 0 0 0 1 (8) Pain in extremity 1 0 0 0 1 (8)",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "1",
+            "0",
+            "8"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Hyperbilirubinemia 1 0 0 0 1 (8) Hypercalcemia 1 0 0 0 1 (8) Night sweats 1 0 0 0 1 (8) Pain 1 0 0 0 1 (8) Pain in extremity 1 0 0 0 1 (8)",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "anchored_numbers": [
+            "1",
+            "0",
+            "8"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "SD 4.6 9.1 Gemcitabine + nab-paclitaxel 12 Metastatic Gemcitabine + nab-paclitaxel + ODSH b PD 3.0 10.1 None 13 Locally advanced FOLFIRINOX Capecitabine with radiation SD 34.3 34.3 Gemcitabine +",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "anchored_numbers": [
+            "3.0",
+            "10.1"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            5,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            4,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            1,
+            0
+          ],
+          [
+            3,
+            2,
+            0,
+            0
+          ],
+          [
+            4,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            0
+          ],
+          [
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "reported_row_totals": [
+          6,
+          6,
+          6,
+          5,
+          5,
+          5,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "reported_percentages": [
+          {
+            "count": 6,
+            "denominator": 12,
+            "reported_pct": 50,
+            "decimals": 0
+          },
+          {
+            "count": 6,
+            "denominator": 12,
+            "reported_pct": 50,
+            "decimals": 0
+          },
+          {
+            "count": 6,
+            "denominator": 12,
+            "reported_pct": 50,
+            "decimals": 0
+          },
+          {
+            "count": 5,
+            "denominator": 12,
+            "reported_pct": 42,
+            "decimals": 0
+          },
+          {
+            "count": 5,
+            "denominator": 12,
+            "reported_pct": 42,
+            "decimals": 0
+          },
+          {
+            "count": 5,
+            "denominator": 12,
+            "reported_pct": 42,
+            "decimals": 0
+          },
+          {
+            "count": 4,
+            "denominator": 12,
+            "reported_pct": 33,
+            "decimals": 0
+          },
+          {
+            "count": 4,
+            "denominator": 12,
+            "reported_pct": 33,
+            "decimals": 0
+          },
+          {
+            "count": 4,
+            "denominator": 12,
+            "reported_pct": 33,
+            "decimals": 0
+          },
+          {
+            "count": 3,
+            "denominator": 12,
+            "reported_pct": 25,
+            "decimals": 0
+          },
+          {
+            "count": 3,
+            "denominator": 12,
+            "reported_pct": 25,
+            "decimals": 0
+          },
+          {
+            "count": 3,
+            "denominator": 12,
+            "reported_pct": 25,
+            "decimals": 0
+          },
+          {
+            "count": 2,
+            "denominator": 12,
+            "reported_pct": 17,
+            "decimals": 0
+          },
+          {
+            "count": 2,
+            "denominator": 12,
+            "reported_pct": 17,
+            "decimals": 0
+          },
+          {
+            "count": 2,
+            "denominator": 12,
+            "reported_pct": 17,
+            "decimals": 0
+          },
+          {
+            "count": 1,
+            "denominator": 12,
+            "reported_pct": 8,
+            "decimals": 0
+          },
+          {
+            "count": 1,
+            "denominator": 12,
+            "reported_pct": 8,
+            "decimals": 0
+          },
+          {
+            "count": 1,
+            "denominator": 12,
+            "reported_pct": 8,
+            "decimals": 0
+          },
+          {
+            "count": 1,
+            "denominator": 12,
+            "reported_pct": 8,
+            "decimals": 0
+          },
+          {
+            "count": 1,
+            "denominator": 12,
+            "reported_pct": 8,
+            "decimals": 0
+          },
+          {
+            "count": 1,
+            "denominator": 12,
+            "reported_pct": 8,
+            "decimals": 0
+          },
+          {
+            "count": 1,
+            "denominator": 12,
+            "reported_pct": 8,
+            "decimals": 0
+          },
+          {
+            "count": 1,
+            "denominator": 12,
+            "reported_pct": 8,
+            "decimals": 0
+          },
+          {
+            "count": 1,
+            "denominator": 12,
+            "reported_pct": 8,
+            "decimals": 0
+          }
+        ],
+        "p_decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "vaccination. Adverse events were assessed for severity and relationship to treatment, and were graded according to NCI-CTCAE version 4.0. Baseline tumor assessment was performed within 28 days prior to day 0, and restaging",
+        "denominator_basis": "Denominator 12 is the printed study population in Table 1 (n = 12) and the Results sentence stating twelve patients underwent apheresis; Table 3 prints no denominator of its own.",
+        "row_count_scope": "All 24 adverse-event rows of Table 3 were entered; no row was omitted."
+      },
+      "counterfactual_summary": "All 24 rows were entered as printed (grade 1 to 4 counts). Computed grade-count sums reproduce the printed Total column in every row (sum of 69 patient-grade entries; per-row totals 6, 6, 6, 5, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2, and 1 for the remaining eight rows). Each printed Total (%) equals the computed count divided by 12 and rounded to a whole percent: 6/12 = 50.0, 5/12 = 41.7 (printed 42), 4/12 = 33.3 (printed 33), 3/12 = 25.0, 2/12 = 16.7 (printed 17), 1/12 = 8.3 (printed 8). The rounding tolerance is half a percentage point, and every printed value sits inside it. No row misses.",
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 2,
+          "cell": "Table 3 Fatigue, grade 1 count",
+          "literal": "5"
+        },
+        "table.0.1": {
+          "locator": 2,
+          "cell": "Table 3 Fatigue, grade 2 count",
+          "literal": "1"
+        },
+        "table.0.2": {
+          "locator": 2,
+          "cell": "Table 3 Fatigue, grade 3 count",
+          "literal": "0"
+        },
+        "table.0.3": {
+          "locator": 2,
+          "cell": "Table 3 Fatigue, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.0": {
+          "locator": 2,
+          "cell": "Table 3 Fatigue, Total count",
+          "literal": "6"
+        },
+        "reported_percentages.0.count": {
+          "locator": 2,
+          "cell": "Table 3 Fatigue, Total count (percentage numerator)",
+          "literal": "6"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 2,
+          "cell": "Table 3 Fatigue, printed Total (%)",
+          "literal": "50"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.1.0": {
+          "locator": 3,
+          "cell": "Table 3 Hypoalbuminemia, grade 1 count",
+          "literal": "2"
+        },
+        "table.1.1": {
+          "locator": 3,
+          "cell": "Table 3 Hypoalbuminemia, grade 2 count",
+          "literal": "4"
+        },
+        "table.1.2": {
+          "locator": 3,
+          "cell": "Table 3 Hypoalbuminemia, grade 3 count",
+          "literal": "0"
+        },
+        "table.1.3": {
+          "locator": 3,
+          "cell": "Table 3 Hypoalbuminemia, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.1": {
+          "locator": 3,
+          "cell": "Table 3 Hypoalbuminemia, Total count",
+          "literal": "6"
+        },
+        "reported_percentages.1.count": {
+          "locator": 3,
+          "cell": "Table 3 Hypoalbuminemia, Total count (percentage numerator)",
+          "literal": "6"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 3,
+          "cell": "Table 3 Hypoalbuminemia, printed Total (%)",
+          "literal": "50"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.2.0": {
+          "locator": 4,
+          "cell": "Table 3 Hyponatremia, grade 1 count",
+          "literal": "6"
+        },
+        "table.2.1": {
+          "locator": 4,
+          "cell": "Table 3 Hyponatremia, grade 2 count",
+          "literal": "0"
+        },
+        "table.2.2": {
+          "locator": 4,
+          "cell": "Table 3 Hyponatremia, grade 3 count",
+          "literal": "0"
+        },
+        "table.2.3": {
+          "locator": 4,
+          "cell": "Table 3 Hyponatremia, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.2": {
+          "locator": 4,
+          "cell": "Table 3 Hyponatremia, Total count",
+          "literal": "6"
+        },
+        "reported_percentages.2.count": {
+          "locator": 4,
+          "cell": "Table 3 Hyponatremia, Total count (percentage numerator)",
+          "literal": "6"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 4,
+          "cell": "Table 3 Hyponatremia, printed Total (%)",
+          "literal": "50"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.3.0": {
+          "locator": 5,
+          "cell": "Table 3 Anemia, grade 1 count",
+          "literal": "3"
+        },
+        "table.3.1": {
+          "locator": 5,
+          "cell": "Table 3 Anemia, grade 2 count",
+          "literal": "1"
+        },
+        "table.3.2": {
+          "locator": 5,
+          "cell": "Table 3 Anemia, grade 3 count",
+          "literal": "1"
+        },
+        "table.3.3": {
+          "locator": 5,
+          "cell": "Table 3 Anemia, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.3": {
+          "locator": 5,
+          "cell": "Table 3 Anemia, Total count",
+          "literal": "5"
+        },
+        "reported_percentages.3.count": {
+          "locator": 5,
+          "cell": "Table 3 Anemia, Total count (percentage numerator)",
+          "literal": "5"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 5,
+          "cell": "Table 3 Anemia, printed Total (%)",
+          "literal": "42"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.4.0": {
+          "locator": 6,
+          "cell": "Table 3 Elevated transaminases, grade 1 count",
+          "literal": "3"
+        },
+        "table.4.1": {
+          "locator": 6,
+          "cell": "Table 3 Elevated transaminases, grade 2 count",
+          "literal": "2"
+        },
+        "table.4.2": {
+          "locator": 6,
+          "cell": "Table 3 Elevated transaminases, grade 3 count",
+          "literal": "0"
+        },
+        "table.4.3": {
+          "locator": 6,
+          "cell": "Table 3 Elevated transaminases, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.4": {
+          "locator": 6,
+          "cell": "Table 3 Elevated transaminases, Total count",
+          "literal": "5"
+        },
+        "reported_percentages.4.count": {
+          "locator": 6,
+          "cell": "Table 3 Elevated transaminases, Total count (percentage numerator)",
+          "literal": "5"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 6,
+          "cell": "Table 3 Elevated transaminases, printed Total (%)",
+          "literal": "42"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.5.0": {
+          "locator": 7,
+          "cell": "Table 3 Fever, grade 1 count",
+          "literal": "4"
+        },
+        "table.5.1": {
+          "locator": 7,
+          "cell": "Table 3 Fever, grade 2 count",
+          "literal": "1"
+        },
+        "table.5.2": {
+          "locator": 7,
+          "cell": "Table 3 Fever, grade 3 count",
+          "literal": "0"
+        },
+        "table.5.3": {
+          "locator": 7,
+          "cell": "Table 3 Fever, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.5": {
+          "locator": 7,
+          "cell": "Table 3 Fever, Total count",
+          "literal": "5"
+        },
+        "reported_percentages.5.count": {
+          "locator": 7,
+          "cell": "Table 3 Fever, Total count (percentage numerator)",
+          "literal": "5"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 7,
+          "cell": "Table 3 Fever, printed Total (%)",
+          "literal": "42"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.6.0": {
+          "locator": 8,
+          "cell": "Table 3 Elevated alkaline phosphatase, grade 1 count",
+          "literal": "2"
+        },
+        "table.6.1": {
+          "locator": 8,
+          "cell": "Table 3 Elevated alkaline phosphatase, grade 2 count",
+          "literal": "0"
+        },
+        "table.6.2": {
+          "locator": 8,
+          "cell": "Table 3 Elevated alkaline phosphatase, grade 3 count",
+          "literal": "2"
+        },
+        "table.6.3": {
+          "locator": 8,
+          "cell": "Table 3 Elevated alkaline phosphatase, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.6": {
+          "locator": 8,
+          "cell": "Table 3 Elevated alkaline phosphatase, Total count",
+          "literal": "4"
+        },
+        "reported_percentages.6.count": {
+          "locator": 8,
+          "cell": "Table 3 Elevated alkaline phosphatase, Total count (percentage numerator)",
+          "literal": "4"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 8,
+          "cell": "Table 3 Elevated alkaline phosphatase, printed Total (%)",
+          "literal": "33"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.7.0": {
+          "locator": 9,
+          "cell": "Table 3 Lymphopenia, grade 1 count",
+          "literal": "3"
+        },
+        "table.7.1": {
+          "locator": 9,
+          "cell": "Table 3 Lymphopenia, grade 2 count",
+          "literal": "1"
+        },
+        "table.7.2": {
+          "locator": 9,
+          "cell": "Table 3 Lymphopenia, grade 3 count",
+          "literal": "0"
+        },
+        "table.7.3": {
+          "locator": 9,
+          "cell": "Table 3 Lymphopenia, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.7": {
+          "locator": 9,
+          "cell": "Table 3 Lymphopenia, Total count",
+          "literal": "4"
+        },
+        "reported_percentages.7.count": {
+          "locator": 9,
+          "cell": "Table 3 Lymphopenia, Total count (percentage numerator)",
+          "literal": "4"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 9,
+          "cell": "Table 3 Lymphopenia, printed Total (%)",
+          "literal": "33"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.8.0": {
+          "locator": 10,
+          "cell": "Table 3 Injection site reaction, grade 1 count",
+          "literal": "3"
+        },
+        "table.8.1": {
+          "locator": 10,
+          "cell": "Table 3 Injection site reaction, grade 2 count",
+          "literal": "1"
+        },
+        "table.8.2": {
+          "locator": 10,
+          "cell": "Table 3 Injection site reaction, grade 3 count",
+          "literal": "0"
+        },
+        "table.8.3": {
+          "locator": 10,
+          "cell": "Table 3 Injection site reaction, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.8": {
+          "locator": 10,
+          "cell": "Table 3 Injection site reaction, Total count",
+          "literal": "4"
+        },
+        "reported_percentages.8.count": {
+          "locator": 10,
+          "cell": "Table 3 Injection site reaction, Total count (percentage numerator)",
+          "literal": "4"
+        },
+        "reported_percentages.8.reported_pct": {
+          "locator": 10,
+          "cell": "Table 3 Injection site reaction, printed Total (%)",
+          "literal": "33"
+        },
+        "reported_percentages.8.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.9.0": {
+          "locator": 11,
+          "cell": "Table 3 Hypocalcemia, grade 1 count",
+          "literal": "2"
+        },
+        "table.9.1": {
+          "locator": 11,
+          "cell": "Table 3 Hypocalcemia, grade 2 count",
+          "literal": "1"
+        },
+        "table.9.2": {
+          "locator": 11,
+          "cell": "Table 3 Hypocalcemia, grade 3 count",
+          "literal": "0"
+        },
+        "table.9.3": {
+          "locator": 11,
+          "cell": "Table 3 Hypocalcemia, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.9": {
+          "locator": 11,
+          "cell": "Table 3 Hypocalcemia, Total count",
+          "literal": "3"
+        },
+        "reported_percentages.9.count": {
+          "locator": 11,
+          "cell": "Table 3 Hypocalcemia, Total count (percentage numerator)",
+          "literal": "3"
+        },
+        "reported_percentages.9.reported_pct": {
+          "locator": 11,
+          "cell": "Table 3 Hypocalcemia, printed Total (%)",
+          "literal": "25"
+        },
+        "reported_percentages.9.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.10.0": {
+          "locator": 12,
+          "cell": "Table 3 Myalgia, grade 1 count",
+          "literal": "3"
+        },
+        "table.10.1": {
+          "locator": 12,
+          "cell": "Table 3 Myalgia, grade 2 count",
+          "literal": "0"
+        },
+        "table.10.2": {
+          "locator": 12,
+          "cell": "Table 3 Myalgia, grade 3 count",
+          "literal": "0"
+        },
+        "table.10.3": {
+          "locator": 12,
+          "cell": "Table 3 Myalgia, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.10": {
+          "locator": 12,
+          "cell": "Table 3 Myalgia, Total count",
+          "literal": "3"
+        },
+        "reported_percentages.10.count": {
+          "locator": 12,
+          "cell": "Table 3 Myalgia, Total count (percentage numerator)",
+          "literal": "3"
+        },
+        "reported_percentages.10.reported_pct": {
+          "locator": 12,
+          "cell": "Table 3 Myalgia, printed Total (%)",
+          "literal": "25"
+        },
+        "reported_percentages.10.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.11.0": {
+          "locator": 13,
+          "cell": "Table 3 Neutropenia, grade 1 count",
+          "literal": "3"
+        },
+        "table.11.1": {
+          "locator": 13,
+          "cell": "Table 3 Neutropenia, grade 2 count",
+          "literal": "0"
+        },
+        "table.11.2": {
+          "locator": 13,
+          "cell": "Table 3 Neutropenia, grade 3 count",
+          "literal": "0"
+        },
+        "table.11.3": {
+          "locator": 13,
+          "cell": "Table 3 Neutropenia, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.11": {
+          "locator": 13,
+          "cell": "Table 3 Neutropenia, Total count",
+          "literal": "3"
+        },
+        "reported_percentages.11.count": {
+          "locator": 13,
+          "cell": "Table 3 Neutropenia, Total count (percentage numerator)",
+          "literal": "3"
+        },
+        "reported_percentages.11.reported_pct": {
+          "locator": 13,
+          "cell": "Table 3 Neutropenia, printed Total (%)",
+          "literal": "25"
+        },
+        "reported_percentages.11.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.12.0": {
+          "locator": 14,
+          "cell": "Table 3 Chills, grade 1 count",
+          "literal": "2"
+        },
+        "table.12.1": {
+          "locator": 14,
+          "cell": "Table 3 Chills, grade 2 count",
+          "literal": "0"
+        },
+        "table.12.2": {
+          "locator": 14,
+          "cell": "Table 3 Chills, grade 3 count",
+          "literal": "0"
+        },
+        "table.12.3": {
+          "locator": 14,
+          "cell": "Table 3 Chills, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.12": {
+          "locator": 14,
+          "cell": "Table 3 Chills, Total count",
+          "literal": "2"
+        },
+        "reported_percentages.12.count": {
+          "locator": 14,
+          "cell": "Table 3 Chills, Total count (percentage numerator)",
+          "literal": "2"
+        },
+        "reported_percentages.12.reported_pct": {
+          "locator": 14,
+          "cell": "Table 3 Chills, printed Total (%)",
+          "literal": "17"
+        },
+        "reported_percentages.12.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.13.0": {
+          "locator": 15,
+          "cell": "Table 3 Flu-like symptoms, grade 1 count",
+          "literal": "2"
+        },
+        "table.13.1": {
+          "locator": 15,
+          "cell": "Table 3 Flu-like symptoms, grade 2 count",
+          "literal": "0"
+        },
+        "table.13.2": {
+          "locator": 15,
+          "cell": "Table 3 Flu-like symptoms, grade 3 count",
+          "literal": "0"
+        },
+        "table.13.3": {
+          "locator": 15,
+          "cell": "Table 3 Flu-like symptoms, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.13": {
+          "locator": 15,
+          "cell": "Table 3 Flu-like symptoms, Total count",
+          "literal": "2"
+        },
+        "reported_percentages.13.count": {
+          "locator": 15,
+          "cell": "Table 3 Flu-like symptoms, Total count (percentage numerator)",
+          "literal": "2"
+        },
+        "reported_percentages.13.reported_pct": {
+          "locator": 15,
+          "cell": "Table 3 Flu-like symptoms, printed Total (%)",
+          "literal": "17"
+        },
+        "reported_percentages.13.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.14.0": {
+          "locator": 16,
+          "cell": "Table 3 Leukopenia, grade 1 count",
+          "literal": "2"
+        },
+        "table.14.1": {
+          "locator": 16,
+          "cell": "Table 3 Leukopenia, grade 2 count",
+          "literal": "0"
+        },
+        "table.14.2": {
+          "locator": 16,
+          "cell": "Table 3 Leukopenia, grade 3 count",
+          "literal": "0"
+        },
+        "table.14.3": {
+          "locator": 16,
+          "cell": "Table 3 Leukopenia, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.14": {
+          "locator": 16,
+          "cell": "Table 3 Leukopenia, Total count",
+          "literal": "2"
+        },
+        "reported_percentages.14.count": {
+          "locator": 16,
+          "cell": "Table 3 Leukopenia, Total count (percentage numerator)",
+          "literal": "2"
+        },
+        "reported_percentages.14.reported_pct": {
+          "locator": 16,
+          "cell": "Table 3 Leukopenia, printed Total (%)",
+          "literal": "17"
+        },
+        "reported_percentages.14.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.15.0": {
+          "locator": 17,
+          "cell": "Table 3 Arthritis, grade 1 count",
+          "literal": "1"
+        },
+        "table.15.1": {
+          "locator": 17,
+          "cell": "Table 3 Arthritis, grade 2 count",
+          "literal": "0"
+        },
+        "table.15.2": {
+          "locator": 17,
+          "cell": "Table 3 Arthritis, grade 3 count",
+          "literal": "0"
+        },
+        "table.15.3": {
+          "locator": 17,
+          "cell": "Table 3 Arthritis, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.15": {
+          "locator": 17,
+          "cell": "Table 3 Arthritis, Total count",
+          "literal": "1"
+        },
+        "reported_percentages.15.count": {
+          "locator": 17,
+          "cell": "Table 3 Arthritis, Total count (percentage numerator)",
+          "literal": "1"
+        },
+        "reported_percentages.15.reported_pct": {
+          "locator": 17,
+          "cell": "Table 3 Arthritis, printed Total (%)",
+          "literal": "8"
+        },
+        "reported_percentages.15.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.16.0": {
+          "locator": 18,
+          "cell": "Table 3 Decreased BUN, grade 1 count",
+          "literal": "1"
+        },
+        "table.16.1": {
+          "locator": 18,
+          "cell": "Table 3 Decreased BUN, grade 2 count",
+          "literal": "0"
+        },
+        "table.16.2": {
+          "locator": 18,
+          "cell": "Table 3 Decreased BUN, grade 3 count",
+          "literal": "0"
+        },
+        "table.16.3": {
+          "locator": 18,
+          "cell": "Table 3 Decreased BUN, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.16": {
+          "locator": 18,
+          "cell": "Table 3 Decreased BUN, Total count",
+          "literal": "1"
+        },
+        "reported_percentages.16.count": {
+          "locator": 18,
+          "cell": "Table 3 Decreased BUN, Total count (percentage numerator)",
+          "literal": "1"
+        },
+        "reported_percentages.16.reported_pct": {
+          "locator": 18,
+          "cell": "Table 3 Decreased BUN, printed Total (%)",
+          "literal": "8"
+        },
+        "reported_percentages.16.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.17.0": {
+          "locator": 19,
+          "cell": "Table 3 Hypertension, grade 1 count",
+          "literal": "0"
+        },
+        "table.17.1": {
+          "locator": 19,
+          "cell": "Table 3 Hypertension, grade 2 count",
+          "literal": "0"
+        },
+        "table.17.2": {
+          "locator": 19,
+          "cell": "Table 3 Hypertension, grade 3 count",
+          "literal": "1"
+        },
+        "table.17.3": {
+          "locator": 19,
+          "cell": "Table 3 Hypertension, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.17": {
+          "locator": 19,
+          "cell": "Table 3 Hypertension, Total count",
+          "literal": "1"
+        },
+        "reported_percentages.17.count": {
+          "locator": 19,
+          "cell": "Table 3 Hypertension, Total count (percentage numerator)",
+          "literal": "1"
+        },
+        "reported_percentages.17.reported_pct": {
+          "locator": 19,
+          "cell": "Table 3 Hypertension, printed Total (%)",
+          "literal": "8"
+        },
+        "reported_percentages.17.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.18.0": {
+          "locator": 20,
+          "cell": "Table 3 Hot flashes, grade 1 count",
+          "literal": "1"
+        },
+        "table.18.1": {
+          "locator": 20,
+          "cell": "Table 3 Hot flashes, grade 2 count",
+          "literal": "0"
+        },
+        "table.18.2": {
+          "locator": 20,
+          "cell": "Table 3 Hot flashes, grade 3 count",
+          "literal": "0"
+        },
+        "table.18.3": {
+          "locator": 20,
+          "cell": "Table 3 Hot flashes, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.18": {
+          "locator": 20,
+          "cell": "Table 3 Hot flashes, Total count",
+          "literal": "1"
+        },
+        "reported_percentages.18.count": {
+          "locator": 20,
+          "cell": "Table 3 Hot flashes, Total count (percentage numerator)",
+          "literal": "1"
+        },
+        "reported_percentages.18.reported_pct": {
+          "locator": 20,
+          "cell": "Table 3 Hot flashes, printed Total (%)",
+          "literal": "8"
+        },
+        "reported_percentages.18.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.19.0": {
+          "locator": 21,
+          "cell": "Table 3 Hyperbilirubinemia, grade 1 count",
+          "literal": "1"
+        },
+        "table.19.1": {
+          "locator": 21,
+          "cell": "Table 3 Hyperbilirubinemia, grade 2 count",
+          "literal": "0"
+        },
+        "table.19.2": {
+          "locator": 21,
+          "cell": "Table 3 Hyperbilirubinemia, grade 3 count",
+          "literal": "0"
+        },
+        "table.19.3": {
+          "locator": 21,
+          "cell": "Table 3 Hyperbilirubinemia, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.19": {
+          "locator": 21,
+          "cell": "Table 3 Hyperbilirubinemia, Total count",
+          "literal": "1"
+        },
+        "reported_percentages.19.count": {
+          "locator": 21,
+          "cell": "Table 3 Hyperbilirubinemia, Total count (percentage numerator)",
+          "literal": "1"
+        },
+        "reported_percentages.19.reported_pct": {
+          "locator": 21,
+          "cell": "Table 3 Hyperbilirubinemia, printed Total (%)",
+          "literal": "8"
+        },
+        "reported_percentages.19.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.20.0": {
+          "locator": 22,
+          "cell": "Table 3 Hypercalcemia, grade 1 count",
+          "literal": "1"
+        },
+        "table.20.1": {
+          "locator": 22,
+          "cell": "Table 3 Hypercalcemia, grade 2 count",
+          "literal": "0"
+        },
+        "table.20.2": {
+          "locator": 22,
+          "cell": "Table 3 Hypercalcemia, grade 3 count",
+          "literal": "0"
+        },
+        "table.20.3": {
+          "locator": 22,
+          "cell": "Table 3 Hypercalcemia, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.20": {
+          "locator": 22,
+          "cell": "Table 3 Hypercalcemia, Total count",
+          "literal": "1"
+        },
+        "reported_percentages.20.count": {
+          "locator": 22,
+          "cell": "Table 3 Hypercalcemia, Total count (percentage numerator)",
+          "literal": "1"
+        },
+        "reported_percentages.20.reported_pct": {
+          "locator": 22,
+          "cell": "Table 3 Hypercalcemia, printed Total (%)",
+          "literal": "8"
+        },
+        "reported_percentages.20.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.21.0": {
+          "locator": 23,
+          "cell": "Table 3 Night sweats, grade 1 count",
+          "literal": "1"
+        },
+        "table.21.1": {
+          "locator": 23,
+          "cell": "Table 3 Night sweats, grade 2 count",
+          "literal": "0"
+        },
+        "table.21.2": {
+          "locator": 23,
+          "cell": "Table 3 Night sweats, grade 3 count",
+          "literal": "0"
+        },
+        "table.21.3": {
+          "locator": 23,
+          "cell": "Table 3 Night sweats, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.21": {
+          "locator": 23,
+          "cell": "Table 3 Night sweats, Total count",
+          "literal": "1"
+        },
+        "reported_percentages.21.count": {
+          "locator": 23,
+          "cell": "Table 3 Night sweats, Total count (percentage numerator)",
+          "literal": "1"
+        },
+        "reported_percentages.21.reported_pct": {
+          "locator": 23,
+          "cell": "Table 3 Night sweats, printed Total (%)",
+          "literal": "8"
+        },
+        "reported_percentages.21.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.22.0": {
+          "locator": 24,
+          "cell": "Table 3 Pain, grade 1 count",
+          "literal": "1"
+        },
+        "table.22.1": {
+          "locator": 24,
+          "cell": "Table 3 Pain, grade 2 count",
+          "literal": "0"
+        },
+        "table.22.2": {
+          "locator": 24,
+          "cell": "Table 3 Pain, grade 3 count",
+          "literal": "0"
+        },
+        "table.22.3": {
+          "locator": 24,
+          "cell": "Table 3 Pain, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.22": {
+          "locator": 24,
+          "cell": "Table 3 Pain, Total count",
+          "literal": "1"
+        },
+        "reported_percentages.22.count": {
+          "locator": 24,
+          "cell": "Table 3 Pain, Total count (percentage numerator)",
+          "literal": "1"
+        },
+        "reported_percentages.22.reported_pct": {
+          "locator": 24,
+          "cell": "Table 3 Pain, printed Total (%)",
+          "literal": "8"
+        },
+        "reported_percentages.22.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        },
+        "table.23.0": {
+          "locator": 25,
+          "cell": "Table 3 Pain in extremity, grade 1 count",
+          "literal": "1"
+        },
+        "table.23.1": {
+          "locator": 25,
+          "cell": "Table 3 Pain in extremity, grade 2 count",
+          "literal": "0"
+        },
+        "table.23.2": {
+          "locator": 25,
+          "cell": "Table 3 Pain in extremity, grade 3 count",
+          "literal": "0"
+        },
+        "table.23.3": {
+          "locator": 25,
+          "cell": "Table 3 Pain in extremity, grade 4 count",
+          "literal": "0"
+        },
+        "reported_row_totals.23": {
+          "locator": 25,
+          "cell": "Table 3 Pain in extremity, Total count",
+          "literal": "1"
+        },
+        "reported_percentages.23.count": {
+          "locator": 25,
+          "cell": "Table 3 Pain in extremity, Total count (percentage numerator)",
+          "literal": "1"
+        },
+        "reported_percentages.23.reported_pct": {
+          "locator": 25,
+          "cell": "Table 3 Pain in extremity, printed Total (%)",
+          "literal": "8"
+        },
+        "reported_percentages.23.denominator": {
+          "locator": 1,
+          "cell": "Table 1 study population n = 12 (denominator)",
+          "literal": "12"
+        }
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "affected_elements": [
+        "Abstract Results",
+        "Table 2 row 13",
+        "Figure 3 legend (patient #13)"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc5384142",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "disease while four patients had disease progression. The median overall survival was 7.7 months. One patient survived for 28 months post leukapheresis. MHC class I -tetramer analysis before and after vaccination revealed effective generation",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "28"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "nab-paclitaxel + ODSH b PD 3.0 10.1 None 13 Locally advanced FOLFIRINOX Capecitabine with radiation SD 34.3 34.3 Gemcitabine + nab-paclitaxel a ABC294640 = sphingosine kinase inhibitor b ODSH = 2-O,",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "anchored_numbers": [
+            "34.3"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "disease; black = progression) connected over time. The green circle represents the data from long survivor patient #13. The red circles represent the overall mean value at each time point Fig. 4 Quantitative and",
+          "xpath": ".//sec[@id='Sec10']",
+          "anchored_numbers": [
+            "13"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "after the last vaccination (days 0, 14, 28, 42, and 56). Overall survival is defined as the time from leukapheresis until death. Patients were categorized by their response (complete/partial response, stable disease, or",
+          "xpath": ".//sec[@id='Sec2']"
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "overall survival, patient #13 (long survivor)",
+            "arm": "single arm",
+            "time": "from leukapheresis",
+            "population": "12 patients who underwent apheresis",
+            "adjustment": "unadjusted",
+            "scale": "time",
+            "unit": "months",
+            "location": "Abstract, Results sentence",
+            "value": 28,
+            "decimals": 0
+          },
+          "right": {
+            "endpoint": "overall survival, patient #13 (long survivor)",
+            "arm": "single arm",
+            "time": "from leukapheresis",
+            "population": "12 patients who underwent apheresis",
+            "adjustment": "unadjusted",
+            "scale": "time",
+            "unit": "months",
+            "location": "Table 2, patient 13 row, OS column",
+            "value": 34.3,
+            "decimals": 1
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Abstract: survival of one patient, months",
+          "literal": "28"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 2 patient 13, OS (months)",
+          "literal": "34.3"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both values refer to the same patient: the Figure 3 legend identifies the long survivor as patient #13, and Table 2 row 13 is the only row with OS above 13.1 months. Both values use the same origin (time from leukapheresis, the Methods definition of overall survival), the same population (the 12 patients who underwent apheresis), and the same unit (months). Locations are distinct (Abstract versus Table 2).",
+        "alternative_explanation_checked": "Time origin at day 0 (first vaccination) instead of leukapheresis: leukapheresis was day -35 and the difference is 35 days, or 1.15 months (35 / 30.44). Shifting Table 2's 34.3 months to the day-0 origin gives 33.15 months, which still differs from 28 by 5.15 months, far outside the 0.55-month tolerance. Rounding of 28 (±0.5) and 34.3 (±0.05) cannot close a 6.3-month gap. The text does not state a different end date, censoring rule, or patient, and no printed statement reconciles the two values."
+      },
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "counterfactual_summary": "The Abstract prints one patient surviving 28 months after leukapheresis. Table 2 prints 34.3 months OS for patient 13, the patient the Figure 3 legend calls the long survivor. Printed 28 is within ±0.5 of 28.0 and printed 34.3 is within ±0.05, so the two intervals are separated by at least 5.75 months. For the Table 2 value to reproduce the text, the text would need to read about 34.3 months. For the text value to reproduce Table 2, Table 2 would need to read about 28.0 months. The kernel tolerance is 0.55 months and the computed gap is 6.3 months. The headline safety and feasibility conclusions do not depend on this one survival figure."
+    },
+    {
+      "id": "chk-3",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affected_elements": [
+        "Results, Anti-tumor activity and survival",
+        "Table 2 PFS column"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc5384142",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "the other half experienced progressive disease. Of the 12 patients who underwent apheresis, the median progression free survival (PFS) was 3.0 months and the median overall survival (OS) was 7.7 months (Fig. 2 ). Of note,",
+        "xpath": ".//sec[@id='Sec10']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "calculation was performed to justify the planned sample size ( n = 12). Overall survival is described using Kaplan-Meier curves. Immune monitoring measures were compared using paired t-tests and Wilcoxon signed rank test",
+          "xpath": ".//sec[@id='Sec2']"
+        },
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "SD 4.6 9.1 Gemcitabine + nab-paclitaxel 12 Metastatic Gemcitabine + nab-paclitaxel + ODSH b PD 3.0 10.1 None 13 Locally advanced FOLFIRINOX Capecitabine with radiation SD 34.3 34.3 Gemcitabine +",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "anchored_numbers": [
+            "3.0",
+            "10.1"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "median progression-free survival",
+            "arm": "single arm",
+            "time": "from leukapheresis",
+            "population": "12 patients who underwent apheresis",
+            "adjustment": "unadjusted",
+            "scale": "time",
+            "unit": "months",
+            "location": "Results, Anti-tumor activity and survival paragraph",
+            "value": 3.0,
+            "decimals": 1
+          },
+          "right": {
+            "endpoint": "median progression-free survival",
+            "arm": "single arm",
+            "time": "from leukapheresis",
+            "population": "12 patients who underwent apheresis",
+            "adjustment": "unadjusted",
+            "scale": "time",
+            "unit": "months",
+            "location": "Table 2 PFS column, recomputed by the auditor",
+            "value": 3.0,
+            "decimals": 1
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "median PFS, months",
+          "literal": "3.0"
+        },
+        "inputs.right.value": {
+          "locator": 2,
+          "cell": "DERIVED, not printed: median of the 12 Table 2 PFS values; literal is the auditor's computed result, anchored to the Table 2 PFS cells",
+          "literal": "3.0"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "calculation was performed to justify the planned sample size ( n = 12). Overall survival is described using Kaplan-Meier curves. Immune monitoring measures were compared using paired t-tests and Wilcoxon signed rank test",
+        "convention_robustness": "PFS values in Table 2 sorted: 1.8, 1.9, 2.1, 2.3, 3.0, 3.0, 3.0, 3.0, 4.6, 4.6, 8.3, 34.3. The sample median (average of 6th and 7th values) is 3.0. The Kaplan-Meier estimate is 3.0 as well: S(2.3) = 0.667 and S(3.0) = 0.333 with 4 PFS events at 3.0, so the first time with S at or below 0.5 is 3.0 under either convention. Censoring of patient 11 (PFS 4.6, censored at start of non-protocol treatment per the Results text) occurs after 3.0 and does not change S(3.0)."
+      },
+      "counterfactual_summary": "Recomputed median PFS from the 12 printed Table 2 PFS values is 3.0 months under both the sample-median and the Kaplan-Meier conventions. Rounding bounds: each printed value carries ±0.05, so the middle two order statistics (both 3.0) are bounded to 2.95 to 3.05, giving a median between 2.95 and 3.05; the printed 3.0 lies inside. Values are derived from printed Table 2 entries, not read from Figure 2."
+    },
+    {
+      "id": "chk-4",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "affected_elements": [
+        "Methods, DC lot-release criteria",
+        "Table 4 row CD14"
+      ],
+      "source_locator": {
+        "source_id": "pmc_pmc5384142",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "flow-cytometry based determination of surface marker expression of CD11c, HLA-DR and CD86 (>50%), and expression for monocyte marker CD14 (<50%). All DC preparations passed lot-release criteria and were administered to patients.",
+        "xpath": ".//sec[@id='Sec2']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5384142",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "percent expression of DC phenotypic markers ( N = 13) DC quality parameter Mean Median Range CD14 (<25%) 4.33 0.2 (0, 29.5) CD86 (>50%) 83.9 87.5 (60.7, 99.6) CD11c (>50%) 97.1 99.0 (81.5, 99.6)",
+          "xpath": ".//table-wrap[@id='Tab4']",
+          "anchored_numbers": [
+            "25"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "CD14 lot-release expression cutoff",
+            "arm": "dendritic cell product",
+            "time": "lot release before administration",
+            "population": "all DC preparations",
+            "adjustment": "none",
+            "scale": "percent",
+            "unit": "percent",
+            "location": "Methods, DC lot-release criteria",
+            "value": 50,
+            "decimals": 0
+          },
+          "right": {
+            "endpoint": "CD14 lot-release expression cutoff",
+            "arm": "dendritic cell product",
+            "time": "lot release before administration",
+            "population": "all DC preparations",
+            "adjustment": "none",
+            "scale": "percent",
+            "unit": "percent",
+            "location": "Table 4 row label CD14",
+            "value": 25,
+            "decimals": 0
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Methods CD14 cutoff, percent",
+          "literal": "50"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 4 CD14 cutoff, percent",
+          "literal": "25"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both printed cutoffs name the same marker (CD14) and the same role, the DC preparation check that determines release. Both are expressed as a percent of positive cells. Locations are distinct (Methods and Table 4).",
+        "alternative_explanation_checked": "A different cutoff could apply to a different use, such as an analysis threshold rather than lot release. The Table 4 header does not state a different use, and the Methods sentence ties the CD14 threshold to lot release. The paper does not say the cutoff changed over time. No printed count depends on the 25 percent cutoff, so no reported result changes. A preparation with CD14 at 29.5 percent (Table 4 range maximum) would exceed 25 and fail the 25 cutoff, but would pass the 50 cutoff, while the Methods state that all preparations passed lot release. The paper does not reconcile these statements."
+      },
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "counterfactual_summary": "The Methods print a CD14 lot-release cutoff of under 50 percent. Table 4 labels the CD14 row under 25 percent. The printed integers differ by 25 points, far outside the one-point tolerance for two whole-number values. Under the 25 cutoff, the Table 4 range maximum of 29.5 percent (mean 4.33, median 0.2) would fall outside the criterion, which the text does not address. Under the 50 cutoff, no preparation in the printed range falls outside. The mismatch is a labeling discrepancy; no reported summary statistic is recomputed from the cutoff."
+    }
+  ]
+}
