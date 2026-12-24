@@ -1,0 +1,827 @@
+#!/usr/bin/env Rscript
+
+# =============================================================================
+# generate_all_figures.R
+#   - Preprocess to make Rdata used for generation of figures
+# =============================================================================
+
+library(tidyverse)
+library(ggpubr)       # stat_cor()
+library(interactions) # johnson_neyman()
+library(ggpmisc)      # label_wrap_gen()
+library(glue)
+library(patchwork)
+library(ggplot2)
+library(future)
+library(future.apply)
+library(parallelly)
+library(knitr)
+library(GSEABase)  # for getGmt()
+library(data.table)
+
+# --------------------------
+# 2. Load Config & Set Parallel Processing
+# --------------------------
+config <- config::get(file = "config.yml")
+source(config$xena_script)  # Load custom functions
+
+workers <- as.integer(config$workers)
+options(
+  parallelly.availableCores.system = workers,
+  parallelly.hard.CPU.limit = workers
+)
+plan(multisession, workers = workers)
+
+# --------------------------
+# 3. Set Directories & Knit Root
+# --------------------------
+tcga_data_dir <- config$tcga_data_dir
+# Set the knit root to the TCGA data directory
+knitr::opts_knit$set(root.dir = tcga_data_dir)
+
+# --------------------------
+# 4. Load GSDM Expression Data
+# --------------------------
+load(config$gsdm_file)  # loads object: GSDMs.PANCAN.df
+
+# --------------------------
+# 5. Modified Function: Read Gene Expression Data
+# --------------------------
+# The function now accepts a 'base_dir' so that if the filename is not found 
+# in its current form, it will look relative to tcga_data_dir.
+read_file_id_on_col1 <- function(id_on_col1, filenames, base_dir) {
+  dfLst <- lapply(filenames, function(filename) {
+    full_filename <- filename
+    if (!file.exists(full_filename)) {
+      # If the file is not found, try prepending the base directory.
+      full_filename <- file.path(base_dir, filename)
+    }
+    if (!file.exists(full_filename)) {
+      warning("File not found: ", full_filename)
+      return(NULL)
+    }
+    message("Processing file: ", full_filename)
+    col1 <- data.table::fread(full_filename, select = 1)[[1]]
+    if (!id_on_col1 %in% col1) {
+      warning("Gene ", id_on_col1, " not found in ", full_filename)
+      return(NULL)
+    }
+    row_idx <- which(id_on_col1 == col1)
+    if (length(row_idx) == 0) {
+      warning("No matching rows found for ", id_on_col1, " in ", full_filename)
+      return(NULL)
+    }
+    df <- read_row(full_filename, row_idx)
+    df$File <- full_filename
+    df
+  })
+  dfLst <- Filter(Negate(is.null), dfLst)
+  if (length(dfLst) == 0) {
+    warning("No data found for gene ", id_on_col1)
+    return(NULL)
+  }
+  do.call(rbind, dfLst)
+}
+
+# --------------------------
+# 6. Gene Set / Published Signature Processing
+# --------------------------
+
+
+# # Option A: Use provided gene list
+# gene_set <- config$gene_list
+# message("Using gene list from config: ", paste(gene_set, collapse = ", "))
+# load(config$gex_file)  # loads object: TCGA.cohorts.GEX_be.tb
+
+# # Filter out cohorts COADREAD, LUNG, and GBMLGG
+# TCGA.cohorts.GEX_be.flt.tb <- TCGA.cohorts.GEX_be.tb %>%
+#   filter(!Cohort_symbol %in% c("COADREAD", "LUNG", "GBMLGG"))
+
+# gene_expr_ldfLst <- lapply(as.character(gene_set), function(gene_symbol) {
+#  message("Processing gene: ", gene_symbol)
+#  read_file_id_on_col1(id_on_col1 = gene_symbol, 
+#                       filenames = TCGA.cohorts.GEX_be.flt.tb$destfiles,
+#                       base_dir = tcga_data_dir)
+# })
+# gene_expr_ldfLst <- Filter(Negate(is.null), gene_expr_ldfLst)
+# if (length(gene_expr_ldfLst) == 0) {
+#  stop("No valid gene expression data found for any gene in the gene list.")
+# }
+# gene_expr_df_first <- do.call(cbind, lapply(gene_expr_ldfLst, function(x) {
+#  dplyr::select(x, -File, -Name)
+# }))
+# gene_expr_df_first$Sample_name <- gene_expr_ldfLst[[1]]$Name
+# save(gene_expr_df_first, file = "gene_expr_df.Rda")
+
+# load("gene_expr_df.Rda")
+
+# message("Using published signature data from: ", config$published_score_df)
+# load(config$published_score_df)  # loads panimmune_signature.df (or similar)
+# sample_name_col <- if (!is.null(config$sample_name_column) && config$sample_name_column != "") {
+#   config$sample_name_column
+# } else {
+#   "Sample"
+# }
+# gene_expr_df_panimmune <- panimmune_signature.df %>%
+#   dplyr::select(!!sym(sample_name_col), !!sym(config$published_score_column)) %>%
+#   dplyr::rename(Sample_name = !!sym(sample_name_col))
+# gene_set_panimmune <- config$published_score_column
+# message("Using published score column: ", gene_set_panimmune)
+
+
+
+# # --------------------------
+# # 7. Merge Sample Type & GSDM Data
+# # --------------------------
+
+# # Merge expression with panimmune
+
+
+# gene_expr_df <- left_join(gene_expr_df_first, gene_expr_df_panimmune, by = "Sample_name")
+
+# load(config$sample_type_file)
+
+# master_expr.df <- left_join(gene_expr_df, TCGA.PANCAN.sample_type.df, by = "Sample_name") %>%
+#   filter(Sample_type == "Primary Tumor")
+# save(master_expr.df, file = "master_expr.df.Rda")
+
+
+# # --------------------------
+# # 8. Load & Process TMB Data, Merge with Expression Data
+# # --------------------------
+# load(config$tmb_data_file)  # loads object: tcga_all
+# TMB_APM_TIGS.df <- tcga_all %>%
+#   mutate(
+#     nAPM = (APM - min(APM, na.rm = TRUE)) / (max(APM, na.rm = TRUE) - min(APM, na.rm = TRUE)),
+#     TMB_perMB = TMB_NonsynVariants / 38,
+#     TIGS = log(TMB_perMB + 1) * nAPM
+#   )
+# save(TMB_APM_TIGS.df, file = "TMB_APM_TIGS.df.Rda")
+
+
+# final_master.df <- master_expr.df %>%
+#   mutate(Tumor_Sample_Barcode = str_sub(Sample_name, 1, 12)) %>%
+#   left_join(TMB_APM_TIGS.df, by = "Tumor_Sample_Barcode") %>%
+#   mutate(log10_TMB_perMB = log10(TMB_perMB)) %>%
+#   filter(!is.na(TMB_perMB) & Sample_type == "Primary Tumor")
+# save(final_master.df, file = "final_master.noNA_primary.df.Rda")
+
+# load("final_master.noNA_primary.df.Rda")
+
+# # --------------------------
+# # Make Cytolytic scores
+# # --------------------------
+
+# genes_cytolytic = c("PRF1","GZMA","GZMB" )
+# std_gene_cols <- paste0(gene_set, "_std")
+
+# if (!all(std_gene_cols %in% colnames(final_master.df))) {
+#   message("Standardized columns not found; computing standardized expression values.")
+#   std_list <- future_lapply(gene_set, function(gene) {
+#     as.numeric(scale(final_master.df[[gene]], center = TRUE, scale = TRUE))
+#   })
+#   std_df <- as.data.frame(std_list)
+#   colnames(std_df) <- std_gene_cols
+#   final_master.df <- bind_cols(final_master.df, std_df)
+# }
+
+# #CAS.PA
+# final_master.df["CAS.PA"] <- rowMeans(final_master.df[, c("PRF1_std","GZMA_std")], na.rm = TRUE)
+
+
+# #CAS.PB
+# final_master.df["CAS.PB"] <- rowMeans(final_master.df[, c("PRF1_std","GZMB_std")], na.rm = TRUE)
+
+# # --------------------------
+# # Subgroup Analysis by DFNA5 Levels
+# # --------------------------
+# mean_DFNA5 <- mean(final_master.df$DFNA5, na.rm = TRUE)
+# sd_DFNA5 <- sd(final_master.df$DFNA5, na.rm = TRUE)
+# final_master.df <- final_master.df %>%
+#   mutate(DFNA5_group = case_when(
+#     DFNA5 <= (mean_DFNA5 - sd_DFNA5) ~ "Low",
+#     DFNA5 >= (mean_DFNA5 + sd_DFNA5) ~ "High",
+#     TRUE ~ "Medium"
+#   )) %>%
+#   filter(!is.na(DFNA5_group))
+# final_master.df$DFNA5_group <- factor(final_master.df$DFNA5_group, levels = c("Low", "Medium", "High"))
+
+# # save the final dataframe for publication 
+# save(final_master.df, file = "final_master.df_publication.Rda")
+
+# # =============================================================================
+# # generate_all_figures.R
+# #   - Figures 4b–4i
+# #   - Supp Fig 9A & 9B
+# # =============================================================================
+
+
+
+# -----------------------------------------------------------------------------
+# 1. Load data
+# -----------------------------------------------------------------------------
+load("final_master.df_publication.Rda")   # defines final_master.df
+
+
+
+
+# -----------------------------------------------------------------------------
+# 2. Theme + helper
+# -----------------------------------------------------------------------------
+base_theme <- theme_minimal(base_family = "sans") +
+  theme(
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background  = element_rect(fill = "white", color = NA),
+    axis.title.x     = element_text(size = 16, family = "sans"),
+    axis.title.y     = element_text(size = 16, family = "sans"),
+    plot.title       = element_text(size = 18, family = "sans"),
+    panel.grid.major = element_blank(),
+    panel.grid.minor = element_blank()
+  )
+
+mkout <- function(dir){
+  if(!dir.exists(dir)) dir.create(dir, recursive=TRUE)
+  dir
+}
+
+
+# for plotting x-axis
+
+min_val_pa <- min(final_master.df$CAS.PA, na.rm = TRUE)
+max_val_pa <- max(final_master.df$CAS.PA, na.rm = TRUE)
+
+min_val_gsdme <- min(final_master.df$DFNA5, na.rm = TRUE)
+max_val_gsdme <- max(final_master.df$DFNA5, na.rm = TRUE)
+
+min_val_y <- min(final_master.df$log10_TMB_perMB, na.rm = TRUE)
+max_val_y <- max(final_master.df$log10_TMB_perMB, na.rm = TRUE)
+
+# —————————————————————————————————————————————————
+# Produces Figure 5a: DFNA5 (GSDME) expression
+# across TCGA cohorts (primary tumors)
+# —————————————————————————————————————————————————
+
+data_dir <- file.path(tcga_data_dir,"tcga_data")
+out_dir <- mkout("Figure4a")
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+
+
+# 2) Load pre‐fetched metadata ------------------------------------------------
+load(file.path(data_dir, "TCGA.cohorts.GEX_be.flt.tb.Rda"))  # TCGA.cohorts.GEX_be.flt.tb
+load(file.path(data_dir, "TCGA.PANCAN.sample_type.df.Rda"))  # TCGA.PANCAN.sample_type.df
+
+# 3) Build a per‐sample DFNA5 table -------------------------------------------
+df5 <- map_dfr(
+  TCGA.cohorts.GEX_be.flt.tb$destfiles,
+  function(fp) {
+    cohort <- str_extract(basename(fp), "(?<=\\.)[A-Z0-9]+(?=\\.)")
+    dt     <- fread(fp)
+    geneid <- names(dt)[1]
+    row    <- dt[get(geneid) == "DFNA5"]
+    if (nrow(row) != 1) stop("DFNA5 not found or duplicated in ", fp)
+    samples <- names(row)[-1]
+    vals    <- as.numeric(unlist(row[ , -1, with=FALSE]))
+    tibble(
+      Sample_name   = samples,
+      DFNA5         = vals,
+      Cohort_symbol = cohort
+    )
+  }
+)
+
+# 4) Join sample type & filter -----------------------------------------------
+df5a <- df5 %>%
+  left_join(TCGA.PANCAN.sample_type.df, by = "Sample_name") %>%
+  filter(Sample_type == "Primary Tumor")
+
+# 5) Order cohorts by mean DFNA5 ---------------------------------------------
+cohort_order <- df5a %>%
+  group_by(Cohort_symbol) %>%
+  summarize(mean_DFNA5 = mean(DFNA5, na.rm = TRUE)) %>%
+  arrange(mean_DFNA5) %>%
+  pull(Cohort_symbol)
+
+# 6) Plot ---------------------------------------------------------------------
+p5a <- ggplot(df5a, aes(
+    x = factor(Cohort_symbol, levels = cohort_order),
+    y = DFNA5
+  )) +
+  geom_violin(fill = "grey40") +
+  geom_boxplot(width = 0.12, outlier.shape = NA, fill = "white") +
+  labs(
+    x = "Cohort",
+    y = "GSDME expression"
+  ) +
+  theme_bw(base_family = "sans") +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1, color = "black"),
+    axis.text.y = element_text(color = "black"),
+    axis.title  = element_text(size = 14),
+    panel.grid  = element_blank()
+  )
+
+# 7) Save ---------------------------------------------------------------------
+for(ext in c("png","pdf","svg")) {
+  ggsave(
+    filename = file.path(out_dir, paste0("Figure4a.", ext)),
+    plot     = p5a,
+    width    = 12,
+    height   = 6,
+    dpi      = 300
+  )
+}
+
+message("✅ Figure 4a written to ", normalizePath(out_dir))
+
+
+
+# -----------------------------------------------------------------------------
+# 3. Figure4b
+# -----------------------------------------------------------------------------
+{
+  out <- mkout("Figure4b")
+  p   <- ggplot(final_master.df, aes(DFNA5, log10_TMB_perMB)) +
+           geom_point(shape=21, color="black", fill="black") +
+           geom_smooth(method="lm", se=FALSE, color="blue") +
+           stat_cor(method="pearson") +
+           labs(
+             x="GSDME expression",
+             y=expression(Log[10]~"TMB per MB")
+           ) +
+           base_theme
+
+  for(ext in c("png","pdf","svg"))
+    ggsave(glue("{out}/Figure4b.{ext}"), p, width=6, height=5, dpi=300)
+}
+
+
+
+# -----------------------------------------------------------------------------
+# 4. Figure4c: GSDME vs TMB when CAD low/high
+# -----------------------------------------------------------------------------
+# No annotaiton in the figure for manuscript
+
+# {
+#   out <- mkout("Figure4c_unlabeled")
+#   thr <- mean(final_master.df$DFFB, na.rm=TRUE)
+#   sdv <- sd(final_master.df$DFFB,   na.rm=TRUE)
+
+#   cases_c <- list(
+#     list(df = filter(final_master.df, DFFB <= thr - sdv), tag = "1", label="low"),
+#     list(df = filter(final_master.df, DFFB >= thr + sdv), tag = "2", label="high")
+#   )
+
+#   for(case in cases_c){
+#     grp_df <- case$df
+#     tag    <- case$tag
+#     lbl    <- case$label
+
+#     p <- ggplot(grp_df, aes(DFNA5, log10_TMB_perMB)) +
+#            geom_point(shape=21, color="black", fill="black") +
+#            geom_smooth(method="lm", se=FALSE, color="blue") +
+#            xlim(-6.5, 5.5) +
+#             ylim(min_val_y, max_val_y) +
+#             theme_minimal(base_family = "sans") +
+#             theme(
+#               panel.background = element_rect(fill = "white", color = NA),
+#               plot.background  = element_rect(fill = "white", color = NA),
+#               panel.grid.major = element_blank(),
+#               panel.grid.minor = element_blank(),
+#               axis.title       = element_blank(),
+#               plot.title       = element_blank()
+#             )
+
+#     for(ext in c("png","pdf","svg"))
+#       ggsave(glue("{out}/Figure4c_{tag}.{ext}"), p, width=6, height=5, dpi=300)
+#   }
+# }
+
+{
+  out <- mkout("Figure4c")
+  thr <- mean(final_master.df$DFFB, na.rm=TRUE)
+  sdv <- sd(final_master.df$DFFB,   na.rm=TRUE)
+
+  cases_c <- list(
+    list(df = filter(final_master.df, DFFB <= thr - sdv), tag = "1", label="low"),
+    list(df = filter(final_master.df, DFFB >= thr + sdv), tag = "2", label="high")
+  )
+
+  for(case in cases_c){
+    grp_df <- case$df
+    tag    <- case$tag
+    lbl    <- case$label
+
+    p <- ggplot(grp_df, aes(DFNA5, log10_TMB_perMB)) +
+           geom_point(shape=21, color="black", fill="black") +
+           geom_smooth(method="lm", se=FALSE, color="blue") +
+           stat_cor(method="pearson") +
+           labs(
+             title=glue("CAD {lbl}"),
+             x="GSDME expression",
+             y=expression(Log[10]~"TMB per MB")
+           ) +
+           base_theme+
+           scale_x_continuous(limits = c(min_val_gsdme, max_val_gsdme)) +
+           scale_y_continuous(limits = c(min_val_y,       max_val_y))
+
+    for(ext in c("png","pdf","svg"))
+      ggsave(glue("{out}/Figure4c_{tag}.{ext}"), p, width=6, height=5, dpi=300)
+  }
+}
+
+
+# -----------------------------------------------------------------------------
+# 5. Figure4d
+# -----------------------------------------------------------------------------
+{
+  out <- mkout("Figure4d")
+  p   <- ggplot(final_master.df, aes(CAS.PA, log10_TMB_perMB)) +
+           geom_point(shape=21, color="black", fill="black") +
+           geom_smooth(method="lm", se=FALSE, color="red") +
+           stat_cor(method="pearson") +
+           labs(
+             x="Cytolytic score (CAS.PA)",
+             y=expression(Log[10]~"TMB per MB")
+           ) +
+           base_theme
+
+  for(ext in c("png","pdf","svg"))
+    ggsave(glue("{out}/Figure4d.{ext}"), p, width=6, height=5, dpi=300)
+}
+
+# -----------------------------------------------------------------------------
+# 6. Figure4e: CAS.PA vs TMB when GSDME low/high
+# -----------------------------------------------------------------------------
+{
+  out <- mkout("Figure4e")
+  thr <- mean(final_master.df$DFNA5, na.rm=TRUE)
+  sdv <- sd(final_master.df$DFNA5,   na.rm=TRUE)
+
+  cases_e <- list(
+    list(df = filter(final_master.df, DFNA5 <= thr - sdv), tag="1", label="low"),
+    list(df = filter(final_master.df, DFNA5 >= thr + sdv), tag="2", label="high")
+  )
+
+  for(case in cases_e){
+    grp_df <- case$df
+    tag    <- case$tag
+    lbl    <- case$label
+
+    p <- ggplot(grp_df, aes(CAS.PA, log10_TMB_perMB)) +
+           geom_point(shape=21, color="black", fill="black") +
+           geom_smooth(method="lm", se=FALSE, color="red") +
+           stat_cor(method="pearson") +
+           labs(
+             title=glue("GSDME {lbl}"),
+             x="Cytolytic score (CAS.PA)",
+             y=expression(Log[10]~"TMB per MB")
+           ) +
+           base_theme+
+            scale_x_continuous(limits = c(min_val_pa, max_val_pa)) +
+            scale_y_continuous(limits = c(min_val_y, max_val_y))
+
+    for(ext in c("png","pdf","svg"))
+      ggsave(glue("{out}/Figure4e_{tag}.{ext}"), p, width=6, height=5, dpi=300)
+  }
+}
+
+# -----------------------------------------------------------------------------
+# 7. Figure4f: GSDME vs TMB when CAS.PA low/high
+# -----------------------------------------------------------------------------
+{
+  out <- mkout("Figure4f")
+  thr <- mean(final_master.df$CAS.PA, na.rm=TRUE)
+  sdv <- sd(final_master.df$CAS.PA,   na.rm=TRUE)
+
+  cases_f <- list(
+    list(df = filter(final_master.df, CAS.PA <= thr - sdv), tag="1", label="low"),
+    list(df = filter(final_master.df, CAS.PA >= thr + sdv), tag="2", label="high")
+  )
+
+  for(case in cases_f){
+    grp_df <- case$df
+    tag    <- case$tag
+    lbl    <- case$label
+
+    p <- ggplot(grp_df, aes(DFNA5, log10_TMB_perMB)) +
+           geom_point(shape=21, color="black", fill="black") +
+           geom_smooth(method="lm", se=FALSE, color="blue") +
+           stat_cor(method="pearson") +
+           labs(
+             title=glue("CAS.PA {lbl}"),
+             x="GSDME expression",
+             y=expression(Log[10]~"TMB per MB")
+           ) +
+           base_theme+
+            scale_x_continuous(limits = c(min_val_gsdme, max_val_gsdme)) +
+            scale_y_continuous(limits = c(min_val_y, max_val_y))
+
+    for(ext in c("png","pdf","svg"))
+      ggsave(glue("{out}/Figure4f_{tag}.{ext}"), p, width=6, height=5, dpi=300)
+  }
+}
+
+# -----------------------------------------------------------------------------
+# 8. Figure 4g: Interaction & Johnson–Neyman for CAS.PA
+# (Model: log10_TMB_perMB ~ CAS.PA * DFNA5)
+# -----------------------------------------------------------------------------
+{
+  out <- mkout("Figure4g")
+  model_formula_pa     <- as.formula(glue("log10_TMB_perMB ~ CAS.PA * DFNA5"))
+  model_interaction_pa <- aov(model_formula_pa, data = final_master.df)
+
+  # print interaction summary
+  print(summary(model_interaction_pa))
+
+  # Determine DFNA5 quantiles for vertical lines in the J-N plot
+  DFNA5_q1_q3 <- quantile(final_master.df$DFNA5, na.rm = TRUE)[c(2,4)]
+
+  # Interaction Plot with points for CAS.PA
+  p_int_pa <- interact_plot(
+    model      = model_interaction_pa,
+    pred       = "CAS.PA",
+    modx       = "DFNA5",
+    plot.points= TRUE
+  ) +
+    labs(
+      x     = "CAS.PA",
+      y     = bquote(Log[10] ~ "TMB per MB"),
+      title = "Interaction Plot: TMB vs CAS.PA \\n by GSDME"
+    ) +
+    base_theme
+
+  # Johnson–Neyman Plot for CAS.PA
+  jn_pa <- johnson_neyman(
+    model = model_interaction_pa,
+    pred  = "CAS.PA",
+    modx  = "DFNA5",
+    alpha = 0.05
+  )
+  p_jn_pa <- jn_pa$plot +
+    geom_vline(
+      xintercept = DFNA5_q1_q3,
+      linetype    = "dashed",
+      color       = "grey50",
+      size        = 0.5
+    ) +
+    labs(
+      y = "Slope of TMB by CAS.PA"
+    ) +
+    base_theme
+
+  # Save J–N alone
+  for(ext in c("png","pdf","svg")){
+    ggsave(
+      filename = file.path(out, paste0("Figure4g_JN.", ext)),
+      plot     = p_jn_pa,
+      width    = 7, height = 5, dpi = 300
+    )
+  }
+
+  # # Combine Interaction + J–N
+  # combined_pa <- wrap_plots(p_int_pa, p_jn_pa, nrow = 1) +
+  #   plot_annotation(
+  #     title    = "TMB vs CAS.PA by GSDME",
+  #     subtitle = "Interaction & Johnson–Neyman",
+  #     caption  = "Model: log10(TMB per MB) ~ CAS.PA * GSDME"
+  #   )
+
+  # for(ext in c("png","pdf","svg")){
+  #   ggsave(
+  #     filename = file.path(out, paste0("Figure4g_Combined.", ext)),
+  #     plot     = combined_pa,
+  #     width    = 11, height = 5, dpi = 300
+  #   )
+  # }
+}
+
+# -----------------------------------------------------------------------------
+# 9. Figure 4h: Interaction & Johnson–Neyman for CAS.PB
+# (Model: log10_TMB_perMB ~ CAS.PB * DFNA5)
+# -----------------------------------------------------------------------------
+{
+  out <- mkout("Figure4h")
+  model_formula_pb     <- as.formula(glue("log10_TMB_perMB ~ CAS.PB * DFNA5"))
+  model_interaction_pb <- aov(model_formula_pb, data = final_master.df)
+  print(summary(model_interaction_pb))
+
+  p_int_pb <- interact_plot(
+    model      = model_interaction_pb,
+    pred       = "CAS.PB",
+    modx       = "DFNA5",
+    plot.points= TRUE
+  ) +
+    labs(
+      x     = "CAS.PB",
+      y     = bquote(Log[10] ~ "TMB per MB"),
+      title = "Interaction Plot: TMB vs CAS.PB \\n by GSDME"
+    ) +
+    base_theme
+
+  jn_pb <- johnson_neyman(
+    model = model_interaction_pb,
+    pred  = "CAS.PB",
+    modx  = "DFNA5",
+    alpha = 0.05
+  )
+  p_jn_pb <- jn_pb$plot +
+    geom_vline(
+      xintercept = DFNA5_q1_q3,
+      linetype    = "dashed",
+      color       = "grey50",
+      size        = 0.5
+    ) +
+    labs(
+      y = "Slope of TMB by CAS.PB"
+    ) +
+    base_theme
+
+  for(ext in c("png","pdf","svg")){
+    ggsave(
+      filename = file.path(out, paste0("Figure4h_JN.", ext)),
+      plot     = p_jn_pb,
+      width    = 7, height = 5, dpi = 300
+    )
+  }
+
+  # combined_pb <- wrap_plots(p_int_pb, p_jn_pb, nrow = 1) +
+  #   plot_annotation(
+  #     title    = "TMB vs CAS.PB by GSDME",
+  #     subtitle = "Interaction & Johnson–Neyman",
+  #     caption  = "Model: log10(TMB per MB) ~ CAS.PB * GSDME"
+  #   )
+
+  # for(ext in c("png","pdf","svg")){
+  #   ggsave(
+  #     filename = file.path(out, paste0("Figure4h_Combined.", ext)),
+  #     plot     = combined_pb,
+  #     width    = 11, height = 5, dpi = 300
+  #   )
+  # }
+}
+
+
+
+# -----------------------------------------------------------------------------
+# 10. Figure 4i: Interaction & Johnson–Neyman for T.cells.CD8
+# (Model: log10_TMB_perMB ~ T.cells.CD8 * DFNA5)
+# -----------------------------------------------------------------------------
+
+{
+  out <- mkout("Figure4i")
+  model_formula_cd8     <- as.formula(glue("log10_TMB_perMB ~ `T.cells.CD8` * DFNA5"))
+  model_interaction_cd8 <- aov(model_formula_cd8, data = final_master.df)
+  print(summary(model_interaction_cd8))
+
+  p_int_cd8 <- interact_plot(
+    model      = model_interaction_cd8,
+    pred       = "T.cells.CD8",
+    modx       = "DFNA5",
+    plot.points= TRUE
+  ) +
+    labs(
+      x     = "T.cells.CD8",
+      y     = bquote(Log[10] ~ "TMB per MB"),
+      title = "Interaction Plot: TMB vs T.cells.CD8 \\n by GSDME"
+    ) +
+    base_theme
+
+  jn_cd8 <- johnson_neyman(
+    model = model_interaction_cd8,
+    pred  = "T.cells.CD8",
+    modx  = "DFNA5",
+    alpha = 0.05
+  )
+  p_jn_cd8 <- jn_cd8$plot +
+    geom_vline(
+      xintercept = DFNA5_q1_q3,
+      linetype    = "dashed",
+      color       = "grey50",
+      size        = 0.5
+    ) +
+    labs(
+      y = "Slope of TMB by CD8 T cells"
+    ) +
+    base_theme
+
+  for(ext in c("png","pdf","svg")){
+    ggsave(
+      filename = file.path(out, paste0("Figure4i_JN.", ext)),
+      plot     = p_jn_cd8,
+      width    = 7, height = 5, dpi = 300
+    )
+  }
+
+  # combined_cd8 <- wrap_plots(p_int_cd8, p_jn_cd8, nrow = 1) +
+  #   plot_annotation(
+  #     title    = "TMB vs T.cells.CD8 by GSDME",
+  #     subtitle = "Interaction & Johnson–Neyman",
+  #     caption  = "Model: log10(TMB per MB) ~ T.cells.CD8 * GSDME"
+  #   )
+
+  # for(ext in c("png","pdf","svg")){
+  #   ggsave(
+  #     filename = file.path(out, paste0("Figure4i_Combined.", ext)),
+  #     plot     = combined_cd8,
+  #     width    = 11, height = 5, dpi = 300
+  #   )
+  # }
+}
+
+# ----------------------------------------------------------------------------- 
+# 11. Supp Fig 9A: GSDM family facet                                     
+# ----------------------------------------------------------------------------- 
+{
+  out <- mkout("Supplementary_Figure9A")
+  fam <- c("GSDMA","GSDMB","GSDMC","GSDMD")
+
+  # pivot only the GSDM genes — log10_TMB_perMB stays in the data
+  df_long <- final_master.df %>%
+    pivot_longer(
+      cols      = all_of(fam),
+      names_to  = "Gene",
+      values_to = "Expr"
+    )
+
+  p <- ggplot(df_long, aes(x = Expr, y = log10_TMB_perMB)) +
+    geom_point(shape = 21, color = "black", fill = "black", alpha = 0.7) +
+    geom_smooth(method = "lm", se = FALSE, color = "blue") +
+    stat_cor(method = "pearson") +
+    facet_wrap(~ Gene, nrow = 2) +
+    labs(
+      # title = "Supp Fig 9A: GSDM Family vs log10 TMB per MB",
+      x     = "Gene Expression",
+      y     = expression(Log[10] ~ "TMB per MB")
+    ) +
+    base_theme
+
+  for(ext in c("png","pdf","svg")) {
+    ggsave(
+      filename = file.path(out, paste0("Supplementary_Figure9A.", ext)),
+      plot     = p,
+      width    = 8, height = 6, dpi = 300
+    )
+  }
+}
+
+
+# ----------------------------------------------------------------------------- 
+# 12. Supplementary Figure 9B: Immunologically Quiet (Immune C5) only          
+# ----------------------------------------------------------------------------- 
+{
+  out <- mkout("Supplementary_Figure9B")
+  subf <- file.path(tcga_data_dir, "Subtype_Immune_Model_Based.txt.gz")
+
+  # 12a) Download if needed
+  if (!file.exists(subf)) {
+    download.file(
+      "https://tcga-pancan-atlas-hub.s3.us-east-1.amazonaws.com/download/Subtype_Immune_Model_Based.txt.gz",
+      destfile = subf, mode = "wb"
+    )
+  }
+
+  # 12b) Read directly; columns are `sample` and `Subtype_Immune_Model_Based`
+  panimmune <- readr::read_tsv(subf, show_col_types = FALSE)
+
+  # 12c) Filter to only Immunologically Quiet (Immune C5) and join
+  merged_C5 <- final_master.df %>%
+    inner_join(
+      panimmune %>% 
+        filter(Subtype_Immune_Model_Based == "Immunologically Quiet (Immune C5)"),
+      by = c("Sample_name" = "sample")
+    )
+
+  # 12d) Plot
+  p_C5 <- ggplot(merged_C5, aes(x = DFNA5, y = log10_TMB_perMB)) +
+    geom_point(shape = 21, color = "black", size = 2) +
+    geom_smooth(method = "lm", se = TRUE, color = "black", fill = "grey70") +
+    stat_cor(
+      method      = "pearson",
+      label.x.npc = 0.05,
+      label.y.npc = 0.95,
+      size        = 4,
+      color = "black",
+      family      = "sans"
+    ) +
+    labs(
+      title = "Immunologically Quiet (Immune C5)",
+      x     = "GSDME Expression",
+      y     = "log10 TMB per MB"
+    ) +
+    base_theme+
+           scale_x_continuous(limits = c(min_val_gsdme, max_val_gsdme)) +
+           scale_y_continuous(limits = c(min_val_y,       max_val_y))
+
+  # 12e) Save
+  for(ext in c("png","pdf","svg")) {
+    ggsave(
+      filename = file.path(out, paste0("Supplementary_Figure9B.", ext)),
+      plot     = p_C5,
+      width    = 6, height = 5, dpi = 300
+    )
+  }
+}
+
+
+message("✅ All figures generated!")
+
