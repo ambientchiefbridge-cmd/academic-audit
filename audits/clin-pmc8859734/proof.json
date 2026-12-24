@@ -2,8 +2,12 @@
   "schema": "academic-audit-proof.v1",
   "work_id": "clin-pmc8859734",
   "track": "clinical-trials",
-  "overall_verdict": "REPRODUCED_CLEAN",
-  "plain_summary": "A randomised trial compared keyhole-style spine surgery with standard open surgery for sciatica, which is leg pain from a slipped disc. All 98 printed count-and-percentage pairs reproduced, and seven summary checks passed, including four 12-month odds ratios. The 613 enrolled patients equal the 179 and 309 analysed plus 125 excluded learning-curve cases. Two secondary-outcome cells in Table 2 contain a printing error: medians of 76.5 and 42.7 lie outside their own quartile ranges (61.8 to 68.8 and 42.9 to 53.4). No sealed check covers those two cells, and the paper does not show which number is wrong.",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Two parts of this spine surgery trial report print different numbers for the same quality-of-life result, but the main leg pain result is not involved. For keyhole surgery patients at 12 months, Table 2 gives a median of 76.5 with a middle range of 61.8 to 68.8, while the text gives 61.8 to 86.8. The table version cannot be right, because the median must lie inside that range. A second Table 2 cell has the same problem (median 42.7, range 42.9 to 53.4) but no other figure to compare it with. All 98 count-and-percentage pairs and four 12-month odds ratios reproduced.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The mismatch is one quartile of a secondary outcome. The primary result, a 12-month leg pain difference of 7.1 (95% CI 2.8 to 11.3), does not use it and is printed the same in the abstract, text and Table 2.",
+  "severity_tier": "tier2_table_arithmetic",
+  "what_still_stands": "The printed primary leg-pain result, the quality-of-life medians and between-group difference, all 98 count-percentage pairs, the 16 Table 2 odds ratios and the 613-patient reconciliation are consistent.",
   "work_meta": {
     "title": "Full endoscopic versus open discectomy for sciatica: randomised controlled non-inferiority trial.",
     "doi": "10.1136/bmj-2021-065846",
@@ -138,7 +142,7 @@
       "claim": "Table 2 odds ratios at 2 weeks, 6 weeks and 6 months for the four dichotomised outcomes",
       "location": "Table 2, proportion rows",
       "status": "untested",
-      "reason": "Rounding bounds were checked by hand and are consistent; these rows were not sealed in this bundle."
+      "reason": "All 12 rows were run through the odds-ratio kernel and are consistent within rounding; they are not among the sealed checks."
     },
     {
       "role": "table",
@@ -149,17 +153,17 @@
     },
     {
       "role": "table",
-      "claim": "Table 2, 12 months, PTED quality-of-life median 76.5 with interquartile range 61.8 to 68.8",
-      "location": "Table 2, VAS for quality of life",
-      "status": "inconclusive",
-      "reason": "Printed median lies above the printed upper quartile, which is impossible, so at least one number in the cell is wrong. No kernel mode tests this ordering; the clean verdict does not cover this cell. See report."
+      "claim": "Table 2, 12 months, PTED quality-of-life median 76.5 with interquartile range 61.8 to 68.8, against 61.8 to 86.8 in the Results text",
+      "location": "Table 2, VAS for quality of life; Results, Secondary outcomes",
+      "status": "discrepancy",
+      "check_id": "chk-8"
     },
     {
       "role": "table",
       "claim": "Table 2, 2 weeks, open microdiscectomy SF-36 mental component median 42.7 with interquartile range 42.9 to 53.4",
       "location": "Table 2, SF-36 mental component summary",
       "status": "inconclusive",
-      "reason": "Printed median lies below the printed lower quartile, which is impossible, so at least one number in the cell is wrong. No kernel mode tests this ordering; the clean verdict does not cover this cell. See report."
+      "reason": "Printed median lies below the printed lower quartile, which is impossible, so at least one number in the cell is wrong. No kernel mode tests this ordering, and the text does not repeat the values, so a matched comparison is not available. Reported in the report as an error without a sealed check."
     },
     {
       "role": "table",
@@ -685,6 +689,110 @@
       "falsification_checks": {
         "methods_quote": "18-70 years with at least six weeks of radiating leg pain caused by lumbar disc herniation. The trial included a predetermined set of 125 patients receiving PTED who were the learning curve cases performed by surgeons who did not do PTED before the trial."
       }
+    },
+    {
+      "id": "chk-8",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc8859734",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(55.8-81.3) 64.0 (47.0-75.5) -7.8 (-10.3 to -5.4) 73.0 (61.0-82.0) 68.0 (56.0-81.0) -4.3 (-7.2 to -1.3) 76.5 (61.8-68.8) 70.5 (54.3-83.0) -6.2 (-9.2 to -3.2) SF-36 physical component summary § 37.8 (33.0-44.1) 36.9 (32.4-41.6)",
+        "xpath": ".//table-wrap[@id='tbl2']",
+        "anchored_numbers": [
+          "76.5",
+          "61.8",
+          "68.8"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8859734",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "months the median visual analogue scale score for quality of life was 76.5 (interquartile range 61.8-86.8) in the PTED group compared with 70.5 (54.3-83.0) in the open microdiscectomy group (mean difference",
+          "xpath": ".//body",
+          "anchored_numbers": [
+            "61.8",
+            "86.8"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc8859734",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(62%) 1.7 (0.9 to 3.1) 124 (76%) 155 (66%) 2.0 (1.0 to 3.8) 133 (79%) 161 (66%) 2.6 (1.3 to 5.0) Median values of continuous outcomes are shown, with interquartile ranges. Between group differences, adjusted for baseline scores and centres,",
+          "xpath": ".//table-wrap[@id='tbl2']"
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "visual analogue scale for quality of life, median and interquartile range",
+            "arm": "PTED",
+            "time": "12 months",
+            "population": "patients analysed at 12 months, learning-curve cases omitted",
+            "adjustment": "none (descriptive median and quartiles)",
+            "scale": "0-100 visual analogue scale",
+            "unit": "points",
+            "location": "Table 2, VAS for quality of life, 12 months, PTED",
+            "value": 76.5,
+            "lower": 61.8,
+            "qualifier": "61.8-68.8",
+            "decimals": 1
+          },
+          "right": {
+            "endpoint": "visual analogue scale for quality of life, median and interquartile range",
+            "arm": "PTED",
+            "time": "12 months",
+            "population": "patients analysed at 12 months, learning-curve cases omitted",
+            "adjustment": "none (descriptive median and quartiles)",
+            "scale": "0-100 visual analogue scale",
+            "unit": "points",
+            "location": "Results, Secondary outcomes",
+            "value": 76.5,
+            "lower": 61.8,
+            "qualifier": "61.8-86.8",
+            "decimals": 1
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 2 PTED 12-month quality of life median",
+          "literal": "76.5"
+        },
+        "inputs.left.lower": {
+          "locator": 0,
+          "cell": "Table 2 PTED 12-month quality of life lower quartile",
+          "literal": "61.8"
+        },
+        "inputs.left.qualifier": {
+          "locator": 0,
+          "cell": "Table 2 PTED 12-month quality of life interquartile range as printed",
+          "literal": "61.8-68.8"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Results text PTED 12-month quality of life median",
+          "literal": "76.5"
+        },
+        "inputs.right.lower": {
+          "locator": 1,
+          "cell": "Results text PTED 12-month quality of life lower quartile",
+          "literal": "61.8"
+        },
+        "inputs.right.qualifier": {
+          "locator": 1,
+          "cell": "Results text PTED 12-month quality of life interquartile range as printed",
+          "literal": "61.8-86.8"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Same outcome, group, time point and statistic. The median (76.5), the lower quartile (61.8), the comparison group (70.5, 54.3-83.0) and the between-group difference (-6.2, -9.2 to -3.2) are identical in both places. Only the upper quartile differs, 68.8 against 86.8.",
+        "alternative_explanation_checked": "Rounding cannot produce an 18.0-point difference. A different population is not supported, because every other number for the outcome is identical. The Table 2 footnote states that medians are shown with interquartile ranges, so a different interval type does not explain it. An upper quartile of 68.8 lies below the printed median of 76.5, so the table value is the one that cannot be right."
+      },
+      "counterfactual_summary": "Replacing 68.8 with the 86.8 printed in the text restores agreement and places the median inside its interquartile range. The two values contain the same digits with the first two exchanged."
     }
   ]
 }
