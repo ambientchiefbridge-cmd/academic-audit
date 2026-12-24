@@ -1,0 +1,97 @@
+#!/usr/bin/env Rscript
+#
+# fetch_tcga_data.R
+# ──────────────────────────────────────────────────────────────────────────────
+# 1) Download PanCancer phenotype TSV
+# 2) Fetch HiSeqV2 expression metadata & filter cohorts
+# 3) Extract GSDM family genes into a tidy data frame
+# ──────────────────────────────────────────────────────────────────────────────
+
+# 0) Parse args ---------------------------------------------------------------
+args     <- commandArgs(trailingOnly = TRUE)
+data_dir <- if (length(args)>=1) args[[1]] else "tcga_data"
+if (!dir.exists(data_dir)) dir.create(data_dir, recursive=TRUE)
+
+# 1) Dependencies -------------------------------------------------------------
+pkgs    <- c("tidyverse","UCSCXenaTools","data.table")
+missing <- pkgs[!sapply(pkgs, requireNamespace, quietly=TRUE)]
+if (length(missing)) stop("Install missing: ", paste(missing, collapse=", "))
+library(tidyverse); library(UCSCXenaTools); library(data.table)
+
+# 2) Helper: read one gene row ------------------------------------------------
+read_file_id_on_col1 <- function(id_on_col1, filenames, base_dir) {
+  map_dfr(filenames, function(fn) {
+    path <- if (file.exists(fn)) fn else file.path(base_dir, fn)
+    if (!file.exists(path)) return(NULL)
+    # read first column to find the row
+    cols1 <- fread(path, select=1, header=TRUE)[[1]]
+    if (!id_on_col1 %in% cols1) return(NULL)
+    row_idx <- which(cols1 == id_on_col1)
+    # get header names
+    header_names <- names(fread(path, nrows=0))
+    # read the single gene row (skip header + row_idx -1 lines)
+    df_line <- fread(path, skip = row_idx, nrows = 1, header = FALSE)
+    setnames(df_line, header_names)
+    # melt to tidy two‐column tibble
+    tibble(
+      Name       = header_names[-1],
+      !!id_on_col1 := as.numeric(unlist(df_line[ , -1, with=FALSE]))
+    )
+  })
+}
+
+# 3) Download phenotype TSV --------------------------------------------------
+message("1) Downloading phenotype TSV…")
+phen_url <- "https://pancanatlas.xenahubs.net/download/TCGA_phenotype_denseDataOnlyDownload.tsv.gz"
+phen_local <- file.path(data_dir, basename(phen_url))
+if (!file.exists(phen_local)) download.file(phen_url, phen_local, mode="wb")
+
+TCGA.PANCAN.sample_type.df <- read.table(
+  gzfile(phen_local), header=TRUE, sep="\t", stringsAsFactors=FALSE
+) %>%
+  rename_with(~c("Sample_name","Sample_type_id","Sample_type","Primary_disease",
+                 setdiff(names(.), names(.)[1:4])))
+
+save(TCGA.PANCAN.sample_type.df, file=file.path(data_dir,"TCGA.PANCAN.sample_type.df.Rda"))
+write_csv(TCGA.PANCAN.sample_type.df, file.path(data_dir,"TCGA_PANCAN_sample_type_df.csv"))
+message("  • Phenotype saved → ", phen_local)
+
+# 4) Fetch HiSeqV2 metadata --------------------------------------------------
+message("2) Fetching HiSeqV2 metadata…")
+Sys.setenv(UCSCXENATOOLS_LOCAL_CACHE = data_dir)
+rna_xh <- XenaData %>%
+  filter(XenaHostNames=="tcgaHub", !str_detect(XenaCohorts,"PANCAN|FPPP")) %>%
+  XenaGenerate()
+rna_be_xh <- XenaFilter(rna_xh, filterDatasets="HiSeqV2_PANCAN")
+TCGA.cohorts.GEX_be.tb <- XenaQuery(rna_be_xh) %>%
+  XenaDownload(destdir = data_dir, trans_slash = TRUE)
+
+TCGA.cohorts.GEX_be.tb <- TCGA.cohorts.GEX_be.tb %>%
+  mutate(Cohort_symbol = str_extract(basename(fileNames),
+                                     "(?<=\\.)[A-Z0-9]+(?=\\.)"))
+save(TCGA.cohorts.GEX_be.tb, file=file.path(data_dir,"TCGA.cohorts.GEX_be.tb.Rda"))
+
+TCGA.cohorts.GEX_be.flt.tb <- filter(TCGA.cohorts.GEX_be.tb,
+                     !Cohort_symbol %in% c("COADREAD","LUNG","GBMLGG"))
+save(TCGA.cohorts.GEX_be.flt.tb, file=file.path(data_dir,"TCGA.cohorts.GEX_be.flt.tb.Rda"))
+
+write_csv(TCGA.cohorts.GEX_be.flt.tb,
+          file.path(data_dir,"TCGA_cohorts_GEX_be_flt_tb.csv"))
+message("  • RNA‐seq metadata saved")
+
+# 5) Extract GSDM genes -------------------------------------------------------
+message("3) Extracting GSDM family genes…")
+gsdm_genes <- c("GSDMA","GSDMB","GSDMC","GSDMD","DFNA5","DFNB59")
+
+expr_dfs <- map(gsdm_genes, ~read_file_id_on_col1(.x, TCGA.cohorts.GEX_be.flt.tb$destfiles, data_dir))
+names(expr_dfs) <- gsdm_genes
+
+# join all on Name
+GSDMs.PANCAN.df <- reduce(expr_dfs, full_join, by="Name") %>%
+  rename(Sample_name = Name)
+
+save(GSDMs.PANCAN.df, file=file.path(data_dir,"GSDMs.PANCAN.df.Rda"))
+write_csv(GSDMs.PANCAN.df, file.path(data_dir,"GSDMs_PANCAN_expression_df.csv"))
+
+message("✅ Done: all files under ", normalizePath(data_dir))
+
