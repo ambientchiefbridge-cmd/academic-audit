@@ -2,8 +2,8 @@
   "schema": "academic-audit-proof.v1",
   "work_id": "nutr-pmc6440018",
   "track": "nutrition-epi",
-  "overall_verdict": "REPRODUCED_CLEAN",
-  "plain_summary": "This paper examines whether body mass index is linked to survival in melanoma patients treated with checkpoint immunotherapy. The audit added up the printed patient counts in the treatment-type splits and the baseline table, and recomputed the hazard-ratio confidence intervals and p-values for the overweight group. Each count split adds to its printed total (136 = 77 + 59, 132 = 75 + 57, and 86 = 2 + 83 + 1 excluded), and the two overweight hazard ratios reproduce their p-values within rounding. Two single-cell percentage typos in the baseline table and one hazard ratio that lies outside its printed interval were noted but not counted.",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Three numbers in this melanoma study's tables cannot be right as printed. In Table 2, the survival hazard ratio for overweight patients with higher creatinine is 0.045, but its confidence interval runs from 0.08 to 0.262 and so does not contain it. In Table 1, 11 of 38 patients on statins is printed as 2.9% (it is 28.9%), and 4 of 15 on ACE or ARB drugs as 2.7% (it is 26.7%). Five other checks match, including the treatment-group totals and the main unadjusted hazard ratios.",
   "work_meta": {
     "title": "Complex inter-relationship of body mass index, gender and serum creatinine on survival: exploring the obesity paradox in melanoma patients treated with checkpoint inhibition.",
     "doi": "10.1186/s40425-019-0512-5",
@@ -113,29 +113,29 @@
       "role": "table",
       "claim": "Table 1 statins row, column 1, printed as 11 (2.9)",
       "location": "Table 1, co-medications block",
-      "status": "explained",
-      "reason": "Single-cell typo: 11/38 = 28.9 percent; the count and column N give 28.9, not 2.9. Not counted."
+      "status": "discrepancy",
+      "check_id": "chk-table1-statins-percentage"
     },
     {
       "role": "table",
       "claim": "Table 1 ACE or ARB row, column 3, printed as 4 (2.7)",
       "location": "Table 1, co-medications block",
-      "status": "explained",
-      "reason": "Single-cell typo: 4/15 = 26.7 percent; the count and column N give 26.7, not 2.7. Not counted."
+      "status": "discrepancy",
+      "check_id": "chk-table1-ace-arb-percentage"
     },
     {
       "role": "table",
       "claim": "Table 2, OS interaction model 2, HR for serum creatinine at or above 0.9 mg/dL printed as 0.045 (0.08-0.262)",
       "location": "Table 2, OS block, interaction model 2",
-      "status": "inconclusive",
-      "reason": "Printed point estimate lies outside its own CI (geometric midpoint of the CI ends 0.1448). The audit cannot tell whether the estimate or an interval end is the transcription problem, so it was not counted under the single-cell rule and is left unresolved for the orchestrator"
+      "status": "discrepancy",
+      "check_id": "chk-table2-os-creatinine-hr-outside-ci"
     },
     {
       "role": "table",
-      "claim": "Table 2, PFS class II/III unadjusted HR 1 (0.34-2.94) printed with p 0.991",
+      "claim": "Table 2, PFS class II/III adjusted HR 1 (0.34-2.94) printed with p 0.991",
       "location": "Table 2, PFS block, adjusted column, class II/III row",
       "status": "inconclusive",
-      "reason": "Derived Wald p is 1.000. The p mismatch does not change the significance decision, so it is not counted"
+      "reason": "If the estimate is 1.00 to two decimals, the p value should be at least 0.993. The estimate is printed as \"1\", so its precision is unknown, and a value such as 0.99 or 1.01 would give 0.991 or lower. The row cannot be decided from print."
     },
     {
       "role": "supplement",
@@ -301,6 +301,292 @@
         "model_adjustment_checked": "Unadjusted PFS row; adjusted row (0.43, 0.19-0.95, p 0.038) is not used as the sealed check."
       },
       "counterfactual_summary": "Derived from the printed unadjusted PFS hazard ratio 0.5 with 95% CI 0.31 to 0.81. The log-scale midpoint is 0.5011, with rounding envelope 0.4955 to 0.5067 overlapping the printed-HR rounding interval [0.495, 0.505). A Wald p from the CI gives 0.00467 (envelope 0.00331 to 0.00644), overlapping the printed-p rounding interval [0.0045, 0.0055) for p = 0.005. Significance decision unchanged."
+    },
+    {
+      "id": "chk-table2-os-creatinine-hr-outside-ci",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6440018",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Overweight/Class-I Obese (vs. normal weight) HR in patients with serum creatinine > = 0.9 mg/dL - - 0.045 (0.08-0.262) 0.001 Progression Free Survival (PFS) Overweight/Class-I Obese vs. Normal Weight (reference)",
+        "xpath": ".//table-wrap[@id='Tab2']",
+        "anchored_numbers": [
+          "0.045"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.045,
+        "ci_low": 0.08,
+        "ci_high": 0.262,
+        "decimals": 3,
+        "ratio_kind": "HR",
+        "ci_level": 0.95
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "No asymmetric interval method is described, and no interval method places the estimate outside its own interval.",
+        "rounding_precision_and_catchment_verified": "The lower limit is printed to two decimals (0.075 to 0.085 before rounding). The printed estimate of 0.045 is below that whole range.",
+        "table_or_methods_quote": "Overweight/Class-I Obese (vs. normal weight) HR in patients with serum creatinine > = 0.9 mg/dL - - 0.045 (0.08-0.262) 0.001 Progression Free Survival (PFS) Overweight/Class-I Obese vs. Normal Weight (reference)"
+      },
+      "counterfactual_summary": "A lower limit of 0.008 would give a log-scale midpoint of 0.0458, matching the printed 0.045, and a Wald p between 0.0004 and 0.0007, matching the printed 0.001. The paper does not state which number is wrong."
+    },
+    {
+      "id": "chk-table1-statins-percentage",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6440018",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(57) 9 (60) ACE or ARB inhibitors 7 (18.4) 28 (32.6) 4 (2.7) Metformin 3 (7.9) 6 (7) 3 (20) Statins 11 (2.9) 20 (23.3) 4 (26.7) Oral Steroids 1 (2.6) 10 (11.6) 1 (6.7) Clinical chemistry and Vitals Albumin in",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "11",
+          "2.9"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            11,
+            20,
+            4
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 11,
+            "denominator": 38,
+            "reported_pct": 2.9,
+            "decimals": 1
+          },
+          {
+            "count": 20,
+            "denominator": 86,
+            "reported_pct": 23.3,
+            "decimals": 1
+          },
+          {
+            "count": 4,
+            "denominator": 15,
+            "reported_pct": 26.7,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "The Table 1 footnote says the BMI < 25 column includes three underweight patients for descriptive purposes; the column n of 38 already includes them. 11 of 38 is 28.9 percent; a rate of 2.9 percent would need a denominator near 379.",
+        "missing_data_footnote_quote": "a Includes three patients with BMI < 18.5 for descriptive purposes"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6440018",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1 Baseline characteristics by BMI for patients treated with PD-1 blockade N = 139 Body Mass Index (kg/m 2 ) BMI < 25 kg/m 2 N = 38 a (%) Overweight and Class I Obesity (BMI 25- < 35 kg/m 2 ) N = 86 (%) Class II/III Obesity (BMI ≥ 35 kg/m 2 ) N = 15 (%) Demographics Age 64.6 (15.2) 61.2 (13.8) 57.3 (13.7)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "38"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6440018",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(4.8) Treatment Anti-PD-1 immunotherapy type Mono: 19 (50) Combination:19 (50) Mono: 49 (57) Combination: 37 (43) Mono: 11 (73.3) Combination: 4 (26.7) a Includes three patients with BMI < 18.5 for descriptive purposes. Analyses by Cox-PH/logistic regression was performed by excluding underweight patients ( n = 3) but were included",
+          "xpath": ".//table-wrap[@id='Tab1']"
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, statins, BMI < 25, count",
+          "literal": "11"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1, statins, overweight and Class I obesity, count",
+          "literal": "20"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Table 1, statins, Class II/III obesity, count",
+          "literal": "4"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1, statins, BMI < 25, count",
+          "literal": "11"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1, statins, BMI < 25, column n",
+          "literal": "38"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, statins, BMI < 25, printed percentage",
+          "literal": "2.9"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 1, statins, overweight and Class I obesity, count",
+          "literal": "20"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Table 1, statins, overweight and Class I obesity, column n",
+          "literal": "86"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, statins, overweight and Class I obesity, printed percentage",
+          "literal": "23.3"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Table 1, statins, Class II/III obesity, count",
+          "literal": "4"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "Table 1, statins, Class II/III obesity, column n",
+          "literal": "15"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, statins, Class II/III obesity, printed percentage",
+          "literal": "26.7"
+        }
+      }
+    },
+    {
+      "id": "chk-table1-ace-arb-percentage",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6440018",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Anti-hypertensive medications (any) 10 (26.3) 49 (57) 9 (60) ACE or ARB inhibitors 7 (18.4) 28 (32.6) 4 (2.7) Metformin 3 (7.9) 6 (7) 3 (20) Statins 11 (2.9) 20 (23.3) 4 (26.7) Oral Steroids 1 (2.6) 10 (11.6) 1",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "4",
+          "2.7"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            7,
+            28,
+            4
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 7,
+            "denominator": 38,
+            "reported_pct": 18.4,
+            "decimals": 1
+          },
+          {
+            "count": 28,
+            "denominator": 86,
+            "reported_pct": 32.6,
+            "decimals": 1
+          },
+          {
+            "count": 4,
+            "denominator": 15,
+            "reported_pct": 2.7,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "The Table 1 footnote says the BMI < 25 column includes three underweight patients for descriptive purposes; the column n of 38 already includes them. 4 of 15 is 26.7 percent, the value printed for the same count and column in the statins row.",
+        "missing_data_footnote_quote": "a Includes three patients with BMI < 18.5 for descriptive purposes"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6440018",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1 Baseline characteristics by BMI for patients treated with PD-1 blockade N = 139 Body Mass Index (kg/m 2 ) BMI < 25 kg/m 2 N = 38 a (%) Overweight and Class I Obesity (BMI 25- < 35 kg/m 2 ) N = 86 (%) Class II/III Obesity (BMI ≥ 35 kg/m 2 ) N = 15 (%) Demographics Age 64.6 (15.2) 61.2 (13.8) 57.3 (13.7)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "38"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6440018",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(4.8) Treatment Anti-PD-1 immunotherapy type Mono: 19 (50) Combination:19 (50) Mono: 49 (57) Combination: 37 (43) Mono: 11 (73.3) Combination: 4 (26.7) a Includes three patients with BMI < 18.5 for descriptive purposes. Analyses by Cox-PH/logistic regression was performed by excluding underweight patients ( n = 3) but were included",
+          "xpath": ".//table-wrap[@id='Tab1']"
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, ACE or ARB inhibitors, BMI < 25, count",
+          "literal": "7"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1, ACE or ARB inhibitors, overweight and Class I obesity, count",
+          "literal": "28"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Table 1, ACE or ARB inhibitors, Class II/III obesity, count",
+          "literal": "4"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1, ACE or ARB inhibitors, BMI < 25, count",
+          "literal": "7"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1, ACE or ARB inhibitors, BMI < 25, column n",
+          "literal": "38"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, ACE or ARB inhibitors, BMI < 25, printed percentage",
+          "literal": "18.4"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 1, ACE or ARB inhibitors, overweight and Class I obesity, count",
+          "literal": "28"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Table 1, ACE or ARB inhibitors, overweight and Class I obesity, column n",
+          "literal": "86"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, ACE or ARB inhibitors, overweight and Class I obesity, printed percentage",
+          "literal": "32.6"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Table 1, ACE or ARB inhibitors, Class II/III obesity, count",
+          "literal": "4"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "Table 1, ACE or ARB inhibitors, Class II/III obesity, column n",
+          "literal": "15"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, ACE or ARB inhibitors, Class II/III obesity, printed percentage",
+          "literal": "2.7"
+        }
+      }
     }
-  ]
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The abstract hazard ratios (0.26 for survival, 0.43 for progression) are consistent with their intervals and p values. The creatinine subgroup result stays below 1 under either reading.",
+  "severity_tier": "tier2_table_arithmetic"
 }
