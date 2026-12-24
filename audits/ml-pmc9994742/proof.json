@@ -1,0 +1,271 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc9994742",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This audit rechecked the sample breakdown in a study that estimates floating ocean plastic from 1979 to 2019. The 11,777 stations split by net mesh size add up exactly, and most of the printed percentages match their counts. One does not: 303 stations out of 11,777 is 2.57 percent, but the paper prints 2.5 percent, which would be 2.6 percent under the rounding the paper uses for its other figures. The gap is a single printed digit, and the 2019 totals and the count-to-mass conversion reproduce.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "severity_tier": "tier3_minor_rounding",
+  "work_meta": {
+    "title": "A growing plastic smog, now estimated to be over 170 trillion plastic particles afloat in the world's oceans-Urgent solutions required.",
+    "doi": "10.1371/journal.pone.0281596",
+    "pmcid": "PMC9994742",
+    "openalex_id": "",
+    "pub_year": 2023,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Marcus Eriksen",
+        "orcid": "0000-0001-9453-5492",
+        "position": "first"
+      },
+      {
+        "name": "Win Cowger",
+        "orcid": "0000-0001-9226-3104",
+        "position": "middle"
+      },
+      {
+        "name": "Lisa M Erdle",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Scott Coffin",
+        "orcid": "0000-0002-7035-1282",
+        "position": "middle"
+      },
+      {
+        "name": "Chris Wilcox",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "5 Gyres Institute",
+        "ror": null
+      },
+      {
+        "name": "University of California Riverside",
+        "ror": null
+      },
+      {
+        "name": "Moore Institute for Plastic Pollution Research",
+        "ror": null
+      },
+      {
+        "name": "San Francisco State University",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Baum Foundation",
+      "European Union’s H2020"
+    ],
+    "editors": [
+      {
+        "name": "Judi Hewitt",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "check_id": "chk-1",
+      "status": "discrepancy",
+      "claim": "Mesh-size breakdown of the 11,777 stations with printed percentages (0.2%, 2.5%, 2.5%, 94.7%)",
+      "location": "Methods, paragraph beginning 'Of the 11,777 samples in this study'",
+      "reason": "One printed percentage (2.5% for n = 303) does not reproduce at one decimal"
+    },
+    {
+      "role": "abstract",
+      "status": "untested",
+      "claim": "Abstract: 82-358 trillion particles and 1.1-4.9 million tonnes today",
+      "location": "Abstract",
+      "reason": "Restates Table 1 values for 2019; those values were checked in the table row and reproduce"
+    },
+    {
+      "role": "table",
+      "status": "untested",
+      "claim": "Table 1 yearly count, mass and CI values, 1979-2019",
+      "location": "Table 1",
+      "reason": "Mass-from-count conversion reproduces for all 123 values, but no kernel mode tests it and the confidence-interval construction is not stated"
+    },
+    {
+      "role": "supplement",
+      "status": "unavailable",
+      "claim": "S1 Table station list and mesh details",
+      "location": "S1 Table, S1 Dataset",
+      "reason": "Supplement not in cached source; not examined"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc9994742",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.2% of samples were collected with a 53μm mesh (n = 27), 2.5% used 200μm (n = 303), 2.5% used 500-505μm (n = 293), and 94.7% used a 320-350μm (n = 11,154). The upper range of net openings was",
+        "xpath": ".//sec[@id='sec002']",
+        "anchored_numbers": [
+          "0.2",
+          "27",
+          "303",
+          "2.5",
+          "293",
+          "94.7",
+          "11,154"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9994742",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "filtered the data to include samples with a lower mesh size range between 53μm and 505μm. Of the 11,777 samples in this study, 0.2% of samples were collected with a 53μm mesh (n = 27), 2.5%",
+          "xpath": ".//sec[@id='sec002']",
+          "anchored_numbers": [
+            "11,777"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            27,
+            303,
+            293,
+            11154
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 27,
+            "denominator": 11777,
+            "reported_pct": 0.2,
+            "decimals": 1
+          },
+          {
+            "count": 303,
+            "denominator": 11777,
+            "reported_pct": 2.5,
+            "decimals": 1
+          },
+          {
+            "count": 293,
+            "denominator": 11777,
+            "reported_pct": 2.5,
+            "decimals": 1
+          },
+          {
+            "count": 11154,
+            "denominator": 11777,
+            "reported_pct": 94.7,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "mesh 53um count (n = 27)",
+          "literal": "27"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "mesh 200um count (n = 303)",
+          "literal": "303"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "mesh 500-505um count (n = 293)",
+          "literal": "293"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "mesh 320-350um count (n = 11,154)",
+          "literal": "11,154"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "count for item 0",
+          "literal": "27"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "stations total 11,777",
+          "literal": "11,777"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed percent for item 0",
+          "literal": "0.2"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "count for item 1",
+          "literal": "303"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "stations total 11,777",
+          "literal": "11,777"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "printed percent for item 1",
+          "literal": "2.5"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "count for item 2",
+          "literal": "293"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "stations total 11,777",
+          "literal": "11,777"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "printed percent for item 2",
+          "literal": "2.5"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "count for item 3",
+          "literal": "11,154"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "stations total 11,777",
+          "literal": "11,777"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "printed percent for item 3",
+          "literal": "94.7"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "No missing-data footnote is printed for these mesh categories. The only table pointer in the passage reads: 'The upper range of net openings was between 0.5m and 1m ( S1 Table ).'"
+      }
+    }
+  ]
+}
