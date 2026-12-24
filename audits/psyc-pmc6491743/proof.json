@@ -2,8 +2,8 @@
   "schema": "academic-audit-proof.v1",
   "work_id": "psyc-pmc6491743",
   "track": "psych-behavior",
-  "overall_verdict": "REPRODUCED_CLEAN",
-  "plain_summary": "This audit recomputed the statistics printed in the Results text and Tables 1 to 5 of a 2019 Frontiers in Psychology study of attachment and interoception. Three correlation p-values from the Study 1 text reproduce from their printed r and degrees of freedom. The two one-way ANOVA results reported for the questionnaire balance check print F values that cannot produce the p-values beside them. Because a transcription of another output column into the F slot would explain both lines and the paper cannot show which value is wrong, they are reported as a discrepancy and not counted as a finding.",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Several test results in this study of attachment and body awareness do not match the p-values printed beside them. Two checks that groups were balanced report F = 11.96 with p = 0.41 and F = 42.20 with p = 0.94, but such large F values give p far below 0.001. The Study 2 model, F(1,107) = 2.92, gives p = 0.09, not 0.05. A correlation of -0.26 gives p = 0.002, not below 0.001, and Table 4 prints one correlation as both -0.12 and -0.22. Three other correlations reproduce.",
   "work_meta": {
     "title": "Social Antecedents to the Development of Interoception: Attachment Related Processes Are Associated With Interoception.",
     "doi": "10.3389/fpsyg.2019.00712",
@@ -55,6 +55,109 @@
       "turnaround_days": null
     }
   },
+  "headline_finding_impact": "unclear",
+  "headline_finding_note": "The Study 1 correlations stay significant. Group balance and the Study 2 model depend on which printed values are correct.",
+  "severity_tier": "tier2_table_arithmetic",
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Attachment anxiety and not-worrying, r(133) = -0.43",
+      "location": "Study 1 Results",
+      "status": "pass",
+      "check_id": "chk-3"
+    },
+    {
+      "role": "primary",
+      "claim": "Attachment anxiety and noticing, r(133) = 0.18",
+      "location": "Study 1 Results",
+      "status": "pass",
+      "check_id": "chk-4"
+    },
+    {
+      "role": "primary",
+      "claim": "Attachment avoidance and attention regulation, r(133) = -0.20",
+      "location": "Study 1 Results",
+      "status": "pass",
+      "check_id": "chk-5"
+    },
+    {
+      "role": "other",
+      "claim": "MAIA scores by narrative condition, F(3,129) = 11.96, p = 0.41",
+      "location": "Study 1 Measures",
+      "status": "discrepancy",
+      "check_id": "chk-maia-anova-f-p"
+    },
+    {
+      "role": "other",
+      "claim": "ECRS scores by narrative condition, F(3,131) = 42.20, p = 0.94",
+      "location": "Study 1 Measures",
+      "status": "discrepancy",
+      "check_id": "chk-ecrs-anova-f-p"
+    },
+    {
+      "role": "primary",
+      "claim": "Attachment avoidance and trust, r(133) = -0.26, p < 0.001",
+      "location": "Study 1 Results",
+      "status": "discrepancy",
+      "check_id": "chk-avoidance-trust-r-p"
+    },
+    {
+      "role": "primary",
+      "claim": "Study 2 overall regression, F(1,107) = 2.92, p = 0.05",
+      "location": "Study 2 Results",
+      "status": "discrepancy",
+      "check_id": "chk-study2-model-f-p"
+    },
+    {
+      "role": "table",
+      "claim": "Table 4 correlation between emotion coaching and gender",
+      "location": "Table 4, emotion coaching and gender, mirrored cells",
+      "status": "discrepancy",
+      "check_id": "chk-t4-coaching-gender-symmetry"
+    },
+    {
+      "role": "abstract",
+      "claim": "Parental rejection and congruence, r(108) = -0.24",
+      "location": "Abstract",
+      "status": "inconclusive",
+      "reason": "Table 4 prints -0.26 for this correlation. The abstract implies 110 pairs and the Results use 108, so the two may come from different samples. The abstract also calls the association positive, then describes it as negative in its last sentence. The results are negative throughout."
+    },
+    {
+      "role": "other",
+      "claim": "Study 2 R squared of 8.4%",
+      "location": "Study 2 Results and Table 5",
+      "status": "inconclusive",
+      "reason": "With four predictors and N = 108, 8.4% implies F of about 2.36 (p of about 0.058), not 2.92. Table 5 prints R squared as 0.05, close to the adjusted value of 4.7%. The check types used here do not test this identity."
+    },
+    {
+      "role": "table",
+      "claim": "Significance stars in Tables 1 and 4",
+      "location": "Tables 1 and 4",
+      "status": "inconclusive",
+      "reason": "Some mirrored cells carry different stars, for example 0.32* and 0.32** in Table 1. Table 4 does not state its sample size."
+    },
+    {
+      "role": "other",
+      "claim": "Study 1 sample size",
+      "location": "Abstract and Methods",
+      "status": "inconclusive",
+      "reason": "The abstract gives 132 participants and df of 130. The Methods and tables give 135 and df of 133."
+    },
+    {
+      "role": "other",
+      "claim": "Demographic percentages",
+      "location": "Participants sections",
+      "status": "inconclusive",
+      "reason": "The Study 1 ethnicity percentages sum to 99.09 and the Study 2 youth percentages to 104.0. The denominators are not stated."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary material and raw data",
+      "location": "Article record",
+      "status": "unavailable",
+      "reason": "None is listed in the cached source."
+    }
+  ],
   "checks": [
     {
       "id": "chk-3",
@@ -71,18 +174,46 @@
           "0.001"
         ]
       },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6491743",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tests of the a priori hypotheses were conducted using Bonferroni adjusted alpha levels.",
+          "xpath": ".//body"
+        }
+      ],
       "params": {
+        "tails": 2,
         "test_type": "r",
         "stat": -0.43,
+        "stat_decimals": 2,
         "reported_p": 0.001,
         "p_operator": "<",
-        "df1": 133.0,
-        "tails": 2,
-        "p_decimals": 3
+        "p_decimals": 3,
+        "df1": 133
       },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Attachment anxiety and not-worrying, r(133) = -0.43 / stat",
+          "literal": "-0.43"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Attachment anxiety and not-worrying, r(133) = -0.43 / reported_p",
+          "literal": "0.001"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Attachment anxiety and not-worrying, r(133) = -0.43 / df1",
+          "literal": "133"
+        }
+      },
+      "counterfactual_summary": "r(133) = -0.43 gives t = 5.49 and a two-tailed p below 0.000001, consistent with p < 0.001.",
       "falsification_checks": {
         "methods_quote": "Tests of the a priori hypotheses were conducted using Bonferroni adjusted alpha levels."
-      }
+      },
+      "description": "Attachment anxiety and not-worrying, r(133) = -0.43"
     },
     {
       "id": "chk-4",
@@ -99,18 +230,46 @@
           "0.05"
         ]
       },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6491743",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tests of the a priori hypotheses were conducted using Bonferroni adjusted alpha levels.",
+          "xpath": ".//body"
+        }
+      ],
       "params": {
+        "tails": 2,
         "test_type": "r",
         "stat": 0.18,
+        "stat_decimals": 2,
         "reported_p": 0.05,
         "p_operator": "<",
-        "df1": 133.0,
-        "tails": 2,
-        "p_decimals": 2
+        "p_decimals": 2,
+        "df1": 133
       },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Attachment anxiety and noticing, r(133) = 0.18 / stat",
+          "literal": "0.18"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Attachment anxiety and noticing, r(133) = 0.18 / reported_p",
+          "literal": "0.05"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Attachment anxiety and noticing, r(133) = 0.18 / df1",
+          "literal": "133"
+        }
+      },
+      "counterfactual_summary": "r(133) = 0.18 gives a two-tailed p of 0.037 (0.032 to 0.042 with rounding), consistent with p < 0.05.",
       "falsification_checks": {
         "methods_quote": "Tests of the a priori hypotheses were conducted using Bonferroni adjusted alpha levels."
-      }
+      },
+      "description": "Attachment anxiety and noticing, r(133) = 0.18"
     },
     {
       "id": "chk-5",
@@ -127,18 +286,351 @@
           "0.05"
         ]
       },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6491743",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tests of the a priori hypotheses were conducted using Bonferroni adjusted alpha levels.",
+          "xpath": ".//body"
+        }
+      ],
       "params": {
+        "tails": 2,
         "test_type": "r",
         "stat": -0.2,
+        "stat_decimals": 2,
         "reported_p": 0.05,
         "p_operator": "<",
-        "df1": 133.0,
-        "tails": 2,
-        "p_decimals": 2
+        "p_decimals": 2,
+        "df1": 133
       },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Attachment avoidance and attention regulation, r(133) = -0.20 / stat",
+          "literal": "-0.20"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Attachment avoidance and attention regulation, r(133) = -0.20 / reported_p",
+          "literal": "0.05"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Attachment avoidance and attention regulation, r(133) = -0.20 / df1",
+          "literal": "133"
+        }
+      },
+      "counterfactual_summary": "r(133) = -0.20 gives a two-tailed p of 0.020, consistent with p < 0.05.",
       "falsification_checks": {
         "methods_quote": "Tests of the a priori hypotheses were conducted using Bonferroni adjusted alpha levels."
-      }
+      },
+      "description": "Attachment avoidance and attention regulation, r(133) = -0.20"
+    },
+    {
+      "id": "chk-maia-anova-f-p",
+      "check_type": "nhst",
+      "claimed_verdict": "DECISION_P_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc6491743",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "MAIA: F (3,129) = 11.96, p = 0.41",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6491743",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "All of the questionnaires listed were scored and an ANOVA run on each one to make sure that scores did not differ by assigned narrative condition.",
+          "xpath": ".//body"
+        }
+      ],
+      "params": {
+        "test_type": "F",
+        "stat": 11.96,
+        "stat_decimals": 2,
+        "reported_p": 0.41,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "df1": 3,
+        "df2": 129
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "MAIA scores by narrative condition, F(3,129) = 11.96, p = 0.41 / stat",
+          "literal": "11.96"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "MAIA scores by narrative condition, F(3,129) = 11.96, p = 0.41 / reported_p",
+          "literal": "0.41"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "MAIA scores by narrative condition, F(3,129) = 11.96, p = 0.41 / df1",
+          "literal": "3"
+        },
+        "df2": {
+          "locator": 0,
+          "cell": "MAIA scores by narrative condition, F(3,129) = 11.96, p = 0.41 / df2",
+          "literal": "129"
+        }
+      },
+      "counterfactual_summary": "F(3,129) = 11.96 gives p = 0.0000006, against the printed 0.41. A p value of 0.41 needs an F of about 0.97.",
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "All of the questionnaires listed were scored and an ANOVA run on each one to make sure that scores did not differ by assigned narrative condition.",
+        "tailedness_verified": true
+      },
+      "description": "MAIA scores by narrative condition, F(3,129) = 11.96, p = 0.41"
+    },
+    {
+      "id": "chk-ecrs-anova-f-p",
+      "check_type": "nhst",
+      "claimed_verdict": "DECISION_P_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc6491743",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "ECRS: F (3,131) = 42.20, p = 0.94.",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6491743",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "All of the questionnaires listed were scored and an ANOVA run on each one to make sure that scores did not differ by assigned narrative condition.",
+          "xpath": ".//body"
+        }
+      ],
+      "params": {
+        "test_type": "F",
+        "stat": 42.2,
+        "stat_decimals": 2,
+        "reported_p": 0.94,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "df1": 3,
+        "df2": 131
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "ECRS scores by narrative condition, F(3,131) = 42.20, p = 0.94 / stat",
+          "literal": "42.20"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "ECRS scores by narrative condition, F(3,131) = 42.20, p = 0.94 / reported_p",
+          "literal": "0.94"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "ECRS scores by narrative condition, F(3,131) = 42.20, p = 0.94 / df1",
+          "literal": "3"
+        },
+        "df2": {
+          "locator": 0,
+          "cell": "ECRS scores by narrative condition, F(3,131) = 42.20, p = 0.94 / df2",
+          "literal": "131"
+        }
+      },
+      "counterfactual_summary": "F(3,131) = 42.20 gives a p value of about 4 in 10 to the 19th power, against the printed 0.94. A p value of 0.94 needs an F of about 0.13.",
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "All of the questionnaires listed were scored and an ANOVA run on each one to make sure that scores did not differ by assigned narrative condition.",
+        "tailedness_verified": true
+      },
+      "description": "ECRS scores by narrative condition, F(3,131) = 42.20, p = 0.94"
+    },
+    {
+      "id": "chk-avoidance-trust-r-p",
+      "check_type": "nhst",
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "source_locator": {
+        "source_id": "pmc_pmc6491743",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "trust, r (133) = -0.26, p < 0.001.",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6491743",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tests of the a priori hypotheses were conducted using Bonferroni adjusted alpha levels.",
+          "xpath": ".//body"
+        },
+        {
+          "source_id": "pmc_pmc6491743",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "ECRS Avoidant -0.14 -0.10 -0.03 -0.20* -0.04 -0.13 -0.12 -0.26** ∗ p < 0.05, ∗∗ p < 0.01 .",
+          "xpath": ".//table-wrap[@id='T3']"
+        }
+      ],
+      "params": {
+        "tails": 2,
+        "test_type": "r",
+        "stat": -0.26,
+        "stat_decimals": 2,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "p_decimals": 3,
+        "df1": 133
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Attachment avoidance and trust, r(133) = -0.26, p < 0.001 / stat",
+          "literal": "-0.26"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Attachment avoidance and trust, r(133) = -0.26, p < 0.001 / reported_p",
+          "literal": "0.001"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Attachment avoidance and trust, r(133) = -0.26, p < 0.001 / df1",
+          "literal": "133"
+        }
+      },
+      "counterfactual_summary": "r(133) = -0.26 gives a two-tailed p of 0.0023 (0.0019 to 0.0028 with rounding), which is not below 0.001. Table 3 marks the same correlation as p < 0.01, which is correct. The result stays significant at 0.05.",
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "Tests of the a priori hypotheses were conducted using Bonferroni adjusted alpha levels.",
+        "tailedness_verified": true
+      },
+      "description": "Attachment avoidance and trust, r(133) = -0.26, p < 0.001"
+    },
+    {
+      "id": "chk-study2-model-f-p",
+      "check_type": "nhst",
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "source_locator": {
+        "source_id": "pmc_pmc6491743",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "R 2 for the overall model was 8.4% with an adjusted R 2 of 4.7%. The model was statistically significant, F (1,107) = 2.92, p = 0.05.",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6491743",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "A multiple regression was run wherein mother’s scores on the parental acceptance of negative emotion and the parental rejection of negative emotion subscales of the Emotion Related Parenting Scale , Short (ERPS-S; Gottman and DeClaire, 1997 ) were entered as a predictor of a youth’s congruence score. Youth’s age and gender were also entered in the model.",
+          "xpath": ".//body"
+        },
+        {
+          "source_id": "pmc_pmc6491743",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "F 2.92 ∗ ∗ p < 0.05 .",
+          "xpath": ".//table-wrap[@id='T5']"
+        }
+      ],
+      "params": {
+        "test_type": "F",
+        "stat": 2.92,
+        "stat_decimals": 2,
+        "reported_p": 0.05,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "df1": 1,
+        "df2": 107
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Study 2 overall regression, F(1,107) = 2.92, p = 0.05 / stat",
+          "literal": "2.92"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Study 2 overall regression, F(1,107) = 2.92, p = 0.05 / reported_p",
+          "literal": "0.05"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Study 2 overall regression, F(1,107) = 2.92, p = 0.05 / df1",
+          "literal": "1"
+        },
+        "df2": {
+          "locator": 0,
+          "cell": "Study 2 overall regression, F(1,107) = 2.92, p = 0.05 / df2",
+          "literal": "107"
+        }
+      },
+      "counterfactual_summary": "F(1,107) = 2.92 gives p = 0.090, against the printed 0.05. The model has four predictors and N = 108, which implies degrees of freedom of (4,103), and F(4,103) = 2.92 gives p = 0.025. The printed F, degrees of freedom and p value do not agree with each other.",
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "A multiple regression was run wherein mother’s scores on the parental acceptance of negative emotion and the parental rejection of negative emotion subscales of the Emotion Related Parenting Scale , Short (ERPS-S; Gottman and DeClaire, 1997 ) were entered as a predictor of a youth’s congruence score. Youth’s age and gender were also entered in the model.",
+        "tailedness_verified": true
+      },
+      "description": "Study 2 overall regression, F(1,107) = 2.92, p = 0.05"
+    },
+    {
+      "id": "chk-t4-coaching-gender-symmetry",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc6491743",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Emotion coaching -0.01 1 -0.15 0.18* -0.31** -0.06 -0.12",
+        "xpath": ".//table-wrap[@id='T4']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6491743",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Gender -0.08 -0.22* 0.19* 0.08 0.09 -0.10 1",
+          "xpath": ".//table-wrap[@id='T4']"
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Pearson correlation of emotion coaching with gender",
+            "arm": "all pairs",
+            "time": "single assessment",
+            "population": "Study 2 pairs in Table 4",
+            "adjustment": "none",
+            "scale": "Pearson r",
+            "unit": "r",
+            "decimals": 2,
+            "value": -0.12,
+            "location": "Table 4, Emotion coaching row, Gender column"
+          },
+          "right": {
+            "endpoint": "Pearson correlation of emotion coaching with gender",
+            "arm": "all pairs",
+            "time": "single assessment",
+            "population": "Study 2 pairs in Table 4",
+            "adjustment": "none",
+            "scale": "Pearson r",
+            "unit": "r",
+            "decimals": 2,
+            "value": -0.22,
+            "location": "Table 4, Gender row, Emotion coaching column"
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 4, emotion coaching and gender, mirrored cells / inputs.left.value",
+          "literal": "-0.12"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 4, emotion coaching and gender, mirrored cells / inputs.right.value",
+          "literal": "-0.22"
+        }
+      },
+      "counterfactual_summary": "A correlation matrix must show the same value in both mirrored cells. Table 4 prints -0.12 in one and -0.22 with a significance star in the other.",
+      "falsification_checks": {
+        "matched_context": "Both cells give the Pearson correlation of the same two variables in the same table.",
+        "alternative_explanation_checked": "Rounding allows a difference of at most 0.01. A Pearson matrix is symmetric, and pairwise missing data would affect both cells equally."
+      },
+      "description": "Table 4 correlation between emotion coaching and gender"
     }
   ]
 }
