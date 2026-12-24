@@ -1,0 +1,322 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc11424508",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This paper describes a computer model that estimates when people will develop coronary heart disease, using blood DNA methylation and health measurements. The headline accuracy figures match the paper's own tables. However, two sentences in the Results label 0.853 and 0.864 as AUROC values, while the table lists those numbers as C-index values; the table's AUROC values for those two rows are 0.893 and 0.905. The mislabel does not change which feature set ranks higher.",
+  "work_meta": {
+    "title": "AESurv: autoencoder survival analysis for accurate early prediction of coronary heart disease.",
+    "doi": "10.1093/bib/bbae479",
+    "pmcid": "PMC11424508",
+    "openalex_id": "",
+    "pub_year": 2024,
+    "journal_name": "Briefings in bioinformatics",
+    "journal_issn": "1467-5463",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Yike Shen",
+        "orcid": "0000-0001-8480-8258",
+        "position": "first"
+      },
+      {
+        "name": "Arce Domingo-Relloso",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Allison Kupsco",
+        "orcid": "0000-0001-8760-2730",
+        "position": "middle"
+      },
+      {
+        "name": "Marianthi-Anna Kioumourtzoglou",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Feng Gao",
+        "orcid": "0000-0002-1641-2101",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Texas at Arlington",
+        "ror": null
+      },
+      {
+        "name": "Columbia University Mailman School of Public Health",
+        "ror": null
+      },
+      {
+        "name": "Fielding School of Public Health",
+        "ror": null
+      },
+      {
+        "name": "David Geffen School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIEHS NIH HHS",
+      "NHLBI NIH HHS",
+      "National Heart, Lung, and Blood Institute",
+      "U.S. Department of Health and Human Services",
+      "WHI NIH HHS",
+      "National Institute of Environmental Health Sciences"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "AESurv has the highest SHS C-index (0.864 ± 0.009) and mean AUROC (0.905 ± 0.009) of the compared models",
+      "location": "Results, paragraph on best model performance; Table 2 SHS block, AESurv row",
+      "status": "untested",
+      "reason": "Script comparison: both printed values agree with the Table 2 AESurv row. Not sealed as a kernel check; the ranking claim is comparative, not a single printed statistic."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract reports time-to-event mean AUROC 0.905 ± 0.009 for AESurv",
+      "location": "Abstract, results sentence",
+      "status": "untested",
+      "reason": "Script comparison: agrees with the Table 2 SHS AESurv AUROC cell. Not sealed as a kernel check."
+    },
+    {
+      "role": "text",
+      "claim": "DNA methylation features alone: AUROC 0.853 ± 0.01",
+      "location": "Results, sentence after the clinical-features ablation; Table 2 DNA methylation block, AESurv row",
+      "status": "discrepancy",
+      "check_id": "chk-1"
+    },
+    {
+      "role": "text",
+      "claim": "DNA methylation plus clinical features: AUROC 0.864 ± 0.009",
+      "location": "Results, same sentence; Table 2 SHS block, AESurv row",
+      "status": "discrepancy",
+      "check_id": "chk-2"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 embedding-size rows (2 to 512): C-index and mean AUROC with SD",
+      "location": "Table 1",
+      "status": "untested",
+      "reason": "Printed means over five repeat runs with no per-run sample size; no kernel check applies. Row 32 agrees with the text and with Table 2 by script comparison; the 512 row is absent from the Methods list of embedding sizes."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 DNA methylation block, remaining rows (DeepSurv, RSF, GBRTS, CPH)",
+      "location": "Table 2, DNA methylation features (635) block",
+      "status": "untested",
+      "reason": "No text value quotes these cells; no kernel check applies to printed means without a per-run sample size."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 SHS block, remaining rows (DeepSurv, RSF, GBRTS, CPH)",
+      "location": "Table 2, SHS block",
+      "status": "untested",
+      "reason": "Text values for these rows (C-index and AUROC) agree with the cells by script comparison; not sealed as kernel checks."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 clinical-features block (25 features), all five models",
+      "location": "Table 2, clinical features (25) block",
+      "status": "inconclusive",
+      "reason": "The text ranks clinical-only features below DNA-only features. That holds for AESurv, DeepSurv, CPH and GBRTS but not for RSF (clinical C-index 0.694 and AUROC 0.742; DNA-only 0.645 and 0.670). Comparative wording with no kernel ranking check."
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 WHI rows (AESurv, DeepSurv, RSF, GBRTS, CPH, CPH-Splines), C-index with SD",
+      "location": "Table 3",
+      "status": "untested",
+      "reason": "All six values agree with the Results text by script comparison. RSF and GBRTS print the identical value 0.457 ± 0.014; no kernel check tests duplicated printed rows and no per-run sample size is printed."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Table S1 (clinical feature list)",
+      "location": "Supplement referenced in Methods",
+      "status": "unavailable",
+      "reason": "Supplementary file not retrieved from the cached source. The 25-feature count is checked only through the Methods input count (635 + 25 = 660)."
+    },
+    {
+      "role": "text",
+      "claim": "SHS cohort: 749 incident CHD events, 338 fatal and 411 non-fatal",
+      "location": "Methods, Strong Heart Study paragraph",
+      "status": "untested",
+      "reason": "338 + 411 = 749 reconciles exactly. This is a count-only sum with no printed percentage, so it is not a substantive check."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Results, DNA methylation features alone sentence",
+            "endpoint": "time-to-event performance, AESurv",
+            "time": "five-fold cross-validated mean",
+            "arm": "AESurv",
+            "population": "SHS, DNA methylation features only",
+            "adjustment": "none",
+            "scale": "index",
+            "unit": "AUROC",
+            "value": 0.853,
+            "decimals": 3
+          },
+          "right": {
+            "location": "Table 2, DNA methylation features (635) block, AESurv row, mean AUROC column",
+            "endpoint": "time-to-event performance, AESurv",
+            "time": "five-fold cross-validated mean",
+            "arm": "AESurv",
+            "population": "SHS, DNA methylation features only",
+            "adjustment": "none",
+            "scale": "index",
+            "unit": "AUROC",
+            "value": 0.893,
+            "decimals": 3
+          }
+        }
+      },
+      "description": "AESurv, DNA methylation features alone, SHS: the Results sentence labels 0.853 as AUROC; Table 2 gives mean AUROC 0.893 for the same row (its C-index cell is 0.853).",
+      "source_locator": {
+        "source_id": "pmc_pmc11424508",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "of CHD prediction using 635 DNA methylation features alone had slightly worse performance (AUROC = 0.853 ± 0.01) than using both DNA methylation and clinical features (AUROC = 0.864 ± 0.009) ( Table",
+        "xpath": ".//sec[@id='sec11']",
+        "anchored_numbers": [
+          "0.853"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11424508",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "± 0.029 CPH 0.855 ± 0.014 0.898 ± 0.015 DNA methylation features (635) AESurv 0.853 ± 0.01 0.893 ± 0.009 DeepSurv 0.845 ± 0.013 0.885 ± 0.011 RSF 0.645 ± 0.027 0.670 ± 0.031 GBRTS 0.689 ±",
+          "xpath": ".//table-wrap[@id='TB2']",
+          "anchored_numbers": [
+            "0.893"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11424508",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "GBRTS = gradient boosted survival analysis model, CPH = Cox proportional hazard model. SHS DNA methylation features (635) + Clinical features (25) Model C-index mean AUROC AESurv 0.864 ± 0.009 0.905 ± 0.009 DeepSurv",
+          "xpath": ".//table-wrap[@id='TB2']",
+          "anchored_numbers": [
+            "0.864",
+            "0.905"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results sentence, AUROC for DNA methylation features alone",
+          "literal": "0.853"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 2 DNA methylation features (635) block, AESurv row, mean AUROC column",
+          "literal": "0.893"
+        }
+      },
+      "counterfactual_summary": "Text 0.853 versus table AUROC 0.893: difference 0.040, bounds 0.039 to 0.041 from half-unit rounding (0.0005) on each printed three-decimal value. Table 2 C-index for the same row is 0.853, so the kernel returns REPRODUCED_CLEAN when the sentence is read as a C-index (difference 0.000). The sentence names AUROC explicitly and the table prints a separate AUROC column, so the mismatch is recorded, not cleared. The value that would reproduce the printed AUROC sentence is 0.893.",
+      "falsification_checks": {
+        "matched_context": "Both sides describe AESurv on the Strong Heart Study with DNA methylation features only (635 CpG sites), as five-fold cross-validated mean performance with the printed SD, reported to three decimals. Same endpoint, scale (index) and unit (AUROC) on both sides. The table's header row reads 'Model C-index mean AUROC', so the AUROC column is the printed mean AUROC.",
+        "alternative_explanation_checked": "Alternative 1, labeling: the sentence meant the C-index. Rerunning the kernel with unit C-index on both sides gives 0.853 = 0.853 and REPRODUCED_CLEAN; this accounts for the number but not for the word AUROC. Alternative 2, rounding: a difference of 0.040 is outside the half-unit tolerance at three decimals (bounds 0.039 to 0.041). Alternative 3, a different row: the DeepSurv row of the same block has AUROC 0.885, not 0.853, and the CPH row has C-index 0.845, so no other printed row reproduces 0.853 as an AUROC. Alternative 4, a different AESurv variant: the paper prints no other DNA-only AESurv value."
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-2",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Results, DNA methylation plus clinical features sentence",
+            "endpoint": "time-to-event performance, AESurv",
+            "time": "five-fold cross-validated mean",
+            "arm": "AESurv",
+            "population": "SHS, DNA methylation plus clinical features",
+            "adjustment": "none",
+            "scale": "index",
+            "unit": "AUROC",
+            "value": 0.864,
+            "decimals": 3
+          },
+          "right": {
+            "location": "Table 2, SHS DNA methylation features (635) + Clinical features (25) block, AESurv row, mean AUROC column",
+            "endpoint": "time-to-event performance, AESurv",
+            "time": "five-fold cross-validated mean",
+            "arm": "AESurv",
+            "population": "SHS, DNA methylation plus clinical features",
+            "adjustment": "none",
+            "scale": "index",
+            "unit": "AUROC",
+            "value": 0.905,
+            "decimals": 3
+          }
+        }
+      },
+      "description": "AESurv, DNA methylation plus clinical features, SHS: the Results sentence labels 0.864 as AUROC; Table 2 gives mean AUROC 0.905 for the same row (its C-index cell is 0.864).",
+      "source_locator": {
+        "source_id": "pmc_pmc11424508",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "of CHD prediction using 635 DNA methylation features alone had slightly worse performance (AUROC = 0.853 ± 0.01) than using both DNA methylation and clinical features (AUROC = 0.864 ± 0.009) ( Table",
+        "xpath": ".//sec[@id='sec11']",
+        "anchored_numbers": [
+          "0.864"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11424508",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "GBRTS = gradient boosted survival analysis model, CPH = Cox proportional hazard model. SHS DNA methylation features (635) + Clinical features (25) Model C-index mean AUROC AESurv 0.864 ± 0.009 0.905 ± 0.009 DeepSurv",
+          "xpath": ".//table-wrap[@id='TB2']",
+          "anchored_numbers": [
+            "0.864",
+            "0.905"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results sentence, AUROC for DNA methylation plus clinical features",
+          "literal": "0.864"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 2 SHS block, AESurv row, mean AUROC column",
+          "literal": "0.905"
+        }
+      },
+      "counterfactual_summary": "Text 0.864 versus table AUROC 0.905: difference 0.041, bounds 0.040 to 0.042 from half-unit rounding (0.0005) on each printed three-decimal value. Table 2 C-index for the same row is 0.864, so the kernel returns REPRODUCED_CLEAN when the sentence is read as a C-index (difference 0.000). The sentence names AUROC explicitly and the table prints a separate AUROC column, so the mismatch is recorded, not cleared. The value that would reproduce the printed AUROC sentence is 0.905.",
+      "falsification_checks": {
+        "matched_context": "Both sides describe AESurv on the Strong Heart Study with DNA methylation plus clinical features, as five-fold cross-validated mean performance with the printed SD, reported to three decimals. Same endpoint, scale (index) and unit (AUROC) on both sides. The Table 2 SHS block shares the header row 'Model C-index mean AUROC'.",
+        "alternative_explanation_checked": "Alternative 1, labeling: the sentence meant the C-index. Rerunning the kernel with unit C-index on both sides gives 0.864 = 0.864 and REPRODUCED_CLEAN; this accounts for the number but not for the word AUROC. Alternative 2, rounding: a difference of 0.041 is outside the half-unit tolerance at three decimals (bounds 0.040 to 0.042). Alternative 3, a different row: the paper's other SHS rows have AUROC values of 0.897, 0.898, 0.719 and 0.757, none equal to 0.864 or 0.905 apart from the AESurv row itself. Alternative 4, the Table 1 embedding-32 row: it prints the same 0.864 C-index and 0.905 AUROC, so it agrees with Table 2 and does not change the mismatch."
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    }
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Both mismatches are AUROC labels on two Results values. Model ranking and the DNA-only versus combined ordering hold under the printed table values."
+}
