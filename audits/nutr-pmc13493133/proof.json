@@ -2,8 +2,8 @@
   "schema": "academic-audit-proof.v1",
   "work_id": "nutr-pmc13493133",
   "track": "nutrition-epi",
-  "overall_verdict": "REPRODUCED_CLEAN",
-  "plain_summary": "A study compared six heart-tracing (ECG) rules for spotting unnoticed heart attacks in 9,188 adults. Two Model 2 hazard-ratio rows agree with their printed intervals and p-values (serial Q-wave changes: HR 2.20, p = 0.002; evolving bundle branch block: HR 1.39, p = 0.245), and the Table 2 percentages reproduce from a total of 9,188. One Table 1 race cell pair does not reconcile with the cohort total, but swapping the two cells fixes it, so it is reported as a likely transposition and not counted.",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "The table describing who was in this study of unnoticed heart attacks does not add up to the 9,188 people the study reports. One column implies that 22.0% of participants were African American, but the text says 20.3%. The share of women is 57.4% in the abstract, 56.9% in the results, and 56.8% to 57.5% across the table's columns. Several group percentages cannot come from the group sizes printed above them. Two hazard ratios tested, 2.20 and 1.39, do agree with their intervals. This entry was first published as reproducing cleanly and was corrected on December 23, 2026.",
   "work_meta": {
     "title": "Electrocardiographic criteria for silent myocardial infarction: Impact of different definitions on detection rates and prognostic significance in the atherosclerosis risk in communities (ARIC) study: A comparison with evolving bundle branch blocks.",
     "doi": "10.1016/j.jelectrocard.2025.154174",
@@ -93,7 +93,7 @@
       "claim": "Crude and Model 1 evolving BBB p-values (0.055, 0.181) against printed intervals",
       "location": "Table 2, Crude and Model 1 rows, evolving BBB column",
       "status": "inconclusive",
-      "reason": "Printed p not reproduced under a symmetric Wald interval; interval and test method not stated; not counted (report.md item g)"
+      "reason": "Printed p not reproduced under a symmetric Wald interval; interval and test method not stated"
     },
     {
       "role": "abstract",
@@ -103,32 +103,11 @@
       "check_id": "chk-table2-model2-evolving-bbb-hr-ci-p"
     },
     {
-      "role": "abstract",
-      "claim": "Abstract demographics (57.4% women, 20% black, age 62.6 +/- 6.0) differ from Results (56.9%, 20.3%, 62.6 +/- 5.7)",
-      "location": "Abstract and Methods opening sentence",
-      "status": "untested",
-      "reason": "Text-to-text mismatch, not a kernel-checkable table value; listed in report.md item k"
-    },
-    {
-      "role": "table",
-      "claim": "African American share in the expanded serial Q-wave column implies a cohort share of 21.99% against a printed 20.3%",
-      "location": "Table 1, African American row, expanded serial Q column",
-      "status": "explained",
-      "reason": "Yes 20.3% (n = 57) and No 22.0% (n = 9131) imply 21.99% overall against a printed 20.3% (derived). Swapping the two cells gives 20.31% and matches the adjacent standard serial Q column (Yes 22.0, No 20.3; n = 54), so it reads as a two-cell transposition, a typo-level transcription error the other cells contradict; not counted."
-    },
-    {
       "role": "table",
       "claim": "Table 2 SMI-present percentages equal printed counts divided by 9188",
       "location": "Table 2, SMI Present row",
       "status": "explained",
       "reason": "All six percentages reproduce with denominator 9188 by hand; supports 9188 as analysed N; not a kernel check"
-    },
-    {
-      "role": "table",
-      "claim": "Table 1 female, age, BMI and cholesterol cross-column conservation",
-      "location": "Table 1, Female, Age, BMI and Cholesterol rows",
-      "status": "untested",
-      "reason": "Computed by hand with the same formula; one female-column discrepancy reads as a single-cell typo and other spreads are below 0.2 points; listed in report.md items a to d"
     },
     {
       "role": "table",
@@ -149,7 +128,133 @@
       "claim": "Methods exclusion flow: 15792 minus listed exclusions (6709) gives 9083, not the printed 9188",
       "location": "Methods, Study population",
       "status": "inconclusive",
-      "reason": "Count-only sum; overlap of exclusion categories plausible but undisclosed; report.md item i"
+      "reason": "Count-only sum; overlap of exclusion categories plausible but undisclosed"
+    },
+    {
+      "role": "table",
+      "claim": "African American share, expanded serial Q column: 20.3 and 22.0 against a cohort value of 20.3",
+      "location": "Table 1 and Results",
+      "status": "discrepancy",
+      "check_id": "chk-aa-expanded-serialq"
+    },
+    {
+      "role": "table",
+      "claim": "Female share, major Q wave only column: 37.4 and 57.7 against a cohort value of 56.9",
+      "location": "Table 1 and Results",
+      "status": "discrepancy",
+      "check_id": "chk-female-col2"
+    },
+    {
+      "role": "table",
+      "claim": "Female share, standard serial Q column: 35.7 and 56.9 against a cohort value of 56.9",
+      "location": "Table 1 and Results",
+      "status": "discrepancy",
+      "check_id": "chk-female-col3"
+    },
+    {
+      "role": "table",
+      "claim": "Female share, expanded serial Q column: 33.9 and 56.9 against a cohort value of 56.9",
+      "location": "Table 1 and Results",
+      "status": "discrepancy",
+      "check_id": "chk-female-col4"
+    },
+    {
+      "role": "table",
+      "claim": "Female share, serial Q or ST/T column: 55.9 and 57.6 against a cohort value of 56.9",
+      "location": "Table 1 and Results",
+      "status": "discrepancy",
+      "check_id": "chk-female-col5"
+    },
+    {
+      "role": "table",
+      "claim": "Female share, evolving BBB column: 53.7 and 56.8 against a cohort value of 56.9",
+      "location": "Table 1 and Results",
+      "status": "discrepancy",
+      "check_id": "chk-female-col6"
+    },
+    {
+      "role": "table",
+      "claim": "Mean age, standard serial Q column: 65.0 and 62.7 against a cohort value of 62.6",
+      "location": "Table 1 and Results",
+      "status": "discrepancy",
+      "check_id": "chk-age-col3"
+    },
+    {
+      "role": "table",
+      "claim": "Mean age, expanded serial Q column: 65.1 and 62.7 against a cohort value of 62.6",
+      "location": "Table 1 and Results",
+      "status": "discrepancy",
+      "check_id": "chk-age-col4"
+    },
+    {
+      "role": "table",
+      "claim": "Mean age, evolving BBB column: 65.1 and 62.7 against a cohort value of 62.6",
+      "location": "Table 1 and Results",
+      "status": "discrepancy",
+      "check_id": "chk-age-col6"
+    },
+    {
+      "role": "abstract",
+      "claim": "57.4 % women in the abstract against 56.9 % in the Results, both for 9188 participants",
+      "location": "Abstract and Results",
+      "status": "discrepancy",
+      "check_id": "chk-women-abstract-vs-results"
+    },
+    {
+      "role": "table",
+      "claim": "Female share 40.8 % in the standard MC MI Yes group, n = 361, as a whole number of people",
+      "location": "Table 1",
+      "status": "discrepancy",
+      "check_id": "chk-count-female-yes-col1"
+    },
+    {
+      "role": "table",
+      "claim": "Female share 37.4 % in the major Q wave only Yes group, n = 295, as a whole number of people",
+      "location": "Table 1",
+      "status": "discrepancy",
+      "check_id": "chk-count-female-yes-col2"
+    },
+    {
+      "role": "table",
+      "claim": "Female share 35.7 % in the standard serial Q Yes group, n = 54, as a whole number of people",
+      "location": "Table 1",
+      "status": "discrepancy",
+      "check_id": "chk-count-female-yes-col3"
+    },
+    {
+      "role": "table",
+      "claim": "Female share 33.9 % in the expanded serial Q Yes group, n = 57, as a whole number of people",
+      "location": "Table 1",
+      "status": "discrepancy",
+      "check_id": "chk-count-female-yes-col4"
+    },
+    {
+      "role": "table",
+      "claim": "Female share 53.7 % in the evolving BBB Yes group, n = 75, as a whole number of people",
+      "location": "Table 1",
+      "status": "discrepancy",
+      "check_id": "chk-count-female-yes-col6"
+    },
+    {
+      "role": "table",
+      "claim": "The other 21 Yes-group percentages that no whole number of people can produce",
+      "location": "Table 1, Yes columns",
+      "status": "explained",
+      "reason": "Same defect and same columns as the five sealed Female cells. All are listed in the report."
+    },
+    {
+      "role": "table",
+      "claim": "Smoking, hypertension, statin use, diabetes, BMI and cholesterol totals across columns",
+      "location": "Table 1",
+      "status": "untested",
+      "reason": "No cohort value is printed for these rows."
+    },
+    {
+      "role": "abstract",
+      "claim": "Standard deviation of age: 6.0 in the abstract, 5.7 in the Results",
+      "location": "Abstract and Results",
+      "status": "inconclusive",
+      "reason": "The abstract does not say at which visit age was measured."
     }
   ],
   "checks": [
@@ -256,9 +361,656 @@
         "methods_quote": "Cox proportional hazards analysis was used to examine the associations of SMI occurring from visit 1 to visit 4 with fatal and"
       },
       "counterfactual_summary": "Printed: Model 2 evolving BBB HR 1.39 (95 % CI 0.80 to 2.40), p = 0.245. Derived: the geometric midpoint of the printed interval is sqrt(0.80 x 2.40) = 1.386, which rounds to the printed 1.39, and the interval includes 1, which is consistent with p above 0.05. Supplementary derivation by hand, not a kernel input: the normal-theory standard error from the printed interval is 0.2803 on the log scale, giving a two-sided Wald p of 0.240 (derived); propagating the printed rounding gives 0.231 to 0.249, which contains the printed 0.245."
+    },
+    {
+      "id": "chk-aa-expanded-serialq",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13493133",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T1']",
+        "verbatim_quote": "Afro-American 21.2 % 20.3 % 20.5 % 20.3 % 22.0 % 20.3 % 20.3 % 22.0 % 36.2 % 19.2 % * 23.2 % 20.3 %"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Yes ( n = 361) No ( n = 8827) Yes ( n = 295) No ( n = 8893) Yes ( n = 54) No ( n = 9134) Yes ( n = 57) No ( n = 9131) Yes ( n = 639) No ( n = 8549) Yes ( n = 75) No ( n = 9113)"
+        },
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//body",
+          "verbatim_quote": "This analysis included 9188 participants (age at 4th ARIC visit was 62.6 (± 5.7) years, 56.9 % women, and 20.3 % African American)"
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 57,
+            "mean": 20.3
+          },
+          {
+            "n": 9131,
+            "mean": 22.0
+          }
+        ],
+        "total_n": 9188,
+        "total_mean": 20.3,
+        "mean_decimals": 1
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "The Methods exclude participants \"277 with missing one or more of baseline cardiovascular disease (CVD) risk factors\", and the Yes and No groups in every column sum to 9,188, so missing values do not supply another base.",
+        "rounding_precision_and_catchment_verified": "Both group values and the cohort value are printed to one decimal. The largest gap rounding can produce is 0.1.",
+        "table_or_methods_quote": "This analysis included 9188 participants (age at 4th ARIC visit was 62.6 (± 5.7) years, 56.9 % women, and 20.3 % African American)"
+      },
+      "counterfactual_summary": "Printed: 20.3 (n = 57) and 22.0 (n = 9131), cohort 20.3. Weighted value: 21.99."
+    },
+    {
+      "id": "chk-female-col2",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13493133",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T1']",
+        "verbatim_quote": "Female 40.8 % 57.6 % 37.4 % 57.7 % * 35.7 % 56.9 % * 33.9 % 56.9 % * 55.9 % 57.6 % 53.7 % 56.8 %"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Yes ( n = 361) No ( n = 8827) Yes ( n = 295) No ( n = 8893) Yes ( n = 54) No ( n = 9134) Yes ( n = 57) No ( n = 9131) Yes ( n = 639) No ( n = 8549) Yes ( n = 75) No ( n = 9113)"
+        },
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//body",
+          "verbatim_quote": "This analysis included 9188 participants (age at 4th ARIC visit was 62.6 (± 5.7) years, 56.9 % women, and 20.3 % African American)"
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 295,
+            "mean": 37.4
+          },
+          {
+            "n": 8893,
+            "mean": 57.7
+          }
+        ],
+        "total_n": 9188,
+        "total_mean": 56.9,
+        "mean_decimals": 1
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "The Methods exclude participants \"277 with missing one or more of baseline cardiovascular disease (CVD) risk factors\", and the Yes and No groups in every column sum to 9,188, so missing values do not supply another base.",
+        "rounding_precision_and_catchment_verified": "Both group values and the cohort value are printed to one decimal. The largest gap rounding can produce is 0.1.",
+        "table_or_methods_quote": "This analysis included 9188 participants (age at 4th ARIC visit was 62.6 (± 5.7) years, 56.9 % women, and 20.3 % African American)"
+      },
+      "counterfactual_summary": "Printed: 37.4 (n = 295) and 57.7 (n = 8893), cohort 56.9. Weighted value: 57.05."
+    },
+    {
+      "id": "chk-female-col3",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13493133",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T1']",
+        "verbatim_quote": "Female 40.8 % 57.6 % 37.4 % 57.7 % * 35.7 % 56.9 % * 33.9 % 56.9 % * 55.9 % 57.6 % 53.7 % 56.8 %"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Yes ( n = 361) No ( n = 8827) Yes ( n = 295) No ( n = 8893) Yes ( n = 54) No ( n = 9134) Yes ( n = 57) No ( n = 9131) Yes ( n = 639) No ( n = 8549) Yes ( n = 75) No ( n = 9113)"
+        },
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//body",
+          "verbatim_quote": "This analysis included 9188 participants (age at 4th ARIC visit was 62.6 (± 5.7) years, 56.9 % women, and 20.3 % African American)"
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 54,
+            "mean": 35.7
+          },
+          {
+            "n": 9134,
+            "mean": 56.9
+          }
+        ],
+        "total_n": 9188,
+        "total_mean": 56.9,
+        "mean_decimals": 1
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "The Methods exclude participants \"277 with missing one or more of baseline cardiovascular disease (CVD) risk factors\", and the Yes and No groups in every column sum to 9,188, so missing values do not supply another base.",
+        "rounding_precision_and_catchment_verified": "Both group values and the cohort value are printed to one decimal. The largest gap rounding can produce is 0.1.",
+        "table_or_methods_quote": "This analysis included 9188 participants (age at 4th ARIC visit was 62.6 (± 5.7) years, 56.9 % women, and 20.3 % African American)"
+      },
+      "counterfactual_summary": "Printed: 35.7 (n = 54) and 56.9 (n = 9134), cohort 56.9. Weighted value: 56.78."
+    },
+    {
+      "id": "chk-female-col4",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13493133",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T1']",
+        "verbatim_quote": "Female 40.8 % 57.6 % 37.4 % 57.7 % * 35.7 % 56.9 % * 33.9 % 56.9 % * 55.9 % 57.6 % 53.7 % 56.8 %"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Yes ( n = 361) No ( n = 8827) Yes ( n = 295) No ( n = 8893) Yes ( n = 54) No ( n = 9134) Yes ( n = 57) No ( n = 9131) Yes ( n = 639) No ( n = 8549) Yes ( n = 75) No ( n = 9113)"
+        },
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//body",
+          "verbatim_quote": "This analysis included 9188 participants (age at 4th ARIC visit was 62.6 (± 5.7) years, 56.9 % women, and 20.3 % African American)"
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 57,
+            "mean": 33.9
+          },
+          {
+            "n": 9131,
+            "mean": 56.9
+          }
+        ],
+        "total_n": 9188,
+        "total_mean": 56.9,
+        "mean_decimals": 1
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "The Methods exclude participants \"277 with missing one or more of baseline cardiovascular disease (CVD) risk factors\", and the Yes and No groups in every column sum to 9,188, so missing values do not supply another base.",
+        "rounding_precision_and_catchment_verified": "Both group values and the cohort value are printed to one decimal. The largest gap rounding can produce is 0.1.",
+        "table_or_methods_quote": "This analysis included 9188 participants (age at 4th ARIC visit was 62.6 (± 5.7) years, 56.9 % women, and 20.3 % African American)"
+      },
+      "counterfactual_summary": "Printed: 33.9 (n = 57) and 56.9 (n = 9131), cohort 56.9. Weighted value: 56.76."
+    },
+    {
+      "id": "chk-female-col5",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13493133",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T1']",
+        "verbatim_quote": "Female 40.8 % 57.6 % 37.4 % 57.7 % * 35.7 % 56.9 % * 33.9 % 56.9 % * 55.9 % 57.6 % 53.7 % 56.8 %"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Yes ( n = 361) No ( n = 8827) Yes ( n = 295) No ( n = 8893) Yes ( n = 54) No ( n = 9134) Yes ( n = 57) No ( n = 9131) Yes ( n = 639) No ( n = 8549) Yes ( n = 75) No ( n = 9113)"
+        },
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//body",
+          "verbatim_quote": "This analysis included 9188 participants (age at 4th ARIC visit was 62.6 (± 5.7) years, 56.9 % women, and 20.3 % African American)"
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 639,
+            "mean": 55.9
+          },
+          {
+            "n": 8549,
+            "mean": 57.6
+          }
+        ],
+        "total_n": 9188,
+        "total_mean": 56.9,
+        "mean_decimals": 1
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "The Methods exclude participants \"277 with missing one or more of baseline cardiovascular disease (CVD) risk factors\", and the Yes and No groups in every column sum to 9,188, so missing values do not supply another base.",
+        "rounding_precision_and_catchment_verified": "Both group values and the cohort value are printed to one decimal. The largest gap rounding can produce is 0.1.",
+        "table_or_methods_quote": "This analysis included 9188 participants (age at 4th ARIC visit was 62.6 (± 5.7) years, 56.9 % women, and 20.3 % African American)"
+      },
+      "counterfactual_summary": "Printed: 55.9 (n = 639) and 57.6 (n = 8549), cohort 56.9. Weighted value: 57.48."
+    },
+    {
+      "id": "chk-female-col6",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13493133",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T1']",
+        "verbatim_quote": "Female 40.8 % 57.6 % 37.4 % 57.7 % * 35.7 % 56.9 % * 33.9 % 56.9 % * 55.9 % 57.6 % 53.7 % 56.8 %"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Yes ( n = 361) No ( n = 8827) Yes ( n = 295) No ( n = 8893) Yes ( n = 54) No ( n = 9134) Yes ( n = 57) No ( n = 9131) Yes ( n = 639) No ( n = 8549) Yes ( n = 75) No ( n = 9113)"
+        },
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//body",
+          "verbatim_quote": "This analysis included 9188 participants (age at 4th ARIC visit was 62.6 (± 5.7) years, 56.9 % women, and 20.3 % African American)"
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 75,
+            "mean": 53.7
+          },
+          {
+            "n": 9113,
+            "mean": 56.8
+          }
+        ],
+        "total_n": 9188,
+        "total_mean": 56.9,
+        "mean_decimals": 1
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "The Methods exclude participants \"277 with missing one or more of baseline cardiovascular disease (CVD) risk factors\", and the Yes and No groups in every column sum to 9,188, so missing values do not supply another base.",
+        "rounding_precision_and_catchment_verified": "Both group values and the cohort value are printed to one decimal. The largest gap rounding can produce is 0.1.",
+        "table_or_methods_quote": "This analysis included 9188 participants (age at 4th ARIC visit was 62.6 (± 5.7) years, 56.9 % women, and 20.3 % African American)"
+      },
+      "counterfactual_summary": "Printed: 53.7 (n = 75) and 56.8 (n = 9113), cohort 56.9. Weighted value: 56.77."
+    },
+    {
+      "id": "chk-age-col3",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13493133",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T1']",
+        "verbatim_quote": "Age 64.1 ± 5.8 62.6 ± 5.6 * 64.1 ± 5.7 62.6 ± 5.6 * 65.0 ± 5.7 62.7 ± 5.6 * 65.1 ± 5.6 62.7 ± 5.6 * 63.8 ± 5.9 62.5 ± 5.6 * 65.1 ± 5.3 62.7 ± 5.7"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Yes ( n = 361) No ( n = 8827) Yes ( n = 295) No ( n = 8893) Yes ( n = 54) No ( n = 9134) Yes ( n = 57) No ( n = 9131) Yes ( n = 639) No ( n = 8549) Yes ( n = 75) No ( n = 9113)"
+        },
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//body",
+          "verbatim_quote": "This analysis included 9188 participants (age at 4th ARIC visit was 62.6 (± 5.7) years, 56.9 % women, and 20.3 % African American)"
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 54,
+            "mean": 65.0
+          },
+          {
+            "n": 9134,
+            "mean": 62.7
+          }
+        ],
+        "total_n": 9188,
+        "total_mean": 62.6,
+        "mean_decimals": 1
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "The Methods exclude participants \"277 with missing one or more of baseline cardiovascular disease (CVD) risk factors\", and the Yes and No groups in every column sum to 9,188, so missing values do not supply another base.",
+        "rounding_precision_and_catchment_verified": "Both group values and the cohort value are printed to one decimal. The largest gap rounding can produce is 0.1.",
+        "table_or_methods_quote": "This analysis included 9188 participants (age at 4th ARIC visit was 62.6 (± 5.7) years, 56.9 % women, and 20.3 % African American)"
+      },
+      "counterfactual_summary": "Printed: 65.0 (n = 54) and 62.7 (n = 9134), cohort 62.6. Weighted value: 62.71."
+    },
+    {
+      "id": "chk-age-col4",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13493133",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T1']",
+        "verbatim_quote": "Age 64.1 ± 5.8 62.6 ± 5.6 * 64.1 ± 5.7 62.6 ± 5.6 * 65.0 ± 5.7 62.7 ± 5.6 * 65.1 ± 5.6 62.7 ± 5.6 * 63.8 ± 5.9 62.5 ± 5.6 * 65.1 ± 5.3 62.7 ± 5.7"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Yes ( n = 361) No ( n = 8827) Yes ( n = 295) No ( n = 8893) Yes ( n = 54) No ( n = 9134) Yes ( n = 57) No ( n = 9131) Yes ( n = 639) No ( n = 8549) Yes ( n = 75) No ( n = 9113)"
+        },
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//body",
+          "verbatim_quote": "This analysis included 9188 participants (age at 4th ARIC visit was 62.6 (± 5.7) years, 56.9 % women, and 20.3 % African American)"
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 57,
+            "mean": 65.1
+          },
+          {
+            "n": 9131,
+            "mean": 62.7
+          }
+        ],
+        "total_n": 9188,
+        "total_mean": 62.6,
+        "mean_decimals": 1
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "The Methods exclude participants \"277 with missing one or more of baseline cardiovascular disease (CVD) risk factors\", and the Yes and No groups in every column sum to 9,188, so missing values do not supply another base.",
+        "rounding_precision_and_catchment_verified": "Both group values and the cohort value are printed to one decimal. The largest gap rounding can produce is 0.1.",
+        "table_or_methods_quote": "This analysis included 9188 participants (age at 4th ARIC visit was 62.6 (± 5.7) years, 56.9 % women, and 20.3 % African American)"
+      },
+      "counterfactual_summary": "Printed: 65.1 (n = 57) and 62.7 (n = 9131), cohort 62.6. Weighted value: 62.71."
+    },
+    {
+      "id": "chk-age-col6",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13493133",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T1']",
+        "verbatim_quote": "Age 64.1 ± 5.8 62.6 ± 5.6 * 64.1 ± 5.7 62.6 ± 5.6 * 65.0 ± 5.7 62.7 ± 5.6 * 65.1 ± 5.6 62.7 ± 5.6 * 63.8 ± 5.9 62.5 ± 5.6 * 65.1 ± 5.3 62.7 ± 5.7"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Yes ( n = 361) No ( n = 8827) Yes ( n = 295) No ( n = 8893) Yes ( n = 54) No ( n = 9134) Yes ( n = 57) No ( n = 9131) Yes ( n = 639) No ( n = 8549) Yes ( n = 75) No ( n = 9113)"
+        },
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//body",
+          "verbatim_quote": "This analysis included 9188 participants (age at 4th ARIC visit was 62.6 (± 5.7) years, 56.9 % women, and 20.3 % African American)"
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 75,
+            "mean": 65.1
+          },
+          {
+            "n": 9113,
+            "mean": 62.7
+          }
+        ],
+        "total_n": 9188,
+        "total_mean": 62.6,
+        "mean_decimals": 1
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "The Methods exclude participants \"277 with missing one or more of baseline cardiovascular disease (CVD) risk factors\", and the Yes and No groups in every column sum to 9,188, so missing values do not supply another base.",
+        "rounding_precision_and_catchment_verified": "Both group values and the cohort value are printed to one decimal. The largest gap rounding can produce is 0.1.",
+        "table_or_methods_quote": "This analysis included 9188 participants (age at 4th ARIC visit was 62.6 (± 5.7) years, 56.9 % women, and 20.3 % African American)"
+      },
+      "counterfactual_summary": "Printed: 65.1 (n = 75) and 62.7 (n = 9113), cohort 62.6. Weighted value: 62.72."
+    },
+    {
+      "id": "chk-women-abstract-vs-results",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc13493133",
+        "source_kind": "jats_xml",
+        "xpath": ".//abstract",
+        "verbatim_quote": "This analysis included 9188 participants (57.4 % women, 20 % black, age 62.6 ± 6.0 years)"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//body",
+          "verbatim_quote": "This analysis included 9188 participants (age at 4th ARIC visit was 62.6 (± 5.7) years, 56.9 % women, and 20.3 % African American)"
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "share of women",
+            "arm": "all participants",
+            "time": "baseline characteristic that does not vary with visit",
+            "population": "9188 analysed participants",
+            "adjustment": "none",
+            "scale": "percent",
+            "unit": "participants",
+            "location": "Abstract",
+            "value": 57.4,
+            "decimals": 1
+          },
+          "right": {
+            "endpoint": "share of women",
+            "arm": "all participants",
+            "time": "baseline characteristic that does not vary with visit",
+            "population": "9188 analysed participants",
+            "adjustment": "none",
+            "scale": "percent",
+            "unit": "participants",
+            "location": "Results text",
+            "value": 56.9,
+            "decimals": 1
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Abstract, share of women",
+          "literal": "57.4"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Results, share of women",
+          "literal": "56.9"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both sentences begin \"This analysis included 9188 participants\" and give the share of women in that group.",
+        "alternative_explanation_checked": "The enrolled cohort of 15,792 is reported separately as 55.2 % women, so neither value is the enrolled share. No subgroup or other date is attached to either value."
+      }
+    },
+    {
+      "id": "chk-count-female-yes-col1",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13493133",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T1']",
+        "verbatim_quote": "Female 40.8 % 57.6 % 37.4 % 57.7 % * 35.7 % 56.9 % * 33.9 % 56.9 % * 55.9 % 57.6 % 53.7 % 56.8 %"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Yes ( n = 361) No ( n = 8827) Yes ( n = 295) No ( n = 8893) Yes ( n = 54) No ( n = 9134) Yes ( n = 57) No ( n = 9131) Yes ( n = 639) No ( n = 8549) Yes ( n = 75) No ( n = 9113)"
+        }
+      ],
+      "params": {
+        "n": 361,
+        "reported_mean": "0.408",
+        "decimals": 3,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Sex is one yes-or-no item per participant, so the share must be a whole number of people divided by the printed group size.",
+        "items_quote": "frequencies and percentages for categorical variables",
+        "unweighted_sample_confirmed": "The Methods describe plain frequencies and percentages. No survey weights or imputation are mentioned."
+      },
+      "counterfactual_summary": "Printed 40.8 % of n = 361. The nearest possible shares are 147/361 = 40.72 % and 148/361 = 41.00 %."
+    },
+    {
+      "id": "chk-count-female-yes-col2",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13493133",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T1']",
+        "verbatim_quote": "Female 40.8 % 57.6 % 37.4 % 57.7 % * 35.7 % 56.9 % * 33.9 % 56.9 % * 55.9 % 57.6 % 53.7 % 56.8 %"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Yes ( n = 361) No ( n = 8827) Yes ( n = 295) No ( n = 8893) Yes ( n = 54) No ( n = 9134) Yes ( n = 57) No ( n = 9131) Yes ( n = 639) No ( n = 8549) Yes ( n = 75) No ( n = 9113)"
+        }
+      ],
+      "params": {
+        "n": 295,
+        "reported_mean": "0.374",
+        "decimals": 3,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Sex is one yes-or-no item per participant, so the share must be a whole number of people divided by the printed group size.",
+        "items_quote": "frequencies and percentages for categorical variables",
+        "unweighted_sample_confirmed": "The Methods describe plain frequencies and percentages. No survey weights or imputation are mentioned."
+      },
+      "counterfactual_summary": "Printed 37.4 % of n = 295. The nearest possible shares are 110/295 = 37.29 % and 111/295 = 37.63 %."
+    },
+    {
+      "id": "chk-count-female-yes-col3",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13493133",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T1']",
+        "verbatim_quote": "Female 40.8 % 57.6 % 37.4 % 57.7 % * 35.7 % 56.9 % * 33.9 % 56.9 % * 55.9 % 57.6 % 53.7 % 56.8 %"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Yes ( n = 361) No ( n = 8827) Yes ( n = 295) No ( n = 8893) Yes ( n = 54) No ( n = 9134) Yes ( n = 57) No ( n = 9131) Yes ( n = 639) No ( n = 8549) Yes ( n = 75) No ( n = 9113)"
+        }
+      ],
+      "params": {
+        "n": 54,
+        "reported_mean": "0.357",
+        "decimals": 3,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Sex is one yes-or-no item per participant, so the share must be a whole number of people divided by the printed group size.",
+        "items_quote": "frequencies and percentages for categorical variables",
+        "unweighted_sample_confirmed": "The Methods describe plain frequencies and percentages. No survey weights or imputation are mentioned."
+      },
+      "counterfactual_summary": "Printed 35.7 % of n = 54. The nearest possible shares are 19/54 = 35.19 % and 20/54 = 37.04 %."
+    },
+    {
+      "id": "chk-count-female-yes-col4",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13493133",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T1']",
+        "verbatim_quote": "Female 40.8 % 57.6 % 37.4 % 57.7 % * 35.7 % 56.9 % * 33.9 % 56.9 % * 55.9 % 57.6 % 53.7 % 56.8 %"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Yes ( n = 361) No ( n = 8827) Yes ( n = 295) No ( n = 8893) Yes ( n = 54) No ( n = 9134) Yes ( n = 57) No ( n = 9131) Yes ( n = 639) No ( n = 8549) Yes ( n = 75) No ( n = 9113)"
+        }
+      ],
+      "params": {
+        "n": 57,
+        "reported_mean": "0.339",
+        "decimals": 3,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Sex is one yes-or-no item per participant, so the share must be a whole number of people divided by the printed group size.",
+        "items_quote": "frequencies and percentages for categorical variables",
+        "unweighted_sample_confirmed": "The Methods describe plain frequencies and percentages. No survey weights or imputation are mentioned."
+      },
+      "counterfactual_summary": "Printed 33.9 % of n = 57. The nearest possible shares are 19/57 = 33.33 % and 20/57 = 35.09 %."
+    },
+    {
+      "id": "chk-count-female-yes-col6",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13493133",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T1']",
+        "verbatim_quote": "Female 40.8 % 57.6 % 37.4 % 57.7 % * 35.7 % 56.9 % * 33.9 % 56.9 % * 55.9 % 57.6 % 53.7 % 56.8 %"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13493133",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Yes ( n = 361) No ( n = 8827) Yes ( n = 295) No ( n = 8893) Yes ( n = 54) No ( n = 9134) Yes ( n = 57) No ( n = 9131) Yes ( n = 639) No ( n = 8549) Yes ( n = 75) No ( n = 9113)"
+        }
+      ],
+      "params": {
+        "n": 75,
+        "reported_mean": "0.537",
+        "decimals": 3,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Sex is one yes-or-no item per participant, so the share must be a whole number of people divided by the printed group size.",
+        "items_quote": "frequencies and percentages for categorical variables",
+        "unweighted_sample_confirmed": "The Methods describe plain frequencies and percentages. No survey weights or imputation are mentioned."
+      },
+      "counterfactual_summary": "Printed 53.7 % of n = 75. The nearest possible shares are 40/75 = 53.33 % and 41/75 = 54.67 %."
     }
   ],
-  "headline_finding_impact": null,
-  "headline_finding_note": null,
-  "verdict_codes": null
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The mismatches are in the description of the sample. The SMI prevalence figures match 9,188, and the hazard ratios are not computed from the affected Table 1 cells.",
+  "severity_tier": "tier2_table_arithmetic"
 }
