@@ -1,0 +1,971 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc11460830",
+  "track": "nutrition-epi",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This study describes patient records from one New York City health system, and the audit checked whether the printed counts and averages add up. Eleven of the 12 checked rows reconcile, including the patient totals, the diabetes and race counts, and the averages for encounters and years in the system. One average is printed as 14.29 years for patients without diabetes in the full sample, but the printed overall average of 1.84 years and the printed diabetic average of 2.87 years cannot both hold with it: any weighting of those two subgroup values stays at or above 2.87.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Descriptive Table 2 cell; the odds ratio models do not use it. It contradicts the Results sentence on nondiabetic health care use.",
+  "severity_tier": "tier2_table_arithmetic",
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Table 2 naive nondiabetic Duration mean (14.29) cannot be the count-weighted cell that reproduces the printed naive total mean (1.84) with the diabetic cell (2.87)",
+      "location": "Table 2, Duration row, naive nondiabetic column; Table 1 total Duration",
+      "status": "discrepancy",
+      "check_id": "chk-t2-naive-duration-nondiabetic-cell"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 naive nondiabetic Duration cell is consistent with the Results sentence that nondiabetic patients had consistently lower health care use",
+      "location": "Results paragraph citing Table 2 (naive sample)",
+      "status": "discrepancy",
+      "check_id": "chk-t2-naive-duration-nondiabetic-cell"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 insufficient plus sufficient counts equal the total sample",
+      "location": "Table 1 header",
+      "status": "pass",
+      "check_id": "chk-t1-insufficient-sufficient-partition"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 naive nondiabetic plus diabetic counts equal the naive total",
+      "location": "Table 2 header",
+      "status": "pass",
+      "check_id": "chk-t2-naive-diabetes-partition"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 sufficient nondiabetic plus diabetic counts equal the sufficient total",
+      "location": "Table 2 header",
+      "status": "pass",
+      "check_id": "chk-t2-sufficient-diabetes-partition"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 raw race categories including Missing sum to the total",
+      "location": "Table 1, Raw race or ethnicity block",
+      "status": "pass",
+      "check_id": "chk-t1-raw-race-partition"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 imputed race categories sum to the total",
+      "location": "Table 1, Imputed race or ethnicity block",
+      "status": "pass",
+      "check_id": "chk-t1-imputed-race-partition"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Age mean: count-weighted subgroup means reproduce 32.13",
+      "location": "Table 1, Age row",
+      "status": "pass",
+      "check_id": "chk-t1-age-weighted-mean"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Encounters mean: count-weighted subgroup means reproduce 15.23",
+      "location": "Table 1, Encounters row",
+      "status": "pass",
+      "check_id": "chk-t1-encounters-weighted-mean"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Duration mean: count-weighted subgroup means reproduce 1.84",
+      "location": "Table 1, Duration row",
+      "status": "pass",
+      "check_id": "chk-t1-duration-weighted-mean"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 naive Encounters mean: count-weighted subgroup means reproduce 15.23",
+      "location": "Table 2, Encounters row, naive columns",
+      "status": "pass",
+      "check_id": "chk-t2-naive-encounters-weighted-mean"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 sufficient Encounters mean: count-weighted subgroup means reproduce 24.03",
+      "location": "Table 2, Encounters row, sufficient columns",
+      "status": "pass",
+      "check_id": "chk-t2-sufficient-encounters-weighted-mean"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 sufficient Duration mean: count-weighted subgroup means reproduce 2.31",
+      "location": "Table 2, Duration row, sufficient columns",
+      "status": "pass",
+      "check_id": "chk-t2-sufficient-duration-weighted-mean"
+    },
+    {
+      "role": "table",
+      "claim": "Neighborhood coverage band labels versus the Methods wording of neighborhood poverty level",
+      "location": "Table 1 and Table 2 neighborhood block; Methods paragraph 2",
+      "status": "explained",
+      "reason": "Label wording only; the band counts sum to the printed totals; not scored as a finding."
+    },
+    {
+      "role": "abstract",
+      "claim": "Headline odds ratio statements for race or ethnicity and asthma",
+      "location": "Abstract and Results, Estimated Associations sections",
+      "status": "untested",
+      "reason": "Odds ratios require model inputs and coefficient tables that are not printed in the main text; not recomputed."
+    },
+    {
+      "role": "figure",
+      "claim": "Odds ratio values shown in Figure 1",
+      "location": "Figure 1",
+      "status": "untested",
+      "reason": "No values were read from figure images; figure values are not used in any check."
+    },
+    {
+      "role": "supplement",
+      "claim": "Multimedia Appendix 1 sensitivity tables and DAG details",
+      "location": "Multimedia Appendix 1",
+      "status": "unavailable",
+      "reason": "Supplement was not in the cache and was not audited."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-t2-naive-duration-nondiabetic-cell",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc11460830",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "6168 (43.9) Encounters c , mean (SD) 14.29 (21.16) 44.90 (54.27) 22.27 (28.19) 44.90 (54.27) Duration d , mean (SD) 14.29 (21.16) 2.87 (2.06) 2.26 (1.97) 2.87 (2.06) Routine medical exam, n (%) 110,713 (25.1) 4536",
+        "xpath": ".//table-wrap[@id='T2']",
+        "anchored_numbers": [
+          "14.29"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "190,916 (69.8) 176,987 (97.8) Encounters c , mean (SD) 15.23 (23.51) 9.41 (13.15) 24.03 (31.60) Duration d , mean (SD) 1.84 (1.93) 1.53 (1.83) 2.31 (1.98) Routine medical exam, n (%) 115,249 (25.4) 32,786 (12.0) 82,463",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "1.84"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "population by diabetes status a , b . Variables Naïve—diabetes status Sufficient—diabetes status a Nondiabetic (n=440,568) Diabetic (n=14,044) Nondiabetic (n=166,992) Diabetic (n=14,044) Age (30‐44 years), n (%) 273,216",
+          "xpath": ".//table-wrap[@id='T2']",
+          "anchored_numbers": [
+            "440",
+            "568"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "naive_nondiabetic_duration",
+            "n": 440568,
+            "mean": 14.29
+          },
+          {
+            "label": "naive_diabetic_duration",
+            "n": 14044,
+            "mean": 2.87
+          }
+        ],
+        "total_n": 454612,
+        "total_mean": 1.84,
+        "mean_decimals": 2,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": true,
+        "rounding_precision_and_catchment_verified": true,
+        "table_or_methods_quote": "6168 (43.9) Encounters c , mean (SD) 14.29 (21.16) 44.90 (54.27) 22.27 (28.19) 44.90 (54.27) Duration d , mean (SD) 14.29 (21.16) 2.87 (2.06) 2.26 (1.97) 2.87 (2.06) Routine medical exam, n (%) 110,713 (25.1) 4536 || classified as diabetic (7.8%, n=14,044), obese (22.5%, n=40,761), or asthmatic (7.2%, n=13,073). Within the total naïve EHR sample, those who were classified as nondiabetic consistently had lower health care use than those"
+      },
+      "counterfactual_summary": "Printed naive nondiabetic Duration mean is 14.29 (n = 440,568) and printed naive diabetic mean is 2.87 (n = 14,044); the printed naive total mean is 1.84 (n = 454,612). The count-weighted mean of the two printed subgroup means is 13.94 (rounding bounds 13.93 to 13.94), a gap of 12.10 from the printed total. Any nonnegative weighting of the two subgroup means is at least 2.87, which exceeds the printed total 1.84 by more than the rounding allowance. Holding the diabetic cell and total fixed, the nondiabetic mean that reproduces 1.84 is 1.8072 (bounds 1.8018 to 1.8125). Weighting with the sufficient-sample nondiabetic count (166,992) and total 181,036 gives 13.40; the unweighted mean of the two cells is 8.58. No single-digit substitution in 14.29 lands in the interval that reproduces 1.84 (the printed sufficient-sample nondiabetic value is 2.26)."
+    },
+    {
+      "id": "chk-t1-age-weighted-mean",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11460830",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Variables Total sample (N=454,612) Insufficient case (n=273,576) Sufficient case a (n=181,036) Age (years), mean (SD) 32.13 (7.11) 32.02 (7.13) 32.31 (7.07) Sex (male), n (%) 171,968 (37.8) 100,964 (36.9) 71,004 (39.2)",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "32.13"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "of the New York University patient population by data sufficiency status a , b . Variables Total sample (N=454,612) Insufficient case (n=273,576) Sufficient case a (n=181,036) Age (years), mean (SD) 32.13 (7.11)",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "454",
+            "612"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "insufficient_age",
+            "n": 273576,
+            "mean": 32.02
+          },
+          {
+            "label": "sufficient_age",
+            "n": 181036,
+            "mean": 32.31
+          }
+        ],
+        "total_n": 454612,
+        "total_mean": 32.13,
+        "mean_decimals": 2,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "zip code tabulation area poverty group when census tract level data were unavailable (1%). Those with an unknown or other age or sex (<1%) were excluded from all analyses. Health care use variables of total encounters, duration"
+      }
+    },
+    {
+      "id": "chk-t1-encounters-weighted-mean",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11460830",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(5.3) 14,935 (5.5) 9062 (5.0) Recorded BMI, n (%) 367,903 (80.9) 190,916 (69.8) 176,987 (97.8) Encounters c , mean (SD) 15.23 (23.51) 9.41 (13.15) 24.03 (31.60) Duration d , mean (SD) 1.84 (1.93) 1.53 (1.83) 2.31 (1.98)",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "15.23"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "of the New York University patient population by data sufficiency status a , b . Variables Total sample (N=454,612) Insufficient case (n=273,576) Sufficient case a (n=181,036) Age (years), mean (SD) 32.13 (7.11)",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "454",
+            "612"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "insufficient_encounters",
+            "n": 273576,
+            "mean": 9.41
+          },
+          {
+            "label": "sufficient_encounters",
+            "n": 181036,
+            "mean": 24.03
+          }
+        ],
+        "total_n": 454612,
+        "total_mean": 15.23,
+        "mean_decimals": 2,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "zip code tabulation area poverty group when census tract level data were unavailable (1%). Those with an unknown or other age or sex (<1%) were excluded from all analyses. Health care use variables of total encounters, duration"
+      }
+    },
+    {
+      "id": "chk-t1-duration-weighted-mean",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11460830",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "190,916 (69.8) 176,987 (97.8) Encounters c , mean (SD) 15.23 (23.51) 9.41 (13.15) 24.03 (31.60) Duration d , mean (SD) 1.84 (1.93) 1.53 (1.83) 2.31 (1.98) Routine medical exam, n (%) 115,249 (25.4) 32,786 (12.0) 82,463",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "1.84"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "of the New York University patient population by data sufficiency status a , b . Variables Total sample (N=454,612) Insufficient case (n=273,576) Sufficient case a (n=181,036) Age (years), mean (SD) 32.13 (7.11)",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "454",
+            "612"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "insufficient_duration",
+            "n": 273576,
+            "mean": 1.53
+          },
+          {
+            "label": "sufficient_duration",
+            "n": 181036,
+            "mean": 2.31
+          }
+        ],
+        "total_n": 454612,
+        "total_mean": 1.84,
+        "mean_decimals": 2,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "zip code tabulation area poverty group when census tract level data were unavailable (1%). Those with an unknown or other age or sex (<1%) were excluded from all analyses. Health care use variables of total encounters, duration"
+      }
+    },
+    {
+      "id": "chk-t2-naive-encounters-weighted-mean",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11460830",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "163,127 (97.7) 13,860 (98.7) Obese, n (%) 73,412 (16.7) 6168 (43.9) 34,593 (20.7) 6168 (43.9) Encounters c , mean (SD) 14.29 (21.16) 44.90 (54.27) 22.27 (28.19) 44.90 (54.27) Duration d , mean (SD) 14.29 (21.16) 2.87",
+        "xpath": ".//table-wrap[@id='T2']",
+        "anchored_numbers": [
+          "14.29"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(5.3) 14,935 (5.5) 9062 (5.0) Recorded BMI, n (%) 367,903 (80.9) 190,916 (69.8) 176,987 (97.8) Encounters c , mean (SD) 15.23 (23.51) 9.41 (13.15) 24.03 (31.60) Duration d , mean (SD) 1.84 (1.93) 1.53 (1.83) 2.31 (1.98)",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "15.23"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "population by diabetes status a , b . Variables Naïve—diabetes status Sufficient—diabetes status a Nondiabetic (n=440,568) Diabetic (n=14,044) Nondiabetic (n=166,992) Diabetic (n=14,044) Age (30‐44 years), n (%) 273,216",
+          "xpath": ".//table-wrap[@id='T2']",
+          "anchored_numbers": [
+            "440",
+            "568"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "naive_nondiabetic_encounters",
+            "n": 440568,
+            "mean": 14.29
+          },
+          {
+            "label": "naive_diabetic_encounters",
+            "n": 14044,
+            "mean": 44.9
+          }
+        ],
+        "total_n": 454612,
+        "total_mean": 15.23,
+        "mean_decimals": 2,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "zip code tabulation area poverty group when census tract level data were unavailable (1%). Those with an unknown or other age or sex (<1%) were excluded from all analyses. Health care use variables of total encounters, duration"
+      }
+    },
+    {
+      "id": "chk-t2-sufficient-encounters-weighted-mean",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11460830",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "163,127 (97.7) 13,860 (98.7) Obese, n (%) 73,412 (16.7) 6168 (43.9) 34,593 (20.7) 6168 (43.9) Encounters c , mean (SD) 14.29 (21.16) 44.90 (54.27) 22.27 (28.19) 44.90 (54.27) Duration d , mean (SD) 14.29 (21.16) 2.87",
+        "xpath": ".//table-wrap[@id='T2']",
+        "anchored_numbers": [
+          "14.29"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "of the New York University patient population by data sufficiency status a , b . Variables Total sample (N=454,612) Insufficient case (n=273,576) Sufficient case a (n=181,036) Age (years), mean (SD) 32.13 (7.11)",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "454",
+            "612"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Naïve—diabetes status Sufficient—diabetes status a Nondiabetic (n=440,568) Diabetic (n=14,044) Nondiabetic (n=166,992) Diabetic (n=14,044) Age (30‐44 years), n (%) 273,216 (62.0) 10,843 (77.2) 104,005 (62.3) 10,843",
+          "xpath": ".//table-wrap[@id='T2']",
+          "anchored_numbers": [
+            "166",
+            "992"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "sufficient_nondiabetic_encounters",
+            "n": 166992,
+            "mean": 22.27
+          },
+          {
+            "label": "sufficient_diabetic_encounters",
+            "n": 14044,
+            "mean": 44.9
+          }
+        ],
+        "total_n": 181036,
+        "total_mean": 24.03,
+        "mean_decimals": 2,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "zip code tabulation area poverty group when census tract level data were unavailable (1%). Those with an unknown or other age or sex (<1%) were excluded from all analyses. Health care use variables of total encounters, duration"
+      }
+    },
+    {
+      "id": "chk-t2-sufficient-duration-weighted-mean",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11460830",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "6168 (43.9) Encounters c , mean (SD) 14.29 (21.16) 44.90 (54.27) 22.27 (28.19) 44.90 (54.27) Duration d , mean (SD) 14.29 (21.16) 2.87 (2.06) 2.26 (1.97) 2.87 (2.06) Routine medical exam, n (%) 110,713 (25.1) 4536",
+        "xpath": ".//table-wrap[@id='T2']",
+        "anchored_numbers": [
+          "14.29"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "190,916 (69.8) 176,987 (97.8) Encounters c , mean (SD) 15.23 (23.51) 9.41 (13.15) 24.03 (31.60) Duration d , mean (SD) 1.84 (1.93) 1.53 (1.83) 2.31 (1.98) Routine medical exam, n (%) 115,249 (25.4) 32,786 (12.0) 82,463",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "1.84"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Naïve—diabetes status Sufficient—diabetes status a Nondiabetic (n=440,568) Diabetic (n=14,044) Nondiabetic (n=166,992) Diabetic (n=14,044) Age (30‐44 years), n (%) 273,216 (62.0) 10,843 (77.2) 104,005 (62.3) 10,843",
+          "xpath": ".//table-wrap[@id='T2']",
+          "anchored_numbers": [
+            "166",
+            "992"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "sufficient_nondiabetic_duration",
+            "n": 166992,
+            "mean": 2.26
+          },
+          {
+            "label": "sufficient_diabetic_duration",
+            "n": 14044,
+            "mean": 2.87
+          }
+        ],
+        "total_n": 181036,
+        "total_mean": 2.31,
+        "mean_decimals": 2,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "zip code tabulation area poverty group when census tract level data were unavailable (1%). Those with an unknown or other age or sex (<1%) were excluded from all analyses. Health care use variables of total encounters, duration"
+      }
+    },
+    {
+      "id": "chk-t1-insufficient-sufficient-partition",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11460830",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "of the New York University patient population by data sufficiency status a , b . Variables Total sample (N=454,612) Insufficient case (n=273,576) Sufficient case a (n=181,036) Age (years), mean (SD) 32.13 (7.11)",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "454",
+          "612"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Microdata Area (PUMA) neighborhood who are present within the electronic health record system. A total of 39.8% (n=181,036) of the patient population were classified as having sufficient data ( Table 1",
+          "xpath": ".//sec[@id='s3']",
+          "anchored_numbers": [
+            "39.8"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            273576,
+            181036
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 454612
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Results EHR Sample The EHR sample comprised 454,612 patients seen within the NYU Langone Health system from 2017 to 2019 ( Table 1 ). A total"
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Insufficient case n",
+          "literal": "273,576"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Sufficient case a n",
+          "literal": "181,036"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Total sample N",
+          "literal": "454,612"
+        }
+      }
+    },
+    {
+      "id": "chk-t2-naive-diabetes-partition",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11460830",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "population by diabetes status a , b . Variables Naïve—diabetes status Sufficient—diabetes status a Nondiabetic (n=440,568) Diabetic (n=14,044) Nondiabetic (n=166,992) Diabetic (n=14,044) Age (30‐44 years), n (%) 273,216",
+        "xpath": ".//table-wrap[@id='T2']",
+        "anchored_numbers": [
+          "440",
+          "568"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "of the New York University patient population by data sufficiency status a , b . Variables Total sample (N=454,612) Insufficient case (n=273,576) Sufficient case a (n=181,036) Age (years), mean (SD) 32.13 (7.11)",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "454",
+            "612"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            440568,
+            14044
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 454612
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Results EHR Sample The EHR sample comprised 454,612 patients seen within the NYU Langone Health system from 2017 to 2019 ( Table 1 ). A total"
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Naive nondiabetic n",
+          "literal": "440,568"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Naive diabetic n",
+          "literal": "14,044"
+        },
+        "inputs.reported_total": {
+          "locator": 1,
+          "cell": "Total sample N (naive)",
+          "literal": "454,612"
+        }
+      }
+    },
+    {
+      "id": "chk-t2-sufficient-diabetes-partition",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11460830",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Naïve—diabetes status Sufficient—diabetes status a Nondiabetic (n=440,568) Diabetic (n=14,044) Nondiabetic (n=166,992) Diabetic (n=14,044) Age (30‐44 years), n (%) 273,216 (62.0) 10,843 (77.2) 104,005 (62.3) 10,843",
+        "xpath": ".//table-wrap[@id='T2']",
+        "anchored_numbers": [
+          "166",
+          "992"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Microdata Area (PUMA) neighborhood who are present within the electronic health record system. A total of 39.8% (n=181,036) of the patient population were classified as having sufficient data ( Table 1",
+          "xpath": ".//sec[@id='s3']",
+          "anchored_numbers": [
+            "39.8"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            166992,
+            14044
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 181036
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Microdata Area (PUMA) neighborhood who are present within the electronic health record system. A total of 39.8% (n=181,036) of the patient population were classified as having sufficient data ( Table 1"
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Sufficient nondiabetic n",
+          "literal": "166,992"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Sufficient diabetic n",
+          "literal": "14,044"
+        },
+        "inputs.reported_total": {
+          "locator": 1,
+          "cell": "Sufficient total n",
+          "literal": "181,036"
+        }
+      }
+    },
+    {
+      "id": "chk-t1-raw-race-partition",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11460830",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(36.9) 71,004 (39.2) Medicaid insurance, n (%) 100,979 (22.2) 59,001 (21.6) 41,978 (23.2) Raw race or ethnicity, n (%) White 190,225 (41.8) 111,123 (40.6) 79,102 (43.7) Black 45,509 (10.0) 24,442 (8.9)",
+        "xpath": ".//table-wrap[@id='T1']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "41,978 (23.2) Raw race or ethnicity, n (%) White 190,225 (41.8) 111,123 (40.6) 79,102 (43.7) Black 45,509 (10.0) 24,442 (8.9) 21,067 (11.6) Latino 62,989 (13.9) 32,157 (11.8) 30,832 (17.0) Asian or",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "45",
+            "509"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "190,225 (41.8) 111,123 (40.6) 79,102 (43.7) Black 45,509 (10.0) 24,442 (8.9) 21,067 (11.6) Latino 62,989 (13.9) 32,157 (11.8) 30,832 (17.0) Asian or Pacific Islander 35,262 (7.8) 20,947 (7.7) 14,315",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "62",
+            "989"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "45,509 (10.0) 24,442 (8.9) 21,067 (11.6) Latino 62,989 (13.9) 32,157 (11.8) 30,832 (17.0) Asian or Pacific Islander 35,262 (7.8) 20,947 (7.7) 14,315 (7.9) Other 32,525 (7.2) 19,669 (7.2) 12,856 (7.1) Missing 88,102",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "35",
+            "262"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "of the New York University patient population by data sufficiency status a , b . Variables Total sample (N=454,612) Insufficient case (n=273,576) Sufficient case a (n=181,036) Age (years), mean (SD) 32.13 (7.11)",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "454",
+            "612"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            190225,
+            45509,
+            62989,
+            35262,
+            32525,
+            88102
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 454612
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "20%-<30%, and ≥30% living in poverty within resident census tract) were defined for each patient. Race or ethnicity was imputed for those with unknown race or ethnicity (19.4%, n=88,102) using the Bayesian Improved Surname Geocoding (BISG) methods"
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Raw White",
+          "literal": "190,225"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Raw Black",
+          "literal": "45,509"
+        },
+        "inputs.parts.2": {
+          "locator": 1,
+          "cell": "Raw Latino",
+          "literal": "62,989"
+        },
+        "inputs.parts.3": {
+          "locator": 2,
+          "cell": "Raw Asian or Pacific Islander",
+          "literal": "35,262"
+        },
+        "inputs.parts.4": {
+          "locator": 3,
+          "cell": "Raw Other",
+          "literal": "32,525"
+        },
+        "inputs.parts.5": {
+          "locator": 3,
+          "cell": "Raw Missing",
+          "literal": "88,102"
+        },
+        "inputs.reported_total": {
+          "locator": 4,
+          "cell": "Total sample N",
+          "literal": "454,612"
+        }
+      }
+    },
+    {
+      "id": "chk-t1-imputed-race-partition",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11460830",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Other 32,525 (7.2) 19,669 (7.2) 12,856 (7.1) Missing 88,102 (19.4) 65,238 (23.8) 22,864 (12.6) Imputed race or ethnicity, n (%) White 237,057 (52.1) 144,783 (52.9) 92,274 (51.0) Black 57,709 (12.7) 33,439 (12.2)",
+        "xpath": ".//table-wrap[@id='T1']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(12.6) Imputed race or ethnicity, n (%) White 237,057 (52.1) 144,783 (52.9) 92,274 (51.0) Black 57,709 (12.7) 33,439 (12.2) 24,270 (13.4) Latino 86,679 (19.1) 49,131 (18.0) 37,548 (20.7) Asian",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "57",
+            "709"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "237,057 (52.1) 144,783 (52.9) 92,274 (51.0) Black 57,709 (12.7) 33,439 (12.2) 24,270 (13.4) Latino 86,679 (19.1) 49,131 (18.0) 37,548 (20.7) Asian or Pacific Islander 49,170 (10.8) 31,288 (11.4) 17,882",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "86",
+            "679"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "57,709 (12.7) 33,439 (12.2) 24,270 (13.4) Latino 86,679 (19.1) 49,131 (18.0) 37,548 (20.7) Asian or Pacific Islander 49,170 (10.8) 31,288 (11.4) 17,882 (9.9) Other 23,997 (5.3) 14,935 (5.5) 9062 (5.0) Recorded BMI,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "49",
+            "170"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11460830",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "of the New York University patient population by data sufficiency status a , b . Variables Total sample (N=454,612) Insufficient case (n=273,576) Sufficient case a (n=181,036) Age (years), mean (SD) 32.13 (7.11)",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "454",
+            "612"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            237057,
+            57709,
+            86679,
+            49170,
+            23997
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 454612
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "20%-<30%, and ≥30% living in poverty within resident census tract) were defined for each patient. Race or ethnicity was imputed for those with unknown race or ethnicity (19.4%, n=88,102) using the Bayesian Improved Surname Geocoding (BISG) methods"
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Imputed White",
+          "literal": "237,057"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Imputed Black",
+          "literal": "57,709"
+        },
+        "inputs.parts.2": {
+          "locator": 1,
+          "cell": "Imputed Latino",
+          "literal": "86,679"
+        },
+        "inputs.parts.3": {
+          "locator": 2,
+          "cell": "Imputed Asian or Pacific Islander",
+          "literal": "49,170"
+        },
+        "inputs.parts.4": {
+          "locator": 3,
+          "cell": "Imputed Other",
+          "literal": "23,997"
+        },
+        "inputs.reported_total": {
+          "locator": 4,
+          "cell": "Total sample N",
+          "literal": "454,612"
+        }
+      }
+    }
+  ],
+  "work_meta": {
+    "title": "Addressing Information Biases Within Electronic Health Record Data to Improve the Examination of Epidemiologic Associations With Diabetes Prevalence Among Young Adults: Cross-Sectional Study.",
+    "doi": "10.2196/58085",
+    "pmcid": "PMC11460830",
+    "openalex_id": "",
+    "pub_year": 2024,
+    "journal_name": "JMIR medical informatics",
+    "journal_issn": "2291-9694",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Sarah Conderino",
+        "orcid": "0000-0003-1762-9262",
+        "position": "first"
+      },
+      {
+        "name": "Rebecca Anthopolos",
+        "orcid": "0000-0002-7251-7792",
+        "position": "middle"
+      },
+      {
+        "name": "Sandra S Albrecht",
+        "orcid": "0000-0003-3444-2192",
+        "position": "middle"
+      },
+      {
+        "name": "Shannon M Farley",
+        "orcid": "0000-0003-0321-5974",
+        "position": "middle"
+      },
+      {
+        "name": "Lorna E Thorpe",
+        "orcid": "0000-0002-5535-2674",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "New York University Grossman School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "Mailman School of Public Health at Columbia University",
+        "ror": null
+      },
+      {
+        "name": "ICAP at Columbia University",
+        "ror": null
+      },
+      {
+        "name": "New York University Long Island School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIDDK NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Jennifer Hefner",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  }
+}
