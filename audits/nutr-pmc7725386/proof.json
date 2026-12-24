@@ -1,0 +1,1064 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc7725386",
+  "track": "nutrition-epi",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This paper builds a risk score that estimates death risk for hospitalized COVID-19 patients, and its printed numbers were checked against one another. The text gives a derivation-cohort mortality of 26.84%, but the printed 760 deaths out of 3,062 patients give 24.82%. The stated 85%/15% training/testing split also does not match the printed set sizes of 2,755 and 307, which are about 90% and 10%. Table 2 counts and the site totals add up. Whether the split affects the reported test-set results cannot be settled from the paper alone.",
+  "work_meta": {
+    "title": "COVID-19 mortality risk assessment: An international multi-center study.",
+    "doi": "10.1371/journal.pone.0243262",
+    "pmcid": "PMC7725386",
+    "openalex_id": "",
+    "pub_year": 2020,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Dimitris Bertsimas",
+        "orcid": "0000-0002-1985-1003",
+        "position": "first"
+      },
+      {
+        "name": "Galit Lukin",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Luca Mingardi",
+        "orcid": "0000-0001-6448-9333",
+        "position": "middle"
+      },
+      {
+        "name": "Omid Nohadani",
+        "orcid": null,
+        "position": "middle"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Massachusetts Institute of Technology",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Science Foundation"
+    ],
+    "editors": [
+      {
+        "name": "Francesco Di Gennaro",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Observed in-hospital mortality in the 3,062-patient derivation cohort is 26.84% (Results text).",
+      "location": "Results, Patient characteristics (sec007)",
+      "status": "discrepancy",
+      "check_id": "chk_mortality_pct_contingency"
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: the derivation cohort of 3,062 patients has an observed mortality rate of 26.84%.",
+      "location": "Abstract",
+      "status": "discrepancy",
+      "check_id": "chk_mortality_pct_contingency"
+    },
+    {
+      "role": "text",
+      "claim": "Derivation population is split into training (85%) and testing (15%) sets.",
+      "location": "Methods, derivation split sentence (sec002); Table 3 N column",
+      "status": "discrepancy",
+      "check_id": "chk_split_share_contingency"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 survivor and non-survivor counts sum to the All column (3,062).",
+      "location": "Table 2 header",
+      "status": "pass",
+      "check_id": "chk_t2_all_flow"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 Female count 1,207 = 958 + 249.",
+      "location": "Table 2, Female row",
+      "status": "pass",
+      "check_id": "chk_t2_female_flow"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 cardiac dysrhythmias count 201 = 128 + 73.",
+      "location": "Table 2, Cardiac dysrhythmias row",
+      "status": "pass",
+      "check_id": "chk_t2_cardiac_flow"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 chronic kidney disease count 72 = 40 + 32.",
+      "location": "Table 2, Chronic kidney disease row",
+      "status": "pass",
+      "check_id": "chk_t2_ckd_flow"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 heart disease count 125 = 80 + 45.",
+      "location": "Table 2, Heart disease row",
+      "status": "pass",
+      "check_id": "chk_t2_heart_flow"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 diabetes count 384 = 263 + 121.",
+      "location": "Table 2, Diabetes row",
+      "status": "pass",
+      "check_id": "chk_t2_diabetes_flow"
+    },
+    {
+      "role": "text",
+      "claim": "Derivation sites 1,441 + 1,390 + 231 = 3,062.",
+      "location": "Results, Patient characteristics",
+      "status": "pass",
+      "check_id": "chk_site_derivation_flow"
+    },
+    {
+      "role": "text",
+      "claim": "Validation sites 219 + 323 + 323 = 865.",
+      "location": "Results, Patient characteristics",
+      "status": "pass",
+      "check_id": "chk_site_validation_flow"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 training 2,755 + testing 307 = 3,062.",
+      "location": "Table 3, Training Set and Testing Set rows",
+      "status": "pass",
+      "check_id": "chk_t3_train_test_flow"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 AUC, accuracy, specificity and precision intervals.",
+      "location": "Table 3",
+      "status": "inconclusive",
+      "reason": "The interval method is not stated. The testing-set accuracy interval is consistent with a normal-approximation interval at n = 307 within rounding, but that is an inference about method and no check depends on it. Interval midpoints are symmetric about the printed point estimates to within one printed unit."
+    },
+    {
+      "role": "result",
+      "claim": "Prose values for AUC, accuracy and specificity with 95% CIs (Results paragraphs 2-3).",
+      "location": "Results, performance paragraphs",
+      "status": "explained",
+      "reason": "Each prose value equals the printed Table 3 value after rounding to two decimals (for example, testing AUC 90.19 gives 0.90, 95% CI 0.87-0.94). These are rounding comparisons, not kernel checks."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 median (IQR) values and continuous-variable P-values.",
+      "location": "Table 2 continuous rows",
+      "status": "unavailable",
+      "reason": "Medians and IQRs cannot be recomputed from printed summaries. The footnote names a two-sided t-test for the survivor/non-survivor comparison, but the test for binary rows is not stated, so the P-values are not deterministic."
+    },
+    {
+      "role": "text",
+      "claim": "Non-survivors are 67.2% male and survivors are 58.4% male, described as 'of cohort'.",
+      "location": "Results, Patient characteristics",
+      "status": "explained",
+      "reason": "67.2% equals 511 of 760 non-survivors and 58.4% equals 1,344 of 2,302 survivors, so both are within-group shares. The phrase 'of cohort' is read as within-group; the whole-cohort male share is 60.58%."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary S1 File, S3 Table and S4 Text (model comparison, per-site characteristics, ROC curves).",
+      "location": "S1 File (cited in Methods and Results)",
+      "status": "unavailable",
+      "reason": "The supplement files are cited but not retrieved for this audit; no check was run on them."
+    },
+    {
+      "role": "figure",
+      "claim": "Figure 1 SHAP dependence curves and Figure 2 calculator screenshot.",
+      "location": "Fig 1 and Fig 2",
+      "status": "unavailable",
+      "reason": "Figure values were not digitised and no figure-based check was run."
+    },
+    {
+      "role": "registry",
+      "claim": "Trial registration.",
+      "location": "Paper (no NCT identifier present)",
+      "status": "explained",
+      "reason": "The paper contains no clinical trial registration, so no registry comparison applies."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk_mortality_pct_contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "Results text gives the derivation-cohort observed mortality as 26.84%. The printed non-survivor count (760) over the printed cohort total (3,062) gives 24.82%. The kernel percentage-to-integer test finds no discrepancy only for a denominator of 2,832 (760/2,832 = 26.84%), and the paper does not state that denominator.",
+      "params": {
+        "table": [
+          [
+            760,
+            2302
+          ]
+        ],
+        "reported_row_totals": [
+          3062
+        ],
+        "reported_percentages": [
+          {
+            "count": 760,
+            "denominator": 3062,
+            "reported_pct": 26.84,
+            "decimals": 2,
+            "check_any_integer_denominator": true
+          }
+        ]
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7725386",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "of the derivation population are outlined in Table 2 . The average observed mortality rate in this population is 26.84%. In comparison to survivors, non-survivors tend to be older (median age 80 vs. 64) and more",
+        "xpath": ".//sec[@id='sec007']",
+        "anchored_numbers": [
+          "26.84"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "survivor, and non-survivor cohorts. Median (IQR) Feature All (N = 3,062) Survivor (N = 2,302) Non-Survivor (N = 760) P-Value a Age 68.0 (57.0-79.0) 64.0 (54.0-74.0) 80.0 (73.0-85.0) <1.0E-04 Female * 1207.0",
+          "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+          "anchored_numbers": [
+            "760"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "total sample, the survivor, and non-survivor cohorts. Median (IQR) Feature All (N = 3,062) Survivor (N = 2,302) Non-Survivor (N = 760) P-Value a Age 68.0 (57.0-79.0) 64.0 (54.0-74.0) 80.0 (73.0-85.0) <1.0E-04",
+          "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+          "anchored_numbers": [
+            "2",
+            "302"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "characteristics for the total sample, the survivor, and non-survivor cohorts. Median (IQR) Feature All (N = 3,062) Survivor (N = 2,302) Non-Survivor (N = 760) P-Value a Age 68.0 (57.0-79.0) 64.0 (54.0-74.0)",
+          "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+          "anchored_numbers": [
+            "3",
+            "062"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 1,
+          "cell": "Table 2 non-survivor N = 760",
+          "literal": "760"
+        },
+        "table.0.1": {
+          "locator": 2,
+          "cell": "Table 2 survivor N = 2,302",
+          "literal": "2,302"
+        },
+        "reported_row_totals.0": {
+          "locator": 3,
+          "cell": "Table 2 All N = 3,062",
+          "literal": "3,062"
+        },
+        "reported_percentages.0.count": {
+          "locator": 1,
+          "cell": "Table 2 non-survivor N = 760",
+          "literal": "760"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 3,
+          "cell": "Table 2 All N = 3,062",
+          "literal": "3,062"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Results text: observed mortality rate 26.84%",
+          "literal": "26.84"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "Table 2 footnotes: '*Count (proportion) is reported for binary variables' and a P-value footnote. Neither footnote states a missing-data rule or an exclusion, and the Table 2 header total is 3,062.",
+        "missing_data_footnote_quote": "(3.48%) 45.0 (5.92%) 9.2E-03 Diabetes * 384.0 (12.54%) 263.0 (11.42%) 121.0 (15.92%) 2.5E-03 *Count (proportion) is reported for binary variables. a P-value reports significance of a two-sided T-test between the survivor and non-survivor",
+        "alternative_explanation_checked": "Denominator rerun with the kernel's any-integer-denominator option: 26.84% is reproduced by 760 over 2,832 only (2,831 gives 26.85%, 2,832 gives 26.84%). Over the printed total 3,062 the rate is 24.82% and 26.84% would need 822 deaths. 2,832 is 230 below the printed total and is not stated in the paper, and the text states no exclusion, missing-outcome rule, or subgroup denominator. The alternative is therefore not a documented benign explanation, and the discrepancy remains sealed."
+      }
+    },
+    {
+      "id": "chk_split_share_contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "Methods state that the derivation population was divided into training (85%) and testing (15%) sets. The printed training count (2,755) over the printed derivation total (3,062) gives 89.97%, and the printed testing count (307) gives 10.03%. The stated 85% share does not match the printed set sizes.",
+      "params": {
+        "table": [
+          [
+            2755,
+            307
+          ]
+        ],
+        "reported_row_totals": [
+          3062
+        ],
+        "reported_percentages": [
+          {
+            "count": 2755,
+            "denominator": 3062,
+            "reported_pct": 85,
+            "decimals": 0,
+            "check_any_integer_denominator": true
+          }
+        ]
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7725386",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Table and S4 Text in S1 File ). The derivation population is randomly divided into training (85%) and testing (15%) sets, ensuring that mortality prevalence was consistent between the two. We tune seven",
+        "xpath": ".//sec[@id='sec002']",
+        "anchored_numbers": [
+          "85"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "population. Cohort N AUC Threshold Accuracy Specificity Precision Negative predictive value Training Set 2755 94.7 (93.87,95.54) 38.44 (36.62,40.25) 89.62 (88.48,90.76) 92.76 (91.79,93.73) 78.51 (76.98,80.04)",
+          "xpath": ".//table-wrap[@id='pone.0243262.t003']",
+          "anchored_numbers": [
+            "2755"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(36.62,40.25) 89.62 (88.48,90.76) 92.76 (91.79,93.73) 78.51 (76.98,80.04) 93.39 (92.46,94.32) Testing Set 307 90.19 (86.86,93.52) 28.3 (23.26,33.34) 85.02 (81.02,89.01) 86.58 (82.77,90.39) 66.3 (61.02,71.59)",
+          "xpath": ".//table-wrap[@id='pone.0243262.t003']",
+          "anchored_numbers": [
+            "307"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "characteristics for the total sample, the survivor, and non-survivor cohorts. Median (IQR) Feature All (N = 3,062) Survivor (N = 2,302) Non-Survivor (N = 760) P-Value a Age 68.0 (57.0-79.0) 64.0 (54.0-74.0)",
+          "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+          "anchored_numbers": [
+            "3",
+            "062"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 1,
+          "cell": "Table 3 Training Set N = 2755",
+          "literal": "2755"
+        },
+        "table.0.1": {
+          "locator": 2,
+          "cell": "Table 3 Testing Set N = 307",
+          "literal": "307"
+        },
+        "reported_row_totals.0": {
+          "locator": 3,
+          "cell": "Table 2 All N = 3,062",
+          "literal": "3,062"
+        },
+        "reported_percentages.0.count": {
+          "locator": 1,
+          "cell": "Table 3 Training Set N = 2755",
+          "literal": "2755"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 3,
+          "cell": "Table 2 All N = 3,062",
+          "literal": "3,062"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Methods: training share 85%",
+          "literal": "85"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "Table 3 has no footnotes on sample size. The Methods split sentence is the only statement of the split proportion, and it gives no exclusion or stratum rule.",
+        "missing_data_footnote_quote": "(3.48%) 45.0 (5.92%) 9.2E-03 Diabetes * 384.0 (12.54%) 263.0 (11.42%) 121.0 (15.92%) 2.5E-03 *Count (proportion) is reported for binary variables. a P-value reports significance of a two-sided T-test between the survivor and non-survivor",
+        "alternative_explanation_checked": "Denominator rerun: 85% of 3,062 is 2,602.7 training and 459.3 testing patients, against printed 2,755 and 307, a gap of 152 patients. The kernel's any-integer-denominator option finds a denominator between roughly 3,222 and 3,260 for 2,755 to read as 85%, which is not the printed derivation total. A stratified or outcome-balanced split would keep the proportion approximately, not to within five points. A normal-approximation accuracy interval reproduces the printed testing interval at n = 307, not at n = 459 (method not stated by the paper), so the printed sizes are internally consistent with each other while the stated share is not. The discrepancy remains sealed."
+      }
+    },
+    {
+      "id": "chk_t2_all_flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 2 header: survivor (2,302) and non-survivor (760) counts partition the All column (3,062).",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            2302,
+            760
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 3062
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7725386",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "characteristics for the total sample, the survivor, and non-survivor cohorts. Median (IQR) Feature All (N = 3,062) Survivor (N = 2,302) Non-Survivor (N = 760) P-Value a Age 68.0 (57.0-79.0) 64.0 (54.0-74.0)",
+        "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+        "anchored_numbers": [
+          "3",
+          "062"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "total sample, the survivor, and non-survivor cohorts. Median (IQR) Feature All (N = 3,062) Survivor (N = 2,302) Non-Survivor (N = 760) P-Value a Age 68.0 (57.0-79.0) 64.0 (54.0-74.0) 80.0 (73.0-85.0) <1.0E-04",
+          "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+          "anchored_numbers": [
+            "2",
+            "302"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "survivor, and non-survivor cohorts. Median (IQR) Feature All (N = 3,062) Survivor (N = 2,302) Non-Survivor (N = 760) P-Value a Age 68.0 (57.0-79.0) 64.0 (54.0-74.0) 80.0 (73.0-85.0) <1.0E-04 Female * 1207.0",
+          "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+          "anchored_numbers": [
+            "760"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "Table 2 survivor N",
+          "literal": "2,302"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "Table 2 non-survivor N",
+          "literal": "760"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Table 2 All N",
+          "literal": "3,062"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Results Patient characteristics The CMR model is created using a derivation population of 3,062 patients, of which 1,441 are from ASST Cremona, 1,390 from HM Hospitals, and 231 from Hartford Affiliates."
+      }
+    },
+    {
+      "id": "chk_t2_female_flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 2 Female row: survivor 958 + non-survivor 249 = 1,207 (printed total).",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            958,
+            249
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 1207
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7725386",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "= 760) P-Value a Age 68.0 (57.0-79.0) 64.0 (54.0-74.0) 80.0 (73.0-85.0) <1.0E-04 Female * 1207.0 (39.42%) 958.0 (41.62%) 249.0 (32.76%) <1.0E-04 Heart Rate (bpm) 90.0 (80.0-102.0) 91.0 (80.0-102.0)",
+        "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+        "anchored_numbers": [
+          "1207.0",
+          "39.42"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "a Age 68.0 (57.0-79.0) 64.0 (54.0-74.0) 80.0 (73.0-85.0) <1.0E-04 Female * 1207.0 (39.42%) 958.0 (41.62%) 249.0 (32.76%) <1.0E-04 Heart Rate (bpm) 90.0 (80.0-102.0) 91.0 (80.0-102.0) 88.0 (79.0-100.25)",
+          "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+          "anchored_numbers": [
+            "958.0",
+            "41.62"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(57.0-79.0) 64.0 (54.0-74.0) 80.0 (73.0-85.0) <1.0E-04 Female * 1207.0 (39.42%) 958.0 (41.62%) 249.0 (32.76%) <1.0E-04 Heart Rate (bpm) 90.0 (80.0-102.0) 91.0 (80.0-102.0) 88.0 (79.0-100.25) 7.7E-03 Oxygen",
+          "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+          "anchored_numbers": [
+            "249.0",
+            "32.76"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "Female survivor count",
+          "literal": "958.0"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "Female non-survivor count",
+          "literal": "249.0"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Female total count",
+          "literal": "1207.0"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Results Patient characteristics The CMR model is created using a derivation population of 3,062 patients, of which 1,441 are from ASST Cremona, 1,390 from HM Hospitals, and 231 from Hartford Affiliates."
+      }
+    },
+    {
+      "id": "chk_t2_cardiac_flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 2 cardiac dysrhythmias row: 128 + 73 = 201.",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            128,
+            73
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 201
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7725386",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "3 /μL) 6.73 (5.13-9.09) 6.51 (5.05-8.59) 7.92 (5.57-11.0) <1.0E-04 Cardiac dysrhythmias * 201.0 (6.56%) 128.0 (5.56%) 73.0 (9.61%) 5.8E-04 Chronic kidney disease * 72.0 (2.35%) 40.0 (1.74%) 32.0",
+        "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+        "anchored_numbers": [
+          "201.0",
+          "6.56"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(5.13-9.09) 6.51 (5.05-8.59) 7.92 (5.57-11.0) <1.0E-04 Cardiac dysrhythmias * 201.0 (6.56%) 128.0 (5.56%) 73.0 (9.61%) 5.8E-04 Chronic kidney disease * 72.0 (2.35%) 40.0 (1.74%) 32.0 (4.21%) 1.5E-03",
+          "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+          "anchored_numbers": [
+            "128.0",
+            "5.56"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "6.51 (5.05-8.59) 7.92 (5.57-11.0) <1.0E-04 Cardiac dysrhythmias * 201.0 (6.56%) 128.0 (5.56%) 73.0 (9.61%) 5.8E-04 Chronic kidney disease * 72.0 (2.35%) 40.0 (1.74%) 32.0 (4.21%) 1.5E-03 Heart disease",
+          "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+          "anchored_numbers": [
+            "73.0",
+            "9.61"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "cardiac survivor count",
+          "literal": "128.0"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "cardiac non-survivor count",
+          "literal": "73.0"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "cardiac total count",
+          "literal": "201.0"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Results Patient characteristics The CMR model is created using a derivation population of 3,062 patients, of which 1,441 are from ASST Cremona, 1,390 from HM Hospitals, and 231 from Hartford Affiliates."
+      }
+    },
+    {
+      "id": "chk_t2_ckd_flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 2 chronic kidney disease row: 40 + 32 = 72.",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            40,
+            32
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 72
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7725386",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Cardiac dysrhythmias * 201.0 (6.56%) 128.0 (5.56%) 73.0 (9.61%) 5.8E-04 Chronic kidney disease * 72.0 (2.35%) 40.0 (1.74%) 32.0 (4.21%) 1.5E-03 Heart disease * 125.0 (4.08%) 80.0 (3.48%) 45.0 (5.92%)",
+        "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+        "anchored_numbers": [
+          "72.0",
+          "2.35"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "dysrhythmias * 201.0 (6.56%) 128.0 (5.56%) 73.0 (9.61%) 5.8E-04 Chronic kidney disease * 72.0 (2.35%) 40.0 (1.74%) 32.0 (4.21%) 1.5E-03 Heart disease * 125.0 (4.08%) 80.0 (3.48%) 45.0 (5.92%) 9.2E-03 Diabetes",
+          "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+          "anchored_numbers": [
+            "40.0",
+            "1.74"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(6.56%) 128.0 (5.56%) 73.0 (9.61%) 5.8E-04 Chronic kidney disease * 72.0 (2.35%) 40.0 (1.74%) 32.0 (4.21%) 1.5E-03 Heart disease * 125.0 (4.08%) 80.0 (3.48%) 45.0 (5.92%) 9.2E-03 Diabetes * 384.0 (12.54%)",
+          "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+          "anchored_numbers": [
+            "32.0",
+            "4.21"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "CKD survivor count",
+          "literal": "40.0"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "CKD non-survivor count",
+          "literal": "32.0"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "CKD total count",
+          "literal": "72.0"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Results Patient characteristics The CMR model is created using a derivation population of 3,062 patients, of which 1,441 are from ASST Cremona, 1,390 from HM Hospitals, and 231 from Hartford Affiliates."
+      }
+    },
+    {
+      "id": "chk_t2_heart_flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 2 heart disease row: 80 + 45 = 125.",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            80,
+            45
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 125
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7725386",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "5.8E-04 Chronic kidney disease * 72.0 (2.35%) 40.0 (1.74%) 32.0 (4.21%) 1.5E-03 Heart disease * 125.0 (4.08%) 80.0 (3.48%) 45.0 (5.92%) 9.2E-03 Diabetes * 384.0 (12.54%) 263.0 (11.42%) 121.0 (15.92%)",
+        "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+        "anchored_numbers": [
+          "125.0",
+          "4.08"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "kidney disease * 72.0 (2.35%) 40.0 (1.74%) 32.0 (4.21%) 1.5E-03 Heart disease * 125.0 (4.08%) 80.0 (3.48%) 45.0 (5.92%) 9.2E-03 Diabetes * 384.0 (12.54%) 263.0 (11.42%) 121.0 (15.92%) 2.5E-03 *Count",
+          "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+          "anchored_numbers": [
+            "80.0",
+            "3.48"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "72.0 (2.35%) 40.0 (1.74%) 32.0 (4.21%) 1.5E-03 Heart disease * 125.0 (4.08%) 80.0 (3.48%) 45.0 (5.92%) 9.2E-03 Diabetes * 384.0 (12.54%) 263.0 (11.42%) 121.0 (15.92%) 2.5E-03 *Count (proportion)",
+          "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+          "anchored_numbers": [
+            "45.0",
+            "5.92"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "heart disease survivor count",
+          "literal": "80.0"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "heart disease non-survivor count",
+          "literal": "45.0"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "heart disease total count",
+          "literal": "125.0"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Results Patient characteristics The CMR model is created using a derivation population of 3,062 patients, of which 1,441 are from ASST Cremona, 1,390 from HM Hospitals, and 231 from Hartford Affiliates."
+      }
+    },
+    {
+      "id": "chk_t2_diabetes_flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 2 diabetes row: 263 + 121 = 384.",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            263,
+            121
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 384
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7725386",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(4.21%) 1.5E-03 Heart disease * 125.0 (4.08%) 80.0 (3.48%) 45.0 (5.92%) 9.2E-03 Diabetes * 384.0 (12.54%) 263.0 (11.42%) 121.0 (15.92%) 2.5E-03 *Count (proportion) is reported for binary variables.",
+        "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+        "anchored_numbers": [
+          "384.0",
+          "12.54"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Heart disease * 125.0 (4.08%) 80.0 (3.48%) 45.0 (5.92%) 9.2E-03 Diabetes * 384.0 (12.54%) 263.0 (11.42%) 121.0 (15.92%) 2.5E-03 *Count (proportion) is reported for binary variables. a P-value reports",
+          "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+          "anchored_numbers": [
+            "263.0",
+            "11.42"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "* 125.0 (4.08%) 80.0 (3.48%) 45.0 (5.92%) 9.2E-03 Diabetes * 384.0 (12.54%) 263.0 (11.42%) 121.0 (15.92%) 2.5E-03 *Count (proportion) is reported for binary variables. a P-value reports significance",
+          "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+          "anchored_numbers": [
+            "121.0",
+            "15.92"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "diabetes survivor count",
+          "literal": "263.0"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "diabetes non-survivor count",
+          "literal": "121.0"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "diabetes total count",
+          "literal": "384.0"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Results Patient characteristics The CMR model is created using a derivation population of 3,062 patients, of which 1,441 are from ASST Cremona, 1,390 from HM Hospitals, and 231 from Hartford Affiliates."
+      }
+    },
+    {
+      "id": "chk_site_derivation_flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Results: derivation sites 1,441 + 1,390 + 231 = 3,062.",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            1441,
+            1390,
+            231
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 3062
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7725386",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Results Patient characteristics The CMR model is created using a derivation population of 3,062 patients, of which 1,441 are from ASST Cremona, 1,390 from HM Hospitals, and 231 from Hartford Affiliates.",
+        "xpath": ".//sec[@id='sec007']",
+        "anchored_numbers": [
+          "3",
+          "062"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "characteristics The CMR model is created using a derivation population of 3,062 patients, of which 1,441 are from ASST Cremona, 1,390 from HM Hospitals, and 231 from Hartford Affiliates. The validation population consists",
+          "xpath": ".//sec[@id='sec007']",
+          "anchored_numbers": [
+            "1",
+            "441"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "created using a derivation population of 3,062 patients, of which 1,441 are from ASST Cremona, 1,390 from HM Hospitals, and 231 from Hartford Affiliates. The validation population consists of 865 patients: 219",
+          "xpath": ".//sec[@id='sec007']",
+          "anchored_numbers": [
+            "1",
+            "390"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "population of 3,062 patients, of which 1,441 are from ASST Cremona, 1,390 from HM Hospitals, and 231 from Hartford Affiliates. The validation population consists of 865 patients: 219 patients from Seville, 323 from the",
+          "xpath": ".//sec[@id='sec007']",
+          "anchored_numbers": [
+            "231"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "ASST Cremona count",
+          "literal": "1,441"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "HM Hospitals count",
+          "literal": "1,390"
+        },
+        "inputs.parts.2": {
+          "locator": 3,
+          "cell": "Hartford Affiliates count",
+          "literal": "231"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "derivation total",
+          "literal": "3,062"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Results Patient characteristics The CMR model is created using a derivation population of 3,062 patients, of which 1,441 are from ASST Cremona, 1,390 from HM Hospitals, and 231 from Hartford Affiliates."
+      }
+    },
+    {
+      "id": "chk_site_validation_flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Results: validation sites 219 + 323 + 323 = 865.",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            219,
+            323,
+            323
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 865
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7725386",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "1,441 are from ASST Cremona, 1,390 from HM Hospitals, and 231 from Hartford Affiliates. The validation population consists of 865 patients: 219 patients from Seville, 323 from the Hellenic CSG, and 323 from Hartford Hospital. The",
+        "xpath": ".//sec[@id='sec007']",
+        "anchored_numbers": [
+          "865"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Hospitals, and 231 from Hartford Affiliates. The validation population consists of 865 patients: 219 patients from Seville, 323 from the Hellenic CSG, and 323 from Hartford Hospital. The clinical characteristics of",
+          "xpath": ".//sec[@id='sec007']",
+          "anchored_numbers": [
+            "219"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Affiliates. The validation population consists of 865 patients: 219 patients from Seville, 323 from the Hellenic CSG, and 323 from Hartford Hospital. The clinical characteristics of the derivation population",
+          "xpath": ".//sec[@id='sec007']",
+          "anchored_numbers": [
+            "323"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "population consists of 865 patients: 219 patients from Seville, 323 from the Hellenic CSG, and 323 from Hartford Hospital. The clinical characteristics of the derivation population are outlined in Table 2 . The average",
+          "xpath": ".//sec[@id='sec007']",
+          "anchored_numbers": [
+            "323"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "Seville count",
+          "literal": "219"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "Hellenic CSG count",
+          "literal": "323"
+        },
+        "inputs.parts.2": {
+          "locator": 3,
+          "cell": "Hartford Hospital count",
+          "literal": "323"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "validation total",
+          "literal": "865"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Results Patient characteristics The CMR model is created using a derivation population of 3,062 patients, of which 1,441 are from ASST Cremona, 1,390 from HM Hospitals, and 231 from Hartford Affiliates."
+      }
+    },
+    {
+      "id": "chk_t3_train_test_flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 3 Training Set 2,755 + Testing Set 307 = 3,062 (printed total).",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            2755,
+            307
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 3062
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7725386",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "characteristics for the total sample, the survivor, and non-survivor cohorts. Median (IQR) Feature All (N = 3,062) Survivor (N = 2,302) Non-Survivor (N = 760) P-Value a Age 68.0 (57.0-79.0) 64.0 (54.0-74.0)",
+        "xpath": ".//table-wrap[@id='pone.0243262.t002']",
+        "anchored_numbers": [
+          "3",
+          "062"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "population. Cohort N AUC Threshold Accuracy Specificity Precision Negative predictive value Training Set 2755 94.7 (93.87,95.54) 38.44 (36.62,40.25) 89.62 (88.48,90.76) 92.76 (91.79,93.73) 78.51 (76.98,80.04)",
+          "xpath": ".//table-wrap[@id='pone.0243262.t003']",
+          "anchored_numbers": [
+            "2755"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7725386",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(36.62,40.25) 89.62 (88.48,90.76) 92.76 (91.79,93.73) 78.51 (76.98,80.04) 93.39 (92.46,94.32) Testing Set 307 90.19 (86.86,93.52) 28.3 (23.26,33.34) 85.02 (81.02,89.01) 86.58 (82.77,90.39) 66.3 (61.02,71.59)",
+          "xpath": ".//table-wrap[@id='pone.0243262.t003']",
+          "anchored_numbers": [
+            "307"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "Table 3 training N",
+          "literal": "2755"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "Table 3 testing N",
+          "literal": "307"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Table 2 All N",
+          "literal": "3,062"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Results Patient characteristics The CMR model is created using a derivation population of 3,062 patients, of which 1,441 are from ASST Cremona, 1,390 from HM Hospitals, and 231 from Hartford Affiliates."
+      }
+    }
+  ],
+  "headline_finding_impact": "unclear",
+  "headline_finding_note": "Stated mortality (26.84%) and the stated 85%/15% split disagree with printed counts. Neither feeds the printed AUC arithmetic; test-set impact is unresolved.",
+  "severity_tier": "tier2_table_arithmetic"
+}
