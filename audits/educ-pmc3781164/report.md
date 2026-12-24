@@ -1,4 +1,4 @@
-# Audit Report: Adolescent health and high school dropout: a prospective cohort study of Norwegian adolescents (the Young-HUNT)
+# Audit Report: Adolescent health and high school dropout: a prospective cohort study of 9000 Norwegian adolescents (the Young-HUNT)
 
 - Work ID: `educ-pmc3781164`
 - Track: `education-policy`
@@ -6,56 +6,59 @@
 - PMCID: `PMC3781164`
 - Journal: PloS one (2013)
 
+**Correction (2026-12-23): this audit was first published as reproducing cleanly; it now reports a finding.** The first version listed several Table 1 percentages that did not match their counts but left them out of the verdict as typing errors. Two of them have no explanation in the paper and are now sealed as checks 7 and 8. The first version also read the Missing lines in Table 1 as counts of 0 to 7 participants. They are percentages, and that reading has been corrected below.
+
 ## Target Work & Canonical Source Anchors
 
-The target is a population-based cohort analysis of 8,873 adolescents from the Young-HUNT 1 survey (1995 to 1997) linked to the Norwegian National Education Database, with a sibling fixed-effect secondary analysis of 698 siblings discordant on high school completion. The only canonical source pinned for this bundle is the PMC JATS full text, `pmc_pmc3781164` (`jats_xml`), with SHA-256 `648a13e1d53ba15db346daf6d0716c5986c949063563c2243bcbd29d96bdb29e` as recorded in `source_snapshot.json`. The four table images on the S3 manifest were not used, because the same tables are present as structured XML.
+The target is a cohort analysis of 8,873 adolescents from the Young-HUNT 1 survey (1995 to 1997) linked to the Norwegian National Education Database, with a secondary analysis of 698 siblings whose school outcomes differed. The source is the PMC JATS full text, `pmc_pmc3781164`, with SHA-256 `648a13e1d53ba15db346daf6d0716c5986c949063563c2243bcbd29d96bdb29e`. All tables were read from the structured XML.
 
-The printed cohort counts are consistent with one another. The methods state that 8,949 adolescents completed the questionnaire and that 76 were then excluded. The listed exclusion sub-counts (8, 4, 4, 30, and 30) sum to 76, and 8,949 - 76 = 8,873, which matches the Table 1 observation count for the total cohort. The Methods section also gives the population as 8,950, which differs from the 8,949 completers by one and is noted below but not counted.
+The cohort counts agree with one another. The Methods state that 8,949 adolescents completed the questionnaire and that 76 were excluded (8, 4, 4, 30 and 30, which sum to 76). That leaves 8,873, the Table 1 total. The abstract gives the population as 8950, which fits 8,949 rounded to the nearest ten.
 
 ## Audited Claims & Verbatim Quotes
 
-The paper's headline quantitative claims are the adjusted risk differences in Table 3 (for example, "11.7 (6.3 to 17.0)" for obesity), the odds ratios in Table 2, the family-level intraclass correlation in Table 4, and the cohort composition in Table 1. The methods anchor used for the odds-ratio checks is: "Point estimates obtained from logistic regression analyses are presented as odds ratios (OR) and risk differences (RD) with 95% confidence intervals (CI)." The methods anchor used for the percentage checks is the Table 1 footnote: "Figures are numbers (percentages), unless stated otherwise."
-
-The Table 2 entries checked are "2.20 (1.64 to 2.95)" (adjusted obesity), "4.18 (1.11 to 15.7)" (within-family obesity), "1.42 (1.25 to 1.62)" (adjusted somatic symptoms), and "2.13 (1.88 to 2.43)" (crude concentration difficulties). The Table 1 entries checked are "1488 (17)" (high school dropout in the total cohort) and "4463 (50)" (male participants in the total cohort).
+- Table 1, Male row: "Male 4463 (50) 1628 (50) 330 (53)". The columns are the total cohort, all siblings, and siblings with different outcome.
+- Table 1, somatic disease: "1 or more 1813 (20) 676 (21) 160 (22) Missing (0) (0) (0)".
+- Table 1, column sizes: "Observations 8873 3256 698".
+- Table 1 footnote: "Figures are numbers (percentages), unless stated otherwise."
+- Table 2 odds ratios: "2.20 (1.64 to 2.95)", "4.18 (1.11 to 15.7)", "1.42 (1.25 to 1.62)" and "2.13 (1.88 to 2.43)".
 
 ## Deterministic Forensic Verification
 
-Four odds-ratio checks were run with the `table_ratio_and_subgroup` kernel in `log_ratio_ci_midpoint` mode, using two decimals and a 0.95 confidence level. Each check tests whether the printed odds ratio is the geometric midpoint of the printed interval within its rounding bounds. The kernel returned `REPRODUCED_CLEAN` for all four. My own recomputation of the geometric midpoints agrees: 2.20 gives 2.1995 (printed 2.20); 4.18 gives 4.1746 (printed 4.18; the derived value lies 0.0004 below the lower rounding bound of 4.175, a miss far below the 0.2 threshold, and the kernel's interval-overlap test reports it as consistent); 1.42 gives 1.4230 (printed 1.42); and 2.13 gives 2.1374 (printed 2.13).
+| Check | Printed | Recomputed | Result |
+| --- | --- | --- | --- |
+| 1. Adjusted OR, obesity | 2.20 (1.64 to 2.95) | midpoint 2.1995 | agrees |
+| 2. Within-family OR, obesity | 4.18 (1.11 to 15.7) | midpoint 4.1746 | agrees within rounding |
+| 3. Adjusted OR, somatic symptoms | 1.42 (1.25 to 1.62) | midpoint 1.4230 | agrees |
+| 4. Crude OR, concentration | 2.13 (1.88 to 2.43) | midpoint 2.1374 | agrees within rounding |
+| 5. Dropout, total cohort | 1488 (17) | 16.77 % | agrees |
+| 6. Male, total cohort | 4463 (50) | 50.30 % | agrees |
+| 7. Male, discordant siblings | 330 (53) | 47.28 % | differs by 5.7 points |
+| 8. Somatic disease, discordant siblings | 160 (22) | 22.92 %, rounds to 23 | differs by 1 after rounding |
 
-Two percentage checks were run with the `contingency` kernel in percentage mode. The kernel compares count / denominator, rounded to the printed decimal place, with the printed value. The derived values are 1488 / 8873 = 16.77 %, printed 17 %, and 4463 / 8873 = 50.30 %, printed 50 %. Both returned `REPRODUCED_CLEAN`.
-
-Additional arithmetic was derived by hand and found consistent. The Table 3 risk-difference intervals are symmetric on the linear scale around their printed estimates within 0.05, for example 3.6 (1.7 to 5.5) and 14.1 (8.4 to 19.7). The family-level intraclass correlation in Table 4 (41.8 %) is the figure cited in the text as "0.42", and the printed median odds ratios in Table 4 are the ones quoted in the text. The text gives dropout rates of 20 % for boys and 14 % for girls. With male participants at 50.3 % of the cohort (4,463 / 8,873, Table 1), the weighted average is 16.97 %, which matches the printed overall rate of 17 %.
+Checks 1 to 4 test whether the printed ratio is the geometric midpoint of its interval. All 24 odds ratios in Table 2 were run through the same test and none was flagged. Checks 5 to 8 divide the printed count by the printed column size.
 
 ## Counterfactual Mechanism & Sensitivity Analysis
 
-![Mechanism diagram](diagrams/mechanism.svg)
+![Printed and recomputed values](diagrams/mechanism.svg)
 
-The mechanism in the diagram is the path from a printed estimate and its printed interval to a symmetry test on the log scale. The counterfactual is whether a different printed estimate, within its rounding bound, would have produced an interval with a different geometric midpoint. For the within-family obesity estimate, the interval 1.11 to 15.7 is very wide, and its log-scale half-width is 0.676. Because the interval is wide, across the printed rounding intervals of both bounds (1.105 to 1.115 for the lower bound and 15.65 to 15.75 for the upper bound), the geometric midpoint ranges from 4.159 to 4.191, which contains the printed 4.18, so the symmetry test is stable under the printed precision.
+For check 7, a printed 53 % of 698 siblings requires 367 to 373 males. The printed count is 330. If 330 is right, the percentage should read 47. The other 368 siblings make up 52.7 %, which rounds to 53, so the printed percentage matches the share of females. That is one possible source of the mismatch. The paper does not confirm it.
 
-For the percentage checks the sensitivity is the rounding bound. The 1488 / 8873 value (16.77 %) sits well inside the printed rounding interval of 16.5 to 17.5. The 4463 / 8873 value (50.30 %) sits inside the printed interval 49.5 to 50.5. Neither check depends on an alternative denominator, because the printed observation count of 8,873 is used directly.
+For check 8, a printed 22 % requires 151 to 157 siblings. The printed count is 160, and the correct rounding is 23 %.
 
 ## Falsification Checks & Alternative Explanations
 
-The `REPRODUCED_CLEAN` verdicts for the two kernel families require a methods quote, which is given above for each check. The odds-ratio checks used the printed ratio and interval only; they do not test whether the interval is correct for the model, only whether it is arithmetically symmetric on the log scale. The percentage checks confirm only that the printed percentages match the printed counts and the printed cohort size.
+A smaller denominator from missing answers was tested first. The Male row has no Missing line, and the total cohort and all-sibling cells in that row match their full column sizes. For 330 to be 53 %, the denominator would have to be 617 to 628, which would mean at least 70 siblings of unknown sex in a register-linked cohort. The Missing line for somatic disease is 0 in all three columns. Removing participants would also raise 22.9 %, not lower it.
 
-Several printed percentages in Table 1 do not reproduce from their own printed counts and the printed denominators. These cells are reported below and were not counted as defects. Each is a single cell whose printed percentage conflicts with its own printed count and the printed observation count of its column. No other cell or sentence in the paper supplies a different count for the same cell, and no alternative plausible denominator explains the mismatch. Under the audit rules a single-cell typo that the printed column count contradicts is not a finding, so these cells were left out of the checks.
+Four other cells do not match the full column size, but the printed table leaves room for an explanation, so they are described here and are not sealed:
 
-The alternative explanation that the printed percentages use a different denominator (for example, the number of participants with complete data) was tested for the affected cells. The missing-data rows in Table 1 are small (0 to 7 participants), and they do not reproduce the printed values for the affected cells. For the sibling column, 1,118 / 3,253 = 34.4 % and 1,118 / 3,256 = 34.3 %, while the printed value is 35 %. For the discordant column, 160 / 698 = 22.9 % against a printed 22 %, and reproducing 22 % for 160 participants would require a denominator of 712 to 744, which exceeds the 698 siblings in the column.
+- Somatic symptoms, all siblings: "1118 (35)" is 34.3 % of 3,256. The Missing line is 3 %. Leaving those siblings out gives about 35.4 %, which rounds to 35.
+- Traditional family, total cohort: "6418 (74)" is 72.3 % of 8,873. The Missing line is 2 %. Leaving those participants out gives about 73.8 %, which rounds to 74.
+- Maternal education: "4404 (49.5)" is 49.63 %, and "835 (25.5)" is 25.64 %. Both fit rounding to the nearest half point, as does the Missing entry of 0.5.
+
+The first explanation is not used evenly. Other cells in the same rows match only the full column size, and the table does not say which denominator applies to which cell.
 
 ## Limitations & Scope of Verdict
 
-The verdict covers six arithmetic checks: four odds-ratio intervals and two cohort percentages. It does not verify the regression models, the adjusted estimates beyond their interval symmetry, the risk-difference derivations, the multilevel intraclass correlation, or the sibling fixed-effect estimates, because the paper does not print the model specifications, the raw data, or the test statistics. No individual participant data were available.
+The verdict covers printed arithmetic in Tables 1 and 2. Both sealed differences are in a descriptive table for the sibling subsample. The regression results, including the headline risk differences of 3.6 % to 11.7 %, are not computed from these percentages, and nothing here shows that they are wrong. The models could not be re-estimated without individual data.
 
-The Table 4 relation between the intraclass correlation and the median odds ratio was tested by hand. Using the latent-threshold variance formula, an intraclass correlation of 41.8 % gives a median odds ratio of about 4.33, while the printed value is 4.30. The same formula gives 3.70 against the printed 3.68 and 3.00 against the printed 2.98. The gap is 0.02 to 0.03 on the odds-ratio scale, which is below the 0.2 threshold the audit rules set for non-counted discrepancies, and the paper's exact variance formula is not printed, so it was not counted.
-
-## Discrepancies Noted But Not Counted
-
-- Table 1, Male, siblings with different outcome: printed "330 (53)". With the printed column observation count of 698, 330 / 698 = 47.3 %, and 370 / 698 = 53.0 %. Reproducing 53 % with 330 participants would require a denominator of 617 to 628, which the printed 698 does not allow. The count and the percentage conflict within the cell. Treated as a single-cell typo and not counted.
-- Table 1, Individual health factors, somatic disease (1 or more), siblings with different outcome: printed "160 (22)". 160 / 698 = 22.9 %. Treated as a single-cell typo and not counted.
-- Table 1, somatic symptoms (2 or more), all siblings: printed "1118 (35)". 1,118 / 3,253 = 34.4 %. Treated as a single-cell typo and not counted.
-- Table 1, family living situation (traditional family), total cohort: printed "6418 (74)". 6,418 / 8,871 = 72.3 %. Treated as a single-cell typo and not counted. The sibling and discordant cells in the same row (76 % and 64 %) are not affected.
-- Table 1, maternal intermediate education, total cohort: printed "4404 (49.5)". 4,404 / 8,873 = 49.6 %, a miss of 0.13 points, below the 0.2 threshold. Not counted.
-- Table 1, maternal primary education, all siblings: printed "835 (25.5)". 835 / 3,256 = 25.6 %, a miss of 0.14 points. Not counted.
-- Methods state 8,950 participants, while the participants section states 8,949 completed the questionnaire. The one-person difference is within a rounding or counting convention and was not counted.
-- Table 4 median odds ratios differ from the latent-threshold relation to the printed intraclass correlations by 0.02 to 0.03, as described above. Not counted.
-- The text reports 20 % dropout among boys and 14 % among girls. Weighting these equally gives 17 %, consistent with the printed overall rate. This is a consistency check, not a discrepancy.
+The Table 4 median odds ratios are within 0.03 of the values given by the usual latent-variable formula. The paper does not print its variance formula, so that comparison is not a test. This report does not state how any difference arose.
