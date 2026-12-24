@@ -2,8 +2,8 @@
   "schema": "academic-audit-proof.v1",
   "work_id": "educ-pmc3781164",
   "track": "education-policy",
-  "overall_verdict": "REPRODUCED_CLEAN",
-  "plain_summary": "This audit recomputed six printed values from the Young-HUNT high school dropout paper: four odds-ratio confidence intervals in Table 2 and two cohort percentages in Table 1. The four odds-ratio intervals are symmetric on the log scale around their printed estimates, and the two percentages reproduce from their printed counts and the printed cohort size. Several other printed cells in Table 1 do not reproduce from their own counts and denominators; those cells are listed in the report and were not counted as defects under the audit rules.",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Two percentages in the first table of this study of Norwegian teenagers and high school dropout do not match the head counts printed beside them. Among the 698 siblings whose school outcomes differed, 330 males is printed as 53%, but 330 of 698 is 47.3%; and 160 with a somatic disease is printed as 22%, but 160 of 698 is 22.9%, which rounds to 23%. The four odds-ratio intervals tested in Table 2 and two whole-cohort percentages do agree with the printed numbers. This entry was first published as reproducing cleanly and was corrected on December 23, 2026.",
   "work_meta": {
     "title": "Adolescent health and high school dropout: a prospective cohort study of 9000 Norwegian adolescents (the Young-HUNT)",
     "doi": "10.1371/journal.pone.0074954",
@@ -207,13 +207,17 @@
       "source_locator": {
         "source_id": "pmc_pmc3781164",
         "source_kind": "jats_xml",
-        "verbatim_quote": "sibling cohort. Total cohort All siblings Siblings with different outcome High school dropout 1488 (17) 516 (16) 346 (50) Mean (SD) Age (years) 16.0 (1.94) 16.1 (2.0) 16.1 (2.1) Male 4463 (50) 1628",
         "xpath": ".//table-wrap[@id='pone-0074954-t001']",
-        "anchored_numbers": [
-          "1488",
-          "17"
-        ]
+        "verbatim_quote": "High school dropout 1488 (17) 516 (16) 346 (50)"
       },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc3781164",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='pone-0074954-t001']",
+          "verbatim_quote": "Observations 8873 3256 698"
+        }
+      ],
       "params": {
         "table": [
           [
@@ -230,6 +234,28 @@
           }
         ]
       },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1 High school dropout, total cohort, count",
+          "literal": "1488"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1 High school dropout, total cohort, count",
+          "literal": "1488"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1 Observations, total cohort",
+          "literal": "8873"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 High school dropout, total cohort, percentage",
+          "literal": "17"
+        }
+      },
       "falsification_checks": {
         "methods_quote": "Figures are numbers (percentages), unless stated otherwise."
       }
@@ -241,13 +267,17 @@
       "source_locator": {
         "source_id": "pmc_pmc3781164",
         "source_kind": "jats_xml",
-        "verbatim_quote": "dropout 1488 (17) 516 (16) 346 (50) Mean (SD) Age (years) 16.0 (1.94) 16.1 (2.0) 16.1 (2.1) Male 4463 (50) 1628 (50) 330 (53) Individual health factors Somatic disease 1 or more 1813 (20) 676 (21)",
         "xpath": ".//table-wrap[@id='pone-0074954-t001']",
-        "anchored_numbers": [
-          "4463",
-          "50"
-        ]
+        "verbatim_quote": "Male 4463 (50) 1628 (50) 330 (53)"
       },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc3781164",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='pone-0074954-t001']",
+          "verbatim_quote": "Observations 8873 3256 698"
+        }
+      ],
       "params": {
         "table": [
           [
@@ -264,9 +294,244 @@
           }
         ]
       },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1 Male, total cohort, count",
+          "literal": "4463"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1 Male, total cohort, count",
+          "literal": "4463"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1 Observations, total cohort",
+          "literal": "8873"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 Male, total cohort, percentage",
+          "literal": "50"
+        }
+      },
       "falsification_checks": {
         "methods_quote": "Figures are numbers (percentages), unless stated otherwise."
       }
+    },
+    {
+      "id": "chk-7-male-discordant",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc3781164",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pone-0074954-t001']",
+        "verbatim_quote": "Male 4463 (50) 1628 (50) 330 (53)"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc3781164",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='pone-0074954-t001']",
+          "verbatim_quote": "Observations 8873 3256 698"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            330
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 330,
+            "denominator": 698,
+            "reported_pct": 53,
+            "decimals": 0,
+            "check_any_integer_denominator": false
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1 Male, siblings with different outcome, count",
+          "literal": "330"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1 Male, siblings with different outcome, count",
+          "literal": "330"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1 Observations, siblings with different outcome",
+          "literal": "698"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 Male, siblings with different outcome, percentage",
+          "literal": "53"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "The only Table 1 footnote reads \"Figures are numbers (percentages), unless stated otherwise.\" It gives no other denominator, and the row has no Missing line.",
+        "missing_data_footnote_quote": "Figures are numbers (percentages), unless stated otherwise."
+      },
+      "counterfactual_summary": "Printed 330 (53). 330/698 = 47.28 %. 53 % of 698 needs 367 to 373 participants. The remaining 368 participants are 52.7 %, which rounds to 53, so the percentage would fit the female share; the paper does not say so."
+    },
+    {
+      "id": "chk-8-somatic-discordant",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc3781164",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='pone-0074954-t001']",
+        "verbatim_quote": "Somatic disease 1 or more 1813 (20) 676 (21) 160 (22) Missing (0) (0) (0)"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc3781164",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='pone-0074954-t001']",
+          "verbatim_quote": "Observations 8873 3256 698"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            160
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 160,
+            "denominator": 698,
+            "reported_pct": 22,
+            "decimals": 0,
+            "check_any_integer_denominator": false
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1 Somatic disease, 1 or more, siblings with different outcome, count",
+          "literal": "160"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1 Somatic disease, 1 or more, siblings with different outcome, count",
+          "literal": "160"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1 Observations, siblings with different outcome",
+          "literal": "698"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 Somatic disease, 1 or more, siblings with different outcome, percentage",
+          "literal": "22"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "The Missing line printed under this item is (0) in all three columns, so missing answers do not supply another denominator.",
+        "missing_data_footnote_quote": "Missing (0) (0) (0)"
+      },
+      "counterfactual_summary": "Printed 160 (22). 160/698 = 22.92 %, which rounds to 23. Missing responses would lower the denominator and raise the share, moving it further from 22."
+    }
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Both mismatches are descriptive Table 1 percentages for the 698 discordant siblings. The dropout odds ratios and risk differences are not computed from them.",
+  "severity_tier": "tier2_table_arithmetic",
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Adjusted odds ratio for obesity 2.20 (1.64 to 2.95)",
+      "location": "Table 2, Obese row, adjusted model",
+      "status": "pass",
+      "check_id": "chk-1"
+    },
+    {
+      "role": "table",
+      "claim": "Within-family odds ratio for obesity 4.18 (1.11 to 15.7)",
+      "location": "Table 2, Obese row, within family",
+      "status": "pass",
+      "check_id": "chk-2"
+    },
+    {
+      "role": "table",
+      "claim": "Adjusted odds ratio for somatic symptoms 1.42 (1.25 to 1.62)",
+      "location": "Table 2, somatic symptoms row",
+      "status": "pass",
+      "check_id": "chk-3"
+    },
+    {
+      "role": "table",
+      "claim": "Crude odds ratio for concentration difficulties 2.13 (1.88 to 2.43)",
+      "location": "Table 2, concentration row",
+      "status": "pass",
+      "check_id": "chk-4"
+    },
+    {
+      "role": "abstract",
+      "claim": "1488 (17%) had not completed high school",
+      "location": "Table 1 and Results",
+      "status": "pass",
+      "check_id": "chk-5"
+    },
+    {
+      "role": "table",
+      "claim": "Male, total cohort, 4463 (50)",
+      "location": "Table 1",
+      "status": "pass",
+      "check_id": "chk-6"
+    },
+    {
+      "role": "table",
+      "claim": "Male, siblings with different outcome, 330 (53)",
+      "location": "Table 1",
+      "status": "discrepancy",
+      "check_id": "chk-7-male-discordant"
+    },
+    {
+      "role": "table",
+      "claim": "Somatic disease, siblings with different outcome, 160 (22)",
+      "location": "Table 1",
+      "status": "discrepancy",
+      "check_id": "chk-8-somatic-discordant"
+    },
+    {
+      "role": "table",
+      "claim": "Somatic symptoms, all siblings, 1118 (35); traditional family, total cohort, 6418 (74)",
+      "location": "Table 1",
+      "status": "inconclusive",
+      "reason": "Neither matches the full column total, but each matches a denominator that leaves out the printed Missing percentage (3 and 2). The table does not state which denominator applies."
+    },
+    {
+      "role": "table",
+      "claim": "Maternal education 4404 (49.5) and 835 (25.5)",
+      "location": "Table 1",
+      "status": "inconclusive",
+      "reason": "Exact shares are 49.63 and 25.64. Both printed values, and the Missing entry 0.5, fit rounding to the nearest half point. The rounding unit is not stated."
+    },
+    {
+      "role": "abstract",
+      "claim": "Risk differences of 3.6% (1.7 to 5.5) to 11.7% (6.3 to 17.0)",
+      "location": "Abstract and Table 3",
+      "status": "untested",
+      "reason": "Model-based; individual data are not available. Interval symmetry was read by hand only."
+    },
+    {
+      "role": "supplement",
+      "claim": "No supplement used",
+      "location": "Not applicable",
+      "status": "unavailable",
+      "reason": "The cached record holds the article XML only."
     }
   ]
 }
