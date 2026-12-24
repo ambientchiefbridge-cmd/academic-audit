@@ -2,8 +2,8 @@
   "schema": "academic-audit-proof.v1",
   "work_id": "nutr-pmc9467321",
   "track": "nutrition-epi",
-  "overall_verdict": "REPRODUCED_CLEAN",
-  "plain_summary": "This audit recomputed the printed percentages, chi-square p values, and hazard ratio confidence-interval midpoints in the tables of this 2022 SEER-Medicare cohort study of SGLT2 inhibitor users among patients with hepatocellular carcinoma and type 2 diabetes. Six checks reproduced within rounding. Two SGLT2-user cells in the Table 1 race and ethnicity rows (59 and 52) conflict with the printed column total of 137, but each is contradicted by its own row (total minus non-users gives 30 and 28), so they are recorded as uncounted transcription discrepancies rather than a finding.",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Some patient counts in the paper's first table do not add up. In two race and ethnicity rows, the marital status \"No\" row and the regional cancer stage row, the two groups sum to more than the printed total (for example 488 + 59 = 547, not 518). The kidney disease percentage among drug users is printed as 52.95 but 72 of 137 is 52.55. These are descriptive cells. The main hazard ratios (0.68 and 0.60) agree with their confidence intervals, and three p-values reproduce.",
   "work_meta": {
     "title": "Sodium-glucose cotransporter 2 (SGLT2) inhibitor initiation and hepatocellular carcinoma prognosis.",
     "doi": "10.1371/journal.pone.0274519",
@@ -71,6 +71,123 @@
       "turnaround_days": null
     }
   },
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The discrepancies are descriptive cells in Table 1. The printed main hazard ratios (0.68 and 0.60) are consistent with their confidence intervals.",
+  "severity_tier": "tier2_table_arithmetic",
+  "examination_inventory": [
+    {
+      "role": "table",
+      "claim": "Table 1 surgery counts and p value",
+      "location": "Table 1, surgery",
+      "status": "pass",
+      "check_id": "chk-t1-surgery-p-contingency"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 sex counts and p value",
+      "location": "Table 1, sex",
+      "status": "pass",
+      "check_id": "chk-t1-sex-p-contingency"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 chronic kidney disease counts and p value",
+      "location": "Table 1, chronic kidney disease",
+      "status": "pass",
+      "check_id": "chk-t1-ckd-p-contingency"
+    },
+    {
+      "role": "primary",
+      "claim": "Table 2, SGLT2 use HR 0.68 (0.54-0.86): point estimate agrees with its interval",
+      "location": "Table 2, SGLT2 use",
+      "status": "pass",
+      "check_id": "chk-t2-main-hr-ci-midpoint"
+    },
+    {
+      "role": "abstract",
+      "claim": "Table 2 and Abstract, use of 12 months or more HR 0.60 (0.41-0.88): point estimate agrees with its interval",
+      "location": "Table 2 and Abstract, use of 12 months or more",
+      "status": "pass",
+      "check_id": "chk-t2-duration-ge12-ci-midpoint"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3, sensitivity analysis 1, under 12 months HR 0.52 (0.37-0.75): point estimate agrees with its interval",
+      "location": "Table 3, sensitivity analysis 1, under 12 months",
+      "status": "pass",
+      "check_id": "chk-t3-sa1-lt12-ci-midpoint"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 race/ethnicity SGLT2-user counts and percentages for two rows",
+      "location": "Table 1, Asian or Pacific Islander and Hispanic/Latino rows",
+      "status": "discrepancy",
+      "check_id": "chk-t1-race-user-cells"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 total count for marital status No",
+      "location": "Table 1, marital status No",
+      "status": "discrepancy",
+      "check_id": "chk-t1-marital-no-total"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Regional stage non-user count",
+      "location": "Table 1, Regional stage",
+      "status": "discrepancy",
+      "check_id": "chk-t1-regional-stage-nonusers"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 chronic kidney disease percentage among users",
+      "location": "Table 1, chronic kidney disease",
+      "status": "discrepancy",
+      "check_id": "chk-t1-ckd-user-percentage"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 remaining printed counts, percentages and categorical p values",
+      "location": "Table 1",
+      "status": "untested",
+      "reason": "Hypertension, cardiovascular disease, chemotherapy, radiation, metformin, hepatitis B and C, alcohol, cirrhosis and marital status were screened in Python and agree at printed precision. They were not sealed as separate checks."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 race/ethnicity and stage p values (0.27, 0.17)",
+      "location": "Table 1",
+      "status": "inconclusive",
+      "reason": "Some cells are suppressed, so the full tables cannot be rebuilt."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 diabetes duration p value (0.19)",
+      "location": "Table 1",
+      "status": "explained",
+      "reason": "The printed means are rounded to one decimal. A difference of 0.5 to 0.7 years covers p values on both sides of 0.19."
+    },
+    {
+      "role": "other",
+      "claim": "Cause-specific hazard ratio 0.58 (0.42 to 0.89)",
+      "location": "Results text",
+      "status": "inconclusive",
+      "reason": "The interval midpoint is 0.611, but the offset of 0.28 standard errors is below the verifier threshold of 0.35."
+    },
+    {
+      "role": "other",
+      "claim": "Subgroup risk reductions of 14% to 60%",
+      "location": "Abstract and Figure 2",
+      "status": "untested",
+      "reason": "The values are shown in a figure that was not digitized."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary material",
+      "location": "Article record",
+      "status": "unavailable",
+      "reason": "No supplement was available in the cached source."
+    }
+  ],
   "checks": [
     {
       "id": "chk-t1-surgery-p-contingency",
@@ -79,9 +196,23 @@
       "source_locator": {
         "source_id": "pmc_pmc9467321",
         "source_kind": "jats_xml",
-        "verbatim_quote": "(25.87) 797 (25.98) 32 (23.36) Distant 341 ((10.71) - - Missing 247 (7.76) - - Cancer treatment Surgery (yes, %) 776 (24.36) 726 (23.82) 50 (36.50) 0.0007 Chemotherapy (yes, %) 1274 (40.00) 1225 (40.19)",
+        "verbatim_quote": "Surgery (yes, %) 776 (24.36) 726 (23.82) 50 (36.50) 0.0007",
         "xpath": ".//table-wrap[@id='pone.0274519.t001']"
       },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9467321",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Total (3185) No (3048) Yes (137)",
+          "xpath": ".//table-wrap[@id='pone.0274519.t001']"
+        },
+        {
+          "source_id": "pmc_pmc9467321",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Chi-square tests were used to evaluate differences for categorical covariates",
+          "xpath": ".//body"
+        }
+      ],
       "params": {
         "table": [
           [
@@ -109,12 +240,97 @@
         ],
         "reported_p": 0.0007,
         "p_operator": "=",
-        "p_decimals": 4
+        "p_decimals": 4,
+        "test_method": "chi2_uncorrected"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, surgery / table.0.0",
+          "literal": "726"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "Table 1, surgery / table.0.1 (derived)",
+          "literal": "3048",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "Table 1, surgery / minuend",
+              "literal": "3048"
+            },
+            {
+              "locator": 0,
+              "cell": "Table 1, surgery / subtrahend",
+              "literal": "726"
+            }
+          ]
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 1, surgery / table.1.0",
+          "literal": "50"
+        },
+        "table.1.1": {
+          "locator": 1,
+          "cell": "Table 1, surgery / table.1.1 (derived)",
+          "literal": "137",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "Table 1, surgery / minuend",
+              "literal": "137"
+            },
+            {
+              "locator": 0,
+              "cell": "Table 1, surgery / subtrahend",
+              "literal": "50"
+            }
+          ]
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1, surgery / reported_percentages.0.count",
+          "literal": "726"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1, surgery / reported_percentages.0.denominator",
+          "literal": "3048"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, surgery / reported_percentages.0.reported_pct",
+          "literal": "23.82"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 1, surgery / reported_percentages.1.count",
+          "literal": "50"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Table 1, surgery / reported_percentages.1.denominator",
+          "literal": "137"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, surgery / reported_percentages.1.reported_pct",
+          "literal": "36.50"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 1, surgery / reported_p",
+          "literal": "0.0007"
+        }
       },
       "counterfactual_summary": "Recomputed from printed Table 1 counts (SGLT2 non-users 726 of 3048 with cancer-directed surgery; users 50 of 137). Percentages 23.82 and 36.50 reproduce. Uncorrected Pearson chi-square 11.434, p = 0.00072, which rounds to the printed 0.0007. Yates-corrected p = 0.00104 would not match the printed value, so the printed test appears to be uncorrected.",
       "falsification_checks": {
         "methods_quote": "Chi-square tests were used to evaluate differences for categorical covariates"
-      }
+      },
+      "description": "Table 1 surgery counts and p value"
     },
     {
       "id": "chk-t1-sex-p-contingency",
@@ -123,12 +339,23 @@
       "source_locator": {
         "source_id": "pmc_pmc9467321",
         "source_kind": "jats_xml",
-        "verbatim_quote": "<0.0001 Diabetes duration (years), mean (std) 7.7 (4.81) 7.8 (4.80) 7.2 (5.00) 0.19 Sex 0.93 Male 2175 (68.29) 2081 (68.27) 94 (68.61) Female 1010 (31.71) 967 (31.73) 43 (31.39) Race/ethnicity",
-        "xpath": ".//table-wrap[@id='pone.0274519.t001']",
-        "anchored_numbers": [
-          "2175"
-        ]
+        "verbatim_quote": "Sex 0.93 Male 2175 (68.29) 2081 (68.27) 94 (68.61) Female 1010 (31.71) 967 (31.73) 43 (31.39)",
+        "xpath": ".//table-wrap[@id='pone.0274519.t001']"
       },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9467321",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Total (3185) No (3048) Yes (137)",
+          "xpath": ".//table-wrap[@id='pone.0274519.t001']"
+        },
+        {
+          "source_id": "pmc_pmc9467321",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Chi-square tests were used to evaluate differences for categorical covariates",
+          "xpath": ".//body"
+        }
+      ],
       "params": {
         "table": [
           [
@@ -156,12 +383,71 @@
         ],
         "reported_p": 0.93,
         "p_operator": "=",
-        "p_decimals": 2
+        "p_decimals": 2,
+        "test_method": "chi2_uncorrected"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, sex / table.0.0",
+          "literal": "2081"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1, sex / table.0.1",
+          "literal": "967"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 1, sex / table.1.0",
+          "literal": "94"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 1, sex / table.1.1",
+          "literal": "43"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1, sex / reported_percentages.0.count",
+          "literal": "2081"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1, sex / reported_percentages.0.denominator",
+          "literal": "3048"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, sex / reported_percentages.0.reported_pct",
+          "literal": "68.27"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 1, sex / reported_percentages.1.count",
+          "literal": "94"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Table 1, sex / reported_percentages.1.denominator",
+          "literal": "137"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, sex / reported_percentages.1.reported_pct",
+          "literal": "68.61"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 1, sex / reported_p",
+          "literal": "0.93"
+        }
       },
       "counterfactual_summary": "Recomputed from printed Table 1 sex counts (male, female by SGLT2 status). Percentages 68.27 and 68.61 reproduce. Uncorrected chi-square 0.007, p = 0.934, which rounds to the printed 0.93.",
       "falsification_checks": {
         "methods_quote": "Chi-square tests were used to evaluate differences for categorical covariates"
-      }
+      },
+      "description": "Table 1 sex counts and p value"
     },
     {
       "id": "chk-t1-ckd-p-contingency",
@@ -170,9 +456,23 @@
       "source_locator": {
         "source_id": "pmc_pmc9467321",
         "source_kind": "jats_xml",
-        "verbatim_quote": "(37.83) 1143 (37.50) 62 (45.26) Missing 938 (29.45) 901 (29.56) 37 (27.01) Chronic conditions Chronic kidney disease (yes, %) 1395 (43.80) 1323 (43.41) 72 (52.95) 0.03 Hypertension (yes, %) 2957 (92.84) 2833 (92.95)",
+        "verbatim_quote": "Chronic kidney disease (yes, %) 1395 (43.80) 1323 (43.41) 72 (52.95) 0.03",
         "xpath": ".//table-wrap[@id='pone.0274519.t001']"
       },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9467321",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Total (3185) No (3048) Yes (137)",
+          "xpath": ".//table-wrap[@id='pone.0274519.t001']"
+        },
+        {
+          "source_id": "pmc_pmc9467321",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Chi-square tests were used to evaluate differences for categorical covariates",
+          "xpath": ".//body"
+        }
+      ],
       "params": {
         "table": [
           [
@@ -194,12 +494,82 @@
         ],
         "reported_p": 0.03,
         "p_operator": "=",
-        "p_decimals": 2
+        "p_decimals": 2,
+        "test_method": "chi2_uncorrected"
       },
-      "counterfactual_summary": "Recomputed from printed Table 1 chronic kidney disease counts (SGLT2 non-users 1323 of 3048; users 72 of 137). The non-user percentage 43.41 reproduces. Uncorrected chi-square 4.458, p = 0.0347, which rounds to the printed 0.03. Yates-corrected p = 0.043 would round to 0.04, so the printed test appears uncorrected. The printed users percentage (52.95) is excluded here; see the report discrepancy list.",
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, chronic kidney disease / table.0.0",
+          "literal": "1323"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "Table 1, chronic kidney disease / table.0.1 (derived)",
+          "literal": "3048",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "Table 1, chronic kidney disease / minuend",
+              "literal": "3048"
+            },
+            {
+              "locator": 0,
+              "cell": "Table 1, chronic kidney disease / subtrahend",
+              "literal": "1323"
+            }
+          ]
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 1, chronic kidney disease / table.1.0",
+          "literal": "72"
+        },
+        "table.1.1": {
+          "locator": 1,
+          "cell": "Table 1, chronic kidney disease / table.1.1 (derived)",
+          "literal": "137",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "Table 1, chronic kidney disease / minuend",
+              "literal": "137"
+            },
+            {
+              "locator": 0,
+              "cell": "Table 1, chronic kidney disease / subtrahend",
+              "literal": "72"
+            }
+          ]
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1, chronic kidney disease / reported_percentages.0.count",
+          "literal": "1323"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1, chronic kidney disease / reported_percentages.0.denominator",
+          "literal": "3048"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, chronic kidney disease / reported_percentages.0.reported_pct",
+          "literal": "43.41"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 1, chronic kidney disease / reported_p",
+          "literal": "0.03"
+        }
+      },
+      "counterfactual_summary": "Recomputed from printed Table 1 chronic kidney disease counts (SGLT2 non-users 1323 of 3048; users 72 of 137). The non-user percentage 43.41 reproduces. Uncorrected chi-square 4.458, p = 0.0347, which rounds to the printed 0.03. Yates-corrected p = 0.043 would round to 0.04, so the printed test appears uncorrected. The printed users percentage (52.95) is tested separately in chk-t1-ckd-user-percentage.",
       "falsification_checks": {
         "methods_quote": "Chi-square tests were used to evaluate differences for categorical covariates"
-      }
+      },
+      "description": "Table 1 chronic kidney disease counts and p value"
     },
     {
       "id": "chk-t2-main-hr-ci-midpoint",
@@ -290,6 +660,375 @@
       "falsification_checks": {
         "methods_quote": "multivariable Cox proportional hazards regression models were used to estimate adjusted hazard ratios"
       }
+    },
+    {
+      "id": "chk-t1-race-user-cells",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc9467321",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Asian or Pacific Islander 518 (16.26) 488 (16.01) 59 (11.11) Hispanic/Latino 684 (21.48) 656 (21.52) 52 (9.79)",
+        "xpath": ".//table-wrap[@id='pone.0274519.t001']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9467321",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Total (3185) No (3048) Yes (137)",
+          "xpath": ".//table-wrap[@id='pone.0274519.t001']"
+        },
+        {
+          "source_id": "pmc_pmc9467321",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "*—Numbers shown by—have been suppressed to protect confidentiality because of small cell counts.",
+          "xpath": ".//table-wrap[@id='pone.0274519.t001']"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            488,
+            59
+          ],
+          [
+            656,
+            52
+          ]
+        ],
+        "reported_row_totals": [
+          518,
+          684
+        ],
+        "reported_percentages": [
+          {
+            "count": 59,
+            "denominator": 137,
+            "reported_pct": 11.11,
+            "decimals": 2
+          },
+          {
+            "count": 52,
+            "denominator": 137,
+            "reported_pct": 9.79,
+            "decimals": 2
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, Asian or Pacific Islander and Hispanic/Latino rows / table.0.0",
+          "literal": "488"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1, Asian or Pacific Islander and Hispanic/Latino rows / table.0.1",
+          "literal": "59"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 1, Asian or Pacific Islander and Hispanic/Latino rows / table.1.0",
+          "literal": "656"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 1, Asian or Pacific Islander and Hispanic/Latino rows / table.1.1",
+          "literal": "52"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1, Asian or Pacific Islander and Hispanic/Latino rows / reported_percentages.0.count",
+          "literal": "59"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1, Asian or Pacific Islander and Hispanic/Latino rows / reported_percentages.0.denominator",
+          "literal": "137"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Asian or Pacific Islander and Hispanic/Latino rows / reported_percentages.0.reported_pct",
+          "literal": "11.11"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 1, Asian or Pacific Islander and Hispanic/Latino rows / reported_percentages.1.count",
+          "literal": "52"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Table 1, Asian or Pacific Islander and Hispanic/Latino rows / reported_percentages.1.denominator",
+          "literal": "137"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Asian or Pacific Islander and Hispanic/Latino rows / reported_percentages.1.reported_pct",
+          "literal": "9.79"
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "Table 1, Asian or Pacific Islander and Hispanic/Latino rows / reported_row_totals.0",
+          "literal": "518"
+        },
+        "reported_row_totals.1": {
+          "locator": 0,
+          "cell": "Table 1, Asian or Pacific Islander and Hispanic/Latino rows / reported_row_totals.1",
+          "literal": "684"
+        }
+      },
+      "counterfactual_summary": "Non-users plus users should equal the row total. 488 + 59 = 547 against 518, and 656 + 52 = 708 against 684. The row arithmetic implies 30 and 28 users. Of 137 users, 59 and 52 would be 43.07% and 37.96%, against printed 11.11% and 9.79%. The suppression footnote concerns cells shown as dashes, and both of these cells are printed.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "*—Numbers shown by—have been suppressed to protect confidentiality because of small cell counts."
+      },
+      "description": "Table 1 race/ethnicity SGLT2-user counts and percentages for two rows"
+    },
+    {
+      "id": "chk-t1-marital-no-total",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc9467321",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "No 1004 (32.72) 1004 (32.94) 38 (27.74)",
+        "xpath": ".//table-wrap[@id='pone.0274519.t001']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9467321",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Total (3185) No (3048) Yes (137)",
+          "xpath": ".//table-wrap[@id='pone.0274519.t001']"
+        },
+        {
+          "source_id": "pmc_pmc9467321",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "*—Numbers shown by—have been suppressed to protect confidentiality because of small cell counts.",
+          "xpath": ".//table-wrap[@id='pone.0274519.t001']"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            1004,
+            38
+          ]
+        ],
+        "reported_row_totals": [
+          1004
+        ],
+        "reported_percentages": [
+          {
+            "count": 1004,
+            "denominator": 3185,
+            "reported_pct": 32.72,
+            "decimals": 2
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, marital status No / table.0.0",
+          "literal": "1004"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1, marital status No / table.0.1",
+          "literal": "38"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1, marital status No / reported_percentages.0.count",
+          "literal": "1004"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1, marital status No / reported_percentages.0.denominator",
+          "literal": "3185"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, marital status No / reported_percentages.0.reported_pct",
+          "literal": "32.72"
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "Table 1, marital status No / reported_row_totals.0",
+          "literal": "1004"
+        }
+      },
+      "counterfactual_summary": "1004 non-users plus 38 users is 1042, against a printed row total of 1004. 1004 of 3185 is 31.52%, against the printed 32.72%. A total of 1042 gives 32.72% and makes the three marital rows sum to 3185.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "*—Numbers shown by—have been suppressed to protect confidentiality because of small cell counts."
+      },
+      "description": "Table 1 total count for marital status No"
+    },
+    {
+      "id": "chk-t1-regional-stage-nonusers",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc9467321",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Regional 824 (25.87) 797 (25.98) 32 (23.36)",
+        "xpath": ".//table-wrap[@id='pone.0274519.t001']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9467321",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Total (3185) No (3048) Yes (137)",
+          "xpath": ".//table-wrap[@id='pone.0274519.t001']"
+        },
+        {
+          "source_id": "pmc_pmc9467321",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "*—Numbers shown by—have been suppressed to protect confidentiality because of small cell counts.",
+          "xpath": ".//table-wrap[@id='pone.0274519.t001']"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            797,
+            32
+          ]
+        ],
+        "reported_row_totals": [
+          824
+        ],
+        "reported_percentages": [
+          {
+            "count": 797,
+            "denominator": 3048,
+            "reported_pct": 25.98,
+            "decimals": 2
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, Regional stage / table.0.0",
+          "literal": "797"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1, Regional stage / table.0.1",
+          "literal": "32"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1, Regional stage / reported_percentages.0.count",
+          "literal": "797"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1, Regional stage / reported_percentages.0.denominator",
+          "literal": "3048"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Regional stage / reported_percentages.0.reported_pct",
+          "literal": "25.98"
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "Table 1, Regional stage / reported_row_totals.0",
+          "literal": "824"
+        }
+      },
+      "counterfactual_summary": "797 non-users plus 32 users is 829, against a printed row total of 824. 797 of 3048 is 26.15%, against the printed 25.98%. A count of 792 satisfies both the row total and the percentage.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "*—Numbers shown by—have been suppressed to protect confidentiality because of small cell counts."
+      },
+      "description": "Table 1 Regional stage non-user count"
+    },
+    {
+      "id": "chk-t1-ckd-user-percentage",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc9467321",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Chronic kidney disease (yes, %) 1395 (43.80) 1323 (43.41) 72 (52.95) 0.03",
+        "xpath": ".//table-wrap[@id='pone.0274519.t001']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9467321",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Total (3185) No (3048) Yes (137)",
+          "xpath": ".//table-wrap[@id='pone.0274519.t001']"
+        },
+        {
+          "source_id": "pmc_pmc9467321",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "*—Numbers shown by—have been suppressed to protect confidentiality because of small cell counts.",
+          "xpath": ".//table-wrap[@id='pone.0274519.t001']"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            1323,
+            72
+          ]
+        ],
+        "reported_row_totals": [
+          1395
+        ],
+        "reported_percentages": [
+          {
+            "count": 72,
+            "denominator": 137,
+            "reported_pct": 52.95,
+            "decimals": 2
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, chronic kidney disease / table.0.0",
+          "literal": "1323"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1, chronic kidney disease / table.0.1",
+          "literal": "72"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1, chronic kidney disease / reported_percentages.0.count",
+          "literal": "72"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1, chronic kidney disease / reported_percentages.0.denominator",
+          "literal": "137"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, chronic kidney disease / reported_percentages.0.reported_pct",
+          "literal": "52.95"
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "Table 1, chronic kidney disease / reported_row_totals.0",
+          "literal": "1395"
+        }
+      },
+      "counterfactual_summary": "72 of 137 is 52.55%, against the printed 52.95%. The row counts sum correctly to 1395, so the difference is confined to the percentage. The neighbouring counts 71 and 73 give 51.82% and 53.28%.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "*—Numbers shown by—have been suppressed to protect confidentiality because of small cell counts."
+      },
+      "description": "Table 1 chronic kidney disease percentage among users"
     }
   ]
 }
