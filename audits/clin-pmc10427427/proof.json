@@ -1,0 +1,513 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc10427427",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Arithmetic defects in baseline counts and a safety percentage; no efficacy or primary safety conclusion depends on them.",
+  "severity_tier": "tier2_table_arithmetic",
+  "plain_summary": "This cancer cell therapy trial paper has a few numbers that do not add up or round as printed. One baseline table row gives 6 patients on prior anti-mesothelin therapy overall, but its dose-group counts add to 7. Two printed percentages do not match their own counts: 2 of 3 patients is printed as 66% (exact 66.7%), and 8 of 13 patients is printed as 61% (exact 61.5%). The checks were arithmetic reconciliations of printed values only.",
+  "work_meta": {
+    "title": "Mesothelin-targeting T cell receptor fusion construct cell therapy in refractory solid tumors: phase 1/2 trial interim results.",
+    "doi": "10.1038/s41591-023-02452-y",
+    "pmcid": "PMC10427427",
+    "openalex_id": "",
+    "pub_year": 2023,
+    "journal_name": "Nature medicine",
+    "journal_issn": "1078-8956",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT03907852"
+    ],
+    "authors": [
+      {
+        "name": "Raffit Hassan",
+        "orcid": "0000-0002-4012-3633",
+        "position": "first"
+      },
+      {
+        "name": "Marcus Butler",
+        "orcid": "0000-0002-9840-7057",
+        "position": "middle"
+      },
+      {
+        "name": "Roisin E O'Cearbhaill",
+        "orcid": "0000-0001-8217-4554",
+        "position": "middle"
+      },
+      {
+        "name": "David Y Oh",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "David Hong",
+        "orcid": "0000-0001-8721-1609",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "National Cancer Institute",
+        "ror": null
+      },
+      {
+        "name": "The University of Texas MD Anderson Cancer Center",
+        "ror": null
+      },
+      {
+        "name": "Memorial Sloan Kettering Cancer Center",
+        "ror": null
+      },
+      {
+        "name": "University of California",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCI NIH HHS",
+      "NIAID NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "check_id": "chk-t1-prior-antimeso-flow",
+      "claim": "Table 1 dose-level cells for prior anti-mesothelin therapy sum to the printed Overall total",
+      "location": "Table 1 (PMC10427427 JATS XML //table-wrap[@id='Tab1'])",
+      "status": "discrepancy",
+      "reason": "Dose-level cells sum to 7 against printed 6; sealed as a tier 2 table arithmetic finding."
+    },
+    {
+      "role": "supporting",
+      "check_id": "chk-t1-prior-ici-dl5-grim",
+      "claim": "Table 1 Prior ICI DL5 cell 2 (66) for n = 3",
+      "location": "Table 1 (PMC10427427 JATS XML //table-wrap[@id='Tab1'])",
+      "status": "discrepancy",
+      "reason": "Exact 2/3 = 66.67% lies outside the printed 66 half-unit range; sealed as a tier 3 finding."
+    },
+    {
+      "role": "supporting",
+      "check_id": "chk-rp2d-cr-aes-8of13-grim",
+      "claim": "Eight of 13 safety-evaluable RP2D patients had grade 3/4 AEs, a rate of 61%",
+      "location": "Results, safety paragraph (PMC10427427 JATS XML //sec[@id='Sec2'])",
+      "status": "discrepancy",
+      "reason": "Exact 8/13 = 61.54% lies outside the printed 61 half-unit range; sealed as a tier 3 finding."
+    },
+    {
+      "role": "supporting",
+      "check_id": "chk-t1-npat-flow-clean",
+      "claim": "Table 1 Number of patients dose-level counts sum to 32",
+      "location": "Table 1 (PMC10427427 JATS XML //table-wrap[@id='Tab1'])",
+      "status": "pass",
+      "reason": "Sibling count row; sums to the printed total."
+    },
+    {
+      "role": "supporting",
+      "check_id": "chk-t1-prior-ici-flow-clean",
+      "claim": "Table 1 Prior ICI dose-level counts sum to 21",
+      "location": "Table 1 (PMC10427427 JATS XML //table-wrap[@id='Tab1'])",
+      "status": "pass",
+      "reason": "Sibling count row; sums to the printed total. Percentages reproduce except DL5, which is the separate finding."
+    },
+    {
+      "role": "text",
+      "claim": "Reversible grade 3 or higher CRS in three (15%) patients at the RP2D",
+      "location": "Results, safety paragraph (PMC10427427 JATS XML //sec[@id='Sec2'])",
+      "status": "inconclusive",
+      "reason": "3/13 = 23.1% does not match the printed 15%; 2/13 = 15.4% does, as do Table 2 DL3 CRS = 2 (15) and the text's two severe CRS cases. The count is printed as the word 'three', so the source cell binding, which needs a numeric token, cannot be written for a contingency check. Recorded as an open discrepancy."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 Respiratory failure Overall cell is blank; DL5 cell is 1 (33)",
+      "location": "Table 2 (PMC10427427 JATS XML //table-wrap[@id='Tab2'])",
+      "status": "inconclusive",
+      "reason": "Text describes a grade 5 respiratory failure in a DL3.5 patient; the DL3.5 cell of this row is 0. No kernel mode checks a blank total."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 grade 3 or higher count rows and printed percentages",
+      "location": "Table 2 (PMC10427427 JATS XML //table-wrap[@id='Tab2'])",
+      "status": "untested",
+      "reason": "Eleven count rows added by hand; ten reconcile to the Overall column. Percentages reproduce by hand at nearest rounding. No kernel check sealed on this table."
+    },
+    {
+      "role": "text",
+      "claim": "95% CI 44-77% for the 61% RP2D AE rate",
+      "location": "Results, safety paragraph (PMC10427427 JATS XML //sec[@id='Sec2'])",
+      "status": "unavailable",
+      "reason": "No kernel mode checks a single-rate CI. Derived Clopper-Pearson 31.6-86.1 and Wilson 35.5-82.3; the printed interval matches neither and the method is not stated."
+    },
+    {
+      "role": "text",
+      "claim": "Disease control rate 77% and time-to-event values",
+      "location": "Results, efficacy paragraphs (PMC10427427 JATS XML //sec[@id='Sec2'])",
+      "status": "unavailable",
+      "reason": "The counts needed for a deterministic check are not printed."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract summary of dose-limiting toxicities, RP2D and response rates",
+      "location": "Abstract (PMC10427427 JATS XML //abstract)",
+      "status": "untested",
+      "reason": "The abstract restates Results values; the numbers that can be tested are checked in the Results-based items above."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary figures and Extended Data tables (including Extended Data Table 1 adverse events)",
+      "location": "Supplementary materials and Extended Data (PMC10427427 JATS XML //table-wrap for Extended Data Table 1)",
+      "status": "unavailable",
+      "reason": "The table extractor returned the Extended Data Table 1 caption without its cells, and supplementary figures were not read."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-t1-prior-antimeso-flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            0,
+            1
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 6
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc10427427",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "7 4 5 (1-13) Prior ICI, n (%) 1 (100) 6 (75) 1 (100) 6 (46) 4 (80) 1 (100) 2 (66) 21 (66) Prior anti-mesothelin therapy, n (%) 1 (100) 1 (13) 1 (100) 1 (8) 2 (40) 0 1 (33) 6 (19) * No LD. CHO, cholangiocarcinoma.",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "6",
+          "19",
+          "13",
+          "40",
+          "33"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10427427",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Gavo-cel dose (cells per m 2 ) 5 × 10 7 5 × 10 7 1 × 10 8 1 × 10 8 3 × 10 8 5 × 10 8 5 × 10 8 - Number of patients 1 8 1 13 5 1 3 32 Age, median (range) 61 70 (36-84) 46 59 (28-70) 63 (43-69) 67 52 (37-66)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "32"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "matched_context": "Table 1 dose-level columns (DL0, DL1, DL2, DL3, DL3.5, DL4, DL5) partition the 32 treated patients in one unit (patients) at one stage (baseline); the Overall column is the stated total.",
+        "alternative_explanation_checked": true
+      },
+      "counterfactual_summary": "Printed dose-level counts sum to 7 (1+1+1+1+2+0+1) against a printed Overall of 6. Printed percentages reproduce from each cell (1/8 = 12.5 printed 13; 1/13 = 7.7 printed 8; 2/5 = 40; 1/3 = 33.3 printed 33; 1/1 = 100) and the Overall 6/32 = 18.75 prints 19. Seven of 32 would be 21.9, printed 22. No single-cell change restores both the sum and the printed percentages, so the defect is not a one-digit transposition. Benign denominator rerun: the other count rows of the same table sum to their printed totals over the same 32 patients, so no alternative population explains the 7.",
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Prior anti-mesothelin therapy, DL0",
+          "literal": "1"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Prior anti-mesothelin therapy, DL1",
+          "literal": "1"
+        },
+        "inputs.parts.2": {
+          "locator": 0,
+          "cell": "Prior anti-mesothelin therapy, DL2",
+          "literal": "1"
+        },
+        "inputs.parts.3": {
+          "locator": 0,
+          "cell": "Prior anti-mesothelin therapy, DL3",
+          "literal": "1"
+        },
+        "inputs.parts.4": {
+          "locator": 0,
+          "cell": "Prior anti-mesothelin therapy, DL3.5",
+          "literal": "2"
+        },
+        "inputs.parts.5": {
+          "locator": 0,
+          "cell": "Prior anti-mesothelin therapy, DL4",
+          "literal": "0"
+        },
+        "inputs.parts.6": {
+          "locator": 0,
+          "cell": "Prior anti-mesothelin therapy, DL5",
+          "literal": "1"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Prior anti-mesothelin therapy, Overall",
+          "literal": "6"
+        }
+      }
+    },
+    {
+      "id": "chk-t1-prior-ici-dl5-grim",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "params": {
+        "n": 3,
+        "reported_mean": "0.66",
+        "decimals": 2,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc10427427",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "60 65 (65-73) 70 (50-100) Median number of prior therapies (range) 8 5 9 5 7 7 4 5 (1-13) Prior ICI, n (%) 1 (100) 6 (75) 1 (100) 6 (46) 4 (80) 1 (100) 2 (66) 21 (66) Prior anti-mesothelin therapy,",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "66"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10427427",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Gavo-cel dose (cells per m 2 ) 5 × 10 7 5 × 10 7 1 × 10 8 1 × 10 8 3 × 10 8 5 × 10 8 5 × 10 8 - Number of patients 1 8 1 13 5 1 3 32 Age, median (range) 61 70 (36-84) 46 59 (28-70) 63 (43-69) 67 52 (37-66)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "3"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "instrument_items_per_score_verified": true,
+        "items_quote": "Prior ICI, n (%) 1 (100) 6 (75) 1 (100) 6 (46) 4 (80) 1 (100) 2 (66) 21 (66)",
+        "unweighted_sample_confirmed": true
+      },
+      "counterfactual_summary": "The DL5 column has n = 3 patients (printed Number of patients). For a binary indicator with n = 3 the only proportions are 0, 0.33, 0.67 and 1. The printed 2 (66) corresponds to 0.66 at two decimals, which no integer count produces. The exact value 2/3 = 66.67% rounds to 67%; the printed 66 lies 0.67 points below the exact value, which is 0.17 points beyond the 0.5-point half-unit tolerance. Benign rerun under truncation rather than nearest rounding gives 66 and would clear the check. This is not a listed genuine non-finding, so the check stays sealed; the same table prints nearest rounding elsewhere (1 of 8 printed 13; 1 of 13 printed 8; 5 of 32 printed 16)."
+    },
+    {
+      "id": "chk-rp2d-cr-aes-8of13-grim",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "params": {
+        "n": 13,
+        "reported_mean": "0.61",
+        "decimals": 2,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc10427427",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "monitoring patients for signs of CRS or pneumonitis. Of 13 safety-evaluable patients at the RP2D, eight had grade 3/4 gavo-cel-related AEs, for a rate of 61% (95% confidence interval (CI), 44-77%), including reversible grade 3 or",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "13",
+          "61"
+        ]
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": true,
+        "items_quote": "eight had grade 3/4 gavo-cel-related AEs, for a rate of 61%",
+        "unweighted_sample_confirmed": true
+      },
+      "counterfactual_summary": "The text states 13 safety-evaluable patients at the RP2D and eight with grade 3/4 gavo-cel-related AEs, printed as a rate of 61%. Eight of 13 is 61.54%, which rounds to 62%. The printed 61% covers exact values from 60.5% to 61.5%; 61.54% lies 0.04 points above that range. At two decimals no count from 0 to 13 gives 0.61 (7/13 = 0.54, 8/13 = 0.62, 9/13 = 0.69). Benign rerun under truncation gives 61% and would clear the check; this is not a listed genuine non-finding, so the check stays sealed. The alternative denominator is excluded because the text states n = 13 explicitly."
+    },
+    {
+      "id": "chk-t1-npat-flow-clean",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            1,
+            8,
+            1,
+            13,
+            5,
+            1,
+            3
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 32
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc10427427",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Gavo-cel dose (cells per m 2 ) 5 × 10 7 5 × 10 7 1 × 10 8 1 × 10 8 3 × 10 8 5 × 10 8 5 × 10 8 - Number of patients 1 8 1 13 5 1 3 32 Age, median (range) 61 70 (36-84) 46 59 (28-70) 63 (43-69) 67 52 (37-66)",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "32",
+          "13"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10427427",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "60 65 (65-73) 70 (50-100) Median number of prior therapies (range) 8 5 9 5 7 7 4 5 (1-13) Prior ICI, n (%) 1 (100) 6 (75) 1 (100) 6 (46) 4 (80) 1 (100) 2 (66) 21 (66) Prior anti-mesothelin therapy,",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "21"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "This trial was an open-label, first-in-human, multicenter phase 1 study in patients with treatment-refractory, mesothelin-expressing cancers."
+      },
+      "counterfactual_summary": "Sibling count row of Table 1: dose-level counts 1, 8, 1, 13, 5, 1 and 3 sum to 32, matching the printed Overall. Checked to rule out a sibling failure before counting the anti-mesothelin row.",
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Number of patients, DL0",
+          "literal": "1"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Number of patients, DL1",
+          "literal": "8"
+        },
+        "inputs.parts.2": {
+          "locator": 0,
+          "cell": "Number of patients, DL2",
+          "literal": "1"
+        },
+        "inputs.parts.3": {
+          "locator": 0,
+          "cell": "Number of patients, DL3",
+          "literal": "13"
+        },
+        "inputs.parts.4": {
+          "locator": 0,
+          "cell": "Number of patients, DL3.5",
+          "literal": "5"
+        },
+        "inputs.parts.5": {
+          "locator": 0,
+          "cell": "Number of patients, DL4",
+          "literal": "1"
+        },
+        "inputs.parts.6": {
+          "locator": 0,
+          "cell": "Number of patients, DL5",
+          "literal": "3"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Number of patients, Overall",
+          "literal": "32"
+        }
+      }
+    },
+    {
+      "id": "chk-t1-prior-ici-flow-clean",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            1,
+            6,
+            1,
+            6,
+            4,
+            1,
+            2
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 21
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc10427427",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "60 65 (65-73) 70 (50-100) Median number of prior therapies (range) 8 5 9 5 7 7 4 5 (1-13) Prior ICI, n (%) 1 (100) 6 (75) 1 (100) 6 (46) 4 (80) 1 (100) 2 (66) 21 (66) Prior anti-mesothelin therapy,",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "21",
+          "66"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10427427",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Gavo-cel dose (cells per m 2 ) 5 × 10 7 5 × 10 7 1 × 10 8 1 × 10 8 3 × 10 8 5 × 10 8 5 × 10 8 - Number of patients 1 8 1 13 5 1 3 32 Age, median (range) 61 70 (36-84) 46 59 (28-70) 63 (43-69) 67 52 (37-66)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "32"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "This trial was an open-label, first-in-human, multicenter phase 1 study in patients with treatment-refractory, mesothelin-expressing cancers."
+      },
+      "counterfactual_summary": "Sibling count row of Table 1: dose-level counts 1, 6, 1, 6, 4, 1 and 2 sum to 21, matching the printed Overall 21 (66). This row's printed percentages reproduce except the DL5 cell, which is recorded as a separate finding above.",
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Prior ICI, DL0",
+          "literal": "1"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Prior ICI, DL1",
+          "literal": "6"
+        },
+        "inputs.parts.2": {
+          "locator": 0,
+          "cell": "Prior ICI, DL2",
+          "literal": "1"
+        },
+        "inputs.parts.3": {
+          "locator": 0,
+          "cell": "Prior ICI, DL3",
+          "literal": "6"
+        },
+        "inputs.parts.4": {
+          "locator": 0,
+          "cell": "Prior ICI, DL3.5",
+          "literal": "4"
+        },
+        "inputs.parts.5": {
+          "locator": 0,
+          "cell": "Prior ICI, DL4",
+          "literal": "1"
+        },
+        "inputs.parts.6": {
+          "locator": 0,
+          "cell": "Prior ICI, DL5",
+          "literal": "2"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Prior ICI, Overall",
+          "literal": "21"
+        }
+      }
+    }
+  ]
+}
