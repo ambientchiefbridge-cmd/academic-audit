@@ -1,0 +1,769 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc6520374",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This study trained a neural network to sort stained brain-tissue image tiles by the type of amyloid deposit they show, and one percentage in its data table is wrong. For the first labelling phase, Table 1 prints 1.14% for cerebral amyloid angiopathy, but 778 of 55,001 tiles is 1.41%. The other eleven percentages and all four column sums match. Tables 1 and 2 give different class counts for the same test tiles (83 and 98 cored plaques). The paper says a tile can hold several deposits, so the tables may count different things.",
+  "work_meta": {
+    "title": "Interpretable classification of Alzheimer's disease pathologies with a convolutional neural network pipeline.",
+    "doi": "10.1038/s41467-019-10212-1",
+    "pmcid": "PMC6520374",
+    "openalex_id": "",
+    "pub_year": 2019,
+    "journal_name": "Nature communications",
+    "journal_issn": "2041-1723",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Ziqi Tang",
+        "orcid": "0000-0003-0425-0173",
+        "position": "first"
+      },
+      {
+        "name": "Kangway V Chuang",
+        "orcid": "0000-0002-0652-8071",
+        "position": "middle"
+      },
+      {
+        "name": "Charles DeCarli",
+        "orcid": "0000-0003-1914-2693",
+        "position": "middle"
+      },
+      {
+        "name": "Lee-Way Jin",
+        "orcid": "0000-0001-9729-1032",
+        "position": "middle"
+      },
+      {
+        "name": "Brittany N Dugger",
+        "orcid": "0000-0003-2141-8855",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Institute for Neurodegenerative Diseases",
+        "ror": null
+      },
+      {
+        "name": "University of California-Davis School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "University of California-Davis",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "U.S. Department of Health & Human Services | National Institutes of Health",
+      "China Scholarship Council (CSC)",
+      "China Scholarship Council",
+      "NIA NIH HHS",
+      "Paul G. Allen Family Foundation - Distinguished Investigator Award"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Printed Table 1 counts, percentages and totals reproduce from the printed counts",
+      "location": "Table 1, all rows",
+      "status": "discrepancy",
+      "check_id": "chk-1",
+      "reason": "CAA cell in the Phase I row does not reproduce (1.14 printed; 1.41 recomputed)."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Phase II, development total and phase III percentages",
+      "location": "Table 1, rows 2 to 4",
+      "status": "pass",
+      "check_id": "chk-2"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 development total and phase III percentages",
+      "location": "Table 1, rows 3 and 4",
+      "status": "pass",
+      "check_id": "chk-3"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 phase III percentages",
+      "location": "Table 1, row 4",
+      "status": "pass",
+      "check_id": "chk-4"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 columns sum to the printed phase totals",
+      "location": "Table 1, columns and total",
+      "status": "pass",
+      "check_id": "chk-5"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 cored plaque column sums to the printed development total",
+      "location": "Table 1, cored column",
+      "status": "pass",
+      "check_id": "chk-6"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 diffuse plaque column sums to the printed development total",
+      "location": "Table 1, diffuse column",
+      "status": "pass",
+      "check_id": "chk-7"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 CAA column sums to the printed development total",
+      "location": "Table 1, CAA column",
+      "status": "pass",
+      "check_id": "chk-8"
+    },
+    {
+      "role": "table",
+      "claim": "Test cored plaque count, Table 2 against Table 1",
+      "location": "Table 2 Test row vs Table 1 phase III row",
+      "status": "inconclusive",
+      "reason": "98 against 83. The Results state that a tile can contain more than one object and that the networks were given multi-label targets, while the Table 1 note accounts for the remaining tiles as Not Sure or Flagged. The two tables may therefore count single annotations and tile-level labels. The paper does not state which unit each table uses."
+    },
+    {
+      "role": "table",
+      "claim": "Test diffuse plaque count, Table 2 against Table 1",
+      "location": "Table 2 Test row vs Table 1 phase III row",
+      "status": "inconclusive",
+      "reason": "10,480 against 10,234. The Results state that a tile can contain more than one object and that the networks were given multi-label targets, while the Table 1 note accounts for the remaining tiles as Not Sure or Flagged. The two tables may therefore count single annotations and tile-level labels. The paper does not state which unit each table uses."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 train plus validation class counts against Table 1 development totals",
+      "location": "Table 2 Train and Validation rows vs Table 1 development total",
+      "status": "inconclusive",
+      "reason": "Cored +254, diffuse +1,350, CAA +170. The Results state that a tile can contain more than one object and that the networks were given multi-label targets, while the Table 1 note accounts for the remaining tiles as Not Sure or Flagged. The two tables may therefore count single annotations and tile-level labels. The paper does not state which unit each table uses."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 images column, train plus validation",
+      "location": "Table 2 Images column; Results text",
+      "status": "explained",
+      "reason": "61,370 + 8,630 = 70,000 = 66,030 annotated + 3,970 IHC-negative tiles, as printed in the text."
+    },
+    {
+      "role": "abstract",
+      "claim": "Test-set AUROC 0.993 and AUPRC 0.743",
+      "location": "Abstract; Table 2 test row",
+      "status": "untested",
+      "reason": "Per-tile model predictions are not printed, so the AUROC and AUPRC cannot be recomputed."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary tables and figures",
+      "location": "Supplementary Tables 1 to 5; Supplementary Figs 3 to 8",
+      "status": "unavailable",
+      "reason": "Not present in the cached full text used for this audit."
+    },
+    {
+      "role": "primary",
+      "claim": "Fewer than 2000 training examples of each minority class",
+      "location": "Results text; Table 2 Train row",
+      "status": "inconclusive",
+      "reason": "Table 2 prints 2141 cored and 2227 CAA training tiles. The comparison depends on the same unstated counting unit."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6520374",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "annotated object tile dataset by project phase Phase Cored plaque Diffuse plaque CAA Total Development phase I 1233 (2.24%) 46,650 (84.82%) 778 (1.14%) 55,001 Development phase II 1035 (9.38%) 7610 (69.00%) 1405 (12.74%) 11,029 Development total 2268 (3.43%) 54,260 (82.17%) 2183 (3.31%) 66,030 Test (phase III) 83 (0.76%) 10,234 (94.12%) 7 (0.06%) 10,873 Remaining unlisted percentages",
+        "anchored_numbers": [
+          "1233",
+          "2.24%",
+          "46,650",
+          "84.82%",
+          "778",
+          "1.14%",
+          "55,001"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            1233,
+            46650,
+            778
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 1233,
+            "denominator": 55001,
+            "reported_pct": 2.24,
+            "decimals": 2
+          },
+          {
+            "count": 46650,
+            "denominator": 55001,
+            "reported_pct": 84.82,
+            "decimals": 2
+          },
+          {
+            "count": 778,
+            "denominator": 55001,
+            "reported_pct": 1.14,
+            "decimals": 2
+          }
+        ]
+      },
+      "counterfactual_summary": "Phase I cored (1233/55,001 = 2.2418%) and diffuse (46,650/55,001 = 84.8166%) percentages reproduce. The CAA cell does not: 778/55,001 = 1.4145%, which rounds to 1.41%, not the printed 1.14%. A printed 1.14% over 55,001 tiles corresponds to a count of 625 to 629. Alternative denominators tested: 48,661 (listed classes) gives 1.5988%; 66,030 (development total) gives 1.1783%; 2,183 gives 35.64%. None gives 1.14%.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Remaining unlisted percentages correspond to Not Sure or Flagged labels (see Methods)"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1 row, Cored plaque column",
+          "literal": "1233"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1 row, Diffuse plaque column",
+          "literal": "46,650"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Table 1 row, CAA column",
+          "literal": "778"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1 row, Cored plaque count",
+          "literal": "1233"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Table 1 printed row total",
+          "literal": "55,001"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 row, Cored plaque percentage",
+          "literal": "2.24"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 1 row, Diffuse plaque count",
+          "literal": "46,650"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 0,
+          "cell": "Table 1 printed row total",
+          "literal": "55,001"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 row, Diffuse plaque percentage",
+          "literal": "84.82"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Table 1 row, CAA count",
+          "literal": "778"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 0,
+          "cell": "Table 1 printed row total",
+          "literal": "55,001"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 row, CAA percentage",
+          "literal": "1.14"
+        }
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6520374",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "annotated object tile dataset by project phase Phase Cored plaque Diffuse plaque CAA Total Development phase I 1233 (2.24%) 46,650 (84.82%) 778 (1.14%) 55,001 Development phase II 1035 (9.38%) 7610 (69.00%) 1405 (12.74%) 11,029 Development total 2268 (3.43%) 54,260 (82.17%) 2183 (3.31%) 66,030 Test (phase III) 83 (0.76%) 10,234 (94.12%) 7 (0.06%) 10,873 Remaining unlisted percentages",
+        "anchored_numbers": [
+          "1035",
+          "9.38%",
+          "7610",
+          "69.00%",
+          "1405",
+          "12.74%",
+          "11,029"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            1035,
+            7610,
+            1405
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 1035,
+            "denominator": 11029,
+            "reported_pct": 9.38,
+            "decimals": 2
+          },
+          {
+            "count": 7610,
+            "denominator": 11029,
+            "reported_pct": 69.0,
+            "decimals": 2
+          },
+          {
+            "count": 1405,
+            "denominator": 11029,
+            "reported_pct": 12.74,
+            "decimals": 2
+          }
+        ]
+      },
+      "counterfactual_summary": "All three printed percentages reproduce from the printed phase II total (11,029) at two decimals.",
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1 row, Cored plaque column",
+          "literal": "1035"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1 row, Diffuse plaque column",
+          "literal": "7610"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Table 1 row, CAA column",
+          "literal": "1405"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1 row, Cored plaque count",
+          "literal": "1035"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Table 1 printed row total",
+          "literal": "11,029"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 row, Cored plaque percentage",
+          "literal": "9.38"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 1 row, Diffuse plaque count",
+          "literal": "7610"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 0,
+          "cell": "Table 1 printed row total",
+          "literal": "11,029"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 row, Diffuse plaque percentage",
+          "literal": "69.00"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Table 1 row, CAA count",
+          "literal": "1405"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 0,
+          "cell": "Table 1 printed row total",
+          "literal": "11,029"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 row, CAA percentage",
+          "literal": "12.74"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "We combined the Phase I and Phase II datasets, then randomly split the resulting 70,000 tiles (66,030 annotated and 3970 IHC-negative) into training (from 29 WSIs) and validation (from"
+      }
+    },
+    {
+      "id": "chk-3",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6520374",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "annotated object tile dataset by project phase Phase Cored plaque Diffuse plaque CAA Total Development phase I 1233 (2.24%) 46,650 (84.82%) 778 (1.14%) 55,001 Development phase II 1035 (9.38%) 7610 (69.00%) 1405 (12.74%) 11,029 Development total 2268 (3.43%) 54,260 (82.17%) 2183 (3.31%) 66,030 Test (phase III) 83 (0.76%) 10,234 (94.12%) 7 (0.06%) 10,873 Remaining unlisted percentages",
+        "anchored_numbers": [
+          "2268",
+          "3.43%",
+          "54,260",
+          "82.17%",
+          "2183",
+          "3.31%",
+          "66,030"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            2268,
+            54260,
+            2183
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 2268,
+            "denominator": 66030,
+            "reported_pct": 3.43,
+            "decimals": 2
+          },
+          {
+            "count": 54260,
+            "denominator": 66030,
+            "reported_pct": 82.17,
+            "decimals": 2
+          },
+          {
+            "count": 2183,
+            "denominator": 66030,
+            "reported_pct": 3.31,
+            "decimals": 2
+          }
+        ]
+      },
+      "counterfactual_summary": "All three printed percentages reproduce from the printed development total (66,030) at two decimals.",
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1 row, Cored plaque column",
+          "literal": "2268"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1 row, Diffuse plaque column",
+          "literal": "54,260"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Table 1 row, CAA column",
+          "literal": "2183"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1 row, Cored plaque count",
+          "literal": "2268"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Table 1 printed row total",
+          "literal": "66,030"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 row, Cored plaque percentage",
+          "literal": "3.43"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 1 row, Diffuse plaque count",
+          "literal": "54,260"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 0,
+          "cell": "Table 1 printed row total",
+          "literal": "66,030"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 row, Diffuse plaque percentage",
+          "literal": "82.17"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Table 1 row, CAA count",
+          "literal": "2183"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 0,
+          "cell": "Table 1 printed row total",
+          "literal": "66,030"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 row, CAA percentage",
+          "literal": "3.31"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "We combined the Phase I and Phase II datasets, then randomly split the resulting 70,000 tiles (66,030 annotated and 3970 IHC-negative) into training (from 29 WSIs) and validation (from"
+      }
+    },
+    {
+      "id": "chk-4",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6520374",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "annotated object tile dataset by project phase Phase Cored plaque Diffuse plaque CAA Total Development phase I 1233 (2.24%) 46,650 (84.82%) 778 (1.14%) 55,001 Development phase II 1035 (9.38%) 7610 (69.00%) 1405 (12.74%) 11,029 Development total 2268 (3.43%) 54,260 (82.17%) 2183 (3.31%) 66,030 Test (phase III) 83 (0.76%) 10,234 (94.12%) 7 (0.06%) 10,873 Remaining unlisted percentages",
+        "anchored_numbers": [
+          "83",
+          "0.76%",
+          "10,234",
+          "94.12%",
+          "7",
+          "0.06%",
+          "10,873"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            83,
+            10234,
+            7
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 83,
+            "denominator": 10873,
+            "reported_pct": 0.76,
+            "decimals": 2
+          },
+          {
+            "count": 10234,
+            "denominator": 10873,
+            "reported_pct": 94.12,
+            "decimals": 2
+          },
+          {
+            "count": 7,
+            "denominator": 10873,
+            "reported_pct": 0.06,
+            "decimals": 2
+          }
+        ]
+      },
+      "counterfactual_summary": "All three printed percentages reproduce from the printed phase III total (10,873) at two decimals.",
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1 row, Cored plaque column",
+          "literal": "83"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1 row, Diffuse plaque column",
+          "literal": "10,234"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Table 1 row, CAA column",
+          "literal": "7"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1 row, Cored plaque count",
+          "literal": "83"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Table 1 printed row total",
+          "literal": "10,873"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 row, Cored plaque percentage",
+          "literal": "0.76"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 1 row, Diffuse plaque count",
+          "literal": "10,234"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 0,
+          "cell": "Table 1 printed row total",
+          "literal": "10,873"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 row, Diffuse plaque percentage",
+          "literal": "94.12"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Table 1 row, CAA count",
+          "literal": "7"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 0,
+          "cell": "Table 1 printed row total",
+          "literal": "10,873"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 row, CAA percentage",
+          "literal": "0.06"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "We combined the Phase I and Phase II datasets, then randomly split the resulting 70,000 tiles (66,030 annotated and 3970 IHC-negative) into training (from 29 WSIs) and validation (from"
+      }
+    },
+    {
+      "id": "chk-5",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6520374",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "annotated object tile dataset by project phase Phase Cored plaque Diffuse plaque CAA Total Development phase I 1233 (2.24%) 46,650 (84.82%) 778 (1.14%) 55,001 Development phase II 1035 (9.38%) 7610 (69.00%) 1405 (12.74%) 11,029 Development total 2268 (3.43%) 54,260 (82.17%) 2183 (3.31%) 66,030 Test (phase III) 83 (0.76%) 10,234 (94.12%) 7 (0.06%) 10,873 Remaining unlisted percentages",
+        "anchored_numbers": [
+          "55,001",
+          "11,029",
+          "66,030"
+        ]
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 66030,
+        "supplement_subgroup_ns": [
+          55001,
+          11029
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "counterfactual_summary": "Total column: 55,001 + 11,029 = 66,030, matching the printed development total.",
+      "falsification_checks": {
+        "methods_quote": "We combined the Phase I and Phase II datasets, then randomly split the resulting 70,000 tiles (66,030 annotated and 3970 IHC-negative) into training (from 29 WSIs) and validation (from"
+      }
+    },
+    {
+      "id": "chk-6",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6520374",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "annotated object tile dataset by project phase Phase Cored plaque Diffuse plaque CAA Total Development phase I 1233 (2.24%) 46,650 (84.82%) 778 (1.14%) 55,001 Development phase II 1035 (9.38%) 7610 (69.00%) 1405 (12.74%) 11,029 Development total 2268 (3.43%) 54,260 (82.17%) 2183 (3.31%) 66,030 Test (phase III) 83 (0.76%) 10,234 (94.12%) 7 (0.06%) 10,873 Remaining unlisted percentages",
+        "anchored_numbers": [
+          "1233",
+          "1035",
+          "2268"
+        ]
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 2268,
+        "supplement_subgroup_ns": [
+          1233,
+          1035
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "counterfactual_summary": "Cored column: 1,233 + 1,035 = 2,268, matching the printed development total.",
+      "falsification_checks": {
+        "methods_quote": "We combined the Phase I and Phase II datasets, then randomly split the resulting 70,000 tiles (66,030 annotated and 3970 IHC-negative) into training (from 29 WSIs) and validation (from"
+      }
+    },
+    {
+      "id": "chk-7",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6520374",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "annotated object tile dataset by project phase Phase Cored plaque Diffuse plaque CAA Total Development phase I 1233 (2.24%) 46,650 (84.82%) 778 (1.14%) 55,001 Development phase II 1035 (9.38%) 7610 (69.00%) 1405 (12.74%) 11,029 Development total 2268 (3.43%) 54,260 (82.17%) 2183 (3.31%) 66,030 Test (phase III) 83 (0.76%) 10,234 (94.12%) 7 (0.06%) 10,873 Remaining unlisted percentages",
+        "anchored_numbers": [
+          "46,650",
+          "7610",
+          "54,260"
+        ]
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 54260,
+        "supplement_subgroup_ns": [
+          46650,
+          7610
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "counterfactual_summary": "Diffuse column: 46,650 + 7,610 = 54,260, matching the printed development total.",
+      "falsification_checks": {
+        "methods_quote": "We combined the Phase I and Phase II datasets, then randomly split the resulting 70,000 tiles (66,030 annotated and 3970 IHC-negative) into training (from 29 WSIs) and validation (from"
+      }
+    },
+    {
+      "id": "chk-8",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6520374",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "annotated object tile dataset by project phase Phase Cored plaque Diffuse plaque CAA Total Development phase I 1233 (2.24%) 46,650 (84.82%) 778 (1.14%) 55,001 Development phase II 1035 (9.38%) 7610 (69.00%) 1405 (12.74%) 11,029 Development total 2268 (3.43%) 54,260 (82.17%) 2183 (3.31%) 66,030 Test (phase III) 83 (0.76%) 10,234 (94.12%) 7 (0.06%) 10,873 Remaining unlisted percentages",
+        "anchored_numbers": [
+          "778",
+          "1405",
+          "2183"
+        ]
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 2183,
+        "supplement_subgroup_ns": [
+          778,
+          1405
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "counterfactual_summary": "CAA column: 778 + 1,405 = 2,183, matching the printed development total. The 778 count is consistent here; the defect sits in the printed 1.14% (chk-1).",
+      "falsification_checks": {
+        "methods_quote": "We combined the Phase I and Phase II datasets, then randomly split the resulting 70,000 tiles (66,030 annotated and 3970 IHC-negative) into training (from 29 WSIs) and validation (from"
+      }
+    }
+  ],
+  "verdict_codes": [
+    "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+    "CLAIM_CONSISTENCY_MISMATCH"
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "One descriptive percentage in Table 1. The count of 778 is consistent with the column total, and the model results do not use the percentage.",
+  "severity_tier": "tier2_table_arithmetic"
+}
