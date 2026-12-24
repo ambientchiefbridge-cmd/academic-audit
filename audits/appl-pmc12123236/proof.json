@@ -2,8 +2,8 @@
   "schema": "academic-audit-proof.v1",
   "work_id": "appl-pmc12123236",
   "track": "applied-econ",
-  "overall_verdict": "REPRODUCED_CLEAN",
-  "plain_summary": "This audit recomputed chi-square p-values from the counts printed in five contingency tables of a 2025 survey study on early screen exposure and child development in rural China. All five printed p-values reproduce from their counts. Most other p-values in Table 9 do not reproduce from that table's counts, including the P=.03 that the text cites for a caregiver depression claim (recomputed about 0.13). That pattern points to an undescribed test, so those values are reported as unverified and not counted as findings.",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Several numbers in the tables of this study of toddlers and screens contradict other numbers beside them. One odds ratio (0.113) falls outside its own range of 0.814 to 1.567, and another (1.290) does not fit its range. Table 10 lists 804 children under 12 months in a group of 553, where 72 rather than 772 would match the printed p-value. That column also adds up to 559, not 553. Five other p-values differ from the printed counts without changing significance. Five p-values reproduce, including the motor delay result.",
   "work_meta": {
     "title": "Screen Exposure and Early Childhood Development in Resource-Limited Regions: Findings From a Population-Based Survey Study.",
     "doi": "10.2196/68009",
@@ -65,6 +65,151 @@
       "turnaround_days": null
     }
   },
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The discrepancies are individual table entries. The motor delay result reproduces, and the abstract does not rely on the affected cells.",
+  "severity_tier": "tier2_table_arithmetic",
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Table 3, motor delay by age of first exposure",
+      "location": "Table 3, motor delay by age of first exposure",
+      "status": "pass",
+      "check_id": "chk-1"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3, cognition delay by age of first exposure",
+      "location": "Table 3, cognition delay by age of first exposure",
+      "status": "pass",
+      "check_id": "chk-2"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3, language delay by age of first exposure",
+      "location": "Table 3, language delay by age of first exposure",
+      "status": "pass",
+      "check_id": "chk-3"
+    },
+    {
+      "role": "table",
+      "claim": "Table 10, child age by educational content duration",
+      "location": "Table 10, child age by educational content duration",
+      "status": "pass",
+      "check_id": "chk-4"
+    },
+    {
+      "role": "table",
+      "claim": "Table 9, child sex by age of first exposure",
+      "location": "Table 9, child sex by age of first exposure",
+      "status": "pass",
+      "check_id": "chk-5"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5, delay in cognition, under 15 min of educational content, OR 0.113 (0.814-1.567)",
+      "location": "Table 5, delay in cognition, under 15 min of educational content, OR 0.113 (0.814-1.567)",
+      "status": "discrepancy",
+      "check_id": "chk-t5-cognition-or-outside-ci"
+    },
+    {
+      "role": "table",
+      "claim": "Table 7, delay in language, caregiver present less than half, OR 1.290 (0.540-1.948)",
+      "location": "Table 7, delay in language, caregiver present less than half, OR 1.290 (0.540-1.948)",
+      "status": "discrepancy",
+      "check_id": "chk-t7-language-or-ci-asymmetry"
+    },
+    {
+      "role": "table",
+      "claim": "Table 10, child age by interaction frequency",
+      "location": "Table 10, child age by interaction frequency",
+      "status": "discrepancy",
+      "check_id": "chk-t10-under12-count"
+    },
+    {
+      "role": "table",
+      "claim": "Table 10, stated n for interaction frequency",
+      "location": "Table 10, stated n for interaction frequency",
+      "status": "discrepancy",
+      "check_id": "chk-t10-interaction-n"
+    },
+    {
+      "role": "table",
+      "claim": "Table 9, child sex by daily screen time, P value",
+      "location": "Table 9, child sex by daily screen time, P value",
+      "status": "discrepancy",
+      "check_id": "chk-t9-sex-screen-time-p"
+    },
+    {
+      "role": "table",
+      "claim": "Table 9, firstborn status by daily screen time, P value",
+      "location": "Table 9, firstborn status by daily screen time, P value",
+      "status": "discrepancy",
+      "check_id": "chk-t9-firstborn-screen-time-p"
+    },
+    {
+      "role": "table",
+      "claim": "Table 9, firstborn status by age of first exposure, P value",
+      "location": "Table 9, firstborn status by age of first exposure, P value",
+      "status": "discrepancy",
+      "check_id": "chk-t9-firstborn-first-exposure-p"
+    },
+    {
+      "role": "table",
+      "claim": "Table 10, firstborn status by interaction frequency, P value",
+      "location": "Table 10, firstborn status by interaction frequency, P value",
+      "status": "discrepancy",
+      "check_id": "chk-t10-firstborn-interaction-p"
+    },
+    {
+      "role": "table",
+      "claim": "Table 10, caregiver relationship by educational content duration, P value",
+      "location": "Table 10, caregiver relationship by educational content duration, P value",
+      "status": "discrepancy",
+      "check_id": "chk-t10-relationship-content-p"
+    },
+    {
+      "role": "abstract",
+      "claim": "Interaction with caregivers is associated with fewer cognitive and language delays",
+      "location": "Abstract and Table 7",
+      "status": "untested",
+      "reason": "The odds ratios for interaction agree with their intervals. The comparison P values need individual-level data."
+    },
+    {
+      "role": "table",
+      "claim": "Table 9 depression by daily screen time, P=.03",
+      "location": "Table 9",
+      "status": "explained",
+      "reason": "The Yes and No counts alone give p = 0.126. Adding the 15 children with no depression answer (11 and 4, from the group totals of 944 and 108) as a third row gives p = 0.0345, which rounds to the printed .03. The table does not show or mention this row."
+    },
+    {
+      "role": "table",
+      "claim": "Tables 9 and 10, education, caregiver age, depression, anxiety and stress P values",
+      "location": "Tables 9 and 10",
+      "status": "explained",
+      "reason": "Most match only when children with missing answers are included as an extra category, for example depression by first exposure (0.0931, printed .09) and education by interaction (0.0157, printed .02)."
+    },
+    {
+      "role": "table",
+      "claim": "Table 9 anxiety (.14), stress (.16) by screen time and caregiver sex (.57) by first exposure",
+      "location": "Table 9",
+      "status": "inconclusive",
+      "reason": "Neither version reproduces these: 0.250 or 0.154, 0.198 or 0.169, and 0.579 or 0.613. The handling of missing answers is not stated."
+    },
+    {
+      "role": "table",
+      "claim": "Tables 4, 6 and 8 regression results",
+      "location": "Tables 4, 6 and 8",
+      "status": "untested",
+      "reason": "Odds ratio intervals in Table 4 were screened and agree. The models need individual-level data."
+    },
+    {
+      "role": "supplement",
+      "claim": "Multimedia Appendices 1 and 2",
+      "location": "Article record",
+      "status": "untested",
+      "reason": "Two Word files are listed. They were not opened."
+    }
+  ],
   "checks": [
     {
       "id": "chk-1",
@@ -73,9 +218,17 @@
       "source_locator": {
         "source_id": "pmc_pmc12123236",
         "source_kind": "jats_xml",
-        "verbatim_quote": "Table 3 Relationship between time of initial exposure and developmental delay (N=818). Variables Age of first screen exposure (mo) P value No exposure, n (%) 18-26, n (%)",
+        "verbatim_quote": "Motor <.001 Normal 244 (73.27) 45 (86.54) 168 (90.81) 162 (71.68) Delay 89 (26.73) 7 (13.46) 17 (9.19) 64 (28.32)",
         "xpath": ".//table-wrap[@id='table3']"
       },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12123236",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Ordinary least squares regression, logistic regression, and chi-square tests were conducted.",
+          "xpath": ".//abstract"
+        }
+      ],
       "params": {
         "table": [
           [
@@ -93,11 +246,61 @@
         ],
         "reported_p": 0.001,
         "p_operator": "<",
-        "p_decimals": 3
+        "p_decimals": 3,
+        "test_method": "chi2_uncorrected"
       },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 3, motor delay by age of first exposure / table.0.0",
+          "literal": "244"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 3, motor delay by age of first exposure / table.0.1",
+          "literal": "45"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Table 3, motor delay by age of first exposure / table.0.2",
+          "literal": "168"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "Table 3, motor delay by age of first exposure / table.0.3",
+          "literal": "162"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 3, motor delay by age of first exposure / table.1.0",
+          "literal": "89"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 3, motor delay by age of first exposure / table.1.1",
+          "literal": "7"
+        },
+        "table.1.2": {
+          "locator": 0,
+          "cell": "Table 3, motor delay by age of first exposure / table.1.2",
+          "literal": "17"
+        },
+        "table.1.3": {
+          "locator": 0,
+          "cell": "Table 3, motor delay by age of first exposure / table.1.3",
+          "literal": "64"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 3, motor delay by age of first exposure / reported_p",
+          "literal": ".001"
+        }
+      },
+      "counterfactual_summary": "Uncorrected chi-square on the printed counts gives p of about 0.000002, consistent with P<.001.",
       "falsification_checks": {
         "methods_quote": "Ordinary least squares regression, logistic regression, and chi-square tests were conducted."
-      }
+      },
+      "description": "Table 3, motor delay by age of first exposure"
     },
     {
       "id": "chk-2",
@@ -106,9 +309,17 @@
       "source_locator": {
         "source_id": "pmc_pmc12123236",
         "source_kind": "jats_xml",
-        "verbatim_quote": "Table 3 Relationship between time of initial exposure and developmental delay (N=818). Variables Age of first screen exposure (mo) P value No exposure, n (%) 18-26, n (%)",
+        "verbatim_quote": "Cognition .54 Normal 209 (61.47) 27 (50.94) 114 (60.64) 139 (60.70) Delay 131 (38.53) 26 (49.06) 74 (39.36) 90 (39.30)",
         "xpath": ".//table-wrap[@id='table3']"
       },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12123236",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Ordinary least squares regression, logistic regression, and chi-square tests were conducted.",
+          "xpath": ".//abstract"
+        }
+      ],
       "params": {
         "table": [
           [
@@ -126,11 +337,61 @@
         ],
         "reported_p": 0.54,
         "p_operator": "=",
-        "p_decimals": 2
+        "p_decimals": 2,
+        "test_method": "chi2_uncorrected"
       },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 3, cognition delay by age of first exposure / table.0.0",
+          "literal": "209"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 3, cognition delay by age of first exposure / table.0.1",
+          "literal": "27"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Table 3, cognition delay by age of first exposure / table.0.2",
+          "literal": "114"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "Table 3, cognition delay by age of first exposure / table.0.3",
+          "literal": "139"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 3, cognition delay by age of first exposure / table.1.0",
+          "literal": "131"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 3, cognition delay by age of first exposure / table.1.1",
+          "literal": "26"
+        },
+        "table.1.2": {
+          "locator": 0,
+          "cell": "Table 3, cognition delay by age of first exposure / table.1.2",
+          "literal": "74"
+        },
+        "table.1.3": {
+          "locator": 0,
+          "cell": "Table 3, cognition delay by age of first exposure / table.1.3",
+          "literal": "90"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 3, cognition delay by age of first exposure / reported_p",
+          "literal": ".54"
+        }
+      },
+      "counterfactual_summary": "Uncorrected chi-square gives p = 0.5405, which rounds to the printed .54.",
       "falsification_checks": {
         "methods_quote": "Ordinary least squares regression, logistic regression, and chi-square tests were conducted."
-      }
+      },
+      "description": "Table 3, cognition delay by age of first exposure"
     },
     {
       "id": "chk-3",
@@ -139,9 +400,17 @@
       "source_locator": {
         "source_id": "pmc_pmc12123236",
         "source_kind": "jats_xml",
-        "verbatim_quote": "Table 3 Relationship between time of initial exposure and developmental delay (N=818). Variables Age of first screen exposure (mo) P value No exposure, n (%) 18-26, n (%)",
+        "verbatim_quote": "Language .51 Normal 223 (66.97) 37 (71.15) 120 (64.86) 140 (61.95) Delay 110 (33.03) 15 (28.85) 65 (35.14) 86 (38.05)",
         "xpath": ".//table-wrap[@id='table3']"
       },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12123236",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Ordinary least squares regression, logistic regression, and chi-square tests were conducted.",
+          "xpath": ".//abstract"
+        }
+      ],
       "params": {
         "table": [
           [
@@ -159,11 +428,61 @@
         ],
         "reported_p": 0.51,
         "p_operator": "=",
-        "p_decimals": 2
+        "p_decimals": 2,
+        "test_method": "chi2_uncorrected"
       },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 3, language delay by age of first exposure / table.0.0",
+          "literal": "223"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 3, language delay by age of first exposure / table.0.1",
+          "literal": "37"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Table 3, language delay by age of first exposure / table.0.2",
+          "literal": "120"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "Table 3, language delay by age of first exposure / table.0.3",
+          "literal": "140"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 3, language delay by age of first exposure / table.1.0",
+          "literal": "110"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 3, language delay by age of first exposure / table.1.1",
+          "literal": "15"
+        },
+        "table.1.2": {
+          "locator": 0,
+          "cell": "Table 3, language delay by age of first exposure / table.1.2",
+          "literal": "65"
+        },
+        "table.1.3": {
+          "locator": 0,
+          "cell": "Table 3, language delay by age of first exposure / table.1.3",
+          "literal": "86"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 3, language delay by age of first exposure / reported_p",
+          "literal": ".51"
+        }
+      },
+      "counterfactual_summary": "Uncorrected chi-square gives p = 0.5064, which rounds to the printed .51.",
       "falsification_checks": {
         "methods_quote": "Ordinary least squares regression, logistic regression, and chi-square tests were conducted."
-      }
+      },
+      "description": "Table 3, language delay by age of first exposure"
     },
     {
       "id": "chk-4",
@@ -172,9 +491,17 @@
       "source_locator": {
         "source_id": "pmc_pmc12123236",
         "source_kind": "jats_xml",
-        "verbatim_quote": "Table 10 Differences in sample characteristics between different screen exposure content and coviewing groups. Duration of watching educational content (min; n=562) Frequency of screen exposure with interaction",
+        "verbatim_quote": "Child’s age (mo) <.001 .20 <12 93 (90.29) 10 (9.71) 772 (96.02) 32 (3.98) ≥12 and <18 155 (84.24) 29 (15.76) 108 (58.70) 76 (41.30) ≥18 and <26 204 (74.18) 71 (25.82) 166 (61.25) 105 (38.75)",
         "xpath": ".//table-wrap[@id='table10']"
       },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12123236",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Finally, we conducted a chi-square test analysis to explore the individual characteristics of children aged <3 years who are more prone to excessive screen exposure. All statistical analyses were performed using R (version 4.1.0; R Foundation for Statistical Computing).",
+          "xpath": ".//body"
+        }
+      ],
       "params": {
         "table": [
           [
@@ -190,11 +517,51 @@
         ],
         "reported_p": 0.001,
         "p_operator": "<",
-        "p_decimals": 3
+        "p_decimals": 3,
+        "test_method": "chi2_uncorrected"
       },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 10, child age by educational content duration / table.0.0",
+          "literal": "93"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 10, child age by educational content duration / table.0.1",
+          "literal": "155"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Table 10, child age by educational content duration / table.0.2",
+          "literal": "204"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 10, child age by educational content duration / table.1.0",
+          "literal": "10"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 10, child age by educational content duration / table.1.1",
+          "literal": "29"
+        },
+        "table.1.2": {
+          "locator": 0,
+          "cell": "Table 10, child age by educational content duration / table.1.2",
+          "literal": "71"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 10, child age by educational content duration / reported_p",
+          "literal": ".001"
+        }
+      },
+      "counterfactual_summary": "Uncorrected chi-square gives p = 0.0006, consistent with P<.001.",
       "falsification_checks": {
-        "methods_quote": "Ordinary least squares regression, logistic regression, and chi-square tests were conducted."
-      }
+        "methods_quote": "Finally, we conducted a chi-square test analysis to explore the individual characteristics of children aged <3 years who are more prone to excessive screen exposure. All statistical analyses were performed using R (version 4.1.0; R Foundation for Statistical Computing)."
+      },
+      "description": "Table 10, child age by educational content duration"
     },
     {
       "id": "chk-5",
@@ -203,9 +570,17 @@
       "source_locator": {
         "source_id": "pmc_pmc12123236",
         "source_kind": "jats_xml",
-        "verbatim_quote": "Table 9 Differences in sample characteristics between different screen exposure quantity groups (n=1052). Daily screen time Age of first screen exposure <1 h, n (%) ≥1 h, n (%) P value <12",
+        "verbatim_quote": "Child’s sex .66 .29 Female 441 (89.82) 50 (10.18) 131 (26.68) 111 (22.61) 40 (8.15) 209 (42.57) Male 503 (89.66) 58 (10.34) 166 (29.59) 139 (24.78) 33 (5.88) 223 (39.75)",
         "xpath": ".//table-wrap[@id='table9']"
       },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12123236",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Finally, we conducted a chi-square test analysis to explore the individual characteristics of children aged <3 years who are more prone to excessive screen exposure. All statistical analyses were performed using R (version 4.1.0; R Foundation for Statistical Computing).",
+          "xpath": ".//body"
+        }
+      ],
       "params": {
         "table": [
           [
@@ -223,11 +598,722 @@
         ],
         "reported_p": 0.29,
         "p_operator": "=",
-        "p_decimals": 2
+        "p_decimals": 2,
+        "test_method": "chi2_uncorrected"
       },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 9, child sex by age of first exposure / table.0.0",
+          "literal": "131"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 9, child sex by age of first exposure / table.0.1",
+          "literal": "111"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Table 9, child sex by age of first exposure / table.0.2",
+          "literal": "40"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "Table 9, child sex by age of first exposure / table.0.3",
+          "literal": "209"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 9, child sex by age of first exposure / table.1.0",
+          "literal": "166"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 9, child sex by age of first exposure / table.1.1",
+          "literal": "139"
+        },
+        "table.1.2": {
+          "locator": 0,
+          "cell": "Table 9, child sex by age of first exposure / table.1.2",
+          "literal": "33"
+        },
+        "table.1.3": {
+          "locator": 0,
+          "cell": "Table 9, child sex by age of first exposure / table.1.3",
+          "literal": "223"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 9, child sex by age of first exposure / reported_p",
+          "literal": ".29"
+        }
+      },
+      "counterfactual_summary": "Uncorrected chi-square gives p = 0.2904, which rounds to the printed .29.",
       "falsification_checks": {
-        "methods_quote": "Ordinary least squares regression, logistic regression, and chi-square tests were conducted."
-      }
+        "methods_quote": "Finally, we conducted a chi-square test analysis to explore the individual characteristics of children aged <3 years who are more prone to excessive screen exposure. All statistical analyses were performed using R (version 4.1.0; R Foundation for Statistical Computing)."
+      },
+      "description": "Table 9, child sex by age of first exposure"
+    },
+    {
+      "id": "chk-t5-cognition-or-outside-ci",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc12123236",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Delay in cognition (n=818) 1.065 (0.535-2.118) 1.024 (0.730-1.438) .62 0.113 (0.814-1.567) 0.759 (0.437-1.321) .09",
+        "xpath": ".//table-wrap[@id='table5']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12123236",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "a No exposure group used as reference. Control variables included baby’s age, baby’s sex, firstborn or not, household asset index, type of caregiver, caregiver’s sex, caregiver’s age, and caregiver’s education.",
+          "xpath": ".//table-wrap[@id='table5']"
+        }
+      ],
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.113,
+        "ci_low": 0.814,
+        "ci_high": 1.567,
+        "decimals": 3,
+        "ratio_kind": "OR",
+        "asymmetric_method_disclosed": false,
+        "ci_level": 0.95
+      },
+      "input_bindings": {},
+      "counterfactual_summary": "The printed odds ratio 0.113 lies below its own lower confidence limit of 0.814. The log-scale midpoint of the interval is 1.129. An odds ratio of about 1.13 would fit the interval.",
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": true,
+        "rounding_precision_and_catchment_verified": true,
+        "table_or_methods_quote": "a No exposure group used as reference. Control variables included baby’s age, baby’s sex, firstborn or not, household asset index, type of caregiver, caregiver’s sex, caregiver’s age, and caregiver’s education."
+      },
+      "description": "Table 5, delay in cognition, under 15 min of educational content, OR 0.113 (0.814-1.567)"
+    },
+    {
+      "id": "chk-t7-language-or-ci-asymmetry",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc12123236",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Delay in language (n=818) 1.290 (0.540-1.948) 1.007 (0.691-1.466) .52",
+        "xpath": ".//table-wrap[@id='table7']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12123236",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "a No exposure group used as reference. Control variables included baby’s age, baby’ s sex, firstborn or not, household asset index, type of caregiver, caregiver’s sex, caregiver’s age, and caregiver’s education.",
+          "xpath": ".//table-wrap[@id='table7']"
+        }
+      ],
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.29,
+        "ci_low": 0.54,
+        "ci_high": 1.948,
+        "decimals": 3,
+        "ratio_kind": "OR",
+        "asymmetric_method_disclosed": false,
+        "ci_level": 0.95
+      },
+      "input_bindings": {},
+      "counterfactual_summary": "The log-scale midpoint of 0.540 to 1.948 is 1.026, which is 0.70 standard errors from the printed odds ratio of 1.290. With an upper limit of 1.948, an interval centred on 1.290 would have a lower limit of about 0.854. No asymmetric interval method is stated.",
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": true,
+        "rounding_precision_and_catchment_verified": true,
+        "table_or_methods_quote": "a No exposure group used as reference. Control variables included baby’s age, baby’ s sex, firstborn or not, household asset index, type of caregiver, caregiver’s sex, caregiver’s age, and caregiver’s education."
+      },
+      "description": "Table 7, delay in language, caregiver present less than half, OR 1.290 (0.540-1.948)"
+    },
+    {
+      "id": "chk-t10-under12-count",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc12123236",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Child’s age (mo) <.001 .20 <12 93 (90.29) 10 (9.71) 772 (96.02) 32 (3.98) ≥12 and <18 155 (84.24) 29 (15.76) 108 (58.70) 76 (41.30) ≥18 and <26 204 (74.18) 71 (25.82) 166 (61.25) 105 (38.75)",
+        "xpath": ".//table-wrap[@id='table10']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12123236",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Frequency of screen exposure with interaction (n=553)",
+          "xpath": ".//table-wrap[@id='table10']"
+        },
+        {
+          "source_id": "pmc_pmc12123236",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Finally, we conducted a chi-square test analysis to explore the individual characteristics of children aged <3 years who are more prone to excessive screen exposure. All statistical analyses were performed using R (version 4.1.0; R Foundation for Statistical Computing).",
+          "xpath": ".//body"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            772,
+            32
+          ],
+          [
+            108,
+            76
+          ],
+          [
+            166,
+            105
+          ]
+        ],
+        "reported_p": 0.2,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "test_method": "chi2_uncorrected",
+        "stated_subject_n": 553
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 10, child age by interaction frequency / table.0.0",
+          "literal": "772"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 10, child age by interaction frequency / table.0.1",
+          "literal": "32"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 10, child age by interaction frequency / table.1.0",
+          "literal": "108"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 10, child age by interaction frequency / table.1.1",
+          "literal": "76"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "Table 10, child age by interaction frequency / table.2.0",
+          "literal": "166"
+        },
+        "table.2.1": {
+          "locator": 0,
+          "cell": "Table 10, child age by interaction frequency / table.2.1",
+          "literal": "105"
+        },
+        "stated_subject_n": {
+          "locator": 1,
+          "cell": "Table 10, child age by interaction frequency / stated_subject_n",
+          "literal": "553"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 10, child age by interaction frequency / reported_p",
+          "literal": ".20"
+        }
+      },
+      "counterfactual_summary": "The three age rows sum to 1259, against a stated n of 553. The row for children under 12 months alone sums to 804. On the printed counts chi-square gives p below 0.001, against the printed .20. With 72 in place of 772, the row sums to 104, the table sums to 559 and chi-square gives p = 0.200, matching the printed value. The printed percentages 96.02 and 3.98 follow the count of 772.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Frequency of screen exposure with interaction (n=553)"
+      },
+      "description": "Table 10, child age by interaction frequency"
+    },
+    {
+      "id": "chk-t10-interaction-n",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc12123236",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Child’s sex .05 .39 Female 213 (84.19) 40 (15.81) 162 (64.03) 91 (35.97) Male 239 (77.35) 70 (22.65) 184 (60.13) 122 (39.87)",
+        "xpath": ".//table-wrap[@id='table10']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12123236",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Frequency of screen exposure with interaction (n=553)",
+          "xpath": ".//table-wrap[@id='table10']"
+        },
+        {
+          "source_id": "pmc_pmc12123236",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Finally, we conducted a chi-square test analysis to explore the individual characteristics of children aged <3 years who are more prone to excessive screen exposure. All statistical analyses were performed using R (version 4.1.0; R Foundation for Statistical Computing).",
+          "xpath": ".//body"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            162,
+            91
+          ],
+          [
+            184,
+            122
+          ]
+        ],
+        "stated_subject_n": 553
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 10, stated n for interaction frequency / table.0.0",
+          "literal": "162"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 10, stated n for interaction frequency / table.0.1",
+          "literal": "91"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 10, stated n for interaction frequency / table.1.0",
+          "literal": "184"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 10, stated n for interaction frequency / table.1.1",
+          "literal": "122"
+        },
+        "stated_subject_n": {
+          "locator": 1,
+          "cell": "Table 10, stated n for interaction frequency / stated_subject_n",
+          "literal": "553"
+        }
+      },
+      "counterfactual_summary": "The child sex rows sum to 253 + 306 = 559, against the stated n of 553. The firstborn and caregiver relationship rows also sum to 559. Missing answers could only lower the sum.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Frequency of screen exposure with interaction (n=553)"
+      },
+      "description": "Table 10, stated n for interaction frequency"
+    },
+    {
+      "id": "chk-t9-sex-screen-time-p",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc12123236",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Child’s sex .66 .29 Female 441 (89.82) 50 (10.18) 131 (26.68) 111 (22.61) 40 (8.15) 209 (42.57) Male 503 (89.66) 58 (10.34) 166 (29.59) 139 (24.78) 33 (5.88) 223 (39.75)",
+        "xpath": ".//table-wrap[@id='table9']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12123236",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "a Not available.",
+          "xpath": ".//table-wrap[@id='table9']"
+        },
+        {
+          "source_id": "pmc_pmc12123236",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Finally, we conducted a chi-square test analysis to explore the individual characteristics of children aged <3 years who are more prone to excessive screen exposure. All statistical analyses were performed using R (version 4.1.0; R Foundation for Statistical Computing).",
+          "xpath": ".//body"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            441,
+            50
+          ],
+          [
+            503,
+            58
+          ]
+        ],
+        "reported_p": 0.66,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "test_method": "chi2_yates"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 9, child sex by daily screen time, P value / table.0.0",
+          "literal": "441"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 9, child sex by daily screen time, P value / table.0.1",
+          "literal": "50"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 9, child sex by daily screen time, P value / table.1.0",
+          "literal": "503"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 9, child sex by daily screen time, P value / table.1.1",
+          "literal": "58"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 9, child sex by daily screen time, P value / reported_p",
+          "literal": ".66"
+        }
+      },
+      "counterfactual_summary": "The printed counts cover all 1052 children. Chi-square gives p = 0.934 uncorrected and 1.000 with the Yates correction, and Fisher exact gives 1.000, against the printed .66. The result is non-significant either way.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "a Not available."
+      },
+      "description": "Table 9, child sex by daily screen time, P value"
+    },
+    {
+      "id": "chk-t9-firstborn-screen-time-p",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc12123236",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Firstborn .65 .31 No 526 (90.22) 57 (9.78) 157 (26.93) 133 (22.81) 46 (7.89) 247 (42.37) Yes 418 (89.13) 51 (10.87) 140 (29.85) 117 (24.95) 27 (5.76) 185 (39.45)",
+        "xpath": ".//table-wrap[@id='table9']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12123236",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "a Not available.",
+          "xpath": ".//table-wrap[@id='table9']"
+        },
+        {
+          "source_id": "pmc_pmc12123236",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Finally, we conducted a chi-square test analysis to explore the individual characteristics of children aged <3 years who are more prone to excessive screen exposure. All statistical analyses were performed using R (version 4.1.0; R Foundation for Statistical Computing).",
+          "xpath": ".//body"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            526,
+            57
+          ],
+          [
+            418,
+            51
+          ]
+        ],
+        "reported_p": 0.65,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "test_method": "chi2_yates"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 9, firstborn status by daily screen time, P value / table.0.0",
+          "literal": "526"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 9, firstborn status by daily screen time, P value / table.0.1",
+          "literal": "57"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 9, firstborn status by daily screen time, P value / table.1.0",
+          "literal": "418"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 9, firstborn status by daily screen time, P value / table.1.1",
+          "literal": "51"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 9, firstborn status by daily screen time, P value / reported_p",
+          "literal": ".65"
+        }
+      },
+      "counterfactual_summary": "The printed counts cover all 1052 children. Chi-square gives p = 0.560 uncorrected and 0.631 with the Yates correction, and Fisher exact gives 0.610, against the printed .65. The result is non-significant either way.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "a Not available."
+      },
+      "description": "Table 9, firstborn status by daily screen time, P value"
+    },
+    {
+      "id": "chk-t9-firstborn-first-exposure-p",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc12123236",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Firstborn .65 .31 No 526 (90.22) 57 (9.78) 157 (26.93) 133 (22.81) 46 (7.89) 247 (42.37) Yes 418 (89.13) 51 (10.87) 140 (29.85) 117 (24.95) 27 (5.76) 185 (39.45)",
+        "xpath": ".//table-wrap[@id='table9']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12123236",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "a Not available.",
+          "xpath": ".//table-wrap[@id='table9']"
+        },
+        {
+          "source_id": "pmc_pmc12123236",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Finally, we conducted a chi-square test analysis to explore the individual characteristics of children aged <3 years who are more prone to excessive screen exposure. All statistical analyses were performed using R (version 4.1.0; R Foundation for Statistical Computing).",
+          "xpath": ".//body"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            157,
+            133,
+            46,
+            247
+          ],
+          [
+            140,
+            117,
+            27,
+            185
+          ]
+        ],
+        "reported_p": 0.31,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "test_method": "chi2_uncorrected"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 9, firstborn status by age of first exposure, P value / table.0.0",
+          "literal": "157"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 9, firstborn status by age of first exposure, P value / table.0.1",
+          "literal": "133"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Table 9, firstborn status by age of first exposure, P value / table.0.2",
+          "literal": "46"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "Table 9, firstborn status by age of first exposure, P value / table.0.3",
+          "literal": "247"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 9, firstborn status by age of first exposure, P value / table.1.0",
+          "literal": "140"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 9, firstborn status by age of first exposure, P value / table.1.1",
+          "literal": "117"
+        },
+        "table.1.2": {
+          "locator": 0,
+          "cell": "Table 9, firstborn status by age of first exposure, P value / table.1.2",
+          "literal": "27"
+        },
+        "table.1.3": {
+          "locator": 0,
+          "cell": "Table 9, firstborn status by age of first exposure, P value / table.1.3",
+          "literal": "185"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 9, firstborn status by age of first exposure, P value / reported_p",
+          "literal": ".31"
+        }
+      },
+      "counterfactual_summary": "The printed counts cover all 1052 children. Chi-square gives p = 0.3171, which rounds to .32, against the printed .31.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "a Not available."
+      },
+      "description": "Table 9, firstborn status by age of first exposure, P value"
+    },
+    {
+      "id": "chk-t10-firstborn-interaction-p",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc12123236",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Firstborn .37 .07 No 250 (81.97) 55 (18.03) 198 (65.56) 104 (34.44) Yes 202 (78.60) 55 (21.40) 148 (57.59) 109 (42.41)",
+        "xpath": ".//table-wrap[@id='table10']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12123236",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Frequency of screen exposure with interaction (n=553)",
+          "xpath": ".//table-wrap[@id='table10']"
+        },
+        {
+          "source_id": "pmc_pmc12123236",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Finally, we conducted a chi-square test analysis to explore the individual characteristics of children aged <3 years who are more prone to excessive screen exposure. All statistical analyses were performed using R (version 4.1.0; R Foundation for Statistical Computing).",
+          "xpath": ".//body"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            198,
+            104
+          ],
+          [
+            148,
+            109
+          ]
+        ],
+        "reported_p": 0.07,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "test_method": "chi2_yates"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 10, firstborn status by interaction frequency, P value / table.0.0",
+          "literal": "198"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 10, firstborn status by interaction frequency, P value / table.0.1",
+          "literal": "104"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 10, firstborn status by interaction frequency, P value / table.1.0",
+          "literal": "148"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 10, firstborn status by interaction frequency, P value / table.1.1",
+          "literal": "109"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 10, firstborn status by interaction frequency, P value / reported_p",
+          "literal": ".07"
+        }
+      },
+      "counterfactual_summary": "Chi-square gives p = 0.053 uncorrected and 0.065 with the Yates correction, and Fisher exact gives 0.055, which round to .05, .06 and .06, against the printed .07.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Frequency of screen exposure with interaction (n=553)"
+      },
+      "description": "Table 10, firstborn status by interaction frequency, P value"
+    },
+    {
+      "id": "chk-t10-relationship-content-p",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc12123236",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Caregiver’s relationship .09 .68 Mother 315 (78.16) 88 (21.84) 245 (61.25) 155 (38.75) Father 39 (84.78) 7 (15.22) 25 (56.82) 19 (43.18) Grandparent 94 (87.85) 13 (12.15) 71 (65.74) 37 (34.26) Others 4 (66.67) 2 (33.33) 5 (71.43) 2 (28.57)",
+        "xpath": ".//table-wrap[@id='table10']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12123236",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Frequency of screen exposure with interaction (n=553)",
+          "xpath": ".//table-wrap[@id='table10']"
+        },
+        {
+          "source_id": "pmc_pmc12123236",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Finally, we conducted a chi-square test analysis to explore the individual characteristics of children aged <3 years who are more prone to excessive screen exposure. All statistical analyses were performed using R (version 4.1.0; R Foundation for Statistical Computing).",
+          "xpath": ".//body"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            315,
+            88
+          ],
+          [
+            39,
+            7
+          ],
+          [
+            94,
+            13
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        "reported_p": 0.09,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "test_method": "chi2_uncorrected"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 10, caregiver relationship by educational content duration, P value / table.0.0",
+          "literal": "315"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 10, caregiver relationship by educational content duration, P value / table.0.1",
+          "literal": "88"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 10, caregiver relationship by educational content duration, P value / table.1.0",
+          "literal": "39"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 10, caregiver relationship by educational content duration, P value / table.1.1",
+          "literal": "7"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "Table 10, caregiver relationship by educational content duration, P value / table.2.0",
+          "literal": "94"
+        },
+        "table.2.1": {
+          "locator": 0,
+          "cell": "Table 10, caregiver relationship by educational content duration, P value / table.2.1",
+          "literal": "13"
+        },
+        "table.3.0": {
+          "locator": 0,
+          "cell": "Table 10, caregiver relationship by educational content duration, P value / table.3.0",
+          "literal": "4"
+        },
+        "table.3.1": {
+          "locator": 0,
+          "cell": "Table 10, caregiver relationship by educational content duration, P value / table.3.1",
+          "literal": "2"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 10, caregiver relationship by educational content duration, P value / reported_p",
+          "literal": ".09"
+        }
+      },
+      "counterfactual_summary": "Chi-square gives p = 0.0965, which rounds to .10, against the printed .09.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Frequency of screen exposure with interaction (n=553)"
+      },
+      "description": "Table 10, caregiver relationship by educational content duration, P value"
     }
   ]
 }
