@@ -1,0 +1,349 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc7991084",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "A paper on TCRMatch, a tool that matches T-cell receptor sequences to the molecular targets (epitopes) they are known to recognize, was checked. Three printed percentages were recomputed from their printed counts: 21,851 of 24,678 receptor groups (88.5%) and 2,827 (11.5%), 171 of 232 exact matches (73.7%), and 15,243 of 28,001 epitopes (54.4%). All four reproduce at one decimal place, and the first two counts add exactly to the printed total of 24,678.",
+  "work_meta": {
+    "title": "TCRMatch: Predicting T-Cell Receptor Specificity Based on Sequence Similarity to Previously Characterized Receptors.",
+    "doi": "10.3389/fimmu.2021.640725",
+    "pmcid": "PMC7991084",
+    "openalex_id": "",
+    "pub_year": 2021,
+    "journal_name": "Frontiers in immunology",
+    "journal_issn": "1664-3224",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "William D Chronister",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Austin Crinklaw",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Swapnil Mahajan",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Randi Vita",
+        "orcid": "0000-0001-8957-7612",
+        "position": "middle"
+      },
+      {
+        "name": "Bjoern Peters",
+        "orcid": "0000-0002-8457-6693",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "La Jolla Institute for Allergy and Immunology",
+        "ror": null
+      },
+      {
+        "name": "University of California",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIAID NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Thomas Herrmann",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "//front"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "TCRMatch precision 0.699 and recall 0.078 at score threshold 0.97 on the 10x dataset",
+      "location": "Results, 10x dataset paragraph; Discussion, baseline precision paragraph",
+      "status": "untested",
+      "reason": "Per-threshold match calls are not printed and the 10x match output is not in the cached source; the two printed values agree with each other."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract makes qualitative claims (k-mer matching performed best) and no numeric claim",
+      "location": "Abstract",
+      "status": "explained",
+      "reason": "The abstract contains no count, percentage, interval or statistic to test."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 describes seven similarity metrics",
+      "location": "Table 1",
+      "status": "explained",
+      "reason": "Descriptive table with no printed numbers; the count of seven matches the text."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 AUC 0.5 values for seven methods on the paired CDR3 alpha-beta dataset",
+      "location": "Table 2",
+      "status": "untested",
+      "reason": "No sample size, interval or test statistic is printed for these values, and the paired dataset was not retrieved, so no kernel check applies. The ordering of the top four methods matches the text."
+    },
+    {
+      "role": "text",
+      "claim": "Bootstrap AUCs: TCRMatch 0.241 (95% CI 0.235 to 0.247), Identity Long 0.182, TCRdist 0.224, Alignment Score 0.227 with printed intervals",
+      "location": "Results, bootstrapping paragraph",
+      "status": "inconclusive",
+      "reason": "Each estimate lies inside its own printed interval (checked by hand). The significance statements give p < 0.01 with no test named, so no kernel mode applies."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Figure 1 ROC comparison",
+      "location": "Supplementary material",
+      "status": "unavailable",
+      "reason": "The supplementary file was not retrieved and the figure image was not read for values."
+    },
+    {
+      "role": "text",
+      "claim": "21,851 (88.5%) and 2,827 (11.5%) of 24,678 receptor groups",
+      "location": "Methods, IEDB dataset paragraph",
+      "status": "pass",
+      "check_id": "chk-1"
+    },
+    {
+      "role": "text",
+      "claim": "171 (73.7%) of 232 10x sequences with exact IEDB matches recognized the same epitope",
+      "location": "Results, 10x dataset paragraph",
+      "status": "pass",
+      "check_id": "chk-2"
+    },
+    {
+      "role": "text",
+      "claim": "The five most common epitopes account for 15,243 of 28,001 (54.4%) epitopes recognized",
+      "location": "Discussion, baseline precision paragraph",
+      "status": "pass",
+      "check_id": "chk-3"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7991084",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "be identified. The final IEDB dataset consisted of 24,678 CDR3β sequences and 498 epitopes. Of the 24,678 receptor groups, 21,851 (88.5%) recognized one epitope, while 2,827 (11.5%) recognized multiple epitopes. As a control, a shuffled dataset was established that used the same CDR3β:epitope pairs from",
+        "xpath": ".//sec[@id='s2']",
+        "anchored_numbers": [
+          "24",
+          "678",
+          "21",
+          "851",
+          "88.5",
+          "2"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            21851,
+            2827
+          ]
+        ],
+        "reported_row_totals": [
+          24678
+        ],
+        "reported_percentages": [
+          {
+            "count": 21851,
+            "denominator": 24678,
+            "reported_pct": 88.5,
+            "decimals": 1
+          },
+          {
+            "count": 2827,
+            "denominator": 24678,
+            "reported_pct": 11.5,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "IEDB receptor groups recognizing one epitope (21,851)",
+          "literal": "21,851"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "IEDB receptor groups recognizing multiple epitopes (2,827)",
+          "literal": "2,827"
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "Of the 24,678 receptor groups",
+          "literal": "24,678"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "one-epitope count 21,851",
+          "literal": "21,851"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Of the 24,678 receptor groups",
+          "literal": "24,678"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed 88.5%",
+          "literal": "88.5"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "multiple-epitope count 2,827",
+          "literal": "2,827"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 0,
+          "cell": "Of the 24,678 receptor groups",
+          "literal": "24,678"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "printed 11.5%",
+          "literal": "11.5"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Following trimming, the dataset consisted of 24,973 receptor groups, each defined by a unique CDR3β sequence, and 993 unique peptidic epitopes."
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7991084",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "recall of both metrics benefited from 232 10x sequences that had exact matches in the IEDB; of these matches, 171 (73.7%) recognized the same epitope. Overall, precision was lower than when the IEDB dataset was tested against itself ( Figure",
+        "xpath": ".//sec[@id='s3']",
+        "anchored_numbers": [
+          "171",
+          "73.7",
+          "232"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            171
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 171,
+            "denominator": 232,
+            "reported_pct": 73.7,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "171 matches recognizing the same epitope",
+          "literal": "171"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "171 matches recognizing the same epitope",
+          "literal": "171"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "232 10x sequences with exact matches",
+          "literal": "232"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed 73.7%",
+          "literal": "73.7"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Following this filtering step, the final dataset consisted of 3,218 CDR3β sequences recognizing one or more of 18 unique epitopes."
+      }
+    },
+    {
+      "id": "chk-3",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7991084",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "been ~1/498 (0.002). Instead, the frequency of TCRs per epitope varied considerably, with the five most common epitopes accounting for 15,243 of 28,001 (54.4%) total epitopes recognized. Indeed, the presence of heavily studied epitopes combined with",
+        "xpath": ".//sec[@id='s4']",
+        "anchored_numbers": [
+          "15",
+          "243",
+          "28",
+          "001",
+          "54.4"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            15243
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 15243,
+            "denominator": 28001,
+            "reported_pct": 54.4,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "five most common epitopes, 15,243",
+          "literal": "15,243"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "five most common epitopes, 15,243",
+          "literal": "15,243"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "28,001 total epitopes recognized",
+          "literal": "28,001"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed 54.4%",
+          "literal": "54.4"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Following trimming, the dataset consisted of 24,973 receptor groups, each defined by a unique CDR3β sequence, and 993 unique peptidic epitopes."
+      }
+    }
+  ]
+}
