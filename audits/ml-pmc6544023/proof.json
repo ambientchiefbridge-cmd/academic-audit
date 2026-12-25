@@ -1,0 +1,382 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc6544023",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This audit checked Eng et al. (2019, Nature 568:235-239, PMC6544023) against the CaiGroup/seqFISH-PLUS GitHub archive (commit ee6c4160). Across the 524 cells labeled Region == 'Cortex', the counts matrix matches three published summary integers identically (transcript SD 3,307.10 vs 3,307; genes mean 3,338.43 vs 3,338; gene SD 1,489.31 vs 1,489), while mean transcripts computes to 5,815.42 rather than published 5,615 (-200.42 transcripts per cell, -105,019 total). Replacing the hundreds digit 8 with 6 reproduces 5,615 within 0.42; FOV 0-4 (n = 523), drop-one subsets, and the coordinate zip fail to match. Secondary checks confirmed NIH3T3 mean reproduction (35,491.77 vs 35,492), Slice 1 cell conservation (523 + 281 + 109 = 913), and channel allocation (3,334 + 3,333 + 3,333 = 10,000).",
+  "work_meta": {
+    "title": "Transcriptome-scale super-resolved imaging in tissues by RNA seqFISH+.",
+    "doi": "10.1038/s41586-019-1049-y",
+    "pmcid": "PMC6544023",
+    "pmid": "30911168",
+    "openalex_id": "",
+    "pub_year": 2019,
+    "journal_name": "Nature",
+    "journal_issn": "0028-0836",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Chee-Huat Linus Eng",
+        "orcid": null,
+        "position": "first",
+        "is_corresponding": false
+      },
+      {
+        "name": "Michael Lawson",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false
+      },
+      {
+        "name": "Qian Zhu",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false
+      },
+      {
+        "name": "Ruben Dries",
+        "orcid": "0000-0001-7650-7754",
+        "position": "middle",
+        "is_corresponding": false
+      },
+      {
+        "name": "Noushin Koulena",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false
+      },
+      {
+        "name": "Yodai Takei",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false
+      },
+      {
+        "name": "Jina Yun",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false
+      },
+      {
+        "name": "Christopher Cronin",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false
+      },
+      {
+        "name": "Christoph Karp",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false
+      },
+      {
+        "name": "Guo-Cheng Yuan",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false
+      },
+      {
+        "name": "Long Cai",
+        "orcid": null,
+        "position": "last",
+        "is_corresponding": true
+      }
+    ],
+    "institutions": [
+      {
+        "name": "California Institute of Technology",
+        "ror": null
+      },
+      {
+        "name": "Dana-Farber Cancer Institute and Harvard T.H.Chan School of Public Health",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIBIB NIH HHS",
+      "NIMH NIH HHS",
+      "NIH HHS",
+      "NINDS NIH HHS",
+      "NIDA NIH HHS",
+      "NHLBI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2019-03-25",
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "claim": "Mouse brain cortex average transcripts (5,615 +/- 3,307) and detected genes (3,338 +/- 1,489) per cell",
+      "location": "Body paragraph P9 (Extended Data Fig. 4a,b)",
+      "role": "primary",
+      "status": "discrepancy",
+      "check_id": "chk_cortex_mean_transcripts"
+    },
+    {
+      "claim": "NIH3T3 average transcripts per cell (35,492 +/- 12,222) across 10,000-gene seqFISH+ panel",
+      "location": "Body paragraph P7; Extended Data Fig. 3e",
+      "role": "primary",
+      "status": "pass",
+      "check_id": "chk_nih3t3_mean_transcripts"
+    },
+    {
+      "claim": "First brain slice total cell count (913) decomposed across cortex (523), SVZ (281), and choroid plexus (109)",
+      "location": "Extended Data Fig. 7a,c,e; Extended Data Fig. 8a-d",
+      "role": "figure_caption",
+      "status": "pass",
+      "check_id": "chk_brain_slice_cell_conservation"
+    },
+    {
+      "claim": "Three-channel gene barcoding allocation (3,334, 3,333, 3,333) and smFISH validation subset (24, 18, 18)",
+      "location": "Methods (Hierarchical clustering); Extended Data Fig. 3a,c",
+      "role": "methods_and_caption",
+      "status": "pass",
+      "check_id": "chk_channel_gene_allocation"
+    },
+    {
+      "claim": "Abstract reports 10,000-gene in situ imaging across mouse cortex, subventricular zone, and olfactory bulb",
+      "location": "Abstract",
+      "role": "abstract",
+      "status": "untested",
+      "reason": "The abstract states qualitative capabilities and the 10,000-gene panel size; quantitative cell-count and gene-count summaries are verified under the body and Extended Data checks."
+    },
+    {
+      "claim": "Published article contains zero in-text data tables (table_count = 0); Supplementary Tables 1-4 are external Excel workbooks",
+      "location": "Article body; Supplementary Material SD3-SD6",
+      "role": "table",
+      "status": "untested",
+      "reason": "No JATS table-wrap elements exist in the Europe PMC XML; cell and gene totals are checked from body text and Extended Data captions."
+    },
+    {
+      "claim": "Supplementary files (Reporting Summary PDF, SI Guide DOCX, Sup Tables 1-4 XLSX) and external Zenodo point archives",
+      "location": "Supplementary Material SD1-SD6; Zenodo 10.5281/zenodo.2669683",
+      "role": "supplement",
+      "status": "untested",
+      "reason": "Binary DOCX/PDF/XLSX supplements and 135-369 MB Zenodo archives are outside the pinned GitHub sourcedata.zip archive checked in this audit."
+    },
+    {
+      "claim": "NIH3T3 sample count discrepancy (225 deposited rows vs 227 stated as n1=103, n2=124) and extra Hes1 column 10,001",
+      "location": "Fig. 2b; NIH3T3_source_data.csv",
+      "role": "secondary",
+      "status": "inconclusive",
+      "reason": "The 225-row matrix reproduces 35,491.77 +/- 12,221.70 on columns 1-10,000; raw point locations for the 2-cell difference are hosted in external 135 MB Zenodo archives."
+    },
+    {
+      "claim": "Correlations with RNA-seq (R = 0.80, n = 9,875), RNA SPOTs (R = 0.80), and smFISH (R = 0.87, n = 60, p = 2.26e-19)",
+      "location": "Body paragraph P7; Fig. 2b-d",
+      "role": "figure",
+      "status": "untested",
+      "reason": "Paired RNA-seq/smFISH/SPOTs gene-level tables are not included in the GitHub sourcedata.zip archive."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk_cortex_mean_transcripts",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "UNDECLARED_SUBSET_DEPENDENCE",
+      "affected_elements": [
+        "Body paragraph P9 cortex mean transcripts per cell (published 5615 vs recomputed 5815.42)",
+        "cortex_svz_cellcentroids.csv Region='Cortex' count (524 vs caption 523)"
+      ],
+      "claim_summary": "The manuscript reports that mouse cortex cells contained on average 5615 +/- 3307 (mean +/- s.d.) transcripts from 3338 +/- 1489 (mean +/- s.d.) detected genes. Recomputing these four moments across the 524 cells labeled Region == 'Cortex' in cortex_svz_counts.csv and cortex_svz_cellcentroids.csv yields mean transcripts = 5815.417939, transcript s.d. = 3307.104932, mean detected genes = 3338.427481, and gene s.d. = 1489.314342. Three of four values round identically to the published integers (3307, 3338, 1489), whereas mean transcripts is 200.42 higher than published 5615.",
+      "counterfactual_summary": "Applying a single-digit hundreds-place offset (-200.0, replacing 8 with 6 in 5815 -> 5615) brings the computed mean to 5615.417939 (delta = 0.42 vs published 5615). Alternative subsets fail to match the four published statistics: FOV 0-4 (n = 523) gives 5826.04 +/- 3301.32 transcripts and 3344.43 +/- 1484.38 genes; RNA_locations_cell_cortex.zip (Region == 'Cortex', n = 524) gives 4624.03 +/- 2900.20 transcripts.",
+      "source_locator": {
+        "source_id": "pmc_pmc6544023",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/p[9]",
+        "verbatim_quote": "In the cortex, cells contained on average 5615±3307 (mean±s.d.) transcripts from 3338±1489 (mean±s.d.) detected genes",
+        "anchored_numbers": [
+          "5615",
+          "3307",
+          "3338",
+          "1489"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "data/cortex_svz_cell_summary.csv",
+            "sha256": "d2b52038c3e0636f2acba3893322357333996eda7ff5243144f7b56ee47d9c59"
+          }
+        ],
+        "target_metric_key": "cortex_mean_transcripts",
+        "published_target": 5615.0,
+        "tolerance": 1.0,
+        "divergence_threshold": 50.0,
+        "expected_mode": "mechanism_finding",
+        "mechanism_type": "digit_transcription_offset"
+      },
+      "falsification_checks": {
+        "dataset_sha256_verified": true,
+        "exclusions_searched": "Tested Region == 'Cortex' (n = 524), FOV 0-4 (n = 523, excluding FOV 5 Cell ID 1 which has 262 transcripts and 198 genes), RNA_locations_cell_cortex.zip per-cell dot lists (n = 524, mean 4624.03, SD 2900.20), all 524 single-cell drop-one subsets (minimum combined L1 error 196.73), and all contiguous cell slices of length 500-534 (minimum combined L1 error 252.60). Only the Region == 'Cortex' (n = 524) matrix matches 3307, 3338, and 1489 simultaneously. Also searched Europe PMC commentCorrectionList and Nature records: no Author Correction or Erratum is listed.",
+        "methods_quote": "We collected 10,000-gene-profiles for 2963 cells (Figure 3b–e), covering an area of approximately 0.5 mm2. In the cortex, cells contained on average 5615±3307 (mean±s.d.) transcripts from 3338±1489 (mean±s.d.) detected genes (Extended Data Figure 4a,b)."
+      }
+    },
+    {
+      "id": "chk_nih3t3_mean_transcripts",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affected_elements": [
+        "Body paragraph P7 NIH3T3 mean transcripts per cell (35,492 +/- 12,222)"
+      ],
+      "claim_summary": "The manuscript states that NIH3T3 cells yielded 35,492 +/- 12,222 (mean +/- s.d.) transcripts per cell across the 10,000-gene panel. Evaluating the first 10,000 barcode columns (excluding appended column 10,001 labeled Hes1) across all 225 deposited rows in NIH3T3_source_data.csv yields mean = 35,491.773333 and sample s.d. = 12,221.697855, matching the published integers exactly.",
+      "counterfactual_summary": "Including column 10,001 (Hes1, absent from cortex and olfactory bulb matrices) shifts the mean to 35,524.72 and sample s.d. to 12,231.97, confirming that published statistics excluded Hes1.",
+      "source_locator": {
+        "source_id": "pmc_pmc6544023",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/p[7]",
+        "verbatim_quote": "Overall, 35,492±12,222 (mean±s.d.) transcripts are detected per cell",
+        "anchored_numbers": [
+          "35,492",
+          "12,222"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "data/nih3t3_cell_summary.csv",
+            "sha256": "20533391f84d45ee6a3ce60e6241c8b7df27bed3dfdd94c03cd96d6752ad239e"
+          }
+        ],
+        "target_metric_key": "nih3t3_mean_transcripts_10000",
+        "published_target": 35492.0,
+        "tolerance": 1.0,
+        "expected_mode": "clean_reproduction"
+      },
+      "falsification_checks": {
+        "methods_quote": "Overall, 35,492±12,222 (mean±s.d.) transcripts are detected per cell (Figure 2a)."
+      }
+    },
+    {
+      "id": "chk_brain_slice_cell_conservation",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affected_elements": [
+        "Extended Data Fig. 7a,c,e and Extended Data Fig. 8a-d cell counts"
+      ],
+      "claim_summary": "The published first brain slice counts for cortex (523), SVZ (281), and choroid plexus (109) sum exactly to the stated first-slice total (913), matching FOV-level row counts in cortex_svz_cellcentroids.csv (FOV 0-4 = 523, FOV 5 = 281, FOV 6 = 109).",
+      "counterfactual_summary": "One cell in FOV 5 (Cell ID 1, row index 523, cluster 8) carries Region = 'Cortex', yielding region-based counts 524 + 280 + 109 = 913; the grand total is conserved under both partitions.",
+      "source_locator": {
+        "source_id": "pmc_pmc6544023",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/fig[7]/caption",
+        "verbatim_quote": "Slide explorer image of the cortex and SVZ FOVs imaged in the first brain slice (n=913 cells).",
+        "anchored_numbers": [
+          "913"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6544023",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[3]/fig[7]/caption",
+          "verbatim_quote": "cells within a layer preferential interact with each other (n = 523 cells).",
+          "anchored_numbers": [
+            "523"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6544023",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[3]/fig[8]/caption",
+          "verbatim_quote": "Expression of individual genes in the SVZ in the UMAP representation (n = 281 cells).",
+          "anchored_numbers": [
+            "281"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6544023",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[3]/fig[7]/caption",
+          "verbatim_quote": "Mapping of the choroid plexus cells, which are exclusively present in the ventricle (n =109 cells).",
+          "anchored_numbers": [
+            "109"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {"locator": 1, "cell": "Extended Data Fig. 7e cortex n", "literal": "523"},
+        "table.0.1": {"locator": 2, "cell": "Extended Data Fig. 8a SVZ n", "literal": "281"},
+        "table.0.2": {"locator": 3, "cell": "Extended Data Fig. 7c choroid plexus n", "literal": "109"},
+        "reported_row_totals.0": {"locator": 0, "cell": "Extended Data Fig. 7a first brain slice n", "literal": "913"},
+        "reported_col_totals.0": {"locator": 1, "cell": "Extended Data Fig. 7e cortex n", "literal": "523"},
+        "reported_col_totals.1": {"locator": 2, "cell": "Extended Data Fig. 8a SVZ n", "literal": "281"},
+        "reported_col_totals.2": {"locator": 3, "cell": "Extended Data Fig. 7c choroid plexus n", "literal": "109"},
+        "stated_subject_n": {"locator": 0, "cell": "Extended Data Fig. 7a first brain slice n", "literal": "913"}
+      },
+      "params": {
+        "table": [
+          [523, 281, 109]
+        ],
+        "reported_row_totals": [913],
+        "reported_col_totals": [523, 281, 109],
+        "stated_subject_n": 913
+      },
+      "falsification_checks": {
+        "methods_quote": "Mapping of the choroid plexus cells, which are exclusively present in the ventricle (n =109 cells)."
+      }
+    },
+    {
+      "id": "chk_channel_gene_allocation",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "affected_elements": [
+        "Extended Data Fig. 3a,c gene counts per fluorescent channel"
+      ],
+      "claim_summary": "The 10,000 barcoded genes partitioned across the three fluorescent channels (3,334, 3,333, and 3,333) sum exactly to the stated 10,000-gene panel size, and the 60 smFISH validation genes (24, 18, and 18) conserve both channel totals and grand total.",
+      "counterfactual_summary": "All row and column margins sum without arithmetic discrepancy.",
+      "source_locator": {
+        "source_id": "pmc_pmc6544023",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/fig[3]/caption",
+        "verbatim_quote": "Barcodes are coded entirely within each channel, with n = 3334, 3333, and 3333 barcodes in each channel respectively.",
+        "anchored_numbers": [
+          "3334",
+          "3333",
+          "3333"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6544023",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[3]/fig[3]/caption",
+          "verbatim_quote": "The callout frequency of on-target 10,000 barcodes versus the remaining 14,000 off target barcodes.",
+          "anchored_numbers": [
+            "10,000"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {"locator": 0, "cell": "Extended Data Fig. 3a channel 1 barcodes", "literal": "3334"},
+        "table.0.1": {"locator": 0, "cell": "Extended Data Fig. 3a channel 2 barcodes", "literal": "3333"},
+        "table.0.2": {"locator": 0, "cell": "Extended Data Fig. 3a channel 3 barcodes", "literal": "3333"},
+        "reported_row_totals.0": {"locator": 1, "cell": "Extended Data Fig. 3d on-target barcodes", "literal": "10,000"},
+        "reported_col_totals.0": {"locator": 0, "cell": "Extended Data Fig. 3a channel 1 barcodes", "literal": "3334"},
+        "reported_col_totals.1": {"locator": 0, "cell": "Extended Data Fig. 3a channel 2 barcodes", "literal": "3333"},
+        "reported_col_totals.2": {"locator": 0, "cell": "Extended Data Fig. 3a channel 3 barcodes", "literal": "3333"},
+        "stated_subject_n": {"locator": 1, "cell": "Extended Data Fig. 3d on-target barcodes", "literal": "10,000"}
+      },
+      "params": {
+        "table": [
+          [3334, 3333, 3333]
+        ],
+        "reported_row_totals": [10000],
+        "reported_col_totals": [3334, 3333, 3333],
+        "stated_subject_n": 10000
+      },
+      "falsification_checks": {
+        "methods_quote": "Correlation between seqFISH+ and smFISH for each fluorescent channel (from left to right: n = 24, 18, 18 genes)."
+      }
+    }
+  ]
+}

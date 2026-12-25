@@ -1,0 +1,48 @@
+# Forensic Audit Report: ml-pmc6544023
+
+## Target Work & Canonical Source Anchors
+
+This audit examines Eng et al. (2019), "Transcriptome-scale super-resolved imaging in tissues by RNA seqFISH+," published in Nature 568:235-239 (online 2019-03-25), DOI 10.1038/s41586-019-1049-y, PMID 30911168, PMCID PMC6544023 (author manuscript NIHMS1522797). The corresponding author is Long Cai at the California Institute of Technology, with co-authors at Caltech, Dana-Farber Cancer Institute, and Harvard T.H. Chan School of Public Health. The canonical Europe PMC JATS XML record (118,095 bytes, SHA-256 `e7f77e881e2d907a676d33320de90b75ae58850a2b68f56583d7b1eeb709168e`) was retrieved on 2026-12-24 22:24:43 CST (2026-12-25T04:24:43Z).
+
+The JATS `<contrib>` elements list eleven `contrib-type="author"` entries and zero handling editors, so `work_meta.editors` is empty. The JATS `<funding-group>` is empty, though the acknowledgments cite NIH TR01 OD024686, NIH HubMAP UG3HL145609, Paul G. Allen Frontiers Foundation Discovery Center, and a Chan-Zuckerberg Initiative pilot grant. Europe PMC metadata lists seven NIH grant agencies (NIBIB, NIMH, NIH HHS, NINDS, NIDA, and NHLBI). The Data Availability note links to `https://github.com/CaiGroup/seqFISH-PLUS` and GEO accession `GSE98674`.
+
+All quantitative data checks anchor to the pinned GitHub commit `ee6c416006fe09262526eb364c6f66edd35adc88` (dated 2021-04-01) in `CaiGroup/seqFISH-PLUS`, specifically `sourcedata.zip` (24,623,561 bytes, SHA-256 `64244caf920e482d5920a13dbae8593a1d2e03316dca711d91dfeffba804aaff`), `celltype_annotations.zip` (7,369 bytes, SHA-256 `eaab1b9ea1cae5b48650e47be1c6a868fbf475a941ad6d40aad6c9a5e1b5a92d`), and `README.md` (2,762 bytes, SHA-256 `dc23071d7f293ea5e51f8c1ad89e421b035e11fd7ee02e07734e18219f40c075`). Two compact cell-level summary tables were extracted deterministically into `audits/ml-pmc6544023/data/cortex_svz_cell_summary.csv` (SHA-256 `d2b52038c3e0636f2acba3893322357333996eda7ff5243144f7b56ee47d9c59`) and `audits/ml-pmc6544023/data/nih3t3_cell_summary.csv` (SHA-256 `20533391f84d45ee6a3ce60e6241c8b7df27bed3dfdd94c03cd96d6752ad239e`).
+
+Priority-profile cross-audit links connect this article to six prior confirmed findings by shared NIH funders (NINDS, NIBIB, NIH HHS, NHLBI) and three by shared journal (Nature): `appl-pmc5358512` (Nature, NINDS), `ml-pmc12725706` (NIBIB), `ml-pmc7799216` (NINDS), `prec-pmc10954546` (Nature, NIH HHS), `prec-pmc8387338` (NHLBI), `psyc-pmc8939766` (NHLBI), and `prec-pmc10060165` (Nature). Four of those linked records (`ml-pmc12725706`, `ml-pmc7799216`, `prec-pmc10954546`, and `psyc-pmc8939766`) carry `UNDECLARED_SUBSET_DEPENDENCE`. No shared authors or co-author teams link this paper to those prior findings.
+
+## Audited Claims & Verbatim Quotes
+
+1. Cortex transcript and gene counts per cell (`/pmc-articleset/article/body/p[9]`): "In the cortex, cells contained on average 5615±3307 (mean±s.d.) transcripts from 3338±1489 (mean±s.d.) detected genes (Extended Data Figure 4a,b)."
+2. NIH3T3 transcripts per cell (`/pmc-articleset/article/body/p[7]`): "Overall, 35,492±12,222 (mean±s.d.) transcripts are detected per cell (Figure 2a)."
+3. First brain slice cell counts (`/pmc-articleset/article/body/sec[3]/fig[7]/caption` and `fig[8]/caption`): "Slide explorer image of the cortex and SVZ FOVs imaged in the first brain slice (n=913 cells)." "Mapping of the choroid plexus cells, which are exclusively present in the ventricle (n =109 cells)." Extended Data Fig. 7e lists `n = 523 cells` for cortex, and Extended Data Fig. 8a-d lists `n = 281 cells` for SVZ.
+4. Three-channel barcoding and smFISH validation counts (`/pmc-articleset/article/body/sec[3]/fig[3]/caption`): "Barcodes are coded entirely within each channel, with n = 3334, 3333, and 3333 barcodes in each channel respectively." "Correlation between seqFISH+ and smFISH for each fluorescent channel (from left to right: n = 24, 18, 18 genes)."
+
+## Deterministic Forensic Verification
+
+Four kernel checks executed cleanly in the base-branch verifier.
+
+Check `chk_cortex_mean_transcripts` (`reexecution_sandbox`, verdict `UNDECLARED_SUBSET_DEPENDENCE`): Across the 524 cells labeled `Region == "Cortex"` in `cortex_svz_cellcentroids.csv` and `cortex_svz_counts.csv`, total detected transcripts equal 3,047,279 and detected genes equal 1,749,336. Computed summary statistics are mean transcripts = 5,815.417939, sample SD = 3,307.104932, mean detected genes = 3,338.427481, and sample SD = 1,489.314342. Three of the four rounded integers (3,307, 3,338, and 1,489) match the published text identically. The published mean transcript count of 5,615 falls 200.42 transcripts per cell below the computed mean of 5,815.42 (-105,019 total transcripts across 524 cells, or -3.45%).
+
+Check `chk_nih3t3_mean_transcripts` (`reexecution_sandbox`, verdict `REPRODUCED_CLEAN`): Across the first 10,000 barcode columns of `NIH3T3_source_data.csv` (225 rows), total transcripts per cell average 35,491.773333 with sample SD 12,221.697855. Both values round to the published integers 35,492 and 12,222.
+
+Check `chk_brain_slice_cell_conservation` (`contingency`, verdict `REPRODUCED_CLEAN`): The FOV-based caption counts of 523 (FOVs 0-4, cortex), 281 (FOV 5, SVZ), and 109 (FOV 6, choroid plexus) sum to 913, matching `n=913` in Extended Data Fig. 7a. Adding the 2,050 olfactory bulb cells in `ob_counts.csv` yields 2,963 total profiled brain cells, matching the main text and Fig. 3e.
+
+Check `chk_channel_gene_allocation` (`contingency`, verdict `REPRODUCED_CLEAN`): The barcoded gene counts across the three fluorescent channels (3,334, 3,333, and 3,333) sum to the stated 10,000-gene on-target panel size (`Extended Data Fig. 3a,d`). Independently, the smFISH validation subset counts (24, 18, and 18) sum to 60 genes (`Extended Data Fig. 3c`).
+
+## Counterfactual Mechanism & Sensitivity Analysis
+
+The diagram in `diagrams/mechanism.svg` compares the published cortex mean (5,615) against three candidate subsets of the deposited files. The literal `Region == "Cortex"` subset (n = 524) produces 5,815.42 (SD 3,307.10) and matches the other three reported statistics (SD 3,307, genes mean 3,338, genes SD 1,489). Replacing the hundreds digit 8 with 6 (`5815.417939 - 200.0 = 5615.417939`) yields an absolute residual of 0.42 against published 5,615.
+
+Two secondary dataset discrepancies were also recorded. First, in `cortex_svz_cellcentroids.csv`, FOV 5 Cell ID 1 (row index 523, Louvain cluster 8, 262 transcripts, 198 detected genes) carries `Region == "Cortex"`, making the region-based counts 524 cortex and 280 SVZ rather than the FOV-based caption counts of 523 and 281. Second, `NIH3T3_source_data.csv` contains 225 rows rather than the 227 cells reported in Fig. 2b (`n1 = 103`, `n2 = 124`), plus an extra column 10,001 labeled `Hes1` (range 3 to 123, mean 32.95) that is absent from both brain matrices. Including `Hes1` raises the NIH3T3 mean to 35,524.72 (SD 12,231.97), confirming that the published summary excluded column 10,001.
+
+## Falsification Checks & Alternative Explanations
+
+Multiple alternative explanations for the 5,615 versus 5,815.42 cortex mean difference were tested directly. Subsetting to FOVs 0-4 only (n = 523) shifts all four statistics away from the published values (mean transcripts 5,826.04, SD 3,301.32, mean genes 3,344.43, SD 1,484.38). Parsing `sourcedata/RNA_locations_cell_cortex.zip` yields a strict subset of `cortex_svz_counts.csv` in all 913 cells (ratio 0.545 to 0.880, median 0.727; cell 1 contains exactly 9,418 dots matching Fig. 3c versus 11,173 in the counts matrix), giving a much lower cortex mean of 4,624.03 (SD 2,900.20). Exhaustive leave-one-out checks across all 524 cortex cells yielded a minimum combined L1 error of 196.73 across the four statistics, and contiguous windows of length 500 to 534 yielded a minimum L1 error of 252.60. Using population SD (`ddof=0`) leaves the mean unchanged and shifts transcript SD from 3,307.10 to 3,303.95. Europe PMC `commentCorrectionList` and publisher searches show no Author Correction or Erratum for DOI 10.1038/s41586-019-1049-y.
+
+## Limitations & Scope of Verdict
+
+This audit does not test biological conclusions, imaging optics, barcode decoding accuracy, or clustering assignments. The paired bulk RNA-seq (`GSE98674`), RNA SPOTs, and smFISH validation tables required to re-compute the reported Pearson correlations (R = 0.80, 0.80, and 0.87) are outside the pinned GitHub repository, as are the 135 MB Zenodo point-location files (`10.5281/zenodo.2669683`) that might clarify the two-cell difference between the 225-row `NIH3T3_source_data.csv` file and the 227 cells stated in Fig. 2b. The 200.42-transcript offset in the published cortex mean is strictly a numerical reporting discrepancy relative to the deposited matrix and does not alter the paper's methodological claims or cell-type analyses. Under the current base-branch taxonomy (`catalog/taxonomy.json`), `UNDECLARED_SUBSET_DEPENDENCE` is the closest sandbox verdict code for a deterministic discrepancy between the published mean and the deposited dataset pipeline.
+
+## License & AI-Assistance Disclosure
+
+Audit records, structured witness files (`proof.json`, `source_snapshot.json`), narrative text (`report.md`), and local SVG diagram (`diagrams/mechanism.svg`) are released under CC0-1.0. Verification and reproduction scripts (`repro.py`) are released under Apache-2.0. This audit was generated with AI assistance (`antigravity-hourly`) and verified deterministically against SHA-256-pinned canonical Europe PMC XML and GitHub repository deposits.
