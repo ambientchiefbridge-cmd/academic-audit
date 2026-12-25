@@ -1,0 +1,307 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc10036120",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This paper's sample table gives the share of women and men in each group, and five of those shares do not match any whole number of people at the printed group sizes. They are 53.4% and 46.6% of 529 (cortical HCP sample), 45.6% of 499 (functional HCP sample), and 49.3% of 89 and of 87 (UMich samples). The 529 pair would fit a group of 528, but the paper does not state one. Each miss is about 0.1 percentage point. The benchmark differences, such as the 0.44 gap in classification AUC, reproduce within rounding, and the main benchmark claims are not affected.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The five failing values are sample-composition percentages in Table 1. The cached text does not show them entering the Table 2 benchmark statistics, which are the basis of the headline claims.",
+  "severity_tier": "tier3_minor_rounding",
+  "work_meta": {
+    "title": "Evidence for embracing normative modeling.",
+    "doi": "10.7554/elife.85082",
+    "pmcid": "PMC10036120",
+    "openalex_id": "",
+    "pub_year": 2023,
+    "journal_name": "eLife",
+    "journal_issn": "2050-084X",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Saige Rutherford",
+        "orcid": "0000-0003-3006-9044",
+        "position": "first"
+      },
+      {
+        "name": "Pieter Barkema",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Ivy F Tso",
+        "orcid": "0000-0002-0984-1186",
+        "position": "middle"
+      },
+      {
+        "name": "Chandra Sripada",
+        "orcid": "0000-0001-9025-6453",
+        "position": "middle"
+      },
+      {
+        "name": "Andre F Marquand",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Michigan-Ann Arbor",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Wellcome Trust",
+      "National Institute of Mental Health",
+      "NIMH NIH HHS",
+      "European Research Council"
+    ],
+    "editors": [
+      {
+        "name": "Chris I Baker",
+        "orcid": null,
+        "role": "reviewing_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib[1]"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Deviation-score features outperform raw cortical-thickness features in the schizophrenia classification benchmark (AUC 0.87 versus 0.43)",
+      "location": "Table 2, classification, cortical thickness; Results, benchmarking task two",
+      "status": "explained",
+      "reason": "The printed difference 0.44 equals 0.87 minus 0.43 exactly. The permutation significance marker is not recomputable because no permutation statistic is printed."
+    },
+    {
+      "role": "abstract",
+      "claim": "Across all benchmarks the normative-modeling features show an advantage, with the strongest statistically significant results in group difference testing and classification",
+      "location": "Abstract",
+      "status": "explained",
+      "reason": "Qualitative claim. The abstract prints no numbers, and the significance statements rest on permutation tests whose p-values are not printed."
+    },
+    {
+      "role": "table",
+      "claim": "Female and male shares for the functional-network HCP sample, N 499 (54.3 and 45.6)",
+      "location": "Table 1, functional networks, HCP row",
+      "status": "discrepancy",
+      "check_id": "chk-grim-hcp-functional-male-share"
+    },
+    {
+      "role": "table",
+      "claim": "Female and male shares for the UMich cortical-thickness sample, N 89 (50.6 and 49.3)",
+      "location": "Table 1, cortical thickness, UMich row",
+      "status": "discrepancy",
+      "check_id": "chk-grim-umich-cortical-male-share"
+    },
+    {
+      "role": "table",
+      "claim": "Female and male shares for the UMich functional-network sample, N 87 (50.6 and 49.3)",
+      "location": "Table 1, functional networks, UMich row",
+      "status": "discrepancy",
+      "check_id": "chk-grim-umich-functional-male-share"
+    },
+    {
+      "role": "table",
+      "claim": "Female share for the HCP cortical-thickness sample, N 529 (53.4)",
+      "location": "Table 1, cortical thickness, HCP row",
+      "status": "discrepancy",
+      "check_id": "chk-grim-hcp-cortical-female-share"
+    },
+    {
+      "role": "table",
+      "claim": "Male share for the HCP cortical-thickness sample, N 529 (46.6)",
+      "location": "Table 1, cortical thickness, HCP row",
+      "status": "discrepancy",
+      "check_id": "chk-grim-hcp-cortical-male-share"
+    },
+    {
+      "role": "table",
+      "claim": "Female and male shares for the COBRE samples, N 124 and N 121",
+      "location": "Table 1, COBRE rows",
+      "status": "explained",
+      "reason": "Each printed share is reproduced by a whole-number count out of N (30 and 94 of 124; 28 and 93 of 121). Counts were checked by hand and not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Regression mean-squared-error difference of 0.008 favouring deviation scores (0.699 versus 0.708)",
+      "location": "Table 2, regression, cortical thickness; Results, benchmarking task three",
+      "status": "explained",
+      "reason": "The printed MSEs allow true differences from -0.0100 to -0.0080, and -0.008 is attainable (for example 0.6994 and 0.7077). The printed difference is inside the rounding tolerance."
+    },
+    {
+      "role": "table",
+      "claim": "Group-difference counts 117 of 187 regions and 50 of 136 network pairs",
+      "location": "Table 2, group difference rows; Figure 2 caption",
+      "status": "explained",
+      "reason": "136 equals the number of unique pairs of 17 networks (17 times 16 divided by 2), matching the Figure 2 caption. The 187-region denominator is not explained in the cached text."
+    },
+    {
+      "role": "supplement",
+      "claim": "Site-level sample size and sex distribution of the functional normative-model sample",
+      "location": "Supplementary file 1",
+      "status": "unavailable",
+      "reason": "Not retrieved. A site-level denominator could bear on the Table 1 discrepancies."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-grim-hcp-cortical-female-share",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc10036120",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='table1']",
+        "verbatim_quote": "M (% ) HCP Regression - predicting cognition 529 28.8, 3.6 53.4, 46.6 499 28.9, 3.6 54.3, 45.6 COBRE Classification & Group Difference 124 37.0, 12.7 24.2, 75.8 121 35.4, 12.4 23.1, 76.9",
+        "anchored_numbers": [
+          "529",
+          "53.4",
+          "46.6"
+        ]
+      },
+      "params": {
+        "n": 529,
+        "reported_mean": "0.534",
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Sex is a single categorical item per participant (female or male). Each participant contributes one 0/1 indicator, so items per score is 1 and the share is the mean of that indicator.",
+        "unweighted_sample_confirmed": "The table prints counts and shares of the analysed sample. No weighting is described in the cached full text. The site-level supplementary table (Supplementary file 1) was not retrieved.",
+        "items_quote": "Cortical-thickness block of Table 1, HCP row: N 529, F, M (%) 53.4, 46.6"
+      },
+      "counterfactual_summary": "The printed 53.4% female is entered as 0.534. No whole-number count over N = 529 prints as 53.4: 282 gives 53.31% (prints 53.3) and 283 gives 53.50% (prints 53.5; the unrounded value is 53.497%). A denominator of 528 reproduces both printed shares (282 and 246 of 528), as do some smaller denominators, so one participant without a recorded sex would explain the row. The table prints N = 529 and no note states a different denominator."
+    },
+    {
+      "id": "chk-grim-hcp-cortical-male-share",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc10036120",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='table1']",
+        "verbatim_quote": "M (% ) HCP Regression - predicting cognition 529 28.8, 3.6 53.4, 46.6 499 28.9, 3.6 54.3, 45.6 COBRE Classification & Group Difference 124 37.0, 12.7 24.2, 75.8 121 35.4, 12.4 23.1, 76.9",
+        "anchored_numbers": [
+          "529",
+          "53.4",
+          "46.6"
+        ]
+      },
+      "params": {
+        "n": 529,
+        "reported_mean": "0.466",
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Sex is a single categorical item per participant (female or male). Each participant contributes one 0/1 indicator, so items per score is 1 and the share is the mean of that indicator.",
+        "unweighted_sample_confirmed": "The table prints counts and shares of the analysed sample. No weighting is described in the cached full text. The site-level supplementary table (Supplementary file 1) was not retrieved.",
+        "items_quote": "Cortical-thickness block of Table 1, HCP row: N 529, F, M (%) 53.4, 46.6"
+      },
+      "counterfactual_summary": "The printed 46.6% male is entered as 0.466. No whole-number count over N = 529 prints as 46.6: 246 gives 46.50% (prints 46.5) and 247 gives 46.69% (prints 46.7). A denominator of 528 reproduces both printed shares (282 and 246 of 528), as do some smaller denominators, so one participant without a recorded sex would explain the row. The table prints N = 529 and no note states a different denominator."
+    },
+    {
+      "id": "chk-grim-hcp-functional-male-share",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc10036120",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='table1']",
+        "verbatim_quote": "M (% ) HCP Regression - predicting cognition 529 28.8, 3.6 53.4, 46.6 499 28.9, 3.6 54.3, 45.6 COBRE Classification & Group Difference 124 37.0, 12.7 24.2, 75.8 121 35.4, 12.4 23.1, 76.9",
+        "anchored_numbers": [
+          "499",
+          "54.3",
+          "45.6"
+        ]
+      },
+      "params": {
+        "n": 499,
+        "reported_mean": "0.456",
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Sex is a single categorical item per participant (female or male). Each participant contributes one 0/1 indicator, so items per score is 1 and the share is the mean of that indicator.",
+        "unweighted_sample_confirmed": "The table prints counts and shares of the analysed sample. No weighting is described in the cached full text. The site-level supplementary table (Supplementary file 1) was not retrieved.",
+        "items_quote": "Functional-network block of Table 1, HCP row: N 499, F, M (%) 54.3, 45.6"
+      },
+      "counterfactual_summary": "The printed 45.6% male is entered as 0.456. No whole-number count over N = 499 prints as 45.6: 227 gives 45.49% (prints 45.5) and 228 gives 45.69% (prints 45.7). The printed 54.3% female is 271 of 499 (54.31%), whose complement 228 prints as 45.7. Across every denominator from 249 to 499, no count pair reproduces both printed shares under half-up rounding. Truncation would reproduce both (271 gives 54.3; 228 gives 45.6), but truncation is not the rounding rule this check uses and the paper does not state a rounding rule. The printed shares sum to 99.9%."
+    },
+    {
+      "id": "chk-grim-umich-cortical-male-share",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc10036120",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='table1']",
+        "verbatim_quote": "75.8 121 35.4, 12.4 23.1, 76.9 UMich Classification & Group Difference 89 32.6, 9.6 50.6, 49.3 87 33.0, 10.1 50.6, 49.3",
+        "anchored_numbers": [
+          "89",
+          "50.6",
+          "49.3"
+        ]
+      },
+      "params": {
+        "n": 89,
+        "reported_mean": "0.493",
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Sex is a single categorical item per participant (female or male). Each participant contributes one 0/1 indicator, so items per score is 1 and the share is the mean of that indicator.",
+        "unweighted_sample_confirmed": "The table prints counts and shares of the analysed sample. No weighting is described in the cached full text. The site-level supplementary table (Supplementary file 1) was not retrieved.",
+        "items_quote": "Cortical-thickness block of Table 1, UMich row: N 89, F, M (%) 50.6, 49.3"
+      },
+      "counterfactual_summary": "The printed 49.3% male is entered as 0.493. Over N = 89 no whole-number count prints as 49.3: 43 gives 48.31% (prints 48.3) and 44 gives 49.44% (prints 49.4). The printed 50.6% female is 45 of 89 (50.56%), whose complement 44 prints as 49.4. The admissible band for 49.3 (49.25% to 49.35%) corresponds to 43.83 to 43.92 participants, which contains no integer. No denominator from 44 to 89 reproduces both printed shares under half-up rounding. Truncation does not reproduce either share (45 of 89 truncates to 50.5). The printed shares sum to 99.9%."
+    },
+    {
+      "id": "chk-grim-umich-functional-male-share",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc10036120",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='table1']",
+        "verbatim_quote": "75.8 121 35.4, 12.4 23.1, 76.9 UMich Classification & Group Difference 89 32.6, 9.6 50.6, 49.3 87 33.0, 10.1 50.6, 49.3",
+        "anchored_numbers": [
+          "87",
+          "50.6",
+          "49.3"
+        ]
+      },
+      "params": {
+        "n": 87,
+        "reported_mean": "0.493",
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Sex is a single categorical item per participant (female or male). Each participant contributes one 0/1 indicator, so items per score is 1 and the share is the mean of that indicator.",
+        "unweighted_sample_confirmed": "The table prints counts and shares of the analysed sample. No weighting is described in the cached full text. The site-level supplementary table (Supplementary file 1) was not retrieved.",
+        "items_quote": "Functional-network block of Table 1, UMich row: N 87, F, M (%) 50.6, 49.3"
+      },
+      "counterfactual_summary": "The printed 49.3% male is entered as 0.493. Over N = 87 no whole-number count prints as 49.3: 42 gives 48.28% (prints 48.3) and 43 gives 49.43% (prints 49.4). The printed 50.6% female is 44 of 87 (50.57%), whose complement 43 prints as 49.4. The admissible band for 49.3 (49.25% to 49.35%) corresponds to 42.85 to 42.94 participants, which contains no integer. No denominator from 44 to 87 reproduces both printed shares under half-up rounding. Truncation does not reproduce either share (44 of 87 truncates to 50.5). The printed shares sum to 99.9%."
+    }
+  ]
+}
