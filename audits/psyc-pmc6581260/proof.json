@@ -1,0 +1,523 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "psyc-pmc6581260",
+  "track": "psych-behavior",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This audit checked Piray et al. (2019, PLoS Computational Biology, PMC6581260) against its linked GitHub archive (payampiray/piray_etal_2019_ploscb, commit cb65338b). Although Figs 11 and 12 are described as 2,000 repeated simulations each, all four archived .mat summary files contain exact duplicate rows traced to rng('shuffle') calls in sim_sim_H.m (line 4) across 50-worker runs. For Fig 12B/D (N = 20 skewed), only 840 of 2,000 rows are unique (1,160 duplicates, 58.0%); deduplication shifts benchmark FPR from 0.0540 to 0.0643 and HBI FPR from 0.0790 to 0.0774, narrowing the gap from +0.0250 to +0.0131. Fig 12C/E (N = 50) has 1,360 unique rows, Fig 11A has 1,429, and Fig 11B has 1,440. Published raw Fig 12 FPRs, empirical p-values, and competing-interest disclosures reproduce cleanly.",
+  "work_meta": {
+    "title": "Hierarchical Bayesian inference for concurrent model fitting and comparison for group studies.",
+    "doi": "10.1371/journal.pcbi.1007043",
+    "pmcid": "PMC6581260",
+    "pmid": "31211783",
+    "openalex_id": "W2950181669",
+    "pub_year": 2019,
+    "journal_name": "PLoS computational biology",
+    "journal_issn": "1553-734X",
+    "subfield": "Psychology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Payam Piray",
+        "orcid": "0000-0002-8100-6628",
+        "position": "first",
+        "is_corresponding": true
+      },
+      {
+        "name": "Amir Dezfouli",
+        "orcid": "0000-0002-7633-9225",
+        "position": "middle",
+        "is_corresponding": false
+      },
+      {
+        "name": "Tom Heskes",
+        "orcid": "0000-0002-3398-5235",
+        "position": "middle",
+        "is_corresponding": false
+      },
+      {
+        "name": "Michael J. Frank",
+        "orcid": "0000-0001-8451-0523",
+        "position": "middle",
+        "is_corresponding": false
+      },
+      {
+        "name": "Nathaniel D. Daw",
+        "orcid": "0000-0001-5029-1430",
+        "position": "last",
+        "is_corresponding": false
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Princeton Neuroscience Institute, Princeton University",
+        "ror": null
+      },
+      {
+        "name": "Data61, CSIRO",
+        "ror": null
+      },
+      {
+        "name": "Institute for Computing and Information Sciences, Radboud University",
+        "ror": null
+      },
+      {
+        "name": "Department of Cognitive, Linguistics, and Psychological Sciences, Brown University",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Institute on Drug Abuse",
+      "NIDA NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Hugues Berry",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": "2018-10-16",
+      "accepted_date": "2019-04-24",
+      "published_date": "2019-06-18",
+      "turnaround_days": 190
+    }
+  },
+  "examination_inventory": [
+    {
+      "claim": "Fig 12B/D skewed-null simulation repeated 2,000 times (N = 20)",
+      "location": "Results (HBI t-test for skewed samples, Fig 12B,D)",
+      "role": "primary",
+      "status": "discrepancy",
+      "check_id": "chk_fig12_n20_unique_sims"
+    },
+    {
+      "claim": "Fig 12C/E skewed-null simulation repeated 2,000 times (N = 50)",
+      "location": "Results (HBI t-test for skewed samples, Fig 12C,E)",
+      "role": "primary",
+      "status": "discrepancy",
+      "check_id": "chk_fig12_n50_unique_sims"
+    },
+    {
+      "claim": "Fig 11B two-model null simulation repeated 2,000 times",
+      "location": "Results (HBI t-test under the null, Fig 11B)",
+      "role": "primary",
+      "status": "discrepancy",
+      "check_id": "chk_fig11_s2_unique_sims"
+    },
+    {
+      "claim": "Fig 12B benchmark false-positive rate (0.054) on archived 2,000 rows",
+      "location": "Results (HBI t-test for skewed samples, Fig 12B)",
+      "role": "secondary",
+      "status": "pass",
+      "check_id": "chk_fig12_n20_benchmark_fpr_repro"
+    },
+    {
+      "claim": "Fig 12B HBI t-test false-positive rate (0.079) on archived 2,000 rows",
+      "location": "Results (HBI t-test for skewed samples, Fig 12B)",
+      "role": "secondary",
+      "status": "pass",
+      "check_id": "chk_fig12_n20_hbi_fpr_repro"
+    },
+    {
+      "claim": "Empirical two-step task Wilcoxon response-time test (P = 0.03)",
+      "location": "Results (Applying HBI to empirical data, Fig 13)",
+      "role": "secondary",
+      "status": "pass",
+      "check_id": "chk_emp1_wilcoxon_repro"
+    },
+    {
+      "claim": "Author competing-interest declaration vs. JATS funding-group metadata",
+      "location": "Front matter (fn[@id='coi001'] and funding-group)",
+      "role": "secondary",
+      "status": "pass",
+      "check_id": "chk_funding_coi_clean"
+    },
+    {
+      "claim": "Raw individual-subject behavioral datasets for Figs 13 and 14",
+      "location": "Prior publications [15, 28]",
+      "role": "supplement",
+      "status": "untested",
+      "reason": "External prior-study subject-level data files are not included in the GitHub sum/ archive."
+    },
+    {
+      "claim": "Simulation archives for Figs 1-9 under pipe/ and supplementary PDFs (S1 Text, S1 Appendix)",
+      "location": "GitHub pipe/ directory and PMC supplements",
+      "role": "figure",
+      "status": "untested",
+      "reason": "Outside the sum/sim_H1-H3 and sum/emp_1-2 verification scope of this audit."
+    },
+    {
+      "claim": "Abstract summary claims (no quantitative statistics reported)",
+      "location": "Front matter abstract and author summary",
+      "role": "abstract",
+      "status": "untested",
+      "reason": "The abstract and author summary describe the HBI framework qualitatively and contain no numeric test statistics or sample counts to verify independently."
+    },
+    {
+      "claim": "Structured XML tables (table-wrap elements)",
+      "location": "Body (0 tables present in PMC6581260 JATS XML)",
+      "role": "table",
+      "status": "untested",
+      "reason": "No JATS table-wrap elements exist in PMC6581260; all empirical and simulation outputs are presented in 14 figures and archived .mat files."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk_fig12_n20_unique_sims",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "UNDECLARED_SUBSET_DEPENDENCE",
+      "affected_elements": [
+        "Fig 12B/D archived output sum/sim_H3/ttest_fit_brl20[-0.50].mat (840 unique of 2,000 rows)",
+        "sim_sim_H.m line 4 rng('shuffle') seeding across 50-worker parallel cluster waves"
+      ],
+      "claim_summary": "The Results section reports that the N = 20 skewed-distribution null simulation (Fig 12B,D) was repeated 2,000 times. Inspecting the archived summary file sum/sim_H3/ttest_fit_brl20[-0.50].mat shows only 840 unique (xmsim, sesim) simulation draws across 2,000 rows (1,160 exact duplicate rows, 58.0%, max multiplicity 11).",
+      "counterfactual_summary": "Retaining the exact duplicate rows generated when parallel cluster jobs call rng('shuffle') within the same wall-clock second yields 2,000 total rows matching the stated count, reproduces published benchmark FPR = 0.0540 (108/2000) and HBI FPR = 0.0790 (158/2000), and shrinks nominal 95% binomial CI width by sqrt(2000/840) = 1.543x. Deduplicating to 840 unique rows shifts benchmark FPR to 0.0643 (54/840) and HBI FPR to 0.0774 (65/840), narrowing the HBI-minus-benchmark excess from +0.0250 to +0.0131.",
+      "source_locator": {
+        "source_id": "pmc_pmc6581260",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[3]/sec[3]/p[2]",
+        "verbatim_quote": "This simulation was repeated 2000 times.",
+        "anchored_numbers": [
+          "2000"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "data/sim_H3_brl20_skew_neg050.mat",
+            "sha256": "0624da9604e57bb661f4831cb5f88e6f8253f6805398e64c11647cf3b0fb09ea"
+          },
+          {
+            "filename": "data/sim_H3_brl50_skew_neg050.mat",
+            "sha256": "9efda8677a55c2cec3dd39f27eabcf381436b1e93f92b8ddbbbd517917a9612b"
+          },
+          {
+            "filename": "data/sim_H2_brl_null.mat",
+            "sha256": "404d74bbd54e4b38817ce034825430f69131e4255cfe6a06eabf4bac6dcd86d8"
+          },
+          {
+            "filename": "data/sim_H2_brl2_null.mat",
+            "sha256": "509c99352d59fa5be1606346241bf6edfc556465add18793b0eefae8bfd3ed9c"
+          },
+          {
+            "filename": "data/emp_1_sum.mat",
+            "sha256": "7bf2a7e98af1c7db0c6ab35984d7900dd98359125e1ed30676ccf22234813710"
+          },
+          {
+            "filename": "data/emp_2_sum.mat",
+            "sha256": "a96c89be1774300944cbcccc125b64c46bd1d2aae6d25ccbbe8c78c83cb17ef7"
+          }
+        ],
+        "target_metric_key": "fig12_n20_unique_sim_count",
+        "published_target": 2000.0,
+        "tolerance": 0.0,
+        "divergence_threshold": 100.0,
+        "expected_mode": "mechanism_finding",
+        "mechanism_type": "undeclared_subset"
+      },
+      "falsification_checks": {
+        "dataset_sha256_verified": true,
+        "exclusions_searched": "Checked all 11 numeric columns (xmsim, sesim, xmlap, selap, xmhier, sehier, Fhier, ahbi, sehbi, Nbar, bor) for exact IEEE 754 equality across all 2,000 rows; unique count matches (xmsim, sesim) exactly (840/2000). Verified no deduplication step exists in sim_stat_H3.m or sim_sim_H.m. Confirmed 50-worker stride wave signature (15/50 and 27/50 unique 20-iter streams across halves).",
+        "methods_quote": "In our analyses, we also set 50 as the maximum number of iterations, although almost always the algorithm stopped before hitting this number."
+      }
+    },
+    {
+      "id": "chk_fig12_n50_unique_sims",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "UNDECLARED_SUBSET_DEPENDENCE",
+      "affected_elements": [
+        "Fig 12C/E archived output sum/sim_H3/ttest_fit_brl50[-0.50].mat (1,360 unique of 2,000 rows)",
+        "sim_sim_H.m line 4 rng('shuffle') seeding across 50-worker parallel cluster waves"
+      ],
+      "claim_summary": "The Results section repeats the skewed-null simulation with N = 50 subjects per dataset (Fig 12C,E), corresponding to 2,000 archived rows in sum/sim_H3/ttest_fit_brl50[-0.50].mat. Only 1,360 of 2,000 rows are unique (640 exact duplicate rows, 32.0%, max multiplicity 8).",
+      "counterfactual_summary": "Retaining duplicate rows from colliding 50-worker streams yields 2,000 total rows matching the stated simulation count. Deduplicating to 1,360 unique rows shifts benchmark FPR from 0.0530 (106/2000) to 0.0515 (70/1360) and HBI FPR from 0.0550 (110/2000) to 0.0507 (69/1360), changing the HBI-minus-benchmark difference from +0.0020 to -0.0007.",
+      "source_locator": {
+        "source_id": "pmc_pmc6581260",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[3]/sec[3]/p[2]",
+        "verbatim_quote": "This simulation was repeated 2000 times.",
+        "anchored_numbers": [
+          "2000"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "data/sim_H3_brl20_skew_neg050.mat",
+            "sha256": "0624da9604e57bb661f4831cb5f88e6f8253f6805398e64c11647cf3b0fb09ea"
+          },
+          {
+            "filename": "data/sim_H3_brl50_skew_neg050.mat",
+            "sha256": "9efda8677a55c2cec3dd39f27eabcf381436b1e93f92b8ddbbbd517917a9612b"
+          },
+          {
+            "filename": "data/sim_H2_brl_null.mat",
+            "sha256": "404d74bbd54e4b38817ce034825430f69131e4255cfe6a06eabf4bac6dcd86d8"
+          },
+          {
+            "filename": "data/sim_H2_brl2_null.mat",
+            "sha256": "509c99352d59fa5be1606346241bf6edfc556465add18793b0eefae8bfd3ed9c"
+          },
+          {
+            "filename": "data/emp_1_sum.mat",
+            "sha256": "7bf2a7e98af1c7db0c6ab35984d7900dd98359125e1ed30676ccf22234813710"
+          },
+          {
+            "filename": "data/emp_2_sum.mat",
+            "sha256": "a96c89be1774300944cbcccc125b64c46bd1d2aae6d25ccbbe8c78c83cb17ef7"
+          }
+        ],
+        "target_metric_key": "fig12_n50_unique_sim_count",
+        "published_target": 2000.0,
+        "tolerance": 0.0,
+        "divergence_threshold": 100.0,
+        "expected_mode": "mechanism_finding",
+        "mechanism_type": "undeclared_subset"
+      },
+      "falsification_checks": {
+        "dataset_sha256_verified": true,
+        "exclusions_searched": "Verified full 11-column exact equality matches (xmsim, sesim) uniqueness (1,360/2000). Confirmed 33/50 and 35/50 unique 20-iter job streams across the two 1,000-row halves (68 * 20 = 1,360).",
+        "methods_quote": "In our analyses, we also set 50 as the maximum number of iterations, although almost always the algorithm stopped before hitting this number."
+      }
+    },
+    {
+      "id": "chk_fig11_s2_unique_sims",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "UNDECLARED_SUBSET_DEPENDENCE",
+      "affected_elements": [
+        "Fig 11B archived output sum/sim_H2/ttest_fit_brl2[null].mat (1,440 unique of 2,000 rows)",
+        "sim_sim_H.m line 4 rng('shuffle') seeding across 50-worker parallel cluster waves"
+      ],
+      "claim_summary": "The Results section reports 2,000 simulations to estimate the null p-value distribution of the HBI t-test in a two-model space (Fig 11B). Only 1,440 of 2,000 rows in sum/sim_H2/ttest_fit_brl2[null].mat are unique (560 exact duplicate rows, 28.0%, max multiplicity 4).",
+      "counterfactual_summary": "Retaining duplicate rows from colliding 50-worker streams yields 2,000 total rows. On the 1,440 unique rows, the one-sided KS test against Uniform(0,1) still rejects uniformity (D = 0.0510, p = 0.00109 vs. raw D = 0.0541, p = 1.57e-5), with p <= 0.05 at 0.0667 (96/1440).",
+      "source_locator": {
+        "source_id": "pmc_pmc6581260",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[3]/sec[2]/p[2]",
+        "verbatim_quote": "We performed 2000 simulations, which allows us to estimate the distribution of p-values generated by the HBI t-test.",
+        "anchored_numbers": [
+          "2000"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "data/sim_H3_brl20_skew_neg050.mat",
+            "sha256": "0624da9604e57bb661f4831cb5f88e6f8253f6805398e64c11647cf3b0fb09ea"
+          },
+          {
+            "filename": "data/sim_H3_brl50_skew_neg050.mat",
+            "sha256": "9efda8677a55c2cec3dd39f27eabcf381436b1e93f92b8ddbbbd517917a9612b"
+          },
+          {
+            "filename": "data/sim_H2_brl_null.mat",
+            "sha256": "404d74bbd54e4b38817ce034825430f69131e4255cfe6a06eabf4bac6dcd86d8"
+          },
+          {
+            "filename": "data/sim_H2_brl2_null.mat",
+            "sha256": "509c99352d59fa5be1606346241bf6edfc556465add18793b0eefae8bfd3ed9c"
+          },
+          {
+            "filename": "data/emp_1_sum.mat",
+            "sha256": "7bf2a7e98af1c7db0c6ab35984d7900dd98359125e1ed30676ccf22234813710"
+          },
+          {
+            "filename": "data/emp_2_sum.mat",
+            "sha256": "a96c89be1774300944cbcccc125b64c46bd1d2aae6d25ccbbe8c78c83cb17ef7"
+          }
+        ],
+        "target_metric_key": "fig11_s2_unique_sim_count",
+        "published_target": 2000.0,
+        "tolerance": 0.0,
+        "divergence_threshold": 100.0,
+        "expected_mode": "mechanism_finding",
+        "mechanism_type": "undeclared_subset"
+      },
+      "falsification_checks": {
+        "dataset_sha256_verified": true,
+        "exclusions_searched": "Verified full 11-column exact equality matches (xmsim, sesim) uniqueness (1,440/2000). Confirmed 35/50 and 37/50 unique 20-iter job streams across halves (72 * 20 = 1,440). Also noted Fig 11A (sum/sim_H2/ttest_fit_brl[null].mat) has 1,429 unique rows of 2,000.",
+        "methods_quote": "In our analyses, we also set 50 as the maximum number of iterations, although almost always the algorithm stopped before hitting this number."
+      }
+    },
+    {
+      "id": "chk_fig12_n20_benchmark_fpr_repro",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "claim_summary": "Reproduces the published Fig 12B benchmark false-positive rate (0.054) from the archived 2,000 raw rows (108/2000 = 0.0540).",
+      "source_locator": {
+        "source_id": "pmc_pmc6581260",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[3]/sec[3]/p[2]",
+        "verbatim_quote": "false positives occurred for the benchmark test on true parameters was 0.054 and for the HBI t-test on estimated parameters was 0.079.",
+        "anchored_numbers": [
+          "0.054"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "data/sim_H3_brl20_skew_neg050.mat",
+            "sha256": "0624da9604e57bb661f4831cb5f88e6f8253f6805398e64c11647cf3b0fb09ea"
+          },
+          {
+            "filename": "data/sim_H3_brl50_skew_neg050.mat",
+            "sha256": "9efda8677a55c2cec3dd39f27eabcf381436b1e93f92b8ddbbbd517917a9612b"
+          },
+          {
+            "filename": "data/sim_H2_brl_null.mat",
+            "sha256": "404d74bbd54e4b38817ce034825430f69131e4255cfe6a06eabf4bac6dcd86d8"
+          },
+          {
+            "filename": "data/sim_H2_brl2_null.mat",
+            "sha256": "509c99352d59fa5be1606346241bf6edfc556465add18793b0eefae8bfd3ed9c"
+          },
+          {
+            "filename": "data/emp_1_sum.mat",
+            "sha256": "7bf2a7e98af1c7db0c6ab35984d7900dd98359125e1ed30676ccf22234813710"
+          },
+          {
+            "filename": "data/emp_2_sum.mat",
+            "sha256": "a96c89be1774300944cbcccc125b64c46bd1d2aae6d25ccbbe8c78c83cb17ef7"
+          }
+        ],
+        "target_metric_key": "fig12_n20_raw_benchmark_fpr",
+        "published_target": 0.054,
+        "tolerance": 0.001,
+        "expected_mode": "clean_reproduction"
+      },
+      "falsification_checks": {
+        "methods_quote": "In our analyses, we also set 50 as the maximum number of iterations, although almost always the algorithm stopped before hitting this number."
+      }
+    },
+    {
+      "id": "chk_fig12_n20_hbi_fpr_repro",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "claim_summary": "Reproduces the published Fig 12B HBI t-test false-positive rate (0.079) from the archived 2,000 raw rows (158/2000 = 0.0790).",
+      "source_locator": {
+        "source_id": "pmc_pmc6581260",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[3]/sec[3]/p[2]",
+        "verbatim_quote": "false positives occurred for the benchmark test on true parameters was 0.054 and for the HBI t-test on estimated parameters was 0.079.",
+        "anchored_numbers": [
+          "0.079"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "data/sim_H3_brl20_skew_neg050.mat",
+            "sha256": "0624da9604e57bb661f4831cb5f88e6f8253f6805398e64c11647cf3b0fb09ea"
+          },
+          {
+            "filename": "data/sim_H3_brl50_skew_neg050.mat",
+            "sha256": "9efda8677a55c2cec3dd39f27eabcf381436b1e93f92b8ddbbbd517917a9612b"
+          },
+          {
+            "filename": "data/sim_H2_brl_null.mat",
+            "sha256": "404d74bbd54e4b38817ce034825430f69131e4255cfe6a06eabf4bac6dcd86d8"
+          },
+          {
+            "filename": "data/sim_H2_brl2_null.mat",
+            "sha256": "509c99352d59fa5be1606346241bf6edfc556465add18793b0eefae8bfd3ed9c"
+          },
+          {
+            "filename": "data/emp_1_sum.mat",
+            "sha256": "7bf2a7e98af1c7db0c6ab35984d7900dd98359125e1ed30676ccf22234813710"
+          },
+          {
+            "filename": "data/emp_2_sum.mat",
+            "sha256": "a96c89be1774300944cbcccc125b64c46bd1d2aae6d25ccbbe8c78c83cb17ef7"
+          }
+        ],
+        "target_metric_key": "fig12_n20_raw_hbi_fpr",
+        "published_target": 0.079,
+        "tolerance": 0.001,
+        "expected_mode": "clean_reproduction"
+      },
+      "falsification_checks": {
+        "methods_quote": "In our analyses, we also set 50 as the maximum number of iterations, although almost always the algorithm stopped before hitting this number."
+      }
+    },
+    {
+      "id": "chk_emp1_wilcoxon_repro",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "claim_summary": "Reproduces the empirical two-step task Wilcoxon p-value reported as P = 0.03 from data/emp_1_sum.mat (p = 0.033587).",
+      "source_locator": {
+        "source_id": "pmc_pmc6581260",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[4]/p[2]",
+        "verbatim_quote": "The subgroup attributed to the hybrid model by the HBI showed slower response time compared to those subjects attributed to the model-based account (P = 0.03, Wilcoxon test).",
+        "anchored_numbers": [
+          "0.03"
+        ]
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "data/sim_H3_brl20_skew_neg050.mat",
+            "sha256": "0624da9604e57bb661f4831cb5f88e6f8253f6805398e64c11647cf3b0fb09ea"
+          },
+          {
+            "filename": "data/sim_H3_brl50_skew_neg050.mat",
+            "sha256": "9efda8677a55c2cec3dd39f27eabcf381436b1e93f92b8ddbbbd517917a9612b"
+          },
+          {
+            "filename": "data/sim_H2_brl_null.mat",
+            "sha256": "404d74bbd54e4b38817ce034825430f69131e4255cfe6a06eabf4bac6dcd86d8"
+          },
+          {
+            "filename": "data/sim_H2_brl2_null.mat",
+            "sha256": "509c99352d59fa5be1606346241bf6edfc556465add18793b0eefae8bfd3ed9c"
+          },
+          {
+            "filename": "data/emp_1_sum.mat",
+            "sha256": "7bf2a7e98af1c7db0c6ab35984d7900dd98359125e1ed30676ccf22234813710"
+          },
+          {
+            "filename": "data/emp_2_sum.mat",
+            "sha256": "a96c89be1774300944cbcccc125b64c46bd1d2aae6d25ccbbe8c78c83cb17ef7"
+          }
+        ],
+        "target_metric_key": "emp1_wilcoxon_p",
+        "published_target": 0.03,
+        "tolerance": 0.005,
+        "expected_mode": "clean_reproduction"
+      },
+      "falsification_checks": {
+        "methods_quote": "In our analyses, we also set 50 as the maximum number of iterations, although almost always the algorithm stopped before hitting this number."
+      }
+    },
+    {
+      "id": "chk_funding_coi_clean",
+      "check_type": "funding_coi",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "claim_summary": "Checks the JATS competing-interests statement against canonical JATS funding-group metadata; only federal NIH/NIDA grant R01DA038891 is listed with no industry FundRef parent.",
+      "source_locator": {
+        "source_id": "pmc_pmc6581260",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/front/article-meta/author-notes/fn",
+        "verbatim_quote": "NO authors have competing interests.",
+        "anchored_numbers": []
+      },
+      "params": {
+        "check_mode": "intra_xml_industry_funder_omission",
+        "claimed_no_coi_quote": "NO authors have competing interests."
+      },
+      "falsification_checks": {
+        "methods_quote": "We acknowledge support from NIDA through grant R01DA038891, part of the CRCNS program (N.D.D)."
+      }
+    }
+  ]
+}
