@@ -1,0 +1,199 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc10159207",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This paper compares machine learning models on three published metabolomics datasets and explains one model with SHAP values. Table 1 prints 184, 97 and 80 samples and 184, 42 and 69 features, so the sample-size range in the text (80 to 184) reproduces. The text says the feature counts range from 69 to 184, but Table 1 prints 42 features for the MTBLS547 dataset, below that stated minimum. The area-under-curve scores in Table 2 depend on cross-validation runs on the raw data, which were not retrieved, so they were not recomputed.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The mismatch is in a one-line dataset description. The model scores and the SHAP explanation do not use the stated range.",
+  "severity_tier": "tier3_minor_rounding",
+  "work_meta": {
+    "title": "Interpretable machine learning with tree-based shapley additive explanations: Application to metabolomics datasets for binary classification.",
+    "doi": "10.1371/journal.pone.0284315",
+    "pmcid": "PMC10159207",
+    "openalex_id": "",
+    "pub_year": 2023,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Olatomiwa O Bifarin",
+        "orcid": "0000-0002-5379-0881",
+        "position": "first"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Georgia",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [
+      {
+        "name": "Imran Ashraf",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "One of the best-performing models is a random forest, which is then explained with Tree SHAP",
+      "location": "Abstract; Results",
+      "status": "untested",
+      "reason": "Test and cross-validation AUC values depend on the raw metabolomics data and the fold assignments, which were not retrieved. Nothing printed in the paper allows a deterministic recomputation."
+    },
+    {
+      "role": "abstract",
+      "claim": "Three datasets, four algorithms and one SHAP explanation of a random forest model",
+      "location": "Abstract",
+      "status": "explained",
+      "reason": "Counts of datasets and algorithms match the Methods and Table 2. The explanation workflow is not a printed number and was not tested."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 sample sizes: 184, 97 and 80; class sizes 101 + 83, 46 + 51 and 49 + 31",
+      "location": "Table 1",
+      "status": "explained",
+      "reason": "Each class pair sums to the printed sample size. These are count-only sums with no percentages, so they were not counted as substantive checks."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 metabolomic feature numbers 184, 42 and 69",
+      "location": "Table 1; Materials and methods",
+      "check_id": "chk-cc-feature-range-minimum",
+      "status": "discrepancy"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 ROC AUC values, baseline and tuned, with training mean and standard deviation and test values in brackets",
+      "location": "Table 2",
+      "status": "untested",
+      "reason": "No counts or percentages are printed, and the AUC values cannot be rebuilt from the printed content. The underlying datasets were not downloaded."
+    },
+    {
+      "role": "text",
+      "claim": "Sample size ranges from 80 to 184 across the datasets",
+      "location": "Materials and methods, Datasets paragraph; Table 1",
+      "status": "explained",
+      "reason": "Matches the printed sample sizes 80 and 184 in Table 1."
+    },
+    {
+      "role": "supplement",
+      "claim": "Hyperparameter search tables S1 to S3 and other supplementary material",
+      "location": "Supporting information",
+      "status": "unavailable",
+      "reason": "Supplementary files were not retrieved. Hyperparameter values were not tested."
+    },
+    {
+      "role": "registry_history",
+      "claim": "Trial or study registration history",
+      "location": "Registry",
+      "status": "unavailable",
+      "reason": "The paper analyses published datasets and reports no registration; no registry comparison applies."
+    },
+    {
+      "role": "text",
+      "claim": "Confusion matrix of the test set: 35.48, 9.68, 6.45 and 48.39 percent",
+      "location": "Results, local explanations; Figure 7A",
+      "status": "explained",
+      "reason": "All four percentages reproduce as 11, 3, 2 and 15 of 31 samples, and 31 matches one sixth of 184. The counts are derived, not printed, so no check was sealed."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-cc-feature-range-minimum",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "The Materials and methods state that metabolic feature counts range from 69 to 184, but Table 1 prints 42 features for the MTBLS547 dataset, below the stated minimum.",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Materials and methods, Datasets paragraph",
+            "endpoint": "minimum metabolomic feature count across the three datasets",
+            "time": "not applicable (dataset description)",
+            "arm": "all three datasets",
+            "population": "three published metabolomics datasets",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "features",
+            "value": 69,
+            "decimals": 0
+          },
+          "right": {
+            "location": "Table 1, metabolomic feature number row",
+            "endpoint": "minimum metabolomic feature count across the three datasets",
+            "time": "not applicable (dataset description)",
+            "arm": "all three datasets",
+            "population": "three published metabolomics datasets",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "features",
+            "value": 42,
+            "decimals": 0
+          }
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc10159207",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "the study selected include urine, caecal, and serum. The sample size ranges from 80 to 184, and the metabolic features range from 69 to 184. All machine learning problems are binary classification, and the subject of classification",
+        "xpath": ".//sec[@id='sec002']",
+        "anchored_numbers": [
+          "80",
+          "184",
+          "69"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10159207",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Adenocarcinoma Classes Male/Female Case/Control Case/Control (Size) (101/83) (46/51) (49/31) Metabolomic feature number 184 42 69 Study Thevenot et al. 2015 [ 35 ] Zheng et al. 2017 [ 36 ] Fahrmann et al. 2015 [ 37 ]",
+          "xpath": ".//table-wrap[@id='pone.0284315.t001']",
+          "anchored_numbers": [
+            "101",
+            "83",
+            "46",
+            "51",
+            "49",
+            "31"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Text stated feature range lower bound",
+          "literal": "69"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 1 MTBLS547 feature number",
+          "literal": "42"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both the text and Table 1 describe the feature counts of the same three datasets used in the study; the text range is stated as the range of the metabolic features across those datasets.",
+        "alternative_explanation_checked": "Feature selection was tested. The Results select 32, 17 and 10 features for MTBLS404, MTBLS547 and ST000369, and none of these is 42, so the Table 1 count is not the selected set. No other filtering step is described. The stated 69 equals the ST000369 count, so the text range omits the 42 printed for MTBLS547."
+      },
+      "counterfactual_summary": "If the text range were correct, the MTBLS547 row would print at least 69 features; the printed value is 42, a gap of 27 features. The printed 69 is the value of the ST000369 column, so the text may have taken the lower bound from the wrong column.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier3_minor_rounding"
+    }
+  ]
+}
