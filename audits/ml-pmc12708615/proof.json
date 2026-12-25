@@ -1,0 +1,3836 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc12708615",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This study combines a gene marker measured in lung samples with an AI reading of hospital notes to separate lung infections from other causes of respiratory failure in critically ill adults. Most counts and percentages in its baseline table reproduce exactly from the printed group sizes. Two percentages do not: 10 of 22 patients is 45.5 percent but the table prints 46, and 12 of 49 patients is 24.5 percent (24.49) but the table prints 25. The classifier AUC and accuracy figures are only partly recomputable, because fold-level data are not printed.",
+  "work_meta": {
+    "title": "Integrating a host biomarker with a large language model for diagnosis of lower respiratory tract infection.",
+    "doi": "10.1038/s41467-025-66218-5",
+    "pmcid": "PMC12708615",
+    "openalex_id": "",
+    "pub_year": 2025,
+    "journal_name": "Nature communications",
+    "journal_issn": "2041-1723",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Hoang Van Phan",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Natasha Spottiswoode",
+        "orcid": "0000-0001-6157-3716",
+        "position": "middle"
+      },
+      {
+        "name": "Emily C Lydon",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Victoria T Chu",
+        "orcid": "0000-0002-7480-965X",
+        "position": "middle"
+      },
+      {
+        "name": "Charles R Langelier",
+        "orcid": "0000-0002-6708-4646",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of California San Francisco",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIAID NIH HHS",
+      "Division of Intramural Research, National Institute of Allergy and Infectious Diseases",
+      "NHLBI NIH HHS",
+      "Chan Zuckerberg Biohub",
+      "U.S. Department of Health & Human Services | NIH | National Heart, Lung, and Blood Institute (NHLBI)",
+      "U.S. Department of Health & Human Services | NIH | National Heart, Lung, and Blood Institute"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Integrated FABP4/GPT-4 classifier AUC 0.93 ± 0.08 (derivation) and 0.98 ± 0.04 (validation)",
+      "location": "Abstract; Results paragraphs on Fig. 2B and 2D",
+      "status": "inconclusive",
+      "reason": "Per-fold AUC values and the paired t statistics are not printed, so the AUC means and SDs cannot be recomputed"
+    },
+    {
+      "role": "primary",
+      "claim": "Integrated classifier accuracy 84 % (derivation) and 96 % (validation)",
+      "location": "Abstract; Results",
+      "status": "inconclusive",
+      "reason": "Confusion-matrix counts appear only in Fig. 2A and 2C; the printed percentages are consistent with the derived counts 29/37, 43/49, 24/25 and 21/22 but no kernel check binds them"
+    },
+    {
+      "role": "primary",
+      "claim": "One-sided paired t-test P values for the integrated classifier against FABP4 (0.002) and GPT-4 (0.008), and two-sided values (0.004, 0.016)",
+      "location": "Results",
+      "status": "inconclusive",
+      "reason": "The t statistics and per-fold AUCs are not printed; the two-sided values are exactly twice the one-sided values, which is consistent with a one-sided test but cannot be recomputed"
+    },
+    {
+      "role": "abstract",
+      "claim": "Medical team admission diagnosis accuracy 72 %",
+      "location": "Abstract; Results",
+      "status": "explained",
+      "reason": "Recomputed as (37 + 25) / 86 = 72.1 % from the printed ICU admission counts in Table 1"
+    },
+    {
+      "role": "secondary",
+      "claim": "Medical team accuracy 85 % (validation)",
+      "location": "Results",
+      "status": "explained",
+      "reason": "Recomputed as (25 + 15) / 47 = 85.1 % from the printed ICU admission counts in Table 1"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 female sex, race (non-White rows), Hispanic ethnicity, comorbidities, immunosuppression",
+      "location": "Table 1",
+      "status": "pass",
+      "check_id": "chk-1"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 race rows Black/African American, Asian, Native Hawaiian/Pacific Islander, Other/Unknown",
+      "location": "Table 1",
+      "status": "pass",
+      "check_id": "chk-2"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 White race row, validation No LRTI cell printed as 10 (46)",
+      "location": "Table 1",
+      "status": "discrepancy",
+      "check_id": "chk-3"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Hispanic ethnicity, comorbidities, immunosuppression rows",
+      "location": "Table 1",
+      "status": "pass",
+      "check_id": "chk-4"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 ICU admission diagnosis rows",
+      "location": "Table 1",
+      "status": "pass",
+      "check_id": "chk-5"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 clinical team writing note rows",
+      "location": "Table 1",
+      "status": "pass",
+      "check_id": "chk-6"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 time from note to enrollment rows",
+      "location": "Table 1",
+      "status": "pass",
+      "check_id": "chk-7"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 time from chest X-ray to enrollment rows",
+      "location": "Table 1",
+      "status": "pass",
+      "check_id": "chk-8"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 microbiologic diagnosis rows (LRTI columns)",
+      "location": "Table 1",
+      "status": "pass",
+      "check_id": "chk-9"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 cause of respiratory failure, Neurologic row, derivation No LRTI cell printed as 12 (25)",
+      "location": "Table 1",
+      "status": "discrepancy",
+      "check_id": "chk-10",
+      "reason": "12/49 = 24.49 %, which rounds to 24, not 25"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 cause of respiratory failure rows Surgery, Cardiovascular, Non-LRTI infection and Other (No LRTI columns)",
+      "location": "Table 1",
+      "status": "pass",
+      "check_id": "chk-11"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 p values (chi-squared and Wilcoxon)",
+      "location": "Table 1",
+      "status": "inconclusive",
+      "reason": "Test statistics are not printed. The female-sex p values (0.0074 and 0.61) reproduce only with a Yates continuity correction, which the paper does not state; the 2-by-2 male counts are not printed"
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Table 1 (antimicrobial therapy), Appendices 1 to 4 (prompts, example responses, CXR reports)",
+      "location": "Supplement",
+      "status": "unavailable",
+      "reason": "Supplement files are not in the cached full text; not retrieved"
+    },
+    {
+      "role": "secondary",
+      "claim": "Cohort flow: derivation 42 LRTI and 56 No LRTI; validation 33 LRTI and 26 No LRTI",
+      "location": "Results paragraph 1; Fig. 1",
+      "status": "explained",
+      "reason": "The printed totals minus the analysed counts in Table 1 remove 12 patients per cohort (derivation 5 + 7 and validation 8 + 4 by group), matching the stated exclusions; the group split of the 5 prompt-engineering patients is not stated"
+    },
+    {
+      "role": "secondary",
+      "claim": "Median times from intubation to sampling and to microbiologic diagnosis",
+      "location": "Results; Table 1",
+      "status": "untested",
+      "reason": "Medians and interquartile ranges have no kernel mode in this pass"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12708615",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Female Sex (No., %) 11 (30) 30 (61) 0.0074 12 (48) 8 (36)",
+        "anchored_numbers": [
+          "11",
+          "30",
+          "30",
+          "61",
+          "12",
+          "48",
+          "8",
+          "36"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "N 37 49 25 22 Age, years (Median, Q1-Q3)",
+          "anchored_numbers": [
+            "37",
+            "49",
+            "25",
+            "22"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            11,
+            30,
+            12,
+            8
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 11,
+            "denominator": 37,
+            "reported_pct": 30,
+            "decimals": 0
+          },
+          {
+            "count": 30,
+            "denominator": 49,
+            "reported_pct": 61,
+            "decimals": 0
+          },
+          {
+            "count": 12,
+            "denominator": 25,
+            "reported_pct": 48,
+            "decimals": 0
+          },
+          {
+            "count": 8,
+            "denominator": 22,
+            "reported_pct": 36,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "row 0 col 0 count",
+          "literal": "11"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "row 0 col 0 count",
+          "literal": "11"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 0 percent",
+          "literal": "30"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "row 0 col 1 count",
+          "literal": "30"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "row 0 col 1 count",
+          "literal": "30"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "N row col 1",
+          "literal": "49"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 1 percent",
+          "literal": "61"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "row 0 col 2 count",
+          "literal": "12"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "row 0 col 2 count",
+          "literal": "12"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 2 percent",
+          "literal": "48"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "row 0 col 3 count",
+          "literal": "8"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "row 0 col 3 count",
+          "literal": "8"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "N row col 3",
+          "literal": "22"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 3 percent",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Chi-squared test used for all categorical variables except time from note to enrollment for which Fisher exact test was used."
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12708615",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Black/African American 4 (11) 5 (10) - 2 (8) 1 (5)",
+        "anchored_numbers": [
+          "4",
+          "11",
+          "5",
+          "10",
+          "2",
+          "8",
+          "1",
+          "5"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "N 37 49 25 22 Age, years (Median, Q1-Q3)",
+          "anchored_numbers": [
+            "37",
+            "49",
+            "25",
+            "22"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Asian 8 (22) 9 (18) - 3 (12) 4 (18)",
+          "anchored_numbers": [
+            "8",
+            "22",
+            "9",
+            "18",
+            "3",
+            "12",
+            "4",
+            "18"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Hawaiian/Pacific Islander 1 (3) 0 (0) - 1 (4) 2 (9)",
+          "anchored_numbers": [
+            "1",
+            "3",
+            "0",
+            "0",
+            "1",
+            "4",
+            "2",
+            "9"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Other/Unknown 6 (16) 11 (22) - 14 (56) 5 (23)",
+          "anchored_numbers": [
+            "6",
+            "16",
+            "11",
+            "22",
+            "14",
+            "56",
+            "5",
+            "23"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            4,
+            5,
+            2,
+            1
+          ],
+          [
+            8,
+            9,
+            3,
+            4
+          ],
+          [
+            1,
+            0,
+            1,
+            2
+          ],
+          [
+            6,
+            11,
+            14,
+            5
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 4,
+            "denominator": 37,
+            "reported_pct": 11,
+            "decimals": 0
+          },
+          {
+            "count": 5,
+            "denominator": 49,
+            "reported_pct": 10,
+            "decimals": 0
+          },
+          {
+            "count": 2,
+            "denominator": 25,
+            "reported_pct": 8,
+            "decimals": 0
+          },
+          {
+            "count": 1,
+            "denominator": 22,
+            "reported_pct": 5,
+            "decimals": 0
+          },
+          {
+            "count": 8,
+            "denominator": 37,
+            "reported_pct": 22,
+            "decimals": 0
+          },
+          {
+            "count": 9,
+            "denominator": 49,
+            "reported_pct": 18,
+            "decimals": 0
+          },
+          {
+            "count": 3,
+            "denominator": 25,
+            "reported_pct": 12,
+            "decimals": 0
+          },
+          {
+            "count": 4,
+            "denominator": 22,
+            "reported_pct": 18,
+            "decimals": 0
+          },
+          {
+            "count": 1,
+            "denominator": 37,
+            "reported_pct": 3,
+            "decimals": 0
+          },
+          {
+            "count": 0,
+            "denominator": 49,
+            "reported_pct": 0,
+            "decimals": 0
+          },
+          {
+            "count": 1,
+            "denominator": 25,
+            "reported_pct": 4,
+            "decimals": 0
+          },
+          {
+            "count": 2,
+            "denominator": 22,
+            "reported_pct": 9,
+            "decimals": 0
+          },
+          {
+            "count": 6,
+            "denominator": 37,
+            "reported_pct": 16,
+            "decimals": 0
+          },
+          {
+            "count": 11,
+            "denominator": 49,
+            "reported_pct": 22,
+            "decimals": 0
+          },
+          {
+            "count": 14,
+            "denominator": 25,
+            "reported_pct": 56,
+            "decimals": 0
+          },
+          {
+            "count": 5,
+            "denominator": 22,
+            "reported_pct": 23,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "row 0 col 0 count",
+          "literal": "4"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "row 0 col 0 count",
+          "literal": "4"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 0 percent",
+          "literal": "11"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "row 0 col 1 count",
+          "literal": "5"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "row 0 col 1 count",
+          "literal": "5"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "N row col 1",
+          "literal": "49"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 1 percent",
+          "literal": "10"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "row 0 col 2 count",
+          "literal": "2"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "row 0 col 2 count",
+          "literal": "2"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 2 percent",
+          "literal": "8"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "row 0 col 3 count",
+          "literal": "1"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "row 0 col 3 count",
+          "literal": "1"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "N row col 3",
+          "literal": "22"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 3 percent",
+          "literal": "5"
+        },
+        "table.1.0": {
+          "locator": 2,
+          "cell": "row 1 col 0 count",
+          "literal": "8"
+        },
+        "reported_percentages.4.count": {
+          "locator": 2,
+          "cell": "row 1 col 0 count",
+          "literal": "8"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 0 percent",
+          "literal": "22"
+        },
+        "table.1.1": {
+          "locator": 2,
+          "cell": "row 1 col 1 count",
+          "literal": "9"
+        },
+        "reported_percentages.5.count": {
+          "locator": 2,
+          "cell": "row 1 col 1 count",
+          "literal": "9"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 1,
+          "cell": "N row col 1",
+          "literal": "49"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 1 percent",
+          "literal": "18"
+        },
+        "table.1.2": {
+          "locator": 2,
+          "cell": "row 1 col 2 count",
+          "literal": "3"
+        },
+        "reported_percentages.6.count": {
+          "locator": 2,
+          "cell": "row 1 col 2 count",
+          "literal": "3"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 2 percent",
+          "literal": "12"
+        },
+        "table.1.3": {
+          "locator": 2,
+          "cell": "row 1 col 3 count",
+          "literal": "4"
+        },
+        "reported_percentages.7.count": {
+          "locator": 2,
+          "cell": "row 1 col 3 count",
+          "literal": "4"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 1,
+          "cell": "N row col 3",
+          "literal": "22"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 3 percent",
+          "literal": "18"
+        },
+        "table.2.0": {
+          "locator": 3,
+          "cell": "row 2 col 0 count",
+          "literal": "1"
+        },
+        "reported_percentages.8.count": {
+          "locator": 3,
+          "cell": "row 2 col 0 count",
+          "literal": "1"
+        },
+        "reported_percentages.8.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.8.reported_pct": {
+          "locator": 3,
+          "cell": "row 2 col 0 percent",
+          "literal": "3"
+        },
+        "table.2.1": {
+          "locator": 3,
+          "cell": "row 2 col 1 count",
+          "literal": "0"
+        },
+        "reported_percentages.9.count": {
+          "locator": 3,
+          "cell": "row 2 col 1 count",
+          "literal": "0"
+        },
+        "reported_percentages.9.denominator": {
+          "locator": 1,
+          "cell": "N row col 1",
+          "literal": "49"
+        },
+        "reported_percentages.9.reported_pct": {
+          "locator": 3,
+          "cell": "row 2 col 1 percent",
+          "literal": "0"
+        },
+        "table.2.2": {
+          "locator": 3,
+          "cell": "row 2 col 2 count",
+          "literal": "1"
+        },
+        "reported_percentages.10.count": {
+          "locator": 3,
+          "cell": "row 2 col 2 count",
+          "literal": "1"
+        },
+        "reported_percentages.10.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.10.reported_pct": {
+          "locator": 3,
+          "cell": "row 2 col 2 percent",
+          "literal": "4"
+        },
+        "table.2.3": {
+          "locator": 3,
+          "cell": "row 2 col 3 count",
+          "literal": "2"
+        },
+        "reported_percentages.11.count": {
+          "locator": 3,
+          "cell": "row 2 col 3 count",
+          "literal": "2"
+        },
+        "reported_percentages.11.denominator": {
+          "locator": 1,
+          "cell": "N row col 3",
+          "literal": "22"
+        },
+        "reported_percentages.11.reported_pct": {
+          "locator": 3,
+          "cell": "row 2 col 3 percent",
+          "literal": "9"
+        },
+        "table.3.0": {
+          "locator": 4,
+          "cell": "row 3 col 0 count",
+          "literal": "6"
+        },
+        "reported_percentages.12.count": {
+          "locator": 4,
+          "cell": "row 3 col 0 count",
+          "literal": "6"
+        },
+        "reported_percentages.12.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.12.reported_pct": {
+          "locator": 4,
+          "cell": "row 3 col 0 percent",
+          "literal": "16"
+        },
+        "table.3.1": {
+          "locator": 4,
+          "cell": "row 3 col 1 count",
+          "literal": "11"
+        },
+        "reported_percentages.13.count": {
+          "locator": 4,
+          "cell": "row 3 col 1 count",
+          "literal": "11"
+        },
+        "reported_percentages.13.denominator": {
+          "locator": 1,
+          "cell": "N row col 1",
+          "literal": "49"
+        },
+        "reported_percentages.13.reported_pct": {
+          "locator": 4,
+          "cell": "row 3 col 1 percent",
+          "literal": "22"
+        },
+        "table.3.2": {
+          "locator": 4,
+          "cell": "row 3 col 2 count",
+          "literal": "14"
+        },
+        "reported_percentages.14.count": {
+          "locator": 4,
+          "cell": "row 3 col 2 count",
+          "literal": "14"
+        },
+        "reported_percentages.14.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.14.reported_pct": {
+          "locator": 4,
+          "cell": "row 3 col 2 percent",
+          "literal": "56"
+        },
+        "table.3.3": {
+          "locator": 4,
+          "cell": "row 3 col 3 count",
+          "literal": "5"
+        },
+        "reported_percentages.15.count": {
+          "locator": 4,
+          "cell": "row 3 col 3 count",
+          "literal": "5"
+        },
+        "reported_percentages.15.denominator": {
+          "locator": 1,
+          "cell": "N row col 3",
+          "literal": "22"
+        },
+        "reported_percentages.15.reported_pct": {
+          "locator": 4,
+          "cell": "row 3 col 3 percent",
+          "literal": "23"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Chi-squared test used for all categorical variables except time from note to enrollment for which Fisher exact test was used."
+      }
+    },
+    {
+      "id": "chk-3",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc12708615",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "White 18 (49) 24 (49) - 5 (20) 10 (46)",
+        "anchored_numbers": [
+          "18",
+          "49",
+          "24",
+          "49",
+          "5",
+          "20",
+          "10",
+          "46"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "N 37 49 25 22 Age, years (Median, Q1-Q3)",
+          "anchored_numbers": [
+            "37",
+            "49",
+            "25",
+            "22"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            18,
+            24,
+            5,
+            10
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 18,
+            "denominator": 37,
+            "reported_pct": 49,
+            "decimals": 0
+          },
+          {
+            "count": 24,
+            "denominator": 49,
+            "reported_pct": 49,
+            "decimals": 0
+          },
+          {
+            "count": 5,
+            "denominator": 25,
+            "reported_pct": 20,
+            "decimals": 0
+          },
+          {
+            "count": 10,
+            "denominator": 22,
+            "reported_pct": 46,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "row 0 col 0 count",
+          "literal": "18"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "row 0 col 0 count",
+          "literal": "18"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 0 percent",
+          "literal": "49"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "row 0 col 1 count",
+          "literal": "24"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "row 0 col 1 count",
+          "literal": "24"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "N row col 1",
+          "literal": "49"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 1 percent",
+          "literal": "49"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "row 0 col 2 count",
+          "literal": "5"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "row 0 col 2 count",
+          "literal": "5"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 2 percent",
+          "literal": "20"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "row 0 col 3 count",
+          "literal": "10"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "row 0 col 3 count",
+          "literal": "10"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "N row col 3",
+          "literal": "22"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 3 percent",
+          "literal": "46"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Patients with no clinical notes available prior to study enrollment were excluded (N = 7 derivation cohort, N = 12 validation cohort)."
+      }
+    },
+    {
+      "id": "chk-4",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12708615",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Hispanic ethnicity (No., %) 5 (14) 11 (22) 0.44 10 (40) 5 (23)",
+        "anchored_numbers": [
+          "5",
+          "14",
+          "11",
+          "22",
+          "10",
+          "40",
+          "5",
+          "23"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "N 37 49 25 22 Age, years (Median, Q1-Q3)",
+          "anchored_numbers": [
+            "37",
+            "49",
+            "25",
+            "22"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Comorbidities (No., %) 36 (97) 45 (92) 0.54 24 (96) 17 (77)",
+          "anchored_numbers": [
+            "36",
+            "97",
+            "45",
+            "92",
+            "24",
+            "96",
+            "17",
+            "77"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Immunosuppressed (No., %) 8 (22) 6 (12) 0.38 1 (4) 3 (14)",
+          "anchored_numbers": [
+            "8",
+            "22",
+            "6",
+            "12",
+            "1",
+            "4",
+            "3",
+            "14"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            5,
+            11,
+            10,
+            5
+          ],
+          [
+            36,
+            45,
+            24,
+            17
+          ],
+          [
+            8,
+            6,
+            1,
+            3
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 5,
+            "denominator": 37,
+            "reported_pct": 14,
+            "decimals": 0
+          },
+          {
+            "count": 11,
+            "denominator": 49,
+            "reported_pct": 22,
+            "decimals": 0
+          },
+          {
+            "count": 10,
+            "denominator": 25,
+            "reported_pct": 40,
+            "decimals": 0
+          },
+          {
+            "count": 5,
+            "denominator": 22,
+            "reported_pct": 23,
+            "decimals": 0
+          },
+          {
+            "count": 36,
+            "denominator": 37,
+            "reported_pct": 97,
+            "decimals": 0
+          },
+          {
+            "count": 45,
+            "denominator": 49,
+            "reported_pct": 92,
+            "decimals": 0
+          },
+          {
+            "count": 24,
+            "denominator": 25,
+            "reported_pct": 96,
+            "decimals": 0
+          },
+          {
+            "count": 17,
+            "denominator": 22,
+            "reported_pct": 77,
+            "decimals": 0
+          },
+          {
+            "count": 8,
+            "denominator": 37,
+            "reported_pct": 22,
+            "decimals": 0
+          },
+          {
+            "count": 6,
+            "denominator": 49,
+            "reported_pct": 12,
+            "decimals": 0
+          },
+          {
+            "count": 1,
+            "denominator": 25,
+            "reported_pct": 4,
+            "decimals": 0
+          },
+          {
+            "count": 3,
+            "denominator": 22,
+            "reported_pct": 14,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "row 0 col 0 count",
+          "literal": "5"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "row 0 col 0 count",
+          "literal": "5"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 0 percent",
+          "literal": "14"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "row 0 col 1 count",
+          "literal": "11"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "row 0 col 1 count",
+          "literal": "11"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "N row col 1",
+          "literal": "49"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 1 percent",
+          "literal": "22"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "row 0 col 2 count",
+          "literal": "10"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "row 0 col 2 count",
+          "literal": "10"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 2 percent",
+          "literal": "40"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "row 0 col 3 count",
+          "literal": "5"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "row 0 col 3 count",
+          "literal": "5"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "N row col 3",
+          "literal": "22"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 3 percent",
+          "literal": "23"
+        },
+        "table.1.0": {
+          "locator": 2,
+          "cell": "row 1 col 0 count",
+          "literal": "36"
+        },
+        "reported_percentages.4.count": {
+          "locator": 2,
+          "cell": "row 1 col 0 count",
+          "literal": "36"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 0 percent",
+          "literal": "97"
+        },
+        "table.1.1": {
+          "locator": 2,
+          "cell": "row 1 col 1 count",
+          "literal": "45"
+        },
+        "reported_percentages.5.count": {
+          "locator": 2,
+          "cell": "row 1 col 1 count",
+          "literal": "45"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 1,
+          "cell": "N row col 1",
+          "literal": "49"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 1 percent",
+          "literal": "92"
+        },
+        "table.1.2": {
+          "locator": 2,
+          "cell": "row 1 col 2 count",
+          "literal": "24"
+        },
+        "reported_percentages.6.count": {
+          "locator": 2,
+          "cell": "row 1 col 2 count",
+          "literal": "24"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 2 percent",
+          "literal": "96"
+        },
+        "table.1.3": {
+          "locator": 2,
+          "cell": "row 1 col 3 count",
+          "literal": "17"
+        },
+        "reported_percentages.7.count": {
+          "locator": 2,
+          "cell": "row 1 col 3 count",
+          "literal": "17"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 1,
+          "cell": "N row col 3",
+          "literal": "22"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 3 percent",
+          "literal": "77"
+        },
+        "table.2.0": {
+          "locator": 3,
+          "cell": "row 2 col 0 count",
+          "literal": "8"
+        },
+        "reported_percentages.8.count": {
+          "locator": 3,
+          "cell": "row 2 col 0 count",
+          "literal": "8"
+        },
+        "reported_percentages.8.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.8.reported_pct": {
+          "locator": 3,
+          "cell": "row 2 col 0 percent",
+          "literal": "22"
+        },
+        "table.2.1": {
+          "locator": 3,
+          "cell": "row 2 col 1 count",
+          "literal": "6"
+        },
+        "reported_percentages.9.count": {
+          "locator": 3,
+          "cell": "row 2 col 1 count",
+          "literal": "6"
+        },
+        "reported_percentages.9.denominator": {
+          "locator": 1,
+          "cell": "N row col 1",
+          "literal": "49"
+        },
+        "reported_percentages.9.reported_pct": {
+          "locator": 3,
+          "cell": "row 2 col 1 percent",
+          "literal": "12"
+        },
+        "table.2.2": {
+          "locator": 3,
+          "cell": "row 2 col 2 count",
+          "literal": "1"
+        },
+        "reported_percentages.10.count": {
+          "locator": 3,
+          "cell": "row 2 col 2 count",
+          "literal": "1"
+        },
+        "reported_percentages.10.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.10.reported_pct": {
+          "locator": 3,
+          "cell": "row 2 col 2 percent",
+          "literal": "4"
+        },
+        "table.2.3": {
+          "locator": 3,
+          "cell": "row 2 col 3 count",
+          "literal": "3"
+        },
+        "reported_percentages.11.count": {
+          "locator": 3,
+          "cell": "row 2 col 3 count",
+          "literal": "3"
+        },
+        "reported_percentages.11.denominator": {
+          "locator": 1,
+          "cell": "N row col 3",
+          "literal": "22"
+        },
+        "reported_percentages.11.reported_pct": {
+          "locator": 3,
+          "cell": "row 2 col 3 percent",
+          "literal": "14"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Chi-squared test used for all categorical variables except time from note to enrollment for which Fisher exact test was used."
+      }
+    },
+    {
+      "id": "chk-5",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12708615",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "LRTI 37 (100) 24 (49) - 25 (100) 7 (32)",
+        "anchored_numbers": [
+          "37",
+          "100",
+          "24",
+          "49",
+          "25",
+          "100",
+          "7",
+          "32"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "N 37 49 25 22 Age, years (Median, Q1-Q3)",
+          "anchored_numbers": [
+            "37",
+            "49",
+            "25",
+            "22"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "No LRTI 0 (0) 25 (51) - 0 (0) 15 (68)",
+          "anchored_numbers": [
+            "0",
+            "0",
+            "25",
+            "51",
+            "0",
+            "0",
+            "15",
+            "68"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            37,
+            24,
+            25,
+            7
+          ],
+          [
+            0,
+            25,
+            0,
+            15
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 37,
+            "denominator": 37,
+            "reported_pct": 100,
+            "decimals": 0
+          },
+          {
+            "count": 24,
+            "denominator": 49,
+            "reported_pct": 49,
+            "decimals": 0
+          },
+          {
+            "count": 25,
+            "denominator": 25,
+            "reported_pct": 100,
+            "decimals": 0
+          },
+          {
+            "count": 7,
+            "denominator": 22,
+            "reported_pct": 32,
+            "decimals": 0
+          },
+          {
+            "count": 0,
+            "denominator": 37,
+            "reported_pct": 0,
+            "decimals": 0
+          },
+          {
+            "count": 25,
+            "denominator": 49,
+            "reported_pct": 51,
+            "decimals": 0
+          },
+          {
+            "count": 0,
+            "denominator": 25,
+            "reported_pct": 0,
+            "decimals": 0
+          },
+          {
+            "count": 15,
+            "denominator": 22,
+            "reported_pct": 68,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "row 0 col 0 count",
+          "literal": "37"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "row 0 col 0 count",
+          "literal": "37"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 0 percent",
+          "literal": "100"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "row 0 col 1 count",
+          "literal": "24"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "row 0 col 1 count",
+          "literal": "24"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "N row col 1",
+          "literal": "49"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 1 percent",
+          "literal": "49"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "row 0 col 2 count",
+          "literal": "25"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "row 0 col 2 count",
+          "literal": "25"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 2 percent",
+          "literal": "100"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "row 0 col 3 count",
+          "literal": "7"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "row 0 col 3 count",
+          "literal": "7"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "N row col 3",
+          "literal": "22"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 3 percent",
+          "literal": "32"
+        },
+        "table.1.0": {
+          "locator": 2,
+          "cell": "row 1 col 0 count",
+          "literal": "0"
+        },
+        "reported_percentages.4.count": {
+          "locator": 2,
+          "cell": "row 1 col 0 count",
+          "literal": "0"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 0 percent",
+          "literal": "0"
+        },
+        "table.1.1": {
+          "locator": 2,
+          "cell": "row 1 col 1 count",
+          "literal": "25"
+        },
+        "reported_percentages.5.count": {
+          "locator": 2,
+          "cell": "row 1 col 1 count",
+          "literal": "25"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 1,
+          "cell": "N row col 1",
+          "literal": "49"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 1 percent",
+          "literal": "51"
+        },
+        "table.1.2": {
+          "locator": 2,
+          "cell": "row 1 col 2 count",
+          "literal": "0"
+        },
+        "reported_percentages.6.count": {
+          "locator": 2,
+          "cell": "row 1 col 2 count",
+          "literal": "0"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 2 percent",
+          "literal": "0"
+        },
+        "table.1.3": {
+          "locator": 2,
+          "cell": "row 1 col 3 count",
+          "literal": "15"
+        },
+        "reported_percentages.7.count": {
+          "locator": 2,
+          "cell": "row 1 col 3 count",
+          "literal": "15"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 1,
+          "cell": "N row col 3",
+          "literal": "22"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 3 percent",
+          "literal": "68"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Chi-squared test used for all categorical variables except time from note to enrollment for which Fisher exact test was used."
+      }
+    },
+    {
+      "id": "chk-6",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12708615",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Internal Medicine 15 (41) 9 (18) - 1 (4) 5 (23)",
+        "anchored_numbers": [
+          "15",
+          "41",
+          "9",
+          "18",
+          "1",
+          "4",
+          "5",
+          "23"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "N 37 49 25 22 Age, years (Median, Q1-Q3)",
+          "anchored_numbers": [
+            "37",
+            "49",
+            "25",
+            "22"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Critical Care 5 (14) 7 (14) - 24 (96) 6 (27)",
+          "anchored_numbers": [
+            "5",
+            "14",
+            "7",
+            "14",
+            "24",
+            "96",
+            "6",
+            "27"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Neurosurgery 3 (8) 9 (18) - 0 (0) 4 (18)",
+          "anchored_numbers": [
+            "3",
+            "8",
+            "9",
+            "18",
+            "0",
+            "0",
+            "4",
+            "18"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Cardiology 3 (8) 6 (12) - 0 (0) 2 (9)",
+          "anchored_numbers": [
+            "3",
+            "8",
+            "6",
+            "12",
+            "0",
+            "0",
+            "2",
+            "9"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Other 11 (30) 18 (37) - 0 (0) 5 (23)",
+          "anchored_numbers": [
+            "11",
+            "30",
+            "18",
+            "37",
+            "0",
+            "0",
+            "5",
+            "23"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            15,
+            9,
+            1,
+            5
+          ],
+          [
+            5,
+            7,
+            24,
+            6
+          ],
+          [
+            3,
+            9,
+            0,
+            4
+          ],
+          [
+            3,
+            6,
+            0,
+            2
+          ],
+          [
+            11,
+            18,
+            0,
+            5
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 15,
+            "denominator": 37,
+            "reported_pct": 41,
+            "decimals": 0
+          },
+          {
+            "count": 9,
+            "denominator": 49,
+            "reported_pct": 18,
+            "decimals": 0
+          },
+          {
+            "count": 1,
+            "denominator": 25,
+            "reported_pct": 4,
+            "decimals": 0
+          },
+          {
+            "count": 5,
+            "denominator": 22,
+            "reported_pct": 23,
+            "decimals": 0
+          },
+          {
+            "count": 5,
+            "denominator": 37,
+            "reported_pct": 14,
+            "decimals": 0
+          },
+          {
+            "count": 7,
+            "denominator": 49,
+            "reported_pct": 14,
+            "decimals": 0
+          },
+          {
+            "count": 24,
+            "denominator": 25,
+            "reported_pct": 96,
+            "decimals": 0
+          },
+          {
+            "count": 6,
+            "denominator": 22,
+            "reported_pct": 27,
+            "decimals": 0
+          },
+          {
+            "count": 3,
+            "denominator": 37,
+            "reported_pct": 8,
+            "decimals": 0
+          },
+          {
+            "count": 9,
+            "denominator": 49,
+            "reported_pct": 18,
+            "decimals": 0
+          },
+          {
+            "count": 0,
+            "denominator": 25,
+            "reported_pct": 0,
+            "decimals": 0
+          },
+          {
+            "count": 4,
+            "denominator": 22,
+            "reported_pct": 18,
+            "decimals": 0
+          },
+          {
+            "count": 3,
+            "denominator": 37,
+            "reported_pct": 8,
+            "decimals": 0
+          },
+          {
+            "count": 6,
+            "denominator": 49,
+            "reported_pct": 12,
+            "decimals": 0
+          },
+          {
+            "count": 0,
+            "denominator": 25,
+            "reported_pct": 0,
+            "decimals": 0
+          },
+          {
+            "count": 2,
+            "denominator": 22,
+            "reported_pct": 9,
+            "decimals": 0
+          },
+          {
+            "count": 11,
+            "denominator": 37,
+            "reported_pct": 30,
+            "decimals": 0
+          },
+          {
+            "count": 18,
+            "denominator": 49,
+            "reported_pct": 37,
+            "decimals": 0
+          },
+          {
+            "count": 0,
+            "denominator": 25,
+            "reported_pct": 0,
+            "decimals": 0
+          },
+          {
+            "count": 5,
+            "denominator": 22,
+            "reported_pct": 23,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "row 0 col 0 count",
+          "literal": "15"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "row 0 col 0 count",
+          "literal": "15"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 0 percent",
+          "literal": "41"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "row 0 col 1 count",
+          "literal": "9"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "row 0 col 1 count",
+          "literal": "9"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "N row col 1",
+          "literal": "49"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 1 percent",
+          "literal": "18"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "row 0 col 2 count",
+          "literal": "1"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "row 0 col 2 count",
+          "literal": "1"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 2 percent",
+          "literal": "4"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "row 0 col 3 count",
+          "literal": "5"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "row 0 col 3 count",
+          "literal": "5"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "N row col 3",
+          "literal": "22"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 3 percent",
+          "literal": "23"
+        },
+        "table.1.0": {
+          "locator": 2,
+          "cell": "row 1 col 0 count",
+          "literal": "5"
+        },
+        "reported_percentages.4.count": {
+          "locator": 2,
+          "cell": "row 1 col 0 count",
+          "literal": "5"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 0 percent",
+          "literal": "14"
+        },
+        "table.1.1": {
+          "locator": 2,
+          "cell": "row 1 col 1 count",
+          "literal": "7"
+        },
+        "reported_percentages.5.count": {
+          "locator": 2,
+          "cell": "row 1 col 1 count",
+          "literal": "7"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 1,
+          "cell": "N row col 1",
+          "literal": "49"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 1 percent",
+          "literal": "14"
+        },
+        "table.1.2": {
+          "locator": 2,
+          "cell": "row 1 col 2 count",
+          "literal": "24"
+        },
+        "reported_percentages.6.count": {
+          "locator": 2,
+          "cell": "row 1 col 2 count",
+          "literal": "24"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 2 percent",
+          "literal": "96"
+        },
+        "table.1.3": {
+          "locator": 2,
+          "cell": "row 1 col 3 count",
+          "literal": "6"
+        },
+        "reported_percentages.7.count": {
+          "locator": 2,
+          "cell": "row 1 col 3 count",
+          "literal": "6"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 1,
+          "cell": "N row col 3",
+          "literal": "22"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 3 percent",
+          "literal": "27"
+        },
+        "table.2.0": {
+          "locator": 3,
+          "cell": "row 2 col 0 count",
+          "literal": "3"
+        },
+        "reported_percentages.8.count": {
+          "locator": 3,
+          "cell": "row 2 col 0 count",
+          "literal": "3"
+        },
+        "reported_percentages.8.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.8.reported_pct": {
+          "locator": 3,
+          "cell": "row 2 col 0 percent",
+          "literal": "8"
+        },
+        "table.2.1": {
+          "locator": 3,
+          "cell": "row 2 col 1 count",
+          "literal": "9"
+        },
+        "reported_percentages.9.count": {
+          "locator": 3,
+          "cell": "row 2 col 1 count",
+          "literal": "9"
+        },
+        "reported_percentages.9.denominator": {
+          "locator": 1,
+          "cell": "N row col 1",
+          "literal": "49"
+        },
+        "reported_percentages.9.reported_pct": {
+          "locator": 3,
+          "cell": "row 2 col 1 percent",
+          "literal": "18"
+        },
+        "table.2.2": {
+          "locator": 3,
+          "cell": "row 2 col 2 count",
+          "literal": "0"
+        },
+        "reported_percentages.10.count": {
+          "locator": 3,
+          "cell": "row 2 col 2 count",
+          "literal": "0"
+        },
+        "reported_percentages.10.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.10.reported_pct": {
+          "locator": 3,
+          "cell": "row 2 col 2 percent",
+          "literal": "0"
+        },
+        "table.2.3": {
+          "locator": 3,
+          "cell": "row 2 col 3 count",
+          "literal": "4"
+        },
+        "reported_percentages.11.count": {
+          "locator": 3,
+          "cell": "row 2 col 3 count",
+          "literal": "4"
+        },
+        "reported_percentages.11.denominator": {
+          "locator": 1,
+          "cell": "N row col 3",
+          "literal": "22"
+        },
+        "reported_percentages.11.reported_pct": {
+          "locator": 3,
+          "cell": "row 2 col 3 percent",
+          "literal": "18"
+        },
+        "table.3.0": {
+          "locator": 4,
+          "cell": "row 3 col 0 count",
+          "literal": "3"
+        },
+        "reported_percentages.12.count": {
+          "locator": 4,
+          "cell": "row 3 col 0 count",
+          "literal": "3"
+        },
+        "reported_percentages.12.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.12.reported_pct": {
+          "locator": 4,
+          "cell": "row 3 col 0 percent",
+          "literal": "8"
+        },
+        "table.3.1": {
+          "locator": 4,
+          "cell": "row 3 col 1 count",
+          "literal": "6"
+        },
+        "reported_percentages.13.count": {
+          "locator": 4,
+          "cell": "row 3 col 1 count",
+          "literal": "6"
+        },
+        "reported_percentages.13.denominator": {
+          "locator": 1,
+          "cell": "N row col 1",
+          "literal": "49"
+        },
+        "reported_percentages.13.reported_pct": {
+          "locator": 4,
+          "cell": "row 3 col 1 percent",
+          "literal": "12"
+        },
+        "table.3.2": {
+          "locator": 4,
+          "cell": "row 3 col 2 count",
+          "literal": "0"
+        },
+        "reported_percentages.14.count": {
+          "locator": 4,
+          "cell": "row 3 col 2 count",
+          "literal": "0"
+        },
+        "reported_percentages.14.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.14.reported_pct": {
+          "locator": 4,
+          "cell": "row 3 col 2 percent",
+          "literal": "0"
+        },
+        "table.3.3": {
+          "locator": 4,
+          "cell": "row 3 col 3 count",
+          "literal": "2"
+        },
+        "reported_percentages.15.count": {
+          "locator": 4,
+          "cell": "row 3 col 3 count",
+          "literal": "2"
+        },
+        "reported_percentages.15.denominator": {
+          "locator": 1,
+          "cell": "N row col 3",
+          "literal": "22"
+        },
+        "reported_percentages.15.reported_pct": {
+          "locator": 4,
+          "cell": "row 3 col 3 percent",
+          "literal": "9"
+        },
+        "table.4.0": {
+          "locator": 5,
+          "cell": "row 4 col 0 count",
+          "literal": "11"
+        },
+        "reported_percentages.16.count": {
+          "locator": 5,
+          "cell": "row 4 col 0 count",
+          "literal": "11"
+        },
+        "reported_percentages.16.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.16.reported_pct": {
+          "locator": 5,
+          "cell": "row 4 col 0 percent",
+          "literal": "30"
+        },
+        "table.4.1": {
+          "locator": 5,
+          "cell": "row 4 col 1 count",
+          "literal": "18"
+        },
+        "reported_percentages.17.count": {
+          "locator": 5,
+          "cell": "row 4 col 1 count",
+          "literal": "18"
+        },
+        "reported_percentages.17.denominator": {
+          "locator": 1,
+          "cell": "N row col 1",
+          "literal": "49"
+        },
+        "reported_percentages.17.reported_pct": {
+          "locator": 5,
+          "cell": "row 4 col 1 percent",
+          "literal": "37"
+        },
+        "table.4.2": {
+          "locator": 5,
+          "cell": "row 4 col 2 count",
+          "literal": "0"
+        },
+        "reported_percentages.18.count": {
+          "locator": 5,
+          "cell": "row 4 col 2 count",
+          "literal": "0"
+        },
+        "reported_percentages.18.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.18.reported_pct": {
+          "locator": 5,
+          "cell": "row 4 col 2 percent",
+          "literal": "0"
+        },
+        "table.4.3": {
+          "locator": 5,
+          "cell": "row 4 col 3 count",
+          "literal": "5"
+        },
+        "reported_percentages.19.count": {
+          "locator": 5,
+          "cell": "row 4 col 3 count",
+          "literal": "5"
+        },
+        "reported_percentages.19.denominator": {
+          "locator": 1,
+          "cell": "N row col 3",
+          "literal": "22"
+        },
+        "reported_percentages.19.reported_pct": {
+          "locator": 5,
+          "cell": "row 4 col 3 percent",
+          "literal": "23"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Chi-squared test used for all categorical variables except time from note to enrollment for which Fisher exact test was used."
+      }
+    },
+    {
+      "id": "chk-7",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12708615",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "1 day 34 (92) 49 (100) - 21 (84) 22 (100)",
+        "anchored_numbers": [
+          "34",
+          "92",
+          "49",
+          "100",
+          "21",
+          "84",
+          "22",
+          "100"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "N 37 49 25 22 Age, years (Median, Q1-Q3)",
+          "anchored_numbers": [
+            "37",
+            "49",
+            "25",
+            "22"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "2 days 3 (8) 0 (0) - 4 (16) 0 (0)",
+          "anchored_numbers": [
+            "3",
+            "8",
+            "0",
+            "0",
+            "4",
+            "16",
+            "0",
+            "0"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            34,
+            49,
+            21,
+            22
+          ],
+          [
+            3,
+            0,
+            4,
+            0
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 34,
+            "denominator": 37,
+            "reported_pct": 92,
+            "decimals": 0
+          },
+          {
+            "count": 49,
+            "denominator": 49,
+            "reported_pct": 100,
+            "decimals": 0
+          },
+          {
+            "count": 21,
+            "denominator": 25,
+            "reported_pct": 84,
+            "decimals": 0
+          },
+          {
+            "count": 22,
+            "denominator": 22,
+            "reported_pct": 100,
+            "decimals": 0
+          },
+          {
+            "count": 3,
+            "denominator": 37,
+            "reported_pct": 8,
+            "decimals": 0
+          },
+          {
+            "count": 0,
+            "denominator": 49,
+            "reported_pct": 0,
+            "decimals": 0
+          },
+          {
+            "count": 4,
+            "denominator": 25,
+            "reported_pct": 16,
+            "decimals": 0
+          },
+          {
+            "count": 0,
+            "denominator": 22,
+            "reported_pct": 0,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "row 0 col 0 count",
+          "literal": "34"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "row 0 col 0 count",
+          "literal": "34"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 0 percent",
+          "literal": "92"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "row 0 col 1 count",
+          "literal": "49"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "row 0 col 1 count",
+          "literal": "49"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "N row col 1",
+          "literal": "49"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 1 percent",
+          "literal": "100"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "row 0 col 2 count",
+          "literal": "21"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "row 0 col 2 count",
+          "literal": "21"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 2 percent",
+          "literal": "84"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "row 0 col 3 count",
+          "literal": "22"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "row 0 col 3 count",
+          "literal": "22"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "N row col 3",
+          "literal": "22"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 3 percent",
+          "literal": "100"
+        },
+        "table.1.0": {
+          "locator": 2,
+          "cell": "row 1 col 0 count",
+          "literal": "3"
+        },
+        "reported_percentages.4.count": {
+          "locator": 2,
+          "cell": "row 1 col 0 count",
+          "literal": "3"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 0 percent",
+          "literal": "8"
+        },
+        "table.1.1": {
+          "locator": 2,
+          "cell": "row 1 col 1 count",
+          "literal": "0"
+        },
+        "reported_percentages.5.count": {
+          "locator": 2,
+          "cell": "row 1 col 1 count",
+          "literal": "0"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 1,
+          "cell": "N row col 1",
+          "literal": "49"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 1 percent",
+          "literal": "0"
+        },
+        "table.1.2": {
+          "locator": 2,
+          "cell": "row 1 col 2 count",
+          "literal": "4"
+        },
+        "reported_percentages.6.count": {
+          "locator": 2,
+          "cell": "row 1 col 2 count",
+          "literal": "4"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 2 percent",
+          "literal": "16"
+        },
+        "table.1.3": {
+          "locator": 2,
+          "cell": "row 1 col 3 count",
+          "literal": "0"
+        },
+        "reported_percentages.7.count": {
+          "locator": 2,
+          "cell": "row 1 col 3 count",
+          "literal": "0"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 1,
+          "cell": "N row col 3",
+          "literal": "22"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 3 percent",
+          "literal": "0"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Chi-squared test used for all categorical variables except time from note to enrollment for which Fisher exact test was used."
+      }
+    },
+    {
+      "id": "chk-8",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12708615",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0 days 30 (81) 33 (67) - 19 (76) 11 (50)",
+        "anchored_numbers": [
+          "30",
+          "81",
+          "33",
+          "67",
+          "19",
+          "76",
+          "11",
+          "50"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "N 37 49 25 22 Age, years (Median, Q1-Q3)",
+          "anchored_numbers": [
+            "37",
+            "49",
+            "25",
+            "22"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "1 day 7 (19) 13 (27) - 4 (16) 9 (41)",
+          "anchored_numbers": [
+            "7",
+            "19",
+            "13",
+            "27",
+            "4",
+            "16",
+            "9",
+            "41"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "2 days 0 (0) 3 (6) - 2 (8) 2 (9)",
+          "anchored_numbers": [
+            "0",
+            "0",
+            "3",
+            "6",
+            "2",
+            "8",
+            "2",
+            "9"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            30,
+            33,
+            19,
+            11
+          ],
+          [
+            7,
+            13,
+            4,
+            9
+          ],
+          [
+            0,
+            3,
+            2,
+            2
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 30,
+            "denominator": 37,
+            "reported_pct": 81,
+            "decimals": 0
+          },
+          {
+            "count": 33,
+            "denominator": 49,
+            "reported_pct": 67,
+            "decimals": 0
+          },
+          {
+            "count": 19,
+            "denominator": 25,
+            "reported_pct": 76,
+            "decimals": 0
+          },
+          {
+            "count": 11,
+            "denominator": 22,
+            "reported_pct": 50,
+            "decimals": 0
+          },
+          {
+            "count": 7,
+            "denominator": 37,
+            "reported_pct": 19,
+            "decimals": 0
+          },
+          {
+            "count": 13,
+            "denominator": 49,
+            "reported_pct": 27,
+            "decimals": 0
+          },
+          {
+            "count": 4,
+            "denominator": 25,
+            "reported_pct": 16,
+            "decimals": 0
+          },
+          {
+            "count": 9,
+            "denominator": 22,
+            "reported_pct": 41,
+            "decimals": 0
+          },
+          {
+            "count": 0,
+            "denominator": 37,
+            "reported_pct": 0,
+            "decimals": 0
+          },
+          {
+            "count": 3,
+            "denominator": 49,
+            "reported_pct": 6,
+            "decimals": 0
+          },
+          {
+            "count": 2,
+            "denominator": 25,
+            "reported_pct": 8,
+            "decimals": 0
+          },
+          {
+            "count": 2,
+            "denominator": 22,
+            "reported_pct": 9,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "row 0 col 0 count",
+          "literal": "30"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "row 0 col 0 count",
+          "literal": "30"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 0 percent",
+          "literal": "81"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "row 0 col 1 count",
+          "literal": "33"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "row 0 col 1 count",
+          "literal": "33"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "N row col 1",
+          "literal": "49"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 1 percent",
+          "literal": "67"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "row 0 col 2 count",
+          "literal": "19"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "row 0 col 2 count",
+          "literal": "19"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 2 percent",
+          "literal": "76"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "row 0 col 3 count",
+          "literal": "11"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "row 0 col 3 count",
+          "literal": "11"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "N row col 3",
+          "literal": "22"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 3 percent",
+          "literal": "50"
+        },
+        "table.1.0": {
+          "locator": 2,
+          "cell": "row 1 col 0 count",
+          "literal": "7"
+        },
+        "reported_percentages.4.count": {
+          "locator": 2,
+          "cell": "row 1 col 0 count",
+          "literal": "7"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 0 percent",
+          "literal": "19"
+        },
+        "table.1.1": {
+          "locator": 2,
+          "cell": "row 1 col 1 count",
+          "literal": "13"
+        },
+        "reported_percentages.5.count": {
+          "locator": 2,
+          "cell": "row 1 col 1 count",
+          "literal": "13"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 1,
+          "cell": "N row col 1",
+          "literal": "49"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 1 percent",
+          "literal": "27"
+        },
+        "table.1.2": {
+          "locator": 2,
+          "cell": "row 1 col 2 count",
+          "literal": "4"
+        },
+        "reported_percentages.6.count": {
+          "locator": 2,
+          "cell": "row 1 col 2 count",
+          "literal": "4"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 2 percent",
+          "literal": "16"
+        },
+        "table.1.3": {
+          "locator": 2,
+          "cell": "row 1 col 3 count",
+          "literal": "9"
+        },
+        "reported_percentages.7.count": {
+          "locator": 2,
+          "cell": "row 1 col 3 count",
+          "literal": "9"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 1,
+          "cell": "N row col 3",
+          "literal": "22"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 3 percent",
+          "literal": "41"
+        },
+        "table.2.0": {
+          "locator": 3,
+          "cell": "row 2 col 0 count",
+          "literal": "0"
+        },
+        "reported_percentages.8.count": {
+          "locator": 3,
+          "cell": "row 2 col 0 count",
+          "literal": "0"
+        },
+        "reported_percentages.8.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.8.reported_pct": {
+          "locator": 3,
+          "cell": "row 2 col 0 percent",
+          "literal": "0"
+        },
+        "table.2.1": {
+          "locator": 3,
+          "cell": "row 2 col 1 count",
+          "literal": "3"
+        },
+        "reported_percentages.9.count": {
+          "locator": 3,
+          "cell": "row 2 col 1 count",
+          "literal": "3"
+        },
+        "reported_percentages.9.denominator": {
+          "locator": 1,
+          "cell": "N row col 1",
+          "literal": "49"
+        },
+        "reported_percentages.9.reported_pct": {
+          "locator": 3,
+          "cell": "row 2 col 1 percent",
+          "literal": "6"
+        },
+        "table.2.2": {
+          "locator": 3,
+          "cell": "row 2 col 2 count",
+          "literal": "2"
+        },
+        "reported_percentages.10.count": {
+          "locator": 3,
+          "cell": "row 2 col 2 count",
+          "literal": "2"
+        },
+        "reported_percentages.10.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.10.reported_pct": {
+          "locator": 3,
+          "cell": "row 2 col 2 percent",
+          "literal": "8"
+        },
+        "table.2.3": {
+          "locator": 3,
+          "cell": "row 2 col 3 count",
+          "literal": "2"
+        },
+        "reported_percentages.11.count": {
+          "locator": 3,
+          "cell": "row 2 col 3 count",
+          "literal": "2"
+        },
+        "reported_percentages.11.denominator": {
+          "locator": 1,
+          "cell": "N row col 3",
+          "literal": "22"
+        },
+        "reported_percentages.11.reported_pct": {
+          "locator": 3,
+          "cell": "row 2 col 3 percent",
+          "literal": "9"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Chi-squared test used for all categorical variables except time from note to enrollment for which Fisher exact test was used."
+      }
+    },
+    {
+      "id": "chk-9",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12708615",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Bacterial 28 (76) 3 (12)",
+        "anchored_numbers": [
+          "28",
+          "76",
+          "3",
+          "12"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "N 37 49 25 22 Age, years (Median, Q1-Q3)",
+          "anchored_numbers": [
+            "37",
+            "49",
+            "25",
+            "22"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Viral 4 (11) 14 (56)",
+          "anchored_numbers": [
+            "4",
+            "11",
+            "14",
+            "56"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "SARS-CoV-2 0 (0) 13 (52)",
+          "anchored_numbers": [
+            "0",
+            "0",
+            "13",
+            "52"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Fungal 1 (3) 0 (0)",
+          "anchored_numbers": [
+            "1",
+            "3",
+            "0",
+            "0"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Multiple 4 (11) 8 (32)",
+          "anchored_numbers": [
+            "4",
+            "11",
+            "8",
+            "32"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            28,
+            3
+          ],
+          [
+            4,
+            14
+          ],
+          [
+            0,
+            13
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            4,
+            8
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 28,
+            "denominator": 37,
+            "reported_pct": 76,
+            "decimals": 0
+          },
+          {
+            "count": 3,
+            "denominator": 25,
+            "reported_pct": 12,
+            "decimals": 0
+          },
+          {
+            "count": 4,
+            "denominator": 37,
+            "reported_pct": 11,
+            "decimals": 0
+          },
+          {
+            "count": 14,
+            "denominator": 25,
+            "reported_pct": 56,
+            "decimals": 0
+          },
+          {
+            "count": 0,
+            "denominator": 37,
+            "reported_pct": 0,
+            "decimals": 0
+          },
+          {
+            "count": 13,
+            "denominator": 25,
+            "reported_pct": 52,
+            "decimals": 0
+          },
+          {
+            "count": 1,
+            "denominator": 37,
+            "reported_pct": 3,
+            "decimals": 0
+          },
+          {
+            "count": 0,
+            "denominator": 25,
+            "reported_pct": 0,
+            "decimals": 0
+          },
+          {
+            "count": 4,
+            "denominator": 37,
+            "reported_pct": 11,
+            "decimals": 0
+          },
+          {
+            "count": 8,
+            "denominator": 25,
+            "reported_pct": 32,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "row 0 col 0 count",
+          "literal": "28"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "row 0 col 0 count",
+          "literal": "28"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 0 percent",
+          "literal": "76"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "row 0 col 1 count",
+          "literal": "3"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "row 0 col 1 count",
+          "literal": "3"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "row 0 col 1 percent",
+          "literal": "12"
+        },
+        "table.1.0": {
+          "locator": 2,
+          "cell": "row 1 col 0 count",
+          "literal": "4"
+        },
+        "reported_percentages.2.count": {
+          "locator": 2,
+          "cell": "row 1 col 0 count",
+          "literal": "4"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 0 percent",
+          "literal": "11"
+        },
+        "table.1.1": {
+          "locator": 2,
+          "cell": "row 1 col 1 count",
+          "literal": "14"
+        },
+        "reported_percentages.3.count": {
+          "locator": 2,
+          "cell": "row 1 col 1 count",
+          "literal": "14"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 2,
+          "cell": "row 1 col 1 percent",
+          "literal": "56"
+        },
+        "table.2.0": {
+          "locator": 3,
+          "cell": "row 2 col 0 count",
+          "literal": "0"
+        },
+        "reported_percentages.4.count": {
+          "locator": 3,
+          "cell": "row 2 col 0 count",
+          "literal": "0"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 3,
+          "cell": "row 2 col 0 percent",
+          "literal": "0"
+        },
+        "table.2.1": {
+          "locator": 3,
+          "cell": "row 2 col 1 count",
+          "literal": "13"
+        },
+        "reported_percentages.5.count": {
+          "locator": 3,
+          "cell": "row 2 col 1 count",
+          "literal": "13"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 3,
+          "cell": "row 2 col 1 percent",
+          "literal": "52"
+        },
+        "table.3.0": {
+          "locator": 4,
+          "cell": "row 3 col 0 count",
+          "literal": "1"
+        },
+        "reported_percentages.6.count": {
+          "locator": 4,
+          "cell": "row 3 col 0 count",
+          "literal": "1"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 4,
+          "cell": "row 3 col 0 percent",
+          "literal": "3"
+        },
+        "table.3.1": {
+          "locator": 4,
+          "cell": "row 3 col 1 count",
+          "literal": "0"
+        },
+        "reported_percentages.7.count": {
+          "locator": 4,
+          "cell": "row 3 col 1 count",
+          "literal": "0"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 4,
+          "cell": "row 3 col 1 percent",
+          "literal": "0"
+        },
+        "table.4.0": {
+          "locator": 5,
+          "cell": "row 4 col 0 count",
+          "literal": "4"
+        },
+        "reported_percentages.8.count": {
+          "locator": 5,
+          "cell": "row 4 col 0 count",
+          "literal": "4"
+        },
+        "reported_percentages.8.denominator": {
+          "locator": 1,
+          "cell": "N row col 0",
+          "literal": "37"
+        },
+        "reported_percentages.8.reported_pct": {
+          "locator": 5,
+          "cell": "row 4 col 0 percent",
+          "literal": "11"
+        },
+        "table.4.1": {
+          "locator": 5,
+          "cell": "row 4 col 1 count",
+          "literal": "8"
+        },
+        "reported_percentages.9.count": {
+          "locator": 5,
+          "cell": "row 4 col 1 count",
+          "literal": "8"
+        },
+        "reported_percentages.9.denominator": {
+          "locator": 1,
+          "cell": "N row col 2",
+          "literal": "25"
+        },
+        "reported_percentages.9.reported_pct": {
+          "locator": 5,
+          "cell": "row 4 col 1 percent",
+          "literal": "32"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Chi-squared test used for all categorical variables except time from note to enrollment for which Fisher exact test was used."
+      }
+    },
+    {
+      "id": "chk-10",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "Table 1, No LRTI group cause of respiratory failure, Neurologic row",
+      "source_locator": {
+        "source_id": "pmc_pmc12708615",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Neurologic 12 (25) 7 (32)",
+        "anchored_numbers": [
+          "12",
+          "25",
+          "7",
+          "32"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "N 37 49 25 22 Age, years (Median, Q1-Q3)",
+          "anchored_numbers": [
+            "37",
+            "49",
+            "25",
+            "22"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            12,
+            7
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 12,
+            "denominator": 49,
+            "reported_pct": 25,
+            "decimals": 0
+          },
+          {
+            "count": 7,
+            "denominator": 22,
+            "reported_pct": 32,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, Neurologic, derivation No LRTI, count",
+          "literal": "12"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1, Neurologic, derivation No LRTI, count",
+          "literal": "12"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "N row, derivation No LRTI",
+          "literal": "49"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Neurologic, derivation No LRTI, percentage",
+          "literal": "25"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1, Neurologic, validation No LRTI, count",
+          "literal": "7"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 1, Neurologic, validation No LRTI, count",
+          "literal": "7"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "N row, validation No LRTI",
+          "literal": "22"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Neurologic, validation No LRTI, percentage",
+          "literal": "32"
+        }
+      },
+      "counterfactual_summary": "12 of 49 is 24.49 percent, which rounds to 24; the printed 25 is 0.51 points above the exact value. The count 13 would give 27. The five printed counts of this block sum to 50, and 12 of 50 is 24.0 percent, so that denominator does not give 25 either. The validation cell, 7 of 22 = 31.82 percent, prints as 32 and reproduces.",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Patients with no clinical notes available prior to study enrollment were excluded (N = 7 derivation cohort, N = 12 validation cohort)."
+      }
+    },
+    {
+      "id": "chk-11",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 1, No LRTI group cause of respiratory failure, the other four rows",
+      "source_locator": {
+        "source_id": "pmc_pmc12708615",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Surgery 14 (29) 6 (27)",
+        "anchored_numbers": [
+          "14",
+          "29",
+          "6",
+          "27"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Cardiovascular 8 (16) 4 (18)",
+          "anchored_numbers": [
+            "8",
+            "16",
+            "4",
+            "18"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Non-LRTI infection 5 (10) 6 (27)",
+          "anchored_numbers": [
+            "5",
+            "10",
+            "6",
+            "27"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Other 11 (22) 2 (9)",
+          "anchored_numbers": [
+            "11",
+            "22",
+            "2",
+            "9"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12708615",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "N 37 49 25 22 Age, years (Median, Q1-Q3)",
+          "anchored_numbers": [
+            "37",
+            "49",
+            "25",
+            "22"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            14,
+            6
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            11,
+            2
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 14,
+            "denominator": 49,
+            "reported_pct": 29,
+            "decimals": 0
+          },
+          {
+            "count": 6,
+            "denominator": 22,
+            "reported_pct": 27,
+            "decimals": 0
+          },
+          {
+            "count": 8,
+            "denominator": 49,
+            "reported_pct": 16,
+            "decimals": 0
+          },
+          {
+            "count": 4,
+            "denominator": 22,
+            "reported_pct": 18,
+            "decimals": 0
+          },
+          {
+            "count": 5,
+            "denominator": 49,
+            "reported_pct": 10,
+            "decimals": 0
+          },
+          {
+            "count": 6,
+            "denominator": 22,
+            "reported_pct": 27,
+            "decimals": 0
+          },
+          {
+            "count": 11,
+            "denominator": 49,
+            "reported_pct": 22,
+            "decimals": 0
+          },
+          {
+            "count": 2,
+            "denominator": 22,
+            "reported_pct": 9,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, Surgery, derivation No LRTI, count",
+          "literal": "14"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1, Surgery, derivation No LRTI, count",
+          "literal": "14"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 4,
+          "cell": "N row, derivation No LRTI",
+          "literal": "49"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Surgery, derivation No LRTI, percentage",
+          "literal": "29"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1, Surgery, validation No LRTI, count",
+          "literal": "6"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 1, Surgery, validation No LRTI, count",
+          "literal": "6"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 4,
+          "cell": "N row, validation No LRTI",
+          "literal": "22"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Surgery, validation No LRTI, percentage",
+          "literal": "27"
+        },
+        "table.1.0": {
+          "locator": 1,
+          "cell": "Table 1, Cardiovascular, derivation No LRTI, count",
+          "literal": "8"
+        },
+        "reported_percentages.2.count": {
+          "locator": 1,
+          "cell": "Table 1, Cardiovascular, derivation No LRTI, count",
+          "literal": "8"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 4,
+          "cell": "N row, derivation No LRTI",
+          "literal": "49"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 1,
+          "cell": "Table 1, Cardiovascular, derivation No LRTI, percentage",
+          "literal": "16"
+        },
+        "table.1.1": {
+          "locator": 1,
+          "cell": "Table 1, Cardiovascular, validation No LRTI, count",
+          "literal": "4"
+        },
+        "reported_percentages.3.count": {
+          "locator": 1,
+          "cell": "Table 1, Cardiovascular, validation No LRTI, count",
+          "literal": "4"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 4,
+          "cell": "N row, validation No LRTI",
+          "literal": "22"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 1,
+          "cell": "Table 1, Cardiovascular, validation No LRTI, percentage",
+          "literal": "18"
+        },
+        "table.2.0": {
+          "locator": 2,
+          "cell": "Table 1, Non-LRTI infection, derivation No LRTI, count",
+          "literal": "5"
+        },
+        "reported_percentages.4.count": {
+          "locator": 2,
+          "cell": "Table 1, Non-LRTI infection, derivation No LRTI, count",
+          "literal": "5"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 4,
+          "cell": "N row, derivation No LRTI",
+          "literal": "49"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 2,
+          "cell": "Table 1, Non-LRTI infection, derivation No LRTI, percentage",
+          "literal": "10"
+        },
+        "table.2.1": {
+          "locator": 2,
+          "cell": "Table 1, Non-LRTI infection, validation No LRTI, count",
+          "literal": "6"
+        },
+        "reported_percentages.5.count": {
+          "locator": 2,
+          "cell": "Table 1, Non-LRTI infection, validation No LRTI, count",
+          "literal": "6"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 4,
+          "cell": "N row, validation No LRTI",
+          "literal": "22"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 2,
+          "cell": "Table 1, Non-LRTI infection, validation No LRTI, percentage",
+          "literal": "27"
+        },
+        "table.3.0": {
+          "locator": 3,
+          "cell": "Table 1, Other, derivation No LRTI, count",
+          "literal": "11"
+        },
+        "reported_percentages.6.count": {
+          "locator": 3,
+          "cell": "Table 1, Other, derivation No LRTI, count",
+          "literal": "11"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 4,
+          "cell": "N row, derivation No LRTI",
+          "literal": "49"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 3,
+          "cell": "Table 1, Other, derivation No LRTI, percentage",
+          "literal": "22"
+        },
+        "table.3.1": {
+          "locator": 3,
+          "cell": "Table 1, Other, validation No LRTI, count",
+          "literal": "2"
+        },
+        "reported_percentages.7.count": {
+          "locator": 3,
+          "cell": "Table 1, Other, validation No LRTI, count",
+          "literal": "2"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 4,
+          "cell": "N row, validation No LRTI",
+          "literal": "22"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 3,
+          "cell": "Table 1, Other, validation No LRTI, percentage",
+          "literal": "9"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Chi-squared test used for all categorical variables except time from note to enrollment for which Fisher exact test was used."
+      }
+    }
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Two single-cell percentages in Table 1 (White race, validation No LRTI; Neurologic cause, derivation No LRTI) do not round from their counts; the cohort accuracy claims do not use them."
+}
