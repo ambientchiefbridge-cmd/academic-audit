@@ -2,8 +2,8 @@
   "schema_version": "academic-audit-evidence-guide-export/1",
   "target_exchange_schema": "0.3-draft",
   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "generated_at_utc": "2026-12-25T08:26:58Z",
-  "record_count": 2610,
+  "generated_at_utc": "2026-12-25T08:46:24Z",
+  "record_count": 2611,
   "entries": [
     {
       "idempotency_key": "academic-audit-alzh-pmc10258627-1a99fea8067ed4a9",
@@ -206457,6 +206457,101 @@
               "role": "method_output",
               "uri": "https://academicaudit.site/audits/psyc-pmc6561293/",
               "text": "Completed deterministic verification checks within stated scope (Examined: JATS full-text XML, published statistics and tables. Not in scope: registry comparison, preprint-to-journal version alignment, citation and reference integrity, funding and competing-interest disclosures, textual overlap and paraphrasing.)."
+            }
+          ]
+        },
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "idempotency_key": "academic-audit-psyc-pmc6581260-731314767c5ae2fb",
+      "work_id": "psyc-pmc6581260",
+      "report_url": "https://academicaudit.site/audits/psyc-pmc6581260/",
+      "record": {
+        "publication_status": "",
+        "is_retracted": false,
+        "check_ids": [
+          "chk_fig12_n20_unique_sims",
+          "chk_fig12_n50_unique_sims",
+          "chk_fig11_s2_unique_sims",
+          "chk_fig12_n20_benchmark_fpr_repro",
+          "chk_fig12_n20_hbi_fpr_repro",
+          "chk_emp1_wilcoxon_repro",
+          "chk_funding_coi_clean"
+        ],
+        "schema_version": "0.3-draft",
+        "source_record_id": "academic-audit:psyc-pmc6581260",
+        "targets": [
+          {
+            "id": "paper",
+            "kind": "work",
+            "doi": "10.1371/journal.pcbi.1007043",
+            "pmid": "31211783",
+            "pmcid": "PMC6581260"
+          }
+        ],
+        "check": {
+          "family": "computational_reproducibility",
+          "method": {
+            "name": "Academic Audit Deterministic Forensic Kernel",
+            "uri": "https://academicaudit.site/methods/"
+          },
+          "target_refs": [
+            "paper"
+          ],
+          "coverage": "Examined: JATS full-text XML, funding and competing-interest disclosures, rerun with supplied data files. Not in scope: published statistics and tables, registry comparison, preprint-to-journal version alignment, citation and reference integrity, textual overlap and paraphrasing."
+        },
+        "provenance": {
+          "mode": "automated",
+          "producer": {
+            "name": "Academic Audit",
+            "url": "https://academicaudit.site/"
+          },
+          "performed_at": "2026-12-25",
+          "components": [
+            {
+              "kind": "tool",
+              "name": "academic-audit-verifier",
+              "version": "1.0.0",
+              "version_status": "reported"
+            },
+            {
+              "kind": "model",
+              "name": "antigravity-hourly",
+              "version": null,
+              "version_status": "reported"
+            }
+          ]
+        },
+        "execution": {
+          "status": "completed"
+        },
+        "result": {
+          "outcome": "flags_reported",
+          "summary": "This audit checked Piray et al. (2019, PLoS Computational Biology, PMC6581260) against its linked GitHub archive (payampiray/piray_etal_2019_ploscb, commit cb65338b). Although Figs 11 and 12 are described as 2,000 repeated simulations each, all four archived .mat summary files contain exact duplicate rows traced to rng('shuffle') calls in sim_sim_H.m (line 4) across 50-worker runs. For Fig 12B/D (N = 20 skewed), only 840 of 2,000 rows are unique (1,160 duplicates, 58.0%); deduplication shifts benchmark FPR from 0.0540 to 0.0643 and HBI FPR from 0.0790 to 0.0774, narrowing the gap from +0.0250 ",
+          "findings": [
+            {
+              "id": "chk_fig12_n20_unique_sims",
+              "code": "UNDECLARED_SUBSET_DEPENDENCE",
+              "check_type": "reexecution_sandbox"
+            },
+            {
+              "id": "chk_fig12_n50_unique_sims",
+              "code": "UNDECLARED_SUBSET_DEPENDENCE",
+              "check_type": "reexecution_sandbox"
+            },
+            {
+              "id": "chk_fig11_s2_unique_sims",
+              "code": "UNDECLARED_SUBSET_DEPENDENCE",
+              "check_type": "reexecution_sandbox"
+            }
+          ],
+          "evidence": [
+            {
+              "status": "available",
+              "role": "method_output",
+              "uri": "https://academicaudit.site/audits/psyc-pmc6581260/",
+              "text": "Deterministic base-branch forensic kernel verification bundle (work_id=psyc-pmc6581260, payload_sha256=731314767c5ae2fb)."
             }
           ]
         },
