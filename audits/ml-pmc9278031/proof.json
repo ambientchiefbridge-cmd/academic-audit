@@ -1,0 +1,2753 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc9278031",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This check looked at the patient and treatment tables and at numbers the text repeats from them. Most table percentages reproduce from their counts, but five treatment cells do not, the largest being radiation therapy (16.5% printed, 14.1% from 53/376). The race p-value prints <0.001 but the counts give 0.003. The text also gives a C-index of 7.30 where Table 4 gives 0.730, swaps the sensitivity and specificity of the automated ensemble, and gives a McNemar p of 0.029 where Table 3 gives 0.004.",
+  "work_meta": {
+    "title": "Prediction of lung malignancy progression and survival with machine learning based on pre-treatment FDG-PET/CT.",
+    "doi": "10.1016/j.ebiom.2022.104127",
+    "pmcid": "PMC9278031",
+    "openalex_id": "",
+    "pub_year": 2022,
+    "journal_name": "EBioMedicine",
+    "journal_issn": "2352-3964",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Brian Huang",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "John Sollee",
+        "orcid": "0000-0002-8066-4418",
+        "position": "middle"
+      },
+      {
+        "name": "Yong-Heng Luo",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Ashwin Reddy",
+        "orcid": "0000-0003-0267-7878",
+        "position": "middle"
+      },
+      {
+        "name": "Harrison Xiao Bai",
+        "orcid": "0000-0002-7460-8866",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Perelman School of Medicine at the University of Pennsylvania",
+        "ror": null
+      },
+      {
+        "name": "Johns Hopkins University",
+        "ror": null
+      },
+      {
+        "name": "Warren Alpert Medical School of Brown University",
+        "ror": null
+      },
+      {
+        "name": "Duke University School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NHLBI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Abstract: PET+CT ensemble with manual masks gives accuracy 0.790 and AUC 0.876; CT only gives accuracy 0.723 and AUC 0.888",
+      "location": "Abstract, Findings; Table 3 manual-mask CNN rows",
+      "status": "untested",
+      "reason": "Accuracy and AUC are printed without a test-set count or ROC counts; the printed adjusted-Wald bounds cannot be bound to a denominator (see report.md)."
+    },
+    {
+      "role": "abstract",
+      "claim": "1168 nodules, 792 progression and 376 progression-free",
+      "location": "Abstract, Findings; Results, patient cohort",
+      "status": "explained",
+      "reason": "Totals are the denominators of the sealed Table 1 checks t1-sex and t1-diagnosis-method; the sums 792 and 376 reproduce in every Table 1 block."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 sex percentages and p = 0.953",
+      "location": "Table 1, Sex",
+      "status": "pass",
+      "check_id": "t1-sex"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 diagnosis-method percentages and p = 0.235",
+      "location": "Table 1, Diagnosis Method",
+      "status": "pass",
+      "check_id": "t1-diagnosis-method"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 race percentages and counts",
+      "location": "Table 1, Race",
+      "status": "pass",
+      "check_id": "t1-race-percentages"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 histology percentages and counts",
+      "location": "Table 1, Histologically Confirmed Diagnosis Summary",
+      "status": "pass",
+      "check_id": "t1-histology-percentages"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 chemotherapy percentages 27.0% (215) and 3.0% (11)",
+      "location": "Table 1, Treatments",
+      "status": "discrepancy",
+      "check_id": "t1-chemo-percentages"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 chemotherapy p < 0.001",
+      "location": "Table 1, Treatments",
+      "status": "pass",
+      "check_id": "t1-chemo-p"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 radiation therapy percentages 26.5% (211) and 16.5% (53)",
+      "location": "Table 1, Treatments",
+      "status": "discrepancy",
+      "check_id": "t1-radiation-percentages"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 radiation therapy p < 0.001",
+      "location": "Table 1, Treatments",
+      "status": "pass",
+      "check_id": "t1-radiation-p"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 immunotherapy percentages 8.1% (64) and 3.3% (12)",
+      "location": "Table 1, Treatments",
+      "status": "discrepancy",
+      "check_id": "t1-immunotherapy-percentages"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 immunotherapy p = 0.002",
+      "location": "Table 1, Treatments",
+      "status": "pass",
+      "check_id": "t1-immunotherapy-p"
+    },
+    {
+      "role": "table",
+      "claim": "Results: CT-only RSF C-index 7.30 (manual deep-learning masks)",
+      "location": "Results, overall survival model performance",
+      "status": "discrepancy",
+      "check_id": "claim-cindex-ct-manual-dl"
+    },
+    {
+      "role": "table",
+      "claim": "Results: automated PET+CT ensemble sensitivity 0.821",
+      "location": "Results, progression model performance",
+      "status": "discrepancy",
+      "check_id": "claim-sens-ens-auto"
+    },
+    {
+      "role": "table",
+      "claim": "Results: automated PET+CT ensemble specificity 0.813",
+      "location": "Results, progression model performance",
+      "status": "discrepancy",
+      "check_id": "claim-spec-ens-auto"
+    },
+    {
+      "role": "table",
+      "claim": "Results: McNemar p = 0.029 for accuracy, PET+CT ensemble vs PET (manual masks)",
+      "location": "Results, progression model performance",
+      "status": "discrepancy",
+      "check_id": "claim-mcnemar-acc-pet-ens-manual"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 race p < 0.001 (5 x 2 chi-squared); recomputed 0.0034",
+      "location": "Table 1, Race",
+      "status": "discrepancy",
+      "check_id": "t1-race-p"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 age and maximum SUV comparisons (t tests)",
+      "location": "Table 1, Age and MaxSUV rows",
+      "status": "inconclusive",
+      "reason": "The t statistics are not printed; the values derived from the printed means, SDs and counts (age p < 0.001; maxSUV p = 0.0196, printed 0.020) are reported in report.md but not bound."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 nnU-Net AUC, accuracy, sensitivity and specificity",
+      "location": "Table 2",
+      "status": "untested",
+      "reason": "No counts or denominators are printed for these rates, so no kernel check can bind them."
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 CNN 95% confidence intervals (adjusted Wald)",
+      "location": "Table 3, CNN rows",
+      "status": "inconclusive",
+      "reason": "Test-set denominators are not printed and no kernel mode checks a single-rate interval; the 18 intervals are centred on their point estimates, which an adjusted Wald interval is not (see report.md)."
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 McNemar p-values other than the sealed accuracy comparison",
+      "location": "Table 3, McNemar blocks",
+      "status": "untested",
+      "reason": "Discordant-pair counts are not printed, so the McNemar statistics cannot be recomputed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 4 and Table 5 bootstrap C-indices and confidence intervals",
+      "location": "Table 4; Table 5",
+      "status": "untested",
+      "reason": "Bootstrap resamples are not available; the printed intervals are containment-only and were not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Text: automated PET deep-learning RSF C-index 0.567 vs Table 4 0.568",
+      "location": "Results, overall survival model performance",
+      "status": "explained",
+      "reason": "Gap 0.001 equals the sum of the two half-units at three decimals, so it is inside tolerance."
+    },
+    {
+      "role": "table",
+      "claim": "Kaplan-Meier group counts (62 + 57, 66 + 53, 59 + 60, 69 + 50)",
+      "location": "Results, overall survival model performance",
+      "status": "explained",
+      "reason": "Each pair sums to 119; used only to infer the test-set size in report.md, not a checked claim."
+    },
+    {
+      "role": "supplement",
+      "claim": "Appendices A to F (scan protocols, second manual segmentation, p-value chart, Kaplan-Meier curves, maxSUV and AJCC comparisons, harmonization p-values)",
+      "location": "Appendices A to F",
+      "status": "unavailable",
+      "reason": "The appendices are not in the JATS XML that was audited."
+    }
+  ],
+  "checks": [
+    {
+      "id": "t1-sex",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9278031",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.984 PET Lesion Volume (SD) 27,575 (68,507) 27,626 (73,039) 0.991 Sex (Nodule Count) 0.953 Male 48.5% (384) 48.7% (183) Female 51.5% (408) 51.3% (193) Diagnosis Method (Nodule Count) 0.235 Biopsy 41.8% (331) 45.5%",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "anchored_numbers": [
+          "48.5",
+          "384",
+          "48.7",
+          "183"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            384,
+            183
+          ],
+          [
+            408,
+            193
+          ]
+        ],
+        "reported_col_totals": [
+          792,
+          376
+        ],
+        "reported_percentages": [
+          {
+            "count": 384,
+            "denominator": 792,
+            "reported_pct": 48.5,
+            "decimals": 1
+          },
+          {
+            "count": 183,
+            "denominator": 376,
+            "reported_pct": 48.7,
+            "decimals": 1
+          },
+          {
+            "count": 408,
+            "denominator": 792,
+            "reported_pct": 51.5,
+            "decimals": 1
+          },
+          {
+            "count": 193,
+            "denominator": 376,
+            "reported_pct": 51.3,
+            "decimals": 1
+          }
+        ],
+        "reported_p": 0.953,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "test_method": "chi2_uncorrected"
+      },
+      "falsification_checks": {
+        "methods_quote": "between patients with progressive and non-progressive nodules for continuous variables, and Chi-squared tests were used to evaluate differences in proportions between the groups for categorical variables. For progression CNN model evaluation metrics,"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "lung carcinoma. Table 1 Clinical Feature Summary Variable Progression No Progression P -value Total Nodule Count 792 376 Age (SD) 66.54 (13.93) 69.66 (10.69) <0.001 MaxSUV Uptake (SD) 8.64 (7.40) 9.72 (7.34) 0.020",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "792",
+            "376"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "27,575 (68,507) 27,626 (73,039) 0.991 Sex (Nodule Count) 0.953 Male 48.5% (384) 48.7% (183) Female 51.5% (408) 51.3% (193) Diagnosis Method (Nodule Count) 0.235 Biopsy 41.8% (331) 45.5% (171) Surgery 58.2% (461) 54.5%",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "51.5",
+            "408",
+            "51.3",
+            "193"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(66,850) 26,012 (72,518) 0.984 PET Lesion Volume (SD) 27,575 (68,507) 27,626 (73,039) 0.991 Sex (Nodule Count) 0.953 Male 48.5% (384) 48.7% (183) Female 51.5% (408) 51.3% (193) Diagnosis Method (Nodule Count)",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "0.953"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed 0 = 384",
+          "literal": "384"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "printed 1 = 183",
+          "literal": "183"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "printed 0 = 408",
+          "literal": "408"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "printed 1 = 193",
+          "literal": "193"
+        },
+        "reported_col_totals.0": {
+          "locator": 1,
+          "cell": "printed 0 = 792",
+          "literal": "792"
+        },
+        "reported_col_totals.1": {
+          "locator": 1,
+          "cell": "printed 1 = 376",
+          "literal": "376"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed count = 384",
+          "literal": "384"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "printed denominator = 792",
+          "literal": "792"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 48.5",
+          "literal": "48.5"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "printed count = 183",
+          "literal": "183"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "printed denominator = 376",
+          "literal": "376"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 48.7",
+          "literal": "48.7"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "printed count = 408",
+          "literal": "408"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "printed denominator = 792",
+          "literal": "792"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 51.5",
+          "literal": "51.5"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "printed count = 193",
+          "literal": "193"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "printed denominator = 376",
+          "literal": "376"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 51.3",
+          "literal": "51.3"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "printed reported_p = 0.953",
+          "literal": "0.953"
+        }
+      }
+    },
+    {
+      "id": "t1-diagnosis-method",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9278031",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "48.5% (384) 48.7% (183) Female 51.5% (408) 51.3% (193) Diagnosis Method (Nodule Count) 0.235 Biopsy 41.8% (331) 45.5% (171) Surgery 58.2% (461) 54.5% (205) Race (Nodule Count) <0.001 White 68.6% (543) 75.3% (283) African",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "anchored_numbers": [
+          "41.8",
+          "331",
+          "45.5",
+          "171"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            331,
+            171
+          ],
+          [
+            461,
+            205
+          ]
+        ],
+        "reported_col_totals": [
+          792,
+          376
+        ],
+        "reported_percentages": [
+          {
+            "count": 331,
+            "denominator": 792,
+            "reported_pct": 41.8,
+            "decimals": 1
+          },
+          {
+            "count": 171,
+            "denominator": 376,
+            "reported_pct": 45.5,
+            "decimals": 1
+          },
+          {
+            "count": 461,
+            "denominator": 792,
+            "reported_pct": 58.2,
+            "decimals": 1
+          },
+          {
+            "count": 205,
+            "denominator": 376,
+            "reported_pct": 54.5,
+            "decimals": 1
+          }
+        ],
+        "reported_p": 0.235,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "test_method": "chi2_uncorrected"
+      },
+      "falsification_checks": {
+        "methods_quote": "between patients with progressive and non-progressive nodules for continuous variables, and Chi-squared tests were used to evaluate differences in proportions between the groups for categorical variables. For progression CNN model evaluation metrics,"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "lung carcinoma. Table 1 Clinical Feature Summary Variable Progression No Progression P -value Total Nodule Count 792 376 Age (SD) 66.54 (13.93) 69.66 (10.69) <0.001 MaxSUV Uptake (SD) 8.64 (7.40) 9.72 (7.34) 0.020",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "792",
+            "376"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "51.5% (408) 51.3% (193) Diagnosis Method (Nodule Count) 0.235 Biopsy 41.8% (331) 45.5% (171) Surgery 58.2% (461) 54.5% (205) Race (Nodule Count) <0.001 White 68.6% (543) 75.3% (283) African American 15.9% (126) 12.0%",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "58.2",
+            "461",
+            "54.5",
+            "205"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0.991 Sex (Nodule Count) 0.953 Male 48.5% (384) 48.7% (183) Female 51.5% (408) 51.3% (193) Diagnosis Method (Nodule Count) 0.235 Biopsy 41.8% (331) 45.5% (171) Surgery 58.2% (461) 54.5% (205) Race (Nodule Count) <0.001",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "0.235"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed 0 = 331",
+          "literal": "331"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "printed 1 = 171",
+          "literal": "171"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "printed 0 = 461",
+          "literal": "461"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "printed 1 = 205",
+          "literal": "205"
+        },
+        "reported_col_totals.0": {
+          "locator": 1,
+          "cell": "printed 0 = 792",
+          "literal": "792"
+        },
+        "reported_col_totals.1": {
+          "locator": 1,
+          "cell": "printed 1 = 376",
+          "literal": "376"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed count = 331",
+          "literal": "331"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "printed denominator = 792",
+          "literal": "792"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 41.8",
+          "literal": "41.8"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "printed count = 171",
+          "literal": "171"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "printed denominator = 376",
+          "literal": "376"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 45.5",
+          "literal": "45.5"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "printed count = 461",
+          "literal": "461"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "printed denominator = 792",
+          "literal": "792"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 58.2",
+          "literal": "58.2"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "printed count = 205",
+          "literal": "205"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "printed denominator = 376",
+          "literal": "376"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 54.5",
+          "literal": "54.5"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "printed reported_p = 0.235",
+          "literal": "0.235"
+        }
+      }
+    },
+    {
+      "id": "t1-race-percentages",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9278031",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Biopsy 41.8% (331) 45.5% (171) Surgery 58.2% (461) 54.5% (205) Race (Nodule Count) <0.001 White 68.6% (543) 75.3% (283) African American 15.9% (126) 12.0% (45) Asian/Pacific Islander 12.5% (99) 12.8% (48) Other",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "anchored_numbers": [
+          "68.6",
+          "543",
+          "75.3",
+          "283"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            543,
+            283
+          ],
+          [
+            126,
+            45
+          ],
+          [
+            99,
+            48
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            15,
+            0
+          ]
+        ],
+        "reported_col_totals": [
+          792,
+          376
+        ],
+        "reported_percentages": [
+          {
+            "count": 543,
+            "denominator": 792,
+            "reported_pct": 68.6,
+            "decimals": 1
+          },
+          {
+            "count": 283,
+            "denominator": 376,
+            "reported_pct": 75.3,
+            "decimals": 1
+          },
+          {
+            "count": 126,
+            "denominator": 792,
+            "reported_pct": 15.9,
+            "decimals": 1
+          },
+          {
+            "count": 45,
+            "denominator": 376,
+            "reported_pct": 12.0,
+            "decimals": 1
+          },
+          {
+            "count": 99,
+            "denominator": 792,
+            "reported_pct": 12.5,
+            "decimals": 1
+          },
+          {
+            "count": 48,
+            "denominator": 376,
+            "reported_pct": 12.8,
+            "decimals": 1
+          },
+          {
+            "count": 9,
+            "denominator": 792,
+            "reported_pct": 1.1,
+            "decimals": 1
+          },
+          {
+            "count": 0,
+            "denominator": 376,
+            "reported_pct": 0.0,
+            "decimals": 1
+          },
+          {
+            "count": 15,
+            "denominator": 792,
+            "reported_pct": 1.9,
+            "decimals": 1
+          },
+          {
+            "count": 0,
+            "denominator": 376,
+            "reported_pct": 0.0,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "between patients with progressive and non-progressive nodules for continuous variables, and Chi-squared tests were used to evaluate differences in proportions between the groups for categorical variables. For progression CNN model evaluation metrics,"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(461) 54.5% (205) Race (Nodule Count) <0.001 White 68.6% (543) 75.3% (283) African American 15.9% (126) 12.0% (45) Asian/Pacific Islander 12.5% (99) 12.8% (48) Other 1.1% (9) 0% (0) Unknown 1.9% (15) 0% (0)",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "15.9",
+            "126",
+            "12.0",
+            "45"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "White 68.6% (543) 75.3% (283) African American 15.9% (126) 12.0% (45) Asian/Pacific Islander 12.5% (99) 12.8% (48) Other 1.1% (9) 0% (0) Unknown 1.9% (15) 0% (0) Treatments (Nodule Count) Chemotherapy 27.0%",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "12.5",
+            "99",
+            "12.8",
+            "48"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "African American 15.9% (126) 12.0% (45) Asian/Pacific Islander 12.5% (99) 12.8% (48) Other 1.1% (9) 0% (0) Unknown 1.9% (15) 0% (0) Treatments (Nodule Count) Chemotherapy 27.0% (215) 3.0% (11) <0.001",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "1.1",
+            "9",
+            "0"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(126) 12.0% (45) Asian/Pacific Islander 12.5% (99) 12.8% (48) Other 1.1% (9) 0% (0) Unknown 1.9% (15) 0% (0) Treatments (Nodule Count) Chemotherapy 27.0% (215) 3.0% (11) <0.001 Radiation therapy 26.5%",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "1.9",
+            "15",
+            "0"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "lung carcinoma. Table 1 Clinical Feature Summary Variable Progression No Progression P -value Total Nodule Count 792 376 Age (SD) 66.54 (13.93) 69.66 (10.69) <0.001 MaxSUV Uptake (SD) 8.64 (7.40) 9.72 (7.34) 0.020",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "792",
+            "376"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed 0 = 543",
+          "literal": "543"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "printed 1 = 283",
+          "literal": "283"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "printed 0 = 126",
+          "literal": "126"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "printed 1 = 45",
+          "literal": "45"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "printed 0 = 99",
+          "literal": "99"
+        },
+        "table.2.1": {
+          "locator": 0,
+          "cell": "printed 1 = 48",
+          "literal": "48"
+        },
+        "table.3.0": {
+          "locator": 1,
+          "cell": "printed 0 = 9",
+          "literal": "9"
+        },
+        "table.3.1": {
+          "locator": 1,
+          "cell": "printed 1 = 0",
+          "literal": "0"
+        },
+        "table.4.0": {
+          "locator": 1,
+          "cell": "printed 0 = 15",
+          "literal": "15"
+        },
+        "table.4.1": {
+          "locator": 1,
+          "cell": "printed 1 = 0",
+          "literal": "0"
+        },
+        "reported_col_totals.0": {
+          "locator": 5,
+          "cell": "printed 0 = 792",
+          "literal": "792"
+        },
+        "reported_col_totals.1": {
+          "locator": 5,
+          "cell": "printed 1 = 376",
+          "literal": "376"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed count = 543",
+          "literal": "543"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 5,
+          "cell": "printed denominator = 792",
+          "literal": "792"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 68.6",
+          "literal": "68.6"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "printed count = 283",
+          "literal": "283"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 5,
+          "cell": "printed denominator = 376",
+          "literal": "376"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 75.3",
+          "literal": "75.3"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "printed count = 126",
+          "literal": "126"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 5,
+          "cell": "printed denominator = 792",
+          "literal": "792"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 15.9",
+          "literal": "15.9"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "printed count = 45",
+          "literal": "45"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 5,
+          "cell": "printed denominator = 376",
+          "literal": "376"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 12.0",
+          "literal": "12.0"
+        },
+        "reported_percentages.4.count": {
+          "locator": 0,
+          "cell": "printed count = 99",
+          "literal": "99"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 5,
+          "cell": "printed denominator = 792",
+          "literal": "792"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 12.5",
+          "literal": "12.5"
+        },
+        "reported_percentages.5.count": {
+          "locator": 0,
+          "cell": "printed count = 48",
+          "literal": "48"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 5,
+          "cell": "printed denominator = 376",
+          "literal": "376"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 12.8",
+          "literal": "12.8"
+        },
+        "reported_percentages.6.count": {
+          "locator": 1,
+          "cell": "printed count = 9",
+          "literal": "9"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 5,
+          "cell": "printed denominator = 792",
+          "literal": "792"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 1,
+          "cell": "printed reported_pct = 1.1",
+          "literal": "1.1"
+        },
+        "reported_percentages.7.count": {
+          "locator": 1,
+          "cell": "printed count = 0",
+          "literal": "0"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 5,
+          "cell": "printed denominator = 376",
+          "literal": "376"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 1,
+          "cell": "printed reported_pct = 0",
+          "literal": "0"
+        },
+        "reported_percentages.8.count": {
+          "locator": 1,
+          "cell": "printed count = 15",
+          "literal": "15"
+        },
+        "reported_percentages.8.denominator": {
+          "locator": 5,
+          "cell": "printed denominator = 792",
+          "literal": "792"
+        },
+        "reported_percentages.8.reported_pct": {
+          "locator": 1,
+          "cell": "printed reported_pct = 1.9",
+          "literal": "1.9"
+        },
+        "reported_percentages.9.count": {
+          "locator": 1,
+          "cell": "printed count = 0",
+          "literal": "0"
+        },
+        "reported_percentages.9.denominator": {
+          "locator": 5,
+          "cell": "printed denominator = 376",
+          "literal": "376"
+        },
+        "reported_percentages.9.reported_pct": {
+          "locator": 1,
+          "cell": "printed reported_pct = 0",
+          "literal": "0"
+        }
+      }
+    },
+    {
+      "id": "t1-histology-percentages",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9278031",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Diagnosis Summary Progression (Nodule Count) No Progression (Nodule Count) Adenocarcinoma 62.4% (494) Adenocarcinoma 65.4% (246) Squamous Cell Carcinoma 14.9% (118) Squamous Cell Carcinoma 16.2% (61) Lymphoma 4.2% (33)",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "anchored_numbers": [
+          "62.4",
+          "494",
+          "65.4",
+          "246"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            494,
+            246
+          ],
+          [
+            118,
+            61
+          ],
+          [
+            33,
+            6
+          ],
+          [
+            57,
+            10
+          ],
+          [
+            37,
+            27
+          ],
+          [
+            23,
+            18
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            10,
+            0
+          ],
+          [
+            8,
+            3
+          ]
+        ],
+        "reported_col_totals": [
+          792,
+          376
+        ],
+        "reported_percentages": [
+          {
+            "count": 494,
+            "denominator": 792,
+            "reported_pct": 62.4,
+            "decimals": 1
+          },
+          {
+            "count": 246,
+            "denominator": 376,
+            "reported_pct": 65.4,
+            "decimals": 1
+          },
+          {
+            "count": 118,
+            "denominator": 792,
+            "reported_pct": 14.9,
+            "decimals": 1
+          },
+          {
+            "count": 61,
+            "denominator": 376,
+            "reported_pct": 16.2,
+            "decimals": 1
+          },
+          {
+            "count": 33,
+            "denominator": 792,
+            "reported_pct": 4.2,
+            "decimals": 1
+          },
+          {
+            "count": 6,
+            "denominator": 376,
+            "reported_pct": 1.6,
+            "decimals": 1
+          },
+          {
+            "count": 57,
+            "denominator": 792,
+            "reported_pct": 7.2,
+            "decimals": 1
+          },
+          {
+            "count": 10,
+            "denominator": 376,
+            "reported_pct": 2.7,
+            "decimals": 1
+          },
+          {
+            "count": 37,
+            "denominator": 792,
+            "reported_pct": 4.7,
+            "decimals": 1
+          },
+          {
+            "count": 27,
+            "denominator": 376,
+            "reported_pct": 7.2,
+            "decimals": 1
+          },
+          {
+            "count": 23,
+            "denominator": 792,
+            "reported_pct": 2.9,
+            "decimals": 1
+          },
+          {
+            "count": 18,
+            "denominator": 376,
+            "reported_pct": 4.8,
+            "decimals": 1
+          },
+          {
+            "count": 12,
+            "denominator": 792,
+            "reported_pct": 1.5,
+            "decimals": 1
+          },
+          {
+            "count": 5,
+            "denominator": 376,
+            "reported_pct": 1.3,
+            "decimals": 1
+          },
+          {
+            "count": 10,
+            "denominator": 792,
+            "reported_pct": 1.3,
+            "decimals": 1
+          },
+          {
+            "count": 0,
+            "denominator": 376,
+            "reported_pct": 0.0,
+            "decimals": 1
+          },
+          {
+            "count": 8,
+            "denominator": 792,
+            "reported_pct": 1.0,
+            "decimals": 1
+          },
+          {
+            "count": 3,
+            "denominator": 376,
+            "reported_pct": 0.8,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "between patients with progressive and non-progressive nodules for continuous variables, and Chi-squared tests were used to evaluate differences in proportions between the groups for categorical variables. For progression CNN model evaluation metrics,"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(Nodule Count) Adenocarcinoma 62.4% (494) Adenocarcinoma 65.4% (246) Squamous Cell Carcinoma 14.9% (118) Squamous Cell Carcinoma 16.2% (61) Lymphoma 4.2% (33) Lymphoma 1.6% (6) Metastasis 7.2% (57) Metastasis 2.7% (10) Unspecified",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "14.9",
+            "118",
+            "16.2",
+            "61"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "65.4% (246) Squamous Cell Carcinoma 14.9% (118) Squamous Cell Carcinoma 16.2% (61) Lymphoma 4.2% (33) Lymphoma 1.6% (6) Metastasis 7.2% (57) Metastasis 2.7% (10) Unspecified SCLC 4.7% (37) Unspecified SCLC 7.2%",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "4.2",
+            "33",
+            "1.6",
+            "6"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "14.9% (118) Squamous Cell Carcinoma 16.2% (61) Lymphoma 4.2% (33) Lymphoma 1.6% (6) Metastasis 7.2% (57) Metastasis 2.7% (10) Unspecified SCLC 4.7% (37) Unspecified SCLC 7.2% (27) Unspecified NSCLC 2.9% (23) Unspecified",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "7.2",
+            "57",
+            "2.7",
+            "10"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Lymphoma 4.2% (33) Lymphoma 1.6% (6) Metastasis 7.2% (57) Metastasis 2.7% (10) Unspecified SCLC 4.7% (37) Unspecified SCLC 7.2% (27) Unspecified NSCLC 2.9% (23) Unspecified NSCLC 4.8% (18) Carcinoid 1.5% (12) Carcinoid 1.3%",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "4.7",
+            "37",
+            "7.2",
+            "27"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Metastasis 2.7% (10) Unspecified SCLC 4.7% (37) Unspecified SCLC 7.2% (27) Unspecified NSCLC 2.9% (23) Unspecified NSCLC 4.8% (18) Carcinoid 1.5% (12) Carcinoid 1.3% (5) Neuroendocrine 1.3% (10) Neuroendocrine 0% (0) Other",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "2.9",
+            "23",
+            "4.8",
+            "18"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Unspecified SCLC 7.2% (27) Unspecified NSCLC 2.9% (23) Unspecified NSCLC 4.8% (18) Carcinoid 1.5% (12) Carcinoid 1.3% (5) Neuroendocrine 1.3% (10) Neuroendocrine 0% (0) Other 1.0% (8) Other 0.8% (3)",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "1.5",
+            "12",
+            "1.3",
+            "5"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "2.9% (23) Unspecified NSCLC 4.8% (18) Carcinoid 1.5% (12) Carcinoid 1.3% (5) Neuroendocrine 1.3% (10) Neuroendocrine 0% (0) Other 1.0% (8) Other 0.8% (3)",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "1.3",
+            "10",
+            "0"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Carcinoid 1.5% (12) Carcinoid 1.3% (5) Neuroendocrine 1.3% (10) Neuroendocrine 0% (0) Other 1.0% (8) Other 0.8% (3)",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "1.0",
+            "8",
+            "0.8",
+            "3"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "lung carcinoma. Table 1 Clinical Feature Summary Variable Progression No Progression P -value Total Nodule Count 792 376 Age (SD) 66.54 (13.93) 69.66 (10.69) <0.001 MaxSUV Uptake (SD) 8.64 (7.40) 9.72 (7.34) 0.020",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "792",
+            "376"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed 0 = 494",
+          "literal": "494"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "printed 1 = 246",
+          "literal": "246"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "printed 0 = 118",
+          "literal": "118"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "printed 1 = 61",
+          "literal": "61"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "printed 0 = 33",
+          "literal": "33"
+        },
+        "table.2.1": {
+          "locator": 1,
+          "cell": "printed 1 = 6",
+          "literal": "6"
+        },
+        "table.3.0": {
+          "locator": 1,
+          "cell": "printed 0 = 57",
+          "literal": "57"
+        },
+        "table.3.1": {
+          "locator": 1,
+          "cell": "printed 1 = 10",
+          "literal": "10"
+        },
+        "table.4.0": {
+          "locator": 2,
+          "cell": "printed 0 = 37",
+          "literal": "37"
+        },
+        "table.4.1": {
+          "locator": 3,
+          "cell": "printed 1 = 27",
+          "literal": "27"
+        },
+        "table.5.0": {
+          "locator": 3,
+          "cell": "printed 0 = 23",
+          "literal": "23"
+        },
+        "table.5.1": {
+          "locator": 4,
+          "cell": "printed 1 = 18",
+          "literal": "18"
+        },
+        "table.6.0": {
+          "locator": 4,
+          "cell": "printed 0 = 12",
+          "literal": "12"
+        },
+        "table.6.1": {
+          "locator": 5,
+          "cell": "printed 1 = 5",
+          "literal": "5"
+        },
+        "table.7.0": {
+          "locator": 1,
+          "cell": "printed 0 = 10",
+          "literal": "10"
+        },
+        "table.7.1": {
+          "locator": 5,
+          "cell": "printed 1 = 0",
+          "literal": "0"
+        },
+        "table.8.0": {
+          "locator": 6,
+          "cell": "printed 0 = 8",
+          "literal": "8"
+        },
+        "table.8.1": {
+          "locator": 6,
+          "cell": "printed 1 = 3",
+          "literal": "3"
+        },
+        "reported_col_totals.0": {
+          "locator": 9,
+          "cell": "printed 0 = 792",
+          "literal": "792"
+        },
+        "reported_col_totals.1": {
+          "locator": 9,
+          "cell": "printed 1 = 376",
+          "literal": "376"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed count = 494",
+          "literal": "494"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 9,
+          "cell": "printed denominator = 792",
+          "literal": "792"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 62.4",
+          "literal": "62.4"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "printed count = 246",
+          "literal": "246"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 9,
+          "cell": "printed denominator = 376",
+          "literal": "376"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 65.4",
+          "literal": "65.4"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "printed count = 118",
+          "literal": "118"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 9,
+          "cell": "printed denominator = 792",
+          "literal": "792"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 14.9",
+          "literal": "14.9"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "printed count = 61",
+          "literal": "61"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 9,
+          "cell": "printed denominator = 376",
+          "literal": "376"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 16.2",
+          "literal": "16.2"
+        },
+        "reported_percentages.4.count": {
+          "locator": 0,
+          "cell": "printed count = 33",
+          "literal": "33"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 9,
+          "cell": "printed denominator = 792",
+          "literal": "792"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 4.2",
+          "literal": "4.2"
+        },
+        "reported_percentages.5.count": {
+          "locator": 1,
+          "cell": "printed count = 6",
+          "literal": "6"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 9,
+          "cell": "printed denominator = 376",
+          "literal": "376"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 1,
+          "cell": "printed reported_pct = 1.6",
+          "literal": "1.6"
+        },
+        "reported_percentages.6.count": {
+          "locator": 1,
+          "cell": "printed count = 57",
+          "literal": "57"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 9,
+          "cell": "printed denominator = 792",
+          "literal": "792"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 1,
+          "cell": "printed reported_pct = 7.2",
+          "literal": "7.2"
+        },
+        "reported_percentages.7.count": {
+          "locator": 1,
+          "cell": "printed count = 10",
+          "literal": "10"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 9,
+          "cell": "printed denominator = 376",
+          "literal": "376"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 1,
+          "cell": "printed reported_pct = 2.7",
+          "literal": "2.7"
+        },
+        "reported_percentages.8.count": {
+          "locator": 2,
+          "cell": "printed count = 37",
+          "literal": "37"
+        },
+        "reported_percentages.8.denominator": {
+          "locator": 9,
+          "cell": "printed denominator = 792",
+          "literal": "792"
+        },
+        "reported_percentages.8.reported_pct": {
+          "locator": 2,
+          "cell": "printed reported_pct = 4.7",
+          "literal": "4.7"
+        },
+        "reported_percentages.9.count": {
+          "locator": 3,
+          "cell": "printed count = 27",
+          "literal": "27"
+        },
+        "reported_percentages.9.denominator": {
+          "locator": 9,
+          "cell": "printed denominator = 376",
+          "literal": "376"
+        },
+        "reported_percentages.9.reported_pct": {
+          "locator": 1,
+          "cell": "printed reported_pct = 7.2",
+          "literal": "7.2"
+        },
+        "reported_percentages.10.count": {
+          "locator": 3,
+          "cell": "printed count = 23",
+          "literal": "23"
+        },
+        "reported_percentages.10.denominator": {
+          "locator": 9,
+          "cell": "printed denominator = 792",
+          "literal": "792"
+        },
+        "reported_percentages.10.reported_pct": {
+          "locator": 3,
+          "cell": "printed reported_pct = 2.9",
+          "literal": "2.9"
+        },
+        "reported_percentages.11.count": {
+          "locator": 4,
+          "cell": "printed count = 18",
+          "literal": "18"
+        },
+        "reported_percentages.11.denominator": {
+          "locator": 9,
+          "cell": "printed denominator = 376",
+          "literal": "376"
+        },
+        "reported_percentages.11.reported_pct": {
+          "locator": 4,
+          "cell": "printed reported_pct = 4.8",
+          "literal": "4.8"
+        },
+        "reported_percentages.12.count": {
+          "locator": 4,
+          "cell": "printed count = 12",
+          "literal": "12"
+        },
+        "reported_percentages.12.denominator": {
+          "locator": 9,
+          "cell": "printed denominator = 792",
+          "literal": "792"
+        },
+        "reported_percentages.12.reported_pct": {
+          "locator": 4,
+          "cell": "printed reported_pct = 1.5",
+          "literal": "1.5"
+        },
+        "reported_percentages.13.count": {
+          "locator": 5,
+          "cell": "printed count = 5",
+          "literal": "5"
+        },
+        "reported_percentages.13.denominator": {
+          "locator": 9,
+          "cell": "printed denominator = 376",
+          "literal": "376"
+        },
+        "reported_percentages.13.reported_pct": {
+          "locator": 4,
+          "cell": "printed reported_pct = 1.3",
+          "literal": "1.3"
+        },
+        "reported_percentages.14.count": {
+          "locator": 1,
+          "cell": "printed count = 10",
+          "literal": "10"
+        },
+        "reported_percentages.14.denominator": {
+          "locator": 9,
+          "cell": "printed denominator = 792",
+          "literal": "792"
+        },
+        "reported_percentages.14.reported_pct": {
+          "locator": 4,
+          "cell": "printed reported_pct = 1.3",
+          "literal": "1.3"
+        },
+        "reported_percentages.15.count": {
+          "locator": 5,
+          "cell": "printed count = 0",
+          "literal": "0"
+        },
+        "reported_percentages.15.denominator": {
+          "locator": 9,
+          "cell": "printed denominator = 376",
+          "literal": "376"
+        },
+        "reported_percentages.15.reported_pct": {
+          "locator": 5,
+          "cell": "printed reported_pct = 0",
+          "literal": "0"
+        },
+        "reported_percentages.16.count": {
+          "locator": 6,
+          "cell": "printed count = 8",
+          "literal": "8"
+        },
+        "reported_percentages.16.denominator": {
+          "locator": 9,
+          "cell": "printed denominator = 792",
+          "literal": "792"
+        },
+        "reported_percentages.16.reported_pct": {
+          "locator": 6,
+          "cell": "printed reported_pct = 1.0",
+          "literal": "1.0"
+        },
+        "reported_percentages.17.count": {
+          "locator": 6,
+          "cell": "printed count = 3",
+          "literal": "3"
+        },
+        "reported_percentages.17.denominator": {
+          "locator": 9,
+          "cell": "printed denominator = 376",
+          "literal": "376"
+        },
+        "reported_percentages.17.reported_pct": {
+          "locator": 6,
+          "cell": "printed reported_pct = 0.8",
+          "literal": "0.8"
+        }
+      }
+    },
+    {
+      "id": "t1-chemo-percentages",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc9278031",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "12.5% (99) 12.8% (48) Other 1.1% (9) 0% (0) Unknown 1.9% (15) 0% (0) Treatments (Nodule Count) Chemotherapy 27.0% (215) 3.0% (11) <0.001 Radiation therapy 26.5% (211) 16.5% (53) <0.001 Immunotherapy 8.1% (64) 3.3% (12) 0.002 Histologically",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "anchored_numbers": [
+          "27.0",
+          "215",
+          "3.0",
+          "11",
+          "0.001"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            215,
+            11
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 215,
+            "denominator": 792,
+            "reported_pct": 27.0,
+            "decimals": 1
+          },
+          {
+            "count": 11,
+            "denominator": 376,
+            "reported_pct": 3.0,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "( n =376) nodules are displayed as mean (standard deviation) for continuous variables and percent (count) for categorical variables. Age is represented in years, and lesion volumes are measured in voxels. P-values were computed"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "lung carcinoma. Table 1 Clinical Feature Summary Variable Progression No Progression P -value Total Nodule Count 792 376 Age (SD) 66.54 (13.93) 69.66 (10.69) <0.001 MaxSUV Uptake (SD) 8.64 (7.40) 9.72 (7.34) 0.020",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "792",
+            "376"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed 0 = 215",
+          "literal": "215"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "printed 1 = 11",
+          "literal": "11"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed count = 215",
+          "literal": "215"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "printed denominator = 792",
+          "literal": "792"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 27.0",
+          "literal": "27.0"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "printed count = 11",
+          "literal": "11"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "printed denominator = 376",
+          "literal": "376"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 3.0",
+          "literal": "3.0"
+        }
+      },
+      "counterfactual_summary": "Progression group: 215/792 = 27.1465%, which rounds to 27.1%, not the printed 27.0%; the integer giving 27.0% out of 792 is [214]. No-progression group: 11/376 = 2.9255% (rounds to 2.9%); no integer out of 376 rounds to the printed 3.0%: []."
+    },
+    {
+      "id": "t1-radiation-percentages",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc9278031",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Unknown 1.9% (15) 0% (0) Treatments (Nodule Count) Chemotherapy 27.0% (215) 3.0% (11) <0.001 Radiation therapy 26.5% (211) 16.5% (53) <0.001 Immunotherapy 8.1% (64) 3.3% (12) 0.002 Histologically Confirmed Diagnosis Summary Progression",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "anchored_numbers": [
+          "26.5",
+          "211",
+          "16.5",
+          "53",
+          "0.001"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            211,
+            53
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 211,
+            "denominator": 792,
+            "reported_pct": 26.5,
+            "decimals": 1
+          },
+          {
+            "count": 53,
+            "denominator": 376,
+            "reported_pct": 16.5,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "( n =376) nodules are displayed as mean (standard deviation) for continuous variables and percent (count) for categorical variables. Age is represented in years, and lesion volumes are measured in voxels. P-values were computed"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "lung carcinoma. Table 1 Clinical Feature Summary Variable Progression No Progression P -value Total Nodule Count 792 376 Age (SD) 66.54 (13.93) 69.66 (10.69) <0.001 MaxSUV Uptake (SD) 8.64 (7.40) 9.72 (7.34) 0.020",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "792",
+            "376"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed 0 = 211",
+          "literal": "211"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "printed 1 = 53",
+          "literal": "53"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed count = 211",
+          "literal": "211"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "printed denominator = 792",
+          "literal": "792"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 26.5",
+          "literal": "26.5"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "printed count = 53",
+          "literal": "53"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "printed denominator = 376",
+          "literal": "376"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 16.5",
+          "literal": "16.5"
+        }
+      },
+      "counterfactual_summary": "Progression group: 211/792 = 26.6414% (rounds to 26.6%), printed 26.5%; the integer giving 26.5% out of 792 is [210]. No-progression group: 53/376 = 14.0957% (rounds to 14.1%), printed 16.5%; the integer giving 16.5% out of 376 is [62]."
+    },
+    {
+      "id": "t1-immunotherapy-percentages",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc9278031",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Chemotherapy 27.0% (215) 3.0% (11) <0.001 Radiation therapy 26.5% (211) 16.5% (53) <0.001 Immunotherapy 8.1% (64) 3.3% (12) 0.002 Histologically Confirmed Diagnosis Summary Progression (Nodule Count) No Progression (Nodule",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "anchored_numbers": [
+          "8.1",
+          "64",
+          "3.3",
+          "12",
+          "0.002"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            64,
+            12
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 64,
+            "denominator": 792,
+            "reported_pct": 8.1,
+            "decimals": 1
+          },
+          {
+            "count": 12,
+            "denominator": 376,
+            "reported_pct": 3.3,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "( n =376) nodules are displayed as mean (standard deviation) for continuous variables and percent (count) for categorical variables. Age is represented in years, and lesion volumes are measured in voxels. P-values were computed"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "lung carcinoma. Table 1 Clinical Feature Summary Variable Progression No Progression P -value Total Nodule Count 792 376 Age (SD) 66.54 (13.93) 69.66 (10.69) <0.001 MaxSUV Uptake (SD) 8.64 (7.40) 9.72 (7.34) 0.020",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "792",
+            "376"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed 0 = 64",
+          "literal": "64"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "printed 1 = 12",
+          "literal": "12"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed count = 64",
+          "literal": "64"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "printed denominator = 792",
+          "literal": "792"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 8.1",
+          "literal": "8.1"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "printed count = 12",
+          "literal": "12"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "printed denominator = 376",
+          "literal": "376"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "printed reported_pct = 3.3",
+          "literal": "3.3"
+        }
+      },
+      "counterfactual_summary": "Progression group: 64/792 = 8.0808%, reproducing the printed 8.1%. No-progression group: 12/376 = 3.1915% (rounds to 3.2%), printed 3.3%; no integer out of 376 rounds to 3.3%: []."
+    },
+    {
+      "id": "t1-chemo-p",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9278031",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "12.5% (99) 12.8% (48) Other 1.1% (9) 0% (0) Unknown 1.9% (15) 0% (0) Treatments (Nodule Count) Chemotherapy 27.0% (215) 3.0% (11) <0.001 Radiation therapy 26.5% (211) 16.5% (53) <0.001 Immunotherapy 8.1% (64) 3.3% (12) 0.002 Histologically",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "anchored_numbers": [
+          "27.0",
+          "215",
+          "3.0",
+          "11",
+          "0.001"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            215,
+            11
+          ],
+          [
+            577,
+            365
+          ]
+        ],
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "p_decimals": 3,
+        "test_method": "chi2_uncorrected"
+      },
+      "falsification_checks": {
+        "methods_quote": "between patients with progressive and non-progressive nodules for continuous variables, and Chi-squared tests were used to evaluate differences in proportions between the groups for categorical variables. For progression CNN model evaluation metrics,"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "lung carcinoma. Table 1 Clinical Feature Summary Variable Progression No Progression P -value Total Nodule Count 792 376 Age (SD) 66.54 (13.93) 69.66 (10.69) <0.001 MaxSUV Uptake (SD) 8.64 (7.40) 9.72 (7.34) 0.020",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "792",
+            "376"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed 0 = 215",
+          "literal": "215"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "printed 1 = 11",
+          "literal": "11"
+        },
+        "table.1.0": {
+          "locator": 1,
+          "cell": "derived: 792 minus printed progression count",
+          "literal": "792",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "progression total 792",
+              "literal": "792"
+            },
+            {
+              "locator": 0,
+              "cell": "printed progression count",
+              "literal": "215"
+            }
+          ]
+        },
+        "table.1.1": {
+          "locator": 1,
+          "cell": "derived: 376 minus printed no-progression count",
+          "literal": "376",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "no-progression total 376",
+              "literal": "376"
+            },
+            {
+              "locator": 0,
+              "cell": "printed no-progression count",
+              "literal": "11"
+            }
+          ]
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "printed reported_p = 0.001",
+          "literal": "0.001"
+        }
+      }
+    },
+    {
+      "id": "t1-radiation-p",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9278031",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Unknown 1.9% (15) 0% (0) Treatments (Nodule Count) Chemotherapy 27.0% (215) 3.0% (11) <0.001 Radiation therapy 26.5% (211) 16.5% (53) <0.001 Immunotherapy 8.1% (64) 3.3% (12) 0.002 Histologically Confirmed Diagnosis Summary Progression",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "anchored_numbers": [
+          "26.5",
+          "211",
+          "16.5",
+          "53",
+          "0.001"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            211,
+            53
+          ],
+          [
+            581,
+            323
+          ]
+        ],
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "p_decimals": 3,
+        "test_method": "chi2_uncorrected"
+      },
+      "falsification_checks": {
+        "methods_quote": "between patients with progressive and non-progressive nodules for continuous variables, and Chi-squared tests were used to evaluate differences in proportions between the groups for categorical variables. For progression CNN model evaluation metrics,"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "lung carcinoma. Table 1 Clinical Feature Summary Variable Progression No Progression P -value Total Nodule Count 792 376 Age (SD) 66.54 (13.93) 69.66 (10.69) <0.001 MaxSUV Uptake (SD) 8.64 (7.40) 9.72 (7.34) 0.020",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "792",
+            "376"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed 0 = 211",
+          "literal": "211"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "printed 1 = 53",
+          "literal": "53"
+        },
+        "table.1.0": {
+          "locator": 1,
+          "cell": "derived: 792 minus printed progression count",
+          "literal": "792",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "progression total 792",
+              "literal": "792"
+            },
+            {
+              "locator": 0,
+              "cell": "printed progression count",
+              "literal": "211"
+            }
+          ]
+        },
+        "table.1.1": {
+          "locator": 1,
+          "cell": "derived: 376 minus printed no-progression count",
+          "literal": "376",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "no-progression total 376",
+              "literal": "376"
+            },
+            {
+              "locator": 0,
+              "cell": "printed no-progression count",
+              "literal": "53"
+            }
+          ]
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "printed reported_p = 0.001",
+          "literal": "0.001"
+        }
+      }
+    },
+    {
+      "id": "t1-immunotherapy-p",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9278031",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Chemotherapy 27.0% (215) 3.0% (11) <0.001 Radiation therapy 26.5% (211) 16.5% (53) <0.001 Immunotherapy 8.1% (64) 3.3% (12) 0.002 Histologically Confirmed Diagnosis Summary Progression (Nodule Count) No Progression (Nodule",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "anchored_numbers": [
+          "8.1",
+          "64",
+          "3.3",
+          "12",
+          "0.002"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            64,
+            12
+          ],
+          [
+            728,
+            364
+          ]
+        ],
+        "reported_p": 0.002,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "test_method": "chi2_uncorrected"
+      },
+      "falsification_checks": {
+        "methods_quote": "between patients with progressive and non-progressive nodules for continuous variables, and Chi-squared tests were used to evaluate differences in proportions between the groups for categorical variables. For progression CNN model evaluation metrics,"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "lung carcinoma. Table 1 Clinical Feature Summary Variable Progression No Progression P -value Total Nodule Count 792 376 Age (SD) 66.54 (13.93) 69.66 (10.69) <0.001 MaxSUV Uptake (SD) 8.64 (7.40) 9.72 (7.34) 0.020",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "792",
+            "376"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed 0 = 64",
+          "literal": "64"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "printed 1 = 12",
+          "literal": "12"
+        },
+        "table.1.0": {
+          "locator": 1,
+          "cell": "derived: 792 minus printed progression count",
+          "literal": "792",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "progression total 792",
+              "literal": "792"
+            },
+            {
+              "locator": 0,
+              "cell": "printed progression count",
+              "literal": "64"
+            }
+          ]
+        },
+        "table.1.1": {
+          "locator": 1,
+          "cell": "derived: 376 minus printed no-progression count",
+          "literal": "376",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "no-progression total 376",
+              "literal": "376"
+            },
+            {
+              "locator": 0,
+              "cell": "printed no-progression count",
+              "literal": "12"
+            }
+          ]
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "printed reported_p = 0.002",
+          "literal": "0.002"
+        }
+      }
+    },
+    {
+      "id": "claim-cindex-ct-manual-dl",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc9278031",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "deep learning features derived with manually segmented masks, the CT feature only RSF had a C-index of 7.30, while the PET only RSF had a C-index of 0.595 and the clinical RSF had a C-index of 0.595.",
+        "xpath": ".//sec[@id='sec0016']",
+        "anchored_numbers": [
+          "7.30"
+        ]
+      },
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "C-index",
+            "arm": "CT-only RSF, deep learning features, manually segmented masks",
+            "time": "test set",
+            "population": "test-set nodules",
+            "adjustment": "none",
+            "scale": "concordance index",
+            "unit": "index",
+            "location": "Results, overall survival model performance",
+            "value": 7.3,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "C-index",
+            "arm": "CT-only RSF, deep learning features, manually segmented masks",
+            "time": "test set",
+            "population": "test-set nodules",
+            "adjustment": "none",
+            "scale": "concordance index",
+            "unit": "index",
+            "location": "Table 4, RSF with deep learning features (manual masks), CT row",
+            "value": 0.73,
+            "decimals": 3
+          }
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both sides carry the same endpoint, arm, time (test set), population (test-set nodules), adjustment (none), scale and unit; the two locations are the Results text and the printed table.",
+        "alternative_explanation_checked": "Checked whether a different arm, segmentation or endpoint is printed under the text's label; no other printed cell carries the text value under the same label."
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "deep learning features (Manual masks) RSF model with deep learning features (Automated masks) CT 0.730 (0.687, 0.774) 0.171 (0.139, 0.208) CT 0.739 (0.703, 0.793) 0.159 (0.13, 0.193) PET 0.595 (0.543, 0.663)",
+          "xpath": ".//table-wrap[@id='tbl0004']",
+          "anchored_numbers": [
+            "0.730",
+            "0.687",
+            "0.774"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "text value 7.30",
+          "literal": "7.30"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "table value 0.730",
+          "literal": "0.730"
+        }
+      },
+      "counterfactual_summary": "Text gives 7.30 for the CT-only deep-learning RSF with manual masks; Table 4 gives 0.730 for that cell. Difference 6.570 against a tolerance of 0.0055 (half-units 0.005 + 0.0005)."
+    },
+    {
+      "id": "claim-sens-ens-auto",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc9278031",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.495, and specificity of 0.821. The PET+CT ensemble had an accuracy of 0.815, AUC of 0.874, specificity of 0.813, and sensitivity of 0.821. Both the CT and ensemble models outperformed the PET model in accuracy (p < 0.001, <0.001",
+        "xpath": ".//sec[@id='sec0016']",
+        "anchored_numbers": [
+          "0.813",
+          "0.821"
+        ]
+      },
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "arm": "PET+CT ensemble, automatically segmented masks",
+            "time": "test set",
+            "population": "test-set nodules",
+            "adjustment": "none",
+            "scale": "proportion",
+            "unit": "fraction",
+            "endpoint": "sensitivity",
+            "location": "Results, progression model performance",
+            "value": 0.821,
+            "decimals": 3
+          },
+          "right": {
+            "arm": "PET+CT ensemble, automatically segmented masks",
+            "time": "test set",
+            "population": "test-set nodules",
+            "adjustment": "none",
+            "scale": "proportion",
+            "unit": "fraction",
+            "endpoint": "sensitivity",
+            "location": "Table 3, automatically segmented masks, PET+CT Ensemble row",
+            "value": 0.813,
+            "decimals": 3
+          }
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both sides carry the same endpoint, arm, time (test set), population (test-set nodules), adjustment (none), scale and unit; the two locations are the Results text and the printed table.",
+        "alternative_explanation_checked": "Checked whether a different arm, segmentation or endpoint is printed under the text's label; no other printed cell carries the text value under the same label."
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0.706 0.571 (0.484, 0.659) 0.495 (0.394, 0.595) 0.821 (0.678, 0.965) PET+CT Ensemble 0.874 0.815 (0.745, 0.885) 0.813 (0.733, 0.894) 0.821 (0.678, 0.965) P -values [McNemar], comparisons between CNNs ( Manual Masks) P -values [McNemar], comparisons",
+          "xpath": ".//table-wrap[@id='tbl0003']",
+          "anchored_numbers": [
+            "0.815",
+            "0.745",
+            "0.885",
+            "0.813",
+            "0.733",
+            "0.894"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "text value 0.821",
+          "literal": "0.821"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "table value 0.813",
+          "literal": "0.813"
+        }
+      },
+      "counterfactual_summary": "Text gives sensitivity 0.821 for the automated PET+CT ensemble; Table 3 gives 0.813 for that row. Difference 0.008 against a tolerance of 0.001."
+    },
+    {
+      "id": "claim-spec-ens-auto",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc9278031",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.495, and specificity of 0.821. The PET+CT ensemble had an accuracy of 0.815, AUC of 0.874, specificity of 0.813, and sensitivity of 0.821. Both the CT and ensemble models outperformed the PET model in accuracy (p < 0.001, <0.001",
+        "xpath": ".//sec[@id='sec0016']",
+        "anchored_numbers": [
+          "0.813",
+          "0.821"
+        ]
+      },
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "arm": "PET+CT ensemble, automatically segmented masks",
+            "time": "test set",
+            "population": "test-set nodules",
+            "adjustment": "none",
+            "scale": "proportion",
+            "unit": "fraction",
+            "endpoint": "specificity",
+            "location": "Results, progression model performance",
+            "value": 0.813,
+            "decimals": 3
+          },
+          "right": {
+            "arm": "PET+CT ensemble, automatically segmented masks",
+            "time": "test set",
+            "population": "test-set nodules",
+            "adjustment": "none",
+            "scale": "proportion",
+            "unit": "fraction",
+            "endpoint": "specificity",
+            "location": "Table 3, automatically segmented masks, PET+CT Ensemble row",
+            "value": 0.821,
+            "decimals": 3
+          }
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both sides carry the same endpoint, arm, time (test set), population (test-set nodules), adjustment (none), scale and unit; the two locations are the Results text and the printed table.",
+        "alternative_explanation_checked": "Checked whether a different arm, segmentation or endpoint is printed under the text's label; no other printed cell carries the text value under the same label."
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0.706 0.571 (0.484, 0.659) 0.495 (0.394, 0.595) 0.821 (0.678, 0.965) PET+CT Ensemble 0.874 0.815 (0.745, 0.885) 0.813 (0.733, 0.894) 0.821 (0.678, 0.965) P -values [McNemar], comparisons between CNNs ( Manual Masks) P -values [McNemar], comparisons",
+          "xpath": ".//table-wrap[@id='tbl0003']",
+          "anchored_numbers": [
+            "0.815",
+            "0.745",
+            "0.885",
+            "0.813",
+            "0.733",
+            "0.894"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "text value 0.813",
+          "literal": "0.813"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "table value 0.821",
+          "literal": "0.821"
+        }
+      },
+      "counterfactual_summary": "Text gives specificity 0.813 for the automated PET+CT ensemble; Table 3 gives 0.821 for that row. Difference 0.008 against a tolerance of 0.001."
+    },
+    {
+      "id": "claim-mcnemar-acc-pet-ens-manual",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc9278031",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.857. The ensemble had significantly stronger accuracy and sensitivity than the PET model ( p = 0.029, p =0.031 [McNemar test]) but had no significant differences compared to the CT only model. The CT only CNN model with",
+        "xpath": ".//sec[@id='sec0016']",
+        "anchored_numbers": [
+          "0.029",
+          "0.031"
+        ]
+      },
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "accuracy",
+            "arm": "PET+CT ensemble vs PET, manually segmented masks",
+            "time": "test set",
+            "population": "test-set nodules",
+            "adjustment": "none",
+            "scale": "McNemar p-value",
+            "unit": "probability",
+            "location": "Results, progression model performance",
+            "value": 0.029,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "accuracy",
+            "arm": "PET+CT ensemble vs PET, manually segmented masks",
+            "time": "test set",
+            "population": "test-set nodules",
+            "adjustment": "none",
+            "scale": "McNemar p-value",
+            "unit": "probability",
+            "location": "Table 3, McNemar comparisons between CNNs (manual masks), PET vs. PET+CT row",
+            "value": 0.004,
+            "decimals": 3
+          }
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both sides carry the same endpoint, arm, time (test set), population (test-set nodules), adjustment (none), scale and unit; the two locations are the Results text and the printed table.",
+        "alternative_explanation_checked": "Checked whether a different arm, segmentation or endpoint is printed under the text's label; no other printed cell carries the text value under the same label."
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "vs. PET+CT 0.115 0.077 1.00 CT vs. PET+CT 0.754 0.727 1.00 PET (M vs. A) 0.090 0.004 0.344 PET vs. PET+CT 0.004 0.031 0.125 PET vs. PET+CT <0.001 <0.001 1.00 PET + CT (M vs. A) 0.629 0.388 1.00",
+          "xpath": ".//table-wrap[@id='tbl0003']",
+          "anchored_numbers": [
+            "0.004",
+            "0.031",
+            "0.125"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "text value 0.029",
+          "literal": "0.029"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "table value 0.004",
+          "literal": "0.004"
+        }
+      },
+      "counterfactual_summary": "Text gives McNemar p = 0.029 for accuracy of the manual-mask PET+CT ensemble against PET; Table 3 gives 0.004 for that comparison. Difference 0.025 against a tolerance of 0.001. Both values are below 0.05."
+    },
+    {
+      "id": "t1-race-p",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc9278031",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Biopsy 41.8% (331) 45.5% (171) Surgery 58.2% (461) 54.5% (205) Race (Nodule Count) <0.001 White 68.6% (543) 75.3% (283) African American 15.9% (126) 12.0% (45) Asian/Pacific Islander 12.5% (99) 12.8% (48) Other",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "anchored_numbers": [
+          "68.6",
+          "543",
+          "75.3",
+          "283"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            543,
+            283
+          ],
+          [
+            126,
+            45
+          ],
+          [
+            99,
+            48
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            15,
+            0
+          ]
+        ],
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "p_decimals": 3,
+        "test_method": "chi2_uncorrected"
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "The Table 1 caption names the test for categorical variables as a Chi-squared test and states no merging, exclusion or likelihood-ratio variant for race.",
+        "missing_data_footnote_quote": "( n =376) nodules are displayed as mean (standard deviation) for continuous variables and percent (count) for categorical variables. Age is represented in years, and lesion volumes are measured in voxels. P-values were computed",
+        "methods_quote": "between patients with progressive and non-progressive nodules for continuous variables, and Chi-squared tests were used to evaluate differences in proportions between the groups for categorical variables. For progression CNN model evaluation metrics,"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(461) 54.5% (205) Race (Nodule Count) <0.001 White 68.6% (543) 75.3% (283) African American 15.9% (126) 12.0% (45) Asian/Pacific Islander 12.5% (99) 12.8% (48) Other 1.1% (9) 0% (0) Unknown 1.9% (15) 0% (0)",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "15.9",
+            "126",
+            "12.0",
+            "45"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "White 68.6% (543) 75.3% (283) African American 15.9% (126) 12.0% (45) Asian/Pacific Islander 12.5% (99) 12.8% (48) Other 1.1% (9) 0% (0) Unknown 1.9% (15) 0% (0) Treatments (Nodule Count) Chemotherapy 27.0%",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "12.5",
+            "99",
+            "12.8",
+            "48"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "African American 15.9% (126) 12.0% (45) Asian/Pacific Islander 12.5% (99) 12.8% (48) Other 1.1% (9) 0% (0) Unknown 1.9% (15) 0% (0) Treatments (Nodule Count) Chemotherapy 27.0% (215) 3.0% (11) <0.001",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "1.1",
+            "9",
+            "0"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(126) 12.0% (45) Asian/Pacific Islander 12.5% (99) 12.8% (48) Other 1.1% (9) 0% (0) Unknown 1.9% (15) 0% (0) Treatments (Nodule Count) Chemotherapy 27.0% (215) 3.0% (11) <0.001 Radiation therapy 26.5%",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "1.9",
+            "15",
+            "0"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc9278031",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "lung carcinoma. Table 1 Clinical Feature Summary Variable Progression No Progression P -value Total Nodule Count 792 376 Age (SD) 66.54 (13.93) 69.66 (10.69) <0.001 MaxSUV Uptake (SD) 8.64 (7.40) 9.72 (7.34) 0.020",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "anchored_numbers": [
+            "792",
+            "376"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed 0 = 543",
+          "literal": "543"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "printed 1 = 283",
+          "literal": "283"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "printed 0 = 126",
+          "literal": "126"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "printed 1 = 45",
+          "literal": "45"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "printed 0 = 99",
+          "literal": "99"
+        },
+        "table.2.1": {
+          "locator": 0,
+          "cell": "printed 1 = 48",
+          "literal": "48"
+        },
+        "table.3.0": {
+          "locator": 1,
+          "cell": "printed 0 = 9",
+          "literal": "9"
+        },
+        "table.3.1": {
+          "locator": 1,
+          "cell": "printed 1 = 0",
+          "literal": "0"
+        },
+        "table.4.0": {
+          "locator": 1,
+          "cell": "printed 0 = 15",
+          "literal": "15"
+        },
+        "table.4.1": {
+          "locator": 1,
+          "cell": "printed 1 = 0",
+          "literal": "0"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 1, Race row, printed p <0.001",
+          "literal": "0.001"
+        }
+      },
+      "counterfactual_summary": "Pearson chi-squared on the printed 5 x 2 race counts is 15.73 on 4 df, p = 0.0034, against the printed <0.001. Merging Other and Unknown gives 0.0013 and dropping both gives 0.13, so neither reaches <0.001. Only the likelihood-ratio statistic (p = 0.00012) does, and the paper does not name it. The same Pearson test reproduces the sex, diagnosis-method and treatment p-values. Significance at 0.05 is unchanged.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    }
+  ],
+  "severity_tier": "tier2_table_arithmetic",
+  "headline_finding_impact": "does_not_affect_headline"
+}
