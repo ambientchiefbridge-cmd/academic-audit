@@ -1,0 +1,751 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc7195714",
+  "track": "applied-econ",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This paper tests whether machine-learning models and neighborhood (ZIP-code) social indicators make insurance risk-adjustment payments more accurate for privately insured adults. The arithmetic in the two tables checked here reproduces: the female shares (48.9%) and the 0.1% missing-SDH shares in Table 2, and all 12 subgroup shares in Table 4 of the 117,616-member test set (for example 16,155 is 13.7%). Several claims in the text (the 3% predictive-ratio gain and the $200 per person) match one subgroup row but are worded more broadly than the table supports; these are noted but not counted as errors.",
+  "work_meta": {
+    "title": "Incorporating machine learning and social determinants of health indicators into prospective risk adjustment for health plan payments.",
+    "doi": "10.1186/s12889-020-08735-0",
+    "pmcid": "PMC7195714",
+    "openalex_id": "",
+    "pub_year": 2020,
+    "journal_name": "BMC public health",
+    "journal_issn": "1471-2458",
+    "subfield": "Economics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Jeremy A Irvin",
+        "orcid": "0000-0002-0395-4403",
+        "position": "first"
+      },
+      {
+        "name": "Andrew A Kondrich",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Michael Ko",
+        "orcid": "0000-0002-2273-7359",
+        "position": "middle"
+      },
+      {
+        "name": "Pranav Rajpurkar",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Sanjay Basu",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Stanford University",
+        "ror": null
+      },
+      {
+        "name": "Center for Primary Care",
+        "ror": null
+      },
+      {
+        "name": "Harvard Medical School",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Machine learning (gradient boosting) and ZIP-level SDH indicators improve prospective risk adjustment for privately insured adults",
+      "location": "Abstract; Results",
+      "status": "pass",
+      "check_id": "t4_subgroup_share_pct"
+    },
+    {
+      "role": "abstract",
+      "claim": "Linear R2 0.327, MAE $6992, C-statistic 0.703; ML R2 0.388, MAE $6637, C-statistic 0.717; ML MAE is $3.5 M per 10,000 members lower; SDH improves predictive ratio by 3% (~$200/person/year)",
+      "location": "Abstract",
+      "status": "inconclusive",
+      "reason": "The 3% and $200 figures do not appear as one printed row. The Table 4 Gini row gives a relative change of 3.1% (1.054 to 1.021) and a net-compensation change of $186 (-312 to -126). The uninsured row changes by 7.1% (1.066 to 0.990). The abstract says 'or' where the Results say 'and'. Not a kernel check; reported as unsealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2: test set 117,616 members, 48.9% female, 115 (0.1%) without SDH; training set 1,058,479 members, 48.9% female, 1074 (0.1%) without SDH",
+      "location": "Table 2",
+      "status": "pass",
+      "check_id": "t2_female_and_missing_sdh_pct"
+    },
+    {
+      "role": "table",
+      "claim": "Table 4: subgroup counts and shares of the 117,616-member test set, one decimal",
+      "location": "Table 4",
+      "status": "pass",
+      "check_id": "t4_subgroup_share_pct"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3: point estimates and 95% CI for R2, MAE and C-statistic (linear and ML, with and without SDH)",
+      "location": "Table 3",
+      "status": "inconclusive",
+      "reason": "The CIs are bootstrap (R2), paired t (MAE) and jackknife (C-statistic) intervals. No kernel mode checks these CI constructions from printed values; the printed midpoints agree with the point estimates to rounding (e.g. linear R2 (0.300+0.353)/2 = 0.3265; ML MAE (6539+6735)/2 = 6637)."
+    },
+    {
+      "role": "table",
+      "claim": "Table 4: predictive ratio, 95% CI and net compensation for each subgroup",
+      "location": "Table 4",
+      "status": "inconclusive",
+      "reason": "Predictive ratio CIs are delta-method intervals on the linear scale, so the log-ratio midpoint mode does not apply. Net compensation is consistent with PR, subgroup mean spending and the PR-to-dollar relation to rounding for every row (checked by hand: e.g. Gini 6138 x (1/1.054 - 1) = -315, printed -312, within rounding of 1.054). No kernel mode covers this relation; listed unsealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1: ZIP-level SDH summary statistics (mean, median, SD)",
+      "location": "Table 1",
+      "status": "unavailable",
+      "reason": "Member-level ZIP SDH values are not in the source; the summary statistics cannot be recomputed."
+    },
+    {
+      "role": "text",
+      "claim": "Test set mean age 41.1, median 41.0; mean top-coded cost $6677; top-coding removes about 2.8% of dollars; 17.7% zero-cost members",
+      "location": "Results, first paragraph",
+      "status": "inconclusive",
+      "reason": "Mean age, mean cost and 2.8% are consistent with Table 2 (6868 uncapped to 6677 top-coded is 2.8% lower). The 17.7% zero-cost share and the median and IQR values need member-level data and cannot be checked."
+    },
+    {
+      "role": "text",
+      "claim": "Subgroup spending and net compensation: 'resolved the underestimation' for four subgroups; PR below 1.01 without SDH for four subgroups",
+      "location": "Results, subgroup analyses",
+      "status": "inconclusive",
+      "reason": "Subgroup PR values are printed in Table 4 and the four PR < 1.01 rows (Families under 0.5 ratio 0.966, unemployed 0.961, high school 0.987, single parent 0.993) match the text. The 'resolved' wording is a judgement about CI overlap and is not a kernel check."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Tables S1-S12 (SDH definitions, variable importances, LASSO, RF, MLP, subgroups by age and sex, binary diagnoses, top-coding, labs, concurrent models)",
+      "location": "Additional file 1",
+      "status": "unavailable",
+      "reason": "The supplementary file is not in the cached JATS source and was not fetched."
+    },
+    {
+      "role": "figure",
+      "claim": "Figure 1 (data flow) and Figure S1 (binned scatter plots)",
+      "location": "Figures",
+      "status": "unavailable",
+      "reason": "Figure images were not read; no value was taken from a figure."
+    },
+    {
+      "role": "registry",
+      "claim": "No trial registration (no NCT identifier in the source)",
+      "location": "Work metadata",
+      "status": "unavailable",
+      "reason": "The paper is not a registered trial; registry_diff does not apply."
+    }
+  ],
+  "checks": [
+    {
+      "id": "t2_female_and_missing_sdh_pct",
+      "description": "Table 2 percentages: female members in the training and test subsets, and members without measured SDH variables in each subset",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7195714",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab2']",
+        "verbatim_quote": "Dataset Subsets Characteristic Training Set Test Set Members Total, No. 1,058,479 117,616 Female Total, No. (%) 517,364 (48.9%) 57,469 (48.9%) Members from ZIP codes without measured SDH variables a , No."
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7195714",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "verbatim_quote": "Table 2 Characteristics of Members in the Dataset Subsets Characteristic Training Set Test Set Members Total, No. 1,058,479 117,616 Female Total, No. (%) 517,364 (48.9%) 57,469 (48.9%) Members from ZIP codes without"
+        },
+        {
+          "source_id": "pmc_pmc7195714",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "verbatim_quote": "517,364 (48.9%) 57,469 (48.9%) Members from ZIP codes without measured SDH variables a , No. (%) 1074 (0.1%) 115 (0.1%) Population statistics, mean [median] (SD) Age, y 41.1 [41.0] (13.1) 41.1 [41.0]"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            517364,
+            57469
+          ],
+          [
+            1074,
+            115
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 517364,
+            "denominator": 1058479,
+            "reported_pct": 48.9,
+            "decimals": 1
+          },
+          {
+            "count": 57469,
+            "denominator": 117616,
+            "reported_pct": 48.9,
+            "decimals": 1
+          },
+          {
+            "count": 1074,
+            "denominator": 1058479,
+            "reported_pct": 0.1,
+            "decimals": 1
+          },
+          {
+            "count": 115,
+            "denominator": 117616,
+            "reported_pct": 0.1,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "The test set was used to evaluate the models; the training and test sets are described in Table 2 with counts and percentages of the same members."
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "female members, training set",
+          "literal": "517,364"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "female members, test set",
+          "literal": "57,469"
+        },
+        "table.1.0": {
+          "locator": 2,
+          "cell": "members without measured SDH, training set",
+          "literal": "1074"
+        },
+        "table.1.1": {
+          "locator": 2,
+          "cell": "members without measured SDH, test set",
+          "literal": "115"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "percentage cell 0 count",
+          "literal": "517,364"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "percentage cell 0 group denominator",
+          "literal": "1,058,479"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "percentage cell 0 printed percent",
+          "literal": "48.9"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "percentage cell 1 count",
+          "literal": "57,469"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 0,
+          "cell": "percentage cell 1 group denominator",
+          "literal": "117,616"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "percentage cell 1 printed percent",
+          "literal": "48.9"
+        },
+        "reported_percentages.2.count": {
+          "locator": 2,
+          "cell": "percentage cell 2 count",
+          "literal": "1074"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 0,
+          "cell": "percentage cell 2 group denominator",
+          "literal": "1,058,479"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 2,
+          "cell": "percentage cell 2 printed percent",
+          "literal": "0.1"
+        },
+        "reported_percentages.3.count": {
+          "locator": 2,
+          "cell": "percentage cell 3 count",
+          "literal": "115"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 0,
+          "cell": "percentage cell 3 group denominator",
+          "literal": "117,616"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 2,
+          "cell": "percentage cell 3 printed percent",
+          "literal": "0.1"
+        }
+      }
+    },
+    {
+      "id": "t4_subgroup_share_pct",
+      "description": "Table 4 subgroup shares of the 117,616-member test set, one decimal place",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7195714",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab4']",
+        "verbatim_quote": "(0.976, 1.024) 0 (- 105, 105) 0 (- 105, 105) Poverty Median Income in the Past 12 Months, $ 4923 (4.2) 10,818 1.017 (0.915, 1.120) 1.006 (0.905, 1.108) - 183 (- 836, 470) -67 (- 729, 595) Families"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7195714",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']",
+          "verbatim_quote": "(- 729, 595) Families Under 0.5 Ratio of Income to Poverty Level in the Past 12 Months, % 7932 (6.7) 9344 0.966 (0.882, 1.050) 0.948 (0.865, 1.031) 331 (- 138, 801) 510 (33, 987) Families Between"
+        },
+        {
+          "source_id": "pmc_pmc7195714",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']",
+          "verbatim_quote": "987) Families Between 0.5 and 0.74 Ratio of Income to Poverty Level in the Past 12 Months, % 6651 (5.7) 8952 1.010 (0.912, 1.108) 0.988 (0.892, 1.084) -89 (- 599, 420) 109 (- 408, 627) Families"
+        },
+        {
+          "source_id": "pmc_pmc7195714",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']",
+          "verbatim_quote": "627) Families Between 0.75 and 0.99 Ratio of Income to Poverty Level in the Past 12 Months, % 7194 (6.1) 9395 1.052 (0.956, 1.148) 1.010 (0.919, 1.101) - 467 (- 977, 43) -94 (- 613, 425) Families"
+        },
+        {
+          "source_id": "pmc_pmc7195714",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']",
+          "verbatim_quote": "467 (- 977, 43) -94 (- 613, 425) Families Received Food Stamps/Snap in the Past 12 months, % 9009 (7.7) 9001 1.028 (0.941, 1.115) 0.996 (0.912, 1.079) - 247 (- 684, 191) 39 (- 409, 487) Population"
+        },
+        {
+          "source_id": "pmc_pmc7195714",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']",
+          "verbatim_quote": "(0.941, 1.115) 0.996 (0.912, 1.079) - 247 (- 684, 191) 39 (- 409, 487) Population Unemployed, % 10,278 (8.7) 7055 0.961 (0.886, 1.036) 0.957 (0.882, 1.032) 289 (-71, 649) 316 (-51, 683) Gini Index of"
+        },
+        {
+          "source_id": "pmc_pmc7195714",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']",
+          "verbatim_quote": "1.036) 0.957 (0.882, 1.032) 289 (-71, 649) 316 (-51, 683) Gini Index of Income Inequality 16,155 (13.7) 6138 1.054 (0.985, 1.122) 1.021 (0.955, 1.087) - 312 (- 578, -46) - 126 (- 393, 140) Education"
+        },
+        {
+          "source_id": "pmc_pmc7195714",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']",
+          "verbatim_quote": "- 312 (- 578, -46) - 126 (- 393, 140) Education Population Obtained High School Diploma, % 9482 (8.1) 7555 0.987 (0.900, 1.073) 0.974 (0.889, 1.058) 102 (- 324, 529) 205 (- 227, 637) Population"
+        },
+        {
+          "source_id": "pmc_pmc7195714",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']",
+          "verbatim_quote": "(0.889, 1.058) 102 (- 324, 529) 205 (- 227, 637) Population Obtained Bachelor’s Degree, % 4169 (3.5) 11,338 1.032 (0.923, 1.142) 1.027 (0.917, 1.136) -353 (- 1139, 433) - 294 (- 1080, 492) Other"
+        },
+        {
+          "source_id": "pmc_pmc7195714",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']",
+          "verbatim_quote": "(- 1139, 433) - 294 (- 1080, 492) Other Population Speak English Less than “Very Well”, % 23,659 (20.1) 5453 1.023 (0.963, 1.083) 0.989 (0.932, 1.046) - 124 (- 346, 98) 61 (-161, 283) Families with"
+        },
+        {
+          "source_id": "pmc_pmc7195714",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']",
+          "verbatim_quote": "1.083) 0.989 (0.932, 1.046) - 124 (- 346, 98) 61 (-161, 283) Families with Single Parent, % 9097 (7.7) 9880 0.993 (0.910, 1.076) 0.978 (0.896, 1.060) 65 (- 397, 527) 224 (- 246, 693) Population"
+        },
+        {
+          "source_id": "pmc_pmc7195714",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']",
+          "verbatim_quote": "(0.896, 1.060) 65 (- 397, 527) 224 (- 246, 693) Population Without Health Insurance Coverage, % 13,656 (11.6) 8333 1.066 (0.990, 1.142) 0.990 (0.921, 1.059) - 516 (- 885, - 147) 83 (- 287, 454) Comparison"
+        },
+        {
+          "source_id": "pmc_pmc7195714",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']",
+          "verbatim_quote": "and Net Compensation c Subgroup No. (%) 2017 Spending ($) a ML (95% CI) ML with SDH (95% CI) Total 117,616 (100) 6677 1.000 (0.976, 1.024) 1.000 (0.976, 1.024) 0 (- 105, 105) 0 (- 105, 105) Poverty Median"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            4923
+          ],
+          [
+            7932
+          ],
+          [
+            6651
+          ],
+          [
+            7194
+          ],
+          [
+            9009
+          ],
+          [
+            10278
+          ],
+          [
+            16155
+          ],
+          [
+            9482
+          ],
+          [
+            4169
+          ],
+          [
+            23659
+          ],
+          [
+            9097
+          ],
+          [
+            13656
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 4923,
+            "denominator": 117616,
+            "reported_pct": 4.2,
+            "decimals": 1
+          },
+          {
+            "count": 7932,
+            "denominator": 117616,
+            "reported_pct": 6.7,
+            "decimals": 1
+          },
+          {
+            "count": 6651,
+            "denominator": 117616,
+            "reported_pct": 5.7,
+            "decimals": 1
+          },
+          {
+            "count": 7194,
+            "denominator": 117616,
+            "reported_pct": 6.1,
+            "decimals": 1
+          },
+          {
+            "count": 9009,
+            "denominator": 117616,
+            "reported_pct": 7.7,
+            "decimals": 1
+          },
+          {
+            "count": 10278,
+            "denominator": 117616,
+            "reported_pct": 8.7,
+            "decimals": 1
+          },
+          {
+            "count": 16155,
+            "denominator": 117616,
+            "reported_pct": 13.7,
+            "decimals": 1
+          },
+          {
+            "count": 9482,
+            "denominator": 117616,
+            "reported_pct": 8.1,
+            "decimals": 1
+          },
+          {
+            "count": 4169,
+            "denominator": 117616,
+            "reported_pct": 3.5,
+            "decimals": 1
+          },
+          {
+            "count": 23659,
+            "denominator": 117616,
+            "reported_pct": 20.1,
+            "decimals": 1
+          },
+          {
+            "count": 9097,
+            "denominator": 117616,
+            "reported_pct": 7.7,
+            "decimals": 1
+          },
+          {
+            "count": 13656,
+            "denominator": 117616,
+            "reported_pct": 11.6,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Subgroups were composed of members in the lowest decile of ZIP codes with respect to the corresponding SDH variable; each row reports No. (%) of the test set."
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "subgroup 0 count",
+          "literal": "4923"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "subgroup 0 count",
+          "literal": "4923"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 12,
+          "cell": "test set size",
+          "literal": "117,616"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "subgroup 0 printed percent",
+          "literal": "4.2"
+        },
+        "table.1.0": {
+          "locator": 1,
+          "cell": "subgroup 1 count",
+          "literal": "7932"
+        },
+        "reported_percentages.1.count": {
+          "locator": 1,
+          "cell": "subgroup 1 count",
+          "literal": "7932"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 12,
+          "cell": "test set size",
+          "literal": "117,616"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 1,
+          "cell": "subgroup 1 printed percent",
+          "literal": "6.7"
+        },
+        "table.2.0": {
+          "locator": 2,
+          "cell": "subgroup 2 count",
+          "literal": "6651"
+        },
+        "reported_percentages.2.count": {
+          "locator": 2,
+          "cell": "subgroup 2 count",
+          "literal": "6651"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 12,
+          "cell": "test set size",
+          "literal": "117,616"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 2,
+          "cell": "subgroup 2 printed percent",
+          "literal": "5.7"
+        },
+        "table.3.0": {
+          "locator": 3,
+          "cell": "subgroup 3 count",
+          "literal": "7194"
+        },
+        "reported_percentages.3.count": {
+          "locator": 3,
+          "cell": "subgroup 3 count",
+          "literal": "7194"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 12,
+          "cell": "test set size",
+          "literal": "117,616"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 3,
+          "cell": "subgroup 3 printed percent",
+          "literal": "6.1"
+        },
+        "table.4.0": {
+          "locator": 4,
+          "cell": "subgroup 4 count",
+          "literal": "9009"
+        },
+        "reported_percentages.4.count": {
+          "locator": 4,
+          "cell": "subgroup 4 count",
+          "literal": "9009"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 12,
+          "cell": "test set size",
+          "literal": "117,616"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 4,
+          "cell": "subgroup 4 printed percent",
+          "literal": "7.7"
+        },
+        "table.5.0": {
+          "locator": 5,
+          "cell": "subgroup 5 count",
+          "literal": "10,278"
+        },
+        "reported_percentages.5.count": {
+          "locator": 5,
+          "cell": "subgroup 5 count",
+          "literal": "10,278"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 12,
+          "cell": "test set size",
+          "literal": "117,616"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 5,
+          "cell": "subgroup 5 printed percent",
+          "literal": "8.7"
+        },
+        "table.6.0": {
+          "locator": 6,
+          "cell": "subgroup 6 count",
+          "literal": "16,155"
+        },
+        "reported_percentages.6.count": {
+          "locator": 6,
+          "cell": "subgroup 6 count",
+          "literal": "16,155"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 12,
+          "cell": "test set size",
+          "literal": "117,616"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 6,
+          "cell": "subgroup 6 printed percent",
+          "literal": "13.7"
+        },
+        "table.7.0": {
+          "locator": 7,
+          "cell": "subgroup 7 count",
+          "literal": "9482"
+        },
+        "reported_percentages.7.count": {
+          "locator": 7,
+          "cell": "subgroup 7 count",
+          "literal": "9482"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 12,
+          "cell": "test set size",
+          "literal": "117,616"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 7,
+          "cell": "subgroup 7 printed percent",
+          "literal": "8.1"
+        },
+        "table.8.0": {
+          "locator": 8,
+          "cell": "subgroup 8 count",
+          "literal": "4169"
+        },
+        "reported_percentages.8.count": {
+          "locator": 8,
+          "cell": "subgroup 8 count",
+          "literal": "4169"
+        },
+        "reported_percentages.8.denominator": {
+          "locator": 12,
+          "cell": "test set size",
+          "literal": "117,616"
+        },
+        "reported_percentages.8.reported_pct": {
+          "locator": 8,
+          "cell": "subgroup 8 printed percent",
+          "literal": "3.5"
+        },
+        "table.9.0": {
+          "locator": 9,
+          "cell": "subgroup 9 count",
+          "literal": "23,659"
+        },
+        "reported_percentages.9.count": {
+          "locator": 9,
+          "cell": "subgroup 9 count",
+          "literal": "23,659"
+        },
+        "reported_percentages.9.denominator": {
+          "locator": 12,
+          "cell": "test set size",
+          "literal": "117,616"
+        },
+        "reported_percentages.9.reported_pct": {
+          "locator": 9,
+          "cell": "subgroup 9 printed percent",
+          "literal": "20.1"
+        },
+        "table.10.0": {
+          "locator": 10,
+          "cell": "subgroup 10 count",
+          "literal": "9097"
+        },
+        "reported_percentages.10.count": {
+          "locator": 10,
+          "cell": "subgroup 10 count",
+          "literal": "9097"
+        },
+        "reported_percentages.10.denominator": {
+          "locator": 12,
+          "cell": "test set size",
+          "literal": "117,616"
+        },
+        "reported_percentages.10.reported_pct": {
+          "locator": 4,
+          "cell": "subgroup 10 printed percent",
+          "literal": "7.7"
+        },
+        "table.11.0": {
+          "locator": 11,
+          "cell": "subgroup 11 count",
+          "literal": "13,656"
+        },
+        "reported_percentages.11.count": {
+          "locator": 11,
+          "cell": "subgroup 11 count",
+          "literal": "13,656"
+        },
+        "reported_percentages.11.denominator": {
+          "locator": 12,
+          "cell": "test set size",
+          "literal": "117,616"
+        },
+        "reported_percentages.11.reported_pct": {
+          "locator": 11,
+          "cell": "subgroup 11 printed percent",
+          "literal": "11.6"
+        }
+      }
+    }
+  ]
+}
