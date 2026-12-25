@@ -1,0 +1,459 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc8023848",
+  "track": "applied-econ",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "In this 2021 AJCN birth-cohort study of aflatoxin exposure and child growth in Nepal (n = 1,675 dyads, NCT03312049), Table 2 reports stunting at 18 to 22 months as 42.1% with printed denominator n = 733. Because stunting is a binary indicator, no whole number of stunted children out of 733 rounds to 42.1% (308/733 = 42.0%, 309/733 = 42.2%). Using the valid LAZ denominator (n = 732) gives 308/732 = 42.08%, which rounds to 42.1%. Across all seven waves of Table 2, the printed stunting n copies Length n rather than LAZ n. Secondary notes document a CI-implied p-value drift for Table 4 lagged-1 AFB1 WAZ (P = 0.052) and NCT03312049 metadata.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The arithmetic impossibility affects one descriptive cell's printed denominator in Table 2 (n = 733 copied from Length instead of LAZ n = 732). Main contemporary aflatoxin regression estimates are unaffected.",
+  "severity_tier": "tier2_table_arithmetic",
+  "examination_scope": {
+    "schema": "academic-audit-scope.v1",
+    "examined_layers": [
+      "jats_xml",
+      "statistical_tables"
+    ],
+    "unexamined_layers": [
+      "trial_registry",
+      "citation_and_references",
+      "funding_and_coi",
+      "supplementary_files",
+      "raw_dataset_reexecution",
+      "version_alignment",
+      "plagiarism_and_overlap",
+      "figures_and_plots"
+    ],
+    "examined_labels": [
+      "JATS full-text XML",
+      "published statistics and tables"
+    ],
+    "unexamined_labels": [
+      "trial registry alignment",
+      "citation and reference integrity",
+      "funding and competing-interest disclosures",
+      "supplementary spreadsheets and files",
+      "deposited raw data and code rerun",
+      "preprint-to-journal version alignment",
+      "textual overlap and paraphrasing",
+      "figure panels and plot geometry"
+    ],
+    "scope_summary": "Examined: JATS full-text XML, published statistics and tables. Not in scope for kernel checks: trial registry alignment (NCT03312049 inspected descriptively), citation and reference integrity, funding and competing-interest disclosures, supplementary spreadsheets and files, deposited raw data and code rerun, preprint-to-journal version alignment, textual overlap and paraphrasing, figure panels and plot geometry."
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "check_id": "chk_tbl2_18_22mo_stunting_grim_733",
+      "claim": "Table 2, 18-22 mo Stunting binary proportion 42.1% (0.421) with printed n = 733",
+      "location": "Table 2, row 6, Stunting column",
+      "status": "discrepancy"
+    },
+    {
+      "role": "table",
+      "check_id": "chk_tbl2_18_22mo_stunting_grim_732_control",
+      "claim": "Table 2, 18-22 mo Stunting binary proportion 42.1% (0.421) evaluated against LAZ n = 732 (308/732 = 42.08%)",
+      "location": "Table 2, row 6, LAZ n and Stunting %",
+      "status": "pass"
+    },
+    {
+      "role": "table",
+      "check_id": "chk_tbl4_contemp_stunting_or_control",
+      "claim": "Table 4, contemporary (ln) AFB1 Stunting OR = 1.18 (95% CI 1.05 to 1.32, P = 0.005) log-scale symmetry",
+      "location": "Table 4, tbody row 2, Stunting columns",
+      "status": "pass"
+    },
+    {
+      "role": "table",
+      "check_id": "chk_tbl4_contemp_wt_stunting_or_control",
+      "claim": "Table 4, contemporary (ln) AFB1/weight Stunting OR = 1.22 (95% CI 1.12 to 1.32, P < 0.001) log-scale symmetry",
+      "location": "Table 4, tbody row 5, Stunting columns",
+      "status": "pass"
+    },
+    {
+      "role": "table",
+      "check_id": "chk_tbl4_lag1_afb1_waz_note",
+      "claim": "Table 4, (ln) AFB1 1 lag WAZ: beta = -0.04, 95% CI -0.08 to 0.003, P = 0.052 (G = 1,394 children)",
+      "location": "Table 4, tbody row 9, WAZ columns",
+      "status": "untested",
+      "reason": "The paper does not print a t-statistic or standard error; CI-derived two-sided t(1,393) p-value range [0.0646, 0.0742] (vs 0.052; counterfactual 0.0003 yields [0.0514, 0.0522]) is documented quantitatively in report.md."
+    },
+    {
+      "role": "table",
+      "check_id": "chk_tbl4_lag1_stunting_obs_note",
+      "claim": "Table 4, (ln) AFB1 1 lag Stunting reports 4,731 observations and 1,548 children vs 4,688 total child AFB1 samples in Table 3",
+      "location": "Table 4, tbody rows 10-11, Stunting column",
+      "status": "untested",
+      "reason": "Documented descriptively in report.md; lagging maternal pregnancy AFB1 (n = 1,652) into 3 months yields a theoretical upper bound of 4,857 observations, preventing a closed-form impossibility verdict without raw panel data."
+    },
+    {
+      "role": "registry",
+      "check_id": "chk_nct03312049_alignment_note",
+      "claim": "NCT03312049 primary outcome HAZ vs published LAZ, enrollment 1,675, start 2015-07-06, first submitted 2017-09-11, ipdSharing NO",
+      "location": "ClinicalTrials.gov NCT03312049 protocolSection vs Methods and Data Availability",
+      "status": "explained",
+      "reason": "Under WHO Child Growth Standards for children under 24 months, recumbent length-for-age (LAZ) matches height-for-age (HAZ). Retrospective submission timing and ipdSharing metadata vs the Data Availability text are noted in report.md."
+    },
+    {
+      "role": "registry_history",
+      "check_id": "chk_nct03312049_history_note",
+      "claim": "NCT03312049 historical version snapshots",
+      "location": "ClinicalTrials.gov NCT03312049 history",
+      "status": "unavailable",
+      "reason": "Only the latest API v2 record (versionHolder 2026-12-22) is cached; prior revision history is not evaluated in this bundle."
+    },
+    {
+      "role": "abstract",
+      "check_id": "chk_abstract_summary_note",
+      "claim": "Abstract Results percentages (detectable AFB1: 80.5%, 75.3%, 81.1%, 85.1%, maternal 94.3%) and regression estimates (LAZ, length, knee-heel length, WAZ, stunting OR, WLZ)",
+      "location": "Abstract Results section",
+      "status": "untested",
+      "reason": "Abstract repeats Table 3 and Table 4 summary values without the Table 2 18 to 22 month stunting cell; Table 3 detectable percentages were inspected descriptively rather than entered as separate kernel checks."
+    },
+    {
+      "role": "supplement",
+      "check_id": "chk_supplement_unavailable_note",
+      "claim": "Supplementary files and external USAID dataset",
+      "location": "Data Availability (https://data.usaid.gov/)",
+      "status": "untested",
+      "reason": "The Data Availability statement commits to releasing individual-level data and Stata code only after all original-question manuscripts are published; no public raw dataset was available for re-execution."
+    }
+  ],
+  "work_meta": {
+    "title": "Aflatoxin exposure and child nutrition: measuring anthropometric and long-bone growth over time in Nepal.",
+    "doi": "10.1093/ajcn/nqaa397",
+    "pmcid": "PMC8023848",
+    "openalex_id": "",
+    "pub_year": 2021,
+    "journal_name": "The American Journal of Clinical Nutrition",
+    "journal_issn": "0002-9165",
+    "subfield": "Economics and Econometrics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT03312049"
+    ],
+    "authors": [
+      {
+        "name": "Johanna Y Andrews-Trevino",
+        "orcid": null,
+        "position": "first",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Friedman School of Nutrition Science and Policy, Tufts University, Boston, MA, USA",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Patrick Webb",
+        "orcid": "0000-0002-9857-3354",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Friedman School of Nutrition Science and Policy, Tufts University, Boston, MA, USA",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Gerald Shively",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Department of Agricultural Economics, Purdue University, West Lafayette, IN, USA",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Ahmed Kablan",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Bureau of Resilience and Food Security, United States Agency for International Development, Washington, DC, USA",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Kedar Baral",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Department of Community Health Sciences, Patan Academy of Health Sciences, Lalitpur, Nepal",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Dale Davis",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Helen Keller International-Nepal, Kathmandu, Nepal",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Krishna Paudel",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Kanti Children's Hospital, Kathmandu, Nepal",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Robin Shrestha",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Friedman School of Nutrition Science and Policy, Tufts University, Boston, MA, USA",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Ashish Pokharel",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Helen Keller International-Nepal, Kathmandu, Nepal",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Sudikshya Acharya",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Helen Keller International-Nepal, Kathmandu, Nepal",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Jia-Sheng Wang",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Department of Environmental Health Science, University of Georgia, Athens, GA, USA",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Kathy S Xue",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Department of Environmental Health Science, University of Georgia, Athens, GA, USA",
+            "ror": null
+          }
+        ]
+      },
+      {
+        "name": "Shibani Ghosh",
+        "orcid": "0000-0001-5893-6774",
+        "position": "last",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Friedman School of Nutrition Science and Policy, Tufts University, Boston, MA, USA",
+            "ror": null
+          }
+        ]
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Tufts University",
+        "ror": null
+      },
+      {
+        "name": "Purdue University",
+        "ror": null
+      },
+      {
+        "name": "United States Agency for International Development",
+        "ror": null
+      },
+      {
+        "name": "Patan Academy of Health Sciences",
+        "ror": null
+      },
+      {
+        "name": "Helen Keller International-Nepal",
+        "ror": null
+      },
+      {
+        "name": "Kanti Children's Hospital",
+        "ror": null
+      },
+      {
+        "name": "University of Georgia",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "United States Agency for International Development (AID-OAA-L-10-00006)"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": "2020-08-06",
+      "accepted_date": "2020-11-24",
+      "published_date": "2021-03-01",
+      "turnaround_days": 110
+    },
+    "data_deposit_urls": [],
+    "table_count": 4,
+    "figure_count": 1
+  },
+  "checks": [
+    {
+      "id": "chk_tbl2_18_22mo_stunting_grim_733",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc8023848",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "18–22 mo 733 79.30 ± 3.53 736 9.34 ± 1.20 736 21.90 ± 1.26 732 −1.76 ± 1.11 732 −1.63 ± 1.02 733 −1.03 ± 0.94 733 42.1",
+        "xpath": "/pmc-articleset/article/body/sec[3]/table-wrap[2]/table/tbody/tr[6]",
+        "anchored_numbers": [
+          "733",
+          "732",
+          "42.1"
+        ]
+      },
+      "params": {
+        "n": 733,
+        "reported_mean": 0.421,
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "counterfactual_summary": "Stunting is a binary indicator (0 or 1, one observation per child). Expressed as a proportion, 42.1% equals 0.421. For n = 733, 308/733 = 0.420191 (rounds to 0.420) and 309/733 = 0.421555 (rounds to 0.422); zero integer counts in [0, 733] round to 0.421 under ROUND_HALF_UP or ROUND_HALF_EVEN. For the LAZ column denominator n = 732, 308/732 = 0.420765 rounds to 0.421, matching the copy-over pattern where Table 2 prints Length, cm n in the Stunting n column across all seven waves.",
+      "falsification_checks": {
+        "instrument_items_per_score_verified": true,
+        "items_quote": "1Stunting was defined as having a length-for-age z-score more than two standard deviations below the WHO Child Growth Standards median.",
+        "unweighted_sample_confirmed": true
+      }
+    },
+    {
+      "id": "chk_tbl2_18_22mo_stunting_grim_732_control",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8023848",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "732 −1.76 ± 1.11 732 −1.63 ± 1.02 733 −1.03 ± 0.94 733 42.1",
+        "xpath": "/pmc-articleset/article/body/sec[3]/table-wrap[2]/table/tbody/tr[6]",
+        "anchored_numbers": [
+          "732",
+          "42.1"
+        ]
+      },
+      "params": {
+        "n": 732,
+        "reported_mean": 0.421,
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "counterfactual_summary": "Control check: using the LAZ column denominator n = 732, integer sum 308 yields 308/732 = 0.420765, which rounds cleanly to 0.421 (42.1%).",
+      "falsification_checks": {
+        "methods_quote": "WHO standards were used to calculate z-scores (23). Stunting was defined as an LAZ <−2 standard deviations below the WHO reference LAZ median standardized z-scores. In accordance with WHO recommendations, z-score outliers (<−6 or >5 for WAZ, <−5 or >5 for WLZ, and <−6 or >6 for LAZ) were excluded prior to analysis."
+      }
+    },
+    {
+      "id": "chk_tbl4_contemp_stunting_or_control",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8023848",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "1.18 1.05–1.32 0.005",
+        "xpath": "/pmc-articleset/article/body/sec[3]/table-wrap[4]/table/tbody/tr[2]",
+        "anchored_numbers": [
+          "1.18",
+          "1.05",
+          "1.32",
+          "0.005"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.18,
+        "ci_low": 1.05,
+        "ci_high": 1.32,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "reported_p": 0.005,
+        "p_operator": "=",
+        "p_decimals": 3
+      },
+      "counterfactual_summary": "Control check: Table 4 contemporary (ln) AFB1 Stunting OR = 1.18 (95% CI 1.05 to 1.32, P = 0.005) satisfies symmetric log-scale midpoint checks (sqrt(1.05 * 1.32) = 1.1773).",
+      "falsification_checks": {
+        "methods_quote": "Multivariate logistic regression models with generalized estimating equations (GEEs) were used to identify associations between AFB1-lysine adduct concentrations and stunting."
+      }
+    },
+    {
+      "id": "chk_tbl4_contemp_wt_stunting_or_control",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8023848",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "1.22 1.12–1.32 <0.001",
+        "xpath": "/pmc-articleset/article/body/sec[3]/table-wrap[4]/table/tbody/tr[5]",
+        "anchored_numbers": [
+          "1.22",
+          "1.12",
+          "1.32",
+          "0.001"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.22,
+        "ci_low": 1.12,
+        "ci_high": 1.32,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "p_decimals": 3
+      },
+      "counterfactual_summary": "Control check: Table 4 contemporary (ln) AFB1/weight Stunting OR = 1.22 (95% CI 1.12 to 1.32, P < 0.001) satisfies symmetric log-scale midpoint checks (sqrt(1.12 * 1.32) = 1.2159).",
+      "falsification_checks": {
+        "methods_quote": "Multivariate logistic regression models with generalized estimating equations (GEEs) were used to identify associations between AFB1-lysine adduct concentrations and stunting."
+      }
+    }
+  ]
+}
