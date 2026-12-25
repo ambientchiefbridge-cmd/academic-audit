@@ -1,0 +1,55 @@
+# Audit Report: Hippocampal oxytocin receptors are necessary for discrimination of social stimuli.
+
+- Work ID: `psyc-pmc5722862`
+- Track: `psych-behavior`
+- DOI: `10.1038/s41467-017-02173-0`
+- PMCID: `PMC5722862`
+- Journal: Nature communications
+
+## Target Work & Canonical Source Anchors
+
+- `pmc_pmc5722862` (`jats_xml`): `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5722862&retmode=xml` (SHA-256: `427d461e98af706cb20532cb1d8ce9fdeef46b01625742016b7c9ad4861d4292`)
+
+The article reports mouse behavior experiments (single-object, novel-object and social-discrimination tasks) after viral deletion of the oxytocin receptor (Oxtr) in the anterior dentate gyrus and anterior CA2/CA3, and after optogenetic silencing of CA2/CA3 terminals in aCA1, dorsolateral septum and posterior CA1. The sample sizes are printed in the figure legends: 17 mice for the dentate gyrus and aCA2/CA3 deletion tests (for example 11 GFP and 6 Cre), 16 for the aCA1 terminal test, 13 for the pCA1 terminal test (6 EYFP and 7 NpHR), and 19 for the catFISH test. The cached JATS XML was used. Its figures were not read as images. The publisher's own precheck flagged a published correction at DOI 10.1038/s41467-018-02965-y, which the article text cites. That correction was read on review from its PMC copy (PMC5797154). It corrects the spelling of an author name and changes no number, figure or legend.
+
+## Audited Claims & Verbatim Quotes
+
+Scope of the deterministic audit: every F-test in the main text that prints its numerator degrees of freedom, denominator degrees of freedom, F statistic and p-value. There are 25 such tests. Each is a separate `nhst` check, with its verbatim quote taken through `routine.py desk quote`. Every quote contains the printed F, df and p. The Results text gives these values as printed, and the audit did not re-estimate any of them.
+
+Examples of the verbatim source for the sealed rows: "treatment: F (1,15) = 0.8955, p = 0.3590, stimulus: F (1,15) = 25.78, p = 0.0001, interaction: F (1,15) = 10.32, p = 0.0058" (aDG, Fig 2g), and "stimulus: F(1,12) = 64.71, p < 0.0001, interaction: F(1,12) = 13.4, p = 0.0033" (pCA1 terminal silencing, Fig 6g). The claims tested are the statistical support for the claims that aDG Oxtr deletion impairs social discrimination (Fig 2g), that aCA2/CA3distal Oxtr deletion impairs it (Fig 3f), that aCA2/CA3distal outputs to aCA1 affect object but not social discrimination (Fig 5d), and that aCA2/CA3distal outputs to pCA1 impair social discrimination (Fig 6g).
+
+## Deterministic Forensic Verification
+
+Method. For each F-test, the p-value was recomputed as the upper tail of the F distribution at the printed df, using the kernel `nhst` (`test_type` f). The printed F was treated as rounded to its printed decimals (`stat_decimals`), and the p-value was compared with its printed rounding (`p_decimals` = 4, the decimals actually printed). The precheck run flagged 11 rows as `MINOR_NHST_DRIFT`. Those flags do not survive the rerun at the four printed decimals, which is the precision the rows are printed to. All 25 rows reproduce their printed p-value at the printed df and the printed F rounding. The three Fig 6g rows fail a different test, the df-to-n check, which is described below.
+
+Results. The rows were run as 25 checks and sealed as 25 checks. 22 are REPRODUCED_CLEAN, and each one is a substantive check: a recomputed p-value from a printed F with a printed df. Three are DF_SAMPLE_SIZE_MISMATCH (chk-23, chk-24, chk-25), all in the Fig 6g social-discrimination panel. For the aDG, aCA2/CA3, catFISH and aCA1 panels, the figure legends print n, so the printed denominator df were checked against N minus the number of groups (2 for a two-group design, 4 for catFISH). These give 17 - 2 = 15, 16 - 2 = 14 and 19 - 4 = 15, which match the printed df. The DLS and pharmacological panels print no n, and the habituation trial tests have repeated-measure df that the df-to-n formula does not cover, so those rows were checked for the p-value only.
+
+Fig 6g finding. The caption gives 6 EYFP and 7 NpHR mice, 13 in total. For a two-group design with a repeated stimulus factor, the error df is N - 2 = 11. The printed df are 12 for all three effects, which implies 14 mice. Recomputed at df (1,11): treatment p = 0.3846 (printed 0.3830), stimulus p < 0.0001 (printed p < 0.0001, unchanged), interaction p = 0.0038 (printed 0.0033). At df (1,12) the printed p-values reproduce: 0.3830 and 0.0033. Rounding F to its printed 0.82 gives a p-value interval of 0.38160 to 0.38441 at df 12, which contains the printed 0.3830, and 0.38319 to 0.38599 at df 11, which does not contain it. The significance decisions are the same at both df. The interaction finding is marked `unclear` for headline impact, because it underlies the pCA1 social-discrimination claim, though its significance is unchanged at df 11. The other two are marked `does_not_affect_headline`.
+
+Rows near a threshold. D1 (catFISH treatment, F(1,15) = 0.1703, printed p = 0.6856) sits at the edge of its rounding. The recomputed interval from the F rounding is 0.68564 to 0.68573, and the printed rounding interval is 0.68555 to 0.68565, so the two overlap only between 0.68564 and 0.68565. It passes, but it is the closest row. A1 (aDG treatment, F(1,15) = 0.8955, printed p = 0.3590) is also close: its interval is 0.358974 to 0.359000, inside the printed interval. G1 has the widest interval because its F is printed to 2 decimals.
+
+Derived versus printed values. The F, df, p and n values are printed. The recomputed p-values, the rounding intervals, the implied df (N - 2 = 11), the implied N (14) and the df-11 p-values are derived by the audit. No value was read from a figure image.
+
+Not sealed, with reasons. Twelve p-values are attached to t-tests whose t statistic and df are not printed, so no kernel can recompute them: Fig 2c cFos (p = 0.0158), Fig 2g discrimination ratio (p = 0.0036), unilateral aDG (p = 0.2976), Fig 3f discrimination ratio (p = 0.0038), Fig 5d discrimination ratio (p = 0.0029), Fig 6c cFos (p = 0.0223), Fig 6g discrimination ratio (p = 0.0006), Supplementary Fig 9c cFos (p = 0.0006), Supplementary Fig 9g discrimination ratio (p = 0.0121), and the three Supplementary Fig 6c paired-test values (p = 0.0148, 0.1672, 0.0109). The Bonferroni-adjusted post-hoc p-values (for example Familiar vs Novel, GFP, p < 0.0001) are excluded, because `nhst` tests unadjusted p-values only. The percentages in Figs 1b, 1d, 1h and 1j and in Supplementary Fig 1 (for example 84.3% and 87.4%, 10.1% and 8.9%) have no printed counts, so no kernel can test them. Oxtr-positive cell fractions of DAPI cells (11% vs 6%; 50% vs 25%) have no printed counts either. The Cre virus cell-type split (92.8% pyramidal and 7.3% GABAergic) sums to 100.1, which is inside the rounding of two one-decimal values that sum to 100, so it is not a finding. It was not sealed, because it is not a partition the paper states.
+
+Supplementary data. Supplementary Table 1, which holds the per-test n and df, and the supplementary figures are not in the cached XML. The DLS (Supplementary Fig 9g) and pharmacological (Supplementary Fig 6c) tests therefore have no printed n. Their p-values were checked at the printed df only.
+
+## Counterfactual Mechanism & Sensitivity Analysis
+
+![Mechanism diagram](diagrams/mechanism.svg)
+
+Counterfactual for the Fig 6g finding. If the analysis used 14 mice (N - 2 = 12), the printed df and p-values are consistent. The group split is not stated, so no group split is assumed. If it used 13 mice as captioned, the df are 11 and the treatment and interaction p-values move to 0.3846 and 0.0038. Neither change alters a significance decision. The sensitivity bound is the kernel's rounding interval on the F statistic, derived from the printed decimals: for F = 13.4 at df 12, p lies between 0.0032221 and 0.0033037, and at df 11 it is 0.0037507 (the same F), so the printed 0.0033 is reproduced only at df 12. For the stimulus effect at F = 64.71, the p-value is below 0.0001 at both df (3.6e-06 at df 12 and 6.2e-06 at df 11), so the printed inequality is unaffected.
+
+The mechanism diagram shows the three tested pathways and the one sealed sample-size discrepancy. The diagram is descriptive. It does not estimate any effect size.
+
+## Falsification Checks & Alternative Explanations
+
+For each `nhst` row, the adjustment check required by the kernel was applied: the omnibus F-tests in the two-way ANOVA are unadjusted, and the methods state that Bonferroni correction applies only to the post-hoc multiple comparisons, so the omnibus p-values are unadjusted. The methods quote used is "Behavioral data were analyzed using mixed factor two-way ANOVA with repeated measure followed by Bonferroni's multiple comparisons test when the interaction, p-value was < 0.05" (verbatim from the Statistics section, with the surrounding sentence). The tails were verified: the F-test p-values are upper-tail, and the methods report two-tailed tests for the t-tests.
+
+For the Fig 6g rows, the alternative explanations were tested. (1) An exclusion of mis-targeted animals or lost implants (stated in Methods) reduces the number of animals analyzed, so it lowers the error df and cannot produce df 12. (2) Another denominator: with 13 mice and a between-subjects error df of N - 2, the only df that reproduces the printed p-values is 12, which means 14 mice. (3) A different ANOVA structure, for example one with a covariate, would change the df, but the methods describe no covariate for this test. None of these alternatives removes the mismatch between the printed df and the captioned n. The paper does not state the number of mice in the analysis beyond the caption, so the mismatch is reported as a finding.
+
+The published correction concerns only the spelling of an author name, so it does not explain the Fig 6g df. The aDG, aCA2/CA3, catFISH, aCA1 and pharmacological results are not affected by the Fig 6g df question, because their df are consistent with the captioned n or are not testable.
+
+## Limitations & Scope of Verdict
+
+The verdict covers the 25 F-tests printed in the main text. It does not cover the t-test p-values (12 rows, no printed t or df), the percentages without counts, the Bonferroni-adjusted post-hoc comparisons, or any Supplementary Table 1 value, because that table is not in the cached XML. Figures were not read as images, so no value was taken from a plot. The overall verdict of FINDING_CONFIRMED rests on the three Fig 6g df mismatches, which are classified tier2_table_arithmetic and whose significance decisions are unchanged. The 22 remaining F-tests reproduce at the printed precision. The published correction was reviewed and changes no audited number. The verdict makes no statement about the biological conclusions, the behavioral scoring, or whether the viral and optogenetic manipulations were effective. Only the observable numbers, verbatim source quotes and deterministic code outputs listed above were used.
