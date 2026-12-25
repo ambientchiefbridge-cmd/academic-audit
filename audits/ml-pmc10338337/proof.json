@@ -1,0 +1,452 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc10338337",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This study tested whether a hospital language model, trained on doctors' notes, could flag patients likely to return within 30 days. The trial counts it prints mostly reproduce: 3,271 of 29,286 discharges (11.17%) were readmissions, and 2,692 of those 3,271 (82.30%) were flagged. A later passage gives 3,298 correctly predicted readmitted patients for the same January to April 2022 period, which is more than the 3,271 readmissions the trial reports. The Results also give the smallest dataset 55,791 patients; the Methods give 54,563 patients and 55,791 notes.",
+  "headline_finding_impact": "unclear",
+  "headline_finding_note": "Primary result (prospective recall 82.30%) reproduces. The 3,298 count feeds a mortality and LOS comparison whose statistics are not printed, so its effect there is unassessed.",
+  "work_meta": {
+    "title": "Health system-scale language models are all-purpose prediction engines.",
+    "doi": "10.1038/s41586-023-06160-y",
+    "pmcid": "PMC10338337",
+    "openalex_id": "",
+    "pub_year": 2023,
+    "journal_name": "Nature",
+    "journal_issn": "0028-0836",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Lavender Yao Jiang",
+        "orcid": "0000-0003-2464-3281",
+        "position": "first"
+      },
+      {
+        "name": "Xujin Chris Liu",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Nima Pour Nejatian",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Mustafa Nasir-Moin",
+        "orcid": "0000-0002-0389-1852",
+        "position": "middle"
+      },
+      {
+        "name": "Eric Karl Oermann",
+        "orcid": "0000-0002-1876-5963",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "NYU Langone Health",
+        "ror": null
+      },
+      {
+        "name": "New York University",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "text",
+      "claim": "Prospective trial: 3,271 readmissions of 29,286 discharged encounters, printed 11.17%",
+      "location": "Results, prospective trial",
+      "status": "pass",
+      "check_id": "chk-1"
+    },
+    {
+      "role": "primary",
+      "claim": "Prospective trial: 2,692 of 3,271 readmissions predicted, printed recall 82.30%",
+      "location": "Results, prospective trial",
+      "status": "pass",
+      "check_id": "chk-2"
+    },
+    {
+      "role": "text",
+      "claim": "Correctly predicted readmitted patients, Jan-Apr 2022: 2,692 (trial paragraph) vs 3,298 (mortality and LOS paragraph)",
+      "location": "Results, mortality and LOS comparison",
+      "status": "discrepancy",
+      "check_id": "chk-3"
+    },
+    {
+      "role": "text",
+      "claim": "Precision 20.58% in prospective trial",
+      "location": "Results, prospective trial",
+      "status": "untested",
+      "reason": "The number of positive predictions is not printed, so the precision denominator cannot be bound."
+    },
+    {
+      "role": "text",
+      "claim": "Temporal test AUC 80.2% (random split 84.13%) vs median AUC 79.87% +/- 0.17% on the same temporal split",
+      "location": "Results, random and temporal split paragraphs",
+      "status": "untested",
+      "reason": "The 80.2% value is not stated as a median or single run, so the two values cannot be treated as the same quantity."
+    },
+    {
+      "role": "text",
+      "claim": "Improvements in AUC over structured baselines (5.36%, 7.43%, 12.3%)",
+      "location": "Results and Fig. 2 legend",
+      "status": "untested",
+      "reason": "The baseline AUC values are not printed in the text, so the relative improvements cannot be recomputed."
+    },
+    {
+      "role": "text",
+      "claim": "Physician panel: 100 readmissions 'successfully identified', 61%, 50%, 27%",
+      "location": "Fig. 4 legend and post hoc analysis",
+      "status": "untested",
+      "reason": "Integer percentages of 100 are consistent with the count; the sampling (10 lowest-probability cases per department) is not reconciled with the phrase 'successfully identified' by any printed quantity."
+    },
+    {
+      "role": "text",
+      "claim": "Welch t-test results for mortality and LOS comparison",
+      "location": "Results, comparison of mortality rate and LOS",
+      "status": "untested",
+      "reason": "No test statistic, p-value or group mean is printed in the main text."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract and Fig. 2 AUC ranges and improvements over structured baselines",
+      "location": "Abstract; Fig. 2 legend",
+      "status": "untested",
+      "reason": "Baseline AUC values are not printed in the text, so the improvements cannot be recomputed; no kernel mode applies."
+    },
+    {
+      "role": "table",
+      "claim": "Extended Data Table 1 (dataset statistics) and Extended Data Table 2 (LLM sizes and corpora)",
+      "location": "Extended Data Tables 1 and 2",
+      "status": "untested",
+      "reason": "The cached XML holds the table captions only; no cells are printed, so no table values were tested."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Information: readmission label definition and practical-significance discussion",
+      "location": "Prospective study and readmission label sections",
+      "status": "untested",
+      "reason": "Supplementary Information not retrieved; cohort and label definitions that could explain chk-3 are unavailable."
+    },
+    {
+      "role": "text",
+      "check_id": "chk-4",
+      "claim": "Smallest fine-tuning dataset: 55,791 patients (Results) against 54,563 patients (Methods)",
+      "location": "Results, dataset overview; Methods, NYU Insurance Denial",
+      "status": "discrepancy"
+    },
+    {
+      "role": "text",
+      "claim": "Fine-tuning datasets described as 51-87 million words",
+      "location": "Results, dataset overview; Fig. 1 caption",
+      "status": "inconclusive",
+      "reason": "The Methods give the readmission dataset 487,395,462 words and the mortality and LOS datasets 484,467,141 words, far above 87 million. The range is printed in millions and the counts in full, which the check format cannot bind to one unit."
+    },
+    {
+      "role": "text",
+      "claim": "Comorbidity dataset is smaller because 22% of encounters had no ICD codes",
+      "location": "Methods, comorbidity dataset",
+      "status": "inconclusive",
+      "reason": "Printed note counts give 403,579 of 469,162, a 14.0% reduction. The paper does not state that these are the numerator and denominator of the 22%."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "table": [
+          [
+            3271
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 3271,
+            "denominator": 29286,
+            "reported_pct": 11.17,
+            "decimals": 2
+          }
+        ]
+      },
+      "description": "Prospective trial (Results, Jan-Apr 2022): 3,271 readmitted patients of 29,286 discharged encounters, printed as 11.17%.",
+      "source_locator": {
+        "source_id": "pmc_pmc10338337",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "the EHR, to read discharge notes as they were signed by treating physicians. In this period, there were 29,286 discharged encounters, with 3,271 patients (11.17%) returning within 30 days. NYUTron predicted 2,692 of the 3,271 readmissions (82.30% recall) with 20.58% precision.",
+        "xpath": ".//sec[@id='Sec6']",
+        "anchored_numbers": [
+          "29",
+          "286",
+          "3",
+          "271",
+          "11.17",
+          "30"
+        ]
+      },
+      "additional_locators": [],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Prospective trial, readmitted patients count",
+          "literal": "3,271"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Prospective trial, readmitted patients count",
+          "literal": "3,271"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Prospective trial, discharged encounters count",
+          "literal": "29,286"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Prospective trial, printed readmission percentage",
+          "literal": "11.17"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "readmission from our deployment engine and the NYU Langone EHR. From January to April 2022, every time a discharge note was signed by a physician, the note was sent to our custom inference engine for NYUTron’s prediction. The paired discharge note and prediction were recorded in a database."
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "table": [
+          [
+            2692
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 2692,
+            "denominator": 3271,
+            "reported_pct": 82.3,
+            "decimals": 2
+          }
+        ]
+      },
+      "description": "Prospective trial (Results, Jan-Apr 2022): 2,692 of 3,271 readmissions predicted, printed as 82.30% recall.",
+      "source_locator": {
+        "source_id": "pmc_pmc10338337",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "the EHR, to read discharge notes as they were signed by treating physicians. In this period, there were 29,286 discharged encounters, with 3,271 patients (11.17%) returning within 30 days. NYUTron predicted 2,692 of the 3,271 readmissions (82.30% recall) with 20.58% precision.",
+        "xpath": ".//sec[@id='Sec6']",
+        "anchored_numbers": [
+          "2",
+          "692",
+          "3",
+          "271",
+          "82.30"
+        ]
+      },
+      "additional_locators": [],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Prospective trial, NYUTron correct predictions count",
+          "literal": "2,692"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Prospective trial, NYUTron correct predictions count",
+          "literal": "2,692"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Prospective trial, readmissions count",
+          "literal": "3,271"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Prospective trial, printed recall percentage",
+          "literal": "82.30"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "readmission from our deployment engine and the NYU Langone EHR. From January to April 2022, every time a discharge note was signed by a physician, the note was sent to our custom inference engine for NYUTron’s prediction. The paired discharge note and prediction were recorded in a database."
+      }
+    },
+    {
+      "id": "chk-3",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Results, prospective trial paragraph",
+            "endpoint": "readmitted patients correctly predicted by NYUTron (true positives)",
+            "time": "prospective trial, January to April 2022",
+            "arm": "NYUTron",
+            "population": "30-day readmissions in the prospective trial cohort",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "patients",
+            "value": 2692,
+            "decimals": 0
+          },
+          "right": {
+            "location": "Results, comparison of mortality rate and LOS",
+            "endpoint": "readmitted patients correctly predicted by NYUTron (true positives)",
+            "time": "prospective trial, January to April 2022",
+            "arm": "NYUTron",
+            "population": "30-day readmissions in the prospective trial cohort",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "patients",
+            "value": 3298,
+            "decimals": 0
+          }
+        }
+      },
+      "description": "Correctly predicted readmitted patients, January to April 2022: 2,692 (Results, prospective trial) vs 3,298 (Results, mortality and LOS comparison).",
+      "source_locator": {
+        "source_id": "pmc_pmc10338337",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "the EHR, to read discharge notes as they were signed by treating physicians. In this period, there were 29,286 discharged encounters, with 3,271 patients (11.17%) returning within 30 days. NYUTron predicted 2,692 of the 3,271 readmissions (82.30% recall) with 20.58% precision.",
+        "xpath": ".//sec[@id='Sec6']",
+        "anchored_numbers": [
+          "2",
+          "692",
+          "3",
+          "271"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10338337",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "To assess the condition of the readmitted patients who were correctly predicted ( n = 3,298), we compared their in-hospital mortality rate and length of hospitalization with that of patients",
+          "xpath": ".//sec[@id='Sec8']",
+          "anchored_numbers": [
+            "3",
+            "298"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc10338337",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "2022 ( n = 30,548) and compared their in-hospital mortality rate and LOS with that of the readmitted patients caught by NYUTron from January to April 2022. We used two-sided Welch’s t tests",
+          "xpath": ".//sec[@id='Sec8']",
+          "anchored_numbers": [
+            "2022"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Prospective trial paragraph, NYUTron predicted 2,692 of the 3,271 readmissions",
+          "literal": "2,692"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Mortality and LOS paragraph, correctly predicted readmitted patients (n = 3,298)",
+          "literal": "3,298"
+        }
+      },
+      "counterfactual_summary": "Printed values: 2,692 (prospective trial paragraph) and 3,298 (mortality and LOS paragraph). Derived: gap 606 (3,298 minus 2,692); 3,298 exceeds the 3,271 readmissions printed for the same January to April 2022 window by 27. Kernel tolerance for integer counts is one unit (two half-units), so a gap of 606 is detected. The paper states no alternative definition for the 3,298 count in the main text; the Supplementary Information was not retrieved. Not ruled out by the text: a different cohort or label definition in the supplement. Recorded, not cleared.",
+      "falsification_checks": {
+        "matched_context": "Both passages describe NYUTron's correctly predicted 30-day readmitted patients in the prospective trial window: the Results paragraph states 'NYUTron predicted 2,692 of the 3,271 readmissions', and the later paragraph describes 'the readmitted patients caught by NYUTron from January to April 2022'.",
+        "alternative_explanation_checked": "The text labels both counts as patients. Checked: whether 3,298 could exceed 3,271 under the paper's own definitions. It cannot: 3,271 is the printed total of readmitted patients in the window, so 3,298 correct predictions would require more readmitted patients than the paper reports. The paper does not state a different unit (encounters or notes) for either count, and the deployment note count of 29,287 is not a readmission count. Not cleared."
+      },
+      "headline_finding_impact": "unclear",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-4",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Smallest fine-tuning dataset: 55,791 patients (Results) against 54,563 patients (Methods)",
+      "source_locator": {
+        "source_id": "pmc_pmc10338337",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "a 4.1 billion-word corpus curated from January 2011 to May 2020. Each one of our labelled fine-tuning sets contains 1-10 years of inpatient clinical notes (55,791-413,845 patients, 51-87 million words) with task-specific labels (2-4 classes). See",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "55,791"
+        ]
+      },
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "number of patients in the smallest fine-tuning dataset",
+            "time": "full dataset",
+            "arm": "all",
+            "population": "NYU Insurance Denial dataset, the smallest of the five fine-tuning datasets",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "patients",
+            "decimals": 0,
+            "location": "Results, dataset overview (also Fig. 1 caption)",
+            "value": 55791
+          },
+          "right": {
+            "endpoint": "number of patients in the smallest fine-tuning dataset",
+            "time": "full dataset",
+            "arm": "all",
+            "population": "NYU Insurance Denial dataset, the smallest of the five fine-tuning datasets",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "patients",
+            "decimals": 0,
+            "location": "Methods, NYU Insurance Denial dataset",
+            "value": 54563
+          }
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "The Results give the range of patients across the five fine-tuning datasets as 55,791 to 413,845. The upper bound equals the patient count of the readmission dataset. The insurance denial dataset is the smallest of the five, and the Methods give it 54,563 patients.",
+        "alternative_explanation_checked": "55,791 is printed in the Methods as the number of notes in the same dataset, not the number of patients. No fine-tuning dataset is described with 55,791 patients."
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10338337",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "labels for whether the patient’s insurance claim was initially rejected or directly approved. The dataset contains 54,563 patients, 55,791 notes and 51,270,256 words in total. We built this dataset as follows: for each encounter that occurred between May 1,",
+          "xpath": ".//sec[@id='Sec8']",
+          "anchored_numbers": [
+            "54,563",
+            "55,791"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "printed value for inputs.left.value",
+          "literal": "55,791"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "printed value for inputs.right.value",
+          "literal": "54,563"
+        }
+      },
+      "headline_finding_impact": "does_not_affect_headline"
+    }
+  ]
+}
