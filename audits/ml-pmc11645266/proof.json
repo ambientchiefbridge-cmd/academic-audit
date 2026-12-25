@@ -1,0 +1,299 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc11645266",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This paper describes TxGNN, a machine-learning tool that ranks existing drugs as possible treatments for diseases, and a small user study of clinicians and scientists. Two percentages from that user study do not match their own printed counts. The text gives 11 of 12 participants (91.6%) agreeing, but 11 of 12 is 91.7% at one decimal. It also gives 8 of 12 (75.0%) disagreeing, but 8 of 12 is 66.7%, while 9 of 12 would give 75.0%. The direction of the reported comparisons is unchanged, and other printed values were not sealed because no check mode covers them.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Questionnaire percentages only; the miscounts change magnitude but not the direction of the reported comparison",
+  "severity_tier": "tier2_table_arithmetic",
+  "affects": [
+    "Results, questionnaire paragraph",
+    "Figure 4e"
+  ],
+  "work_meta": {
+    "title": "A foundation model for clinician-centered drug repurposing.",
+    "doi": "10.1038/s41591-024-03233-x",
+    "pmcid": "PMC11645266",
+    "openalex_id": "",
+    "pub_year": 2024,
+    "journal_name": "Nature medicine",
+    "journal_issn": "1078-8956",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Kexin Huang",
+        "orcid": "0000-0001-6693-8390",
+        "position": "first"
+      },
+      {
+        "name": "Payal Chandak",
+        "orcid": "0000-0003-1097-803X",
+        "position": "middle"
+      },
+      {
+        "name": "Qianwen Wang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Shreyas Havaldar",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Marinka Zitnik",
+        "orcid": "0000-0001-8530-7228",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Harvard Medical School",
+        "ror": null
+      },
+      {
+        "name": "Stanford University",
+        "ror": null
+      },
+      {
+        "name": "Broad Institute of MIT and Harvard",
+        "ror": null
+      },
+      {
+        "name": "Harvard Data Science Initiative",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NICHD NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "TxGNN improves zero-shot indication prediction over the next best method (19.0% AUPRC gain)",
+      "location": "Results, zero-shot paragraph",
+      "status": "untested",
+      "reason": "Per-method AUPRC values for the zero-shot split are not printed in the main text; the supporting tables were not retrieved"
+    },
+    {
+      "role": "abstract",
+      "claim": "TxGNN improves indication accuracy by 49.2% and contraindication accuracy by 35.1% under zero-shot evaluation",
+      "location": "Abstract",
+      "status": "inconclusive",
+      "reason": "The baseline for these percentages is not stated, and the main text's zero-shot gains are 19.0% and 23.9% over the next best method; no kernel mode compares them"
+    },
+    {
+      "role": "table",
+      "claim": "Questionnaire percentages: 11 of 12 (91.6%) found the explanations valuable; 8 of 12 (75.0%) disagreed with relying on predictions without explanations",
+      "location": "Results, post-task questionnaire paragraph; Figure 4e",
+      "status": "discrepancy",
+      "check_id": "chk-1"
+    },
+    {
+      "role": "secondary",
+      "claim": "Without explanations, 8 of 12 (75.0%) disagreed or strongly disagreed with relying on predictions",
+      "location": "Results, post-task questionnaire paragraph",
+      "status": "discrepancy",
+      "check_id": "chk-2"
+    },
+    {
+      "role": "secondary",
+      "claim": "Relative AUPRC gain of 4.3% over HAN (0.913 against 0.873)",
+      "location": "Results, standard benchmark paragraph",
+      "status": "inconclusive",
+      "reason": "Arithmetic gives 4.58% (0.040 / 0.873); the printed 4.3% lies outside the rounding bounds 4.46% to 4.70%. No kernel mode computes a relative gain from two printed values, so it is not sealed"
+    },
+    {
+      "role": "secondary",
+      "claim": "Confidence in correct predictions higher with explanations, t(11) = 3.64, P < 0.01",
+      "location": "Results, questionnaire paragraph; Figure 4 legend",
+      "status": "inconclusive",
+      "reason": "The legend names a two-sided Tukey HSD test, which does not yield the printed t statistic; the unadjusted two-sided t(11) p for 3.64 is 0.0039, consistent with P < 0.01 under that reading, but the test identity is not settled"
+    },
+    {
+      "role": "secondary",
+      "claim": "Accuracy +46% (P = 0.0443), confidence +49% (P = 0.0041), time P = 0.0014 with explanations",
+      "location": "Results, user study paragraph; Figure 4 legend",
+      "status": "untested",
+      "reason": "No test statistic, degrees of freedom or base value is printed for these comparisons; the legend gives P = 0.0013 for time against P = 0.0014 in the text, a gap within the two half-unit tolerance"
+    },
+    {
+      "role": "secondary",
+      "claim": "Edges with importance above 0.5 average 14.9% and those below 0.5 average 85.1%",
+      "location": "Results, interpretability paragraph",
+      "status": "explained",
+      "reason": "Percentages sum to 100.0%; no counts are printed, so no contingency check applies"
+    },
+    {
+      "role": "secondary",
+      "claim": "Disease-area relative AUPRC gains 0.5% to 59.3% (average 25.72%) for indications and 11.8% to 35.6% (average 18.67%) for contraindications",
+      "location": "Results, disease-area paragraph",
+      "status": "unavailable",
+      "reason": "Per-area values are in Supplementary Tables 1 and 2, which were not retrieved; the averages cannot be recomputed"
+    },
+    {
+      "role": "secondary",
+      "claim": "Study of 192 trials (16 predictions by 12 participants); five clinicians, five clinical researchers, two pharmacists; seven male and five female",
+      "location": "Results, human study paragraph",
+      "status": "explained",
+      "reason": "16 x 12 = 192; 5 + 5 + 2 = 12; 7 + 5 = 12; all consistent"
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Tables 1 to 5 and Supplementary Figures 1 to 17 (raw scores, trial logs, study interface)",
+      "location": "Supplementary material",
+      "status": "unavailable",
+      "reason": "Supplementary files not retrieved"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc11645266",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "with 11 of 12 (91.6%) agreeing or strongly agreeing that the predictions and explanations provided by TxGNN were valuable",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "11",
+          "12",
+          "91.6"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11645266",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "The statistics are computed using a two-sided Tukey’s HSD test without multiple-test adjustments.",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            11
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 11,
+            "denominator": 12,
+            "reported_pct": 91.6,
+            "decimals": 1,
+            "check_any_integer_denominator": true
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "Figure 4 legend read in full: the questionnaire panel (e) is described as qualitative usability questions; the legend states the statistics use a two-sided Tukey HSD test without multiple-test adjustments, and prints no rounding convention or footnote for this percentage.",
+        "missing_data_footnote_quote": "No missing-response statement is printed for the questionnaire; the denominator of 12 is the printed participant count (five clinicians, five clinical researchers and two pharmacists).",
+        "methods_quote": "with 11 of 12 (91.6%) agreeing or strongly agreeing that the predictions and explanations provided by TxGNN were valuable"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "questionnaire count and percentage, agreeing count",
+          "literal": "11"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "questionnaire count and percentage, agreeing count",
+          "literal": "11"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "questionnaire count and percentage, agreeing denominator of 12",
+          "literal": "12"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "questionnaire count and percentage, agreeing printed percentage",
+          "literal": "91.6"
+        }
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc11645266",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "8 of 12 (75.0%) disagreed or strongly disagreed with relying on TxGNN’s predictions",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "8",
+          "12",
+          "75.0"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11645266",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "The statistics are computed using a two-sided Tukey’s HSD test without multiple-test adjustments.",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            8
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 8,
+            "denominator": 12,
+            "reported_pct": 75.0,
+            "decimals": 1,
+            "check_any_integer_denominator": true
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "Figure 4 legend read in full: the questionnaire panel (e) is described as qualitative usability questions; the legend states the statistics use a two-sided Tukey HSD test without multiple-test adjustments, and prints no rounding convention or footnote for this percentage.",
+        "missing_data_footnote_quote": "No missing-response statement is printed for the questionnaire; the denominator of 12 is the printed participant count (five clinicians, five clinical researchers and two pharmacists).",
+        "methods_quote": "8 of 12 (75.0%) disagreed or strongly disagreed with relying on TxGNN’s predictions"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "questionnaire count and percentage, disagreeing count",
+          "literal": "8"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "questionnaire count and percentage, disagreeing count",
+          "literal": "8"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "questionnaire count and percentage, disagreeing denominator of 12",
+          "literal": "12"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "questionnaire count and percentage, disagreeing printed percentage",
+          "literal": "75.0"
+        }
+      }
+    }
+  ]
+}
