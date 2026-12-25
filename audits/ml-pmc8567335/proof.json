@@ -1,0 +1,551 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc8567335",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Three rows in this nanopore sequencing paper's table of structural variants do not add up. One ONT row lists 37 insertions and 17 deletions, which make 54, against a printed total of 53. Two Illumina rows list 20 and 23 variants against printed totals of 22 and 25. The two missing Illumina variants would be inversions, but the paper says no long-read data supported those inversions, so they should not be in rows of supported variants. All six F1 scores in the accuracy table match their printed precision and recall. The main conclusions do not change.",
+  "work_meta": {
+    "title": "Targeted nanopore sequencing by real-time mapping of raw electrical signal with UNCALLED.",
+    "doi": "10.1038/s41587-020-0731-9",
+    "pmcid": "PMC8567335",
+    "openalex_id": "",
+    "pub_year": 2021,
+    "journal_name": "Nature biotechnology",
+    "journal_issn": "1087-0156",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Sam Kovaka",
+        "orcid": "0000-0002-4835-8023",
+        "position": "first"
+      },
+      {
+        "name": "Yunfan Fan",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Bohan Ni",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Winston Timp",
+        "orcid": "0000-0003-2083-6027",
+        "position": "middle"
+      },
+      {
+        "name": "Michael C Schatz",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Johns Hopkins University",
+        "ror": null
+      },
+      {
+        "name": "Cold Spring Harbor Laboratory",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Science Foundation",
+      "U.S. Department of Health & Human Services | NIH | National Human Genome Research Institute",
+      "NHGRI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Table 1a F1 scores equal the harmonic mean of printed precision and recall, SNP Control (5x)",
+      "location": "Table 1a",
+      "status": "pass",
+      "check_id": "chk-01"
+    },
+    {
+      "role": "primary",
+      "claim": "Table 1a F1 for SNP UNCALLED (29.6x)",
+      "location": "Table 1a",
+      "status": "pass",
+      "check_id": "chk-02"
+    },
+    {
+      "role": "primary",
+      "claim": "Table 1a F1 for SNP ONT WGS (51.1x)",
+      "location": "Table 1a",
+      "status": "pass",
+      "check_id": "chk-03"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1a F1 for Indel Control (5x)",
+      "location": "Table 1a",
+      "status": "pass",
+      "check_id": "chk-04"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1a F1 for Indel UNCALLED (29.6x)",
+      "location": "Table 1a",
+      "status": "pass",
+      "check_id": "chk-05"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1a F1 for Indel ONT WGS (51.1x)",
+      "location": "Table 1a",
+      "status": "pass",
+      "check_id": "chk-06"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1b ONT WGS block, Concordant UNCALLED row: insertions plus deletions equal the printed total",
+      "location": "Table 1b",
+      "status": "discrepancy",
+      "check_id": "chk-07"
+    },
+    {
+      "role": "table",
+      "claim": "Other Table 1b count rows: six long-read rows and the Illumina confident row",
+      "location": "Table 1b",
+      "status": "explained",
+      "reason": "Count-only sums, added by hand. The six long-read rows sum exactly. The Illumina confident row (13 + 10 = 23 against 25) is explained by its footnote on two inversions."
+    },
+    {
+      "role": "abstract",
+      "claim": "Text reports 56 structural variants between all long-read technologies (39 insertions, 17 deletions)",
+      "location": "Results, structural-variant paragraph",
+      "status": "explained",
+      "reason": "39 + 17 = 56. The text defines this as the combined set across UNCALLED, ONT WGS and PacBio, which is not a row of Table 1b."
+    },
+    {
+      "role": "table",
+      "claim": "Text repeat-annotation percentages: 22 insertions (~56%), 7 deletions (~41%), 9 insertions (~16%), 5 deletions (~29%)",
+      "location": "Results, repeat annotation paragraph",
+      "status": "inconclusive",
+      "reason": "22/39 = 56.4%, 7/17 = 41.2% and 5/17 = 29.4% use the insertion or deletion count. 9/39 = 23.1% does not give 16%, while 9/56 = 16.1% does. The denominator for that figure is not stated."
+    },
+    {
+      "role": "table",
+      "claim": "Text: UNCALLED SNP and indel precision, recall and F1 within one point of the ONT WGS run",
+      "location": "Results and Table 1a",
+      "status": "explained",
+      "reason": "Compared by hand: the largest difference is 0.9 points (recall, SNPs). Comparison of printed values, not a sealed check."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Table S6 (unsupported Illumina SVs)",
+      "location": "Supplementary material",
+      "status": "unavailable",
+      "reason": "Supplementary material is not in the cached full text; precheck reported one supplement, not read."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1b Illumina Matching UNCALLED row: insertions plus deletions equal the printed total",
+      "location": "Table 1b",
+      "status": "discrepancy",
+      "check_id": "chk-08"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1b Illumina Concordant UNCALLED row: insertions plus deletions equal the printed total",
+      "location": "Table 1b",
+      "status": "discrepancy",
+      "check_id": "chk-09"
+    },
+    {
+      "role": "text",
+      "claim": "SURVIVOR F1 of 0.94 (UNCALLED against ONT WGS) and 0.93 (against PacBio)",
+      "location": "Results, structural-variant paragraph",
+      "status": "explained",
+      "reason": "Recomputed by hand from Table 1b as 2 x matches / (sum of confident calls): 94/100 = 0.940 and 96/103 = 0.932. Both agree."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-01",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 1a SNP, Control (5x) (77,346 calls): F1 0.406 against the harmonic mean of printed precision 0.419 and recall 0.394.",
+      "source_locator": {
+        "source_id": "pmc_pmc8567335",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Dataset Count Precision Recall F1 SNPs Control (5x) 77,346 41.9% 39.4% 0.406 UNCALLED (29.6x) 12,368 92.8% 97.6% 0.951 ONT WGS (51.1x) 11,825 93.2% 98.5% 0.958 Indels",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "41.9",
+          "39.4",
+          "0.406"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.419,
+        "reported_recall": 0.394,
+        "reported_f1": 0.406,
+        "is_percent": false,
+        "decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "We used the vcfeval command in rtg-tools 25 to compute precision, recall, and F1 scores."
+      },
+      "counterfactual_summary": "F1 from printed precision 0.419 and recall 0.394 is 0.4061 (bounds 0.4056 to 0.4066 from half-unit rounding of P and R); printed 0.406 is inside the rounding bounds, so the printed F1 is reproduced."
+    },
+    {
+      "id": "chk-02",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 1a SNP, UNCALLED (29.6x) (12,368 calls): F1 0.951 against the harmonic mean of printed precision 0.928 and recall 0.976.",
+      "source_locator": {
+        "source_id": "pmc_pmc8567335",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Dataset Count Precision Recall F1 SNPs Control (5x) 77,346 41.9% 39.4% 0.406 UNCALLED (29.6x) 12,368 92.8% 97.6% 0.951 ONT WGS (51.1x) 11,825 93.2% 98.5% 0.958 Indels",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "92.8",
+          "97.6",
+          "0.951"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.928,
+        "reported_recall": 0.976,
+        "reported_f1": 0.951,
+        "is_percent": false,
+        "decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "We used the vcfeval command in rtg-tools 25 to compute precision, recall, and F1 scores."
+      },
+      "counterfactual_summary": "F1 from printed precision 0.928 and recall 0.976 is 0.9514 (bounds 0.9509 to 0.9519 from half-unit rounding of P and R); printed 0.951 is inside the rounding bounds, so the printed F1 is reproduced."
+    },
+    {
+      "id": "chk-03",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 1a SNP, ONT WGS (51.1x) (11,825 calls): F1 0.958 against the harmonic mean of printed precision 0.932 and recall 0.985.",
+      "source_locator": {
+        "source_id": "pmc_pmc8567335",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Dataset Count Precision Recall F1 SNPs Control (5x) 77,346 41.9% 39.4% 0.406 UNCALLED (29.6x) 12,368 92.8% 97.6% 0.951 ONT WGS (51.1x) 11,825 93.2% 98.5% 0.958 Indels",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "93.2",
+          "98.5",
+          "0.958"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.932,
+        "reported_recall": 0.985,
+        "reported_f1": 0.958,
+        "is_percent": false,
+        "decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "We used the vcfeval command in rtg-tools 25 to compute precision, recall, and F1 scores."
+      },
+      "counterfactual_summary": "F1 from printed precision 0.932 and recall 0.985 is 0.9578 (bounds 0.9573 to 0.9583 from half-unit rounding of P and R); printed 0.958 is inside the rounding bounds, so the printed F1 is reproduced."
+    },
+    {
+      "id": "chk-04",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 1a Indel, Control (5x) (25,070 calls): F1 0.288 against the harmonic mean of printed precision 0.376 and recall 0.234.",
+      "source_locator": {
+        "source_id": "pmc_pmc8567335",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Control (5x) 25,070 37.6% 23.4% 0.288 UNCALLED (29.6x) 9,844 80.4% 73.1% 0.766 ONT WGS (51.1x) 10,374 79.9% 72.7% 0.761 b. Total",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "37.6",
+          "23.4",
+          "0.288"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.376,
+        "reported_recall": 0.234,
+        "reported_f1": 0.288,
+        "is_percent": false,
+        "decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "We used the vcfeval command in rtg-tools 25 to compute precision, recall, and F1 scores."
+      },
+      "counterfactual_summary": "F1 from printed precision 0.376 and recall 0.234 is 0.2885 (bounds 0.2879 to 0.2890 from half-unit rounding of P and R); printed 0.288 is inside the rounding bounds, so the printed F1 is reproduced."
+    },
+    {
+      "id": "chk-05",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 1a Indel, UNCALLED (29.6x) (9,844 calls): F1 0.766 against the harmonic mean of printed precision 0.804 and recall 0.731.",
+      "source_locator": {
+        "source_id": "pmc_pmc8567335",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Control (5x) 25,070 37.6% 23.4% 0.288 UNCALLED (29.6x) 9,844 80.4% 73.1% 0.766 ONT WGS (51.1x) 10,374 79.9% 72.7% 0.761 b. Total",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "80.4",
+          "73.1",
+          "0.766"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.804,
+        "reported_recall": 0.731,
+        "reported_f1": 0.766,
+        "is_percent": false,
+        "decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "We used the vcfeval command in rtg-tools 25 to compute precision, recall, and F1 scores."
+      },
+      "counterfactual_summary": "F1 from printed precision 0.804 and recall 0.731 is 0.7658 (bounds 0.7653 to 0.7663 from half-unit rounding of P and R); printed 0.766 is inside the rounding bounds, so the printed F1 is reproduced."
+    },
+    {
+      "id": "chk-06",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 1a Indel, ONT WGS (51.1x) (10,374 calls): F1 0.761 against the harmonic mean of printed precision 0.799 and recall 0.727.",
+      "source_locator": {
+        "source_id": "pmc_pmc8567335",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Control (5x) 25,070 37.6% 23.4% 0.288 UNCALLED (29.6x) 9,844 80.4% 73.1% 0.766 ONT WGS (51.1x) 10,374 79.9% 72.7% 0.761 b. Total",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "79.9",
+          "72.7",
+          "0.761"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.799,
+        "reported_recall": 0.727,
+        "reported_f1": 0.761,
+        "is_percent": false,
+        "decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "We used the vcfeval command in rtg-tools 25 to compute precision, recall, and F1 scores."
+      },
+      "counterfactual_summary": "F1 from printed precision 0.799 and recall 0.727 is 0.7613 (bounds 0.7608 to 0.7618 from half-unit rounding of P and R); printed 0.761 is inside the rounding bounds, so the printed F1 is reproduced."
+    },
+    {
+      "id": "chk-07",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Table 1b, ONT WGS block, Concordant UNCALLED row: printed insertion count 37 and deletion count 17 sum to 54, one more than the printed total of 53.",
+      "source_locator": {
+        "source_id": "pmc_pmc8567335",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Concordant UNCALLED 53 37",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "53",
+          "37"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8567335",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "964 17 -206.0 204.1 -889",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "17"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "unit": "events",
+          "partition": true,
+          "parts": [
+            37,
+            17
+          ],
+          "reported_total": 53
+        }
+      },
+      "input_bindings": {
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Table 1b ONT WGS block, Concordant UNCALLED, Total SV Count",
+          "literal": "53"
+        },
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Table 1b ONT WGS block, Concordant UNCALLED, Insertions Count",
+          "literal": "37"
+        },
+        "inputs.parts.1": {
+          "locator": 1,
+          "cell": "Table 1b ONT WGS block, Concordant UNCALLED, Deletions Count",
+          "literal": "17"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "The total, insertion count and deletion count come from the same Table 1b row, which reports structural variants at least 50 bp. The caption and footnote describe inversions only for the Illumina dataset, and the other six long-read rows sum exactly to their printed totals.",
+        "alternative_explanation_checked": "An unlisted category (for example inversions) would raise the sum further, so it cannot close a sum that already exceeds the total. Changing one count closes the row: insertions 36, deletions 16, or total 54. The paper does not show which cell is wrong. The Results text gives a separate total of 56 (39 insertions, 17 deletions) for all long-read technologies combined, which is a different set from this row."
+      },
+      "counterfactual_summary": "Printed parts 37 + 17 = 54 against printed total 53: the parts exceed the total by 1. Insertions 36, deletions 16 or a total of 54 would close the row.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-08",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Table 1b, Illumina block, Matching UNCALLED row: printed insertions 13 and deletions 7 sum to 20, two fewer than the printed total of 22.",
+      "source_locator": {
+        "source_id": "pmc_pmc8567335",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "-173.3 107.5 -342 Illumina (50x) Confident SVs 25 * 13 135.6 102.3 445 10 -159.5 111.3 -340 Matching UNCALLED 22 13 135.6 102.3 445 7 -174.6 115.0 -340 Concordant UNCALLED 25 14 128.2 102.1 445 9 -351.2",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "22",
+          "13",
+          "7"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8567335",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "445 7 -174.6 115.0 -340 Concordant UNCALLED 25 14 128.2 102.1 445 9 -351.2 584.7 -1884 (*) Two Illumina high-confidence SVs were inversions, so were not counted among insertions or deletions. However, they overlapped repeats and were",
+          "xpath": ".//table-wrap[@id='T1']"
+        },
+        {
+          "source_id": "pmc_pmc8567335",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "compared to strict matching, but still only identified 45% of the SVs detected by long-reads. Four high-confidence Illumina SVs had no support from any long-read technology (two deletions, two inversions), all of which overlap annotated",
+          "xpath": ".//sec[@id='S2']"
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "unit": "events",
+          "partition": true,
+          "parts": [
+            13,
+            7
+          ],
+          "reported_total": 22
+        }
+      },
+      "input_bindings": {
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Table 1b Illumina Matching UNCALLED, Total SV Count",
+          "literal": "22"
+        },
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Table 1b Illumina Matching UNCALLED, Insertions Count",
+          "literal": "13"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Table 1b Illumina Matching UNCALLED, Deletions Count",
+          "literal": "7"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Total, insertions and deletions are printed in one Table 1b row. The row counts Illumina SVs supported by UNCALLED, which is a long-read technology.",
+        "alternative_explanation_checked": "Adding the two footnoted inversions gives 13 + 7 + 2 = 22, which closes the arithmetic. The same footnote says those two inversions were not supported by any long reads, and the Results text lists them among four Illumina SVs with no long-read support. They therefore cannot belong to a row of SVs supported by UNCALLED. The asterisk is printed only on the confident row. Under either reading the row conflicts with a printed statement."
+      },
+      "counterfactual_summary": "Printed parts 13 + 7 = 20 against printed total 22. A total of 20 would agree with both the parts and the footnote; 22 is reached only by including the two inversions the paper describes as unsupported by long reads.",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline"
+    },
+    {
+      "id": "chk-09",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Table 1b, Illumina block, Concordant UNCALLED row: printed insertions 14 and deletions 9 sum to 23, two fewer than the printed total of 25.",
+      "source_locator": {
+        "source_id": "pmc_pmc8567335",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "102.3 445 10 -159.5 111.3 -340 Matching UNCALLED 22 13 135.6 102.3 445 7 -174.6 115.0 -340 Concordant UNCALLED 25 14 128.2 102.1 445 9 -351.2 584.7 -1884 (*) Two Illumina high-confidence SVs were inversions,",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "25",
+          "14",
+          "9"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8567335",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "445 7 -174.6 115.0 -340 Concordant UNCALLED 25 14 128.2 102.1 445 9 -351.2 584.7 -1884 (*) Two Illumina high-confidence SVs were inversions, so were not counted among insertions or deletions. However, they overlapped repeats and were",
+          "xpath": ".//table-wrap[@id='T1']"
+        },
+        {
+          "source_id": "pmc_pmc8567335",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "compared to strict matching, but still only identified 45% of the SVs detected by long-reads. Four high-confidence Illumina SVs had no support from any long-read technology (two deletions, two inversions), all of which overlap annotated",
+          "xpath": ".//sec[@id='S2']"
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "unit": "events",
+          "partition": true,
+          "parts": [
+            14,
+            9
+          ],
+          "reported_total": 25
+        }
+      },
+      "input_bindings": {
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Table 1b Illumina Concordant UNCALLED, Total SV Count",
+          "literal": "25"
+        },
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Table 1b Illumina Concordant UNCALLED, Insertions Count",
+          "literal": "14"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Table 1b Illumina Concordant UNCALLED, Deletions Count",
+          "literal": "9"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Total, insertions and deletions are printed in one Table 1b row. The row counts Illumina SVs supported by UNCALLED, which is a long-read technology.",
+        "alternative_explanation_checked": "Adding the two footnoted inversions gives 14 + 9 + 2 = 25, which closes the arithmetic. The same footnote says those two inversions were not supported by any long reads, and the Results text lists them among four Illumina SVs with no long-read support. They therefore cannot belong to a row of SVs supported by UNCALLED. The asterisk is printed only on the confident row. Under either reading the row conflicts with a printed statement."
+      },
+      "counterfactual_summary": "Printed parts 14 + 9 = 23 against printed total 25. A total of 23 would agree with both the parts and the footnote; 25 is reached only by including the two inversions the paper describes as unsupported by long reads.",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline"
+    }
+  ],
+  "severity_tier": "tier2_table_arithmetic",
+  "headline_finding_impact": "does_not_affect_headline"
+}
