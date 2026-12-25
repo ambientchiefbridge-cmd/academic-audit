@@ -1,0 +1,938 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc7296847",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "unclear",
+  "headline_finding_note": "Three percentage misses of 0.005 to 0.013 points, and a 17-person NACC sample-size conflict. Its effect on the reported NACC AUC is unclear.",
+  "plain_summary": "This study built a computer program that estimates from brain scans and medical records whether a person has Alzheimer's disease. The audit recomputed the sex and APOE4 percentages in its population table from the printed counts and group sizes. Twelve of the sixteen percentages reproduce exactly, and three are about 0.01 percentage points away from their counts; for example, 61 of 229 is printed as 26.65 percent, which computes to 26.64 percent. The abstract also gives 582 people in the NACC group, while the methods and table give 565.",
+  "work_meta": {
+    "title": "Development and validation of an interpretable deep learning framework for Alzheimer's disease classification.",
+    "doi": "10.1093/brain/awaa137",
+    "pmcid": "PMC7296847",
+    "openalex_id": "",
+    "pub_year": 2020,
+    "journal_name": "Brain : a journal of neurology",
+    "journal_issn": "0006-8950",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Shangran Qiu",
+        "orcid": "0000-0003-0571-841X",
+        "position": "first"
+      },
+      {
+        "name": "Prajakta S Joshi",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Matthew I Miller",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Chonghua Xue",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Vijaya B Kolachalama",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Boston University School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "College of Arts and Sciences",
+        "ror": null
+      },
+      {
+        "name": "Boston University Alzheimer's Disease Center",
+        "ror": null
+      },
+      {
+        "name": "Whitaker Cardiovascular Institute",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Institutes of Health",
+      "NHLBI NIH HHS",
+      "Framingham Heart Study’s National Heart, Lung and Blood Institute",
+      "NIA NIH HHS",
+      "NIH",
+      "Boston University’s Affinity Research Collaboratives"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Abstract: mean AUC 0.996 (ADNI), 0.974 (AIBL), 0.876 (FHS), 0.954 (NACC)",
+      "location": "Abstract",
+      "status": "unavailable",
+      "reason": "No AUC value is printed in Table 1 or Table 2, and no per-run counts are printed. Not recomputable from the printed numbers."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 'Gender, male (%)': seven cells (ADNI AD, AIBL, FHS, NACC)",
+      "location": "Table 1, Gender, male (%)",
+      "check_id": "chk-t1-male-pct-reproduced",
+      "status": "pass"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 'Gender, male (%)', ADNI normal cognition 51.96",
+      "location": "Table 1, Gender, male (%)",
+      "check_id": "chk-t1-adni-nc-male-pct",
+      "status": "discrepancy"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 'APOE4, positive (%)': five cells (AIBL, FHS NC, NACC)",
+      "location": "Table 1, APOE4, positive (%)",
+      "check_id": "chk-t1-apoe4-pct-reproduced",
+      "status": "pass"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 'APOE4, positive (%)', ADNI normal cognition 26.65",
+      "location": "Table 1, APOE4, positive (%)",
+      "check_id": "chk-t1-adni-nc-apoe4-pct",
+      "status": "discrepancy"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 'APOE4, positive (%)', ADNI Alzheimer's disease 65.97",
+      "location": "Table 1, APOE4, positive (%)",
+      "check_id": "chk-t1-adni-ad-apoe4-pct",
+      "status": "discrepancy"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 'APOE4, positive (%)', FHS Alzheimer's disease 40.74 (denominator 27)",
+      "location": "Table 1, APOE4, positive (%)",
+      "status": "inconclusive",
+      "reason": "The printed count 11 and percent 40.74 imply denominator 27 (the only integer that gives 40.74), and footnote d refers to missing APOE4 data. The denominator 27 is not printed, so the cell cannot be bound and is not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 p-values for the gender and APOE4 rows (chi-square test stated)",
+      "location": "Table 1, p-value columns",
+      "status": "inconclusive",
+      "reason": "The Methods state a chi-square test without a continuity correction. Pearson, Yates-corrected and Fisher exact values were computed; none reproduces all printed values at printed precision, and the test variant is not fully specified, so these rows are not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 median and range rows (age, education, MMSE)",
+      "location": "Table 1, median [range] rows",
+      "status": "untested",
+      "reason": "Medians and ranges only, with no counts; the p-values for these rows come from t-tests on individual values that are not printed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 mean and SD of accuracy, sensitivity, specificity, F1-score and MCC",
+      "location": "Table 2",
+      "status": "inconclusive",
+      "reason": "Values are means and SDs over five model runs. Per-run counts and test-set sizes are not printed, so no count-based check applies."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract NACC n = 582 versus Methods and Table 1 n = 565",
+      "location": "Abstract; Materials and methods, Study participants and data collection",
+      "check_id": "chk-abstract-nacc-n",
+      "status": "discrepancy"
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract cohort sizes ADNI 417, AIBL 382, FHS 102",
+      "location": "Abstract; Materials and methods",
+      "status": "untested",
+      "reason": "Checked by arithmetic against Table 1 group sums (229 + 188 = 417, 320 + 62 = 382, 73 + 29 = 102) and the Methods text. No check was sealed for these."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary figures and supplementary tables",
+      "location": "Supplementary material",
+      "status": "unavailable",
+      "reason": "Not retrieved. No statement in this bundle relies on them."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-t1-male-pct-reproduced",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 1 'Gender, male (%)' row, seven of eight cells (ADNI AD, AIBL NC and AD, FHS NC and AD, NACC NC and AD). Each printed count over its printed group n reproduces the printed percentage at two decimals.",
+      "params": {
+        "table": [
+          [
+            101,
+            144,
+            24,
+            37,
+            12,
+            126,
+            95
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 101,
+            "denominator": 188,
+            "reported_pct": 53.72,
+            "decimals": 2
+          },
+          {
+            "count": 144,
+            "denominator": 320,
+            "reported_pct": 45.0,
+            "decimals": 2
+          },
+          {
+            "count": 24,
+            "denominator": 62,
+            "reported_pct": 38.71,
+            "decimals": 2
+          },
+          {
+            "count": 37,
+            "denominator": 73,
+            "reported_pct": 50.68,
+            "decimals": 2
+          },
+          {
+            "count": 12,
+            "denominator": 29,
+            "reported_pct": 41.38,
+            "decimals": 2
+          },
+          {
+            "count": 126,
+            "denominator": 356,
+            "reported_pct": 35.39,
+            "decimals": 2
+          },
+          {
+            "count": 95,
+            "denominator": 209,
+            "reported_pct": 45.45,
+            "decimals": 2
+          }
+        ]
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7296847",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "a NA a NA 14 [8, 25] 13 [5, 25] 0.3835 16 b [0, 22] 14.5 b [2, 24] 0.8363 Gender, male (%) 119 (51.96) 101 (53.72) 0.7677 144 (45.00) 24 (38.71) 0.40 37 (50.68) 12 (41.38) 0.51 126 (35.39) 95 (45.45)",
+        "xpath": ".//table-wrap[@id='awaa137-T1']",
+        "anchored_numbers": [
+          "119",
+          "51.96",
+          "101",
+          "53.72",
+          "144",
+          "45.00",
+          "24",
+          "38.71",
+          "37",
+          "50.68",
+          "12",
+          "41.38",
+          "126",
+          "35.39",
+          "95",
+          "45.45"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7296847",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "AD P -value NC AD P -value ( n = 229) ( n = 188) ( n = 320) ( n = 62) ( n = 73) ( n = 29) ( n = 356) ( n = 209) Age, years, median [range] 76 [60, 90] 76 [55, 91] 0.4185 72 [60, 92] 73 [55, 93]",
+          "xpath": ".//table-wrap[@id='awaa137-T1']",
+          "anchored_numbers": [
+            "229",
+            "188",
+            "320",
+            "62",
+            "73",
+            "29",
+            "356",
+            "209"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Gender male count, ADNI AD",
+          "literal": "101"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Gender male, ADNI AD count",
+          "literal": "101"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Gender male, ADNI AD group n (header)",
+          "literal": "188"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Gender male, ADNI AD printed percent",
+          "literal": "53.72"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Gender male count, AIBL NC",
+          "literal": "144"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Gender male, AIBL NC count",
+          "literal": "144"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Gender male, AIBL NC group n (header)",
+          "literal": "320"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Gender male, AIBL NC printed percent",
+          "literal": "45.00"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Gender male count, AIBL AD",
+          "literal": "24"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Gender male, AIBL AD count",
+          "literal": "24"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "Gender male, AIBL AD group n (header)",
+          "literal": "62"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Gender male, AIBL AD printed percent",
+          "literal": "38.71"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "Gender male count, FHS NC",
+          "literal": "37"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "Gender male, FHS NC count",
+          "literal": "37"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "Gender male, FHS NC group n (header)",
+          "literal": "73"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "Gender male, FHS NC printed percent",
+          "literal": "50.68"
+        },
+        "table.0.4": {
+          "locator": 0,
+          "cell": "Gender male count, FHS AD",
+          "literal": "12"
+        },
+        "reported_percentages.4.count": {
+          "locator": 0,
+          "cell": "Gender male, FHS AD count",
+          "literal": "12"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 1,
+          "cell": "Gender male, FHS AD group n (header)",
+          "literal": "29"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 0,
+          "cell": "Gender male, FHS AD printed percent",
+          "literal": "41.38"
+        },
+        "table.0.5": {
+          "locator": 0,
+          "cell": "Gender male count, NACC NC",
+          "literal": "126"
+        },
+        "reported_percentages.5.count": {
+          "locator": 0,
+          "cell": "Gender male, NACC NC count",
+          "literal": "126"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 1,
+          "cell": "Gender male, NACC NC group n (header)",
+          "literal": "356"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 0,
+          "cell": "Gender male, NACC NC printed percent",
+          "literal": "35.39"
+        },
+        "table.0.6": {
+          "locator": 0,
+          "cell": "Gender male count, NACC AD",
+          "literal": "95"
+        },
+        "reported_percentages.6.count": {
+          "locator": 0,
+          "cell": "Gender male, NACC AD count",
+          "literal": "95"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 1,
+          "cell": "Gender male, NACC AD group n (header)",
+          "literal": "209"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 0,
+          "cell": "Gender male, NACC AD printed percent",
+          "literal": "45.45"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "two-sample t-test and the χ2 test were used for continuous and categorical variables, respectively"
+      }
+    },
+    {
+      "id": "chk-t1-adni-nc-male-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "Table 1 'Gender, male (%)', ADNI normal cognition cell: 119 of n = 229 printed as 51.96%.",
+      "params": {
+        "table": [
+          [
+            119
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 119,
+            "denominator": 229,
+            "reported_pct": 51.96,
+            "decimals": 2
+          }
+        ]
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7296847",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "a NA a NA 14 [8, 25] 13 [5, 25] 0.3835 16 b [0, 22] 14.5 b [2, 24] 0.8363 Gender, male (%) 119 (51.96) 101 (53.72) 0.7677 144 (45.00) 24 (38.71) 0.40 37 (50.68) 12 (41.38) 0.51 126 (35.39) 95 (45.45)",
+        "xpath": ".//table-wrap[@id='awaa137-T1']",
+        "anchored_numbers": [
+          "119",
+          "51.96"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7296847",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "AD P -value NC AD P -value ( n = 229) ( n = 188) ( n = 320) ( n = 62) ( n = 73) ( n = 29) ( n = 356) ( n = 209) Age, years, median [range] 76 [60, 90] 76 [55, 91] 0.4185 72 [60, 92] 73 [55, 93]",
+          "xpath": ".//table-wrap[@id='awaa137-T1']",
+          "anchored_numbers": [
+            "229"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7296847",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "d APOE4 (genetic) information not available for some subjects in the study cohort.",
+          "xpath": ".//table-wrap[@id='awaa137-T1']",
+          "anchored_numbers": []
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Gender male count, ADNI NC",
+          "literal": "119"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Gender male, ADNI NC count",
+          "literal": "119"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Gender male, ADNI NC group n (header)",
+          "literal": "229"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Gender male, ADNI NC printed percent",
+          "literal": "51.96"
+        }
+      },
+      "counterfactual_summary": "Derived: 119/229 = 51.965066 %, which rounds to 51.97 at two decimals (half-up or half-even), not the printed 51.96; the gap is 0.005066 percentage points, just above the half-unit (0.005). The printed value implies a count of 51.96% x 229 = 118.99 (not an integer). No integer denominator reproduces 51.96 from 119 (119/228 = 52.19, 119/230 = 51.74). Footnote d is the only missing-data note in Table 1 and refers to APOE4, so it does not explain a smaller male denominator.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "d APOE4 (genetic) information not available for some subjects in the study cohort."
+      }
+    },
+    {
+      "id": "chk-t1-apoe4-pct-reproduced",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 1 'APOE4, positive (%)' row, five of eight cells (AIBL NC and AD, FHS NC, NACC NC and AD). The FHS AD cell (11 d, 40.74%) is excluded because its denominator, 27, is not printed; see the falsification section.",
+      "params": {
+        "table": [
+          [
+            11,
+            12,
+            13,
+            102,
+            112
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 11,
+            "denominator": 320,
+            "reported_pct": 3.44,
+            "decimals": 2
+          },
+          {
+            "count": 12,
+            "denominator": 62,
+            "reported_pct": 19.35,
+            "decimals": 2
+          },
+          {
+            "count": 13,
+            "denominator": 73,
+            "reported_pct": 17.81,
+            "decimals": 2
+          },
+          {
+            "count": 102,
+            "denominator": 356,
+            "reported_pct": 28.65,
+            "decimals": 2
+          },
+          {
+            "count": 112,
+            "denominator": 209,
+            "reported_pct": 53.59,
+            "decimals": 2
+          }
+        ]
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7296847",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "61 (26.65) 124 (65.97) <0.0001 11 (3.44) 12 (19.35) <0.0001 13 (17.81) 11 d (40.74) 0.035 102 (28.65) 112 (53.59) <0.0001 Four independent datasets were used for this study including: the ADNI dataset, the",
+        "xpath": ".//table-wrap[@id='awaa137-T1']",
+        "anchored_numbers": [
+          "61",
+          "26.65",
+          "124",
+          "65.97",
+          "11",
+          "3.44",
+          "12",
+          "19.35",
+          "13",
+          "17.81",
+          "102",
+          "28.65",
+          "112",
+          "53.59"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7296847",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "AD P -value NC AD P -value ( n = 229) ( n = 188) ( n = 320) ( n = 62) ( n = 73) ( n = 29) ( n = 356) ( n = 209) Age, years, median [range] 76 [60, 90] 76 [55, 91] 0.4185 72 [60, 92] 73 [55, 93]",
+          "xpath": ".//table-wrap[@id='awaa137-T1']",
+          "anchored_numbers": [
+            "229",
+            "188",
+            "320",
+            "62",
+            "73",
+            "29",
+            "356",
+            "209"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7296847",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "d APOE4 (genetic) information not available for some subjects in the study cohort.",
+          "xpath": ".//table-wrap[@id='awaa137-T1']",
+          "anchored_numbers": []
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "APOE4 count, AIBL NC",
+          "literal": "11"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "APOE4, AIBL NC count",
+          "literal": "11"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "APOE4, AIBL NC group n (header)",
+          "literal": "320"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "APOE4, AIBL NC printed percent",
+          "literal": "3.44"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "APOE4 count, AIBL AD",
+          "literal": "12"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "APOE4, AIBL AD count",
+          "literal": "12"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "APOE4, AIBL AD group n (header)",
+          "literal": "62"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "APOE4, AIBL AD printed percent",
+          "literal": "19.35"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "APOE4 count, FHS NC",
+          "literal": "13"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "APOE4, FHS NC count",
+          "literal": "13"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "APOE4, FHS NC group n (header)",
+          "literal": "73"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "APOE4, FHS NC printed percent",
+          "literal": "17.81"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "APOE4 count, NACC NC",
+          "literal": "102"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "APOE4, NACC NC count",
+          "literal": "102"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "APOE4, NACC NC group n (header)",
+          "literal": "356"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "APOE4, NACC NC printed percent",
+          "literal": "28.65"
+        },
+        "table.0.4": {
+          "locator": 0,
+          "cell": "APOE4 count, NACC AD",
+          "literal": "112"
+        },
+        "reported_percentages.4.count": {
+          "locator": 0,
+          "cell": "APOE4, NACC AD count",
+          "literal": "112"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 1,
+          "cell": "APOE4, NACC AD group n (header)",
+          "literal": "209"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 0,
+          "cell": "APOE4, NACC AD printed percent",
+          "literal": "53.59"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "two-sample t-test and the χ2 test were used for continuous and categorical variables, respectively"
+      }
+    },
+    {
+      "id": "chk-t1-adni-nc-apoe4-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "Table 1 'APOE4, positive (%)', ADNI normal cognition cell: 61 of n = 229 printed as 26.65%.",
+      "params": {
+        "table": [
+          [
+            61
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 61,
+            "denominator": 229,
+            "reported_pct": 26.65,
+            "decimals": 2
+          }
+        ]
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7296847",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "61 (26.65) 124 (65.97) <0.0001 11 (3.44) 12 (19.35) <0.0001 13 (17.81) 11 d (40.74) 0.035 102 (28.65) 112 (53.59) <0.0001 Four independent datasets were used for this study including: the ADNI dataset, the",
+        "xpath": ".//table-wrap[@id='awaa137-T1']",
+        "anchored_numbers": [
+          "61",
+          "26.65"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7296847",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "AD P -value NC AD P -value ( n = 229) ( n = 188) ( n = 320) ( n = 62) ( n = 73) ( n = 29) ( n = 356) ( n = 209) Age, years, median [range] 76 [60, 90] 76 [55, 91] 0.4185 72 [60, 92] 73 [55, 93]",
+          "xpath": ".//table-wrap[@id='awaa137-T1']",
+          "anchored_numbers": [
+            "229"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7296847",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "d APOE4 (genetic) information not available for some subjects in the study cohort.",
+          "xpath": ".//table-wrap[@id='awaa137-T1']",
+          "anchored_numbers": []
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "APOE4 count, ADNI NC",
+          "literal": "61"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "APOE4, ADNI NC count",
+          "literal": "61"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "APOE4, ADNI NC group n (header)",
+          "literal": "229"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "APOE4, ADNI NC printed percent",
+          "literal": "26.65"
+        }
+      },
+      "counterfactual_summary": "Derived: 61/229 = 26.637555 %, which rounds to 26.64 at two decimals, not the printed 26.65; the gap is 0.012445 percentage points. The printed value implies a count of 26.65% x 229 = 61.03, which is not an integer. No integer denominator reproduces 26.65 from 61 (61/228 = 26.75, 61/230 = 26.52), and no integer count with n = 229 does (60/229 = 26.20, 62/229 = 27.07). Footnote d refers to APOE4 information missing for 'some subjects' without a count, and no integer denominator below 229 reproduces the printed value, so the footnote does not account for the difference.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "d APOE4 (genetic) information not available for some subjects in the study cohort."
+      }
+    },
+    {
+      "id": "chk-t1-adni-ad-apoe4-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "Table 1 'APOE4, positive (%)', ADNI Alzheimer's disease cell: 124 of n = 188 printed as 65.97%.",
+      "params": {
+        "table": [
+          [
+            124
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 124,
+            "denominator": 188,
+            "reported_pct": 65.97,
+            "decimals": 2
+          }
+        ]
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7296847",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "61 (26.65) 124 (65.97) <0.0001 11 (3.44) 12 (19.35) <0.0001 13 (17.81) 11 d (40.74) 0.035 102 (28.65) 112 (53.59) <0.0001 Four independent datasets were used for this study including: the ADNI dataset, the",
+        "xpath": ".//table-wrap[@id='awaa137-T1']",
+        "anchored_numbers": [
+          "124",
+          "65.97"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7296847",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "AD P -value NC AD P -value ( n = 229) ( n = 188) ( n = 320) ( n = 62) ( n = 73) ( n = 29) ( n = 356) ( n = 209) Age, years, median [range] 76 [60, 90] 76 [55, 91] 0.4185 72 [60, 92] 73 [55, 93]",
+          "xpath": ".//table-wrap[@id='awaa137-T1']",
+          "anchored_numbers": [
+            "188"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7296847",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "d APOE4 (genetic) information not available for some subjects in the study cohort.",
+          "xpath": ".//table-wrap[@id='awaa137-T1']",
+          "anchored_numbers": []
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "APOE4 count, ADNI AD",
+          "literal": "124"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "APOE4, ADNI AD count",
+          "literal": "124"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "APOE4, ADNI AD group n (header)",
+          "literal": "188"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "APOE4, ADNI AD printed percent",
+          "literal": "65.97"
+        }
+      },
+      "counterfactual_summary": "Derived: 124/188 = 65.957447 %, which rounds to 65.96 at two decimals, not the printed 65.97; the gap is 0.012553 percentage points. The printed value implies a count of 65.97% x 188 = 124.02, which is not an integer. No integer denominator reproduces 65.97 from 124 (124/187 = 66.31, 124/189 = 65.61). Footnote d does not state a count, and no integer denominator below 188 reproduces the printed value.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "d APOE4 (genetic) information not available for some subjects in the study cohort."
+      }
+    },
+    {
+      "id": "chk-abstract-nacc-n",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "NACC sample size: Abstract states n = 582; Materials and methods state 565 individuals from the NACC cohort. Table 1 group sizes (356 + 209) sum to 565.",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Abstract",
+            "endpoint": "NACC cohort sample size in the study",
+            "time": "study sample (time window not stated)",
+            "arm": "all participants (normal cognition and Alzheimer's disease)",
+            "population": "NACC cohort selected under the study criteria",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "individuals",
+            "value": 582,
+            "decimals": 0
+          },
+          "right": {
+            "location": "Materials and methods, Study participants and data collection",
+            "endpoint": "NACC cohort sample size in the study",
+            "time": "study sample (time window not stated)",
+            "arm": "all participants (normal cognition and Alzheimer's disease)",
+            "population": "NACC cohort selected under the study criteria",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "individuals",
+            "value": 565,
+            "decimals": 0
+          }
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc7296847",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Framingham Heart Study ( n = 102), and the National Alzheimer’s Coordinating Center (NACC) ( n = 582). Performance of the model that used the multimodal inputs was consistent across datasets,",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "582"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7296847",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "417 individuals from the ADNI cohort, 382 individuals from AIBL, 102 FHS participants, and 565 individuals from the NACC cohort. If an individual had multiple MRI scans taken within the time window, then we selected the",
+          "xpath": ".//body",
+          "anchored_numbers": [
+            "565"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7296847",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "AD P -value NC AD P -value ( n = 229) ( n = 188) ( n = 320) ( n = 62) ( n = 73) ( n = 29) ( n = 356) ( n = 209) Age, years, median [range] 76 [60, 90] 76 [55, 91] 0.4185 72 [60, 92] 73 [55, 93]",
+          "xpath": ".//table-wrap[@id='awaa137-T1']",
+          "anchored_numbers": [
+            "356",
+            "209"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Abstract NACC n = 582",
+          "literal": "582"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Methods NACC n = 565",
+          "literal": "565"
+        }
+      },
+      "counterfactual_summary": "Printed: 582 (Abstract), 565 (Methods). Derived: 356 + 209 = 565 (Table 1 NACC normal cognition and Alzheimer's disease group sizes), so the Table 1 counts agree with the Methods figure. The gap between the two printed values is 582 - 565 = 17 individuals, which is 2.92 % of 582 (17/582 = 0.029209). The two printed values differ by more than the sum of their half-units (0.5 + 0.5 = 1).",
+      "falsification_checks": {
+        "matched_context": "Both sentences state the analysed NACC sample size. The Abstract sentence and the Methods sentence describe the same cohort, and the Table 1 group sizes sum to the Methods value. The paper does not state a second NACC subset with 582 members.",
+        "alternative_explanation_checked": "The paper does not explain the 17-individual difference (for example a later data freeze or additional subjects used only in the abstract). The Methods and Table 1 agree with each other, so the Abstract figure is the one that differs from the other printed values. Not verified against the NACC data source."
+      }
+    }
+  ]
+}
