@@ -1,0 +1,312 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc9010379",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This paper asks whether genetic variants in the immune-system HLA region shape which T cell receptor sequences a person carries. The printed sums and rounding are consistent within each table, but the same test count appears with different values in different sections: 24,360 against 24,430 for one conditional analysis, and 1,354 against 1,368 for the CDR3 risk-score threshold. The gaps are 0.3% and 1.0% of the count, and the paper does not explain them. The main association P values come from individual-level data, so the printed summaries cannot reproduce them.",
+  "work_meta": {
+    "title": "HLA autoimmune risk alleles restrict the hypervariable region of T cell receptors.",
+    "doi": "10.1038/s41588-022-01032-z",
+    "pmcid": "PMC9010379",
+    "openalex_id": "",
+    "pub_year": 2022,
+    "journal_name": "Nature genetics",
+    "journal_issn": "1061-4036",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Kazuyoshi Ishigaki",
+        "orcid": "0000-0003-2881-0657",
+        "position": "first"
+      },
+      {
+        "name": "Kaitlyn A Lagattuta",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Yang Luo",
+        "orcid": "0000-0001-7385-6166",
+        "position": "middle"
+      },
+      {
+        "name": "Eddie A James",
+        "orcid": "0000-0002-7217-5729",
+        "position": "middle"
+      },
+      {
+        "name": "Soumya Raychaudhuri",
+        "orcid": "0000-0002-1901-8265",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Brigham and Women's Hospital",
+        "ror": null
+      },
+      {
+        "name": "Broad Institute of MIT and Harvard",
+        "ror": null
+      },
+      {
+        "name": "USA. soumya@broadinstitute.org",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Uehara Memorial Foundation",
+      "NIAID NIH HHS",
+      "NHGRI NIH HHS",
+      "U.S. Department of Health & Human Services | National Institutes of Health",
+      "Kennedy Trust",
+      "NIAMS NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Strongest HLA-CDR3 association is HLA-DRB1 site 13 with L13-CDR3 position 109 (MANOVA P = 2.7 x 10^-138)",
+      "location": "Results, Position-level cdr3-QTL signals",
+      "status": "untested",
+      "reason": "The MANOVA P value comes from individual-level genotype and TCR data. The printed summaries (means and no per-individual values) do not allow the test to be recomputed."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: HLA-CDR3 associations, and CDR3 features promoted by risk alleles are more enriched in candidate pathogenic TCRs",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "The abstract prints no numeric value. Its enrichment claim rests on one-sided t tests whose means, standard deviations and sample sizes are not printed in the main text."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 count rows: ancestry, sex and CMV rows sum to 628 (discovery) and 169 (replication)",
+      "location": "Table 1",
+      "status": "explained",
+      "reason": "All five count sums reconcile exactly. The rows print no percentages, so they are count-only sums and do not test a statistic."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 productive CDR3 ratio 82.1% (discovery) and 94.4% (replication); Results print 17.9% non-productive",
+      "location": "Table 1; Results, Defining CDR3 quantitative traits",
+      "status": "explained",
+      "reason": "100 - 17.9 = 82.1 reproduces. The table value is a mean per individual and the Results value is stated over unique sequences, so the two are not treated as the same quantity."
+    },
+    {
+      "role": "table",
+      "claim": "Methods sample counts: age 555, sex 642, ancestry 414 of the downloaded donors; Table 1 gives 628 donors",
+      "location": "Methods, TCR-CDR3 sequencing data; Table 1",
+      "status": "explained",
+      "reason": "642 exceeds 628, so these counts refer to the 666-donor download, not the 628-donor analysis set. On that reading the figures reconcile: 414 known ancestry minus 31 known among the 38 excluded donors gives 383, which equals 348 + 19 + 8 + 8 in Table 1; 666 - 414 = 252 unknown, minus 7 unknown among the excluded donors, gives 245. The paper does not state this pool relation, so it is recorded as an inference."
+    },
+    {
+      "role": "table",
+      "claim": "HLA-DQA1 genotype count 522 and 144 donors without DQA1 genotype",
+      "location": "Methods, HLA genotypes; Methods, HLA risk score",
+      "status": "explained",
+      "reason": "522 + 144 = 666, the download size, so the two printed counts reconcile."
+    },
+    {
+      "role": "table",
+      "claim": "RA tetramer patients: n = 7 in total; per-epitope patient counts 5 (aggrecan), 2 (CILP), 1 (vimentin), 1 (enolase)",
+      "location": "Methods, TCR sequences of tetramer-positive T cells",
+      "status": "inconclusive",
+      "reason": "The per-epitope counts sum to 9. A total of 7 is consistent only if some patients contributed to more than one epitope. The paper does not state the overlap, and no per-patient table was in the retrieved text."
+    },
+    {
+      "role": "primary",
+      "check_id": "chk-1",
+      "claim": "CDR3 phenotype tests in the Bonferroni denominator: 1,354 (Results) against 1,368 (Methods), same 83, 187 and 119 phenotypes",
+      "location": "Results, CDR3 patterns associated with autoimmunity risk paragraph; Methods, CDR3 risk score paragraph",
+      "status": "discrepancy"
+    },
+    {
+      "role": "primary",
+      "check_id": "chk-2",
+      "claim": "MMLM tests in the gene-level conditional analysis: 24,360 (Extended Data Fig. 7) against 24,430 (Methods)",
+      "location": "Extended Data Fig. 7 caption; Methods, HLA gene-level conditional analysis paragraph",
+      "status": "discrepancy"
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Tables 1-14, Supplementary Figures 1-18 and the Supplementary Note, including the MANOVA P values in Supplementary Table 1",
+      "location": "Supplementary material",
+      "status": "unavailable",
+      "reason": "Supplementary files were not retrieved, so the per-allele and per-phenotype results could not be checked."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Results, CDR3 patterns associated with autoimmunity risk paragraph",
+            "endpoint": "CDR3 or MMLM test count in the Bonferroni denominator",
+            "time": "not stated",
+            "arm": "none",
+            "population": "discovery dataset",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "tests",
+            "value": 1354,
+            "decimals": 0
+          },
+          "right": {
+            "location": "Methods, CDR3 risk score paragraph",
+            "endpoint": "CDR3 or MMLM test count in the Bonferroni denominator",
+            "time": "not stated",
+            "arm": "none",
+            "population": "discovery dataset",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "tests",
+            "value": 1368,
+            "decimals": 0
+          }
+        }
+      },
+      "description": "Bonferroni denominator for the CDR3 phenotype tests: 0.05/1,354 total tests in the Results, 0.05/1,368 in the Methods, for the same 83, 187 and 119 passing phenotypes.",
+      "source_locator": {
+        "source_id": "pmc_pmc9010379",
+        "source_kind": "jats_xml",
+        "locator_type": "xpath",
+        "xpath": ".//sec[@id='S1']",
+        "verbatim_quote": "187, and 119 phenotypes for RA, T1D, and CD risk scores, respectively ( P < 3.7 × 10 -5 = 0.05/1,354 total tests; Supplementary Table 9 ). We observed weaker associations to V/J gene usage than to CDR3 patterns",
+        "anchored_numbers": [
+          "0.05",
+          "1",
+          "354"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9010379",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": ".//sec[@id='S10']",
+          "verbatim_quote": "for RA, T1D, and CD, respectively, that passed the Bonferroni-corrected P -value threshold (P < 0.05/1,368). TCR sequences of tetramer-positive T cells. We analyzed TCR sequences that were reactive",
+          "anchored_numbers": [
+            "0.05",
+            "1",
+            "368"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, 0.05/1,354 total tests",
+          "literal": "1,354"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Methods, CDR3 risk score, 0.05/1,368",
+          "literal": "1,368"
+        }
+      },
+      "counterfactual_summary": "Printed: 1,354 (Results, 0.05/1,354) and 1,368 (Methods, 0.05/1,368). Derived: 0.05/1,354 = 3.693 x 10^-5 and 0.05/1,368 = 3.655 x 10^-5, a 1.0% difference in the threshold. Both round to the printed 3.7 x 10^-5, so the printed threshold does not decide between the two counts. The matched tolerance for integer values is the sum of two half-units, 1.0; the gap of 14 exceeds it. Not cleared: the paper gives no different phenotype universe for the 1,368 count and no reason for the difference, so no rerun under another denominator is supported by the text. Whether the 83, 187 and 119 passing sets would change at the other threshold is not printed and is not computed here.",
+      "falsification_checks": {
+        "matched_context": "Both sentences concern the CDR3 phenotypes (length, position and amino acid combinations) tested in the discovery dataset, and both report the same 83, 187 and 119 phenotypes passing the Bonferroni threshold for the RA, T1D and CD risk scores.",
+        "alternative_explanation_checked": "The Methods say the 1,368 threshold was selected by five-fold cross-validation of the RA CDR3 risk score in the discovery dataset, while the Results count of 1,354 is the number of tests in the HLA risk score scan. The paper does not state that these scans use different phenotype sets, and it does not state a count for the 14-test difference. No benign reading is stated in the paper, so the mismatch is recorded as the text shows it."
+      },
+      "headline_finding_impact": "unclear",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-2",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Extended Data Fig. 7 caption, gene-level conditional analysis",
+            "endpoint": "CDR3 or MMLM test count in the Bonferroni denominator",
+            "time": "not stated",
+            "arm": "none",
+            "population": "discovery dataset",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "tests",
+            "value": 24360,
+            "decimals": 0
+          },
+          "right": {
+            "location": "Methods, HLA gene-level conditional analysis paragraph",
+            "endpoint": "CDR3 or MMLM test count in the Bonferroni denominator",
+            "time": "not stated",
+            "arm": "none",
+            "population": "discovery dataset",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "tests",
+            "value": 24430,
+            "decimals": 0
+          }
+        }
+      },
+      "description": "Bonferroni denominator for the same gene-level conditional MMLM analysis: 0.05/24,360 total tests in Extended Data Fig. 7, 0.05/24,430 in the Methods.",
+      "source_locator": {
+        "source_id": "pmc_pmc9010379",
+        "source_kind": "jats_xml",
+        "locator_type": "xpath",
+        "xpath": ".//sec[@id='S25']",
+        "verbatim_quote": "of the gene with the strongest signal until we did not observe further significant signal ( P > 0.05/24,360 total tests). We excluded strongly correlated alleles among covariates ( r 2 > 0.8). We reported MANOVA",
+        "anchored_numbers": [
+          "0.05",
+          "24",
+          "360"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc9010379",
+          "source_kind": "jats_xml",
+          "locator_type": "xpath",
+          "xpath": ".//sec[@id='S10']",
+          "verbatim_quote": "We repeated this process iteratively until we did not observe further significant signal ( P > 0.05/24,430). We excluded strongly correlated alleles among covariates ( r 2 > 0.8). HLA site-level conditional",
+          "anchored_numbers": [
+            "0.05",
+            "24",
+            "430"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Extended Data Fig. 7 caption, P > 0.05/24,360 total tests",
+          "literal": "24,360"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Methods, HLA gene-level conditional analysis, P > 0.05/24,430",
+          "literal": "24,430"
+        }
+      },
+      "counterfactual_summary": "Printed: 24,360 (Extended Data Fig. 7; also the Results count 348 sites x 70 positions) and 24,430 (Methods). Derived: 348 x 70 = 24,360 exactly; 349 x 70 = 24,430 exactly; 0.05/24,360 = 2.0525 x 10^-6 (prints as 2.1 x 10^-6, as in the Results) and 0.05/24,430 = 2.0467 x 10^-6 (would print as 2.0 x 10^-6; that value is not printed). The denominators differ by 0.29%. The matched tolerance for integer values is 1.0; the gap of 70 exceeds it. Not cleared: a family of 349 sites would give 24,430, but the paper does not state that family, so it is recorded as an alternative, not as a reconciliation.",
+      "falsification_checks": {
+        "matched_context": "Both figures and text describe the same gene-level conditional MMLM analysis in the discovery dataset, which iterates until no further significant signal is found under the stated Bonferroni threshold.",
+        "alternative_explanation_checked": "The paper states 348 HLA amino acid sites and 70 CDR3 positions for the main MMLM family (24,360 tests), and it does not state a different test family for the conditional analysis. A 349-site family would reproduce 24,430, but the paper does not describe one. No stated reason for the 70-test difference appears in the main text, the Methods or the Extended Data legends."
+      },
+      "headline_finding_impact": "unclear",
+      "severity_tier": "tier2_table_arithmetic"
+    }
+  ],
+  "headline_finding_impact": "unclear",
+  "headline_finding_note": "Both sealed checks are text-level denominator mismatches. Neither is shown to change a printed significance call; the headline association is not recomputable from the printed summaries."
+}
