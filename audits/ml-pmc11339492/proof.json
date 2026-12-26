@@ -1,0 +1,274 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc11339492",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This paper tests whether GPT-3.5 and GPT-4 can mark medical problems, treatments and tests in clinical notes when given improved instructions. Its abstract gives relaxed-match F1 scores of 0.301 and 0.593 for the VAERS dataset with baseline prompts, but its results table prints 0.288 and 0.583 for the same settings. All 48 distinct F1 cells in its three results tables, including those two, reproduce from their printed precision and recall within rounding, and the entity counts in its dataset table add up.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Two abstract VAERS baseline F1 values (0.301, 0.593) differ from Table 3 (0.288, 0.583); the headline comparisons keep their direction.",
+  "work_meta": {
+    "title": "Improving large language models for clinical named entity recognition via prompt engineering.",
+    "doi": "10.1093/jamia/ocad259",
+    "pmcid": "PMC11339492",
+    "openalex_id": "",
+    "pub_year": 2024,
+    "journal_name": "Journal of the American Medical Informatics Association : JAMIA",
+    "journal_issn": "1067-5027",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Yan Hu",
+        "orcid": "0009-0008-2413-5918",
+        "position": "first"
+      },
+      {
+        "name": "Qingyu Chen",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Jingcheng Du",
+        "orcid": "0000-0002-0322-4566",
+        "position": "middle"
+      },
+      {
+        "name": "Xueqing Peng",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Hua Xu",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "McWilliams School of Biomedical Informatics",
+        "ror": null
+      },
+      {
+        "name": "School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "National Institutes of Health",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NLM NIH HHS",
+      "National Institutes of Health",
+      "NIA NIH HHS",
+      "National Institute on Aging",
+      "National Science Foundation",
+      "NIAID NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "claim": "Primary result: GPT-4 with all prompt components (5-shot) against BioClinicalBERT, relaxed-match F1 (0.861 and 0.736 for GPT-4 vs 0.901 and 0.802 for BioClinicalBERT).",
+      "location": ".//sec[@id='s4']; .//table-wrap[@id='ocad259-T5']",
+      "role": "primary",
+      "status": "explained",
+      "reason": "Abstract and Tables 4 and 5 agree for the GPT-4 5-shot values; the F1 algebra run on these cells raised no issue. The comparison itself is not a tested discrepancy."
+    },
+    {
+      "claim": "Abstract, baseline prompts: GPT-3.5 relaxed F1 on VAERS 0.301, against Table 3 0.288.",
+      "location": ".//abstract; .//table-wrap[@id='ocad259-T3']",
+      "role": "abstract",
+      "status": "discrepancy",
+      "check_id": "chk-1"
+    },
+    {
+      "claim": "Abstract, baseline prompts: GPT-4 relaxed F1 on VAERS 0.593, against Table 3 0.583.",
+      "location": ".//abstract; .//table-wrap[@id='ocad259-T3']",
+      "role": "abstract",
+      "status": "discrepancy",
+      "check_id": "chk-2"
+    },
+    {
+      "claim": "Table 3, Table 4 and Table 5 F1 cells (48 distinct cells) against printed precision and recall.",
+      "location": ".//table-wrap[@id='ocad259-T3']",
+      "role": "table",
+      "status": "explained",
+      "reason": "classification_metric_algebra ran on all 48 cells with no issue; cells sit within printed rounding bounds. Passing cells are not sealed as checks."
+    },
+    {
+      "claim": "Table 1 entity counts: Train + Valid + Test equals Total for all seven rows.",
+      "location": ".//table-wrap[@id='ocad259-T1']",
+      "role": "table",
+      "status": "explained",
+      "reason": "Count-only sums with no printed percentages; not a substantive check."
+    },
+    {
+      "claim": "Supplementary Material S1.1 (prompts) and S1.2 (validation-set results).",
+      "location": "Supplementary Material (not retrieved)",
+      "role": "supplement",
+      "status": "untested",
+      "reason": "Supplementary files were not downloaded, so validation values and full prompts could not be checked."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Abstract, Results sentence on baseline prompts",
+            "endpoint": "relaxed-match F1, VAERS dataset",
+            "time": "zero-shot",
+            "arm": "GPT-3.5 with baseline prompts only",
+            "population": "VAERS dataset as evaluated in the paper",
+            "adjustment": "none",
+            "scale": "F1 score",
+            "unit": "F1 score",
+            "value": 0.301,
+            "decimals": 3
+          },
+          "right": {
+            "location": "GPT-3.5 row, baseline prompts only, VAERS relaxed F1 column",
+            "endpoint": "relaxed-match F1, VAERS dataset",
+            "time": "zero-shot",
+            "arm": "GPT-3.5 with baseline prompts only",
+            "population": "VAERS dataset as evaluated in the paper",
+            "adjustment": "none",
+            "scale": "F1 score",
+            "unit": "F1 score",
+            "value": 0.288,
+            "decimals": 3
+          }
+        }
+      },
+      "description": "GPT-3.5 with baseline prompts only, relaxed-match F1 on VAERS with baseline prompts: abstract (0.301) against Table 3 (0.288).",
+      "source_locator": {
+        "source_id": "pmc_pmc11339492",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "BioClinicalBERT. Results Using baseline prompts, GPT-3.5 and GPT-4 achieved relaxed F1 scores of 0.634, 0.804 for MTSamples and 0.301, 0.593 for VAERS. Additional prompt components consistently improved model performance. When all 4 components",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "0.301",
+          "0.593"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11339492",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "VAERS Exact match Relaxed match Exact match Relaxed match P R F1 P R F1 P R F1 P R F1 GPT-3.5 Baseline prompts only (1) 0.492 0.327 0.393 0.794 0.528 0.634 0.510 0.146 0.227 0.626 0.187 0.288 + Annotation guideline-based",
+          "xpath": ".//table-wrap[@id='ocad259-T3']",
+          "anchored_numbers": [
+            "0.288"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Abstract, relaxed F1 VAERS value for GPT-3.5 with baseline prompts only",
+          "literal": "0.301"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 3, GPT-3.5 row, baseline prompts only, VAERS relaxed F1 column",
+          "literal": "0.288"
+        }
+      },
+      "counterfactual_summary": "Printed precision 0.626 and recall 0.187 give F1 0.2880 (0.28798), which prints as 0.288. Reproducing the abstract value 0.301 at the printed precision would need recall of 0.198 (derived). Gap 0.013 against a matched tolerance of 0.001 (two half-units at three decimals). The smallest distance between the two rounding intervals is 0.012. With the printed values, the baseline VAERS gain to the 5-shot row would be 0.375 from the abstract value and 0.388 from Table 3 (derived).",
+      "falsification_checks": {
+        "matched_context": "Both sides give relaxed-match F1 on the VAERS dataset for GPT-3.5 with baseline prompts only, zero-shot, with no adjustment and the same scale. The abstract sentence states the baseline-prompt values; Table 3 is the zero-shot table of prompt strategies. The MTSamples values in the same abstract sentence (0.634 for GPT-3.5) match Table 3.",
+        "alternative_explanation_checked": "Benign alternatives: (1) a different F1 averaging scheme; the Methods name the 2010 i2b2 evaluation script and print no per-type counts, so an alternative average cannot be recomputed, but the printed precision and recall reproduce the printed 0.288 under the same formula. (2) Validation-set values from Supplementary Material S1.2; that material was not downloaded, and the paper does not state that the abstract value comes from it. (3) A different model run; the Methods fix model versions and temperature 0, and no other run is described. No benign alternative in the printed material reproduces 0.301, so the mismatch is recorded, not cleared."
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-2",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Abstract, Results sentence on baseline prompts",
+            "endpoint": "relaxed-match F1, VAERS dataset",
+            "time": "zero-shot",
+            "arm": "GPT-4 with baseline prompts only",
+            "population": "VAERS dataset as evaluated in the paper",
+            "adjustment": "none",
+            "scale": "F1 score",
+            "unit": "F1 score",
+            "value": 0.593,
+            "decimals": 3
+          },
+          "right": {
+            "location": "GPT-4 row, baseline prompts only, VAERS relaxed F1 column",
+            "endpoint": "relaxed-match F1, VAERS dataset",
+            "time": "zero-shot",
+            "arm": "GPT-4 with baseline prompts only",
+            "population": "VAERS dataset as evaluated in the paper",
+            "adjustment": "none",
+            "scale": "F1 score",
+            "unit": "F1 score",
+            "value": 0.583,
+            "decimals": 3
+          }
+        }
+      },
+      "description": "GPT-4 with baseline prompts only, relaxed-match F1 on VAERS with baseline prompts: abstract (0.593) against Table 3 (0.583).",
+      "source_locator": {
+        "source_id": "pmc_pmc11339492",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "BioClinicalBERT. Results Using baseline prompts, GPT-3.5 and GPT-4 achieved relaxed F1 scores of 0.634, 0.804 for MTSamples and 0.301, 0.593 for VAERS. Additional prompt components consistently improved model performance. When all 4 components",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "0.301",
+          "0.593"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11339492",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(1)+(2)+(3) 0.462 0.412 0.436 0.755 0.687 0.719 0.569 0.233 0.331 0.730 0.305 0.431 GPT-4 Baseline prompts only (1) 0.486 0.546 0.514 0.762 0.852 0.804 0.420 0.397 0.408 0.599 0.568 0.583 + Annotation guideline-based",
+          "xpath": ".//table-wrap[@id='ocad259-T3']",
+          "anchored_numbers": [
+            "0.583"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Abstract, relaxed F1 VAERS value for GPT-4 with baseline prompts only",
+          "literal": "0.593"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 3, GPT-4 row, baseline prompts only, VAERS relaxed F1 column",
+          "literal": "0.583"
+        }
+      },
+      "counterfactual_summary": "Printed precision 0.599 and recall 0.568 give F1 0.5831 (0.58309), which prints as 0.583. Reproducing the abstract value 0.593 at the printed precision would need recall of 0.587; at the printed recall it would need precision of 0.620 (both derived). Gap 0.010 against a matched tolerance of 0.001; the smallest distance between the two rounding intervals is 0.009. With the printed values, the baseline VAERS gain to the 5-shot row would be 0.143 from the abstract value and 0.153 from Table 3 (derived). The value 0.593 is also printed in Table 4 for GPT-4 with 5-shot examples, MTSamples exact match.",
+      "falsification_checks": {
+        "matched_context": "Both sides give relaxed-match F1 on the VAERS dataset for GPT-4 with baseline prompts only, zero-shot, with no adjustment and the same scale. The abstract sentence states the baseline-prompt values in the same order as the models (GPT-3.5 first, then GPT-4); the MTSamples value 0.804 for GPT-4 in that sentence matches Table 3.",
+        "alternative_explanation_checked": "Benign alternatives: (1) a different F1 averaging scheme; the Methods name the 2010 i2b2 evaluation script and print no per-type counts, so an alternative average cannot be recomputed, but the printed precision and recall reproduce the printed 0.583 under the same formula. (2) Validation-set values from Supplementary Material S1.2; not downloaded, and the paper does not state that the abstract value comes from it. (3) A transcription from another cell: 0.593 is printed in Table 4 for a different row and column, and the paper does not state a source. (4) A different model run; the Methods fix model versions and temperature 0, and no other run is described. No benign alternative in the printed material reproduces 0.593 for this cell, so the mismatch is recorded, not cleared."
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    }
+  ]
+}
