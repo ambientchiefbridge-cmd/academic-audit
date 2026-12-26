@@ -1,0 +1,492 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc7288430",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "VIBRANT is a computer program that finds viruses in DNA data, and four of its printed figures do not agree with others in the paper. Average recovery is 94% in the abstract but 94.59% in the Results. The gain over VirSorter is 1.76 times in the Results but 1.7 in the Discussion. The Crohn's disease comparison used 102 samples in the Results but 96 in the Methods. MARVEL's 68% recovery of 70 RNA viral genomes fits no whole number of genomes (47 is 67.1%, 48 is 68.6%). MARVEL's 71% average matches its 71.23% result. None of these changes the ranking of the programs.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "severity_tier": "tier2_table_arithmetic",
+  "work_meta": {
+    "title": "VIBRANT: automated recovery, annotation and curation of microbial viruses, and evaluation of viral community function from genomic sequences.",
+    "doi": "10.1186/s40168-020-00867-0",
+    "pmcid": "PMC7288430",
+    "openalex_id": "",
+    "pub_year": 2020,
+    "journal_name": "Microbiome",
+    "journal_issn": "2049-2618",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Kristopher Kieft",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Zhichao Zhou",
+        "orcid": "0000-0002-9120-6762",
+        "position": "middle"
+      },
+      {
+        "name": "Karthik Anantharaman",
+        "orcid": "0000-0002-9584-2491",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Wisconsin-Madison",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Average recall over 120,834 viral sequences in 12 environments: VIBRANT 94% (abstract) and 94.59% (Results); VirFinder 48% and 48.13%; VirSorter 87% and 87.49%; MARVEL 71% and 71.23%",
+      "location": "Abstract; Results, Identification of viruses in diverse environments",
+      "status": "discrepancy",
+      "check_id": "chk-ml-01"
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: VIBRANT recovered an average of 94% of the viruses",
+      "location": "Abstract",
+      "status": "discrepancy",
+      "check_id": "chk-ml-01"
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: MARVEL averaged 71% recall",
+      "location": "Abstract",
+      "status": "pass",
+      "check_id": "chk-ml-02"
+    },
+    {
+      "role": "table",
+      "claim": "MARVEL average recall 71% (abstract) against 71.23% (Results)",
+      "location": "Abstract; Results, first paragraph of environment benchmark",
+      "status": "pass",
+      "check_id": "chk-ml-02"
+    },
+    {
+      "role": "text",
+      "claim": "VirFinder averaged 48% and VirSorter 87% (abstract)",
+      "location": "Abstract",
+      "status": "inconclusive",
+      "reason": "The Results give two values for each of VirFinder (29.19% and 48.13%) and VirSorter (54.37% and 87.49%) without stating which applies. The abstract figures fit the second value of each, but the pairing is not stated, so no matched check was sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1: all 36 VIBRANT-versus-VirFinder and VIBRANT-versus-VirSorter ratio cells for the six datasets",
+      "location": "Table 1",
+      "status": "explained",
+      "reason": "No kernel mode takes a ratio of two printed counts. Each of the 36 cells was recomputed by hand from the printed counts and reproduces at two decimals."
+    },
+    {
+      "role": "text",
+      "claim": "VIBRANT averaged 2.33 times more total viral length and 2.44 times more proteins; VirFinder averaged about 1.16 times more identifications",
+      "location": "Results, Comparison with VirFinder and VirSorter",
+      "status": "explained",
+      "reason": "Recomputed from the Table 1 counts: the six length ratios average 2.333 and the six protein ratios average 2.445 (2.44 after rounding); VirFinder over VIBRANT identifications averages 1.157 (1.16)."
+    },
+    {
+      "role": "text",
+      "claim": "31 to 40% of scaffolds had at least four open reading frames in the metagenomes; 62% in the estuary virome",
+      "location": "Results, Comparison with VirFinder and VirSorter; Table 1 counts",
+      "status": "explained",
+      "reason": "The five metagenomes give 31.4% to 40.0% (healthy gut 39.96%); the estuary gives 62.45%."
+    },
+    {
+      "role": "text",
+      "claim": "VIBRANT recovered between 89.55% and 97.87% across environments (total range 8.33%)",
+      "location": "Results, Identification of viruses in diverse environments",
+      "status": "explained",
+      "reason": "The printed endpoints differ by 8.32; with half-unit rounding on each endpoint the difference lies between 8.31 and 8.33, so 8.33 is inside the rounding tolerance."
+    },
+    {
+      "role": "text",
+      "claim": "Crohn's disease: 49 Crohn's and 53 healthy metagenomes (102 total) for virus prediction; 96 read sets (59 Crohn's, 37 healthy) for coverage",
+      "location": "Methods, Analysis of Crohn's disease metagenomes",
+      "status": "discrepancy",
+      "reason": "The Results say read coverage from all 102 metagenomes was used for differential abundance; the Methods say all 96 samples were compared.",
+      "check_id": "chk-ml-05"
+    },
+    {
+      "role": "text",
+      "claim": "MARVEL recovered 68% of 70 RNA viral genomes",
+      "location": "Results, paragraph on 70 RNA viral genomes and 93 archaeal viral genomes",
+      "status": "discrepancy",
+      "check_id": "chk-ml-03"
+    },
+    {
+      "role": "text",
+      "claim": "Six archaeal recall percentages on 93 genomes (96.77, 70.97, 93.55, 46.24, 74.19, 80.65)",
+      "location": "Results, paragraph on 70 RNA viral genomes and 93 archaeal viral genomes",
+      "status": "explained",
+      "reason": "Each value equals k/93 for an integer k (90, 66, 87, 43, 69, 75). All six reproduce at two decimals. Hand check only, not sealed."
+    },
+    {
+      "role": "text",
+      "claim": "RNA recall 84% of genomes with at least four ORFs (VIBRANT)",
+      "location": "Results, paragraph on 70 RNA viral genomes and 93 archaeal viral genomes",
+      "status": "untested",
+      "reason": "The number of genomes in the four-ORF subset is not printed, so the percentage cannot be recomputed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2: 17 putative dysbiosis-associated genes with Crohn's and healthy counts",
+      "location": "Table 2",
+      "status": "explained",
+      "reason": "17 rows; all healthy-associated counts are zero. No percentages or statistics are printed in the table; the p-value cutoff for differential abundance is stated in Methods but its results are in Additional File 14, which was not retrieved."
+    },
+    {
+      "role": "supplement",
+      "claim": "Additional Files 14 to 16 (DESeq2 results, annotations of DAG-encoding scaffolds) and Figure S1",
+      "location": "Supporting information",
+      "status": "unavailable",
+      "reason": "Supporting files were not retrieved."
+    },
+    {
+      "role": "text",
+      "claim": "VIBRANT recovered 1.76 times (Results) and 1.7 (Discussion) more viral sequence than VirSorter",
+      "location": "Results, mixed metagenomes; Discussion",
+      "status": "discrepancy",
+      "check_id": "chk-ml-04"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-ml-02",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Abstract, final comparison sentence",
+            "endpoint": "average recall (share of reference viruses recovered) over 120,834 viral sequences",
+            "arm": "MARVEL",
+            "time": "single benchmark analysis",
+            "population": "120,834 viral sequences representing human and natural environments",
+            "adjustment": "none stated",
+            "scale": "proportion",
+            "unit": "percent of viruses recovered",
+            "value": 71,
+            "decimals": 0
+          },
+          "right": {
+            "location": "Results, Identification of viruses in diverse environments, first paragraph",
+            "endpoint": "average recall (share of reference viruses recovered) over 120,834 viral sequences",
+            "arm": "MARVEL",
+            "time": "single benchmark analysis",
+            "population": "120,834 viral sequences representing human and natural environments",
+            "adjustment": "none stated",
+            "scale": "proportion",
+            "unit": "percent of viruses recovered",
+            "value": 71.23,
+            "decimals": 2
+          }
+        }
+      },
+      "description": "Average MARVEL recall: Abstract 71% versus Results 71.23%.",
+      "source_locator": {
+        "source_id": "pmc_pmc7288430",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "the viruses, whereas VirFinder, VirSorter, and MARVEL achieved less powerful performance, averaging 48%, 87%, and 71%, respectively. Similarly, VIBRANT identified more total viral sequence and proteins when applied",
+        "xpath": ".//abstract"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7288430",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "substantially greater than VirFinder (29.19% and 48.13%), VirSorter (54.37% and 87.49%), and MARVEL (71.23%). Between the 12 environments, VIBRANT recovered between 89.55% and 97.87% (total range of",
+          "xpath": ".//sec[@id='Sec11']"
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Abstract, MARVEL average recall",
+          "literal": "71"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Results, MARVEL average recall",
+          "literal": "71.23"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "in analyses, which are frequently generated by metagenomic assemblies, is discussed below. We used the following statistics to compare performance: recall, precision, accuracy, specificity, MCC, and F1 score (Fig. 2 ). Fig. 2 Performance"
+      }
+    },
+    {
+      "id": "chk-ml-01",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Abstract, recovery sentence",
+            "endpoint": "average recall (share of reference viruses recovered) over 120,834 viral sequences",
+            "arm": "VIBRANT",
+            "time": "single benchmark analysis",
+            "population": "120,834 viral sequences representing human and natural environments",
+            "adjustment": "none stated",
+            "scale": "proportion",
+            "unit": "percent of viruses recovered",
+            "value": 94,
+            "decimals": 0
+          },
+          "right": {
+            "location": "Results, Identification of viruses in diverse environments, first paragraph",
+            "endpoint": "average recall (share of reference viruses recovered) over 120,834 viral sequences",
+            "arm": "VIBRANT",
+            "time": "single benchmark analysis",
+            "population": "120,834 viral sequences representing human and natural environments",
+            "adjustment": "none stated",
+            "scale": "proportion",
+            "unit": "percent of viruses recovered",
+            "value": 94.59,
+            "decimals": 2
+          }
+        }
+      },
+      "description": "Average VIBRANT recall: Abstract 94% versus Results 94.59%.",
+      "source_locator": {
+        "source_id": "pmc_pmc7288430",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "metagenome-derived viral sequences representing several human and natural environments, VIBRANT recovered an average of 94% of the viruses, whereas VirFinder, VirSorter, and MARVEL achieved less powerful performance,",
+        "xpath": ".//abstract"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7288430",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "subsurface, freshwater, human-associated, plant-associated, soil, wastewater, and wetlands. VIBRANT averaged 94.59% recall, substantially greater than VirFinder (29.19% and 48.13%), VirSorter (54.37% and 87.49%),",
+          "xpath": ".//sec[@id='Sec11']"
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Abstract, average recall of VIBRANT",
+          "literal": "94"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Results, VIBRANT averaged recall",
+          "literal": "94.59"
+        }
+      },
+      "counterfactual_summary": "Abstract: VIBRANT recovered an average of 94% of the viruses across 120,834 sequences. Results: VIBRANT averaged 94.59% recall over the same 120,834 viruses. The gap is 0.59 percentage points. The matched tolerance is the sum of half a unit at each printed precision, 0.5 + 0.005 = 0.505, so the gap exceeds it. Standard rounding of 94.59 to zero decimals gives 95, not 94. The other three averages in the same abstract sentence (48, 87, 71) agree with their Results values under standard rounding, so the abstract is not rounding uniformly. Alternative not ruled out by the text: the abstract truncated 94.59 instead of rounding it. This is recorded and not cleared.",
+      "falsification_checks": {
+        "matched_context": "Both sentences give VIBRANT's average recall over the same 120,834 viral sequences drawn from several human and natural environments; the Results place the average across 12 environments, and the abstract refers to the same benchmark.",
+        "alternative_explanation_checked": "A different averaging scheme in the abstract was considered, but the abstract does not describe one, and the Results average of 94.59% is the only printed VIBRANT average for this benchmark. Truncation of 94.59 to 94 would explain the abstract figure, but the paper does not state that truncation was used, so it is recorded as a possibility and not treated as established."
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier3_minor_rounding"
+    },
+    {
+      "id": "chk-ml-03",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "description": "MARVEL recall on RNA viral genomes: printed 68% with 70 genomes evaluated.",
+      "source_locator": {
+        "source_id": "pmc_pmc7288430",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "predicted open reading frames. In comparison, VirSorter (7% and 70%), VirFinder (33% and 57%), and MARVEL (68%) ranged from lower to higher recovery (Additional File 16 : Figure S1C). The high recovery",
+        "xpath": ".//sec[@id='Sec11']",
+        "anchored_numbers": [
+          "68"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7288430",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "identify all prokaryotic viruses in order to expand our knowledge of understudied groups. A total of 70 RNA viral genomes and 93 archaeal viral genomes were used to evaluate recall. VIBRANT was able to recover 47%",
+          "xpath": ".//sec[@id='Sec11']",
+          "anchored_numbers": [
+            "70"
+          ]
+        }
+      ],
+      "params": {
+        "n": 70,
+        "reported_mean": "0.68",
+        "decimals": 2,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": true,
+        "items_quote": "A total of 70 RNA viral genomes and 93 archaeal viral genomes were used to evaluate recall.",
+        "unweighted_sample_confirmed": "Each genome is either recovered or not, and the paper describes no weighting. The two values printed for VirSorter and VirFinder are the two score intervals named in the Methods, not two denominators; MARVEL has one setting and one value."
+      },
+      "counterfactual_summary": "47 of 70 is 67.14% and 48 of 70 is 68.57%, which print as 67 and 69, so no whole count of 70 prints as 68%. The other whole-set RNA recall values (47, 7, 70, 33 and 57%) are attainable with 70 genomes (33, 5, 49, 23 and 40). The paper states elsewhere that MARVEL needs sequences of at least 2 kb. A genome below that length would be unrecovered, not removed, in a recall out of 70. A denominator of 69 would give 68.1% for 47 genomes, but the paper does not say any genome was left out for MARVEL. Truncation of 68.57 would also print 68.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-ml-04",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Average fold increase in viral sequence, VIBRANT over VirSorter: Results 1.76 versus Discussion 1.7.",
+      "source_locator": {
+        "source_id": "pmc_pmc7288430",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "VIBRANT was also able to outperform VirSorter in all metrics, averaging 2.45 times more virus identifications, 1.76 times more total viral sequence length, and 1.86 times more encoded viral proteins.",
+        "xpath": ".//sec[@id='Sec11']",
+        "anchored_numbers": [
+          "1.76"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7288430",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "The result was that VIBRANT was able to recover an average of 2.3 and 1.7 more viral sequence from real metagenomes than VirFinder and VirSorter, respectively.",
+          "xpath": ".//sec[@id='Sec21']",
+          "anchored_numbers": [
+            "1.7"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Results, Identification of viruses in mixed metagenomes",
+            "endpoint": "average ratio of total viral sequence recovered, VIBRANT over VirSorter",
+            "arm": "VIBRANT versus VirSorter",
+            "time": "single benchmark analysis",
+            "population": "six assemblies in Table 1",
+            "adjustment": "none stated",
+            "scale": "ratio",
+            "unit": "fold",
+            "value": 1.76,
+            "decimals": 2
+          },
+          "right": {
+            "location": "Discussion, benchmarking paragraph",
+            "endpoint": "average ratio of total viral sequence recovered, VIBRANT over VirSorter",
+            "arm": "VIBRANT versus VirSorter",
+            "time": "single benchmark analysis",
+            "population": "six assemblies in Table 1",
+            "adjustment": "none stated",
+            "scale": "ratio",
+            "unit": "fold",
+            "value": 1.7,
+            "decimals": 1
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, Identification of viruses in mixed metagenomes",
+          "literal": "1.76"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Discussion, benchmarking paragraph",
+          "literal": "1.7"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both sentences give VIBRANT's average gain in viral sequence over VirSorter on the real metagenomes of Table 1. The VirFinder figure in the same Discussion clause, 2.3, matches the 2.33 length ratio in the Results.",
+        "alternative_explanation_checked": "The Table 1 length ratios against VirSorter average 1.760, which supports 1.76. The other VirSorter averages (2.45 identifications, 1.86 proteins) do not round to 1.7 either. Truncation of 1.76 would give 1.7, but the paper does not state that it truncates."
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier3_minor_rounding",
+      "counterfactual_summary": "1.76 rounds to 1.8 at one decimal. The gap is 0.06 and the summed half-units are 0.055."
+    },
+    {
+      "id": "chk-ml-05",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Samples used for the Crohn's differential abundance comparison: Results 102 versus Methods 96.",
+      "source_locator": {
+        "source_id": "pmc_pmc7288430",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "We next used read coverage of each virus sequence from all 102 metagenomes to calculate relative differential abundance across Crohn’s disease and healthy individuals.",
+        "xpath": ".//sec[@id='Sec11']",
+        "anchored_numbers": [
+          "102"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7288430",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "The normalized relative coverage of each virus for all 96 samples were compared using DESeq2",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "96"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Results, Crohn's disease application",
+            "endpoint": "number of samples whose virus read coverage was compared for differential abundance",
+            "arm": "Crohn's disease and healthy combined",
+            "time": "discovery dataset analysis",
+            "population": "discovery dataset human gut metagenomes",
+            "adjustment": "none stated",
+            "scale": "count",
+            "unit": "samples",
+            "value": 102,
+            "decimals": 0
+          },
+          "right": {
+            "location": "Methods, Analysis of Crohn's disease metagenomes",
+            "endpoint": "number of samples whose virus read coverage was compared for differential abundance",
+            "arm": "Crohn's disease and healthy combined",
+            "time": "discovery dataset analysis",
+            "population": "discovery dataset human gut metagenomes",
+            "adjustment": "none stated",
+            "scale": "count",
+            "unit": "samples",
+            "value": 96,
+            "decimals": 0
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, Crohn's disease application",
+          "literal": "102"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Methods, Analysis of Crohn's disease metagenomes",
+          "literal": "96"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both sentences describe the read-coverage comparison between Crohn's disease and healthy samples in the discovery dataset, and both say all samples were used.",
+        "alternative_explanation_checked": "The Methods list 102 samples (49 and 53) for virus prediction and 96 read sets (59 and 37) for coverage. Different sets for the two steps would explain two totals, but the Results sentence assigns all 102 to the coverage step. The validation dataset has 64 samples and is described separately."
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic",
+      "counterfactual_summary": "The totals differ by 6. The group sizes also differ: 49 Crohn's disease and 53 healthy sum to 102, while 59 and 37 sum to 96."
+    }
+  ]
+}
