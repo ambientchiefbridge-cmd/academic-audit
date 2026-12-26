@@ -1,0 +1,614 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc6749653",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Two chemical counts in this pKa-prediction paper do not match the paper's own figures. The text says ChemAxon called 12% (1059/8094) of the TSCA chemicals non-ionizable, but 1,059 of 8,094 is 13.1%; the paper's own total is 8,904, which gives 11.9%. The number of acidic chemicals that both commercial tools predict within 2 units of the measured value is 1,534 in Table 8 and 1,543 in Table 9, while the matching basic counts agree at 1,974. The 45%, 76% and 46% figures with printed counts reproduce. The model accuracy statistics were not recomputed.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The affected values are one TSCA text percentage and one overlap count for the commercial tools. The headline accuracy statistics (Tables 1, 4, 5 and 6) do not use them.",
+  "severity_tier": "tier2_table_arithmetic",
+  "work_meta": {
+    "title": "Open-source QSAR models for pKa prediction using multiple machine learning approaches.",
+    "doi": "10.1186/s13321-019-0384-1",
+    "pmcid": "PMC6749653",
+    "openalex_id": "",
+    "pub_year": 2019,
+    "journal_name": "Journal of cheminformatics",
+    "journal_issn": "1758-2946",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Kamel Mansouri",
+        "orcid": "0000-0002-6426-8036",
+        "position": "first"
+      },
+      {
+        "name": "Neal F Cariello",
+        "orcid": "0000-0001-6135-752X",
+        "position": "middle"
+      },
+      {
+        "name": "Alexandru Korotcov",
+        "orcid": "0000-0001-6289-5194",
+        "position": "middle"
+      },
+      {
+        "name": "Valery Tkachenko",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Antony J Williams",
+        "orcid": "0000-0002-2668-4821",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Integrated Laboratory Systems",
+        "ror": null
+      },
+      {
+        "name": "National Center for Computational Toxicology",
+        "ror": null
+      },
+      {
+        "name": "National Institute of Environmental Health Sciences",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Test-set statistics of the best SVM, XGB and DNN models (for example SVM acidic R2 0.72, RMSE 1.80; DNN acidic R2 0.80, RMSE 1.51)",
+      "location": "Tables 1, 4, 5 and 6",
+      "status": "untested",
+      "reason": "Only summary statistics are printed; predictions are not printed, so the statistics cannot be recomputed. Cross-table agreement was checked by hand and matches at printed precision"
+    },
+    {
+      "role": "abstract",
+      "claim": "RMSE around 1.5 and R2 around 0.80 for the three methods",
+      "location": "Abstract; Conclusions",
+      "status": "untested",
+      "reason": "Approximate summary of Tables 5 and 6; the printed best values are 1.51 and 0.80 for DNN acidic and 1.53 for SVM basic"
+    },
+    {
+      "role": "table",
+      "claim": "Table 8 acidic in-common rows (pKa difference <= 2 and > 2) sum to the printed in-common count of 2,917",
+      "location": "Table 8, acidic dataset, In common column",
+      "status": "explained",
+      "reason": "Not a stated partition. The in-common rows count chemicals that both tools place in the same band, so chemicals that one tool places within 2 units and the other does not are in neither row. The single-tool columns fit this: 1,864 - 1,534 = 330 and 2,022 - 1,534 = 488 split chemicals (818 in all) against a gap of 728, with 289 chemicals predicted by ChemAxon only."
+    },
+    {
+      "role": "table",
+      "claim": "Table 8 basic in-common rows sum to the printed in-common count of 3,557",
+      "location": "Table 8, basic dataset, In common column",
+      "status": "explained",
+      "reason": "Not a stated partition. The in-common rows count chemicals that both tools place in the same band, so chemicals that one tool places within 2 units and the other does not are in neither row. The single-tool columns fit this: 2,178 - 1,974 = 204 and 2,928 - 1,974 = 954 split chemicals (1,158 in all) against a gap of 1,138, with 22 and 92 chemicals predicted by one tool only."
+    },
+    {
+      "role": "text",
+      "claim": "ChemAxon predicted 12% (1059/8094) of TSCA chemicals to be non-ionizable",
+      "location": "Results, TSCA comparison, second sentence",
+      "status": "discrepancy",
+      "check_id": "chk-1"
+    },
+    {
+      "role": "table",
+      "claim": "ACD/Labs predicted 45% (4030/8904) of TSCA chemicals non-ionizable",
+      "location": "Results, TSCA comparison, first sentence",
+      "status": "pass",
+      "check_id": "chk-4"
+    },
+    {
+      "role": "text",
+      "claim": "76% (2457/3234) of commonly predicted acidic pKa values were concordant within 2 units",
+      "location": "Results, concordance paragraph",
+      "status": "pass",
+      "check_id": "chk-5"
+    },
+    {
+      "role": "text",
+      "claim": "46% (1089/2366) of commonly predicted basic pKa values were concordant within 2 units",
+      "location": "Results, concordance paragraph",
+      "status": "pass",
+      "check_id": "chk-6"
+    },
+    {
+      "role": "text",
+      "claim": "Over 90% of DataWarrior acidic chemicals were predicted acidic by both tools, and over 97% of basic chemicals",
+      "location": "Results, Table 8 paragraph",
+      "status": "inconclusive",
+      "reason": "Bound claims. Table 8 gives 2,917 of 3,260 (89.5%, derived) and 3,557 of 3,680 (96.7%, derived). No kernel tests a bound, so the statements are reported here and not sealed"
+    },
+    {
+      "role": "table",
+      "claim": "Table 9 in-common counts agree with Table 8 in-common counts within 2 units of DataWarrior",
+      "location": "Table 9 column 2 vs Table 8 in-common <= 2 row",
+      "status": "discrepancy",
+      "check_id": "chk-7"
+    },
+    {
+      "role": "table",
+      "claim": "Option 1 chemical counts: 6,188 total, 2,960 acidic-only, 3,158 basic-only, 4,897 combined",
+      "location": "Methods, Option 1 paragraphs",
+      "status": "inconclusive",
+      "reason": "2,960 + 3,158 = 6,118 (derived), implying 70 amphoteric chemicals; the combined set of 4,897 implies 6,188 - 4,897 = 1,291 (derived). The paper prints no amphoteric count, so the two implied values cannot both hold"
+    },
+    {
+      "role": "text",
+      "claim": "7,912 chemicals with 3,614 acidic and 4,298 basic pKa values",
+      "location": "Results, dataset description",
+      "status": "inconclusive",
+      "reason": "3,614 + 4,298 = 7,912 (derived). Whether the two figures count chemicals or values is not stated, and 1,659 chemicals are described as having both types, so the figures cannot be checked as a partition"
+    },
+    {
+      "role": "table",
+      "claim": "Table 7 non-ionizable shares 3.5% (ACD/Labs) and 0.3% (ChemAxon) of 6,940 chemicals; Table 7 partitions sum to 6,940",
+      "location": "Results, Table 7 paragraph",
+      "status": "untested",
+      "reason": "Reproduce by hand (244/6940 = 3.5%, 18/6940 = 0.3%; partitions sum to 6,940, derived). Not sealed: the paper prints no column complements for the kernel's margin form"
+    },
+    {
+      "role": "table",
+      "claim": "Table 11 OPERA applicability-domain shares 76%, 84% and 87%",
+      "location": "Table 11",
+      "status": "untested",
+      "reason": "Reproduce by hand (2,374/3,141 = 75.6%, 1,850/2,201 = 84.0%, 3,201/3,696 = 86.6%, derived). Not sealed for the same margin-form reason"
+    },
+    {
+      "role": "table",
+      "claim": "Table 12 inside plus outside counts sum to all-overlapping counts; pooled RMSE equals the printed all-overlapping RMSE",
+      "location": "Table 12",
+      "status": "untested",
+      "reason": "Counts reproduce (1,472 + 375 = 1,847; 748 + 105 = 853). Pooled RMSE from inside and outside values gives 3.82 and 2.17 (derived), matching the printed values. Checked by hand, not sealed"
+    },
+    {
+      "role": "text",
+      "claim": "Reduced acidic benchmark: OPERA, XGB and DNN showed about the same performance",
+      "location": "Results, Table 13 paragraph",
+      "status": "untested",
+      "reason": "Table 13 prints RMSE 2.42, 2.88 and 2.90; the statement is interpretive and no kernel applies"
+    },
+    {
+      "role": "supplement",
+      "claim": "Additional files 1 to 5 and the OPERA and EPA data sources",
+      "location": "Additional files; Data availability",
+      "status": "unavailable",
+      "reason": "Not retrieved"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6749653",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "chemicals. ACD predicted that 45% (4030/8904) of the chemicals would be non-ionizable, while ChemAxon predicted that 12% (1059/8094) of the TSCA chemicals would be non-ionizable. Note that for the ACD/Labs analysis, the option",
+        "xpath": ".//sec[@id='Sec16']",
+        "anchored_numbers": [
+          "12",
+          "1059",
+          "8094"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            1059,
+            7035
+          ]
+        ],
+        "reported_row_totals": [
+          8094
+        ],
+        "reported_percentages": [
+          {
+            "count": 1059,
+            "denominator": 8094,
+            "reported_pct": 12,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "chemicals. The DataWarrior data set included 931 of these chemicals, so these were removed, leaving 8904 chemicals for further analysis. The TSCA dataset did not have any experimental pKa values. The same ACD/Labs and ChemAxon"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6749653",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "chemicals. The DataWarrior data set included 931 of these chemicals, so these were removed, leaving 8904 chemicals for further analysis. The TSCA dataset did not have any experimental pKa values. The same ACD/Labs and ChemAxon",
+          "xpath": ".//sec[@id='Sec16']",
+          "anchored_numbers": [
+            "8904"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Printed count",
+          "literal": "1059"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Printed denominator minus printed count (derived)",
+          "literal": "8094",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "Printed denominator",
+              "literal": "8094"
+            },
+            {
+              "locator": 0,
+              "cell": "Printed count",
+              "literal": "1059"
+            }
+          ]
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "Printed denominator",
+          "literal": "8094"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Printed count",
+          "literal": "1059"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Printed denominator",
+          "literal": "8094"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Printed percentage",
+          "literal": "12"
+        }
+      }
+    },
+    {
+      "id": "chk-4",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6749653",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "and ChemAxon predictions with regard to the number of ionizable and non-ionizable chemicals. ACD predicted that 45% (4030/8904) of the chemicals would be non-ionizable, while ChemAxon predicted that 12% (1059/8094) of",
+        "xpath": ".//sec[@id='Sec16']",
+        "anchored_numbers": [
+          "45",
+          "4030",
+          "8904"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            4030,
+            4874
+          ]
+        ],
+        "reported_row_totals": [
+          8904
+        ],
+        "reported_percentages": [
+          {
+            "count": 4030,
+            "denominator": 8904,
+            "reported_pct": 45,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "(1059/8094) of the TSCA chemicals would be non-ionizable. Note that for the ACD/Labs analysis, the option to consider amides and s-acids (~ 500 chemicals) as non-ionizable was selected. This divergence was greatest for the chemicals"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Printed count",
+          "literal": "4030"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Printed denominator minus printed count (derived)",
+          "literal": "8904",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "Printed denominator",
+              "literal": "8904"
+            },
+            {
+              "locator": 0,
+              "cell": "Printed count",
+              "literal": "4030"
+            }
+          ]
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "Printed denominator",
+          "literal": "8904"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Printed count",
+          "literal": "4030"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Printed denominator",
+          "literal": "8904"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Printed percentage",
+          "literal": "45"
+        }
+      }
+    },
+    {
+      "id": "chk-5",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6749653",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "also reflected in the concordance between the two tools in terms of predicted values, since 76% (2457/3234) of the commonly predicted chemicals with acidic pKas were concordant (difference ≤ 2 pKa units), while only 46% (1089/2366) of",
+        "xpath": ".//sec[@id='Sec16']",
+        "anchored_numbers": [
+          "76",
+          "2457",
+          "3234"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            2457,
+            777
+          ]
+        ],
+        "reported_row_totals": [
+          3234
+        ],
+        "reported_percentages": [
+          {
+            "count": 2457,
+            "denominator": 3234,
+            "reported_pct": 76,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "to the experimental pKa values available in DataWarrior. For each of the commercial tools, the concordance analysis was conducted on the chemicals in common with DataWarrior’s acidic and basic data sets separately. The results of this analysis are"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Printed count",
+          "literal": "2457"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Printed denominator minus printed count (derived)",
+          "literal": "3234",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "Printed denominator",
+              "literal": "3234"
+            },
+            {
+              "locator": 0,
+              "cell": "Printed count",
+              "literal": "2457"
+            }
+          ]
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "Printed denominator",
+          "literal": "3234"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Printed count",
+          "literal": "2457"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Printed denominator",
+          "literal": "3234"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Printed percentage",
+          "literal": "76"
+        }
+      }
+    },
+    {
+      "id": "chk-6",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6749653",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "predicted chemicals with acidic pKas were concordant (difference ≤ 2 pKa units), while only 46% (1089/2366) of the commonly predicted chemicals with basic pKas were concordant. Similarly, in comparison to DataWarrior data, ACD/Labs",
+        "xpath": ".//sec[@id='Sec16']",
+        "anchored_numbers": [
+          "46",
+          "1089",
+          "2366"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            1089,
+            1277
+          ]
+        ],
+        "reported_row_totals": [
+          2366
+        ],
+        "reported_percentages": [
+          {
+            "count": 1089,
+            "denominator": 2366,
+            "reported_pct": 46,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "to the experimental pKa values available in DataWarrior. For each of the commercial tools, the concordance analysis was conducted on the chemicals in common with DataWarrior’s acidic and basic data sets separately. The results of this analysis are"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Printed count",
+          "literal": "1089"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Printed denominator minus printed count (derived)",
+          "literal": "2366",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "Printed denominator",
+              "literal": "2366"
+            },
+            {
+              "locator": 0,
+              "cell": "Printed count",
+              "literal": "1089"
+            }
+          ]
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "Printed denominator",
+          "literal": "2366"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Printed count",
+          "literal": "1089"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Printed denominator",
+          "literal": "2366"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Printed percentage",
+          "literal": "46"
+        }
+      }
+    },
+    {
+      "id": "chk-7",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc6749653",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "common Number of predicted chemicals 2918 3206 2917 3579 3649 3557 pKa difference ≤ 2 units 1864 2022 1534 2178 2928 1974 pKa difference > 2 units 1054 1184 655 1401 721 445 Statistics are relative",
+        "xpath": ".//table-wrap[@id='Tab8']",
+        "anchored_numbers": [
+          "1534",
+          "1974"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6749653",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "pKa units of the DataWarrior pKa values Overlap ACD/Labs and ChemAxon acidic pKa predictions 1866 1543 1468 ACD/Labs and ChemAxon basic pKa predictions 2199 1974 1902 Table summarizes pKa predictions",
+          "xpath": ".//table-wrap[@id='Tab9']",
+          "anchored_numbers": [
+            "1543",
+            "1974"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "chemicals that both tools predict within 2 pKa units of the DataWarrior value",
+            "time": "single analysis",
+            "arm": "ACD/Labs and ChemAxon in common",
+            "population": "DataWarrior acidic data set",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "chemicals",
+            "location": "Table 8, acidic, In common column, difference of 2 units or less",
+            "value": 1534,
+            "decimals": 0
+          },
+          "right": {
+            "endpoint": "chemicals that both tools predict within 2 pKa units of the DataWarrior value",
+            "time": "single analysis",
+            "arm": "ACD/Labs and ChemAxon in common",
+            "population": "DataWarrior acidic data set",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "chemicals",
+            "location": "Table 9, acidic row, within 2 units of DataWarrior",
+            "value": 1543,
+            "decimals": 0
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 8, acidic, In common, <= 2 units",
+          "literal": "1534"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 9, acidic row, within 2 units of DataWarrior",
+          "literal": "1543"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both cells count acidic chemicals that ACD/Labs and ChemAxon both predict within 2 pKa units of the DataWarrior value. The basic cells of the same two columns are identical (1,974 and 1,974), which shows the two tables use the same definition.",
+        "alternative_explanation_checked": "Neither the captions nor the notes of Tables 8 and 9 give a different subset for the acidic row, and a different definition would also be expected to change the basic row, which it does not."
+      },
+      "counterfactual_summary": "Table 8 prints 1,534 and Table 9 prints 1,543 for the same acidic count, a gap of 9. The two numbers differ by a swap of the last two digits. The paper does not show which one is correct.",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline"
+    }
+  ]
+}
