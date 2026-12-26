@@ -1,0 +1,343 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc13149998",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This trial of a vaccine, pembrolizumab and radiation in pancreatic cancer has two patient percentages that do not match its own counts. The text says 88.9% of patients had poorly or moderately differentiated tumors, but Table 1 lists 34 and 16 of 54 patients, which is 92.6%. Table 2 prints 24 of 54 patients (45%) as having their tumor removed, but that is 44.4%, as the text says. The other count and percentage cells that were recomputed reproduce, and the hazard ratios lie inside their printed intervals. The survival results do not depend on these figures.",
+  "work_meta": {
+    "title": "The combination of a cancer vaccine, pembrolizumab, and stereotactic body radiation in patients with locally advanced pancreatic cancer: a single-arm, phase II study.",
+    "doi": "10.1038/s41467-026-69294-3",
+    "pmcid": "PMC13149998",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "Nature communications",
+    "journal_issn": "2041-1723",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT02648282",
+      "NCT03767582"
+    ],
+    "authors": [
+      {
+        "name": "Valerie Lee",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Apoorvaa S Sachidanand",
+        "orcid": "0009-0001-6315-992X",
+        "position": "middle"
+      },
+      {
+        "name": "Christina Rodriguez",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Junke Wang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Lei Zheng",
+        "orcid": "0000-0003-4163-2541",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Johns Hopkins University School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "The Bloomberg Kimmel Institute for Cancer Immunotherapy",
+        "ror": null
+      },
+      {
+        "name": "Mays Cancer Center at the University of Texas Health San Antonio",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Neoadjuvant GVAX, pembrolizumab and SBRT: survival (DMFS and OS) in explored and resected patients compared with a historical control",
+      "location": "Results, Table 5 and Figures 3 and 4",
+      "status": "untested",
+      "reason": "Hazard ratios are printed with 95% intervals and p values, but no standard error or test statistic is printed, so the p values could be checked only for consistency with the intervals, by hand."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract summary of the single-arm phase II trial results",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "The abstract was not separately extracted; its figures were not checked against a table."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 resected patients: 24 (45%) of 54 evaluable",
+      "location": "Table 2, surgery block, Resected row",
+      "status": "discrepancy",
+      "check_id": "chk_t2_resected_row_pct"
+    },
+    {
+      "role": "table",
+      "claim": "Results text 44.4% resected of evaluable subjects against Table 2 printed 45%",
+      "location": "Results, surgery paragraph; Table 2, Resected row",
+      "status": "explained",
+      "reason": "The text value of 44.4% equals 24/54. The disagreement with the Table 2 value of 45% is the same cell error sealed in chk_t2_resected_row_pct, so it is sealed once."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1, Table 2 (non-resected blocks) and Table 3 count and percentage cells",
+      "location": "Tables 1, 2 and 3",
+      "status": "explained",
+      "reason": "Recomputed on N = 54, N = 24 or the block denominator; all reproduce except the Table 2 Resected cell sealed above. Block denominators (19 and 11) were used for the reasons-not-explored and reasons-not-resected blocks."
+    },
+    {
+      "role": "table",
+      "claim": "Table 4 adverse-event cells (N = 58)",
+      "location": "Table 4",
+      "status": "explained",
+      "reason": "All printed percentages reproduce on N = 58 under half-up rounding; grade 3 and 4 events total seven, which matches the text's 12% (7 of 58)."
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 hazard ratios and intervals",
+      "location": "Table 5",
+      "status": "untested",
+      "reason": "Intervals contain their hazard ratios; implied Wald p values from the intervals fall within rounding of the printed p values. No kernel check binds a test statistic here, so the p values were not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Text median survival times and their 95% intervals for DMFS and OS (for example 9.8 months, 21.8 months, 13.6 months)",
+      "location": "Results, survival paragraphs",
+      "status": "unavailable",
+      "reason": "Several of these medians (for example all 54 evaluable patients, and the registered 13.6-month target) are not printed in any table, and the registry record gives no numeric target."
+    },
+    {
+      "role": "table",
+      "claim": "Text p values for median OS comparisons (0.338, 0.426, 0.284, 0.2) against Table 5 hazard-ratio p values (0.340, 0.427, 0.286, 0.203)",
+      "location": "Results, historical control comparison; Table 5",
+      "status": "inconclusive",
+      "reason": "The text attaches these p values to median comparisons; the test used for the median comparison is not stated, so the values may come from a different test than the Cox p values in Table 5."
+    },
+    {
+      "role": "table",
+      "claim": "Text time from immunotherapy to surgical exploration, median 75.5 days (95% CI 71.0 to 86.0), against Table 3 median 75.5 (Q1 70.8, Q3 86.0)",
+      "location": "Results text; Table 3, last rows",
+      "status": "inconclusive",
+      "reason": "The text interval is a confidence interval for all explored patients (N = 35), while Table 3 gives interquartile bounds for resected patients (N = 24); the quantities differ."
+    },
+    {
+      "role": "table",
+      "claim": "Text 88.9% of patients moderately or poorly differentiated against Table 1 counts 34 + 16 = 50 of 54 (92.6%)",
+      "location": "Results text; Table 1, pathologic grade block",
+      "status": "discrepancy",
+      "check_id": "chk_differentiation_text_vs_table1"
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary tables and the trial protocol",
+      "location": "Supplementary Information (not retrieved)",
+      "status": "unavailable",
+      "reason": "The supplementary files were not retrieved for this audit."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk_t2_resected_row_pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13149998",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab2']",
+        "verbatim_quote": "Table 2 Surgery outcomes of evaluable patients ( N = 54) Surgery outcomes N = 54 Surgery Not explored 19 (35%) Explored not resected 11 (20%) Resected 24 (45%)"
+      },
+      "params": {
+        "table": [
+          [
+            19,
+            11,
+            24
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 24,
+            "denominator": 54,
+            "reported_pct": 45,
+            "decimals": 0
+          }
+        ],
+        "stated_subject_n": 54
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 2, Not explored row, count",
+          "literal": "19"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 2, Explored not resected row, count",
+          "literal": "11"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Table 2, Resected row, count",
+          "literal": "24"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 2, Resected row, count",
+          "literal": "24"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Table 2 caption and header, N = 54",
+          "literal": "54"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 2, Resected row, printed percentage",
+          "literal": "45"
+        },
+        "stated_subject_n": {
+          "locator": 0,
+          "cell": "Table 2 caption and header, N = 54",
+          "literal": "54"
+        }
+      },
+      "counterfactual_summary": "In Table 2 (N = 54), 24 resected patients give 24/54 = 44.44%, which rounds to 44% at the printed zero decimals. The printed value is 45%. The other two cells of the same partition (19 = 35.19%, printed 35%; 11 = 20.37%, printed 20%) reproduce exactly, and the three counts sum to 54. The text gives 44.4% for the same share, consistent with the computed value.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Table 2 prints no footnote. Its caption reads 'Surgery outcomes of evaluable patients ( N = 54)', and the three surgery categories sum to 54, so no missing-data denominator applies."
+      }
+    },
+    {
+      "id": "chk_differentiation_text_vs_table1",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13149998",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "64.2 years (range: 42.0-84.0), and 46.3% were female (Table 1 ). The majority of patients (88.9%) had a poorly or moderately differentiated adenocarcinoma. Of the 54 evaluable subjects, 35",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "88.9",
+          "54"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13149998",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(13%) Pathologic grade, N(%) Well differentiated 2 (4%) Moderately differentiated 34 (63%) Poorly differentiated 16 (30%) Unknown 2 (4%) Location, N(%) Head/Neck/Uncinate 32 (59%) Body/Tail 22 (41%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "34",
+            "16"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            2,
+            34,
+            16,
+            2
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 50,
+            "denominator": 54,
+            "reported_pct": 88.9,
+            "decimals": 1
+          }
+        ],
+        "stated_subject_n": 54
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 1,
+          "cell": "Well differentiated",
+          "literal": "2"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "Moderately differentiated",
+          "literal": "34"
+        },
+        "table.0.2": {
+          "locator": 1,
+          "cell": "Poorly differentiated",
+          "literal": "16"
+        },
+        "table.0.3": {
+          "locator": 1,
+          "cell": "Unknown",
+          "literal": "2"
+        },
+        "reported_percentages.0.count": {
+          "locator": 1,
+          "cell": "Moderately plus poorly differentiated, the group named in the text",
+          "literal": "34",
+          "operation": "sum",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "Moderately differentiated",
+              "literal": "34"
+            },
+            {
+              "locator": 1,
+              "cell": "Poorly differentiated",
+              "literal": "16"
+            }
+          ]
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "evaluable subjects",
+          "literal": "54"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "text percentage",
+          "literal": "88.9"
+        },
+        "stated_subject_n": {
+          "locator": 0,
+          "cell": "evaluable subjects",
+          "literal": "54"
+        }
+      },
+      "counterfactual_summary": "The text says 88.9% of the evaluable patients had poorly or moderately differentiated tumors. Table 1 prints 34 moderately and 16 poorly differentiated, which is 50 of 54 or 92.6%. The text value equals 48 of 54. The four grade rows sum to 54. Leaving out the two patients of unknown grade gives 50 of 52, or 96.2%, which is further from 88.9%.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Unknown 2 (4%)"
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    }
+  ],
+  "severity_tier": "tier2_table_arithmetic",
+  "headline_finding_impact": "does_not_affect_headline"
+}
