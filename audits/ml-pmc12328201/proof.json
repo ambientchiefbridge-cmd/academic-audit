@@ -1,0 +1,918 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc12328201",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This study tests a computer model that reads heart tracings (ECGs) to flag structural heart disease. One number is printed two ways: the text gives 230,318 patients in the main cohort, while the caption of Figure 1 gives 230,018. The training, validation and test groups add up to 230,318, so the caption probably has a one-digit misprint. The model results are not affected. The sex, age, race and clinical-setting counts in the test group all add up to its printed size.",
+  "work_meta": {
+    "title": "Detecting structural heart disease from electrocardiograms using AI.",
+    "doi": "10.1038/s41586-025-09227-0",
+    "pmcid": "PMC12328201",
+    "openalex_id": "",
+    "pub_year": 2025,
+    "journal_name": "Nature",
+    "journal_issn": "0028-0836",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Timothy J Poterucha",
+        "orcid": "0000-0001-7284-3937",
+        "position": "first"
+      },
+      {
+        "name": "Linyuan Jing",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Ramon Pimentel Ricart",
+        "orcid": "0009-0000-1619-5357",
+        "position": "middle"
+      },
+      {
+        "name": "Michael Adjei-Mosi",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Pierre Elias",
+        "orcid": "0000-0002-9643-3024",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Columbia University Irving Medical Center",
+        "ror": null
+      },
+      {
+        "name": "Columbia University",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NHLBI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Cohort of 230,318 unique patients split by patient into train, validation and test sets",
+      "location": "Results; Methods; Table 1, Patients row",
+      "status": "pass",
+      "check_id": "chk-patient-split-flow"
+    },
+    {
+      "role": "table",
+      "claim": "Fig. 1 caption gives 230,018 unique patients for the same cohort",
+      "location": "Fig. 1 caption; Methods",
+      "status": "discrepancy",
+      "check_id": "chk-patient-total-text-vs-fig1"
+    },
+    {
+      "role": "table",
+      "claim": "1,245,273 ECG-echocardiogram pairs in the text against 877,315 in the three sets of Table 1",
+      "location": "Results; Table 1, ECGs row",
+      "status": "explained",
+      "reason": "The paper states that only the most recent pair per patient was kept for validation and testing, so the three sets hold fewer pairs than the full cohort."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 hospital counts for the test set sum to 44,571 against 44,719",
+      "location": "Table 2, Hospital block; Methods",
+      "status": "inconclusive",
+      "reason": "The Methods list adult patients at Morgan Stanley Children's Hospital among the eight sites, and Table 2 has no row for them. The table does not state that its hospital rows cover every test patient, so the shortfall of 148 is not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Test-set sex counts (female 23,280, male 21,439) sum to 44,719",
+      "location": "Table 2, Sex block; Table 1, test column",
+      "status": "pass",
+      "check_id": "chk-t2-sex-counts-flow"
+    },
+    {
+      "role": "table",
+      "claim": "Test-set age-group counts sum to 44,719",
+      "location": "Table 1, Age groups, test column",
+      "status": "pass",
+      "check_id": "chk-t2-age-counts-flow"
+    },
+    {
+      "role": "table",
+      "claim": "Test-set race/ethnicity counts sum to 44,719",
+      "location": "Table 1, Race/ethnicity, test column",
+      "status": "pass",
+      "check_id": "chk-t2-race-counts-flow"
+    },
+    {
+      "role": "table",
+      "claim": "Test-set clinical-context counts sum to 44,719",
+      "location": "Table 1, Clinical context, test column",
+      "status": "pass",
+      "check_id": "chk-t2-clinical-counts-flow"
+    },
+    {
+      "role": "table",
+      "claim": "Male count 21,439 is 47.9% of the test set of 44,719",
+      "location": "Table 1, Male sex, test column",
+      "status": "pass",
+      "check_id": "chk-t1-test-male-share-contingency"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 printed percentages (83 distinct cells, 28 rows, train, validation and test columns)",
+      "location": "Table 1",
+      "status": "explained",
+      "reason": "Each printed percentage reproduces within 0.05 points of its count over the ECG-level column total. Not sealed as a check because the cells are descriptive; the one malformed train count is recorded separately."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 procedural train count printed as 141,39",
+      "location": "Table 1, Clinical context, Procedural row, train column",
+      "status": "inconclusive",
+      "reason": "The printed token is not a valid integer. The printed 1.8% matches 14,139 (derived), and the clinical-context train counts sum to 796,816 only with 14,139 (derived). The token cannot be bound to a locator, so no check is sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 odds ratios (25 cells) with bracketed intervals",
+      "location": "Table 2, Odds ratio column",
+      "status": "untested",
+      "reason": "The Methods state that all confidence intervals were bootstrap estimates, so the symmetric log-midpoint test is not sealed. The largest distance of a printed point from its interval midpoint is 1.7% (derived)."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 AUROC, AUPRC and F1 intervals",
+      "location": "Table 2, AUROC, AUPRC and F1 columns",
+      "status": "untested",
+      "reason": "These are not ratio estimates and no kernel mode applies to their intervals."
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 positive predictive value falls at 10% sensitivity between 0.5% prevalence (27.3%) and 1% prevalence (25.9%)",
+      "location": "Table 3, 10% column",
+      "status": "untested",
+      "reason": "The kernel has no mode that tests monotonicity of predictive value in prevalence. The other columns of Table 3 increase with prevalence."
+    },
+    {
+      "role": "results",
+      "claim": "Survey of 150 ECGs: accuracy 77.3%, sensitivity 72.6%, specificity 80.7%",
+      "location": "Results, survey paragraph",
+      "status": "explained",
+      "reason": "Integer counts of 116 correct of 150, 45 of 62 positives and 71 of 88 negatives reproduce all three printed percentages (derived). Not sealed because no kernel mode for a diagnostic-accuracy set exists."
+    },
+    {
+      "role": "results",
+      "claim": "Cardiologist accuracy 64.0% (95% CI 61.6 to 66.4%) over 1,600 non-AI-assisted reviews",
+      "location": "Results, survey paragraph",
+      "status": "untested",
+      "reason": "The interval method is not stated as a formula, and the Methods describe bootstrap intervals, so no kernel interval test is applied."
+    },
+    {
+      "role": "abstract",
+      "claim": "EchoNext AUROC of 83.1% in the multicentre test set, and 82.0% for the Columbia mini-model",
+      "location": "Results text, Columbia mini-model paragraph",
+      "status": "untested",
+      "reason": "AUROC values are not printed with counts or a table that the kernel can recompute, and no kernel mode applies to them."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Information and Supplementary Tables, including Supplementary Table 1 and Supplementary Tables 4 to 16",
+      "location": "Supplementary Information",
+      "status": "unavailable",
+      "reason": "Not retrieved for this audit."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-patient-total-text-vs-fig1",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Unique patients in the multicentre cohort: 230,318 in the Results and Methods text, 230,018 in the Fig. 1 caption.",
+      "source_locator": {
+        "source_id": "pmc_pmc12328201",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "and adult patients at the Morgan Stanley Children’s Hospital of New York) were identified. Those 230,318 unique patients who had a diagnostic quality, non-ventricularly paced ECG performed up to 1 year before an",
+        "xpath": ".//sec[@id='Sec13']",
+        "anchored_numbers": [
+          "230",
+          "318"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12328201",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "repaired or replaced heart failures. This yielded 1.2 million ECG-echocardiogram pairs in 230,018 unique patients with data split into train, validation and test sets. Table 1 Characteristics",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "230",
+            "018"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Methods, cohort size",
+          "literal": "230,318"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Fig. 1 caption, cohort size",
+          "literal": "230,018"
+        }
+      },
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "unique patients in the NYP multicentre cohort",
+            "arm": "whole cohort",
+            "time": "December 2008 to 2022",
+            "population": "patients aged 18 or older with a paired ECG and echocardiogram",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "people",
+            "location": "Methods, cohort description",
+            "value": 230318,
+            "decimals": 0
+          },
+          "right": {
+            "endpoint": "unique patients in the NYP multicentre cohort",
+            "arm": "whole cohort",
+            "time": "December 2008 to 2022",
+            "population": "patients aged 18 or older with a paired ECG and echocardiogram",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "people",
+            "location": "Fig. 1 caption",
+            "value": 230018,
+            "decimals": 0
+          }
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both passages give the number of unique patients in the same multicentre cohort after the same exclusions, with the same total of about 1.2 million ECG-echocardiogram pairs, before the split into train, validation and test sets.",
+        "alternative_explanation_checked": "A later exclusion step cannot explain the lower number, because the caption says these patients were then split into the three sets, and the three printed set sizes sum to 230,318 (149,819 + 35,780 + 44,719). The caption differs by one digit."
+      },
+      "counterfactual_summary": "The printed totals differ by 300 patients (0.13%). The set sizes support 230,318, which points to a one-digit misprint in the caption.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier3_minor_rounding"
+    },
+    {
+      "id": "chk-patient-split-flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Patients in the train, validation and test sets sum to the 230,318 patients stated in the Methods.",
+      "source_locator": {
+        "source_id": "pmc_pmc12328201",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Characteristics of NYP multicentre cohort used for model development Train Validation Test Patients ( n ) 149,819 35,780 44,719 ECGs ( n ) 796,816 35,780 44,719 Age (years, median (interquartile range)) 64 (52, 74) 65",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "149",
+          "819",
+          "35",
+          "780",
+          "44",
+          "719"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12328201",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "and adult patients at the Morgan Stanley Children’s Hospital of New York) were identified. Those 230,318 unique patients who had a diagnostic quality, non-ventricularly paced ECG performed up to 1 year before an",
+          "xpath": ".//sec[@id='Sec13']",
+          "anchored_numbers": [
+            "230",
+            "318"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Table 1, patients, train",
+          "literal": "149,819"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Table 1, patients, validation",
+          "literal": "35,780"
+        },
+        "inputs.parts.2": {
+          "locator": 0,
+          "cell": "Table 1, patients, test",
+          "literal": "44,719"
+        },
+        "inputs.reported_total": {
+          "locator": 1,
+          "cell": "Methods, cohort size",
+          "literal": "230,318"
+        }
+      },
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            149819,
+            35780,
+            44719
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 230318
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Descriptive statistics were used to describe the data using standard methods."
+      },
+      "counterfactual_summary": "149,819 + 35,780 + 44,719 = 230,318, the printed total."
+    },
+    {
+      "id": "chk-t2-sex-counts-flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Female and male counts in the test-set table sum to the test-set total.",
+      "source_locator": {
+        "source_id": "pmc_pmc12328201",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "[7.2-8.7] 80+ 8,136 62.0 78.9 [77.0-80.8] 86.0 [84.1-87.8] 77.0 [76.0-77.9] 6.5 [5.9-7.2] Sex Female 23,280 31.7 85.6 [84.6-86.6] 75.4 [73.2-77.2] 65.4 [64.5-66.3] 13.4 [12.5-14.4] Male 21,439 41.2",
+        "xpath": ".//table-wrap[@id='Tab2']",
+        "anchored_numbers": [
+          "23",
+          "280"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12328201",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(20.4%) 80+ 122,391 (15.4%) 6,498 (18.2%) 8,136 (18.2%) Male sex 408,753 (51.3%) 17,150 (47.9%) 21,439 (47.9%) Race/ethnicity Hispanic 184,083 (23.1%) 7,073 (19.8%) 9,015 (20.2%) White 270,145 (33.9%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "21",
+            "439",
+            "47.9"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12328201",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "cohort used for model development Train Validation Test Patients ( n ) 149,819 35,780 44,719 ECGs ( n ) 796,816 35,780 44,719 Age (years, median (interquartile range)) 64 (52, 74) 65 (51, 76) 64 (51, 76) Age groups 18-59",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "796",
+            "816",
+            "35",
+            "780",
+            "44",
+            "719"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            23280,
+            21439
+          ],
+          "unit": "observations",
+          "partition": true,
+          "reported_total": 44719
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Table 2 Female n",
+          "literal": "23,280"
+        },
+        "inputs.parts.1": {
+          "locator": 1,
+          "cell": "Table 2 Male n",
+          "literal": "21,439"
+        },
+        "inputs.reported_total": {
+          "locator": 2,
+          "cell": "Test-set total",
+          "literal": "44,719"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Descriptive statistics were used to describe the data using standard methods."
+      },
+      "counterfactual_summary": "Not applicable: the check passes.",
+      "headline_finding_impact": null,
+      "severity_tier": null
+    },
+    {
+      "id": "chk-t2-age-counts-flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Age-group counts in the test set sum to the test-set total.",
+      "source_locator": {
+        "source_id": "pmc_pmc12328201",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "range)) 64 (52, 74) 65 (51, 76) 64 (51, 76) Age groups 18-59 317,649 (39.9%) 14,094 (39.4%) 17,730 (39.6%) 60-69 191,924 (24.1%) 7,830 (21.9%) 9,745 (21.8%) 70-79 164,852 (20.7%) 7,358 (20.6%) 9,108",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "17",
+          "730",
+          "39.6"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12328201",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "groups 18-59 317,649 (39.9%) 14,094 (39.4%) 17,730 (39.6%) 60-69 191,924 (24.1%) 7,830 (21.9%) 9,745 (21.8%) 70-79 164,852 (20.7%) 7,358 (20.6%) 9,108 (20.4%) 80+ 122,391 (15.4%) 6,498 (18.2%) 8,136",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "9",
+            "745",
+            "21.8"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12328201",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(39.6%) 60-69 191,924 (24.1%) 7,830 (21.9%) 9,745 (21.8%) 70-79 164,852 (20.7%) 7,358 (20.6%) 9,108 (20.4%) 80+ 122,391 (15.4%) 6,498 (18.2%) 8,136 (18.2%) Male sex 408,753 (51.3%) 17,150 (47.9%) 21,439",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "9",
+            "108",
+            "20.4"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12328201",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(21.8%) 70-79 164,852 (20.7%) 7,358 (20.6%) 9,108 (20.4%) 80+ 122,391 (15.4%) 6,498 (18.2%) 8,136 (18.2%) Male sex 408,753 (51.3%) 17,150 (47.9%) 21,439 (47.9%) Race/ethnicity Hispanic 184,083 (23.1%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "8",
+            "136",
+            "18.2"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12328201",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "cohort used for model development Train Validation Test Patients ( n ) 149,819 35,780 44,719 ECGs ( n ) 796,816 35,780 44,719 Age (years, median (interquartile range)) 64 (52, 74) 65 (51, 76) 64 (51, 76) Age groups 18-59",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "796",
+            "816",
+            "35",
+            "780",
+            "44",
+            "719"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            17730,
+            9745,
+            9108,
+            8136
+          ],
+          "unit": "observations",
+          "partition": true,
+          "reported_total": 44719
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Test age 18-59",
+          "literal": "17,730"
+        },
+        "inputs.parts.1": {
+          "locator": 1,
+          "cell": "Test age 60-69",
+          "literal": "9,745"
+        },
+        "inputs.parts.2": {
+          "locator": 2,
+          "cell": "Test age 70-79",
+          "literal": "9,108"
+        },
+        "inputs.parts.3": {
+          "locator": 3,
+          "cell": "Test age 80+",
+          "literal": "8,136"
+        },
+        "inputs.reported_total": {
+          "locator": 4,
+          "cell": "Test-set total",
+          "literal": "44,719"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Descriptive statistics were used to describe the data using standard methods."
+      },
+      "counterfactual_summary": "Not applicable: the check passes.",
+      "headline_finding_impact": null,
+      "severity_tier": null
+    },
+    {
+      "id": "chk-t2-race-counts-flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Race/ethnicity counts in the test set sum to the test-set total.",
+      "source_locator": {
+        "source_id": "pmc_pmc12328201",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(51.3%) 17,150 (47.9%) 21,439 (47.9%) Race/ethnicity Hispanic 184,083 (23.1%) 7,073 (19.8%) 9,015 (20.2%) White 270,145 (33.9%) 12,582 (35.2%) 15,841 (35.4%) Black 141,680 (17.8%) 5,261 (14.7%) 6,479",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "9",
+          "015",
+          "20.2"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12328201",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Hispanic 184,083 (23.1%) 7,073 (19.8%) 9,015 (20.2%) White 270,145 (33.9%) 12,582 (35.2%) 15,841 (35.4%) Black 141,680 (17.8%) 5,261 (14.7%) 6,479 (14.5%) Asian 43,651 (5.5%) 2,270 (6.3%) 2,775 (6.2%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "15",
+            "841",
+            "35.4"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12328201",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(20.2%) White 270,145 (33.9%) 12,582 (35.2%) 15,841 (35.4%) Black 141,680 (17.8%) 5,261 (14.7%) 6,479 (14.5%) Asian 43,651 (5.5%) 2,270 (6.3%) 2,775 (6.2%) Other 67,516 (8.5%) 3,231 (9.0%) 4,054 (9.1%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "6",
+            "479",
+            "14.5"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12328201",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(35.4%) Black 141,680 (17.8%) 5,261 (14.7%) 6,479 (14.5%) Asian 43,651 (5.5%) 2,270 (6.3%) 2,775 (6.2%) Other 67,516 (8.5%) 3,231 (9.0%) 4,054 (9.1%) Unknown 89,741 (11.3%) 5,363 (15.0%) 6,555 (14.7%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "2",
+            "775",
+            "6.2"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12328201",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "6,479 (14.5%) Asian 43,651 (5.5%) 2,270 (6.3%) 2,775 (6.2%) Other 67,516 (8.5%) 3,231 (9.0%) 4,054 (9.1%) Unknown 89,741 (11.3%) 5,363 (15.0%) 6,555 (14.7%) Clinical context Emergency 283,939 (35.6%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "4",
+            "054",
+            "9.1"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12328201",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(6.2%) Other 67,516 (8.5%) 3,231 (9.0%) 4,054 (9.1%) Unknown 89,741 (11.3%) 5,363 (15.0%) 6,555 (14.7%) Clinical context Emergency 283,939 (35.6%) 11,934 (33.4%) 14,807 (33.1%) Inpatient 347,499",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "6",
+            "555",
+            "14.7"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12328201",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "cohort used for model development Train Validation Test Patients ( n ) 149,819 35,780 44,719 ECGs ( n ) 796,816 35,780 44,719 Age (years, median (interquartile range)) 64 (52, 74) 65 (51, 76) 64 (51, 76) Age groups 18-59",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "796",
+            "816",
+            "35",
+            "780",
+            "44",
+            "719"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            9015,
+            15841,
+            6479,
+            2775,
+            4054,
+            6555
+          ],
+          "unit": "observations",
+          "partition": true,
+          "reported_total": 44719
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Test Hispanic",
+          "literal": "9,015"
+        },
+        "inputs.parts.1": {
+          "locator": 1,
+          "cell": "Test White",
+          "literal": "15,841"
+        },
+        "inputs.parts.2": {
+          "locator": 2,
+          "cell": "Test Black",
+          "literal": "6,479"
+        },
+        "inputs.parts.3": {
+          "locator": 3,
+          "cell": "Test Asian",
+          "literal": "2,775"
+        },
+        "inputs.parts.4": {
+          "locator": 4,
+          "cell": "Test Other",
+          "literal": "4,054"
+        },
+        "inputs.parts.5": {
+          "locator": 5,
+          "cell": "Test unknown",
+          "literal": "6,555"
+        },
+        "inputs.reported_total": {
+          "locator": 6,
+          "cell": "Test-set total",
+          "literal": "44,719"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Descriptive statistics were used to describe the data using standard methods."
+      },
+      "counterfactual_summary": "Not applicable: the check passes.",
+      "headline_finding_impact": null,
+      "severity_tier": null
+    },
+    {
+      "id": "chk-t2-clinical-counts-flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Clinical-context counts in the test set sum to the test-set total.",
+      "source_locator": {
+        "source_id": "pmc_pmc12328201",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(11.3%) 5,363 (15.0%) 6,555 (14.7%) Clinical context Emergency 283,939 (35.6%) 11,934 (33.4%) 14,807 (33.1%) Inpatient 347,499 (43.6%) 13,844 (38.7%) 17,446 (39.0%) Outpatient 146,587 (18.4%) 8,971 (25.1%)",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "14",
+          "807",
+          "33.1"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12328201",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Emergency 283,939 (35.6%) 11,934 (33.4%) 14,807 (33.1%) Inpatient 347,499 (43.6%) 13,844 (38.7%) 17,446 (39.0%) Outpatient 146,587 (18.4%) 8,971 (25.1%) 11,248 (25.2%) Procedural 141,39 (1.8%) 722 (2.0%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "17",
+            "446",
+            "39.0"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12328201",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Inpatient 347,499 (43.6%) 13,844 (38.7%) 17,446 (39.0%) Outpatient 146,587 (18.4%) 8,971 (25.1%) 11,248 (25.2%) Procedural 141,39 (1.8%) 722 (2.0%) 891 (2.0%) Unknown 4,652 (0.6%) 309 (0.9%) 327 (0.7%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "11",
+            "248",
+            "25.2"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12328201",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Outpatient 146,587 (18.4%) 8,971 (25.1%) 11,248 (25.2%) Procedural 141,39 (1.8%) 722 (2.0%) 891 (2.0%) Unknown 4,652 (0.6%) 309 (0.9%) 327 (0.7%) SHD prevalence 357,726 (44.9%) 12,994 (36.3%) 16,216",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "891",
+            "2.0"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12328201",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "11,248 (25.2%) Procedural 141,39 (1.8%) 722 (2.0%) 891 (2.0%) Unknown 4,652 (0.6%) 309 (0.9%) 327 (0.7%) SHD prevalence 357,726 (44.9%) 12,994 (36.3%) 16,216 (36.3%) LVEF ≤ 45% 162,776 (20.4%) 4,565",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "327",
+            "0.7"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12328201",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "cohort used for model development Train Validation Test Patients ( n ) 149,819 35,780 44,719 ECGs ( n ) 796,816 35,780 44,719 Age (years, median (interquartile range)) 64 (52, 74) 65 (51, 76) 64 (51, 76) Age groups 18-59",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "796",
+            "816",
+            "35",
+            "780",
+            "44",
+            "719"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            14807,
+            17446,
+            11248,
+            891,
+            327
+          ],
+          "unit": "observations",
+          "partition": true,
+          "reported_total": 44719
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Test emergency",
+          "literal": "14,807"
+        },
+        "inputs.parts.1": {
+          "locator": 1,
+          "cell": "Test inpatient",
+          "literal": "17,446"
+        },
+        "inputs.parts.2": {
+          "locator": 2,
+          "cell": "Test outpatient",
+          "literal": "11,248"
+        },
+        "inputs.parts.3": {
+          "locator": 3,
+          "cell": "Test procedural",
+          "literal": "891"
+        },
+        "inputs.parts.4": {
+          "locator": 4,
+          "cell": "Test unknown context",
+          "literal": "327"
+        },
+        "inputs.reported_total": {
+          "locator": 5,
+          "cell": "Test-set total",
+          "literal": "44,719"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Descriptive statistics were used to describe the data using standard methods."
+      },
+      "counterfactual_summary": "Not applicable: the check passes.",
+      "headline_finding_impact": null,
+      "severity_tier": null
+    },
+    {
+      "id": "chk-t1-test-male-share-contingency",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Male count in the test set as a share of the test-set total, with the female count from Table 2.",
+      "source_locator": {
+        "source_id": "pmc_pmc12328201",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(20.4%) 80+ 122,391 (15.4%) 6,498 (18.2%) 8,136 (18.2%) Male sex 408,753 (51.3%) 17,150 (47.9%) 21,439 (47.9%) Race/ethnicity Hispanic 184,083 (23.1%) 7,073 (19.8%) 9,015 (20.2%) White 270,145 (33.9%)",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "21",
+          "439",
+          "47.9"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12328201",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "[7.2-8.7] 80+ 8,136 62.0 78.9 [77.0-80.8] 86.0 [84.1-87.8] 77.0 [76.0-77.9] 6.5 [5.9-7.2] Sex Female 23,280 31.7 85.6 [84.6-86.6] 75.4 [73.2-77.2] 65.4 [64.5-66.3] 13.4 [12.5-14.4] Male 21,439 41.2",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "anchored_numbers": [
+            "23",
+            "280"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12328201",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "cohort used for model development Train Validation Test Patients ( n ) 149,819 35,780 44,719 ECGs ( n ) 796,816 35,780 44,719 Age (years, median (interquartile range)) 64 (52, 74) 65 (51, 76) 64 (51, 76) Age groups 18-59",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "796",
+            "816",
+            "35",
+            "780",
+            "44",
+            "719"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            21439,
+            23280
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 21439,
+            "denominator": 44719,
+            "reported_pct": 47.9,
+            "decimals": 1
+          }
+        ],
+        "p_decimals": 3
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Test male count",
+          "literal": "21,439"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "Test female count",
+          "literal": "23,280"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Test male count",
+          "literal": "21,439"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 2,
+          "cell": "Test-set total",
+          "literal": "44,719"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Test male percentage",
+          "literal": "47.9"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Descriptive statistics were used to describe the data using standard methods."
+      },
+      "counterfactual_summary": "Not applicable: the check passes.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier3_minor_rounding"
+    }
+  ],
+  "verdict_codes": [
+    "CLAIM_CONSISTENCY_MISMATCH"
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "severity_tier": "tier3_minor_rounding",
+  "headline_finding_note": "The discrepancy is a one-digit difference in a cohort size in a figure caption. The AUROC and AUPRC values are not recomputed by any sealed check here.",
+  "registry_history": {
+    "status": "no registration identifier printed",
+    "reason": "The precheck found no NCT identifier in the article text."
+  },
+  "prior_scrutiny": {
+    "kinds": [],
+    "sources": [],
+    "summary": "The precheck surfaced no retraction, expression of concern or public scrutiny."
+  }
+}
