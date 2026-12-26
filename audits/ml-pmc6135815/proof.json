@@ -1,0 +1,836 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc6135815",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This study tests whether personality traits and brain scans predict who responds to a placebo pill for chronic back pain. The placebo response rate of 24 of 43 patients is printed as 55%, but it is 55.8%, which rounds to 56%. The randomized arms add to 87 where the text states 82, and the placebo arm's counts add to 56 where 57 were randomized. The classifier's sensitivity of 0.73 cannot come from the 24 printed responders (17 give 0.71, 18 give 0.75). The chi-square and z-test p values reproduce.",
+  "work_meta": {
+    "title": "Brain and psychological determinants of placebo pill response in chronic pain patients.",
+    "doi": "10.1038/s41467-018-05859-1",
+    "pmcid": "PMC6135815",
+    "openalex_id": "",
+    "pub_year": 2018,
+    "journal_name": "Nature communications",
+    "journal_issn": "2041-1723",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT02013427"
+    ],
+    "authors": [
+      {
+        "name": "Etienne Vachon-Presseau",
+        "orcid": "0000-0002-8681-3154",
+        "position": "first"
+      },
+      {
+        "name": "Sara E Berger",
+        "orcid": "0000-0002-7531-4421",
+        "position": "middle"
+      },
+      {
+        "name": "Taha B Abdullah",
+        "orcid": "0000-0003-3373-7597",
+        "position": "middle"
+      },
+      {
+        "name": "Lejian Huang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "A Vania Apkarian",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Northwestern University Feinberg School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Placebo pill responders differ from non-responders on psychological, anatomical and functional measures, and these measures predict response magnitude",
+      "location": "Results; Figures 2 to 5",
+      "status": "inconclusive",
+      "reason": "The brain-imaging statistics are given as figures and Supplementary Table 7 values, which were not retrieved. Of the machine-learning values, only the sensitivity has a printed denominator."
+    },
+    {
+      "role": "abstract",
+      "claim": "Placebo response rate in the placebo arm is higher than in the no-treatment arm",
+      "location": "Results, response-rate paragraph",
+      "status": "discrepancy",
+      "check_id": "chk-resp-rate-pct-ptx-resp"
+    },
+    {
+      "role": "abstract",
+      "claim": "The response-rate comparison between arms is significant (chi-square p = 0.008)",
+      "location": "Results, response-rate paragraph",
+      "status": "pass",
+      "check_id": "chk-resp-chi2-p"
+    },
+    {
+      "role": "abstract",
+      "claim": "Trial flow: 129 recruited, 125 enrolled, 82 randomized, 20 no-treatment and 43 placebo analysed",
+      "location": "Methods, participants; Results",
+      "status": "discrepancy",
+      "check_id": "chk-randomized-arms-sum-82"
+    },
+    {
+      "role": "table",
+      "claim": "Placebo arm: 57 randomized, 11 discontinued or lost, 2 excluded, 43 analysed",
+      "location": "Methods, participants",
+      "status": "discrepancy",
+      "check_id": "chk-placebo-arm-partition-57"
+    },
+    {
+      "role": "table",
+      "claim": "No-treatment arm: 25 randomized, 5 discontinued or lost, 20 analysed",
+      "location": "Methods, participants",
+      "status": "pass",
+      "check_id": "chk-notx-arm-partition-25"
+    },
+    {
+      "role": "table",
+      "claim": "Enrolment: 129 recruited, 4 excluded before consent, 125 enrolled",
+      "location": "Methods, participants",
+      "status": "pass",
+      "check_id": "chk-screen-partition-129"
+    },
+    {
+      "role": "table",
+      "claim": "Correlation of model predictions with actual analgesia is stronger in the placebo arm than in the no-treatment arm: z = 2.00, p = 0.046",
+      "location": "Results, no-treatment generalization paragraph",
+      "status": "pass",
+      "check_id": "chk-zstat-p-0046"
+    },
+    {
+      "role": "table",
+      "claim": "Predicted analgesia from personality and from brain imaging correlate with r = 0.23, p = 0.15",
+      "location": "Results, model comparison",
+      "status": "inconclusive",
+      "reason": "The sample size of this correlation is not printed. For n = 41 the two-sided p is 0.148 (prints 0.15); for n = 43 it is 0.138 (prints 0.14). The correlation was not sealed because n is unstated."
+    },
+    {
+      "role": "table",
+      "claim": "Classifier sensitivity 0.73 for the 24 placebo-arm responders",
+      "location": "Results, machine-learning paragraph",
+      "status": "discrepancy",
+      "check_id": "chk-classifier-sensitivity-n24"
+    },
+    {
+      "role": "table",
+      "claim": "Classifier specificity 0.71",
+      "location": "Results, machine-learning paragraph",
+      "status": "inconclusive",
+      "reason": "The number of non-responders (19) is derived as 43 minus 24 and is not printed. The nearest attainable values are 0.684 and 0.737, so 0.71 does not fit, but the denominator cannot be tied to a printed number and no check was sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Classifier accuracy 0.72 with 95% confidence interval 0.56 to 0.85",
+      "location": "Results, machine-learning paragraph",
+      "status": "inconclusive",
+      "reason": "The count of correct classifications is not printed. 31 of 43 gives 0.721 with an exact binomial interval of 0.563 to 0.847, which matches the printed values, but the count is derived."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 baseline pain group comparisons (p values 0.08 to 0.58)",
+      "location": "Table 1",
+      "status": "inconclusive",
+      "reason": "The test used for the group comparisons is not printed. The group sizes are printed only in the text (24, 20 and a derived 19), so no test statistic could be recomputed. Means and standard deviations were not checked for GRIM consistency."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Table 7 gives all statistical outcomes",
+      "location": "Supplementary Material",
+      "status": "untested",
+      "reason": "Supplementary material was not retrieved, so no check used it."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-resp-rate-pct-ptx-resp",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "Results, response rates after placebo: PTxResp 24 of 43 printed as 55%, and NoTxResp 4 of 20 printed as 20%.",
+      "source_locator": {
+        "source_id": "pmc_pmc6135815",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "pain reduction—more patients were classified as responders in the placebo treatment group (PTxResp 24/43: response rate of 55%) compared to the no treatment group (NoTxResp 4/20: response rate of 20%; χ 2 = 7.09, p =",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "24",
+          "43",
+          "55"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6135815",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "treatment group (PTxResp 24/43: response rate of 55%) compared to the no treatment group (NoTxResp 4/20: response rate of 20%; χ 2 = 7.09, p = 0.008). This demonstrates that placebo pill ingestion increased the response",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "4",
+            "20"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            24,
+            19
+          ],
+          [
+            4,
+            16
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 24,
+            "denominator": 43,
+            "reported_pct": 55,
+            "decimals": 0
+          },
+          {
+            "count": 4,
+            "denominator": 20,
+            "reported_pct": 20,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "PTxResp responders (24)",
+          "literal": "24"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "PTx non-responders, 43 minus 24 (derived)",
+          "literal": "43",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "PTx analysed n (43)",
+              "literal": "43"
+            },
+            {
+              "locator": 0,
+              "cell": "PTxResp responders (24)",
+              "literal": "24"
+            }
+          ]
+        },
+        "table.1.0": {
+          "locator": 1,
+          "cell": "NoTxResp responders (4)",
+          "literal": "4"
+        },
+        "table.1.1": {
+          "locator": 1,
+          "cell": "NoTx non-responders, 20 minus 4 (derived)",
+          "literal": "20",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "NoTx analysed n (20)",
+              "literal": "20"
+            },
+            {
+              "locator": 1,
+              "cell": "NoTxResp responders (4)",
+              "literal": "4"
+            }
+          ]
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "PTxResp responders (24)",
+          "literal": "24"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "PTx analysed n (43)",
+          "literal": "43"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed PTx response rate (55%)",
+          "literal": "55"
+        },
+        "reported_percentages.1.count": {
+          "locator": 1,
+          "cell": "NoTxResp responders (4)",
+          "literal": "4"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "NoTx analysed n (20)",
+          "literal": "20"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 1,
+          "cell": "printed NoTx response rate (20%)",
+          "literal": "20"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "The response counts are given in running text only; no table or footnote defines the denominator. The denominators 43 and 20 are the analysed group sizes stated in the Results and Methods.",
+        "missing_data_footnote_quote": "with an additional 2 participants being excluded from final analysis"
+      },
+      "counterfactual_summary": "Derived: 24/43 = 55.81%, which rounds to 56 at zero decimals. The printed 55 sits 0.81 points below the value and outside the rounding interval of 54.5 to 55.5, so the printed figure looks truncated rather than rounded. 4/20 = 20.00%, which matches the printed 20%. The one-unit difference does not change the reported comparison.",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline"
+    },
+    {
+      "id": "chk-resp-chi2-p",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Results, response-rate comparison between PTx and NoTx: printed chi-square p = 0.008 against the 2x2 table of responders and non-responders.",
+      "source_locator": {
+        "source_id": "pmc_pmc6135815",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "response rate of 55%) compared to the no treatment group (NoTxResp 4/20: response rate of 20%; χ 2 = 7.09, p = 0.008). This demonstrates that placebo pill ingestion increased the response rate when considering",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "0.008"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6135815",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "pain reduction—more patients were classified as responders in the placebo treatment group (PTxResp 24/43: response rate of 55%) compared to the no treatment group (NoTxResp 4/20: response rate of 20%; χ 2 = 7.09, p =",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "24",
+            "43",
+            "55"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6135815",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "treatment group (PTxResp 24/43: response rate of 55%) compared to the no treatment group (NoTxResp 4/20: response rate of 20%; χ 2 = 7.09, p = 0.008). This demonstrates that placebo pill ingestion increased the response",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "4",
+            "20"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            24,
+            19
+          ],
+          [
+            4,
+            16
+          ]
+        ],
+        "reported_p": 0.008,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "test_method": "chi2_uncorrected"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 1,
+          "cell": "PTxResp responders (24)",
+          "literal": "24"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "PTx non-responders, 43 minus 24 (derived)",
+          "literal": "43",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "PTx analysed n (43)",
+              "literal": "43"
+            },
+            {
+              "locator": 1,
+              "cell": "PTxResp responders (24)",
+              "literal": "24"
+            }
+          ]
+        },
+        "table.1.0": {
+          "locator": 2,
+          "cell": "NoTxResp responders (4)",
+          "literal": "4"
+        },
+        "table.1.1": {
+          "locator": 2,
+          "cell": "NoTx non-responders, 20 minus 4 (derived)",
+          "literal": "20",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 2,
+              "cell": "NoTx analysed n (20)",
+              "literal": "20"
+            },
+            {
+              "locator": 2,
+              "cell": "NoTxResp responders (4)",
+              "literal": "4"
+            }
+          ]
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "printed chi-square p (0.008)",
+          "literal": "0.008"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "All test performed in this study were two-sided."
+      },
+      "counterfactual_summary": "Derived: the uncorrected Pearson chi-square on [[24, 19], [4, 16]] is 7.0912, which prints as 7.09, and its p value is 0.00775, which prints as 0.008. The Yates-corrected p value is 0.0168, so the printed figure matches the uncorrected test only. The denominators 19 and 16 are derived as 43 minus 24 and 20 minus 4; neither count is printed in the text.",
+      "severity_tier": null,
+      "headline_finding_impact": null
+    },
+    {
+      "id": "chk-randomized-arms-sum-82",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Results paragraph on trial flow: the 82 randomized patients are split into no-treatment 25, active 5 and placebo 57; the three arms sum to 87.",
+      "source_locator": {
+        "source_id": "pmc_pmc6135815",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "inclusion criteria at visit 1 or during the 2-week baseline period between visits 1 and 2. The remaining 82 patients were randomized into one of three groups: no treatment (n = 25); active treatment (n = 5); or placebo treatment",
+        "xpath": ".//sec[@id='Sec13']",
+        "anchored_numbers": [
+          "82"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6135815",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "between visits 1 and 2. The remaining 82 patients were randomized into one of three groups: no treatment (n = 25); active treatment (n = 5); or placebo treatment (n = 57). Of the no treatment group, n = 5",
+          "xpath": ".//sec[@id='Sec13']",
+          "anchored_numbers": [
+            "25"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6135815",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "The remaining 82 patients were randomized into one of three groups: no treatment (n = 25); active treatment (n = 5); or placebo treatment (n = 57). Of the no treatment group, n = 5 were either discontinued",
+          "xpath": ".//sec[@id='Sec13']",
+          "anchored_numbers": [
+            "5"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6135815",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "were randomized into one of three groups: no treatment (n = 25); active treatment (n = 5); or placebo treatment (n = 57). Of the no treatment group, n = 5 were either discontinued from the study or lost to follow-up;",
+          "xpath": ".//sec[@id='Sec13']",
+          "anchored_numbers": [
+            "57"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            25,
+            5,
+            57
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 82
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "no-treatment arm, randomized (25)",
+          "literal": "25"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "active-treatment arm, randomized (5)",
+          "literal": "5"
+        },
+        "inputs.parts.2": {
+          "locator": 3,
+          "cell": "placebo arm, randomized (57)",
+          "literal": "57"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "printed randomized total (82)",
+          "literal": "82"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "The same paragraph derives the 82 as 125 enrolled minus 43 failing inclusion criteria, so the total is internally consistent with the enrolment count. The three arms are described as the groups the 82 were randomized into, so they should partition 82. The arms sum to 87.",
+        "alternative_explanation_checked": "The text gives no other use of the 82 and no exclusion between randomization and arm assignment. A one-digit change of the no-treatment count from 25 to 20 would close the gap (20 + 5 + 57 = 82), but 20 would conflict with the no-treatment partition 5 + 20 = 25 that the text also prints. The placebo count alone also does not close it."
+      },
+      "counterfactual_summary": "Derived: 25 + 5 + 57 = 87, five more than the printed 82. The gap closes if the no-treatment count is 20 instead of 25, which is a one-digit change; that value conflicts with the printed no-treatment partition (5 discontinued plus 20 analysed = 25). The gap therefore cannot be closed by a single digit without contradicting another printed count, so the printed arm sizes and the printed total cannot all stand as written.",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline"
+    },
+    {
+      "id": "chk-placebo-arm-partition-57",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Results and Methods on placebo-arm attrition: 57 randomized to placebo, of whom 11 were discontinued or lost, 2 were excluded from analysis, and 43 were analysed.",
+      "source_locator": {
+        "source_id": "pmc_pmc6135815",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "were randomized into one of three groups: no treatment (n = 25); active treatment (n = 5); or placebo treatment (n = 57). Of the no treatment group, n = 5 were either discontinued from the study or lost to follow-up;",
+        "xpath": ".//sec[@id='Sec13']",
+        "anchored_numbers": [
+          "57"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6135815",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "treatment group, n = 5 were either discontinued from the study or lost to follow-up; of the placebo treatment group, n = 11 were either discontinued or lost to follow-up, with an additional 2 participants being excluded",
+          "xpath": ".//sec[@id='Sec13']",
+          "anchored_numbers": [
+            "11"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6135815",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "group, n = 11 were either discontinued or lost to follow-up, with an additional 2 participants being excluded from final analysis due to having average baseline pain rating values below 4/10. The inclusion of an active treatment",
+          "xpath": ".//sec[@id='Sec13']",
+          "anchored_numbers": [
+            "2"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6135815",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "analyzed. The final sample size included 20 CBP patients randomized to the no treatment group and 43 CBP patients randomized to the placebo treatment group; demographics for these individuals can be found in Supplementary",
+          "xpath": ".//sec[@id='Sec13']",
+          "anchored_numbers": [
+            "43"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            11,
+            2,
+            43
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 57
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "placebo discontinued or lost (11)",
+          "literal": "11"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "placebo excluded from analysis (2)",
+          "literal": "2"
+        },
+        "inputs.parts.2": {
+          "locator": 3,
+          "cell": "placebo analysed n (43)",
+          "literal": "43"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "placebo randomized n (57)",
+          "literal": "57"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "The Methods list the same exclusion of 2 placebo participants for baseline pain below 4/10. The 43 analysed placebo participants is printed in both the Results and the Methods, so the analysed count is stable. The arm partition is 11 plus 2 plus 43.",
+        "alternative_explanation_checked": "A later Methods passage says that two people who finished the study in the placebo group were not included in the analysis because their baseline pain was too low. That is the same reason given for the 2 excluded participants, so these are read as the same people. If they were different people the partition would total 58, which also misses 57."
+      },
+      "counterfactual_summary": "Derived: 11 + 2 + 43 = 56, one below the printed 57 randomized. A one-digit change of the randomized count from 57 to 56 closes the gap. A change of the analysed count from 43 to 44 also closes it, but 43 is printed in both the Results and the Methods, so that change is less likely. If the two people described in the later Methods passage were not the 2 excluded participants, the total would be 58, one above 57.",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline"
+    },
+    {
+      "id": "chk-notx-arm-partition-25",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "No-treatment arm: 25 randomized, of whom 5 were discontinued or lost and 20 were analysed.",
+      "source_locator": {
+        "source_id": "pmc_pmc6135815",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "between visits 1 and 2. The remaining 82 patients were randomized into one of three groups: no treatment (n = 25); active treatment (n = 5); or placebo treatment (n = 57). Of the no treatment group, n = 5",
+        "xpath": ".//sec[@id='Sec13']",
+        "anchored_numbers": [
+          "25"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6135815",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "three groups: no treatment (n = 25); active treatment (n = 5); or placebo treatment (n = 57). Of the no treatment group, n = 5 were either discontinued from the study or lost to follow-up; of the placebo treatment group,",
+          "xpath": ".//sec[@id='Sec13']",
+          "anchored_numbers": [
+            "5"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6135815",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Therefore, the 5 participants randomized in the active treatment group were not analyzed. The final sample size included 20 CBP patients randomized to the no treatment group and 43 CBP patients randomized to the placebo",
+          "xpath": ".//sec[@id='Sec13']",
+          "anchored_numbers": [
+            "20"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            5,
+            20
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 25
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "no-treatment discontinued or lost (5)",
+          "literal": "5"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "no-treatment analysed n (20)",
+          "literal": "20"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "no-treatment randomized n (25)",
+          "literal": "25"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The final sample size included 20 CBP patients randomized to the no treatment group"
+      },
+      "counterfactual_summary": "Derived: 5 + 20 = 25, which matches the printed no-treatment randomized count. This check passes, and it is the only printed count that agrees with the 25 in the randomized-arm check above.",
+      "severity_tier": null,
+      "headline_finding_impact": null
+    },
+    {
+      "id": "chk-screen-partition-129",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Enrolment: 129 recruited, of whom 4 were excluded before consenting, leaving 125 enrolled.",
+      "source_locator": {
+        "source_id": "pmc_pmc6135815",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Supplementary Figure 1 consort diagram illustrates the flow of patients through the clinical trial. From the initial 129 chronic back pain (CBP) patients recruited in the study, 4 individuals were assessed for eligibility",
+        "xpath": ".//sec[@id='Sec13']",
+        "anchored_numbers": [
+          "129"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6135815",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "clinical trial. From the initial 129 chronic back pain (CBP) patients recruited in the study, 4 individuals were assessed for eligibility but met exclusion criteria before consenting. Of the enrolled 125 patients, 43 failed to meet",
+          "xpath": ".//sec[@id='Sec13']",
+          "anchored_numbers": [
+            "4"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6135815",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "4 individuals were assessed for eligibility but met exclusion criteria before consenting. Of the enrolled 125 patients, 43 failed to meet the inclusion criteria at visit 1 or during the 2-week baseline period",
+          "xpath": ".//sec[@id='Sec13']",
+          "anchored_numbers": [
+            "125"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            4,
+            125
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 129
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "excluded before consent (4)",
+          "literal": "4"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "enrolled (125)",
+          "literal": "125"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "recruited (129)",
+          "literal": "129"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Of the enrolled 125 patients, 43 failed to meet the inclusion criteria at visit 1 or during the 2-week baseline period"
+      },
+      "counterfactual_summary": "Derived: 4 + 125 = 129, which matches the printed recruitment count. Passes.",
+      "severity_tier": null,
+      "headline_finding_impact": null
+    },
+    {
+      "id": "chk-classifier-sensitivity-n24",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "description": "Classifier sensitivity printed as 0.73 against the 24 placebo-arm responders printed in the Results",
+      "source_locator": {
+        "source_id": "pmc_pmc6135815",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "classification achieved an accuracy of 0.72 in classifying placebo pill response [95% CI, 0.56-0.85]. Sensitivity of this approach was 0.73 (95% CI, 0.52-0.88), and specificity was 0.71 (95% CI, 0.44-0.90) (Fig. 5a-d ). Fig. 5 Machine",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "0.73"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6135815",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "reduction—more patients were classified as responders in the placebo treatment group (PTxResp 24/43: response rate of 55%) compared to the no treatment group (NoTxResp 4/20: response rate of",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "24",
+            "43"
+          ]
+        }
+      ],
+      "params": {
+        "n": 24,
+        "reported_mean": "0.73",
+        "decimals": 2,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "input_bindings": {
+        "n": {
+          "locator": 1,
+          "cell": "placebo-arm responders (24 of 43)",
+          "literal": "24"
+        },
+        "reported_mean": {
+          "locator": 0,
+          "cell": "printed classifier sensitivity (0.73)",
+          "literal": "0.73"
+        }
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Each responder is either classified correctly or not, so there is one binary item per patient.",
+        "items_quote": "SVM classification achieved an accuracy of 0.72 in classifying placebo pill response",
+        "unweighted_sample_confirmed": "No weighting is stated. The leave-one-out procedure classifies each of the 43 placebo-arm patients once, and the printed accuracy of 0.72 with interval 0.56 to 0.85 is reproduced by 31 of 43 with an exact binomial interval (derived), so no patient appears to be missing from the classification."
+      },
+      "counterfactual_summary": "Derived: sensitivity is the share of the 24 printed responders who were classified correctly. 17/24 = 0.708 and 18/24 = 0.750, so no whole number of patients gives 0.73. Taking non-responders as the positive class does not help: 13/19 = 0.684 and 14/19 = 0.737. The printed value and its interval are reproduced by 19/26 = 0.731 (exact interval 0.522 to 0.884), and the printed specificity by 12/17 = 0.706 (0.440 to 0.897). These denominators add to 43 and fit a table with 19 true positives, 7 false positives, 5 false negatives and 12 true negatives, in which 0.73 and 0.71 are the positive and negative predictive values. In that table sensitivity would be 19/24 = 0.79 and specificity 12/19 = 0.63. The paper does not print the table, so this reading is an inference.",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline"
+    },
+    {
+      "id": "chk-zstat-p-0046",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Results, model comparison in the NoTx arm: printed z-test of 2.00 and p = 0.046.",
+      "source_locator": {
+        "source_id": "pmc_pmc6135815",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "actual analgesia was stronger in the PTx group (Fig. 5i ) than in the NoTx group (Fig. 5i ; z- test = 2.00, p = 0.046), indicating that the model was more predictive in individuals ingesting placebo pills.",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "2.00",
+          "0.046"
+        ]
+      },
+      "additional_locators": [],
+      "params": {
+        "test_type": "z",
+        "stat": 2.0,
+        "reported_p": 0.046,
+        "p_operator": "=",
+        "tails": 2,
+        "p_decimals": 3,
+        "stat_decimals": 2
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "printed z (2.00)",
+          "literal": "2.00"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "printed p (0.046)",
+          "literal": "0.046"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "All test performed in this study were two-sided."
+      },
+      "counterfactual_summary": "Derived: two-sided normal tail p for z = 2.00 is 0.045500, which rounds to 0.046 at three decimals. The check confirms the printed z and p agree with each other. It does not verify that a z-test is the correct method for comparing the two correlations, since the text does not state how the z was formed.",
+      "severity_tier": null,
+      "headline_finding_impact": null
+    }
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "severity_tier": "tier2_table_arithmetic",
+  "registry_history": {
+    "status": "registered",
+    "reason": "The paper cites NCT02013427. The registry record was cached but its enrolment figures were not compared in this audit."
+  },
+  "headline_finding_note": "The findings concern a response rate, two trial-flow totals and the classifier's sensitivity. The classifier accuracy and the main brain-imaging comparisons are not altered by them."
+}
