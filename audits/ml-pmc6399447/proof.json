@@ -1,0 +1,481 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc6399447",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The abstract's inter-pathologist kappa (0.485) differs from Table 2 (0.479), and five robust-agreement percentages are not possible for 143 slides. The model's kappa of 0.525 is above both inter-pathologist values.",
+  "severity_tier": "tier2_table_arithmetic",
+  "plain_summary": "Some of the agreement scores printed in this study of a lung cancer slide classifier cannot be right as printed, but the comparison between the model and the pathologists does not change. The abstract gives a pathologist agreement (kappa) score of 0.485, while Table 2 gives 0.479. Five robust-agreement percentages in Table 2 (66.9, 72.3, 75.4, 69.0 and 76.7) cannot come from any whole number of the 143 test slides. The slide and crop totals in Table 1 agree with the text.",
+  "work_meta": {
+    "title": "Pathologist-level classification of histologic patterns on resected lung adenocarcinoma slides with deep neural networks.",
+    "doi": "10.1038/s41598-019-40041-7",
+    "pmcid": "PMC6399447",
+    "openalex_id": "",
+    "pub_year": 2019,
+    "journal_name": "Scientific reports",
+    "journal_issn": "2045-2322",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Jason W Wei",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Laura J Tafe",
+        "orcid": "0000-0001-9613-641X",
+        "position": "middle"
+      },
+      {
+        "name": "Yevgeniy A Linnik",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Louis J Vaickus",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Saeed Hassanpour",
+        "orcid": "0000-0001-9460-6414",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Dartmouth College",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Kaminsky Research Fund from Dartmouth College"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Our model: average kappa 0.525 and average predominant agreement 66.6% with the pathologists on 143 test slides",
+      "location": "Abstract; Results; Table 2, Our model",
+      "status": "inconclusive",
+      "reason": "66.6 is not a count over 429 rounded to one decimal (286/429 = 66.67), but it can result from averaging three pairwise percentages that were each rounded first. The pairwise values are only in Figure 3B, so the result is not deterministic and is not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2, robust agreement, Pathologist 1 (66.9%)",
+      "location": "Table 2, Robust Agreement (%)",
+      "status": "discrepancy",
+      "check_id": "chk-1",
+      "reason": ""
+    },
+    {
+      "role": "table",
+      "claim": "Table 2, robust agreement, Pathologist 2 (72.3%)",
+      "location": "Table 2, Robust Agreement (%)",
+      "status": "discrepancy",
+      "check_id": "chk-2",
+      "reason": ""
+    },
+    {
+      "role": "table",
+      "claim": "Table 2, robust agreement, Pathologist 3 (75.4%)",
+      "location": "Table 2, Robust Agreement (%)",
+      "status": "discrepancy",
+      "check_id": "chk-3",
+      "reason": ""
+    },
+    {
+      "role": "table",
+      "claim": "Table 2, robust agreement, inter-pathologist (71.5%)",
+      "location": "Table 2, Robust Agreement (%)",
+      "status": "explained",
+      "reason": "The row summarizes three pathologists. The mean of their printed values, (66.9 + 72.3 + 75.4) / 3 = 71.53, rounds to 71.5, so a single count over 143 is not the right test."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2, robust agreement, baseline model (69.0%)",
+      "location": "Table 2, Robust Agreement (%)",
+      "status": "discrepancy",
+      "check_id": "chk-4",
+      "reason": ""
+    },
+    {
+      "role": "table",
+      "claim": "Table 2, robust agreement, our model (76.7%)",
+      "location": "Table 2, Robust Agreement (%)",
+      "status": "discrepancy",
+      "check_id": "chk-5",
+      "reason": ""
+    },
+    {
+      "role": "table",
+      "claim": "Table 2, average agreement, Pathologist 3 (63.1%)",
+      "location": "Table 2, Average Agreement (%)",
+      "status": "inconclusive",
+      "reason": "63.1 is not a count over 429 rounded to one decimal (271/429 = 63.17), but it can result from averaging three pairwise percentages that were each rounded first. Not sealed."
+    },
+    {
+      "role": "supplement",
+      "claim": "Figure 3A and 3B pairwise kappa and agreement values underlying Table 2",
+      "location": "Figure 3 (image)",
+      "status": "untested",
+      "reason": "The pairwise values appear only in the figure image, which was not retrieved. The Table 2 averages cannot be recomputed from the printed text."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2, average agreement, Pathologist 1, 2, inter-pathologist and baseline model (61.3, 64.8, 62.7, 60.1)",
+      "location": "Table 2, Average Agreement (%)",
+      "status": "explained",
+      "reason": "Each value is an integer count over the 429 pairwise items (263, 278, 269 and 258) divided by 429, rounded to one decimal (computed by hand). The kernel run is not sealed because these are GRIM checks at one decimal, which are not substantive for clean verdicts."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2, 95% confidence intervals for average and robust agreement",
+      "location": "Table 2",
+      "status": "explained",
+      "reason": "Each interval reproduces as the printed value plus or minus 1.96 times sqrt(p(1-p)/143) to 0.1 (computed by hand for all 12 intervals). This shows the intervals use n = 143 and does not test the point values."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2, kappa averages and their intervals",
+      "location": "Table 2, Average Kappa Score",
+      "status": "untested",
+      "reason": "Kappa averages are averages of pairwise kappa values that are not printed in the text; the intervals are symmetric about the printed values, so containment is the only available test."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1: 422 whole-slide images = 245 training + 34 development + 143 test; 4,161 training crops; 1,068 development patches",
+      "location": "Table 1; Methods",
+      "status": "explained",
+      "reason": "Set sizes and crop and patch totals reconcile exactly with the text (245 + 34 + 143 = 422; 4,161 crops; 1,068 patches). Count-only sums."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1: per-pattern whole-slide counts (training 332, development 61, test 227) exceed the set sizes (245, 34, 143)",
+      "location": "Table 1, WSI columns; Methods",
+      "status": "explained",
+      "reason": "The Methods state that each test slide contains one or more patterns, so the per-pattern columns count slide-pattern presence and are not a partition. Sums above the set size are not a finding. Row totals reconcile (for example, Lepidic 99 + 17 + 64 = 180)."
+    },
+    {
+      "role": "abstract",
+      "claim": "Text: 279 of 422 slides for training and development (about two-thirds); 143 for testing (about one-third); 245 training and 34 development slides",
+      "location": "Methods",
+      "status": "explained",
+      "reason": "279 / 422 = 66.1% and 143 / 422 = 33.9%; 245 + 34 = 279. Count-only."
+    },
+    {
+      "role": "abstract",
+      "claim": "Text: 4,161 crops from 245 images, about 17 crops per image",
+      "location": "Methods",
+      "status": "explained",
+      "reason": "4,161 / 245 = 16.98, which matches 'about 17'."
+    },
+    {
+      "role": "table",
+      "claim": "Text: 39.5% of disagreements in predominant subtype were acinar versus lepidic",
+      "location": "Discussion",
+      "status": "inconclusive",
+      "reason": "The total number of disagreements is not printed, so the percentage cannot be recomputed."
+    },
+    {
+      "role": "table",
+      "claim": "Text: pairwise predominant kappa within the moderate range (0.41 to 0.60) and agreement around 60 to 65%",
+      "location": "Discussion",
+      "status": "inconclusive",
+      "reason": "The pairwise values are shown only in Figure 3A and 3B, which were not retrieved. The Table 2 averages (0.445 to 0.525 kappa; 60.1 to 66.6% agreement) are consistent with the text, but the pairwise range cannot be tested."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: inter-pathologist kappa 0.485, against Table 2, 0.479",
+      "location": "Abstract; Table 2, Inter-pathologist",
+      "status": "discrepancy",
+      "check_id": "chk-6",
+      "reason": ""
+    },
+    {
+      "role": "table",
+      "claim": "Table 2, average agreement: inter-pathologist 62.7% against the value implied by the other rows",
+      "location": "Table 2, Average Agreement (%)",
+      "status": "inconclusive",
+      "reason": "With each average taken over three pairs, the inter-pathologist mean equals (61.3 + 64.8 + 63.1 - 66.6) / 2 = 61.3, with a rounding allowance of 0.1, against the printed 62.7. The same formula gives the printed 0.479 for kappa. The comparison needs a quantity derived from four cells, so it is not sealed."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6399447",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "whole-slide images in our test set. Average Κappa Score Average Agreement (%) Robust Agreement (%) Pathologist 1 0.454 (0.372-0.536) 61.3 (53.3-69.3) 66.9 (59.2-74.6) Pathologist 2 0.515 (0.433-0.597) 64.8",
+        "xpath": ".//table-wrap[@id='Tab2']",
+        "anchored_numbers": []
+      },
+      "params": {
+        "n": 143,
+        "reported_mean": "0.669",
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Robust agreement is a binary indicator per whole-slide image (agreement with at least two of the three other annotators), so the items per score is 1.",
+        "items_quote": "Robust agreement indicates agreement for an annotator with at least two of the three other annotators.",
+        "unweighted_sample_confirmed": "The percentage is a plain count over the 143 test whole-slide images; the table caption states the 143 sample and the paper reports no weighting."
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6399447",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Pathologist 3, and Pathologist 1 & our model. Average agreement was calculated in the same fashion. Robust agreement indicates agreement for an annotator with at least two of the three other annotators. 95% confidence intervals",
+          "xpath": ".//table-wrap[@id='Tab2']"
+        },
+        {
+          "source_id": "pmc_pmc6399447",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 2 Comparison of pathologists and our model for classification of predominant subtypes in 143 whole-slide images in our test set. Average Κappa Score Average Agreement (%) Robust Agreement (%) Pathologist 1 0.454 (0.372-0.536)",
+          "xpath": ".//table-wrap[@id='Tab2']"
+        }
+      ]
+    },
+    {
+      "id": "chk-2",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6399447",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(%) Robust Agreement (%) Pathologist 1 0.454 (0.372-0.536) 61.3 (53.3-69.3) 66.9 (59.2-74.6) Pathologist 2 0.515 (0.433-0.597) 64.8 (57.0-72.6) 72.3 (65.0-79.6) Pathologist 3 0.514 (0.432-0.596) 63.1",
+        "xpath": ".//table-wrap[@id='Tab2']",
+        "anchored_numbers": []
+      },
+      "params": {
+        "n": 143,
+        "reported_mean": "0.723",
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Robust agreement is a binary indicator per whole-slide image (agreement with at least two of the three other annotators), so the items per score is 1.",
+        "items_quote": "Robust agreement indicates agreement for an annotator with at least two of the three other annotators.",
+        "unweighted_sample_confirmed": "The percentage is a plain count over the 143 test whole-slide images; the table caption states the 143 sample and the paper reports no weighting."
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6399447",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Pathologist 3, and Pathologist 1 & our model. Average agreement was calculated in the same fashion. Robust agreement indicates agreement for an annotator with at least two of the three other annotators. 95% confidence intervals",
+          "xpath": ".//table-wrap[@id='Tab2']"
+        },
+        {
+          "source_id": "pmc_pmc6399447",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 2 Comparison of pathologists and our model for classification of predominant subtypes in 143 whole-slide images in our test set. Average Κappa Score Average Agreement (%) Robust Agreement (%) Pathologist 1 0.454 (0.372-0.536)",
+          "xpath": ".//table-wrap[@id='Tab2']"
+        }
+      ]
+    },
+    {
+      "id": "chk-3",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6399447",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(53.3-69.3) 66.9 (59.2-74.6) Pathologist 2 0.515 (0.433-0.597) 64.8 (57.0-72.6) 72.3 (65.0-79.6) Pathologist 3 0.514 (0.432-0.596) 63.1 (55.2-71.0) 75.4 (68.3-82.5) Inter-pathologist 0.479 (0.397-0.561)",
+        "xpath": ".//table-wrap[@id='Tab2']",
+        "anchored_numbers": []
+      },
+      "params": {
+        "n": 143,
+        "reported_mean": "0.754",
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Robust agreement is a binary indicator per whole-slide image (agreement with at least two of the three other annotators), so the items per score is 1.",
+        "items_quote": "Robust agreement indicates agreement for an annotator with at least two of the three other annotators.",
+        "unweighted_sample_confirmed": "The percentage is a plain count over the 143 test whole-slide images; the table caption states the 143 sample and the paper reports no weighting."
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6399447",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Pathologist 3, and Pathologist 1 & our model. Average agreement was calculated in the same fashion. Robust agreement indicates agreement for an annotator with at least two of the three other annotators. 95% confidence intervals",
+          "xpath": ".//table-wrap[@id='Tab2']"
+        },
+        {
+          "source_id": "pmc_pmc6399447",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 2 Comparison of pathologists and our model for classification of predominant subtypes in 143 whole-slide images in our test set. Average Κappa Score Average Agreement (%) Robust Agreement (%) Pathologist 1 0.454 (0.372-0.536)",
+          "xpath": ".//table-wrap[@id='Tab2']"
+        }
+      ]
+    },
+    {
+      "id": "chk-4",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6399447",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(55.2-71.0) 75.4 (68.3-82.5) Inter-pathologist 0.479 (0.397-0.561) 62.7 (54.8-70.6) 71.5 (64.1-78.9) Baseline model 24 0.445 (0.364-0.526) 60.1 (52.1-68.1) 69.0 (61.4-76.6) Our model 0.525 (0.443-0.607) 66.6",
+        "xpath": ".//table-wrap[@id='Tab2']",
+        "anchored_numbers": []
+      },
+      "params": {
+        "n": 143,
+        "reported_mean": "0.690",
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Robust agreement is a binary indicator per whole-slide image (agreement with at least two of the three other annotators), so the items per score is 1.",
+        "items_quote": "Robust agreement indicates agreement for an annotator with at least two of the three other annotators.",
+        "unweighted_sample_confirmed": "The percentage is a plain count over the 143 test whole-slide images; the table caption states the 143 sample and the paper reports no weighting."
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6399447",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Pathologist 3, and Pathologist 1 & our model. Average agreement was calculated in the same fashion. Robust agreement indicates agreement for an annotator with at least two of the three other annotators. 95% confidence intervals",
+          "xpath": ".//table-wrap[@id='Tab2']"
+        },
+        {
+          "source_id": "pmc_pmc6399447",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 2 Comparison of pathologists and our model for classification of predominant subtypes in 143 whole-slide images in our test set. Average Κappa Score Average Agreement (%) Robust Agreement (%) Pathologist 1 0.454 (0.372-0.536)",
+          "xpath": ".//table-wrap[@id='Tab2']"
+        }
+      ]
+    },
+    {
+      "id": "chk-5",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6399447",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(54.8-70.6) 71.5 (64.1-78.9) Baseline model 24 0.445 (0.364-0.526) 60.1 (52.1-68.1) 69.0 (61.4-76.6) Our model 0.525 (0.443-0.607) 66.6 (58.9-74.3) 76.7 ( 69.8-83.6) Average kappa score is calculated by",
+        "xpath": ".//table-wrap[@id='Tab2']",
+        "anchored_numbers": []
+      },
+      "params": {
+        "n": 143,
+        "reported_mean": "0.767",
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Robust agreement is a binary indicator per whole-slide image (agreement with at least two of the three other annotators), so the items per score is 1.",
+        "items_quote": "Robust agreement indicates agreement for an annotator with at least two of the three other annotators.",
+        "unweighted_sample_confirmed": "The percentage is a plain count over the 143 test whole-slide images; the table caption states the 143 sample and the paper reports no weighting."
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6399447",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Pathologist 3, and Pathologist 1 & our model. Average agreement was calculated in the same fashion. Robust agreement indicates agreement for an annotator with at least two of the three other annotators. 95% confidence intervals",
+          "xpath": ".//table-wrap[@id='Tab2']"
+        },
+        {
+          "source_id": "pmc_pmc6399447",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 2 Comparison of pathologists and our model for classification of predominant subtypes in 143 whole-slide images in our test set. Average Κappa Score Average Agreement (%) Robust Agreement (%) Pathologist 1 0.454 (0.372-0.536)",
+          "xpath": ".//table-wrap[@id='Tab2']"
+        }
+      ]
+    },
+    {
+      "id": "chk-6",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc6399447",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "classifying the predominant patterns, slightly higher than the inter-pathologist kappa score of 0.485 and agreement of 62.7% on this test set. All evaluation metrics for our model and the three",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "0.485"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6399447",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(65.0-79.6) Pathologist 3 0.514 (0.432-0.596) 63.1 (55.2-71.0) 75.4 (68.3-82.5) Inter-pathologist 0.479 (0.397-0.561) 62.7 (54.8-70.6) 71.5 (64.1-78.9) Baseline model 24 0.445 (0.364-0.526) 60.1",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "anchored_numbers": [
+            "0.479"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Abstract, inter-pathologist kappa score",
+          "literal": "0.485"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 2, Inter-pathologist, average kappa",
+          "literal": "0.479"
+        }
+      },
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "average inter-pathologist kappa, predominant pattern",
+            "arm": "three pathologists",
+            "time": "single evaluation",
+            "population": "143 test whole-slide images",
+            "adjustment": "none",
+            "scale": "Cohen's kappa",
+            "unit": "kappa",
+            "location": "Abstract",
+            "value": 0.485,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "average inter-pathologist kappa, predominant pattern",
+            "arm": "three pathologists",
+            "time": "single evaluation",
+            "population": "143 test whole-slide images",
+            "adjustment": "none",
+            "scale": "Cohen's kappa",
+            "unit": "kappa",
+            "location": "Table 2",
+            "value": 0.479,
+            "decimals": 3
+          }
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both passages give the inter-pathologist kappa for the predominant pattern on the 143-slide test set, next to the same agreement value of 62.7%.",
+        "alternative_explanation_checked": "Rounding allows a gap of 0.001 between two three-decimal values; the gap is 0.006. The table's own averages support 0.479: with each average defined over three pairs, (0.454 + 0.515 + 0.514 - 0.525) / 2 = 0.479. The paper gives no second kappa definition for the abstract."
+      }
+    }
+  ]
+}
