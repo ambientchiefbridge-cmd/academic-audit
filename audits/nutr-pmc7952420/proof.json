@@ -1,0 +1,631 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc7952420",
+  "track": "nutrition-epi",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "does_not_affect_headline",
+  "severity_tier": "tier2_table_arithmetic",
+  "plain_summary": "Several averages and percentages in this small study of 73 Mexican women do not agree with each other. The study tested whether urinary phthalates, phenols and parabens in 2008 predicted metabolic syndrome in 2017. Four overall standard deviations (waist, systolic and diastolic blood pressure, fasting glucose) cannot come from the subgroup values in Table 1. The 34.3% prevalence does not match 25 of 73 (34.2%), and one odds-ratio upper limit is 17.81 in the text but 17.71 in Table 3. All 84 odds ratios in Table 3 fit their intervals.",
+  "work_meta": {
+    "title": "Exposure to Phenols, Phthalates, and Parabens and Development of Metabolic Syndrome Among Mexican Women in Midlife.",
+    "doi": "10.3389/fpubh.2021.620769",
+    "pmcid": "PMC7952420",
+    "openalex_id": "",
+    "pub_year": 2021,
+    "journal_name": "Frontiers in public health",
+    "journal_issn": "2296-2565",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Astrid N Zamora",
+        "orcid": "0000-0001-8187-3492",
+        "position": "first"
+      },
+      {
+        "name": "Erica C Jansen",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Marcela Tamayo-Ortiz",
+        "orcid": "0000-0002-7018-3602",
+        "position": "middle"
+      },
+      {
+        "name": "Jaclyn M Goodrich",
+        "orcid": "0000-0002-8289-9253",
+        "position": "middle"
+      },
+      {
+        "name": "Karen E Peterson",
+        "orcid": "0000-0003-0471-1427",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Michigan School of Public Health",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Institutes of Health",
+      "NIDDK NIH HHS",
+      "NHLBI NIH HHS",
+      "U.S. Environmental Protection Agency",
+      "NIEHS NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Robin Mesnage",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "//front"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-table1-waist-sd-pooled-identity",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "description": "Table 1 MetS SD: pooled within-plus-between identity against the printed subgroup values",
+      "source_locator": {
+        "source_id": "pmc_pmc7952420",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T1']",
+        "verbatim_quote": "(SD) Age (years) 45.7 (6.4) 48.3 (6.0) 0.0896 * BMI (kg/m 2 ) 28.0 (4.9) 32.0 (3.8) 0.0004 ** Waist Cir. (cm) 89.5 (11.1) 97.2 (1.8) 0.0035 ** Diastolic BP (mmHg) 67.4 (10.0) 75.4 (12.2) 0.0025 ** Systolic BP (mmHg) 113.8 (13.4)",
+        "anchored_numbers": [
+          "89.5",
+          "11.1",
+          "97.2",
+          "1.8"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7952420",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Table 1 Population characteristics by Metabolic Syndrome status ( n = 73). Non-MetS ( n = 48) MetS ( n = 25) P -value MEAN (SD) Age (years) 45.7 (6.4) 48.3 (6.0) 0.0896",
+          "anchored_numbers": [
+            "73"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7952420",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='s3']",
+          "verbatim_quote": "a mean (SD) BMI of 29.4 (4.9) kg/m 2 . Further, the mean (SD) for each MetS component was: waist circumference 92.1 (11.0) cm, triglycerides 165.9 (87.9) mg/dL, HDL cholesterol 43.6 (7.7) mg/dL, systolic blood pressure",
+          "anchored_numbers": [
+            "92.1",
+            "11.0"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "Non-MetS",
+            "n": 48,
+            "mean": 89.5,
+            "sd": 11.1
+          },
+          {
+            "label": "MetS",
+            "n": 25,
+            "mean": 97.2,
+            "sd": 1.8
+          }
+        ],
+        "total_n": 73,
+        "total_mean": 92.1,
+        "total_sd": 11.0,
+        "mean_decimals": 1,
+        "sd_decimals": 1,
+        "sample_sd": true,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "Table 1 prints n = 48 and n = 25, which sum to the printed total n = 73. The paper states no missing data for these rows, and the kernel ran with missing_data_disclosed false. Both SD conventions were run (sample SD, which fails, and population SD, which also fails for this variable).",
+        "rounding_precision_and_catchment_verified": "Implied total SD from the printed subgroup values: 9.69 to 9.81 with sample SD, and 9.71 to 9.83 with population SD. The printed total is 11.0, so the gap is more than 1.1 SD units under either convention. The weighted mean check passes (implied 92.14 against printed 92.1).",
+        "table_or_methods_quote": "Table 1 caption: Table 1 Population characteristics by Metabolic Syndrome status ( n = 73). Non-MetS ( n = 48) MetS ( n = 25), column headed MEAN (SD)."
+      },
+      "counterfactual_summary": "Printed subgroup values: non-MetS n = 48, mean 89.5, SD 11.1; MetS n = 25, mean 97.2, SD 1.8. Printed total: n = 73, mean 92.1, SD 11.0. The implied pooled mean is 92.14 (within tolerance). Under the within-plus-between identity with sample SDs, the printed subgroup SDs imply a total SD of 9.69 to 9.81, not 11.0. Holding the non-MetS values fixed, a total SD of 11.0 would need a MetS-group SD of about 9.0 (sample convention) or 8.8 (population convention), against the printed 1.8. Which printed value is in error cannot be determined from the paper. The Table 1 SDs are descriptive and do not enter the logistic models."
+    },
+    {
+      "id": "chk-table1-sbp-sd-pooled-identity",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "description": "Table 1 MetS SD: pooled within-plus-between identity against the printed subgroup values",
+      "source_locator": {
+        "source_id": "pmc_pmc7952420",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T1']",
+        "verbatim_quote": "(cm) 89.5 (11.1) 97.2 (1.8) 0.0035 ** Diastolic BP (mmHg) 67.4 (10.0) 75.4 (12.2) 0.0025 ** Systolic BP (mmHg) 113.8 (13.4) 125.2 (14.0) < 0.0001 *** Triglycerides 132.4 (60.3) 230.2 (97.4) < 0.0001 *** HDL cholesterol 45.4 (8.2)",
+        "anchored_numbers": [
+          "113.8",
+          "13.4",
+          "125.2",
+          "14.0"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7952420",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Table 1 Population characteristics by Metabolic Syndrome status ( n = 73). Non-MetS ( n = 48) MetS ( n = 25) P -value MEAN (SD) Age (years) 45.7 (6.4) 48.3 (6.0) 0.0896",
+          "anchored_numbers": [
+            "73"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7952420",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='s3']",
+          "verbatim_quote": "circumference 92.1 (11.0) cm, triglycerides 165.9 (87.9) mg/dL, HDL cholesterol 43.6 (7.7) mg/dL, systolic blood pressure 117.8 (17.7) mmHg, diastolic blood pressure 70.2 (11.8) mmHg, and fasting blood glucose 88.4 (44.1) mg/dL. Thirty-four",
+          "anchored_numbers": [
+            "117.8",
+            "17.7"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "Non-MetS",
+            "n": 48,
+            "mean": 113.8,
+            "sd": 13.4
+          },
+          {
+            "label": "MetS",
+            "n": 25,
+            "mean": 125.2,
+            "sd": 14.0
+          }
+        ],
+        "total_n": 73,
+        "total_mean": 117.8,
+        "total_sd": 17.7,
+        "mean_decimals": 1,
+        "sd_decimals": 1,
+        "sample_sd": true,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "Table 1 prints n = 48 and n = 25, which sum to the printed total n = 73. The paper states no missing data for these rows, and the kernel ran with missing_data_disclosed false. Both SD conventions were run (sample SD, which fails, and population SD, which also fails for this variable).",
+        "rounding_precision_and_catchment_verified": "Implied total SD from the printed subgroup values: 14.50 to 14.63 with sample SD, and 14.58 to 14.71 with population SD. The printed total is 17.7, outside both ranges by more than 2.9 units. The weighted mean check passes (implied 117.70 against printed 117.8, gap 0.096 against a 0.10 tolerance).",
+        "table_or_methods_quote": "Table 1 caption: Table 1 Population characteristics by Metabolic Syndrome status ( n = 73). Non-MetS ( n = 48) MetS ( n = 25), column headed MEAN (SD)."
+      },
+      "counterfactual_summary": "Printed subgroup values: non-MetS n = 48, mean 113.8, SD 13.4; MetS n = 25, mean 125.2, SD 14.0. Printed total: n = 73, mean 117.8, SD 17.7. The implied pooled mean is 117.70, which is inside the rounding tolerance but close to its edge. Under the within-plus-between identity the printed subgroup SDs imply a total SD of 14.50 to 14.63 (sample SD) or 14.58 to 14.71 (population SD), not 17.7. Holding the non-MetS values fixed, a total SD of 17.7 would need a MetS-group SD of about 22.3 (sample convention) or 22.0 (population convention), against the printed 14.0. The paper does not state which value is in error."
+    },
+    {
+      "id": "chk-table1-glucose-sd-pooled-identity",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "description": "Table 1 MetS SD: pooled within-plus-between identity against the printed subgroup values",
+      "source_locator": {
+        "source_id": "pmc_pmc7952420",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='T1']",
+        "verbatim_quote": "Triglycerides 132.4 (60.3) 230.2 (97.4) < 0.0001 *** HDL cholesterol 45.4 (8.2) 40.3 (5.4) 0.0025 ** Fasting glucose 86.2 (50.3) 92.7 (21.2) 0.0660 * Maternal education (years) 9.9 (3.6) 9.4 (2.7) 0.5904 Menopausal status Pre- 68.2%",
+        "anchored_numbers": [
+          "86.2",
+          "50.3",
+          "92.7",
+          "21.2"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7952420",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Table 1 Population characteristics by Metabolic Syndrome status ( n = 73). Non-MetS ( n = 48) MetS ( n = 25) P -value MEAN (SD) Age (years) 45.7 (6.4) 48.3 (6.0) 0.0896",
+          "anchored_numbers": [
+            "73"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7952420",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='s3']",
+          "verbatim_quote": "systolic blood pressure 117.8 (17.7) mmHg, diastolic blood pressure 70.2 (11.8) mmHg, and fasting blood glucose 88.4 (44.1) mg/dL. Thirty-four percent (34.3%; n = 25) of the women had MetS. Some characteristics slightly",
+          "anchored_numbers": [
+            "88.4",
+            "44.1"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "Non-MetS",
+            "n": 48,
+            "mean": 86.2,
+            "sd": 50.3
+          },
+          {
+            "label": "MetS",
+            "n": 25,
+            "mean": 92.7,
+            "sd": 21.2
+          }
+        ],
+        "total_n": 73,
+        "total_mean": 88.4,
+        "total_sd": 44.1,
+        "mean_decimals": 1,
+        "sd_decimals": 1,
+        "sample_sd": true,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "Table 1 prints n = 48 and n = 25, which sum to the printed total n = 73. The paper states no missing data for these rows, and the kernel ran with missing_data_disclosed false. Both SD conventions were run (sample SD, which fails, and population SD, which also fails for this variable).",
+        "rounding_precision_and_catchment_verified": "Implied total SD from the printed subgroup values: 42.51 to 42.61 with sample SD, and 42.69 to 42.79 with population SD. The printed total is 44.1, outside both ranges. The weighted mean check passes (implied 88.43 against printed 88.4).",
+        "table_or_methods_quote": "Table 1 caption: Table 1 Population characteristics by Metabolic Syndrome status ( n = 73). Non-MetS ( n = 48) MetS ( n = 25), column headed MEAN (SD)."
+      },
+      "counterfactual_summary": "Printed subgroup values: non-MetS n = 48, mean 86.2, SD 50.3; MetS n = 25, mean 92.7, SD 21.2. Printed total: n = 73, mean 88.4, SD 44.1. The implied pooled mean is 88.43 (within tolerance). Under the within-plus-between identity the printed subgroup SDs imply a total SD of 42.51 to 42.61 (sample SD) or 42.69 to 42.79 (population SD), not 44.1. Holding the non-MetS values fixed, a total SD of 44.1 would need a MetS-group SD of about 29.2 (sample convention) or 28.2 (population convention), against the printed 21.2. The paper does not state which value is in error."
+    },
+    {
+      "id": "chk-table1-dbp-sd-pooled-identity",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "description": "Table 1 MetS SD: pooled within-plus-between identity against the printed subgroup values",
+      "source_locator": {
+        "source_id": "pmc_pmc7952420",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "32.0 (3.8) 0.0004 ** Waist Cir. (cm) 89.5 (11.1) 97.2 (1.8) 0.0035 ** Diastolic BP (mmHg) 67.4 (10.0) 75.4 (12.2) 0.0025 ** Systolic BP (mmHg) 113.8 (13.4) 125.2 (14.0) < 0.0001 *** Triglycerides 132.4 (60.3)",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "67.4",
+          "10.0",
+          "75.4",
+          "12.2"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7952420",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Table 1 Population characteristics by Metabolic Syndrome status ( n = 73). Non-MetS ( n = 48) MetS ( n = 25) P -value MEAN (SD) Age (years) 45.7 (6.4) 48.3 (6.0) 0.0896",
+          "anchored_numbers": [
+            "73"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7952420",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(87.9) mg/dL, HDL cholesterol 43.6 (7.7) mg/dL, systolic blood pressure 117.8 (17.7) mmHg, diastolic blood pressure 70.2 (11.8) mmHg, and fasting blood glucose 88.4 (44.1) mg/dL. Thirty-four percent (34.3%; n = 25) of",
+          "xpath": ".//sec[@id='s3']",
+          "anchored_numbers": [
+            "70.2",
+            "11.8"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "Non-MetS",
+            "n": 48,
+            "mean": 67.4,
+            "sd": 10.0
+          },
+          {
+            "label": "MetS",
+            "n": 25,
+            "mean": 75.4,
+            "sd": 12.2
+          }
+        ],
+        "total_n": 73,
+        "total_mean": 70.2,
+        "total_sd": 11.8,
+        "mean_decimals": 1,
+        "sd_decimals": 1,
+        "sample_sd": true,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "Table 1 prints n = 48 and n = 25, which sum to the printed total n = 73. The paper states no missing data for this row. The printed means fix the group weights near 48 to 25, so unstated missing values would not raise the implied SD to 11.8.",
+        "rounding_precision_and_catchment_verified": "Implied total SD from the printed subgroup values, over all rounding corners: 11.32 to 11.44 with sample SD, and 11.39 to 11.51 with population SD. The lowest value that prints as 11.8 is 11.75, which is above both ranges. The kernel fails the row with sample SD. With population SD the kernel passes it only through its added 2 percent padding. The weighted mean passes (implied 70.14 against printed 70.2).",
+        "table_or_methods_quote": "Table 1 caption: Table 1 Population characteristics by Metabolic Syndrome status ( n = 73). Non-MetS ( n = 48) MetS ( n = 25), column headed MEAN (SD)."
+      },
+      "counterfactual_summary": "Printed subgroup values: non-MetS n = 48, mean 67.4, SD 10.0; MetS n = 25, mean 75.4, SD 12.2. Printed total: n = 73, mean 70.2, SD 11.8. The implied total SD is 11.32 to 11.44 (sample SD) or 11.39 to 11.51 (population SD)."
+    },
+    {
+      "id": "chk-prevalence-34-3-vs-25-of-73",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "MetS prevalence: printed 34.3% against 25 of 73 women",
+      "source_locator": {
+        "source_id": "pmc_pmc7952420",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='s3']",
+        "verbatim_quote": "mmHg, diastolic blood pressure 70.2 (11.8) mmHg, and fasting blood glucose 88.4 (44.1) mg/dL. Thirty-four percent (34.3%; n = 25) of the women had MetS. Some characteristics slightly differed between women with MetS and women without MetS, including",
+        "anchored_numbers": [
+          "34.3",
+          "25"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7952420",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Table 1 Population characteristics by Metabolic Syndrome status ( n = 73). Non-MetS ( n = 48) MetS ( n = 25) P -value MEAN (SD) Age (years) 45.7 (6.4) 48.3 (6.0) 0.0896",
+          "anchored_numbers": [
+            "73",
+            "48",
+            "25"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7952420",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='s3']",
+          "verbatim_quote": "Results Among the 73 women included in the present study, data from 2017 demonstrated that the mean (SD) age was 46.6 (6.3) years, with a mean (SD)",
+          "anchored_numbers": [
+            "73"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            25,
+            48
+          ]
+        ],
+        "reported_row_totals": [
+          73
+        ],
+        "reported_percentages": [
+          {
+            "count": 25,
+            "denominator": 73,
+            "reported_pct": 34.3,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "MetS count, Results text 'n = 25'",
+          "literal": "25"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "Non-MetS count, Table 1 caption 'n = 48'",
+          "literal": "48"
+        },
+        "reported_row_totals.0": {
+          "locator": 2,
+          "cell": "Total n, Results text 'Among the 73 women'",
+          "literal": "73"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "MetS count in the prevalence sentence",
+          "literal": "25"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 2,
+          "cell": "Total n, Results text",
+          "literal": "73"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Printed prevalence 34.3%",
+          "literal": "34.3"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "Table 1 and the Results text both print n = 73 (n = 48 non-MetS, n = 25 MetS), and the counts sum to 73. No footnote in the paper states a different denominator for the prevalence. The Sensitivity Analysis prints the same count, 25 of 73, as 34.2%, which the kernel reproduces, so the two printed figures for one count differ.",
+        "missing_data_footnote_quote": "Among the 73 women included in the present study"
+      },
+      "counterfactual_summary": "25 of 73 is 34.247 percent, which rounds to 34.2 at one decimal. The printed 34.3 differs from the exact value by 0.053 points, beyond the 0.05 half-unit tolerance; the kernel returns percentage_mismatch with exact_pct 34.247. The mismatch closes with one digit changed (34.2 for 34.3). The same count is printed as 34.2 in the Sensitivity Analysis, which the kernel reproduces at 34.2 and rejects at 34.3. The prevalence is a descriptive figure, not an input to the regression estimates."
+    },
+    {
+      "id": "chk-mcop-hypertension-upper-limit-text-vs-table",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "MCOP hypertension odds ratio upper 95% limit: Results text 17.81 against Table 3 17.71",
+      "source_locator": {
+        "source_id": "pmc_pmc7952420",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='s3']",
+        "verbatim_quote": "Additionally, for every one IQR increase in the concentration of monocarboxyoctyl phthalate (MCOP), the odds of hypertension were 4.18 (95% CI: 0.98, 17.81, p < 0.10) times higher. In accordance, we observed a similar pattern among all measured phthalates,",
+        "anchored_numbers": [
+          "4.18",
+          "0.98",
+          "17.81"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7952420",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T3']",
+          "verbatim_quote": "1.72 (0.89, 3.29) * 1.51 (0.70, 3.26) 1.21 (0.41, 3.57) 0.63 (0.22, 1.81) 1.60 (0.80, 3.23) MCOP 1.20 (0.61, 2.37) 1.17 (0.60, 2.30) 1.10 (0.48, 2.51) 4.18 (0.98, 17.71) * 0.59 (0.18, 1.89) 1.37 (0.65, 2.86) MCPP 1.74 (0.85, 3.56) 1.61 (0.79, 3.25) 1.50 (0.62,",
+          "anchored_numbers": [
+            "4.18",
+            "0.98",
+            "17.71"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Results, Phthalate Findings paragraph",
+            "endpoint": "hypertension odds ratio per IQR of MCOP upper 95% limit",
+            "time": "2008 urine concentration, outcome assessed 2017",
+            "arm": "per one IQR increase",
+            "population": "ELEMENT women with 2017 visit, n = 73",
+            "adjustment": "age and moderate physical activity",
+            "scale": "odds ratio",
+            "unit": "odds ratio",
+            "value": 17.81,
+            "decimals": 2
+          },
+          "right": {
+            "location": "Table 3, MCOP row, Hypertension column",
+            "endpoint": "hypertension odds ratio per IQR of MCOP upper 95% limit",
+            "time": "2008 urine concentration, outcome assessed 2017",
+            "arm": "per one IQR increase",
+            "population": "ELEMENT women with 2017 visit, n = 73",
+            "adjustment": "age and moderate physical activity",
+            "scale": "odds ratio",
+            "unit": "odds ratio",
+            "value": 17.71,
+            "decimals": 2
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results text, MCOP hypertension upper limit",
+          "literal": "17.81"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 3, MCOP row, hypertension column, upper limit",
+          "literal": "17.71"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both locations give the same MCOP hypertension odds ratio per IQR, adjusted for age and moderate physical activity, with n = 73. The point estimate 4.18 and lower limit 0.98 are identical in both places. The abstract prints 17.7, which is consistent with either value at one decimal and does not decide the question.",
+        "alternative_explanation_checked": "Table 3 has one set of columns and one ratio per cell, so the text and the table cannot be two different analyses. Rounding cannot close a gap of 0.10 against a combined half-unit tolerance of 0.01 at two decimals. A Wald-symmetric midpoint (a rough consistency test, not a kernel check) gives 4.166 for 17.71 and 4.178 for 17.81, against the printed 4.18; both are inside rounding bounds, so the point estimate does not decide the question."
+      },
+      "counterfactual_summary": "The Results text prints an upper 95 percent limit of 17.81 and Table 3 prints 17.71 for the same MCOP hypertension odds ratio (4.18, lower limit 0.98). The gap is 0.10, against a combined half-unit tolerance of 0.01. The mismatch closes with a single digit changed (17.81 to 17.71). The paper does not state which value is intended. The kernel's log-midpoint check on the table row passes, so the table row is internally consistent."
+    }
+  ],
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Table 3: adjusted odds ratios per IQR for 14 exposures and 6 outcomes (84 cells)",
+      "location": "Table 3 (table-wrap T3)",
+      "status": "explained",
+      "reason": "All 84 cells passed the log-ratio CI midpoint kernel with no failures. Significance markers are listed as inconclusive below."
+    },
+    {
+      "role": "abstract",
+      "claim": "Prevalence of MetS was 34.3%",
+      "location": "Abstract, Results sentence",
+      "status": "discrepancy",
+      "check_id": "chk-prevalence-34-3-vs-25-of-73"
+    },
+    {
+      "role": "abstract",
+      "claim": "Odds of hypertension 4.18 with upper limit 17.7",
+      "location": "Abstract, Results",
+      "status": "explained",
+      "reason": "The abstract rounds the upper limit to 17.7, which agrees with both 17.81 and 17.71 at one decimal. The two-decimal disagreement is sealed under the Results text."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 waist circumference SD 11.0 (overall) against subgroup SDs 11.1 and 1.8",
+      "location": "Results text and Table 1 waist row",
+      "status": "discrepancy",
+      "check_id": "chk-table1-waist-sd-pooled-identity"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 systolic blood pressure SD 17.7 (overall) against subgroup SDs 13.4 and 14.0",
+      "location": "Results text and Table 1 SBP row",
+      "status": "discrepancy",
+      "check_id": "chk-table1-sbp-sd-pooled-identity"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 fasting glucose SD 44.1 (overall) against subgroup SDs 50.3 and 21.2",
+      "location": "Results text and Table 1 glucose row",
+      "status": "discrepancy",
+      "check_id": "chk-table1-glucose-sd-pooled-identity"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 diastolic blood pressure SD 11.8 (overall) against subgroup SDs 10.0 and 12.2",
+      "location": "Results text and Table 1 DBP row",
+      "status": "discrepancy",
+      "check_id": "chk-table1-dbp-sd-pooled-identity"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 overall means for age, BMI, triglycerides, HDL cholesterol, systolic and diastolic blood pressure, waist circumference and glucose",
+      "location": "Results text and Table 1",
+      "status": "explained",
+      "reason": "All eight weighted means reproduce within the two-half-unit tolerance; the SD identity passes for age, BMI, triglycerides and HDL cholesterol."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 categorical percentages (menopausal status, physical activity, lifetime smoking)",
+      "location": "Table 1 categorical rows",
+      "status": "inconclusive",
+      "reason": "No counts are printed. Several percentages cannot come from the printed arm n (48, 25) at any integer count, and the paper states no missing-data footnote. Denominators are not determinable from the paper."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 p values (Student t, Wilcoxon rank, chi-square)",
+      "location": "Table 1 P-value column",
+      "status": "inconclusive",
+      "reason": "The test used for each row is not stated, and no counts are printed for categorical rows, so the statistics cannot be recomputed."
+    },
+    {
+      "role": "table",
+      "claim": "Starred significance markers in Table 3 (triclosan and abdominal obesity, propyl paraben and hypertension, MBzP and hypertriglyceridemia)",
+      "location": "Table 3 and Results text",
+      "status": "inconclusive",
+      "reason": "Wald-implied p values under rounding are 0.19 to 0.22, 0.103 to 0.105 and 0.1002 to 0.1077 respectively, against markers of p < 0.10. The kernel cannot bind star-level p values, and the test is not named in the paper."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 detection rates and the threshold statements in the text",
+      "location": "Results, Distribution of EDCs, and Table 2 % < LOD column",
+      "status": "explained",
+      "reason": "The stated detection percentages and the 75 percent threshold statements agree with the printed % < LOD values. Table 2 means and percentiles cannot be recomputed without raw data."
+    },
+    {
+      "role": "primary",
+      "claim": "Upper 95% limit for MCOP and hypertension odds ratio: 17.81 in text, 17.71 in Table 3",
+      "location": "Results, Phthalate Findings, and Table 3 MCOP row",
+      "status": "discrepancy",
+      "check_id": "chk-mcop-hypertension-upper-limit-text-vs-table"
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary material and underlying datasets",
+      "location": "Data Availability Statement",
+      "status": "unavailable",
+      "reason": "Not retrieved. The paper states that datasets are available on request."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 \"% < LOD\" values 75.2 (OH-MINCH) and 34.3 (ethyl paraben)",
+      "location": "Table 2",
+      "status": "inconclusive",
+      "reason": "No whole count out of 73 gives either value (54 and 55 give 74.0 and 75.3; 25 gives 34.2). Table 2 prints no counts, so no kernel input can be bound."
+    }
+  ]
+}
