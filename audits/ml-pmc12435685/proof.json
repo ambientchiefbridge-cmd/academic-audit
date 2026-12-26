@@ -1,0 +1,565 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc12435685",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This study of computer models that read clinical notes for signs of self-harm gives two different sizes for one patient group. The text prints 4,605 patients (1,593 cases and 3,012 controls), but its training and test sets hold 3,474 and 1,076, which is 4,550. Two race-comparison p-values are also slightly off: .921 where the printed statistic gives .922, and .937 where it gives .939. The diagnosis-code accuracy (0.90), precision (0.80) and recall (0.99) reproduce from the printed counts. None of this changes the reported model performance.",
+  "work_meta": {
+    "title": "Automated detection and prediction of suicidal behavior from clinical notes using deep learning.",
+    "doi": "10.1371/journal.pone.0331459",
+    "pmcid": "PMC12435685",
+    "openalex_id": "",
+    "pub_year": 2025,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Brian E Bunnell",
+        "orcid": "0000-0002-4964-0688",
+        "position": "first"
+      },
+      {
+        "name": "Athanasios Tsalatsanis",
+        "orcid": "0000-0003-3818-8283",
+        "position": "middle"
+      },
+      {
+        "name": "Chaitanya Chaphalkar",
+        "orcid": "0009-0003-5166-7606",
+        "position": "middle"
+      },
+      {
+        "name": "Sara Robinson",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Jihad S Obeid",
+        "orcid": "0000-0002-7193-7779",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Morsani College of Medicine",
+        "ror": null
+      },
+      {
+        "name": "Medical University of South Carolina",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCATS NIH HHS",
+      "NIMH NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Braja Gopal Patra",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Detection CNN AUC 0.99 and F1 0.94 for concurrent ISH; prediction CNN AUC 0.81 to 0.82 and F1 0.61 to 0.64",
+      "location": "Abstract, Results, Table 1",
+      "status": "explained",
+      "reason": "Each printed recall, specificity and accuracy in the 8 detection and prediction rows admits an integer count over the printed group sizes (380 and 696; 106 and 212) at the printed decimals, and the classification algebra is within tolerance for every row. Precision and F1 were not separately tied to integer counts because the counts are not printed."
+    },
+    {
+      "role": "abstract",
+      "claim": "1,538 patients with ISH codes and 3,012 matched controls in the Detection cohort",
+      "location": "Abstract, Methods",
+      "status": "explained",
+      "reason": "Matches the Results split sums 1,158 + 380 = 1,538 cases and 2,316 + 696 = 3,012 controls and the sex and race test N of 4,550. The Results sentence that gives 1,593 matched cases is a separate discrepancy (see chk-flow-detection-n)."
+    },
+    {
+      "role": "table",
+      "claim": "ICD validation against manual review: accuracy 0.90, precision 0.80, recall 0.99 with 39 false positives and 2 false negatives",
+      "location": "Results, ICD validation through manual review",
+      "status": "pass",
+      "check_id": "chk-icd-precision"
+    },
+    {
+      "role": "text",
+      "claim": "Detection cohort N = 4,605 (1,593 matched cases plus 3,012 controls)",
+      "location": "Results, Patient population",
+      "status": "discrepancy",
+      "check_id": "chk-flow-detection-n"
+    },
+    {
+      "role": "text",
+      "claim": "Race comparison, Detection cohort: chi-square 0.1632, p = .921",
+      "location": "Results, Patient population",
+      "status": "discrepancy",
+      "check_id": "chk-race-det-p"
+    },
+    {
+      "role": "text",
+      "claim": "Race comparison, Prediction cohort: chi-square 0.126, p = .937",
+      "location": "Results, Patient population",
+      "status": "discrepancy",
+      "check_id": "chk-race-pred-p"
+    },
+    {
+      "role": "text",
+      "claim": "Sex comparison, Prediction cohort: chi-square 1.596, p = .207",
+      "location": "Results, Patient population",
+      "status": "pass",
+      "check_id": "chk-sex-pred-p"
+    },
+    {
+      "role": "table",
+      "claim": "CNNr recall 0.866 against the 400-record gold standard",
+      "location": "Table 1, gold-standard block",
+      "status": "inconclusive",
+      "reason": "The number of records behind these rates is not printed. The review implies 163 confirmed and 237 unconfirmed records (derived), but the paper does not say that all 400 were scored by the model, and each rate is a median of 50 runs. No whole-count test is deterministic."
+    },
+    {
+      "role": "table",
+      "claim": "CNNr specificity 0.936 against the 400-record gold standard",
+      "location": "Table 1, gold-standard block",
+      "status": "inconclusive",
+      "reason": "The number of records behind these rates is not printed. The review implies 163 confirmed and 237 unconfirmed records (derived), but the paper does not say that all 400 were scored by the model, and each rate is a median of 50 runs. No whole-count test is deterministic."
+    },
+    {
+      "role": "table",
+      "claim": "CNNw recall 0.877 and specificity 0.947 against the gold standard",
+      "location": "Table 1, gold-standard block",
+      "status": "inconclusive",
+      "reason": "The number of records behind these rates is not printed. The review implies 163 confirmed and 237 unconfirmed records (derived), but the paper does not say that all 400 were scored by the model, and each rate is a median of 50 runs. No whole-count test is deterministic."
+    },
+    {
+      "role": "text",
+      "claim": "Prediction-cohort age Mann-Whitney p = 0.826 (U = 349,408; n1 = 593; n2 = 1,186)",
+      "location": "Results, Patient population",
+      "status": "explained",
+      "reason": "Normal approximation without tie or continuity correction gives z = -0.2194 and two-sided p = 0.8263 (derived), which prints as 0.826. No kernel mode covers Mann-Whitney, so it is not sealed."
+    },
+    {
+      "role": "text",
+      "claim": "Matching of two controls per case",
+      "location": "Methods, Participants",
+      "status": "inconclusive",
+      "reason": "The matching ratio is stated as 2 controls per case, but the printed 3,012 controls over 1,593 matched cases is 1.89 per case (derived), and 2 x 1,593 = 3,186. No kernel mode checks a stated controls-per-case ratio, so this is reported but not sealed; the cohort-total discrepancy is sealed separately."
+    },
+    {
+      "role": "text",
+      "claim": "Controls had approximately five times more notes than cases (163.5 vs 36.4 notes per person)",
+      "location": "Results, Clinical note characteristics",
+      "status": "inconclusive",
+      "reason": "The printed ratio is 163.5 / 36.4 = 4.49 (derived). 'Approximately five' is a word-level estimate, and no kernel mode tests approximate wording."
+    },
+    {
+      "role": "text",
+      "claim": "Detection cohort: cases averaged 6 times more notes than controls (11.6 vs 1.98)",
+      "location": "Results, Clinical note characteristics",
+      "status": "inconclusive",
+      "reason": "The printed ratio is 11.6 / 1.98 = 5.86 (derived). The word 'approximately' is absent and the figure is rounded to 6; no kernel mode tests this wording."
+    },
+    {
+      "role": "table",
+      "claim": "Interrater reliability 0.986 for the manual review of 24-hour notes",
+      "location": "Results, ICD validation",
+      "status": "untested",
+      "reason": "No counts for the two reviewers' agreement table are printed, so Cohen's kappa cannot be recomputed from the text."
+    },
+    {
+      "role": "table",
+      "claim": "Gold-standard accuracy, precision and F1 for CNNr and CNNw",
+      "location": "Table 1, gold-standard block",
+      "status": "untested",
+      "reason": "Accuracy, precision and F1 depend on counts that are not printed and are medians of 50 runs. They were not tested."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supporting information: S1 Table, S1 Fig, S2 Table, S2 Fig and associated files",
+      "location": "Supporting information",
+      "status": "unavailable",
+      "reason": "Supplementary files are not downloaded and not retrieved. Demographic percentages in S2 Table were therefore not checked against the cohort counts."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-icd-precision",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "ICD code validation against manual review (400 records): printed precision 0.80, printed accuracy 0.90, printed recall 0.99, with 39 false positives and 2 false negatives among 200 cases and 200 controls.",
+      "source_locator": {
+        "source_id": "pmc_pmc12435685",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "attempts or ISH when their clinical notes indicated they should have (i.e., false negatives). Overall, the accuracy of the ICD codes against the manual review was 0.90, Precision was 0.80, and Recall was 0.99. Detection of concurrent ISH The performance of the machine learning models in detecting suicide",
+        "xpath": ".//sec[@id='sec018']",
+        "anchored_numbers": [
+          "0.90",
+          "0.80",
+          "0.99"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12435685",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "after the index event was 0.986. In the sample of 400 patients (200 cases and 200 controls), 39 were diagnosed with ICD codes for suicide attempts or ISH when it was not documented in their clinical notes (i.e., false positives), and 2 patients",
+          "xpath": ".//sec[@id='sec018']",
+          "anchored_numbers": [
+            "39",
+            "400",
+            "200",
+            "2"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12435685",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "reliability of ICD codes in capturing suicide attempt or ISH events reported in clinical notes. The sample included records from 200 cases and 200 controls. The notes were imported into REDCap [ 41 ] and reviewed by two medical students blinded to",
+          "xpath": ".//sec[@id='sec006']",
+          "anchored_numbers": [
+            "200"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 161,
+        "fp": 39,
+        "tn": 198,
+        "fn": 2,
+        "reported_accuracy": 0.9,
+        "reported_precision": 0.8,
+        "reported_recall": 0.99,
+        "is_percent": false,
+        "decimals": 2
+      },
+      "input_bindings": {
+        "tp": {
+          "locator": 2,
+          "cell": "200 ICD-coded cases minus the 39 not confirmed by manual review",
+          "literal": "200",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 2,
+              "cell": "200 ICD-coded cases",
+              "literal": "200"
+            },
+            {
+              "locator": 1,
+              "cell": "39 false positives",
+              "literal": "39"
+            }
+          ]
+        },
+        "fp": {
+          "locator": 1,
+          "cell": "39 false positives",
+          "literal": "39"
+        },
+        "tn": {
+          "locator": 2,
+          "cell": "200 controls minus the 2 whose notes documented an event",
+          "literal": "200",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 2,
+              "cell": "200 controls",
+              "literal": "200"
+            },
+            {
+              "locator": 1,
+              "cell": "2 patients not assigned ICD codes (false negatives)",
+              "literal": "2"
+            }
+          ]
+        },
+        "fn": {
+          "locator": 1,
+          "cell": "2 patients not assigned ICD codes (false negatives)",
+          "literal": "2"
+        },
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Printed accuracy 0.90",
+          "literal": "0.90"
+        },
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Printed precision 0.80",
+          "literal": "0.80"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Printed recall 0.99",
+          "literal": "0.99"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "after the index event was 0.986. In the sample of 400 patients (200 cases and 200 controls), 39 were diagnosed with ICD codes for suicide attempts or ISH when it was not documented in their clinical notes (i.e., false positives), and 2 patients"
+      },
+      "counterfactual_summary": "Cases carry the ICD code, so the 39 false positives come out of the 200 cases and the 2 false negatives out of the 200 controls: 161 true positives and 198 true negatives. Precision = 161/200 = 0.805, recall = 161/163 = 0.988 and accuracy = 359/400 = 0.8975. These agree with the printed 0.80, 0.99 and 0.90 at two decimals; 0.805 is an exact tie that prints as 0.80 under half-even rounding."
+    },
+    {
+      "id": "chk-flow-detection-n",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Detection cohort total printed as N = 4,605 against the disjoint training and cross-validation set (3,474) plus test set (1,076) that the text states are drawn from it.",
+      "source_locator": {
+        "source_id": "pmc_pmc12435685",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "controls) had notes recorded 24 hours within the index event (i.e., the Detection cohort). Of these, 1,593 cases were matched with 3,012 controls (N = 4,605). A total of 3,474 patients (i.e., 1,158 cases and 2,316 matched controls) with an index event",
+        "xpath": ".//sec[@id='sec018']",
+        "anchored_numbers": [
+          "3,474",
+          "4,605",
+          "1,593",
+          "3,012"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12435685",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Lastly, 1,076 patients (i.e., 380 cases and 696 matched controls) with an index event between 2021 and 2021 were selected to test the CNN. A total of 7,925",
+          "xpath": ".//sec[@id='sec018']",
+          "anchored_numbers": [
+            "1,076",
+            "380",
+            "696"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12435685",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "The case group was younger on average and had more males (55%) than the control group (48%). There were no significant differences in race ( χ 2 (2, N = 4,550) = 0.1632, p = .921), or ethnic background ( χ 2 (2, N = 4550) = 4.4055, p = .110) between cases and controls.",
+          "xpath": ".//sec[@id='sec018']",
+          "anchored_numbers": [
+            "4,550"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc12435685",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "medical centers. Methods We extracted clinical notes from electronic health records (EHRs) of 1,538 patients with International Classification of Diseases codes for ISH and 3,012 matched controls without ISH codes. We evaluated the performance of two",
+          "xpath": ".//abstract",
+          "anchored_numbers": [
+            "1,538",
+            "3,012"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            3474,
+            1076
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 4605
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Printed training and cross-validation patients (3,474)",
+          "literal": "3,474"
+        },
+        "inputs.parts.1": {
+          "locator": 1,
+          "cell": "Printed test patients (1,076)",
+          "literal": "1,076"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Printed N = 4,605",
+          "literal": "4,605"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both parts are stages of the same Detection cohort: the text states the 3,474 and 1,076 patients are drawn from the matched Detection cohort and the test set is 380 cases plus 696 controls. The sex and race tests in the same section use N = 4,550 (the abstract states 1,538 cases and 3,012 controls). The printed 1,593 matched cases exceed the 1,538 cases stated for the same cohort in the same paragraph.",
+        "alternative_explanation_checked": "No exclusion step between the matched Detection cohort and the train/test split is printed, so a missing-data explanation is not supported by the text. The 55-patient gap equals 1,593 minus 1,538. The paper does not state which of the two values is intended, so the check reports the mismatch and does not assign a cause."
+      },
+      "counterfactual_summary": "The printed parts sum to 3,474 + 1,076 = 4,550 (derived), not the printed 4,605; the gap is 55 (derived), equal to 1,593 - 1,538 (derived). The sex and race tests in the same section use N = 4,550, and the abstract's 1,538 + 3,012 also sums to 4,550 (derived).",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-race-pred-p",
+      "check_type": "nhst",
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "description": "Prediction cohort race comparison: chi-square(2, N = 1,779) = 0.126, printed p = .937.",
+      "source_locator": {
+        "source_id": "pmc_pmc12435685",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "n1 = 593, n2 = 1,186, p = 0.826), sex ( χ 2 (1, N = 1,779) = 1.596, p = .207), race ( χ 2 (2, N = 1,779) = 0.126, p = .937), or ethnicity ( χ 2 (2, N = 1,779) = 0.079, p = .961) between cases and controls.",
+        "xpath": ".//sec[@id='sec018']",
+        "anchored_numbers": [
+          "0.126",
+          ".937",
+          "1,779"
+        ]
+      },
+      "params": {
+        "test_type": "chi2",
+        "stat": 0.126,
+        "reported_p": 0.937,
+        "p_operator": "=",
+        "df1": 2,
+        "p_decimals": 3,
+        "stat_decimals": 3
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Printed chi-square statistic for race, prediction cohort",
+          "literal": "0.126"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Printed p for race, prediction cohort",
+          "literal": ".937"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Printed degrees of freedom for race (2)",
+          "literal": "2"
+        }
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": "The race comparison is an unadjusted chi-square test of independence between case status and race categories, as stated in the text.",
+        "methods_quote": "n1 = 593, n2 = 1,186, p = 0.826), sex ( χ 2 (1, N = 1,779) = 1.596, p = .207), race ( χ 2 (2, N = 1,779) = 0.126, p = .937), or ethnicity ( χ 2 (2, N = 1,779) = 0.079, p = .961) between cases and controls.",
+        "tailedness_verified": "A chi-square p-value is the upper-tail probability for df = 2, so p = exp(-chi2/2). No tail convention applies."
+      },
+      "counterfactual_summary": "For df = 2, p = exp(-0.126/2) = 0.9389 (derived). Rounding the statistic over its printed bounds 0.1255 to 0.1265 gives p between 0.9387 and 0.9392 (derived), so the printed .937 lies outside the rounding interval by about 0.0017. The difference does not change significance (p > .05 either way).",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier3_minor_rounding"
+    },
+    {
+      "id": "chk-race-det-p",
+      "check_type": "nhst",
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "description": "Detection cohort race comparison: chi-square(2, N = 4,550) = 0.1632, printed p = .921.",
+      "source_locator": {
+        "source_id": "pmc_pmc12435685",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "The case group was younger on average and had more males (55%) than the control group (48%). There were no significant differences in race ( χ 2 (2, N = 4,550) = 0.1632, p = .921), or ethnic background ( χ 2 (2, N = 4550) = 4.4055, p = .110) between cases and controls.",
+        "xpath": ".//sec[@id='sec018']",
+        "anchored_numbers": [
+          "0.1632",
+          ".921",
+          "4,550"
+        ]
+      },
+      "params": {
+        "test_type": "chi2",
+        "stat": 0.1632,
+        "reported_p": 0.921,
+        "p_operator": "=",
+        "df1": 2,
+        "p_decimals": 3,
+        "stat_decimals": 4
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Printed chi-square statistic for race, detection cohort",
+          "literal": "0.1632"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Printed p for race, detection cohort",
+          "literal": ".921"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Printed degrees of freedom for race (2)",
+          "literal": "2"
+        }
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": "The race comparison is an unadjusted chi-square test of independence, as stated in the text.",
+        "methods_quote": "The case group was younger on average and had more males (55%) than the control group (48%). There were no significant differences in race ( χ 2 (2, N = 4,550) = 0.1632, p = .921), or ethnic background ( χ 2 (2, N = 4550) = 4.4055, p = .110) between cases and controls.",
+        "tailedness_verified": "A chi-square p-value is the upper-tail probability for df = 2, so p = exp(-chi2/2). No tail convention applies."
+      },
+      "counterfactual_summary": "For df = 2, p = exp(-0.1632/2) = 0.92164 (derived). Over the printed statistic's rounding bounds 0.16315 to 0.16325 the p-value lies between 0.92162 and 0.92166 (derived), which prints as .922, not the printed .921. The gap is 0.00064, slightly larger than a half unit of the third decimal. The significance decision is unchanged.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier3_minor_rounding"
+    },
+    {
+      "id": "chk-sex-pred-p",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Prediction cohort sex comparison: chi-square(1, N = 1,779) = 1.596, printed p = .207.",
+      "source_locator": {
+        "source_id": "pmc_pmc12435685",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "n1 = 593, n2 = 1,186, p = 0.826), sex ( χ 2 (1, N = 1,779) = 1.596, p = .207), race ( χ 2 (2, N = 1,779) = 0.126, p = .937), or ethnicity ( χ 2 (2, N = 1,779) = 0.079, p = .961) between cases and controls.",
+        "xpath": ".//sec[@id='sec018']",
+        "anchored_numbers": [
+          "1.596",
+          ".207",
+          "1,779"
+        ]
+      },
+      "params": {
+        "test_type": "chi2",
+        "stat": 1.596,
+        "reported_p": 0.207,
+        "p_operator": "=",
+        "df1": 1,
+        "p_decimals": 3,
+        "stat_decimals": 3
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Printed chi-square statistic for sex, prediction cohort",
+          "literal": "1.596"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Printed p for sex, prediction cohort",
+          "literal": ".207"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Printed degrees of freedom for sex (1)",
+          "literal": "1"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "n1 = 593, n2 = 1,186, p = 0.826), sex ( χ 2 (1, N = 1,779) = 1.596, p = .207), race ( χ 2 (2, N = 1,779) = 0.126, p = .937), or ethnicity ( χ 2 (2, N = 1,779) = 0.079, p = .961) between cases and controls."
+      },
+      "counterfactual_summary": "For df = 1, p = 2 * (1 - Phi(sqrt(1.596))) = 0.20647 (derived). Over the printed statistic's rounding bounds the p-value lies between 0.20640 and 0.20654 (derived), which includes the printed .207 when the statistic is at the lower end of its interval. No deviation.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier3_minor_rounding"
+    }
+  ],
+  "verdict_codes": [
+    "CLAIM_CONSISTENCY_MISMATCH",
+    "MINOR_NHST_DRIFT"
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The sealed defects affect a cohort total and two p-values, none of which feeds the AUC and F1 claims.",
+  "severity_tier": "tier2_table_arithmetic",
+  "registry_history": {
+    "status": "not applicable",
+    "reason": "Retrospective EHR cohort study; the article reports no trial or prospective registration."
+  }
+}
