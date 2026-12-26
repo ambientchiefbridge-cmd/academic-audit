@@ -1,0 +1,713 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc13655109",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "A few numbers in this tumor-outlining study are printed with different values in different places. The method's average overlap (Dice) score for the MSD-liver test set is 0.7764 in the text and 0.776 in Table 5 but 0.778 in Table 4, and for the pancreas it is 0.705 in Table 4 but 0.707 in Table 5. The annotation time saving is 69.7% in the Methods and 69.80% in the Discussion. The gaps are small: all Dice scores stay above 0.7 and the stated false-negative reduction of 0.006 to 0.346 matches Table 4.",
+  "work_meta": {
+    "title": "Semi-automatic mask guidance enhances 3D tumor segmentation in medical imaging.",
+    "doi": "10.1038/s43856-026-01735-y",
+    "pmcid": "PMC13655109",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "Communications medicine",
+    "journal_issn": "2730-664X",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT03419897"
+    ],
+    "authors": [
+      {
+        "name": "Yufei Zhang",
+        "orcid": "0000-0002-6481-8886",
+        "position": "first"
+      },
+      {
+        "name": "Yujia Xia",
+        "orcid": "0000-0001-6133-2146",
+        "position": "middle"
+      },
+      {
+        "name": "Yifan Wang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Xiaolei Xun",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Zhangsheng Yu",
+        "orcid": "0000-0002-8189-5330",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Shanghai Jiao Tong University",
+        "ror": null
+      },
+      {
+        "name": "Institute of Clinical Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Independent-test Dice above 0.7 on all four datasets, and FNR reduced by 0.006 to 0.346 relative to the best fully automated model",
+      "location": "Abstract, Results; Table 4 independent test",
+      "status": "inconclusive",
+      "reason": "Dice values (0.778, 0.780, 0.788, 0.705) exceed 0.7 and the FNR reduction extremes reproduce from Table 4 (BeOne-liver: U-Mamba 0.245 minus SAMG 0.239 = 0.006; pancreas: nnUNet 0.647 minus SAMG 0.301 = 0.346); the Kidney nnUNet reference cell fails the FNR-plus-recall identity, see the Table 4 row"
+    },
+    {
+      "role": "abstract",
+      "claim": "1,217 CT scans from 726 patients across four cohorts",
+      "location": "Abstract, Results",
+      "status": "inconclusive",
+      "reason": "Table 1 scan counts sum to 1,217 (117 + 609 + 210 + 281); per-dataset patient counts are not printed apart from 118 for BeOne-liver, so 726 cannot be recomputed"
+    },
+    {
+      "role": "table",
+      "claim": "Table 4 FNR and recall sum to 1 for every model, dataset and test set",
+      "location": "Table 4",
+      "status": "inconclusive",
+      "reason": "28 of 32 pairs sum to 1.000 within printed rounding; four independent-test pairs do not: BeOne-liver UNETR 0.444 + 0.558 = 1.002; Kidney nnUNet 0.215 + 0.781 = 0.996; Kidney UNETR 0.275 + 0.721 = 0.996; Kidney U-Mamba 0.221 + 0.776 = 0.997. The identity holds for per-case metrics averaged over one case set; no kernel mode tests FNR against recall, so these are listed, not sealed"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 time saving 69.7% from 35.2 and 10.6 minute means",
+      "location": "Table 2",
+      "status": "inconclusive",
+      "reason": "ratio of means is 69.89%, rounding bounds 69.70 to 70.07%; 69.7 lies inside the bounds at the lower edge; within rounding"
+    },
+    {
+      "role": "text",
+      "claim": "Average time saving of 69.80% in the Discussion",
+      "location": "Discussion, limitations paragraph",
+      "status": "discrepancy",
+      "check_id": "chk-1"
+    },
+    {
+      "role": "text",
+      "claim": "MSD-liver SAMG Dice 0.7764 in the text against 0.778 in Table 4",
+      "location": "Results, robustness paragraph; Table 4",
+      "status": "discrepancy",
+      "check_id": "chk-2"
+    },
+    {
+      "role": "table",
+      "claim": "Pancreas SAMG Dice 0.705 in Table 4 against 0.707 in Table 5",
+      "location": "Table 4; Table 5",
+      "status": "discrepancy",
+      "check_id": "chk-3"
+    },
+    {
+      "role": "table",
+      "claim": "MSD-liver SAMG Dice 0.778 in Table 4 against 0.776 in Table 5",
+      "location": "Table 4; Table 5",
+      "status": "discrepancy",
+      "check_id": "chk-4"
+    },
+    {
+      "role": "text",
+      "claim": "BeOne-liver SAMG Dice 0.7804 in the text against Table 4",
+      "location": "Results, robustness paragraph; Table 4",
+      "status": "pass",
+      "check_id": "chk-5"
+    },
+    {
+      "role": "text",
+      "claim": "Kidney SAMG Dice 0.7882 in the text against Table 4",
+      "location": "Results, robustness paragraph; Table 4",
+      "status": "pass",
+      "check_id": "chk-6"
+    },
+    {
+      "role": "text",
+      "claim": "Pancreas SAMG Dice 0.7054 in the text against Table 4",
+      "location": "Results, robustness paragraph; Table 4",
+      "status": "pass",
+      "check_id": "chk-7"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 values quoted in text: SAMG Dice 0.776 and 0.780 with 1.18 and 1.10 clicks; SAM-Med3D 0.436 and 0.406; Medical-SAM2 0.687 and 0.611; kidney 0.788 against 0.686 for SAM-Med3D",
+      "location": "Results, comparative analysis paragraph; Table 5",
+      "status": "inconclusive",
+      "reason": "each quoted value matches the printed table by hand; not sealed as a matched check"
+    },
+    {
+      "role": "text",
+      "claim": "GPU memory footprint of 2.66 GB; inference 35 s for SAMG and 31 s for nnUNet",
+      "location": "Results, computational efficiency paragraph; Table 6",
+      "status": "inconclusive",
+      "reason": "Table 6 prints 2.662 GB, 35 s and 31 s; the 2.66 value agrees to the printed precision; not sealed"
+    },
+    {
+      "role": "text",
+      "claim": "Failure-to-improve percentages for SAM-Med3D (47.83, 20.00, 31.71, 35.09) and Medical-SAM2 (47.83, 66.45, 36.59, 49.12)",
+      "location": "Results, comparative analysis paragraph (interaction efficiency)",
+      "status": "inconclusive",
+      "reason": "each reproduces as k/n with n equal to the Table 1 test-set size (23, 155, 41, 57) and an integer k; the counts are not printed"
+    },
+    {
+      "role": "table",
+      "claim": "Table 7 correct, aggressive and conservative rates partition to 100%, and error contrast ratios equal aggressive over conservative",
+      "location": "Table 7",
+      "status": "inconclusive",
+      "reason": "partition sums range 99.98 to 100.00; ratios reproduce within rounding of their inputs; confidence intervals contain their means; not a substantive check"
+    },
+    {
+      "role": "text",
+      "claim": "SAMG achieved the lowest aggressive error rate",
+      "location": "Results, clinical response paragraph",
+      "status": "inconclusive",
+      "reason": "under RECIST 1.1 SAMG (13.48) ties nnUNet (13.48) in Table 7; under vRECIST it is lowest (13.94 against 14.39)"
+    },
+    {
+      "role": "text",
+      "claim": "Dataset sizes: MSD-liver 201 CT images, Kidney 300 cases, Pancreas 420 CT scans; Table 1 train and test totals 117, 210 and 281",
+      "location": "Methods, data acquisition and processing; Table 1",
+      "status": "inconclusive",
+      "reason": "exclusion rules are stated (no tumor label, lesions under 5 mm) but the number excluded per dataset is not printed, so the gaps cannot be reconciled"
+    },
+    {
+      "role": "text",
+      "claim": "Statistical significance of model comparisons (Wilcoxon signed-rank with Bonferroni correction)",
+      "location": "Statistics and reproducibility; Results",
+      "status": "inconclusive",
+      "reason": "no test statistics or unadjusted p values are printed, only threshold statements; nothing can be recomputed"
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Tables 1 to 3, Supplementary Figs. 1 to 5 and Supplementary Data 1 to 5",
+      "location": "Supplementary information",
+      "status": "unavailable",
+      "reason": "supplementary files not retrieved"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "description": "The same annotation-time saving for the same 20-case comparison is printed as 69.7% in the Methods and Table 2 and as 69.80% in the Discussion; the gap of 0.10 percentage points exceeds the sum of the printed half-units (0.05 + 0.005).",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc13655109",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='Sec2']",
+        "verbatim_quote": "reduced the annotation burden from 35.2 ± 12.9 min to 10.6 ± 1.85 min per case, achieving an average efficiency gain of 69.7% compared to full manual annotation. This design is particularly effective for advanced-stage",
+        "anchored_numbers": [
+          "69.7"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13655109",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='Sec18']",
+          "verbatim_quote": "evaluation of clinical workflow efficiency was based on a pilot cohort of 20 liver cases; while an average time saving of 69.80% was observed, the actual reduction in workload may vary—approximating 30% for patients with",
+          "anchored_numbers": [
+            "69.80"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "annotation time saving relative to full manual annotation",
+            "arm": "SAMG-assisted",
+            "time": "mean per case, pilot cohort",
+            "population": "20 liver tumor cases",
+            "adjustment": "none (unadjusted)",
+            "scale": "percent",
+            "unit": "%",
+            "location": "Methods, annotation time paragraph (Table 2 reports 69.7%)",
+            "value": 69.7,
+            "decimals": 1
+          },
+          "right": {
+            "endpoint": "annotation time saving relative to full manual annotation",
+            "arm": "SAMG-assisted",
+            "time": "mean per case, pilot cohort",
+            "population": "20 liver tumor cases",
+            "adjustment": "none (unadjusted)",
+            "scale": "percent",
+            "unit": "%",
+            "location": "Discussion, limitations paragraph",
+            "value": 69.8,
+            "decimals": 2
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results sentence: average efficiency gain of 69.7%",
+          "literal": "69.7"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Discussion sentence: average time saving of 69.80%",
+          "literal": "69.80"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": true,
+        "alternative_explanation_checked": true
+      },
+      "counterfactual_summary": "Printed values 69.7 (1 decimal, window 69.65 to 69.75) and 69.80 (2 decimals, window 69.795 to 69.805) do not overlap; the allowed gap is 0.055 and the observed gap is 0.100. The Table 2 means give a ratio of means of (35.2 - 10.6)/35.2 = 69.89%, with rounding bounds 69.70 to 70.07%; both printed values lie inside those bounds, so the mismatch is between the two printed statements, not between the printed means and either value. Read at one decimal, 69.80 would become 69.8 and gap exactly 0.1, which is inside the 0.1 tolerance; the paper prints two decimals, so the printed precision is used."
+    },
+    {
+      "id": "chk-2",
+      "description": "MSD-liver SAMG Dice: 0.7764 in the Results sentence that cites Table 4, 0.778 in Table 4.",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc13655109",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='Sec11']",
+        "verbatim_quote": "illustrate that SAMG achieved five-fold averaged Dice scores exceeding 0.7 on all benchmarks (MSD-liver: 0.7764, BeOne-liver: 0.7804, Kidney: 0.7882, Pancreas: 0.7054), underscoring its strong generalization",
+        "anchored_numbers": [
+          "0.7764"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13655109",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']",
+          "verbatim_quote": "Recall Precision Dice IoU FNR Recall Precision MSD-liver SAMG 0.677 0.545 0.313 0.687 0.789 0.778 0.646 0.257 0.743 0.86 nnUNet 0.643 0.52 0.354 0.646 0.772 0.658 0.544 0.302 0.698 0.741 UNETR",
+          "anchored_numbers": [
+            "0.778"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "SAMG mean Dice, MSD-liver",
+            "arm": "SAMG",
+            "time": "independent test evaluation",
+            "population": "MSD-liver independent test set, n = 23 scans",
+            "adjustment": "none",
+            "scale": "Dice coefficient",
+            "unit": "proportion",
+            "location": "Results text, robustness paragraph",
+            "value": 0.7764,
+            "decimals": 4
+          },
+          "right": {
+            "endpoint": "SAMG mean Dice, MSD-liver",
+            "arm": "SAMG",
+            "time": "independent test evaluation",
+            "population": "MSD-liver independent test set, n = 23 scans",
+            "adjustment": "none",
+            "scale": "Dice coefficient",
+            "unit": "proportion",
+            "location": "Table 4, independent test Dice",
+            "value": 0.778,
+            "decimals": 3
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results text, robustness paragraph, SAMG Dice, MSD-liver",
+          "literal": "0.7764"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 4, independent test Dice, SAMG Dice, MSD-liver",
+          "literal": "0.778"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": true,
+        "alternative_explanation_checked": true
+      },
+      "counterfactual_summary": "The sentence names Table 4 and Fig. 3A as its source; Fig. 3A is captioned as independent testing with n = 23. The gap is 0.0016 and the summed half-units allow 0.00055. The other three datasets in the same sentence agree with the independent-test column. The validation column prints 0.677 and does not fit.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-3",
+      "description": "Pancreas SAMG Dice: 0.705 in Table 4 (independent test), 0.707 in Table 5.",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc13655109",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab4']",
+        "verbatim_quote": "0.241 0.759 0.689 0.706 0.607 0.221 0.776 0.711 Pancreas SAMG 0.716 0.574 0.236 0.764 0.755 0.705 0.555 0.301 0.699 0.808 nnUNet 0.429 0.336 0.553 0.447 0.572 0.346 0.275 0.647 0.353 0.533",
+        "anchored_numbers": [
+          "0.705"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13655109",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab5']",
+          "verbatim_quote": "points 0.615 0.583 0.776 0.773 5 points 0.687 0.611 0.788 0.771 SAMG Dice 0.776 0.780 0.788 0.707 Average points 1.18 1.10 1.56 1.14 Values represent Dice Similarity Coefficient (DSC). Average",
+          "anchored_numbers": [
+            "0.707"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "SAMG mean Dice, Pancreas",
+            "arm": "SAMG",
+            "time": "independent test evaluation",
+            "population": "Pancreas independent test set, n = 57 scans",
+            "adjustment": "none",
+            "scale": "Dice coefficient",
+            "unit": "proportion",
+            "location": "Table 4, independent test Dice",
+            "value": 0.705,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "SAMG mean Dice, Pancreas",
+            "arm": "SAMG",
+            "time": "independent test evaluation",
+            "population": "Pancreas independent test set, n = 57 scans",
+            "adjustment": "none",
+            "scale": "Dice coefficient",
+            "unit": "proportion",
+            "location": "Table 5, SAMG Dice",
+            "value": 0.707,
+            "decimals": 3
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 4, independent test Dice, SAMG Dice, Pancreas",
+          "literal": "0.705"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 5, SAMG Dice, SAMG Dice, Pancreas",
+          "literal": "0.707"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": true,
+        "alternative_explanation_checked": true
+      },
+      "counterfactual_summary": "The gap is 0.002 and the summed half-units allow 0.001. Fig. 4, which plots the Table 5 comparison, prints the same test-set size (57) as Fig. 3. The Results text gives 0.7054, which agrees with Table 4 and not with Table 5. No separate SAMG run is described for Table 5.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-4",
+      "description": "MSD-liver SAMG Dice: 0.778 in Table 4 (independent test), 0.776 in Table 5.",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc13655109",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab4']",
+        "verbatim_quote": "Recall Precision Dice IoU FNR Recall Precision MSD-liver SAMG 0.677 0.545 0.313 0.687 0.789 0.778 0.646 0.257 0.743 0.86 nnUNet 0.643 0.52 0.354 0.646 0.772 0.658 0.544 0.302 0.698 0.741 UNETR",
+        "anchored_numbers": [
+          "0.778"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13655109",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab5']",
+          "verbatim_quote": "points 0.615 0.583 0.776 0.773 5 points 0.687 0.611 0.788 0.771 SAMG Dice 0.776 0.780 0.788 0.707 Average points 1.18 1.10 1.56 1.14 Values represent Dice Similarity Coefficient (DSC). Average",
+          "anchored_numbers": [
+            "0.776"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "SAMG mean Dice, MSD-liver",
+            "arm": "SAMG",
+            "time": "independent test evaluation",
+            "population": "MSD-liver independent test set, n = 23 scans",
+            "adjustment": "none",
+            "scale": "Dice coefficient",
+            "unit": "proportion",
+            "location": "Table 4, independent test Dice",
+            "value": 0.778,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "SAMG mean Dice, MSD-liver",
+            "arm": "SAMG",
+            "time": "independent test evaluation",
+            "population": "MSD-liver independent test set, n = 23 scans",
+            "adjustment": "none",
+            "scale": "Dice coefficient",
+            "unit": "proportion",
+            "location": "Table 5, SAMG Dice",
+            "value": 0.776,
+            "decimals": 3
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 4, independent test Dice, SAMG Dice, MSD-liver",
+          "literal": "0.778"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 5, SAMG Dice, SAMG Dice, MSD-liver",
+          "literal": "0.776"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": true,
+        "alternative_explanation_checked": true
+      },
+      "counterfactual_summary": "The gap is 0.002 and the summed half-units allow 0.001. The Results text gives 0.7764, which agrees with Table 5 and not with Table 4. The test-set size printed for both comparisons is 23. No separate SAMG run is described for Table 5.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-5",
+      "description": "BeOne-liver SAMG Dice: 0.7804 in the Results text, 0.780 in Table 4.",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13655109",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='Sec11']",
+        "verbatim_quote": "illustrate that SAMG achieved five-fold averaged Dice scores exceeding 0.7 on all benchmarks (MSD-liver: 0.7764, BeOne-liver: 0.7804, Kidney: 0.7882, Pancreas: 0.7054), underscoring its strong generalization",
+        "anchored_numbers": [
+          "0.7804"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13655109",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']",
+          "verbatim_quote": "BeOne-liver SAMG 0.784 0.663 0.213 0.787 0.81 0.780 0.65 0.239 0.761 0.827",
+          "anchored_numbers": [
+            "0.780"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "SAMG mean Dice, BeOne-liver",
+            "arm": "SAMG",
+            "time": "independent test evaluation",
+            "population": "BeOne-liver independent test set, n = 155 scans",
+            "adjustment": "none",
+            "scale": "Dice coefficient",
+            "unit": "proportion",
+            "location": "Results text, robustness paragraph",
+            "value": 0.7804,
+            "decimals": 4
+          },
+          "right": {
+            "endpoint": "SAMG mean Dice, BeOne-liver",
+            "arm": "SAMG",
+            "time": "independent test evaluation",
+            "population": "BeOne-liver independent test set, n = 155 scans",
+            "adjustment": "none",
+            "scale": "Dice coefficient",
+            "unit": "proportion",
+            "location": "Table 4, independent test Dice",
+            "value": 0.78,
+            "decimals": 3
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results text, robustness paragraph, SAMG Dice, BeOne-liver",
+          "literal": "0.7804"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 4, independent test Dice, SAMG Dice, BeOne-liver",
+          "literal": "0.780"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Performance is reported on independent test sets."
+      },
+      "counterfactual_summary": "0.7804 rounds to the printed 0.780."
+    },
+    {
+      "id": "chk-6",
+      "description": "Kidney SAMG Dice: 0.7882 in the Results text, 0.788 in Table 4.",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13655109",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='Sec11']",
+        "verbatim_quote": "illustrate that SAMG achieved five-fold averaged Dice scores exceeding 0.7 on all benchmarks (MSD-liver: 0.7764, BeOne-liver: 0.7804, Kidney: 0.7882, Pancreas: 0.7054), underscoring its strong generalization",
+        "anchored_numbers": [
+          "0.7882"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13655109",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']",
+          "verbatim_quote": "Kidney SAMG 0.811 0.697 0.188 0.812 0.849 0.788 0.667 0.188 0.812 0.829",
+          "anchored_numbers": [
+            "0.788"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "SAMG mean Dice, Kidney",
+            "arm": "SAMG",
+            "time": "independent test evaluation",
+            "population": "Kidney independent test set, n = 41 scans",
+            "adjustment": "none",
+            "scale": "Dice coefficient",
+            "unit": "proportion",
+            "location": "Results text, robustness paragraph",
+            "value": 0.7882,
+            "decimals": 4
+          },
+          "right": {
+            "endpoint": "SAMG mean Dice, Kidney",
+            "arm": "SAMG",
+            "time": "independent test evaluation",
+            "population": "Kidney independent test set, n = 41 scans",
+            "adjustment": "none",
+            "scale": "Dice coefficient",
+            "unit": "proportion",
+            "location": "Table 4, independent test Dice",
+            "value": 0.788,
+            "decimals": 3
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results text, robustness paragraph, SAMG Dice, Kidney",
+          "literal": "0.7882"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 4, independent test Dice, SAMG Dice, Kidney",
+          "literal": "0.788"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Performance is reported on independent test sets."
+      },
+      "counterfactual_summary": "0.7882 rounds to the printed 0.788."
+    },
+    {
+      "id": "chk-7",
+      "description": "Pancreas SAMG Dice: 0.7054 in the Results text, 0.705 in Table 4.",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13655109",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='Sec11']",
+        "verbatim_quote": "illustrate that SAMG achieved five-fold averaged Dice scores exceeding 0.7 on all benchmarks (MSD-liver: 0.7764, BeOne-liver: 0.7804, Kidney: 0.7882, Pancreas: 0.7054), underscoring its strong generalization",
+        "anchored_numbers": [
+          "0.7054"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13655109",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']",
+          "verbatim_quote": "0.241 0.759 0.689 0.706 0.607 0.221 0.776 0.711 Pancreas SAMG 0.716 0.574 0.236 0.764 0.755 0.705 0.555 0.301 0.699 0.808 nnUNet 0.429 0.336 0.553 0.447 0.572 0.346 0.275 0.647 0.353 0.533",
+          "anchored_numbers": [
+            "0.705"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "SAMG mean Dice, Pancreas",
+            "arm": "SAMG",
+            "time": "independent test evaluation",
+            "population": "Pancreas independent test set, n = 57 scans",
+            "adjustment": "none",
+            "scale": "Dice coefficient",
+            "unit": "proportion",
+            "location": "Results text, robustness paragraph",
+            "value": 0.7054,
+            "decimals": 4
+          },
+          "right": {
+            "endpoint": "SAMG mean Dice, Pancreas",
+            "arm": "SAMG",
+            "time": "independent test evaluation",
+            "population": "Pancreas independent test set, n = 57 scans",
+            "adjustment": "none",
+            "scale": "Dice coefficient",
+            "unit": "proportion",
+            "location": "Table 4, independent test Dice",
+            "value": 0.705,
+            "decimals": 3
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results text, robustness paragraph, SAMG Dice, Pancreas",
+          "literal": "0.7054"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 4, independent test Dice, SAMG Dice, Pancreas",
+          "literal": "0.705"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Performance is reported on independent test sets."
+      },
+      "counterfactual_summary": "0.7054 rounds to the printed 0.705."
+    }
+  ],
+  "severity_tier": "tier2_table_arithmetic",
+  "headline_finding_impact": "does_not_affect_headline"
+}
