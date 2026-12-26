@@ -1,0 +1,909 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc10869356",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This paper describes a method that uses large language models to pull structured facts, such as which material is doped with which element, out of materials-science text. The audit recalculated 14 F1 scores (a combined measure of precision and recall) from the precision and recall printed beside each one in the host-dopant and manual-scoring tables. All 14 agree with their printed values within rounding, and the largest gap is 0.0004. Averaged scores for the general and metal-organic framework tasks were not tested, because the paper does not say whether F1 was computed from averaged precision and recall or averaged across folds.",
+  "work_meta": {
+    "title": "Structured information extraction from scientific text with large language models.",
+    "doi": "10.1038/s41467-024-45563-x",
+    "pmcid": "PMC10869356",
+    "openalex_id": "",
+    "pub_year": 2024,
+    "journal_name": "Nature communications",
+    "journal_issn": "2041-1723",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "John Dagdelen",
+        "orcid": "0000-0003-2181-4815",
+        "position": "first"
+      },
+      {
+        "name": "Alexander Dunn",
+        "orcid": "0000-0002-8567-1879",
+        "position": "middle"
+      },
+      {
+        "name": "Sanghoon Lee",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Nicholas Walker",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Anubhav Jain",
+        "orcid": "0000-0001-5893-9967",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Lawrence Berkeley National Laboratory",
+        "ror": null
+      },
+      {
+        "name": "University of California",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Llama-2 Doping-JSON host-dopant F1 of 0.821 is the highest F1 in the doping task",
+      "location": "Table 4, Llama-2 Doping-JSON row; Results, Relation extraction performance",
+      "status": "pass",
+      "check_id": "chk-t4-llama2-doping-json-f1"
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: three materials information-extraction tasks tested, with outputs as sentences or JSON",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "The abstract prints no counts, percentages or statistics to recompute."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 training sample counts: 413 doping sentences, 507 MOF abstracts, 634 general abstracts",
+      "location": "Table 1",
+      "status": "untested",
+      "reason": "Sample counts only; no statistic is printed to recompute. The 413 doping sentences agree with the Methods text, which also gives 413 relevant sentences."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 host-dopant GPT-3 row (0.772, 0.684, 0.726) and Llama-2 row (0.836, 0.807, 0.821)",
+      "location": "Table 2, Doping host-dopant row",
+      "status": "explained",
+      "reason": "Same models and hold-out set as the Table 4 rows. The GPT-3 F1 prints 0.726 here and 0.725 in Table 4; both lie inside the rounding range of the printed precision and recall (0.72484 to 0.72584). Counted once through the Table 4 checks."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 general and MOF F1 values (18 values, nine rows by two models)",
+      "location": "Table 2, General and MOF rows",
+      "status": "inconclusive",
+      "reason": "The caption says these scores are averages over five cross-validation sets, and the paper does not say whether F1 was computed from averaged precision and recall or averaged per fold. Under the first reading the printed F1 should equal the harmonic mean of the printed precision and recall; under the second it need not. The largest gap under the first reading is 0.181 (Llama-2, MOF name-formula), and the gaps are large enough that the averaging method decides the result. Per-fold values are not printed, so no check was sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 formula row: recall 0.943, precision 0.943, F1 0.943",
+      "location": "Table 3, formula row",
+      "status": "pass",
+      "check_id": "chk-t3-formula-f1"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 manual-score row: name F1 0.818",
+      "location": "Table 3, name row",
+      "status": "pass",
+      "check_id": "chk-t3-name-f1"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 manual-score row: acronym F1 0.500",
+      "location": "Table 3, acronym row",
+      "status": "pass",
+      "check_id": "chk-t3-acronym-f1"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 manual-score row: applications F1 0.832",
+      "location": "Table 3, applications row",
+      "status": "pass",
+      "check_id": "chk-t3-applications-f1"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 manual-score row: structure or phase F1 0.829",
+      "location": "Table 3, structure or phase row",
+      "status": "pass",
+      "check_id": "chk-t3-structure-or-phase-f1"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 manual-score row: description F1 0.704",
+      "location": "Table 3, description row",
+      "status": "pass",
+      "check_id": "chk-t3-description-f1"
+    },
+    {
+      "role": "table",
+      "claim": "Table 4 GPT-3 Doping-JSON row (0.772, 0.684, 0.725)",
+      "location": "Table 4",
+      "status": "pass",
+      "check_id": "chk-t4-gpt3-doping-json-f1"
+    },
+    {
+      "role": "table",
+      "claim": "Table 4 GPT-3 Doping-English row (0.803, 0.754, 0.778)",
+      "location": "Table 4",
+      "status": "pass",
+      "check_id": "chk-t4-gpt3-doping-english-f1"
+    },
+    {
+      "role": "table",
+      "claim": "Table 4 GPT-3 DopingExtra-English row (0.820, 0.798, 0.809)",
+      "location": "Table 4",
+      "status": "pass",
+      "check_id": "chk-t4-gpt3-dopingextra-english-f1"
+    },
+    {
+      "role": "table",
+      "claim": "Table 4 Llama-2 Doping-English row (0.787, 0.842, 0.814)",
+      "location": "Table 4",
+      "status": "pass",
+      "check_id": "chk-t4-llama2-doping-english-f1"
+    },
+    {
+      "role": "table",
+      "claim": "Table 4 Llama-2 DopingExtra-English row (0.694, 0.815, 0.750)",
+      "location": "Table 4",
+      "status": "pass",
+      "check_id": "chk-t4-llama2-dopingextra-english-f1"
+    },
+    {
+      "role": "table",
+      "claim": "Table 4 MatBERT-Proximity baseline row (0.377, 0.403, 0.390)",
+      "location": "Table 4",
+      "status": "pass",
+      "check_id": "chk-t4-matbert-proximity-f1"
+    },
+    {
+      "role": "table",
+      "claim": "Table 4 seq2rel baseline row (0.420, 0.605, 0.496)",
+      "location": "Table 4",
+      "status": "pass",
+      "check_id": "chk-t4-seq2rel-f1"
+    },
+    {
+      "role": "results",
+      "claim": "Llama-2 scores are on average 20 to 30 percent lower than their GPT-3 counterparts",
+      "location": "Results, Relation extraction performance",
+      "status": "inconclusive",
+      "reason": "Computed from Table 2: mean relative shortfall over the nine general and MOF row pairs is 14.6 percent (mean of per-row shortfalls), 15.5 percent (pooled), 8.5 percent (general rows) and 22.7 percent (MOF rows). The sentence does not state which average it means, and the general and MOF values rest on the unstated averaging scheme, so no check was sealed."
+    },
+    {
+      "role": "results",
+      "claim": "Acronyms appear in only 52 abstracts, about 9 percent of the documents",
+      "location": "Results, Manual scores",
+      "status": "inconclusive",
+      "reason": "52 of the 634 general-materials abstracts printed in Table 1 is 8.2 percent. 9.0 percent would require a denominator of 576, which is not printed. The sentence is approximate and its denominator is not stated, so no check was sealed."
+    },
+    {
+      "role": "methods",
+      "claim": "General-materials dataset of about 650 entries",
+      "location": "Methods, General materials dataset",
+      "status": "inconclusive",
+      "reason": "Printed as approximately 650 entries; Table 1 prints 634 abstracts. The approximate total and the unit differ, so the pair is not a deterministic comparison."
+    },
+    {
+      "role": "figure",
+      "claim": "Annotation time reductions of 57 percent (n = 300 model) and about 60 percent per token",
+      "location": "Figure 3 caption and Results",
+      "status": "unavailable",
+      "reason": "Values exist only in a figure image and were not read."
+    },
+    {
+      "role": "figure",
+      "claim": "Test-set scores versus training-set size for the Doping-English schema",
+      "location": "Figure 4",
+      "status": "unavailable",
+      "reason": "Values exist only in a figure image and were not read."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Tables 1 to 3 (class support) and Supplementary Notes",
+      "location": "Supplementary information",
+      "status": "unavailable",
+      "reason": "Supplementary files were not retrieved."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-t4-gpt3-doping-json-f1",
+      "claim": "Table 4, GPT-3 Doping-JSON: printed F1 0.725 compared with the harmonic mean of printed precision 0.772 and printed recall 0.684.",
+      "description": "Table 4, GPT-3 Doping-JSON: printed F1 0.725 compared with the harmonic mean of printed precision 0.772 and printed recall 0.684. Table 4 row GPT-3 Doping-JSON",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc10869356",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "match) F 1 (exact match) MatBERT-Proximity n/a 0.377 0.403 0.390 Seq2rel n/a 0.420 0.605 0.496 GPT-3 Doping-JSON 0.772 0.684 0.725 GPT-3 Doping-English 0.803 0.754 0.778 GPT-3 DopingExtra-English 0.820 0.798 0.809 Llama-2",
+        "xpath": ".//table-wrap[@id='Tab4']",
+        "anchored_numbers": [
+          "0.772",
+          "0.684",
+          "0.725"
+        ]
+      },
+      "additional_locators": [],
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Precision column, Table 4 row GPT-3 Doping-JSON",
+          "literal": "0.772"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Recall column, Table 4 row GPT-3 Doping-JSON",
+          "literal": "0.684"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "F1 column, Table 4 row GPT-3 Doping-JSON",
+          "literal": "0.725"
+        }
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.772,
+        "reported_recall": 0.684,
+        "reported_f1": 0.725,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "F 1 scores for each relation are calculated as"
+      },
+      "counterfactual_summary": "Printed precision 0.772 and recall 0.684 give a harmonic-mean F1 of 0.7253 (derived). Over the rounding bounds of the two printed inputs (each +/-0.0005), the derived F1 lies between 0.7248 and 0.7258. The printed F1 0.725 (printed) lies inside that range, and the gap from the point value is 0.0003, below the kernel tolerance of 0.008. Printed values are from the hold-out or manual-score table; F1 is recomputed, not read from a figure."
+    },
+    {
+      "id": "chk-t4-gpt3-doping-english-f1",
+      "claim": "Table 4, GPT-3 Doping-English: printed F1 0.778 compared with the harmonic mean of printed precision 0.803 and printed recall 0.754.",
+      "description": "Table 4, GPT-3 Doping-English: printed F1 0.778 compared with the harmonic mean of printed precision 0.803 and printed recall 0.754. Table 4 row GPT-3 Doping-English",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc10869356",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "MatBERT-Proximity n/a 0.377 0.403 0.390 Seq2rel n/a 0.420 0.605 0.496 GPT-3 Doping-JSON 0.772 0.684 0.725 GPT-3 Doping-English 0.803 0.754 0.778 GPT-3 DopingExtra-English 0.820 0.798 0.809 Llama-2 Doping-JSON 0.836 a 0.807 0.821 Llama-2",
+        "xpath": ".//table-wrap[@id='Tab4']",
+        "anchored_numbers": [
+          "0.803",
+          "0.754",
+          "0.778"
+        ]
+      },
+      "additional_locators": [],
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Precision column, Table 4 row GPT-3 Doping-English",
+          "literal": "0.803"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Recall column, Table 4 row GPT-3 Doping-English",
+          "literal": "0.754"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "F1 column, Table 4 row GPT-3 Doping-English",
+          "literal": "0.778"
+        }
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.803,
+        "reported_recall": 0.754,
+        "reported_f1": 0.778,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "F 1 scores for each relation are calculated as"
+      },
+      "counterfactual_summary": "Printed precision 0.803 and recall 0.754 give a harmonic-mean F1 of 0.7777 (derived). Over the rounding bounds of the two printed inputs (each +/-0.0005), the derived F1 lies between 0.7772 and 0.7782. The printed F1 0.778 (printed) lies inside that range, and the gap from the point value is 0.0003, below the kernel tolerance of 0.008. Printed values are from the hold-out or manual-score table; F1 is recomputed, not read from a figure."
+    },
+    {
+      "id": "chk-t4-gpt3-dopingextra-english-f1",
+      "claim": "Table 4, GPT-3 DopingExtra-English: printed F1 0.809 compared with the harmonic mean of printed precision 0.820 and printed recall 0.798.",
+      "description": "Table 4, GPT-3 DopingExtra-English: printed F1 0.809 compared with the harmonic mean of printed precision 0.820 and printed recall 0.798. Table 4 row GPT-3 DopingExtra-English",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc10869356",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.420 0.605 0.496 GPT-3 Doping-JSON 0.772 0.684 0.725 GPT-3 Doping-English 0.803 0.754 0.778 GPT-3 DopingExtra-English 0.820 0.798 0.809 Llama-2 Doping-JSON 0.836 a 0.807 0.821 Llama-2 Doping-English 0.787 0.842 0.814 Llama-2 DopingExtra-English",
+        "xpath": ".//table-wrap[@id='Tab4']",
+        "anchored_numbers": [
+          "0.820",
+          "0.798",
+          "0.809"
+        ]
+      },
+      "additional_locators": [],
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Precision column, Table 4 row GPT-3 DopingExtra-English",
+          "literal": "0.820"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Recall column, Table 4 row GPT-3 DopingExtra-English",
+          "literal": "0.798"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "F1 column, Table 4 row GPT-3 DopingExtra-English",
+          "literal": "0.809"
+        }
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.82,
+        "reported_recall": 0.798,
+        "reported_f1": 0.809,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "F 1 scores for each relation are calculated as"
+      },
+      "counterfactual_summary": "Printed precision 0.820 and recall 0.798 give a harmonic-mean F1 of 0.8089 (derived). Over the rounding bounds of the two printed inputs (each +/-0.0005), the derived F1 lies between 0.8084 and 0.8094. The printed F1 0.809 (printed) lies inside that range, and the gap from the point value is 0.0001, below the kernel tolerance of 0.008. Printed values are from the hold-out or manual-score table; F1 is recomputed, not read from a figure."
+    },
+    {
+      "id": "chk-t4-llama2-doping-json-f1",
+      "claim": "Table 4, Llama-2 Doping-JSON: printed F1 0.821 compared with the harmonic mean of printed precision 0.836 and printed recall 0.807.",
+      "description": "Table 4, Llama-2 Doping-JSON: printed F1 0.821 compared with the harmonic mean of printed precision 0.836 and printed recall 0.807. Table 4 row Llama-2 Doping-JSON",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc10869356",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.684 0.725 GPT-3 Doping-English 0.803 0.754 0.778 GPT-3 DopingExtra-English 0.820 0.798 0.809 Llama-2 Doping-JSON 0.836 a 0.807 0.821 Llama-2 Doping-English 0.787 0.842 0.814 Llama-2 DopingExtra-English 0.694 0.815 0.750 NERRE",
+        "xpath": ".//table-wrap[@id='Tab4']",
+        "anchored_numbers": [
+          "0.836",
+          "0.807",
+          "0.821"
+        ]
+      },
+      "additional_locators": [],
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Precision column, Table 4 row Llama-2 Doping-JSON",
+          "literal": "0.836"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Recall column, Table 4 row Llama-2 Doping-JSON",
+          "literal": "0.807"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "F1 column, Table 4 row Llama-2 Doping-JSON",
+          "literal": "0.821"
+        }
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.836,
+        "reported_recall": 0.807,
+        "reported_f1": 0.821,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "F 1 scores for each relation are calculated as"
+      },
+      "counterfactual_summary": "Printed precision 0.836 and recall 0.807 give a harmonic-mean F1 of 0.8212 (derived). Over the rounding bounds of the two printed inputs (each +/-0.0005), the derived F1 lies between 0.8207 and 0.8217. The printed F1 0.821 (printed) lies inside that range, and the gap from the point value is 0.0002, below the kernel tolerance of 0.008. Printed values are from the hold-out or manual-score table; F1 is recomputed, not read from a figure."
+    },
+    {
+      "id": "chk-t4-llama2-doping-english-f1",
+      "claim": "Table 4, Llama-2 Doping-English: printed F1 0.814 compared with the harmonic mean of printed precision 0.787 and printed recall 0.842.",
+      "description": "Table 4, Llama-2 Doping-English: printed F1 0.814 compared with the harmonic mean of printed precision 0.787 and printed recall 0.842. Table 4 row Llama-2 Doping-English",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc10869356",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.778 GPT-3 DopingExtra-English 0.820 0.798 0.809 Llama-2 Doping-JSON 0.836 a 0.807 0.821 Llama-2 Doping-English 0.787 0.842 0.814 Llama-2 DopingExtra-English 0.694 0.815 0.750 NERRE exact match scores are evaluated on a",
+        "xpath": ".//table-wrap[@id='Tab4']",
+        "anchored_numbers": [
+          "0.787",
+          "0.842",
+          "0.814"
+        ]
+      },
+      "additional_locators": [],
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Precision column, Table 4 row Llama-2 Doping-English",
+          "literal": "0.787"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Recall column, Table 4 row Llama-2 Doping-English",
+          "literal": "0.842"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "F1 column, Table 4 row Llama-2 Doping-English",
+          "literal": "0.814"
+        }
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.787,
+        "reported_recall": 0.842,
+        "reported_f1": 0.814,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "F 1 scores for each relation are calculated as"
+      },
+      "counterfactual_summary": "Printed precision 0.787 and recall 0.842 give a harmonic-mean F1 of 0.8136 (derived). Over the rounding bounds of the two printed inputs (each +/-0.0005), the derived F1 lies between 0.8131 and 0.8141. The printed F1 0.814 (printed) lies inside that range, and the gap from the point value is 0.0004, below the kernel tolerance of 0.008. Printed values are from the hold-out or manual-score table; F1 is recomputed, not read from a figure."
+    },
+    {
+      "id": "chk-t4-llama2-dopingextra-english-f1",
+      "claim": "Table 4, Llama-2 DopingExtra-English: printed F1 0.750 compared with the harmonic mean of printed precision 0.694 and printed recall 0.815.",
+      "description": "Table 4, Llama-2 DopingExtra-English: printed F1 0.750 compared with the harmonic mean of printed precision 0.694 and printed recall 0.815. Table 4 row Llama-2 DopingExtra-English",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc10869356",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.798 0.809 Llama-2 Doping-JSON 0.836 a 0.807 0.821 Llama-2 Doping-English 0.787 0.842 0.814 Llama-2 DopingExtra-English 0.694 0.815 0.750 NERRE exact match scores are evaluated on a per-word basis, and links are only correct if",
+        "xpath": ".//table-wrap[@id='Tab4']",
+        "anchored_numbers": [
+          "0.694",
+          "0.815",
+          "0.750"
+        ]
+      },
+      "additional_locators": [],
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Precision column, Table 4 row Llama-2 DopingExtra-English",
+          "literal": "0.694"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Recall column, Table 4 row Llama-2 DopingExtra-English",
+          "literal": "0.815"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "F1 column, Table 4 row Llama-2 DopingExtra-English",
+          "literal": "0.750"
+        }
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.694,
+        "reported_recall": 0.815,
+        "reported_f1": 0.75,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "F 1 scores for each relation are calculated as"
+      },
+      "counterfactual_summary": "Printed precision 0.694 and recall 0.815 give a harmonic-mean F1 of 0.7496 (derived). Over the rounding bounds of the two printed inputs (each +/-0.0005), the derived F1 lies between 0.7491 and 0.7502. The printed F1 0.750 (printed) lies inside that range, and the gap from the point value is 0.0004, below the kernel tolerance of 0.008. Printed values are from the hold-out or manual-score table; F1 is recomputed, not read from a figure."
+    },
+    {
+      "id": "chk-t4-matbert-proximity-f1",
+      "claim": "Table 4, MatBERT-Proximity: printed F1 0.390 compared with the harmonic mean of printed precision 0.377 and printed recall 0.403.",
+      "description": "Table 4, MatBERT-Proximity: printed F1 0.390 compared with the harmonic mean of printed precision 0.377 and printed recall 0.403. Table 4 row MatBERT-Proximity",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc10869356",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "extraction task Model Schema Precision (exact match) Recall (exact match) F 1 (exact match) MatBERT-Proximity n/a 0.377 0.403 0.390 Seq2rel n/a 0.420 0.605 0.496 GPT-3 Doping-JSON 0.772 0.684 0.725 GPT-3 Doping-English 0.803",
+        "xpath": ".//table-wrap[@id='Tab4']",
+        "anchored_numbers": [
+          "0.377",
+          "0.403",
+          "0.390"
+        ]
+      },
+      "additional_locators": [],
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Precision column, Table 4 row MatBERT-Proximity",
+          "literal": "0.377"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Recall column, Table 4 row MatBERT-Proximity",
+          "literal": "0.403"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "F1 column, Table 4 row MatBERT-Proximity",
+          "literal": "0.390"
+        }
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.377,
+        "reported_recall": 0.403,
+        "reported_f1": 0.39,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "F 1 scores for each relation are calculated as"
+      },
+      "counterfactual_summary": "Printed precision 0.377 and recall 0.403 give a harmonic-mean F1 of 0.3896 (derived). Over the rounding bounds of the two printed inputs (each +/-0.0005), the derived F1 lies between 0.3891 and 0.3901. The printed F1 0.390 (printed) lies inside that range, and the gap from the point value is 0.0004, below the kernel tolerance of 0.008. Printed values are from the hold-out or manual-score table; F1 is recomputed, not read from a figure."
+    },
+    {
+      "id": "chk-t4-seq2rel-f1",
+      "claim": "Table 4, seq2rel: printed F1 0.496 compared with the harmonic mean of printed precision 0.420 and printed recall 0.605.",
+      "description": "Table 4, seq2rel: printed F1 0.496 compared with the harmonic mean of printed precision 0.420 and printed recall 0.605. Table 4 row seq2rel",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc10869356",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(exact match) Recall (exact match) F 1 (exact match) MatBERT-Proximity n/a 0.377 0.403 0.390 Seq2rel n/a 0.420 0.605 0.496 GPT-3 Doping-JSON 0.772 0.684 0.725 GPT-3 Doping-English 0.803 0.754 0.778 GPT-3 DopingExtra-English",
+        "xpath": ".//table-wrap[@id='Tab4']",
+        "anchored_numbers": [
+          "0.420",
+          "0.605",
+          "0.496"
+        ]
+      },
+      "additional_locators": [],
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Precision column, Table 4 row seq2rel",
+          "literal": "0.420"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Recall column, Table 4 row seq2rel",
+          "literal": "0.605"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "F1 column, Table 4 row seq2rel",
+          "literal": "0.496"
+        }
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.42,
+        "reported_recall": 0.605,
+        "reported_f1": 0.496,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "F 1 scores for each relation are calculated as"
+      },
+      "counterfactual_summary": "Printed precision 0.420 and recall 0.605 give a harmonic-mean F1 of 0.4958 (derived). Over the rounding bounds of the two printed inputs (each +/-0.0005), the derived F1 lies between 0.4953 and 0.4963. The printed F1 0.496 (printed) lies inside that range, and the gap from the point value is 0.0002, below the kernel tolerance of 0.008. Printed values are from the hold-out or manual-score table; F1 is recomputed, not read from a figure."
+    },
+    {
+      "id": "chk-t3-formula-f1",
+      "claim": "Table 3, formula: printed F1 0.943 compared with the harmonic mean of printed precision 0.943 and printed recall 0.943.",
+      "description": "Table 3, formula: printed F1 0.943 compared with the harmonic mean of printed precision 0.943 and printed recall 0.943. Table 3 row formula",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc10869356",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "GPT-3 with General-JSON schema Entity Extraction recall Extraction precision Extraction F 1 formula 0.943 0.943 0.943 name 0.692 1.0 0.818 acronym 0.667 0.400 0.500 applications 0.797 0.870 0.832 structure or",
+        "xpath": ".//table-wrap[@id='Tab3']",
+        "anchored_numbers": [
+          "0.943",
+          "0.943",
+          "0.943"
+        ]
+      },
+      "additional_locators": [],
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Precision column, Table 3 row formula",
+          "literal": "0.943"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Recall column, Table 3 row formula",
+          "literal": "0.943"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "F1 column, Table 3 row formula",
+          "literal": "0.943"
+        }
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.943,
+        "reported_recall": 0.943,
+        "reported_f1": 0.943,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "it constitutes a basis for precision, recall, and F 1"
+      },
+      "counterfactual_summary": "Printed precision 0.943 and recall 0.943 give a harmonic-mean F1 of 0.9430 (derived). Over the rounding bounds of the two printed inputs (each +/-0.0005), the derived F1 lies between 0.9425 and 0.9435. The printed F1 0.943 (printed) lies inside that range, and the gap from the point value is 0.0000, below the kernel tolerance of 0.008. Printed values are from the hold-out or manual-score table; F1 is recomputed, not read from a figure."
+    },
+    {
+      "id": "chk-t3-name-f1",
+      "claim": "Table 3, name: printed F1 0.818 compared with the harmonic mean of printed precision 1.0 and printed recall 0.692.",
+      "description": "Table 3, name: printed F1 0.818 compared with the harmonic mean of printed precision 1.0 and printed recall 0.692. Table 3 row name",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc10869356",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "schema Entity Extraction recall Extraction precision Extraction F 1 formula 0.943 0.943 0.943 name 0.692 1.0 0.818 acronym 0.667 0.400 0.500 applications 0.797 0.870 0.832 structure or phase 0.754 0.920 0.829",
+        "xpath": ".//table-wrap[@id='Tab3']",
+        "anchored_numbers": [
+          "1.0",
+          "0.692",
+          "0.818"
+        ]
+      },
+      "additional_locators": [],
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Precision column, Table 3 row name",
+          "literal": "1.0"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Recall column, Table 3 row name",
+          "literal": "0.692"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "F1 column, Table 3 row name",
+          "literal": "0.818"
+        }
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 1.0,
+        "reported_recall": 0.692,
+        "reported_f1": 0.818,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "it constitutes a basis for precision, recall, and F 1"
+      },
+      "counterfactual_summary": "Printed precision 1.0 and recall 0.692 give a harmonic-mean F1 of 0.8180 (derived). Over the rounding bounds of the two printed inputs (each +/-0.0005), the derived F1 lies between 0.8175 and 0.8185. The printed F1 0.818 (printed) lies inside that range, and the gap from the point value is 0.0000, below the kernel tolerance of 0.008. Printed values are from the hold-out or manual-score table; F1 is recomputed, not read from a figure."
+    },
+    {
+      "id": "chk-t3-acronym-f1",
+      "claim": "Table 3, acronym: printed F1 0.500 compared with the harmonic mean of printed precision 0.400 and printed recall 0.667.",
+      "description": "Table 3, acronym: printed F1 0.500 compared with the harmonic mean of printed precision 0.400 and printed recall 0.667. Table 3 row acronym",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc10869356",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "recall Extraction precision Extraction F 1 formula 0.943 0.943 0.943 name 0.692 1.0 0.818 acronym 0.667 0.400 0.500 applications 0.797 0.870 0.832 structure or phase 0.754 0.920 0.829 description 0.576 0.905",
+        "xpath": ".//table-wrap[@id='Tab3']",
+        "anchored_numbers": [
+          "0.400",
+          "0.667",
+          "0.500"
+        ]
+      },
+      "additional_locators": [],
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Precision column, Table 3 row acronym",
+          "literal": "0.400"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Recall column, Table 3 row acronym",
+          "literal": "0.667"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "F1 column, Table 3 row acronym",
+          "literal": "0.500"
+        }
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.4,
+        "reported_recall": 0.667,
+        "reported_f1": 0.5,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "it constitutes a basis for precision, recall, and F 1"
+      },
+      "counterfactual_summary": "Printed precision 0.400 and recall 0.667 give a harmonic-mean F1 of 0.5001 (derived). Over the rounding bounds of the two printed inputs (each +/-0.0005), the derived F1 lies between 0.4996 and 0.5006. The printed F1 0.500 (printed) lies inside that range, and the gap from the point value is 0.0001, below the kernel tolerance of 0.008. Printed values are from the hold-out or manual-score table; F1 is recomputed, not read from a figure."
+    },
+    {
+      "id": "chk-t3-applications-f1",
+      "claim": "Table 3, applications: printed F1 0.832 compared with the harmonic mean of printed precision 0.870 and printed recall 0.797.",
+      "description": "Table 3, applications: printed F1 0.832 compared with the harmonic mean of printed precision 0.870 and printed recall 0.797. Table 3 row applications",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc10869356",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "precision Extraction F 1 formula 0.943 0.943 0.943 name 0.692 1.0 0.818 acronym 0.667 0.400 0.500 applications 0.797 0.870 0.832 structure or phase 0.754 0.920 0.829 description 0.576 0.905 0.704 Scores measure the model’s",
+        "xpath": ".//table-wrap[@id='Tab3']",
+        "anchored_numbers": [
+          "0.870",
+          "0.797",
+          "0.832"
+        ]
+      },
+      "additional_locators": [],
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Precision column, Table 3 row applications",
+          "literal": "0.870"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Recall column, Table 3 row applications",
+          "literal": "0.797"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "F1 column, Table 3 row applications",
+          "literal": "0.832"
+        }
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.87,
+        "reported_recall": 0.797,
+        "reported_f1": 0.832,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "it constitutes a basis for precision, recall, and F 1"
+      },
+      "counterfactual_summary": "Printed precision 0.870 and recall 0.797 give a harmonic-mean F1 of 0.8319 (derived). Over the rounding bounds of the two printed inputs (each +/-0.0005), the derived F1 lies between 0.8314 and 0.8324. The printed F1 0.832 (printed) lies inside that range, and the gap from the point value is 0.0001, below the kernel tolerance of 0.008. Printed values are from the hold-out or manual-score table; F1 is recomputed, not read from a figure."
+    },
+    {
+      "id": "chk-t3-structure-or-phase-f1",
+      "claim": "Table 3, structure or phase: printed F1 0.829 compared with the harmonic mean of printed precision 0.920 and printed recall 0.754.",
+      "description": "Table 3, structure or phase: printed F1 0.829 compared with the harmonic mean of printed precision 0.920 and printed recall 0.754. Table 3 row structure or phase",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc10869356",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.943 0.943 name 0.692 1.0 0.818 acronym 0.667 0.400 0.500 applications 0.797 0.870 0.832 structure or phase 0.754 0.920 0.829 description 0.576 0.905 0.704 Scores measure the model’s ability to extract inter-related",
+        "xpath": ".//table-wrap[@id='Tab3']",
+        "anchored_numbers": [
+          "0.920",
+          "0.754",
+          "0.829"
+        ]
+      },
+      "additional_locators": [],
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Precision column, Table 3 row structure or phase",
+          "literal": "0.920"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Recall column, Table 3 row structure or phase",
+          "literal": "0.754"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "F1 column, Table 3 row structure or phase",
+          "literal": "0.829"
+        }
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.92,
+        "reported_recall": 0.754,
+        "reported_f1": 0.829,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "it constitutes a basis for precision, recall, and F 1"
+      },
+      "counterfactual_summary": "Printed precision 0.920 and recall 0.754 give a harmonic-mean F1 of 0.8288 (derived). Over the rounding bounds of the two printed inputs (each +/-0.0005), the derived F1 lies between 0.8283 and 0.8293. The printed F1 0.829 (printed) lies inside that range, and the gap from the point value is 0.0002, below the kernel tolerance of 0.008. Printed values are from the hold-out or manual-score table; F1 is recomputed, not read from a figure."
+    },
+    {
+      "id": "chk-t3-description-f1",
+      "claim": "Table 3, description: printed F1 0.704 compared with the harmonic mean of printed precision 0.905 and printed recall 0.576.",
+      "description": "Table 3, description: printed F1 0.704 compared with the harmonic mean of printed precision 0.905 and printed recall 0.576. Table 3 row description",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc10869356",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "acronym 0.667 0.400 0.500 applications 0.797 0.870 0.832 structure or phase 0.754 0.920 0.829 description 0.576 0.905 0.704 Scores measure the model’s ability to extract inter-related data together (i.e. assigning",
+        "xpath": ".//table-wrap[@id='Tab3']",
+        "anchored_numbers": [
+          "0.905",
+          "0.576",
+          "0.704"
+        ]
+      },
+      "additional_locators": [],
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Precision column, Table 3 row description",
+          "literal": "0.905"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Recall column, Table 3 row description",
+          "literal": "0.576"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "F1 column, Table 3 row description",
+          "literal": "0.704"
+        }
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 0.905,
+        "reported_recall": 0.576,
+        "reported_f1": 0.704,
+        "decimals": 3,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "it constitutes a basis for precision, recall, and F 1"
+      },
+      "counterfactual_summary": "Printed precision 0.905 and recall 0.576 give a harmonic-mean F1 of 0.7040 (derived). Over the rounding bounds of the two printed inputs (each +/-0.0005), the derived F1 lies between 0.7034 and 0.7045. The printed F1 0.704 (printed) lies inside that range, and the gap from the point value is 0.0000, below the kernel tolerance of 0.008. Printed values are from the hold-out or manual-score table; F1 is recomputed, not read from a figure."
+    }
+  ]
+}
