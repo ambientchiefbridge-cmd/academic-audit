@@ -1,0 +1,895 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc11567005",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This study builds computer-generated tissue images, and this audit checks the paper's printed numbers. Table 3's lung-subtype percentage of 51.4% should read 50.4% if Table 1's counts are right. The text gives 743 breast cases where Table 3 gives 734, and the Methods total of 1,327 CPTAC cases differs from the 1,328 that Table 1 sums to. Five gene-expression correlations with plain-decimal P values reproduce, but most P values printed in exponent form could only be checked by hand.",
+  "work_meta": {
+    "title": "Generative adversarial networks accurately reconstruct pan-cancer histology from pathologic, genomic, and radiographic latent features.",
+    "doi": "10.1126/sciadv.adq0856",
+    "pmcid": "PMC11567005",
+    "openalex_id": "",
+    "pub_year": 2024,
+    "journal_name": "Science advances",
+    "journal_issn": "2375-2548",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Frederick M Howard",
+        "orcid": "0000-0002-6039-1141",
+        "position": "first"
+      },
+      {
+        "name": "Hanna M Hieromnimon",
+        "orcid": "0000-0001-8727-5290",
+        "position": "middle"
+      },
+      {
+        "name": "Siddhi Ramesh",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "James Dolezal",
+        "orcid": "0000-0002-6788-7203",
+        "position": "middle"
+      },
+      {
+        "name": "Alexander T Pearson",
+        "orcid": "0000-0003-2801-7456",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Chicago",
+        "ror": null
+      },
+      {
+        "name": "Geisinger Cancer Institute",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIDCR NIH HHS",
+      "NCI NIH HHS",
+      "NIEHS NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Real and reconstructed tiles give highly correlated grade, subtype and gene-expression predictions (Tables 2 to 4)",
+      "location": "Results; Tables 2, 3 and 4",
+      "status": "inconclusive",
+      "reason": "Most printed P values use exponent notation and cannot be bound; five plain-decimal rows were checked and reproduce."
+    },
+    {
+      "role": "abstract",
+      "claim": "TCGA cohort of 8,120 cases across 29 cancer types",
+      "location": "Methods; Table 1",
+      "status": "untested",
+      "reason": "Count-only sum; Table 1 n column sums to 8,120 and tile column to 5,733,871 by hand. Count-only sums are not substantive, so no check was sealed."
+    },
+    {
+      "role": "abstract",
+      "claim": "CPTAC validation cohort size, 1,327 in Methods and 1,328 in Results",
+      "location": "Methods; Results; Table 1",
+      "status": "discrepancy",
+      "check_id": "chk-cptac-cohort-sum-vs-methods"
+    },
+    {
+      "role": "table",
+      "claim": "TCGA LUNG subtype percentages 49.6 and 51.4 against Table 1 counts",
+      "location": "Table 3, TCGA LUNG row",
+      "status": "discrepancy",
+      "check_id": "chk-t3-tcga-lung-subtype-pct"
+    },
+    {
+      "role": "table",
+      "claim": "TCGA breast histologic-subtype n of 743 in Results text",
+      "location": "Results, histologic subtype paragraph; Table 3",
+      "status": "discrepancy",
+      "check_id": "chk-text-tcga-breast-subtype-n"
+    },
+    {
+      "role": "table",
+      "claim": "CPTAC LUNG subtype percentages Adeno 49.3 and Squamous 50.7 at n = 415",
+      "location": "Table 3, CPTAC LUNG row",
+      "status": "inconclusive",
+      "reason": "Neither percentage is reachable at the printed n of 415, but both are reachable at n = 414 (204 and 210 cases). One slightly smaller denominator fits the whole pair, so the pair may rest on one case fewer than the printed n; no check was sealed."
+    },
+    {
+      "role": "table",
+      "claim": "CPTAC MKI67 real versus expression r = 0.04, P = 0.67",
+      "location": "Table 4, CPTAC MKI67",
+      "status": "pass",
+      "check_id": "chk-t4-cptac-mki67-real-expr"
+    },
+    {
+      "role": "table",
+      "claim": "CPTAC MKI67 generated versus expression r = 0.07, P = 0.51",
+      "location": "Table 4, CPTAC MKI67",
+      "status": "pass",
+      "check_id": "chk-t4-cptac-mki67-gen-expr"
+    },
+    {
+      "role": "table",
+      "claim": "CPTAC EPCAM real versus expression r = 0.1, P = 0.33",
+      "location": "Table 4, CPTAC EPCAM",
+      "status": "pass",
+      "check_id": "chk-t4-cptac-epcam-real-expr"
+    },
+    {
+      "role": "table",
+      "claim": "CPTAC EPCAM generated versus expression r = -0.04, P = 0.69",
+      "location": "Table 4, CPTAC EPCAM",
+      "status": "pass",
+      "check_id": "chk-t4-cptac-epcam-gen-expr"
+    },
+    {
+      "role": "table",
+      "claim": "CPTAC CD3G generated versus expression r = 0.21, P = 0.04",
+      "location": "Table 4, CPTAC CD3G",
+      "status": "pass",
+      "check_id": "chk-t4-cptac-cd3g-gen-expr"
+    },
+    {
+      "role": "table",
+      "claim": "Table 4 real versus expression and generated versus expression P values printed as <1 x 10^-100 (11 cells) and the TCGA COL1A1 real versus generated P of 6.88 x 10^-269",
+      "location": "Table 4, TCGA and CPTAC rows",
+      "status": "inconclusive",
+      "reason": "Exponent-notation P values cannot be bound by the kernel. Hand computation over the printed r rounding bounds gives P values far above the printed bounds; listed as unsealed with both printed values."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 and Table 3 P values in exponent notation, including TCGA LUNG 9.57 x 10^-72 and CPTAC PAAD 1.65 x 10^-39",
+      "location": "Table 2; Table 3",
+      "status": "inconclusive",
+      "reason": "Exponent-notation P values cannot be bound. Hand computation: most fall inside the rounding range of r; TCGA LUNG (r = 0.94, n = 941) does not."
+    },
+    {
+      "role": "table",
+      "claim": "Results text P = 1.01 x 10^-29 for CPTAC-PAAD (r = 0.85, n = 139)",
+      "location": "Results, grade paragraph; Table 2",
+      "status": "inconclusive",
+      "reason": "Exponent-notation P value cannot be bound. Hand computation: the rounding range for r = 0.85 at n = 139 is about 6.8 x 10^-41 to 4.6 x 10^-39, so the text value sits outside it and matches the CPTAC-HNSC row instead."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary tables S1 to S11 and supplementary figures",
+      "location": "Supplementary Materials",
+      "status": "untested",
+      "reason": "Supplementary material was not retrieved and no check used it."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-t3-tcga-lung-subtype-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "Table 3, TCGA LUNG row (n = 941): printed subtype percentages Adeno (49.6) and Squamous (51.4) against the Table 1 case counts for TCGA-LUAD (467) and TCGA-LUSC (474).",
+      "source_locator": {
+        "source_id": "pmc_pmc11567005",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Lobular (22.8) 0.94 (0.93-0.95) <1 × 10 -99 0.96 0.96 0.92 0.90 TCGA LUNG 941 Adeno (49.6) Squamous (51.4) 0.94 (0.92-0.96) 9.57 × 10 -72 0.97 0.98 0.94 0.95 TCGA ESCA 147 Adeno (44.9) Squamous (55.1)",
+        "xpath": ".//table-wrap[@id='T3']",
+        "anchored_numbers": [
+          "941",
+          "49.6",
+          "51.4"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11567005",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(0.005) TCGA LIHC 359 331,769 0.090 (0.013) 0.058 (0.019) 0.045 (0.006) 0.033 (0.004) TCGA LUAD 467 335,499 0.088 (0.010) 0.062 (0.019) 0.046 (0.007) 0.035 (0.004) TCGA LUSC 474 370,542 0.083",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "467"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11567005",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(0.004) TCGA LUAD 467 335,499 0.088 (0.010) 0.062 (0.019) 0.046 (0.007) 0.035 (0.004) TCGA LUSC 474 370,542 0.083 (0.009) 0.061 (0.019) 0.045 (0.006) 0.035 (0.004) TCGA MESO 73 42,242 0.083",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "474"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            467,
+            474
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 467,
+            "denominator": 941,
+            "reported_pct": 49.6,
+            "decimals": 1
+          },
+          {
+            "count": 474,
+            "denominator": 941,
+            "reported_pct": 51.4,
+            "decimals": 1
+          }
+        ],
+        "stated_subject_n": 941
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 1,
+          "cell": "Table 1 TCGA-LUAD n (467)",
+          "literal": "467"
+        },
+        "table.0.1": {
+          "locator": 2,
+          "cell": "Table 1 TCGA-LUSC n (474)",
+          "literal": "474"
+        },
+        "reported_percentages.0.count": {
+          "locator": 1,
+          "cell": "Table 1 TCGA-LUAD n (467)",
+          "literal": "467"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Table 3 TCGA LUNG n (941)",
+          "literal": "941"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 3 printed Adeno percentage (49.6)",
+          "literal": "49.6"
+        },
+        "reported_percentages.1.count": {
+          "locator": 2,
+          "cell": "Table 1 TCGA-LUSC n (474)",
+          "literal": "474"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 0,
+          "cell": "Table 3 TCGA LUNG n (941)",
+          "literal": "941"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 3 printed Squamous percentage (51.4)",
+          "literal": "51.4"
+        },
+        "stated_subject_n": {
+          "locator": 0,
+          "cell": "Table 3 TCGA LUNG n (941)",
+          "literal": "941"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "Table 3 has no footnote. Its caption names the source, the subtype categories and the perceptual-similarity claim only.",
+        "missing_data_footnote_quote": "All samples in the above cohorts with image tiles extractable with our Slideflow pipeline were included in the analysis"
+      },
+      "counterfactual_summary": "Derived: 467/941 = 49.63% (printed 49.6, consistent) and 474/941 = 50.37%, which rounds to 50.4, not the printed 51.4. The printed pair sums to 101.0, which cannot be a two-category partition of 941; the pair 49.6 and 50.4 sums to 100.0. Changing the units digit of 50.4 from 0 to 1 closes the gap, so this is a one-digit change. Counts would need to be 484 for 51.4 (484/941 = 51.43%).",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline"
+    },
+    {
+      "id": "chk-text-tcga-breast-subtype-n",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Results text sentence on the histologic-subtype models (TCGA breast n = 743) against the Table 3 TCGA-BRCA row (n = 734) for the same model.",
+      "source_locator": {
+        "source_id": "pmc_pmc11567005",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "227/none prostate, 477/99 uterus, 378/none bladder, and 371/none stomach), histologic subtype (743/92 breast with an additional 820 cases included from UCMC, 941/415 lung, 147/none esophageal, and 363/none",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "743",
+          "92"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11567005",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "subtype. Source n Histology (%) Pearson r P value, correlation AUROC AUROC, Gen. AP AP, Gen. TCGA BRCA 734 Ductal (77.2) Lobular (22.8) 0.94 (0.93-0.95) <1 × 10 -99 0.96 0.96 0.92 0.90 TCGA LUNG 941",
+          "xpath": ".//table-wrap[@id='T3']",
+          "anchored_numbers": [
+            "734"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "TCGA breast histologic-subtype model, cases analysed",
+            "arm": "not applicable",
+            "time": "single analysis",
+            "population": "TCGA-BRCA cases in the histologic-subtype model",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "people",
+            "location": "Results text, histologic subtype sentence",
+            "value": 743,
+            "decimals": 0
+          },
+          "right": {
+            "endpoint": "TCGA breast histologic-subtype model, cases analysed",
+            "arm": "not applicable",
+            "time": "single analysis",
+            "population": "TCGA-BRCA cases in the histologic-subtype model",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "people",
+            "location": "Table 3, TCGA BRCA row",
+            "value": 734,
+            "decimals": 0
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results text, TCGA breast subtype n (743)",
+          "literal": "743"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 3 TCGA BRCA n (734)",
+          "literal": "734"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Results text and Table 3 both describe the TCGA breast histologic-subtype model; Table 3's caption gives the same model and the same threefold cross-validation. The Table 3 percentages 77.2 and 22.8 are reproduced by 567 and 167 of 734 cases (derived: 77.25% and 22.75%, both rounding to the printed values).",
+        "alternative_explanation_checked": "No cohort difference of 9 cases is stated in the text or the caption. Derived: no integer count of 743 gives 77.2% with 22.8% as its complement (573/743 = 77.12%, 574/743 = 77.25%, 169/743 = 22.75%, 170/743 = 22.88%), so the percentages do not match a denominator of 743."
+      },
+      "counterfactual_summary": "Derived: 743 - 734 = 9. The gap is a transposition of the last two digits of 734 (734 to 743). With 734 both printed Table 3 percentages reproduce; with 743 neither does. The Results text figure is the one that disagrees with the table.",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline"
+    },
+    {
+      "id": "chk-cptac-cohort-sum-vs-methods",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Methods total for the eight CPTAC validation cohorts (n = 1327) against the sum of the eight CPTAC n values in Table 1.",
+      "source_locator": {
+        "source_id": "pmc_pmc11567005",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "and whole-slide images were selected from 29 tumor-type datasets from TCGA ( n = 8120) and 8 corresponding tumor types from CPTAC ( n = 1327) along with CPTAC AML cases ( n = 88) were used for model validation",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "1327"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11567005",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(0.006) 0.035 (0.005) TCGA UVM 80 35,766 0.075 (0.009) 0.063 (0.020) 0.045 (0.007) 0.033 (0.005) CPTAC BRCA 105 56,318 0.084 (0.008) 0.067 (0.016) 0.053 (0.008) 0.040 (0.005) CPTAC COADREAD 104 76,915 0.086",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "105"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11567005",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0.033 (0.005) CPTAC BRCA 105 56,318 0.084 (0.008) 0.067 (0.016) 0.053 (0.008) 0.040 (0.005) CPTAC COADREAD 104 76,915 0.086 (0.009) 0.071 (0.015) 0.056 (0.007) 0.041 (0.005) CPTAC GBM 177 143,858 0.080",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "104"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11567005",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(0.005) CPTAC COADREAD 104 76,915 0.086 (0.009) 0.071 (0.015) 0.056 (0.007) 0.041 (0.005) CPTAC GBM 177 143,858 0.080 (0.010) 0.062 (0.016) 0.048 (0.007) 0.038 (0.006) CPTAC HNSC 108 35,064 0.080",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "177"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11567005",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0.041 (0.005) CPTAC GBM 177 143,858 0.080 (0.010) 0.062 (0.016) 0.048 (0.007) 0.038 (0.006) CPTAC HNSC 108 35,064 0.080 (0.009) 0.062 (0.018) 0.049 (0.007) 0.038 (0.005) CPTAC LUAD 221 425,473 0.087",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "108"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11567005",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0.038 (0.006) CPTAC HNSC 108 35,064 0.080 (0.009) 0.062 (0.018) 0.049 (0.007) 0.038 (0.005) CPTAC LUAD 221 425,473 0.087 (0.009) 0.057 (0.012) 0.048 (0.006) 0.038 (0.004) CPTAC LUSC 202 359,394 0.081",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "221"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11567005",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0.038 (0.005) CPTAC LUAD 221 425,473 0.087 (0.009) 0.057 (0.012) 0.048 (0.006) 0.038 (0.004) CPTAC LUSC 202 359,394 0.081 (0.008) 0.066 (0.021) 0.046 (0.006) 0.036 (0.004) CPTAC PAAD 164 99,093 0.082",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "202"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11567005",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0.038 (0.004) CPTAC LUSC 202 359,394 0.081 (0.008) 0.066 (0.021) 0.046 (0.006) 0.036 (0.004) CPTAC PAAD 164 99,093 0.082 (0.009) 0.059 (0.016) 0.049 (0.008) 0.037 (0.006) CPTAC UCEC 247 184,767 0.083",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "164"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11567005",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0.036 (0.004) CPTAC PAAD 164 99,093 0.082 (0.009) 0.059 (0.016) 0.049 (0.008) 0.037 (0.006) CPTAC UCEC 247 184,767 0.083 (0.010) 0.074 (0.021) 0.049 (0.008) 0.038 (0.006)",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "247"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            105,
+            104,
+            177,
+            108,
+            221,
+            202,
+            164,
+            247
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 1327
+        }
+      },
+      "input_bindings": {
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Methods printed CPTAC total (n = 1327)",
+          "literal": "1327"
+        },
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "Table 1 CPTAC BRCA n",
+          "literal": "105"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "Table 1 CPTAC COADREAD n",
+          "literal": "104"
+        },
+        "inputs.parts.2": {
+          "locator": 3,
+          "cell": "Table 1 CPTAC GBM n",
+          "literal": "177"
+        },
+        "inputs.parts.3": {
+          "locator": 4,
+          "cell": "Table 1 CPTAC HNSC n",
+          "literal": "108"
+        },
+        "inputs.parts.4": {
+          "locator": 5,
+          "cell": "Table 1 CPTAC LUAD n",
+          "literal": "221"
+        },
+        "inputs.parts.5": {
+          "locator": 6,
+          "cell": "Table 1 CPTAC LUSC n",
+          "literal": "202"
+        },
+        "inputs.parts.6": {
+          "locator": 7,
+          "cell": "Table 1 CPTAC PAAD n",
+          "literal": "164"
+        },
+        "inputs.parts.7": {
+          "locator": 8,
+          "cell": "Table 1 CPTAC UCEC n",
+          "literal": "247"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Methods describe eight CPTAC cohorts corresponding to the TCGA types. Table 1 lists exactly eight CPTAC cohorts (BRCA, COADREAD, GBM, HNSC, LUAD, LUSC, PAAD, UCEC) with a case count column. Derived: the sum is 1328. The Results text also states n = 1328 cases from CPTAC.",
+        "alternative_explanation_checked": "No exclusion of one case is stated. The Methods sentence says all samples with extractable tiles were included, so a one-case exclusion would need to be stated and none is. The mismatch is between the Methods total and the Results total plus the Table 1 column."
+      },
+      "counterfactual_summary": "Derived: 105 + 104 + 177 + 108 + 221 + 202 + 164 + 247 = 1328, one more than the Methods total of 1327. The difference is one unit in the last digit (7 versus 8). With 1328 the Methods statement agrees with Table 1 and the Results text.",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline"
+    },
+    {
+      "id": "chk-t4-cptac-mki67-real-expr",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 4, CPTAC MKI67 real versus expression: printed r = 0.04 with printed P = 0.67, N = 97.",
+      "source_locator": {
+        "source_id": "pmc_pmc11567005",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.74 (0.64-0.82) 2.89 × 10 -18 0.56 (0.4-0.68) <1 × 10 -100 0.55 (0.39-0.67) <1 × 10 -100 CPTAC MKI67 97 0.82 (0.75-0.88) 5.34 × 10 -25 0.04 (-0.16-0.24) 0.67 0.07 (-0.13-0.26) 0.51 CPTAC EPCAM 97",
+        "xpath": ".//table-wrap[@id='T4']",
+        "anchored_numbers": [
+          "97",
+          "0.04",
+          "0.67"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11567005",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 2. Perceptual consistency of tumor grade in reconstructed images across cancer types. Correlation between",
+          "xpath": ".//table-wrap[@id='T2']",
+          "anchored_numbers": [
+            "2"
+          ]
+        }
+      ],
+      "params": {
+        "test_type": "r",
+        "stat": 0.04,
+        "reported_p": 0.67,
+        "p_operator": "=",
+        "df1": 95,
+        "tails": 2,
+        "alpha": 0.05,
+        "p_decimals": 2,
+        "stat_decimals": 2
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Table 4 CPTAC MKI67 real versus expression r",
+          "literal": "0.04"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 4 CPTAC MKI67 real versus expression printed P",
+          "literal": "0.67"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "N minus 2 (Pearson r test)",
+          "literal": "97",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "Table 4 N for CPTAC MKI67 real versus expression",
+              "literal": "97"
+            },
+            {
+              "locator": 1,
+              "cell": "constant 2 (degrees-of-freedom offset of the r test; the token is the constant 2 from the Table 2 label)",
+              "literal": "2"
+            }
+          ]
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "All statistical testing performed was two-sided at an α = 0.05 level. Pearson correlation coefficient was computed between the averaged model prediction across all tiles from whole-slide images and the averaged prediction across regenerated tiles (Statistical analysis)."
+      }
+    },
+    {
+      "id": "chk-t4-cptac-mki67-gen-expr",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 4, CPTAC MKI67 generated versus expression: printed r = 0.07 with printed P = 0.51, N = 97.",
+      "source_locator": {
+        "source_id": "pmc_pmc11567005",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.74 (0.64-0.82) 2.89 × 10 -18 0.56 (0.4-0.68) <1 × 10 -100 0.55 (0.39-0.67) <1 × 10 -100 CPTAC MKI67 97 0.82 (0.75-0.88) 5.34 × 10 -25 0.04 (-0.16-0.24) 0.67 0.07 (-0.13-0.26) 0.51 CPTAC EPCAM 97",
+        "xpath": ".//table-wrap[@id='T4']",
+        "anchored_numbers": [
+          "97",
+          "0.07",
+          "0.51"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11567005",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 2. Perceptual consistency of tumor grade in reconstructed images across cancer types. Correlation between",
+          "xpath": ".//table-wrap[@id='T2']",
+          "anchored_numbers": [
+            "2"
+          ]
+        }
+      ],
+      "params": {
+        "test_type": "r",
+        "stat": 0.07,
+        "reported_p": 0.51,
+        "p_operator": "=",
+        "df1": 95,
+        "tails": 2,
+        "alpha": 0.05,
+        "p_decimals": 2,
+        "stat_decimals": 2
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Table 4 CPTAC MKI67 generated versus expression r",
+          "literal": "0.07"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 4 CPTAC MKI67 generated versus expression printed P",
+          "literal": "0.51"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "N minus 2 (Pearson r test)",
+          "literal": "97",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "Table 4 N for CPTAC MKI67 generated versus expression",
+              "literal": "97"
+            },
+            {
+              "locator": 1,
+              "cell": "constant 2 (degrees-of-freedom offset of the r test; the token is the constant 2 from the Table 2 label)",
+              "literal": "2"
+            }
+          ]
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "All statistical testing performed was two-sided at an α = 0.05 level. Pearson correlation coefficient was computed between the averaged model prediction across all tiles from whole-slide images and the averaged prediction across regenerated tiles (Statistical analysis)."
+      }
+    },
+    {
+      "id": "chk-t4-cptac-epcam-real-expr",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 4, CPTAC EPCAM real versus expression: printed r = 0.1 with printed P = 0.33, N = 97.",
+      "source_locator": {
+        "source_id": "pmc_pmc11567005",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "CPTAC MKI67 97 0.82 (0.75-0.88) 5.34 × 10 -25 0.04 (-0.16-0.24) 0.67 0.07 (-0.13-0.26) 0.51 CPTAC EPCAM 97 0.44 (0.27-0.59) 5.21 × 10 -6 0.1 (-0.1-0.29) 0.33 -0.04 (-0.24-0.16) 0.69",
+        "xpath": ".//table-wrap[@id='T4']",
+        "anchored_numbers": [
+          "97",
+          "0.1",
+          "0.33"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11567005",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 2. Perceptual consistency of tumor grade in reconstructed images across cancer types. Correlation between",
+          "xpath": ".//table-wrap[@id='T2']",
+          "anchored_numbers": [
+            "2"
+          ]
+        }
+      ],
+      "params": {
+        "test_type": "r",
+        "stat": 0.1,
+        "reported_p": 0.33,
+        "p_operator": "=",
+        "df1": 95,
+        "tails": 2,
+        "alpha": 0.05,
+        "p_decimals": 2,
+        "stat_decimals": 1
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Table 4 CPTAC EPCAM real versus expression r",
+          "literal": "0.1"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 4 CPTAC EPCAM real versus expression printed P",
+          "literal": "0.33"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "N minus 2 (Pearson r test)",
+          "literal": "97",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "Table 4 N for CPTAC EPCAM real versus expression",
+              "literal": "97"
+            },
+            {
+              "locator": 1,
+              "cell": "constant 2 (degrees-of-freedom offset of the r test; the token is the constant 2 from the Table 2 label)",
+              "literal": "2"
+            }
+          ]
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "All statistical testing performed was two-sided at an α = 0.05 level. Pearson correlation coefficient was computed between the averaged model prediction across all tiles from whole-slide images and the averaged prediction across regenerated tiles (Statistical analysis)."
+      }
+    },
+    {
+      "id": "chk-t4-cptac-epcam-gen-expr",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 4, CPTAC EPCAM generated versus expression: printed r = -0.04 with printed P = 0.69, N = 97.",
+      "source_locator": {
+        "source_id": "pmc_pmc11567005",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "CPTAC MKI67 97 0.82 (0.75-0.88) 5.34 × 10 -25 0.04 (-0.16-0.24) 0.67 0.07 (-0.13-0.26) 0.51 CPTAC EPCAM 97 0.44 (0.27-0.59) 5.21 × 10 -6 0.1 (-0.1-0.29) 0.33 -0.04 (-0.24-0.16) 0.69",
+        "xpath": ".//table-wrap[@id='T4']",
+        "anchored_numbers": [
+          "97",
+          "-0.04",
+          "0.69"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11567005",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 2. Perceptual consistency of tumor grade in reconstructed images across cancer types. Correlation between",
+          "xpath": ".//table-wrap[@id='T2']",
+          "anchored_numbers": [
+            "2"
+          ]
+        }
+      ],
+      "params": {
+        "test_type": "r",
+        "stat": -0.04,
+        "reported_p": 0.69,
+        "p_operator": "=",
+        "df1": 95,
+        "tails": 2,
+        "alpha": 0.05,
+        "p_decimals": 2,
+        "stat_decimals": 2
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Table 4 CPTAC EPCAM generated versus expression r",
+          "literal": "-0.04"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 4 CPTAC EPCAM generated versus expression printed P",
+          "literal": "0.69"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "N minus 2 (Pearson r test)",
+          "literal": "97",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "Table 4 N for CPTAC EPCAM generated versus expression",
+              "literal": "97"
+            },
+            {
+              "locator": 1,
+              "cell": "constant 2 (degrees-of-freedom offset of the r test; the token is the constant 2 from the Table 2 label)",
+              "literal": "2"
+            }
+          ]
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "All statistical testing performed was two-sided at an α = 0.05 level. Pearson correlation coefficient was computed between the averaged model prediction across all tiles from whole-slide images and the averaged prediction across regenerated tiles (Statistical analysis)."
+      }
+    },
+    {
+      "id": "chk-t4-cptac-cd3g-gen-expr",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 4, CPTAC CD3G generated versus expression: printed r = 0.21 with printed P = 0.04, N = 97.",
+      "source_locator": {
+        "source_id": "pmc_pmc11567005",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "941 0.9 (0.88-0.91) 0.00 × 10 0 0.32 (0.26-0.37) <1 × 10 -100 0.25 (0.19-0.31) <1 × 10 -100 CPTAC CD3G 97 0.73 (0.62-0.81) 3.08 × 10 -17 0.3 (0.1-0.47) <1 × 10 -100 0.21 (0.02-0.4) 0.04 CPTAC COL1A1",
+        "xpath": ".//table-wrap[@id='T4']",
+        "anchored_numbers": [
+          "97",
+          "0.21",
+          "0.04"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11567005",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 2. Perceptual consistency of tumor grade in reconstructed images across cancer types. Correlation between",
+          "xpath": ".//table-wrap[@id='T2']",
+          "anchored_numbers": [
+            "2"
+          ]
+        }
+      ],
+      "params": {
+        "test_type": "r",
+        "stat": 0.21,
+        "reported_p": 0.04,
+        "p_operator": "=",
+        "df1": 95,
+        "tails": 2,
+        "alpha": 0.05,
+        "p_decimals": 2,
+        "stat_decimals": 2
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Table 4 CPTAC CD3G generated versus expression r",
+          "literal": "0.21"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 4 CPTAC CD3G generated versus expression printed P",
+          "literal": "0.04"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "N minus 2 (Pearson r test)",
+          "literal": "97",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "Table 4 N for CPTAC CD3G generated versus expression",
+              "literal": "97"
+            },
+            {
+              "locator": 1,
+              "cell": "constant 2 (degrees-of-freedom offset of the r test; the token is the constant 2 from the Table 2 label)",
+              "literal": "2"
+            }
+          ]
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "All statistical testing performed was two-sided at an α = 0.05 level. Pearson correlation coefficient was computed between the averaged model prediction across all tiles from whole-slide images and the averaged prediction across regenerated tiles (Statistical analysis)."
+      }
+    }
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "severity_tier": "tier2_table_arithmetic",
+  "registry_history": {
+    "status": "not applicable",
+    "reason": "Computational study with no trial registration."
+  },
+  "headline_finding_note": "The findings concern one Table 3 percentage, a text sample size and a CPTAC cohort total. The central reconstruction-similarity comparisons are not altered by these items."
+}
