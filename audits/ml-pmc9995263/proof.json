@@ -1,0 +1,204 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc9995263",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This audit verified Spisak, Bingel, and Wager (2023, Nature 615, PMC9995263, DOI 10.1038/s41586-023-05745-x) against the pinned v1.0.0 release of spisakt/BWAS_comment (commit aa95574503881b8874d2433e7fdcb118956e547d). All primary sample-size, replication probability (Prep), publication-bias, and cross-validation unbiasedness claims reproduce from the deposited bootstrap result CSVs. Minor non-verdict documentation notes include a Fig. 1g caption wording error ('P > 0.05' in the replication sample versus discovery-sample filtering in code), a ~2.3% difference between cited analytical power sample sizes (801 and 399) and standard two-sided Fisher-z calculations (783 and 391), cortical thickness grid resolution (n = 556 for the fourth phenotype), and a volume typo in Reference 11.",
+  "work_meta": {
+    "title": "Multivariate BWAS can be replicable with moderate sample sizes.",
+    "doi": "10.1038/s41586-023-05745-x",
+    "pmcid": "PMC9995263",
+    "pmid": "36890392",
+    "openalex_id": "",
+    "pub_year": 2023,
+    "journal_name": "Nature",
+    "journal_issn": "0028-0836",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Tamas Spisak",
+        "orcid": "0000-0002-2942-0821",
+        "position": "first",
+        "is_corresponding": true
+      },
+      {
+        "name": "Ulrike Bingel",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false
+      },
+      {
+        "name": "Tor D. Wager",
+        "orcid": "0000-0002-1936-5574",
+        "position": "last",
+        "is_corresponding": false
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University Medicine Essen",
+        "ror": null
+      },
+      {
+        "name": "Dartmouth College",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIMH NIH HHS",
+      "NIBIB NIH HHS",
+      "Deutsche Forschungsgemeinschaft"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": "2022-04-10",
+      "accepted_date": "2023-01-19",
+      "published_date": "2023-03-08",
+      "turnaround_days": 284
+    }
+  },
+  "examination_inventory": [
+    {
+      "claim": "PCA+SVR (Pearson) reaches 80% power, 80% Prep, and <10% inflation in 3 of 6 phenotypes at n < 500; PC+Ridge reaches 80% power in 5 of 6 and 80% Prep in 6 of 6 (Flanker replicates at n = 375, power <80% at n = 500)",
+      "location": "Body paragraph P10; Fig. 1e-g caption",
+      "role": "primary",
+      "status": "pass",
+      "check_id": "chk_hires_power_prep_reproduction"
+    },
+    {
+      "claim": "Without cross-validation, null-target in-sample r is non-zero (r ~ 0.5 for PCA+SVR); cross-validation eliminates systematic bias across all sample sizes",
+      "location": "Fig. 1c-d caption",
+      "role": "primary",
+      "status": "pass",
+      "check_id": "chk_null_and_cv_unbiasedness"
+    },
+    {
+      "claim": "Partition of the 6 evaluated phenotypes across <500 and >500 thresholds (3+3 for PCA+SVR, 5+1 for PC+Ridge power)",
+      "location": "Body paragraph P4 and P10; Fig. 1e-f caption",
+      "role": "methods_and_caption",
+      "status": "pass",
+      "check_id": "chk_hires_power_prep_reproduction"
+    },
+    {
+      "claim": "Abstract summary claims",
+      "location": "Article front matter",
+      "role": "abstract",
+      "status": "untested",
+      "reason": "Nature Matters Arising commentary format contains no structured JATS abstract element."
+    },
+    {
+      "claim": "Main-text tables",
+      "location": "Body",
+      "role": "table",
+      "status": "untested",
+      "reason": "The JATS XML contains zero table-wrap elements."
+    },
+    {
+      "claim": "Supplementary Information (Supplementary Figs. 1-2, Supplementary Methods, Reporting Summary)",
+      "location": "Online supplementary files (10.1038/s41586-023-05745-x)",
+      "role": "supplement",
+      "status": "untested",
+      "reason": "Publisher-hosted PDF supplement is outside the canonical PMC JATS XML; corresponding repository notebooks and cortical thickness CSVs were inspected separately."
+    },
+    {
+      "claim": "Analytical prospective-replication sample sizes (r^2 = 0.01 -> n = 801; r^2 = 0.02 -> n = 399)",
+      "location": "Body paragraph P11 (citing ref. 15)",
+      "role": "secondary",
+      "status": "untested",
+      "reason": "Checked outside kernel: standard two-sided Fisher-z (used in sim_effect_size.ipynb cell 4) yields n = 783 and 391, and exact noncentral t yields 781 and 389; the published integers correspond to ~81.0% two-sided power."
+    },
+    {
+      "claim": "Cortical thickness predicts 4 of 6 phenotypes with n < 500 (mean r = 0.1 vs FC mean r = 0.2)",
+      "location": "Body paragraph P11 (Supplementary Fig. 2)",
+      "role": "secondary",
+      "status": "untested",
+      "reason": "In results_thck_Ridge.csv, grid stops at n = 300 before jumping to n = 548-556, where 3 of 6 reach Prep >= 80% by n = 300 and 4 of 6 by n = 556; mean r@max averages 0.156 (Ridge) and 0.056 (PCA+SVR), combining to 0.106."
+    },
+    {
+      "claim": "Raw HCP1200 connectome and behavioral matrices (ConnectomeDB)",
+      "location": "Data availability statement",
+      "role": "raw_data",
+      "status": "untested",
+      "reason": "Raw HCP participant-level matrices require ConnectomeDB data-use-terms registration and are not redistributed in the GitHub repository."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk_hires_power_prep_reproduction",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9995263",
+        "xpath": "/pmc-articleset/article/body/p[10]",
+        "verbatim_quote": "Eighty per cent power and P rep were achieved at sample sizes from 75 to 150 for age (included as a reference variable), cognitive ability and fluid intelligence, and sample sizes < 400 for all phenotypes except for inhibition measured by the flanker task (a measure that is known to have low reliability 14 )."
+      },
+      "falsification_checks": {
+        "methods_quote": "We therefore performed the same power and sample-size calculations for a multivariate BWAS using another approach—ridge regression on partial correlation matrices with a default shrinkage parameter of 1 (PC + ridge; Supplementary Methods )."
+      },
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "bwas_hires_summary.csv",
+            "sha256": "8f67a49a90f03152b04b9218ba675ad2fbcbe870f37cf8f25b4da5b9d1c96290"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "ridge_pow80_under_500_count",
+        "published_target": 5.0,
+        "tolerance": 0.0
+      }
+    },
+    {
+      "id": "chk_null_and_cv_unbiasedness",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc9995263",
+        "xpath": "/pmc-articleset/article/body/p[4]/fig/caption/p",
+        "verbatim_quote": "Cross-validation eliminates systematic bias across all sample sizes (blue)."
+      },
+      "falsification_checks": {
+        "methods_quote": "We therefore performed the same power and sample-size calculations for a multivariate BWAS using another approach—ridge regression on partial correlation matrices with a default shrinkage parameter of 1 (PC + ridge; Supplementary Methods )."
+      },
+      "params": {
+        "script": "repro_null.py",
+        "datasets": [
+          {
+            "filename": "bwas_null_summary.csv",
+            "sha256": "3596434ad6a18b1e9147f7c0f74d8f2c4f372f68921d9502f9998a928212ea9d"
+          },
+          {
+            "filename": "bwas_hires_summary.csv",
+            "sha256": "8f67a49a90f03152b04b9218ba675ad2fbcbe870f37cf8f25b4da5b9d1c96290"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "svr_null_cv_mean",
+        "published_target": 0.0,
+        "tolerance": 0.01
+      }
+    }
+  ],
+  "counterfactual": {
+    "mechanism": "Unvalidated in-sample training correlations inflate discovery effect sizes monotonically with model complexity (mean null r_discovery_overfit = +0.4593 for PCA+SVR and +1.0000 for PC+Ridge across 12,000 bootstrap iterations each), whereas internal 10-fold cross-validation removes this bias (mean null r_discovery_cv = +0.0025 and -0.0020).",
+    "sensitivity": "Replacing the empirical 95th-percentile null threshold with the per-bootstrap permutation p_discovery_cv < 0.05 threshold shifts CogTotalComp_AgeAdj 80% power for PC+Ridge from n = 125 (96.0% power; 74.0% at n = 100) to n = 100 (80.0% power)."
+  },
+  "falsification": {
+    "methods_quote": "Using cross-validated discovery sample effect-size estimates, the multivariate BWAS model of Marek et al.4—principal-component-based reduction of bivariate connectivity followed by support vector regression (PCA + SVR)—showed 80% in-sample power and 80% out-of-sample replication probability (Prep) at n < 500 for three out of six phenotypes that we examined (age, cognitive ability and fluid intelligence). We therefore performed the same power and sample-size calculations for a multivariate BWAS using another approach—ridge regression on partial correlation matrices with a default shrinkage parameter of 1 (PC + ridge; Supplementary Methods).",
+    "dataset_sha256_verified": true,
+    "exclusions_searched": true,
+    "split_protocol_quote": "sample the discovery and replication sets *without replacement* (with replacement introduces spurious dependencies)",
+    "alternative_explanations_tested": [
+      "Empirical 95th-percentile null quantile threshold versus direct permutation p_discovery_cv < 0.05 threshold for 80% power and Prep",
+      "Fig. 1g publication-bias filtering conditioned on discovery significance (code) versus replication P < 0.05 or literal caption P > 0.05",
+      "Fisher-z normal approximation versus exact noncentral t and noncentral F prospective power formulas for r^2 = 0.01 and 0.02",
+      "Same-ORCID competing-interest disclosure comparison across 2022-2023 open-access Europe PMC publications (PMC9822990, PMC9412867, PMC10442365, PMC10475036, PMC9586315)"
+    ],
+    "erratum_retraction_checked": true,
+    "erratum_retraction_note": "Europe PMC commentCorrectionList records Comment on 10.1038/s41586-022-04492-9 (Marek et al. 2022) and Comment in 10.1038/s41586-023-05746-w (Tervo-Clemmens et al. 2023 Reply); no erratum, author correction, or retraction exists for 10.1038/s41586-023-05745-x."
+  }
+}
