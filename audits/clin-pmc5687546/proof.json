@@ -1,0 +1,1881 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc5687546",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Two printed numbers in this randomised trial of a sepsis prediction tool (142 intensive-care patients) do not match the figures beside them. Table 2 gives the cut in hospital stay as 2.30 days, but the printed averages of 13.0 and 10.3 days differ by 2.70 days, and the paper's own 20.6% reduction fits 2.70. In Table 1, 3 of 75 control patients is printed as 4.4% but computes to 4.0%. The other 39 Table 1 percentages reproduce, and so do the pooled mean age of 59 and SD of 16.5.",
+  "work_meta": {
+    "title": "Effect of a machine learning-based severe sepsis prediction algorithm on patient survival and hospital length of stay: a randomised clinical trial.",
+    "doi": "10.1136/bmjresp-2017-000234",
+    "pmcid": "PMC5687546",
+    "openalex_id": "",
+    "pub_year": 2017,
+    "journal_name": "BMJ open respiratory research",
+    "journal_issn": "2052-4439",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT03015454"
+    ],
+    "authors": [
+      {
+        "name": "David W Shimabukuro",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Christopher W Barton",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Mitchell D Feldman",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Samson J Mataraso",
+        "orcid": "0000-0003-3146-2243",
+        "position": "middle"
+      },
+      {
+        "name": "Ritankar Das",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of California San Francisco",
+        "ror": null
+      },
+      {
+        "name": "University of California Berkeley",
+        "ror": null
+      },
+      {
+        "name": "University of California",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Institute of Nursing Research",
+      "National Science Foundation",
+      "NINR NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "abstract",
+      "claim": "Abstract and Key messages: no numeric result claims beyond the Results text",
+      "location": "Key messages box",
+      "status": "untested",
+      "reason": "The Key messages box states design and feature claims (six vital signs, single centre, ICU only) without numbers. The Results text, which carries the numbers, was checked against Tables 1 and 2."
+    },
+    {
+      "role": "primary",
+      "claim": "Hospital length of stay 13.0 days (control) vs 10.3 days (experimental), 20.6% reduction, p = 0.042",
+      "location": "Results, Outcomes; Table 2 row 1",
+      "status": "untested",
+      "reason": "The printed p is consistent with the two-sample t-test under rounding bounds (one-sided 0.037 to 0.050 pooled; 0.034 to 0.046 Welch). The t statistic is derived from printed means, SEs and n, so it is not bound to a printed token and no kernel check was sealed. Table 2 also prints a reduction of 2.30 days, which differs from 13.0 minus 10.3 = 2.70 days (rounding range 2.6 to 2.8). No kernel mode compares a printed difference of two group means with a separately printed difference, so this is listed unsealed."
+    },
+    {
+      "role": "primary",
+      "claim": "One-sided 95% upper bound of -3.08 hours on the length-of-stay difference",
+      "location": "Results, Outcomes",
+      "status": "inconclusive",
+      "reason": "Depends on the interval method, which is not stated. Pooled-SE bounds are -2.76 (t) and -3.17 (z) hours; Welch bounds are -3.93 (t) and -4.35 (z) hours (derived). The printed value lies between the pooled variants, so it cannot be assigned to one method. Not sealed."
+    },
+    {
+      "role": "secondary",
+      "claim": "In-hospital mortality 21.3% vs 8.96%, difference 12.3 points, p = 0.018, one-sided 95% upper bound -0.0271",
+      "location": "Results, Outcomes; Table 2 row 3",
+      "status": "untested",
+      "reason": "The printed difference and bound reproduce by hand with the unpooled two-proportion z (one-sided p 0.0176; bound -0.0271; derived). The z statistic is derived, not printed, so no kernel check was sealed. The pooled-variance p (0.021) does not match the printed 0.018."
+    },
+    {
+      "role": "secondary",
+      "claim": "Risk ratio of in-hospital mortality, p = 0.026, one-sided 95% upper bound 0.880",
+      "location": "Results, Outcomes",
+      "status": "untested",
+      "reason": "Reproduces by hand on the log risk-ratio scale (RR 0.420; one-sided p 0.0264; one-sided 95% bound 0.877, which rounds to 0.88; derived). The statistic is not printed, so no kernel check was sealed."
+    },
+    {
+      "role": "secondary",
+      "claim": "Mortality SEs 4.76% and 3.51% (Table 2)",
+      "location": "Table 2 row 3",
+      "status": "untested",
+      "reason": "Reproduce by hand with n minus 1 in the denominator (4.76% and 3.51%; derived). No kernel mode tests a printed SE of a rate, so not counted."
+    },
+    {
+      "role": "secondary",
+      "claim": "ICU length of stay 8.40 vs 6.31 days, difference 2.09 days, p = 0.030",
+      "location": "Table 2 row 2; Results",
+      "status": "untested",
+      "reason": "The printed p agrees with a Welch two-sample t-test (one-sided 0.0296 to 0.0310 under rounding) but not with a pooled-variance test (0.0319 to 0.0334). The test variant is not stated, and the t statistic is derived, so no kernel check was sealed."
+    },
+    {
+      "role": "secondary",
+      "claim": "ICU length-of-stay one-sided 95% upper bound of -6.30 hours",
+      "location": "Results, Outcomes",
+      "status": "inconclusive",
+      "reason": "Between the pooled t (-5.46) and Welch z (-6.56) bounds (derived); the interval method and degrees of freedom are not stated. Not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 demographic percentages (male, white, African American, Asian American, Hispanic) reproduce from printed counts over group n of 75 and 67",
+      "location": "Table 1, demographic rows",
+      "status": "pass",
+      "check_id": "chk-1-demographic-percentages"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 comorbidity percentages reproduce from printed counts over group n of 75 and 67",
+      "location": "Table 1, comorbidity rows",
+      "status": "pass",
+      "check_id": "chk-2-comorbidity-percentages"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Other race row: control 3 (4.4%) of 75",
+      "location": "Table 1, Other row",
+      "status": "discrepancy",
+      "check_id": "chk-3-other-control-percentage"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 age mean and SD (59.3 and 58.9; SD 16.3 and 16.8) against the text's pooled mean 59 and SD 16.5",
+      "location": "Table 1, Age row; Results, baseline characteristics",
+      "status": "pass",
+      "check_id": "chk-4-age-pooled-summary"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 P values for the categorical rows (two-proportion z-test, stated as single-tailed)",
+      "location": "Table 1, P values column",
+      "status": "untested",
+      "reason": "Recomputed one-sided values agree with most printed values. For the Male row (printed 0.09; one-sided 0.0955 unpooled, 0.0967 pooled) and the Other row (printed 0.18; 0.189 unpooled, 0.186 pooled), the printed value is below both variants at two decimals. The z statistics are derived, not printed, and the paper does not state whether the variance was pooled or continuity-corrected, so these are not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 age P value 0.49 (two-sample t-test, single-tailed)",
+      "location": "Table 1, Age row",
+      "status": "untested",
+      "reason": "From the printed means, SDs and group sizes, the one-sided t-test gives p = 0.443 (t = 0.144, 140 df; pooled and Welch alike), with rounding bounds of 0.429 to 0.457; the two-sided p is 0.886. The printed 0.49 does not match either. The t statistic is derived, not printed, so no kernel check could bind it and it is not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 outcome means, SEs and the 20.6% relative reduction",
+      "location": "Table 2; Results, Outcomes",
+      "status": "untested",
+      "reason": "The 20.6% figure is within rounding bounds of (13.0 minus 10.3) divided by 13.0 (20.1% to 21.5%; derived), and the ICU difference 2.09 and mortality difference 12.3 reproduce from the printed rounded values. No kernel mode covers a relative reduction from two printed means."
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 AUROC, sensitivity and specificity for the algorithm with 95% CIs (0.952, 0.900, 0.900)",
+      "location": "Table 3",
+      "status": "untested",
+      "reason": "The printed intervals are symmetric about the point estimates (0.946 to 0.958; 0.870 to 0.930; 0.878 to 0.922), but the number of cases behind each metric is not printed, so no binomial or AUROC interval can be recomputed. The SIRS, MEWS, SOFA and qSOFA comparators have no intervals."
+    },
+    {
+      "role": "table",
+      "claim": "Subpopulation with sepsis, severe sepsis or septic shock ICD-10 codes: LOS 16.8 vs 9.83 days (p = 0.042) and mortality 40.0% vs 13.6% (p = 0.023)",
+      "location": "Results, Outcomes",
+      "status": "unavailable",
+      "reason": "The subpopulation sizes are in Supplementary Table S2, which was not retrieved. 40.0% needs a group size that is a multiple of 5 and 13.6% needs one of 22, 44 or 66, but the size is not printed in the main text."
+    },
+    {
+      "role": "text",
+      "claim": "Text: 142 randomised (75 control, 67 experimental); 53.5% women and 46.5% men; in-hospital deaths 16 of 75 and 6 of 67",
+      "location": "Results, Patient inclusion; Outcomes",
+      "status": "untested",
+      "reason": "The 53.5% and 46.5% split reproduces from 76 women and 66 men of 142 (derived), and the deaths 16 of 75 and 6 of 67 reproduce the printed 21.3% and 8.96% (derived). No kernel check was sealed for these sentences."
+    },
+    {
+      "role": "figure",
+      "claim": "Figures 1 to 3: patient flow, LOS bar error bars, mortality error bars",
+      "location": "Figures 1, 2 and 3",
+      "status": "untested",
+      "reason": "Figure images were not read, so error-bar magnitudes were not measured."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Tables S1 to S3 and the supplementary file on the control sepsis bundle",
+      "location": "Supplementary materials",
+      "status": "unavailable",
+      "reason": "Not retrieved; the cached source contains no supplement."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 hospital length-of-stay reduction printed as 2.30 days against means of 13.0 and 10.3 days",
+      "location": "Table 2 row 1; Results, Outcomes",
+      "status": "discrepancy",
+      "check_id": "chk-5-los-reduction"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1-demographic-percentages",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5687546",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "comorbidities in the experimental and control groups Control (n=75) Experimental (n=67) P values Male, count (%) 31 (41) 35 (52) 0.09 Age, mean (SD) 59.3 (16.3) 58.9 (16.8) 0.49 Race and ethnicity, count (%) White 36 (48) 30",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "31",
+          "41",
+          "35",
+          "52",
+          "0.09"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5687546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(41) 35 (52) 0.09 Age, mean (SD) 59.3 (16.3) 58.9 (16.8) 0.49 Race and ethnicity, count (%) White 36 (48) 30 (45) 0.35 African American 10 (13) 6 (9.0) 0.21 Asian American 13 (17) 9 (13) 0.26 Hispanic 13 (17)",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "36",
+            "48",
+            "30",
+            "45",
+            "0.35"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5687546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "and ethnicity, count (%) White 36 (48) 30 (45) 0.35 African American 10 (13) 6 (9.0) 0.21 Asian American 13 (17) 9 (13) 0.26 Hispanic 13 (17) 17 (25) 0.12 Other 3 (4.4) 5 (7.5) 0.18 Comorbidities, count (%) Sepsis 9 (12) 16 (24) 0.03 Severe sepsis",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "13",
+            "17",
+            "9",
+            "0.26",
+            "25",
+            "0.12"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5687546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "American 10 (13) 6 (9.0) 0.21 Asian American 13 (17) 9 (13) 0.26 Hispanic 13 (17) 17 (25) 0.12 Other 3 (4.4) 5 (7.5) 0.18 Comorbidities, count (%) Sepsis 9 (12) 16 (24) 0.03 Severe sepsis with septic shock 7 (9.3)",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "3",
+            "4.4",
+            "5",
+            "7.5",
+            "0.18"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, Male row, control column",
+          "literal": "31"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1, Male row, experimental column",
+          "literal": "35"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 1, White row, control column",
+          "literal": "36"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 1, White row, experimental column",
+          "literal": "30"
+        },
+        "table.2.0": {
+          "locator": 1,
+          "cell": "Table 1, African American row, control column",
+          "literal": "10"
+        },
+        "table.2.1": {
+          "locator": 1,
+          "cell": "Table 1, African American row, experimental column",
+          "literal": "6"
+        },
+        "table.3.0": {
+          "locator": 1,
+          "cell": "Table 1, Asian American row, control column",
+          "literal": "13"
+        },
+        "table.3.1": {
+          "locator": 1,
+          "cell": "Table 1, Asian American row, experimental column",
+          "literal": "9"
+        },
+        "table.4.0": {
+          "locator": 1,
+          "cell": "Table 1, Hispanic row, control column",
+          "literal": "13"
+        },
+        "table.4.1": {
+          "locator": 1,
+          "cell": "Table 1, Hispanic row, experimental column",
+          "literal": "17"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1, Male row, control count",
+          "literal": "31"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Table 1 header, control group n",
+          "literal": "75"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Male row, control printed percentage",
+          "literal": "41"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 1, Male row, experimental count",
+          "literal": "35"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 0,
+          "cell": "Table 1 header, experimental group n",
+          "literal": "67"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Male row, experimental printed percentage",
+          "literal": "52"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Table 1, White row, control count",
+          "literal": "36"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 0,
+          "cell": "Table 1 header, control group n",
+          "literal": "75"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, White row, control printed percentage",
+          "literal": "48"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "Table 1, White row, experimental count",
+          "literal": "30"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 0,
+          "cell": "Table 1 header, experimental group n",
+          "literal": "67"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 1,
+          "cell": "Table 1, White row, experimental printed percentage",
+          "literal": "45"
+        },
+        "reported_percentages.4.count": {
+          "locator": 1,
+          "cell": "Table 1, African American row, control count",
+          "literal": "10"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 0,
+          "cell": "Table 1 header, control group n",
+          "literal": "75"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 1,
+          "cell": "Table 1, African American row, control printed percentage",
+          "literal": "13"
+        },
+        "reported_percentages.5.count": {
+          "locator": 1,
+          "cell": "Table 1, African American row, experimental count",
+          "literal": "6"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 0,
+          "cell": "Table 1 header, experimental group n",
+          "literal": "67"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 1,
+          "cell": "Table 1, African American row, experimental printed percentage",
+          "literal": "9.0"
+        },
+        "reported_percentages.6.count": {
+          "locator": 1,
+          "cell": "Table 1, Asian American row, control count",
+          "literal": "13"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 0,
+          "cell": "Table 1 header, control group n",
+          "literal": "75"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 1,
+          "cell": "Table 1, Asian American row, control printed percentage",
+          "literal": "17"
+        },
+        "reported_percentages.7.count": {
+          "locator": 1,
+          "cell": "Table 1, Asian American row, experimental count",
+          "literal": "9"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 0,
+          "cell": "Table 1 header, experimental group n",
+          "literal": "67"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 1,
+          "cell": "Table 1, Asian American row, experimental printed percentage",
+          "literal": "13"
+        },
+        "reported_percentages.8.count": {
+          "locator": 1,
+          "cell": "Table 1, Hispanic row, control count",
+          "literal": "13"
+        },
+        "reported_percentages.8.denominator": {
+          "locator": 0,
+          "cell": "Table 1 header, control group n",
+          "literal": "75"
+        },
+        "reported_percentages.8.reported_pct": {
+          "locator": 1,
+          "cell": "Table 1, Hispanic row, control printed percentage",
+          "literal": "17"
+        },
+        "reported_percentages.9.count": {
+          "locator": 1,
+          "cell": "Table 1, Hispanic row, experimental count",
+          "literal": "17"
+        },
+        "reported_percentages.9.denominator": {
+          "locator": 0,
+          "cell": "Table 1 header, experimental group n",
+          "literal": "67"
+        },
+        "reported_percentages.9.reported_pct": {
+          "locator": 2,
+          "cell": "Table 1, Hispanic row, experimental printed percentage",
+          "literal": "25"
+        }
+      },
+      "params": {
+        "table": [
+          [
+            31,
+            35
+          ],
+          [
+            36,
+            30
+          ],
+          [
+            10,
+            6
+          ],
+          [
+            13,
+            9
+          ],
+          [
+            13,
+            17
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 31,
+            "denominator": 75,
+            "reported_pct": 41.0,
+            "decimals": 0
+          },
+          {
+            "count": 35,
+            "denominator": 67,
+            "reported_pct": 52.0,
+            "decimals": 0
+          },
+          {
+            "count": 36,
+            "denominator": 75,
+            "reported_pct": 48.0,
+            "decimals": 0
+          },
+          {
+            "count": 30,
+            "denominator": 67,
+            "reported_pct": 45.0,
+            "decimals": 0
+          },
+          {
+            "count": 10,
+            "denominator": 75,
+            "reported_pct": 13.0,
+            "decimals": 0
+          },
+          {
+            "count": 6,
+            "denominator": 67,
+            "reported_pct": 9.0,
+            "decimals": 1
+          },
+          {
+            "count": 13,
+            "denominator": 75,
+            "reported_pct": 17.0,
+            "decimals": 0
+          },
+          {
+            "count": 9,
+            "denominator": 67,
+            "reported_pct": 13.0,
+            "decimals": 0
+          },
+          {
+            "count": 13,
+            "denominator": 75,
+            "reported_pct": 17.0,
+            "decimals": 0
+          },
+          {
+            "count": 17,
+            "denominator": 67,
+            "reported_pct": 25.0,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "demographics were calculated with a two-proportion z-test for all categorical variables, and a two-sample t-test for the continuous variable (age). Significance was set at 0.05. COPD, Chronic Obstructive Pulmonary Disease."
+      }
+    },
+    {
+      "id": "chk-2-comorbidity-percentages",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5687546",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(13) 0.26 Hispanic 13 (17) 17 (25) 0.12 Other 3 (4.4) 5 (7.5) 0.18 Comorbidities, count (%) Sepsis 9 (12) 16 (24) 0.03 Severe sepsis with septic shock 7 (9.3) 4 (5.3) 5 (7.5) 1 (1.5) 0.34 0.11 Cardiovascular 17",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "9",
+          "12",
+          "16",
+          "24",
+          "0.03"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5687546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "17 (25) 0.12 Other 3 (4.4) 5 (7.5) 0.18 Comorbidities, count (%) Sepsis 9 (12) 16 (24) 0.03 Severe sepsis with septic shock 7 (9.3) 4 (5.3) 5 (7.5) 1 (1.5) 0.34 0.11 Cardiovascular 17 (23) 14 (21) 0.39 Renal 10 (13) 8 (12) 0.40 Liver 4 (5.3) 3 (4.5)",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "7",
+            "9.3",
+            "4",
+            "5.3",
+            "5",
+            "7.5"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5687546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(12) 16 (24) 0.03 Severe sepsis with septic shock 7 (9.3) 4 (5.3) 5 (7.5) 1 (1.5) 0.34 0.11 Cardiovascular 17 (23) 14 (21) 0.39 Renal 10 (13) 8 (12) 0.40 Liver 4 (5.3) 3 (4.5) 0.41 Organ transplant 10 (13) 11 (16) 0.30",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "17",
+            "23",
+            "14",
+            "21",
+            "0.39"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5687546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0.11 Cardiovascular 17 (23) 14 (21) 0.39 Renal 10 (13) 8 (12) 0.40 Liver 4 (5.3) 3 (4.5) 0.41 Organ transplant 10 (13) 11 (16) 0.30 HIV positive 2 (2.7) 2 (3.0) 0.45 Mental health disorder 2 (2.7) 1 (1.5) 0.31 Diabetes 9 (12)",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "10",
+            "13",
+            "11",
+            "16",
+            "0.30"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5687546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "11 (16) 0.30 HIV positive 2 (2.7) 2 (3.0) 0.45 Mental health disorder 2 (2.7) 1 (1.5) 0.31 Diabetes 9 (12) 9 (13) 0.40 COPD 3 (4) 1 (1.5) 0.18 Cancer 26 (35) 32 (48) 0.06 Alcohol abuse 4 (5.3) 1 (1.5) 0.11 Pneumonia",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "9",
+            "12",
+            "13",
+            "0.40"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5687546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(1.5) 0.31 Diabetes 9 (12) 9 (13) 0.40 COPD 3 (4) 1 (1.5) 0.18 Cancer 26 (35) 32 (48) 0.06 Alcohol abuse 4 (5.3) 1 (1.5) 0.11 Pneumonia 7 (9.3) 6 (9) 0.47 Comorbidities are based on International Classification of Diseases",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "4",
+            "5.3",
+            "1",
+            "1.5",
+            "0.11"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5687546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(2.7) 2 (3.0) 0.45 Mental health disorder 2 (2.7) 1 (1.5) 0.31 Diabetes 9 (12) 9 (13) 0.40 COPD 3 (4) 1 (1.5) 0.18 Cancer 26 (35) 32 (48) 0.06 Alcohol abuse 4 (5.3) 1 (1.5) 0.11 Pneumonia 7 (9.3) 6 (9) 0.47",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "3",
+            "4",
+            "1",
+            "1.5",
+            "0.18"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5687546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Mental health disorder 2 (2.7) 1 (1.5) 0.31 Diabetes 9 (12) 9 (13) 0.40 COPD 3 (4) 1 (1.5) 0.18 Cancer 26 (35) 32 (48) 0.06 Alcohol abuse 4 (5.3) 1 (1.5) 0.11 Pneumonia 7 (9.3) 6 (9) 0.47 Comorbidities are based on",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "26",
+            "35",
+            "32",
+            "48",
+            "0.06"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5687546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(5.3) 5 (7.5) 1 (1.5) 0.34 0.11 Cardiovascular 17 (23) 14 (21) 0.39 Renal 10 (13) 8 (12) 0.40 Liver 4 (5.3) 3 (4.5) 0.41 Organ transplant 10 (13) 11 (16) 0.30 HIV positive 2 (2.7) 2 (3.0) 0.45 Mental health disorder",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "4",
+            "5.3",
+            "3",
+            "4.5",
+            "0.41"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5687546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "septic shock 7 (9.3) 4 (5.3) 5 (7.5) 1 (1.5) 0.34 0.11 Cardiovascular 17 (23) 14 (21) 0.39 Renal 10 (13) 8 (12) 0.40 Liver 4 (5.3) 3 (4.5) 0.41 Organ transplant 10 (13) 11 (16) 0.30 HIV positive 2 (2.7) 2 (3.0)",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "10",
+            "13",
+            "8",
+            "12",
+            "0.40"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5687546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(5.3) 3 (4.5) 0.41 Organ transplant 10 (13) 11 (16) 0.30 HIV positive 2 (2.7) 2 (3.0) 0.45 Mental health disorder 2 (2.7) 1 (1.5) 0.31 Diabetes 9 (12) 9 (13) 0.40 COPD 3 (4) 1 (1.5) 0.18 Cancer 26 (35) 32 (48) 0.06 Alcohol abuse",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "2",
+            "2.7",
+            "1",
+            "1.5",
+            "0.31"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5687546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Renal 10 (13) 8 (12) 0.40 Liver 4 (5.3) 3 (4.5) 0.41 Organ transplant 10 (13) 11 (16) 0.30 HIV positive 2 (2.7) 2 (3.0) 0.45 Mental health disorder 2 (2.7) 1 (1.5) 0.31 Diabetes 9 (12) 9 (13) 0.40 COPD 3 (4) 1 (1.5)",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "2",
+            "2.7",
+            "3.0",
+            "0.45"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5687546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0.40 COPD 3 (4) 1 (1.5) 0.18 Cancer 26 (35) 32 (48) 0.06 Alcohol abuse 4 (5.3) 1 (1.5) 0.11 Pneumonia 7 (9.3) 6 (9) 0.47 Comorbidities are based on International Classification of Diseases 10 codes (see online supplemental",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "7",
+            "9.3",
+            "6",
+            "9",
+            "0.47"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5687546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "comorbidities in the experimental and control groups Control (n=75) Experimental (n=67) P values Male, count (%) 31 (41) 35 (52) 0.09 Age, mean (SD) 59.3 (16.3) 58.9 (16.8) 0.49 Race and ethnicity, count (%) White 36 (48) 30",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "31",
+            "41",
+            "35",
+            "52",
+            "0.09"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, Sepsis comorbidity row, control column",
+          "literal": "9"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1, Sepsis comorbidity row, experimental column",
+          "literal": "16"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 1, Severe sepsis comorbidity row, control column",
+          "literal": "7"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 1, Severe sepsis comorbidity row, experimental column",
+          "literal": "5"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "Table 1, Septic shock comorbidity row, control column",
+          "literal": "4"
+        },
+        "table.2.1": {
+          "locator": 0,
+          "cell": "Table 1, Septic shock comorbidity row, experimental column",
+          "literal": "1"
+        },
+        "table.3.0": {
+          "locator": 0,
+          "cell": "Table 1, Cardiovascular comorbidity row, control column",
+          "literal": "17"
+        },
+        "table.3.1": {
+          "locator": 1,
+          "cell": "Table 1, Cardiovascular comorbidity row, experimental column",
+          "literal": "14"
+        },
+        "table.4.0": {
+          "locator": 1,
+          "cell": "Table 1, Renal comorbidity row, control column",
+          "literal": "10"
+        },
+        "table.4.1": {
+          "locator": 1,
+          "cell": "Table 1, Renal comorbidity row, experimental column",
+          "literal": "8"
+        },
+        "table.5.0": {
+          "locator": 0,
+          "cell": "Table 1, Liver comorbidity row, control column",
+          "literal": "4"
+        },
+        "table.5.1": {
+          "locator": 0,
+          "cell": "Table 1, Liver comorbidity row, experimental column",
+          "literal": "3"
+        },
+        "table.6.0": {
+          "locator": 1,
+          "cell": "Table 1, Organ transplant comorbidity row, control column",
+          "literal": "10"
+        },
+        "table.6.1": {
+          "locator": 2,
+          "cell": "Table 1, Organ transplant comorbidity row, experimental column",
+          "literal": "11"
+        },
+        "table.7.0": {
+          "locator": 3,
+          "cell": "Table 1, HIV positive comorbidity row, control column",
+          "literal": "2"
+        },
+        "table.7.1": {
+          "locator": 3,
+          "cell": "Table 1, HIV positive comorbidity row, experimental column",
+          "literal": "2"
+        },
+        "table.8.0": {
+          "locator": 3,
+          "cell": "Table 1, Mental health disorder comorbidity row, control column",
+          "literal": "2"
+        },
+        "table.8.1": {
+          "locator": 0,
+          "cell": "Table 1, Mental health disorder comorbidity row, experimental column",
+          "literal": "1"
+        },
+        "table.9.0": {
+          "locator": 0,
+          "cell": "Table 1, Diabetes comorbidity row, control column",
+          "literal": "9"
+        },
+        "table.9.1": {
+          "locator": 0,
+          "cell": "Table 1, Diabetes comorbidity row, experimental column",
+          "literal": "9"
+        },
+        "table.10.0": {
+          "locator": 0,
+          "cell": "Table 1, COPD comorbidity row, control column",
+          "literal": "3"
+        },
+        "table.10.1": {
+          "locator": 0,
+          "cell": "Table 1, COPD comorbidity row, experimental column",
+          "literal": "1"
+        },
+        "table.11.0": {
+          "locator": 4,
+          "cell": "Table 1, Cancer comorbidity row, control column",
+          "literal": "26"
+        },
+        "table.11.1": {
+          "locator": 4,
+          "cell": "Table 1, Cancer comorbidity row, experimental column",
+          "literal": "32"
+        },
+        "table.12.0": {
+          "locator": 0,
+          "cell": "Table 1, Alcohol abuse comorbidity row, control column",
+          "literal": "4"
+        },
+        "table.12.1": {
+          "locator": 0,
+          "cell": "Table 1, Alcohol abuse comorbidity row, experimental column",
+          "literal": "1"
+        },
+        "table.13.0": {
+          "locator": 0,
+          "cell": "Table 1, Pneumonia comorbidity row, control column",
+          "literal": "7"
+        },
+        "table.13.1": {
+          "locator": 5,
+          "cell": "Table 1, Pneumonia comorbidity row, experimental column",
+          "literal": "6"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1, Sepsis row, control count",
+          "literal": "9"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, control group n",
+          "literal": "75"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Sepsis row, control printed percentage",
+          "literal": "12"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 1, Sepsis row, experimental count",
+          "literal": "16"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, experimental group n",
+          "literal": "67"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Sepsis row, experimental printed percentage",
+          "literal": "24"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Table 1, Severe sepsis row, control count",
+          "literal": "7"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, control group n",
+          "literal": "75"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Severe sepsis row, control printed percentage",
+          "literal": "9.3"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "Table 1, Severe sepsis row, experimental count",
+          "literal": "5"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, experimental group n",
+          "literal": "67"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Severe sepsis row, experimental printed percentage",
+          "literal": "7.5"
+        },
+        "reported_percentages.4.count": {
+          "locator": 0,
+          "cell": "Table 1, Septic shock row, control count",
+          "literal": "4"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, control group n",
+          "literal": "75"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Septic shock row, control printed percentage",
+          "literal": "5.3"
+        },
+        "reported_percentages.5.count": {
+          "locator": 0,
+          "cell": "Table 1, Septic shock row, experimental count",
+          "literal": "1"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, experimental group n",
+          "literal": "67"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Septic shock row, experimental printed percentage",
+          "literal": "1.5"
+        },
+        "reported_percentages.6.count": {
+          "locator": 0,
+          "cell": "Table 1, Cardiovascular row, control count",
+          "literal": "17"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, control group n",
+          "literal": "75"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 1,
+          "cell": "Table 1, Cardiovascular row, control printed percentage",
+          "literal": "23"
+        },
+        "reported_percentages.7.count": {
+          "locator": 1,
+          "cell": "Table 1, Cardiovascular row, experimental count",
+          "literal": "14"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, experimental group n",
+          "literal": "67"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 1,
+          "cell": "Table 1, Cardiovascular row, experimental printed percentage",
+          "literal": "21"
+        },
+        "reported_percentages.8.count": {
+          "locator": 1,
+          "cell": "Table 1, Renal row, control count",
+          "literal": "10"
+        },
+        "reported_percentages.8.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, control group n",
+          "literal": "75"
+        },
+        "reported_percentages.8.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Renal row, control printed percentage",
+          "literal": "13"
+        },
+        "reported_percentages.9.count": {
+          "locator": 1,
+          "cell": "Table 1, Renal row, experimental count",
+          "literal": "8"
+        },
+        "reported_percentages.9.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, experimental group n",
+          "literal": "67"
+        },
+        "reported_percentages.9.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Renal row, experimental printed percentage",
+          "literal": "12"
+        },
+        "reported_percentages.10.count": {
+          "locator": 0,
+          "cell": "Table 1, Liver row, control count",
+          "literal": "4"
+        },
+        "reported_percentages.10.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, control group n",
+          "literal": "75"
+        },
+        "reported_percentages.10.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Liver row, control printed percentage",
+          "literal": "5.3"
+        },
+        "reported_percentages.11.count": {
+          "locator": 0,
+          "cell": "Table 1, Liver row, experimental count",
+          "literal": "3"
+        },
+        "reported_percentages.11.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, experimental group n",
+          "literal": "67"
+        },
+        "reported_percentages.11.reported_pct": {
+          "locator": 1,
+          "cell": "Table 1, Liver row, experimental printed percentage",
+          "literal": "4.5"
+        },
+        "reported_percentages.12.count": {
+          "locator": 1,
+          "cell": "Table 1, Organ transplant row, control count",
+          "literal": "10"
+        },
+        "reported_percentages.12.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, control group n",
+          "literal": "75"
+        },
+        "reported_percentages.12.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Organ transplant row, control printed percentage",
+          "literal": "13"
+        },
+        "reported_percentages.13.count": {
+          "locator": 2,
+          "cell": "Table 1, Organ transplant row, experimental count",
+          "literal": "11"
+        },
+        "reported_percentages.13.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, experimental group n",
+          "literal": "67"
+        },
+        "reported_percentages.13.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Organ transplant row, experimental printed percentage",
+          "literal": "16"
+        },
+        "reported_percentages.14.count": {
+          "locator": 3,
+          "cell": "Table 1, HIV positive row, control count",
+          "literal": "2"
+        },
+        "reported_percentages.14.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, control group n",
+          "literal": "75"
+        },
+        "reported_percentages.14.reported_pct": {
+          "locator": 3,
+          "cell": "Table 1, HIV positive row, control printed percentage",
+          "literal": "2.7"
+        },
+        "reported_percentages.15.count": {
+          "locator": 3,
+          "cell": "Table 1, HIV positive row, experimental count",
+          "literal": "2"
+        },
+        "reported_percentages.15.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, experimental group n",
+          "literal": "67"
+        },
+        "reported_percentages.15.reported_pct": {
+          "locator": 3,
+          "cell": "Table 1, HIV positive row, experimental printed percentage",
+          "literal": "3.0"
+        },
+        "reported_percentages.16.count": {
+          "locator": 3,
+          "cell": "Table 1, Mental health disorder row, control count",
+          "literal": "2"
+        },
+        "reported_percentages.16.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, control group n",
+          "literal": "75"
+        },
+        "reported_percentages.16.reported_pct": {
+          "locator": 3,
+          "cell": "Table 1, Mental health disorder row, control printed percentage",
+          "literal": "2.7"
+        },
+        "reported_percentages.17.count": {
+          "locator": 0,
+          "cell": "Table 1, Mental health disorder row, experimental count",
+          "literal": "1"
+        },
+        "reported_percentages.17.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, experimental group n",
+          "literal": "67"
+        },
+        "reported_percentages.17.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Mental health disorder row, experimental printed percentage",
+          "literal": "1.5"
+        },
+        "reported_percentages.18.count": {
+          "locator": 0,
+          "cell": "Table 1, Diabetes row, control count",
+          "literal": "9"
+        },
+        "reported_percentages.18.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, control group n",
+          "literal": "75"
+        },
+        "reported_percentages.18.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Diabetes row, control printed percentage",
+          "literal": "12"
+        },
+        "reported_percentages.19.count": {
+          "locator": 0,
+          "cell": "Table 1, Diabetes row, experimental count",
+          "literal": "9"
+        },
+        "reported_percentages.19.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, experimental group n",
+          "literal": "67"
+        },
+        "reported_percentages.19.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Diabetes row, experimental printed percentage",
+          "literal": "13"
+        },
+        "reported_percentages.20.count": {
+          "locator": 0,
+          "cell": "Table 1, COPD row, control count",
+          "literal": "3"
+        },
+        "reported_percentages.20.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, control group n",
+          "literal": "75"
+        },
+        "reported_percentages.20.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, COPD row, control printed percentage",
+          "literal": "4"
+        },
+        "reported_percentages.21.count": {
+          "locator": 0,
+          "cell": "Table 1, COPD row, experimental count",
+          "literal": "1"
+        },
+        "reported_percentages.21.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, experimental group n",
+          "literal": "67"
+        },
+        "reported_percentages.21.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, COPD row, experimental printed percentage",
+          "literal": "1.5"
+        },
+        "reported_percentages.22.count": {
+          "locator": 4,
+          "cell": "Table 1, Cancer row, control count",
+          "literal": "26"
+        },
+        "reported_percentages.22.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, control group n",
+          "literal": "75"
+        },
+        "reported_percentages.22.reported_pct": {
+          "locator": 4,
+          "cell": "Table 1, Cancer row, control printed percentage",
+          "literal": "35"
+        },
+        "reported_percentages.23.count": {
+          "locator": 4,
+          "cell": "Table 1, Cancer row, experimental count",
+          "literal": "32"
+        },
+        "reported_percentages.23.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, experimental group n",
+          "literal": "67"
+        },
+        "reported_percentages.23.reported_pct": {
+          "locator": 4,
+          "cell": "Table 1, Cancer row, experimental printed percentage",
+          "literal": "48"
+        },
+        "reported_percentages.24.count": {
+          "locator": 0,
+          "cell": "Table 1, Alcohol abuse row, control count",
+          "literal": "4"
+        },
+        "reported_percentages.24.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, control group n",
+          "literal": "75"
+        },
+        "reported_percentages.24.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Alcohol abuse row, control printed percentage",
+          "literal": "5.3"
+        },
+        "reported_percentages.25.count": {
+          "locator": 0,
+          "cell": "Table 1, Alcohol abuse row, experimental count",
+          "literal": "1"
+        },
+        "reported_percentages.25.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, experimental group n",
+          "literal": "67"
+        },
+        "reported_percentages.25.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Alcohol abuse row, experimental printed percentage",
+          "literal": "1.5"
+        },
+        "reported_percentages.26.count": {
+          "locator": 0,
+          "cell": "Table 1, Pneumonia row, control count",
+          "literal": "7"
+        },
+        "reported_percentages.26.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, control group n",
+          "literal": "75"
+        },
+        "reported_percentages.26.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Pneumonia row, control printed percentage",
+          "literal": "9.3"
+        },
+        "reported_percentages.27.count": {
+          "locator": 5,
+          "cell": "Table 1, Pneumonia row, experimental count",
+          "literal": "6"
+        },
+        "reported_percentages.27.denominator": {
+          "locator": 13,
+          "cell": "Table 1 header, experimental group n",
+          "literal": "67"
+        },
+        "reported_percentages.27.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Pneumonia row, experimental printed percentage",
+          "literal": "9"
+        }
+      },
+      "params": {
+        "table": [
+          [
+            9,
+            16
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            17,
+            14
+          ],
+          [
+            10,
+            8
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            26,
+            32
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            7,
+            6
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 9,
+            "denominator": 75,
+            "reported_pct": 12.0,
+            "decimals": 0
+          },
+          {
+            "count": 16,
+            "denominator": 67,
+            "reported_pct": 24.0,
+            "decimals": 0
+          },
+          {
+            "count": 7,
+            "denominator": 75,
+            "reported_pct": 9.3,
+            "decimals": 1
+          },
+          {
+            "count": 5,
+            "denominator": 67,
+            "reported_pct": 7.5,
+            "decimals": 1
+          },
+          {
+            "count": 4,
+            "denominator": 75,
+            "reported_pct": 5.3,
+            "decimals": 1
+          },
+          {
+            "count": 1,
+            "denominator": 67,
+            "reported_pct": 1.5,
+            "decimals": 1
+          },
+          {
+            "count": 17,
+            "denominator": 75,
+            "reported_pct": 23.0,
+            "decimals": 0
+          },
+          {
+            "count": 14,
+            "denominator": 67,
+            "reported_pct": 21.0,
+            "decimals": 0
+          },
+          {
+            "count": 10,
+            "denominator": 75,
+            "reported_pct": 13.0,
+            "decimals": 0
+          },
+          {
+            "count": 8,
+            "denominator": 67,
+            "reported_pct": 12.0,
+            "decimals": 0
+          },
+          {
+            "count": 4,
+            "denominator": 75,
+            "reported_pct": 5.3,
+            "decimals": 1
+          },
+          {
+            "count": 3,
+            "denominator": 67,
+            "reported_pct": 4.5,
+            "decimals": 1
+          },
+          {
+            "count": 10,
+            "denominator": 75,
+            "reported_pct": 13.0,
+            "decimals": 0
+          },
+          {
+            "count": 11,
+            "denominator": 67,
+            "reported_pct": 16.0,
+            "decimals": 0
+          },
+          {
+            "count": 2,
+            "denominator": 75,
+            "reported_pct": 2.7,
+            "decimals": 1
+          },
+          {
+            "count": 2,
+            "denominator": 67,
+            "reported_pct": 3.0,
+            "decimals": 1
+          },
+          {
+            "count": 2,
+            "denominator": 75,
+            "reported_pct": 2.7,
+            "decimals": 1
+          },
+          {
+            "count": 1,
+            "denominator": 67,
+            "reported_pct": 1.5,
+            "decimals": 1
+          },
+          {
+            "count": 9,
+            "denominator": 75,
+            "reported_pct": 12.0,
+            "decimals": 0
+          },
+          {
+            "count": 9,
+            "denominator": 67,
+            "reported_pct": 13.0,
+            "decimals": 0
+          },
+          {
+            "count": 3,
+            "denominator": 75,
+            "reported_pct": 4.0,
+            "decimals": 0
+          },
+          {
+            "count": 1,
+            "denominator": 67,
+            "reported_pct": 1.5,
+            "decimals": 1
+          },
+          {
+            "count": 26,
+            "denominator": 75,
+            "reported_pct": 35.0,
+            "decimals": 0
+          },
+          {
+            "count": 32,
+            "denominator": 67,
+            "reported_pct": 48.0,
+            "decimals": 0
+          },
+          {
+            "count": 4,
+            "denominator": 75,
+            "reported_pct": 5.3,
+            "decimals": 1
+          },
+          {
+            "count": 1,
+            "denominator": 67,
+            "reported_pct": 1.5,
+            "decimals": 1
+          },
+          {
+            "count": 7,
+            "denominator": 75,
+            "reported_pct": 9.3,
+            "decimals": 1
+          },
+          {
+            "count": 6,
+            "denominator": 67,
+            "reported_pct": 9.0,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "demographics were calculated with a two-proportion z-test for all categorical variables, and a two-sample t-test for the continuous variable (age). Significance was set at 0.05. COPD, Chronic Obstructive Pulmonary Disease."
+      }
+    },
+    {
+      "id": "chk-3-other-control-percentage",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc5687546",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "American 10 (13) 6 (9.0) 0.21 Asian American 13 (17) 9 (13) 0.26 Hispanic 13 (17) 17 (25) 0.12 Other 3 (4.4) 5 (7.5) 0.18 Comorbidities, count (%) Sepsis 9 (12) 16 (24) 0.03 Severe sepsis with septic shock 7 (9.3)",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "3",
+          "4.4",
+          "5",
+          "7.5",
+          "0.18"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5687546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "comorbidities in the experimental and control groups Control (n=75) Experimental (n=67) P values Male, count (%) 31 (41) 35 (52) 0.09 Age, mean (SD) 59.3 (16.3) 58.9 (16.8) 0.49 Race and ethnicity, count (%) White 36 (48) 30",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "31",
+            "41",
+            "35",
+            "52",
+            "0.09"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5687546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "and ethnicity, count (%) White 36 (48) 30 (45) 0.35 African American 10 (13) 6 (9.0) 0.21 Asian American 13 (17) 9 (13) 0.26 Hispanic 13 (17) 17 (25) 0.12 Other 3 (4.4) 5 (7.5) 0.18 Comorbidities, count (%) Sepsis 9 (12) 16 (24) 0.03 Severe sepsis",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "13",
+            "17",
+            "9",
+            "0.26",
+            "25",
+            "0.12"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, Other row, control column",
+          "literal": "3"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1, Other row, experimental column",
+          "literal": "5"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1, Other row, control count",
+          "literal": "3"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1 header, control group n",
+          "literal": "75"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Other row, control printed percentage",
+          "literal": "4.4"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 1, Other row, experimental count",
+          "literal": "5"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Table 1 header, experimental group n",
+          "literal": "67"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Other row, experimental printed percentage",
+          "literal": "7.5"
+        }
+      },
+      "params": {
+        "table": [
+          [
+            3,
+            5
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 3,
+            "denominator": 75,
+            "reported_pct": 4.4,
+            "decimals": 1
+          },
+          {
+            "count": 5,
+            "denominator": 67,
+            "reported_pct": 7.5,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "assigned to the control group and the other 67 assigned to the experimental group ( figure 1 ). No patients were lost to follow-up since participants were tracked throughout their hospital stay, and the study did not require"
+      },
+      "counterfactual_summary": "Printed control count 3 over the printed control n of 75 gives 4.00%, not the printed 4.4%. No whole count out of 75 rounds to 4.4%: 3 gives 4.0% and 4 gives 5.3% (derived). The printed percentage is reproduced only if the denominator is 68 (3/68 = 4.41%), and 68 is not a printed group size. The control column's race rows (36, 10, 13, 13 and 3) add to 75, which is the printed control n, so the block has no unanswered items that could explain a smaller denominator. The paper states that no patients were lost to follow-up. The 0.4 percentage-point gap is far outside the half-unit rounding tolerance of 0.05 at one decimal. Re-run with the printed experimental cell (5 of 67 = 7.46%, printed 7.5%) passing, which shows the same table reproduces on its other cell. The discrepancy sits in one cell and does not enter the headline outcomes (hospital length of stay, ICU length of stay and in-hospital mortality)."
+    },
+    {
+      "id": "chk-4-age-pooled-summary",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc5687546",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "comorbidities in the experimental and control groups Control (n=75) Experimental (n=67) P values Male, count (%) 31 (41) 35 (52) 0.09 Age, mean (SD) 59.3 (16.3) 58.9 (16.8) 0.49 Race and ethnicity, count (%) White 36 (48) 30",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "31",
+          "41",
+          "35",
+          "52",
+          "0.09"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5687546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "for all patients ( table 1 ). There were 53.5% women and 46.5% men in this study, and the average age of participating patients was 59 years old (SD=16.5 years). No differences in demographic distributions between the two arms of the study were statistically",
+          "xpath": ".//sec[@id='s3']",
+          "anchored_numbers": [
+            "59",
+            "16.5"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5687546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "met the inclusion criteria, as none were younger than 18 years of age. This resulted in the randomisation of 142 patients, 75 of which were assigned to the control group and the other 67 assigned to the experimental group ( figure 1 ). No patients were lost to",
+          "xpath": ".//sec[@id='s3']",
+          "anchored_numbers": [
+            "142",
+            "75"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "subgroups.0.n": {
+          "locator": 0,
+          "cell": "Table 1 header, control group n",
+          "literal": "75"
+        },
+        "subgroups.0.mean": {
+          "locator": 0,
+          "cell": "Table 1, Age row, control mean",
+          "literal": "59.3"
+        },
+        "subgroups.0.sd": {
+          "locator": 0,
+          "cell": "Table 1, Age row, control SD",
+          "literal": "16.3"
+        },
+        "subgroups.1.n": {
+          "locator": 0,
+          "cell": "Table 1 header, experimental group n",
+          "literal": "67"
+        },
+        "subgroups.1.mean": {
+          "locator": 0,
+          "cell": "Table 1, Age row, experimental mean",
+          "literal": "58.9"
+        },
+        "subgroups.1.sd": {
+          "locator": 0,
+          "cell": "Table 1, Age row, experimental SD",
+          "literal": "16.8"
+        },
+        "total_n": {
+          "locator": 2,
+          "cell": "Results, randomised patients",
+          "literal": "142"
+        },
+        "total_mean": {
+          "locator": 1,
+          "cell": "Results, average age of participating patients",
+          "literal": "59"
+        },
+        "total_sd": {
+          "locator": 1,
+          "cell": "Results, average age SD",
+          "literal": "16.5"
+        }
+      },
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 75,
+            "mean": 59.3,
+            "sd": 16.3
+          },
+          {
+            "n": 67,
+            "mean": 58.9,
+            "sd": 16.8
+          }
+        ],
+        "total_n": 142,
+        "total_mean": 59,
+        "total_sd": 16.5,
+        "mean_decimals": 0,
+        "sd_decimals": 1,
+        "sample_sd": true
+      },
+      "falsification_checks": {
+        "methods_quote": "demographics were calculated with a two-proportion z-test for all categorical variables, and a two-sample t-test for the continuous variable (age). Significance was set at 0.05. COPD, Chronic Obstructive Pulmonary Disease."
+      }
+    },
+    {
+      "id": "chk-5-los-reduction",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc5687546",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Outcomes The primary outcome, average hospital LOS, was 13.0 days in the control group and 10.3 days in the experimental group, representing a 20.6% reduction ( figure 2 , table",
+        "xpath": ".//sec[@id='s3b']",
+        "anchored_numbers": [
+          "13.0",
+          "10.3"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5687546",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "and control groups Outcome Control (n=75) Experimental (n=67) Amount of reduction P value Hospital LOS (days) 13.0 (1.23) 10.3 (0.912) 2.30 days 0.042 ICU LOS (days) 8.40 (0.881) 6.31 (0.666) 2.09 days",
+          "xpath": ".//table-wrap[@id='T2']",
+          "anchored_numbers": [
+            "2.30"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "reduction in mean hospital length of stay",
+            "time": "index hospital stay",
+            "arm": "control minus experimental",
+            "population": "142 randomised patients (75 control, 67 experimental)",
+            "adjustment": "none",
+            "scale": "difference in means",
+            "unit": "days",
+            "location": "Results text, control mean minus experimental mean",
+            "value": 2.7,
+            "decimals": 1
+          },
+          "right": {
+            "endpoint": "reduction in mean hospital length of stay",
+            "time": "index hospital stay",
+            "arm": "control minus experimental",
+            "population": "142 randomised patients (75 control, 67 experimental)",
+            "adjustment": "none",
+            "scale": "difference in means",
+            "unit": "days",
+            "location": "Table 2, Amount of reduction column",
+            "value": 2.3,
+            "decimals": 2
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results text: control mean minus experimental mean",
+          "literal": "13.0",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "control mean hospital LOS",
+              "literal": "13.0"
+            },
+            {
+              "locator": 0,
+              "cell": "experimental mean hospital LOS",
+              "literal": "10.3"
+            }
+          ]
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 2, Hospital LOS, Amount of reduction",
+          "literal": "2.30"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Table 2 prints both means and the amount of reduction in one row for the same 75 and 67 patients, and the Results text gives the same two means. The ICU row of the same column equals its difference of means (8.40 - 6.31 = 2.09).",
+        "alternative_explanation_checked": "Rounding of the two means allows 2.60 to 2.80 days, so 2.30 is outside. The Statistical analysis section names a two-sample t-test and no covariate adjustment. The printed 20.6% reduction and p = 0.042 both fit 2.70 days, not 2.30."
+      },
+      "counterfactual_summary": "13.0 minus 10.3 is 2.70 days (2.60 to 2.80 with rounding), against the printed 2.30 days. 2.70/13.0 is 20.8%, within rounding of the printed 20.6%; 2.30/13.0 is 17.7%. With the printed standard errors, 2.70 days gives a one-sided p near the printed 0.042, while 2.30 days gives about 0.067.",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline"
+    }
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The headline means (13.0 and 10.3 days), the 20.6% reduction and p = 0.042 agree with each other; the 2.30-day entry does not fit them. The other finding is one race percentage in Table 1.",
+  "severity_tier": "tier2_table_arithmetic",
+  "registry_history": {
+    "status": "untested",
+    "reason": "The ClinicalTrials.gov record NCT03015454 is in the cached snapshot, but no outcome-level registry comparison was run in this bundle"
+  }
+}
