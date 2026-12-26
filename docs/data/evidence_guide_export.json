@@ -2,7 +2,7 @@
   "schema_version": "academic-audit-evidence-guide-export/1",
   "target_exchange_schema": "0.3-draft",
   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "generated_at_utc": "2026-12-26T12:27:25Z",
+  "generated_at_utc": "2026-12-26T12:41:07Z",
   "record_count": 2888,
   "entries": [
     {
@@ -143880,19 +143880,19 @@
       }
     },
     {
-      "idempotency_key": "academic-audit-nutr-pmc10675573-9f353bb7e26f4ac4",
+      "idempotency_key": "academic-audit-nutr-pmc10675573-58c5914c535497e8",
       "work_id": "nutr-pmc10675573",
       "report_url": "https://academicaudit.site/audits/nutr-pmc10675573/",
       "record": {
         "publication_status": "",
         "is_retracted": false,
         "check_ids": [
-          "chk-1",
-          "chk-2",
-          "chk-3",
-          "chk-4",
-          "chk-5",
-          "chk-6"
+          "t2_education_margin_check",
+          "t1_sex_margin_control",
+          "t1_education_margin_control",
+          "t1_other_tobacco_margin_control",
+          "t2_sex_margin_control",
+          "t2_other_tobacco_margin_control"
         ],
         "schema_version": "0.3-draft",
         "source_record_id": "academic-audit:nutr-pmc10675573",
@@ -143921,19 +143921,19 @@
             "name": "Academic Audit",
             "url": "https://academicaudit.site/"
           },
-          "performed_at": "2026-12-18",
+          "performed_at": "2026-12-26",
           "components": [
             {
               "kind": "tool",
               "name": "academic-audit-verifier",
               "version": "1.0.0",
               "version_status": "reported",
-              "commit": "9e699204497e4e979ffa9710fe6db4060666b60d",
-              "commit_url": "https://github.com/ambientchiefbridge-cmd/academic-audit/commit/9e699204497e4e979ffa9710fe6db4060666b60d"
+              "commit": "ecd5f7ff925ed3a73c44d4a4684e3007f74fd227",
+              "commit_url": "https://github.com/ambientchiefbridge-cmd/academic-audit/commit/ecd5f7ff925ed3a73c44d4a4684e3007f74fd227"
             },
             {
               "kind": "model",
-              "name": "claude-haiku-5-5",
+              "name": "antigravity-hourly",
               "version": null,
               "version_status": "reported"
             }
@@ -143943,15 +143943,21 @@
           "status": "completed"
         },
         "result": {
-          "outcome": "no_flags_reported",
-          "summary": "This study asked whether young adults who reported more childhood adversity were more likely to currently use e-cigarettes. The audit recomputed the confidence-interval midpoints and p-values for six printed odds ratios from Tables 3 and 4, and each one agrees with its printed value to two decimals or within the printed p-value rounding. The odds ratios come from survey-weighted models whose weights are not printed, so they cannot be recomputed from the unweighted counts in the tables.",
-          "findings": [],
+          "outcome": "flags_reported",
+          "summary": "We checked table margin totals, cross-table sample sums, and all 36 logistic regression odds ratios with 95% confidence intervals and p-values in this 2021 BRFSS analysis of 2,537 U.S. young adults. Every Table 1 block, five of six Table 2 blocks, and all 36 regression estimates passed internal consistency checks. One Table 2 cell in the >=4 ACEs column reports 217 participants with some college education, leaving the column 54 short of 786 (732) and the row 54 short of Table 1's 900 (846); transposing 217 to 271 restores both margins and matches the weighted percentage (34.48% unweighted vs. ",
+          "findings": [
+            {
+              "id": "t2_education_margin_check",
+              "code": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+              "check_type": "contingency"
+            }
+          ],
           "evidence": [
             {
               "status": "available",
               "role": "method_output",
               "uri": "https://academicaudit.site/audits/nutr-pmc10675573/",
-              "text": "Completed deterministic verification checks within stated scope (Examined: JATS full-text XML, published statistics and tables. Not in scope: registry comparison, preprint-to-journal version alignment, citation and reference integrity, funding and competing-interest disclosures, textual overlap and paraphrasing.)."
+              "text": "Deterministic base-branch forensic kernel verification bundle (work_id=nutr-pmc10675573, payload_sha256=58c5914c535497e8)."
             }
           ]
         },
