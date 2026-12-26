@@ -1,0 +1,1606 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc7993749",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This genetics paper on ancient and present-day East Asian DNA has a population table whose rows add up to one more person than the paper's own text states. The text says 337 people were sampled in China, but the 38 China rows in Extended Data Table 1 sum to 338. Across all 46 rows the table sums to 384, against 383 in the text. The audit recomputed both sums from the printed rows and found the same one-person gap in each.",
+  "work_meta": {
+    "title": "Genomic insights into the formation of human populations in East Asia.",
+    "doi": "10.1038/s41586-021-03336-2",
+    "pmcid": "PMC7993749",
+    "openalex_id": "",
+    "pub_year": 2021,
+    "journal_name": "Nature",
+    "journal_issn": "0028-0836",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Chuan-Chao Wang",
+        "orcid": "0000-0001-9628-0307",
+        "position": "first"
+      },
+      {
+        "name": "Hui-Yuan Yeh",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Alexander N Popov",
+        "orcid": "0000-0002-1423-8410",
+        "position": "middle"
+      },
+      {
+        "name": "Hu-Qin Zhang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "David Reich",
+        "orcid": "0000-0002-7037-5292",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Institute of Anthropology",
+        "ror": null
+      },
+      {
+        "name": "Harvard Medical School",
+        "ror": null
+      },
+      {
+        "name": "Max Planck Institute for the Science of Human History",
+        "ror": null
+      },
+      {
+        "name": "Fudan University",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "European Research Council",
+      "NIGMS NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "check_id": "chk-1-china-total",
+      "role": "table",
+      "claim": "China rows of Extended Data Table 1 sum to the printed 337",
+      "location": "Methods/sample description sentence; Extended Data Table 1",
+      "status": "discrepancy",
+      "reason": "The 38 China rows sum to 338, one more than the printed 337. Kernel flow check fails."
+    },
+    {
+      "check_id": "chk-2-all-total",
+      "role": "primary",
+      "claim": "383 people genotyped, from 46 populations",
+      "location": "Methods/sample description sentence; Extended Data Table 1",
+      "status": "discrepancy",
+      "reason": "All 46 rows sum to 384, one more than the printed 383. Kernel flow check fails."
+    },
+    {
+      "check_id": "nepal-subtotal",
+      "role": "table",
+      "claim": "Nepal (n=46)",
+      "location": "Sample-description sentence; Extended Data Table 1, Nepal rows",
+      "status": "pass",
+      "reason": "The 8 Nepal rows sum to the printed 46."
+    },
+    {
+      "check_id": "abstract-counts",
+      "role": "abstract",
+      "claim": "Genome-wide data from 166 East Asians of ancient date and 46 present-day groups",
+      "location": "Abstract, first sentence",
+      "status": "untested",
+      "reason": "The 46 present-day groups matches the 46 population rows of Extended Data Table 1, counted by hand but not sealed as a check. The 166 ancient individuals depend on the supplementary ancient-sample table, which was not retrieved."
+    },
+    {
+      "check_id": "ancient-count",
+      "role": "primary",
+      "claim": "166 East Asians of ancient date",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "The ancient-sample table (Online Table 1) is in the supplement and was not retrieved, so the 166 total cannot be reconciled."
+    },
+    {
+      "check_id": "text-percentages",
+      "role": "result",
+      "claim": "Admixture percentages and FST values in the Results text",
+      "location": "Results text; Online Tables 7 to 9, 13, 14",
+      "status": "untested",
+      "reason": "The statistics are reported from supplementary Online Tables, which were not retrieved; no printed table in the main text carries them."
+    },
+    {
+      "check_id": "supplement",
+      "role": "supplement",
+      "claim": "Supplementary tables and information",
+      "location": "Online Tables and Supplementary Information",
+      "status": "untested",
+      "reason": "Supplementary files were not downloaded; they are not part of this audit."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1-china-total",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc7993749",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "and southern China 2 , and a paucity of ancient DNA data compared to West Eurasia 3 - 6 . We collected DNA from 383 people from 46 populations from China (n=337) and Nepal (n=46) who provided informed consent for broad studies of population history; we carried out community",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "383",
+          "46",
+          "337"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "individuals. Population Language Location Latitude Longitude N Tibetan Tibetic, Sino-Tibetan Chamdo, Tibet, China 31.1 97.2 12 Tibetan Tibetic, Sino-Tibetan Gangcha, Qinghai, China 37.3 100.2 20 Tibetan Tibetic, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "31.1",
+            "97.2"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetan Tibetic, Sino-Tibetan Chamdo, Tibet, China 31.1 97.2 12 Tibetan Tibetic, Sino-Tibetan Gangcha, Qinghai, China 37.3 100.2 20 Tibetan Tibetic, Sino-Tibetan Gannan, Gansu, China 35 102.9 5 Tibetan Tibetic, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "37.3",
+            "100.2"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetic, Sino-Tibetan Gangcha, Qinghai, China 37.3 100.2 20 Tibetan Tibetic, Sino-Tibetan Gannan, Gansu, China 35 102.9 5 Tibetan Tibetic, Sino-Tibetan Lhasa, Tibet, China 30 91.1 9 Tibetan Tibetic, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "35",
+            "102.9"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetan Tibetic, Sino-Tibetan Gannan, Gansu, China 35 102.9 5 Tibetan Tibetic, Sino-Tibetan Lhasa, Tibet, China 30 91.1 9 Tibetan Tibetic, Sino-Tibetan Nagqu, Tibet, China 31.5 92.1 7 Tibetan Tibetic, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "30",
+            "91.1"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetan Tibetic, Sino-Tibetan Lhasa, Tibet, China 30 91.1 9 Tibetan Tibetic, Sino-Tibetan Nagqu, Tibet, China 31.5 92.1 7 Tibetan Tibetic, Sino-Tibetan Shannan, Tibet, China 29.2 91.8 10 Tibetan Tibetic, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "31.5",
+            "92.1"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetan Tibetic, Sino-Tibetan Nagqu, Tibet, China 31.5 92.1 7 Tibetan Tibetic, Sino-Tibetan Shannan, Tibet, China 29.2 91.8 10 Tibetan Tibetic, Sino-Tibetan Shigatse, Tibet, China 29.3 88.9 10 Tibetan Tibetic, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "29.2",
+            "91.8"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetan Tibetic, Sino-Tibetan Shannan, Tibet, China 29.2 91.8 10 Tibetan Tibetic, Sino-Tibetan Shigatse, Tibet, China 29.3 88.9 10 Tibetan Tibetic, Sino-Tibetan Xinlong, Sichuan, China 31 100.3 10 Tibetan Tibetic, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "29.3",
+            "88.9"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetan Tibetic, Sino-Tibetan Shigatse, Tibet, China 29.3 88.9 10 Tibetan Tibetic, Sino-Tibetan Xinlong, Sichuan, China 31 100.3 10 Tibetan Tibetic, Sino-Tibetan Xunhua, Qinghai, China 35.8 102.5 4 Tibetan Tibetic, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "31",
+            "100.3"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetan Tibetic, Sino-Tibetan Xinlong, Sichuan, China 31 100.3 10 Tibetan Tibetic, Sino-Tibetan Xunhua, Qinghai, China 35.8 102.5 4 Tibetan Tibetic, Sino-Tibetan Yajiang, Sichuan, China 30 101 10 Tibetan Tibetic, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "35.8",
+            "102.5"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetan Tibetic, Sino-Tibetan Xunhua, Qinghai, China 35.8 102.5 4 Tibetan Tibetic, Sino-Tibetan Yajiang, Sichuan, China 30 101 10 Tibetan Tibetic, Sino-Tibetan Yunnan, China 27.8 99.7 4 Qiang Qiangic, Sino-Tibetan Daofu,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "30",
+            "101"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetan Tibetic, Sino-Tibetan Yajiang, Sichuan, China 30 101 10 Tibetan Tibetic, Sino-Tibetan Yunnan, China 27.8 99.7 4 Qiang Qiangic, Sino-Tibetan Daofu, Sichuan, China 30.9 101.1 11 Qiang Qiangic, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "27.8",
+            "99.7"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "101 10 Tibetan Tibetic, Sino-Tibetan Yunnan, China 27.8 99.7 4 Qiang Qiangic, Sino-Tibetan Daofu, Sichuan, China 30.9 101.1 11 Qiang Qiangic, Sino-Tibetan Danba, Sichuan, China 30.8 101.9 9 Han Chinese, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "30.9",
+            "101.1"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Qiang Qiangic, Sino-Tibetan Daofu, Sichuan, China 30.9 101.1 11 Qiang Qiangic, Sino-Tibetan Danba, Sichuan, China 30.8 101.9 9 Han Chinese, Sino-Tibetan Chongqing, China 29.3 106.3 3 Han Chinese, Sino-Tibetan Fujian,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "30.8",
+            "101.9"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "11 Qiang Qiangic, Sino-Tibetan Danba, Sichuan, China 30.8 101.9 9 Han Chinese, Sino-Tibetan Chongqing, China 29.3 106.3 3 Han Chinese, Sino-Tibetan Fujian, China 26.1 119.3 5 Han Chinese, Sino-Tibetan Guangdong,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "29.3",
+            "106.3"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "101.9 9 Han Chinese, Sino-Tibetan Chongqing, China 29.3 106.3 3 Han Chinese, Sino-Tibetan Fujian, China 26.1 119.3 5 Han Chinese, Sino-Tibetan Guangdong, China 23.2 113.2 7 Han Chinese, Sino-Tibetan Henan,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "26.1",
+            "119.3"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "29.3 106.3 3 Han Chinese, Sino-Tibetan Fujian, China 26.1 119.3 5 Han Chinese, Sino-Tibetan Guangdong, China 23.2 113.2 7 Han Chinese, Sino-Tibetan Henan, China 34.8 113.6 5 Han Chinese, Sino-Tibetan Hubei, China",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "23.2",
+            "113.2"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "119.3 5 Han Chinese, Sino-Tibetan Guangdong, China 23.2 113.2 7 Han Chinese, Sino-Tibetan Henan, China 34.8 113.6 5 Han Chinese, Sino-Tibetan Hubei, China 30.5 114.3 5 Han Chinese, Sino-Tibetan Jiangsu, China",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "34.8",
+            "113.6"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "23.2 113.2 7 Han Chinese, Sino-Tibetan Henan, China 34.8 113.6 5 Han Chinese, Sino-Tibetan Hubei, China 30.5 114.3 5 Han Chinese, Sino-Tibetan Jiangsu, China 32.l 118.8 7 Han Chinese, Sino-Tibetan Shandong,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "30.5",
+            "114.3"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "34.8 113.6 5 Han Chinese, Sino-Tibetan Hubei, China 30.5 114.3 5 Han Chinese, Sino-Tibetan Jiangsu, China 32.l 118.8 7 Han Chinese, Sino-Tibetan Shandong, China 36.6 117 10 Han Chinese, Sino-Tibetan Shanghai,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "32",
+            "118.8"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "30.5 114.3 5 Han Chinese, Sino-Tibetan Jiangsu, China 32.l 118.8 7 Han Chinese, Sino-Tibetan Shandong, China 36.6 117 10 Han Chinese, Sino-Tibetan Shanghai, China 31.2 121.5 2 Han Chinese, Sino-Tibetan Shanxi,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "36.6",
+            "117"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "32.l 118.8 7 Han Chinese, Sino-Tibetan Shandong, China 36.6 117 10 Han Chinese, Sino-Tibetan Shanghai, China 31.2 121.5 2 Han Chinese, Sino-Tibetan Shanxi, China 37.9 112.5 8 Han Chinese, Sino-Tibetan Sichuan,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "31.2",
+            "121.5"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "36.6 117 10 Han Chinese, Sino-Tibetan Shanghai, China 31.2 121.5 2 Han Chinese, Sino-Tibetan Shanxi, China 37.9 112.5 8 Han Chinese, Sino-Tibetan Sichuan, China 30.7 104.1 7 Han Chinese, Sino-Tibetan Zhejiang,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "37.9",
+            "112.5"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "31.2 121.5 2 Han Chinese, Sino-Tibetan Shanxi, China 37.9 112.5 8 Han Chinese, Sino-Tibetan Sichuan, China 30.7 104.1 7 Han Chinese, Sino-Tibetan Zhejiang, China 30.3 120.2 5 Zhuang Tai, Tai-Kadai Guangxi, China",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "30.7",
+            "104.1"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "37.9 112.5 8 Han Chinese, Sino-Tibetan Sichuan, China 30.7 104.1 7 Han Chinese, Sino-Tibetan Zhejiang, China 30.3 120.2 5 Zhuang Tai, Tai-Kadai Guangxi, China 22.8 108.4 22 Li Hlai, Tai-Kadai Hainan, China 18.5",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "30.3",
+            "120.2"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Sino-Tibetan Sichuan, China 30.7 104.1 7 Han Chinese, Sino-Tibetan Zhejiang, China 30.3 120.2 5 Zhuang Tai, Tai-Kadai Guangxi, China 22.8 108.4 22 Li Hlai, Tai-Kadai Hainan, China 18.5 110 4 Dong",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Sino-Tibetan Zhejiang, China 30.3 120.2 5 Zhuang Tai, Tai-Kadai Guangxi, China 22.8 108.4 22 Li Hlai, Tai-Kadai Hainan, China 18.5 110 4 Dong Kam-Sui, Tai-Kadai Guizhou, China 26.7 106.6",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Guangxi, China 22.8 108.4 22 Li Hlai, Tai-Kadai Hainan, China 18.5 110 4 Dong Kam-Sui, Tai-Kadai Guizhou, China 26.7 106.6 13 Dong Kam-Sui, Tai-Kadai Hunan, China 27.4 109.2 7 Mulam Kam-Sui, Tai-Kadai Luocheng, Guangxi,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "26.7",
+            "106.6"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "China 18.5 110 4 Dong Kam-Sui, Tai-Kadai Guizhou, China 26.7 106.6 13 Dong Kam-Sui, Tai-Kadai Hunan, China 27.4 109.2 7 Mulam Kam-Sui, Tai-Kadai Luocheng, Guangxi, China 24.8 108.9 17 Maonan Kam-Sui, Tai-Kadai",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "27.4",
+            "109.2"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Kam-Sui, Tai-Kadai Guizhou, China 26.7 106.6 13 Dong Kam-Sui, Tai-Kadai Hunan, China 27.4 109.2 7 Mulam Kam-Sui, Tai-Kadai Luocheng, Guangxi, China 24.8 108.9 17 Maonan Kam-Sui, Tai-Kadai Huanjiang,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Hunan, China 27.4 109.2 7 Mulam Kam-Sui, Tai-Kadai Luocheng, Guangxi, China 24.8 108.9 17 Maonan Kam-Sui, Tai-Kadai Huanjiang, Guangxi, China 24.8 108.3 17 Gelao Kra, Tai-Kadai Longlin, Baise,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Guangxi, China 24.8 108.9 17 Maonan Kam-Sui, Tai-Kadai Huanjiang, Guangxi, China 24.8 108.3 17 Gelao Kra, Tai-Kadai Longlin, Baise, Guangxi, China 24.8 105.3 10 Bonan Mongolic Jishishan, Gansu,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Guangxi, China 24.8 108.3 17 Gelao Kra, Tai-Kadai Longlin, Baise, Guangxi, China 24.8 105.3 10 Bonan Mongolic Jishishan, Gansu, China 35.7 102.8 10 Dongxiang Mongolic Linxia, Gansu, China 35.6",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Longlin, Baise, Guangxi, China 24.8 105.3 10 Bonan Mongolic Jishishan, Gansu, China 35.7 102.8 10 Dongxiang Mongolic Linxia, Gansu, China 35.6 103.2 7 Yugur-Eastern Mongolic Sunan, Gansu, China 38.9",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Jishishan, Gansu, China 35.7 102.8 10 Dongxiang Mongolic Linxia, Gansu, China 35.6 103.2 7 Yugur-Eastern Mongolic Sunan, Gansu, China 38.9 99.6 16 Kazakh Kipchak, Turkic Kazak Autonomous County of",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Linxia, Gansu, China 35.6 103.2 7 Yugur-Eastern Mongolic Sunan, Gansu, China 38.9 99.6 16 Kazakh Kipchak, Turkic Kazak Autonomous County of Aksay, Gansu, China 38.5 94.3 8 Kyrgyz Kipchak,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "99.6 16 Kazakh Kipchak, Turkic Kazak Autonomous County of Aksay, Gansu, China 38.5 94.3 8 Kyrgyz Kipchak, Turkic Urumqi, Xinjiang,China 43.8 87.7 13 Yugur-Westem Turkic Sunan, Gansu, China",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Aksay, Gansu, China 38.5 94.3 8 Kyrgyz Kipchak, Turkic Urumqi, Xinjiang,China 43.8 87.7 13 Yugur-Westem Turkic Sunan, Gansu, China 38.9 99.6 1 Salar Oghuz, Turkic Xunhua, Qinghai, China 35.8 102.5",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Turkic Urumqi, Xinjiang,China 43.8 87.7 13 Yugur-Westem Turkic Sunan, Gansu, China 38.9 99.6 1 Salar Oghuz, Turkic Xunhua, Qinghai, China 35.8 102.5 8 Bahun Nepali, Indo-European Nepal 27.4 85.3",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            12,
+            20,
+            5,
+            9,
+            7,
+            10,
+            10,
+            10,
+            4,
+            10,
+            4,
+            11,
+            9,
+            3,
+            5,
+            7,
+            5,
+            5,
+            7,
+            10,
+            2,
+            8,
+            7,
+            5,
+            22,
+            4,
+            13,
+            7,
+            17,
+            17,
+            10,
+            10,
+            7,
+            16,
+            8,
+            13,
+            1,
+            8
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 337
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "Extended Data Table 1: Tibetan | Chamdo, Tibet, China | N",
+          "literal": "12"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "Extended Data Table 1: Tibetan | Gangcha, Qinghai, China | N",
+          "literal": "20"
+        },
+        "inputs.parts.2": {
+          "locator": 3,
+          "cell": "Extended Data Table 1: Tibetan | Gannan, Gansu, China | N",
+          "literal": "5"
+        },
+        "inputs.parts.3": {
+          "locator": 4,
+          "cell": "Extended Data Table 1: Tibetan | Lhasa, Tibet, China | N",
+          "literal": "9"
+        },
+        "inputs.parts.4": {
+          "locator": 5,
+          "cell": "Extended Data Table 1: Tibetan | Nagqu, Tibet, China | N",
+          "literal": "7"
+        },
+        "inputs.parts.5": {
+          "locator": 6,
+          "cell": "Extended Data Table 1: Tibetan | Shannan, Tibet, China | N",
+          "literal": "10"
+        },
+        "inputs.parts.6": {
+          "locator": 7,
+          "cell": "Extended Data Table 1: Tibetan | Shigatse, Tibet, China | N",
+          "literal": "10"
+        },
+        "inputs.parts.7": {
+          "locator": 8,
+          "cell": "Extended Data Table 1: Tibetan | Xinlong, Sichuan, China | N",
+          "literal": "10"
+        },
+        "inputs.parts.8": {
+          "locator": 9,
+          "cell": "Extended Data Table 1: Tibetan | Xunhua, Qinghai, China | N",
+          "literal": "4"
+        },
+        "inputs.parts.9": {
+          "locator": 10,
+          "cell": "Extended Data Table 1: Tibetan | Yajiang, Sichuan, China | N",
+          "literal": "10"
+        },
+        "inputs.parts.10": {
+          "locator": 11,
+          "cell": "Extended Data Table 1: Tibetan | Yunnan, China | N",
+          "literal": "4"
+        },
+        "inputs.parts.11": {
+          "locator": 12,
+          "cell": "Extended Data Table 1: Qiang | Daofu, Sichuan, China | N",
+          "literal": "11"
+        },
+        "inputs.parts.12": {
+          "locator": 13,
+          "cell": "Extended Data Table 1: Qiang | Danba, Sichuan, China | N",
+          "literal": "9"
+        },
+        "inputs.parts.13": {
+          "locator": 14,
+          "cell": "Extended Data Table 1: Han | Chongqing, China | N",
+          "literal": "3"
+        },
+        "inputs.parts.14": {
+          "locator": 15,
+          "cell": "Extended Data Table 1: Han | Fujian, China | N",
+          "literal": "5"
+        },
+        "inputs.parts.15": {
+          "locator": 16,
+          "cell": "Extended Data Table 1: Han | Guangdong, China | N",
+          "literal": "7"
+        },
+        "inputs.parts.16": {
+          "locator": 17,
+          "cell": "Extended Data Table 1: Han | Henan, China | N",
+          "literal": "5"
+        },
+        "inputs.parts.17": {
+          "locator": 18,
+          "cell": "Extended Data Table 1: Han | Hubei, China | N",
+          "literal": "5"
+        },
+        "inputs.parts.18": {
+          "locator": 19,
+          "cell": "Extended Data Table 1: Han | Jiangsu, China | N",
+          "literal": "7"
+        },
+        "inputs.parts.19": {
+          "locator": 20,
+          "cell": "Extended Data Table 1: Han | Shandong, China | N",
+          "literal": "10"
+        },
+        "inputs.parts.20": {
+          "locator": 21,
+          "cell": "Extended Data Table 1: Han | Shanghai, China | N",
+          "literal": "2"
+        },
+        "inputs.parts.21": {
+          "locator": 22,
+          "cell": "Extended Data Table 1: Han | Shanxi, China | N",
+          "literal": "8"
+        },
+        "inputs.parts.22": {
+          "locator": 23,
+          "cell": "Extended Data Table 1: Han | Sichuan, China | N",
+          "literal": "7"
+        },
+        "inputs.parts.23": {
+          "locator": 24,
+          "cell": "Extended Data Table 1: Han | Zhejiang, China | N",
+          "literal": "5"
+        },
+        "inputs.parts.24": {
+          "locator": 25,
+          "cell": "Extended Data Table 1: Zhuang | Guangxi, China | N",
+          "literal": "22"
+        },
+        "inputs.parts.25": {
+          "locator": 26,
+          "cell": "Extended Data Table 1: Li | Hainan, China | N",
+          "literal": "4"
+        },
+        "inputs.parts.26": {
+          "locator": 27,
+          "cell": "Extended Data Table 1: Dong | Guizhou, China | N",
+          "literal": "13"
+        },
+        "inputs.parts.27": {
+          "locator": 28,
+          "cell": "Extended Data Table 1: Dong | Hunan, China | N",
+          "literal": "7"
+        },
+        "inputs.parts.28": {
+          "locator": 29,
+          "cell": "Extended Data Table 1: Mulam | Luocheng, Guangxi, China | N",
+          "literal": "17"
+        },
+        "inputs.parts.29": {
+          "locator": 30,
+          "cell": "Extended Data Table 1: Maonan | Huanjiang, Guangxi, China | N",
+          "literal": "17"
+        },
+        "inputs.parts.30": {
+          "locator": 31,
+          "cell": "Extended Data Table 1: Gelao | Longlin, Baise, Guangxi, China | N",
+          "literal": "10"
+        },
+        "inputs.parts.31": {
+          "locator": 32,
+          "cell": "Extended Data Table 1: Bonan | Jishishan, Gansu, China | N",
+          "literal": "10"
+        },
+        "inputs.parts.32": {
+          "locator": 33,
+          "cell": "Extended Data Table 1: Dongxiang | Linxia, Gansu, China | N",
+          "literal": "7"
+        },
+        "inputs.parts.33": {
+          "locator": 34,
+          "cell": "Extended Data Table 1: Yugur-Eastern | Sunan, Gansu, China | N",
+          "literal": "16"
+        },
+        "inputs.parts.34": {
+          "locator": 35,
+          "cell": "Extended Data Table 1: Kazakh | Kazak Autonomous County of Aksay, Gansu, China | N",
+          "literal": "8"
+        },
+        "inputs.parts.35": {
+          "locator": 36,
+          "cell": "Extended Data Table 1: Kyrgyz | Urumqi, Xinjiang,China | N",
+          "literal": "13"
+        },
+        "inputs.parts.36": {
+          "locator": 37,
+          "cell": "Extended Data Table 1: Yugur-Westem | Sunan, Gansu, China | N",
+          "literal": "1"
+        },
+        "inputs.parts.37": {
+          "locator": 38,
+          "cell": "Extended Data Table 1: Salar | Xunhua, Qinghai, China | N",
+          "literal": "8"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "We collected DNA ... China (n=337)",
+          "literal": "337"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both figures count the same people: the text says the 383 individuals were collected and genotyped, and Extended Data Table 1 lists the population of each. The text gives 337 for the China subset and 46 for Nepal.",
+        "alternative_explanation_checked": "Checked whether a whole-row exclusion explains the gap: removing the single one-person row (Yugur-Westem, 1) would give 337 for China, so a one-person exclusion cannot be ruled out from the text alone. The paper does not state an exclusion. Also checked whether a Nepal or pooled-count difference explains it: the Nepal rows sum to the printed 46. Rerun under each alternative is recorded in report.md; the check stays sealed as provisional."
+      }
+    },
+    {
+      "id": "chk-2-all-total",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc7993749",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "and southern China 2 , and a paucity of ancient DNA data compared to West Eurasia 3 - 6 . We collected DNA from 383 people from 46 populations from China (n=337) and Nepal (n=46) who provided informed consent for broad studies of population history; we carried out community",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "383",
+          "46",
+          "337"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "individuals. Population Language Location Latitude Longitude N Tibetan Tibetic, Sino-Tibetan Chamdo, Tibet, China 31.1 97.2 12 Tibetan Tibetic, Sino-Tibetan Gangcha, Qinghai, China 37.3 100.2 20 Tibetan Tibetic, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "31.1",
+            "97.2"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetan Tibetic, Sino-Tibetan Chamdo, Tibet, China 31.1 97.2 12 Tibetan Tibetic, Sino-Tibetan Gangcha, Qinghai, China 37.3 100.2 20 Tibetan Tibetic, Sino-Tibetan Gannan, Gansu, China 35 102.9 5 Tibetan Tibetic, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "37.3",
+            "100.2"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetic, Sino-Tibetan Gangcha, Qinghai, China 37.3 100.2 20 Tibetan Tibetic, Sino-Tibetan Gannan, Gansu, China 35 102.9 5 Tibetan Tibetic, Sino-Tibetan Lhasa, Tibet, China 30 91.1 9 Tibetan Tibetic, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "35",
+            "102.9"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetan Tibetic, Sino-Tibetan Gannan, Gansu, China 35 102.9 5 Tibetan Tibetic, Sino-Tibetan Lhasa, Tibet, China 30 91.1 9 Tibetan Tibetic, Sino-Tibetan Nagqu, Tibet, China 31.5 92.1 7 Tibetan Tibetic, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "30",
+            "91.1"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetan Tibetic, Sino-Tibetan Lhasa, Tibet, China 30 91.1 9 Tibetan Tibetic, Sino-Tibetan Nagqu, Tibet, China 31.5 92.1 7 Tibetan Tibetic, Sino-Tibetan Shannan, Tibet, China 29.2 91.8 10 Tibetan Tibetic, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "31.5",
+            "92.1"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetan Tibetic, Sino-Tibetan Nagqu, Tibet, China 31.5 92.1 7 Tibetan Tibetic, Sino-Tibetan Shannan, Tibet, China 29.2 91.8 10 Tibetan Tibetic, Sino-Tibetan Shigatse, Tibet, China 29.3 88.9 10 Tibetan Tibetic, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "29.2",
+            "91.8"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetan Tibetic, Sino-Tibetan Shannan, Tibet, China 29.2 91.8 10 Tibetan Tibetic, Sino-Tibetan Shigatse, Tibet, China 29.3 88.9 10 Tibetan Tibetic, Sino-Tibetan Xinlong, Sichuan, China 31 100.3 10 Tibetan Tibetic, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "29.3",
+            "88.9"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetan Tibetic, Sino-Tibetan Shigatse, Tibet, China 29.3 88.9 10 Tibetan Tibetic, Sino-Tibetan Xinlong, Sichuan, China 31 100.3 10 Tibetan Tibetic, Sino-Tibetan Xunhua, Qinghai, China 35.8 102.5 4 Tibetan Tibetic, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "31",
+            "100.3"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetan Tibetic, Sino-Tibetan Xinlong, Sichuan, China 31 100.3 10 Tibetan Tibetic, Sino-Tibetan Xunhua, Qinghai, China 35.8 102.5 4 Tibetan Tibetic, Sino-Tibetan Yajiang, Sichuan, China 30 101 10 Tibetan Tibetic, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "35.8",
+            "102.5"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetan Tibetic, Sino-Tibetan Xunhua, Qinghai, China 35.8 102.5 4 Tibetan Tibetic, Sino-Tibetan Yajiang, Sichuan, China 30 101 10 Tibetan Tibetic, Sino-Tibetan Yunnan, China 27.8 99.7 4 Qiang Qiangic, Sino-Tibetan Daofu,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "30",
+            "101"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetan Tibetic, Sino-Tibetan Yajiang, Sichuan, China 30 101 10 Tibetan Tibetic, Sino-Tibetan Yunnan, China 27.8 99.7 4 Qiang Qiangic, Sino-Tibetan Daofu, Sichuan, China 30.9 101.1 11 Qiang Qiangic, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "27.8",
+            "99.7"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "101 10 Tibetan Tibetic, Sino-Tibetan Yunnan, China 27.8 99.7 4 Qiang Qiangic, Sino-Tibetan Daofu, Sichuan, China 30.9 101.1 11 Qiang Qiangic, Sino-Tibetan Danba, Sichuan, China 30.8 101.9 9 Han Chinese, Sino-Tibetan",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "30.9",
+            "101.1"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Qiang Qiangic, Sino-Tibetan Daofu, Sichuan, China 30.9 101.1 11 Qiang Qiangic, Sino-Tibetan Danba, Sichuan, China 30.8 101.9 9 Han Chinese, Sino-Tibetan Chongqing, China 29.3 106.3 3 Han Chinese, Sino-Tibetan Fujian,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "30.8",
+            "101.9"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "11 Qiang Qiangic, Sino-Tibetan Danba, Sichuan, China 30.8 101.9 9 Han Chinese, Sino-Tibetan Chongqing, China 29.3 106.3 3 Han Chinese, Sino-Tibetan Fujian, China 26.1 119.3 5 Han Chinese, Sino-Tibetan Guangdong,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "29.3",
+            "106.3"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "101.9 9 Han Chinese, Sino-Tibetan Chongqing, China 29.3 106.3 3 Han Chinese, Sino-Tibetan Fujian, China 26.1 119.3 5 Han Chinese, Sino-Tibetan Guangdong, China 23.2 113.2 7 Han Chinese, Sino-Tibetan Henan,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "26.1",
+            "119.3"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "29.3 106.3 3 Han Chinese, Sino-Tibetan Fujian, China 26.1 119.3 5 Han Chinese, Sino-Tibetan Guangdong, China 23.2 113.2 7 Han Chinese, Sino-Tibetan Henan, China 34.8 113.6 5 Han Chinese, Sino-Tibetan Hubei, China",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "23.2",
+            "113.2"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "119.3 5 Han Chinese, Sino-Tibetan Guangdong, China 23.2 113.2 7 Han Chinese, Sino-Tibetan Henan, China 34.8 113.6 5 Han Chinese, Sino-Tibetan Hubei, China 30.5 114.3 5 Han Chinese, Sino-Tibetan Jiangsu, China",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "34.8",
+            "113.6"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "23.2 113.2 7 Han Chinese, Sino-Tibetan Henan, China 34.8 113.6 5 Han Chinese, Sino-Tibetan Hubei, China 30.5 114.3 5 Han Chinese, Sino-Tibetan Jiangsu, China 32.l 118.8 7 Han Chinese, Sino-Tibetan Shandong,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "30.5",
+            "114.3"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "34.8 113.6 5 Han Chinese, Sino-Tibetan Hubei, China 30.5 114.3 5 Han Chinese, Sino-Tibetan Jiangsu, China 32.l 118.8 7 Han Chinese, Sino-Tibetan Shandong, China 36.6 117 10 Han Chinese, Sino-Tibetan Shanghai,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "32",
+            "118.8"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "30.5 114.3 5 Han Chinese, Sino-Tibetan Jiangsu, China 32.l 118.8 7 Han Chinese, Sino-Tibetan Shandong, China 36.6 117 10 Han Chinese, Sino-Tibetan Shanghai, China 31.2 121.5 2 Han Chinese, Sino-Tibetan Shanxi,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "36.6",
+            "117"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "32.l 118.8 7 Han Chinese, Sino-Tibetan Shandong, China 36.6 117 10 Han Chinese, Sino-Tibetan Shanghai, China 31.2 121.5 2 Han Chinese, Sino-Tibetan Shanxi, China 37.9 112.5 8 Han Chinese, Sino-Tibetan Sichuan,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "31.2",
+            "121.5"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "36.6 117 10 Han Chinese, Sino-Tibetan Shanghai, China 31.2 121.5 2 Han Chinese, Sino-Tibetan Shanxi, China 37.9 112.5 8 Han Chinese, Sino-Tibetan Sichuan, China 30.7 104.1 7 Han Chinese, Sino-Tibetan Zhejiang,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "37.9",
+            "112.5"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "31.2 121.5 2 Han Chinese, Sino-Tibetan Shanxi, China 37.9 112.5 8 Han Chinese, Sino-Tibetan Sichuan, China 30.7 104.1 7 Han Chinese, Sino-Tibetan Zhejiang, China 30.3 120.2 5 Zhuang Tai, Tai-Kadai Guangxi, China",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "30.7",
+            "104.1"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "37.9 112.5 8 Han Chinese, Sino-Tibetan Sichuan, China 30.7 104.1 7 Han Chinese, Sino-Tibetan Zhejiang, China 30.3 120.2 5 Zhuang Tai, Tai-Kadai Guangxi, China 22.8 108.4 22 Li Hlai, Tai-Kadai Hainan, China 18.5",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "30.3",
+            "120.2"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Sino-Tibetan Sichuan, China 30.7 104.1 7 Han Chinese, Sino-Tibetan Zhejiang, China 30.3 120.2 5 Zhuang Tai, Tai-Kadai Guangxi, China 22.8 108.4 22 Li Hlai, Tai-Kadai Hainan, China 18.5 110 4 Dong",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Sino-Tibetan Zhejiang, China 30.3 120.2 5 Zhuang Tai, Tai-Kadai Guangxi, China 22.8 108.4 22 Li Hlai, Tai-Kadai Hainan, China 18.5 110 4 Dong Kam-Sui, Tai-Kadai Guizhou, China 26.7 106.6",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Guangxi, China 22.8 108.4 22 Li Hlai, Tai-Kadai Hainan, China 18.5 110 4 Dong Kam-Sui, Tai-Kadai Guizhou, China 26.7 106.6 13 Dong Kam-Sui, Tai-Kadai Hunan, China 27.4 109.2 7 Mulam Kam-Sui, Tai-Kadai Luocheng, Guangxi,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "26.7",
+            "106.6"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "China 18.5 110 4 Dong Kam-Sui, Tai-Kadai Guizhou, China 26.7 106.6 13 Dong Kam-Sui, Tai-Kadai Hunan, China 27.4 109.2 7 Mulam Kam-Sui, Tai-Kadai Luocheng, Guangxi, China 24.8 108.9 17 Maonan Kam-Sui, Tai-Kadai",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "27.4",
+            "109.2"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Kam-Sui, Tai-Kadai Guizhou, China 26.7 106.6 13 Dong Kam-Sui, Tai-Kadai Hunan, China 27.4 109.2 7 Mulam Kam-Sui, Tai-Kadai Luocheng, Guangxi, China 24.8 108.9 17 Maonan Kam-Sui, Tai-Kadai Huanjiang,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Hunan, China 27.4 109.2 7 Mulam Kam-Sui, Tai-Kadai Luocheng, Guangxi, China 24.8 108.9 17 Maonan Kam-Sui, Tai-Kadai Huanjiang, Guangxi, China 24.8 108.3 17 Gelao Kra, Tai-Kadai Longlin, Baise,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Guangxi, China 24.8 108.9 17 Maonan Kam-Sui, Tai-Kadai Huanjiang, Guangxi, China 24.8 108.3 17 Gelao Kra, Tai-Kadai Longlin, Baise, Guangxi, China 24.8 105.3 10 Bonan Mongolic Jishishan, Gansu,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Guangxi, China 24.8 108.3 17 Gelao Kra, Tai-Kadai Longlin, Baise, Guangxi, China 24.8 105.3 10 Bonan Mongolic Jishishan, Gansu, China 35.7 102.8 10 Dongxiang Mongolic Linxia, Gansu, China 35.6",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Longlin, Baise, Guangxi, China 24.8 105.3 10 Bonan Mongolic Jishishan, Gansu, China 35.7 102.8 10 Dongxiang Mongolic Linxia, Gansu, China 35.6 103.2 7 Yugur-Eastern Mongolic Sunan, Gansu, China 38.9",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Jishishan, Gansu, China 35.7 102.8 10 Dongxiang Mongolic Linxia, Gansu, China 35.6 103.2 7 Yugur-Eastern Mongolic Sunan, Gansu, China 38.9 99.6 16 Kazakh Kipchak, Turkic Kazak Autonomous County of",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Linxia, Gansu, China 35.6 103.2 7 Yugur-Eastern Mongolic Sunan, Gansu, China 38.9 99.6 16 Kazakh Kipchak, Turkic Kazak Autonomous County of Aksay, Gansu, China 38.5 94.3 8 Kyrgyz Kipchak,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "99.6 16 Kazakh Kipchak, Turkic Kazak Autonomous County of Aksay, Gansu, China 38.5 94.3 8 Kyrgyz Kipchak, Turkic Urumqi, Xinjiang,China 43.8 87.7 13 Yugur-Westem Turkic Sunan, Gansu, China",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Aksay, Gansu, China 38.5 94.3 8 Kyrgyz Kipchak, Turkic Urumqi, Xinjiang,China 43.8 87.7 13 Yugur-Westem Turkic Sunan, Gansu, China 38.9 99.6 1 Salar Oghuz, Turkic Xunhua, Qinghai, China 35.8 102.5",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Turkic Urumqi, Xinjiang,China 43.8 87.7 13 Yugur-Westem Turkic Sunan, Gansu, China 38.9 99.6 1 Salar Oghuz, Turkic Xunhua, Qinghai, China 35.8 102.5 8 Bahun Nepali, Indo-European Nepal 27.4 85.3",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Turkic Sunan, Gansu, China 38.9 99.6 1 Salar Oghuz, Turkic Xunhua, Qinghai, China 35.8 102.5 8 Bahun Nepali, Indo-European Nepal 27.4 85.3 5 Gurung Tamangic, Sino-Tibetan Nepal 27.4 86.2 5 Magar",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Oghuz, Turkic Xunhua, Qinghai, China 35.8 102.5 8 Bahun Nepali, Indo-European Nepal 27.4 85.3 5 Gurung Tamangic, Sino-Tibetan Nepal 27.4 86.2 5 Magar Magaric, Sino-Tibetan Nepal 27.4 86.2 6 Newar",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Bahun Nepali, Indo-European Nepal 27.4 85.3 5 Gurung Tamangic, Sino-Tibetan Nepal 27.4 86.2 5 Magar Magaric, Sino-Tibetan Nepal 27.4 86.2 6 Newar Sino-Tibetan Nepal 27.4 85.3 8 Rai Kiranti/Nepali",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Gurung Tamangic, Sino-Tibetan Nepal 27.4 86.2 5 Magar Magaric, Sino-Tibetan Nepal 27.4 86.2 6 Newar Sino-Tibetan Nepal 27.4 85.3 8 Rai Kiranti/Nepali Nepal 27.4 85.3 5 Sherpa Tibetic, Bodish,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "86.2 5 Magar Magaric, Sino-Tibetan Nepal 27.4 86.2 6 Newar Sino-Tibetan Nepal 27.4 85.3 8 Rai Kiranti/Nepali Nepal 27.4 85.3 5 Sherpa Tibetic, Bodish, Sino-Tibetan Nepal 27.4 85.3 4 Tamang",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Nepal 27.4 86.2 6 Newar Sino-Tibetan Nepal 27.4 85.3 8 Rai Kiranti/Nepali Nepal 27.4 85.3 5 Sherpa Tibetic, Bodish, Sino-Tibetan Nepal 27.4 85.3 4 Tamang Tamangic, Sino-Tibetan Nepal 27.4 86.2",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Rai Kiranti/Nepali Nepal 27.4 85.3 5 Sherpa Tibetic, Bodish, Sino-Tibetan Nepal 27.4 85.3 4 Tamang Tamangic, Sino-Tibetan Nepal 27.4 86.2 8 Tharu Indo-Aryan, Indo-European Nepal 27.4 86.2 5",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetic, Bodish, Sino-Tibetan Nepal 27.4 85.3 4 Tamang Tamangic, Sino-Tibetan Nepal 27.4 86.2 8 Tharu Indo-Aryan, Indo-European Nepal 27.4 86.2 5",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            12,
+            20,
+            5,
+            9,
+            7,
+            10,
+            10,
+            10,
+            4,
+            10,
+            4,
+            11,
+            9,
+            3,
+            5,
+            7,
+            5,
+            5,
+            7,
+            10,
+            2,
+            8,
+            7,
+            5,
+            22,
+            4,
+            13,
+            7,
+            17,
+            17,
+            10,
+            10,
+            7,
+            16,
+            8,
+            13,
+            1,
+            8,
+            5,
+            5,
+            6,
+            8,
+            5,
+            4,
+            8,
+            5
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 383
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "Extended Data Table 1: Tibetan | Chamdo, Tibet, China | N",
+          "literal": "12"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "Extended Data Table 1: Tibetan | Gangcha, Qinghai, China | N",
+          "literal": "20"
+        },
+        "inputs.parts.2": {
+          "locator": 3,
+          "cell": "Extended Data Table 1: Tibetan | Gannan, Gansu, China | N",
+          "literal": "5"
+        },
+        "inputs.parts.3": {
+          "locator": 4,
+          "cell": "Extended Data Table 1: Tibetan | Lhasa, Tibet, China | N",
+          "literal": "9"
+        },
+        "inputs.parts.4": {
+          "locator": 5,
+          "cell": "Extended Data Table 1: Tibetan | Nagqu, Tibet, China | N",
+          "literal": "7"
+        },
+        "inputs.parts.5": {
+          "locator": 6,
+          "cell": "Extended Data Table 1: Tibetan | Shannan, Tibet, China | N",
+          "literal": "10"
+        },
+        "inputs.parts.6": {
+          "locator": 7,
+          "cell": "Extended Data Table 1: Tibetan | Shigatse, Tibet, China | N",
+          "literal": "10"
+        },
+        "inputs.parts.7": {
+          "locator": 8,
+          "cell": "Extended Data Table 1: Tibetan | Xinlong, Sichuan, China | N",
+          "literal": "10"
+        },
+        "inputs.parts.8": {
+          "locator": 9,
+          "cell": "Extended Data Table 1: Tibetan | Xunhua, Qinghai, China | N",
+          "literal": "4"
+        },
+        "inputs.parts.9": {
+          "locator": 10,
+          "cell": "Extended Data Table 1: Tibetan | Yajiang, Sichuan, China | N",
+          "literal": "10"
+        },
+        "inputs.parts.10": {
+          "locator": 11,
+          "cell": "Extended Data Table 1: Tibetan | Yunnan, China | N",
+          "literal": "4"
+        },
+        "inputs.parts.11": {
+          "locator": 12,
+          "cell": "Extended Data Table 1: Qiang | Daofu, Sichuan, China | N",
+          "literal": "11"
+        },
+        "inputs.parts.12": {
+          "locator": 13,
+          "cell": "Extended Data Table 1: Qiang | Danba, Sichuan, China | N",
+          "literal": "9"
+        },
+        "inputs.parts.13": {
+          "locator": 14,
+          "cell": "Extended Data Table 1: Han | Chongqing, China | N",
+          "literal": "3"
+        },
+        "inputs.parts.14": {
+          "locator": 15,
+          "cell": "Extended Data Table 1: Han | Fujian, China | N",
+          "literal": "5"
+        },
+        "inputs.parts.15": {
+          "locator": 16,
+          "cell": "Extended Data Table 1: Han | Guangdong, China | N",
+          "literal": "7"
+        },
+        "inputs.parts.16": {
+          "locator": 17,
+          "cell": "Extended Data Table 1: Han | Henan, China | N",
+          "literal": "5"
+        },
+        "inputs.parts.17": {
+          "locator": 18,
+          "cell": "Extended Data Table 1: Han | Hubei, China | N",
+          "literal": "5"
+        },
+        "inputs.parts.18": {
+          "locator": 19,
+          "cell": "Extended Data Table 1: Han | Jiangsu, China | N",
+          "literal": "7"
+        },
+        "inputs.parts.19": {
+          "locator": 20,
+          "cell": "Extended Data Table 1: Han | Shandong, China | N",
+          "literal": "10"
+        },
+        "inputs.parts.20": {
+          "locator": 21,
+          "cell": "Extended Data Table 1: Han | Shanghai, China | N",
+          "literal": "2"
+        },
+        "inputs.parts.21": {
+          "locator": 22,
+          "cell": "Extended Data Table 1: Han | Shanxi, China | N",
+          "literal": "8"
+        },
+        "inputs.parts.22": {
+          "locator": 23,
+          "cell": "Extended Data Table 1: Han | Sichuan, China | N",
+          "literal": "7"
+        },
+        "inputs.parts.23": {
+          "locator": 24,
+          "cell": "Extended Data Table 1: Han | Zhejiang, China | N",
+          "literal": "5"
+        },
+        "inputs.parts.24": {
+          "locator": 25,
+          "cell": "Extended Data Table 1: Zhuang | Guangxi, China | N",
+          "literal": "22"
+        },
+        "inputs.parts.25": {
+          "locator": 26,
+          "cell": "Extended Data Table 1: Li | Hainan, China | N",
+          "literal": "4"
+        },
+        "inputs.parts.26": {
+          "locator": 27,
+          "cell": "Extended Data Table 1: Dong | Guizhou, China | N",
+          "literal": "13"
+        },
+        "inputs.parts.27": {
+          "locator": 28,
+          "cell": "Extended Data Table 1: Dong | Hunan, China | N",
+          "literal": "7"
+        },
+        "inputs.parts.28": {
+          "locator": 29,
+          "cell": "Extended Data Table 1: Mulam | Luocheng, Guangxi, China | N",
+          "literal": "17"
+        },
+        "inputs.parts.29": {
+          "locator": 30,
+          "cell": "Extended Data Table 1: Maonan | Huanjiang, Guangxi, China | N",
+          "literal": "17"
+        },
+        "inputs.parts.30": {
+          "locator": 31,
+          "cell": "Extended Data Table 1: Gelao | Longlin, Baise, Guangxi, China | N",
+          "literal": "10"
+        },
+        "inputs.parts.31": {
+          "locator": 32,
+          "cell": "Extended Data Table 1: Bonan | Jishishan, Gansu, China | N",
+          "literal": "10"
+        },
+        "inputs.parts.32": {
+          "locator": 33,
+          "cell": "Extended Data Table 1: Dongxiang | Linxia, Gansu, China | N",
+          "literal": "7"
+        },
+        "inputs.parts.33": {
+          "locator": 34,
+          "cell": "Extended Data Table 1: Yugur-Eastern | Sunan, Gansu, China | N",
+          "literal": "16"
+        },
+        "inputs.parts.34": {
+          "locator": 35,
+          "cell": "Extended Data Table 1: Kazakh | Kazak Autonomous County of Aksay, Gansu, China | N",
+          "literal": "8"
+        },
+        "inputs.parts.35": {
+          "locator": 36,
+          "cell": "Extended Data Table 1: Kyrgyz | Urumqi, Xinjiang,China | N",
+          "literal": "13"
+        },
+        "inputs.parts.36": {
+          "locator": 37,
+          "cell": "Extended Data Table 1: Yugur-Westem | Sunan, Gansu, China | N",
+          "literal": "1"
+        },
+        "inputs.parts.37": {
+          "locator": 38,
+          "cell": "Extended Data Table 1: Salar | Xunhua, Qinghai, China | N",
+          "literal": "8"
+        },
+        "inputs.parts.38": {
+          "locator": 39,
+          "cell": "Extended Data Table 1: Bahun | Nepal | N",
+          "literal": "5"
+        },
+        "inputs.parts.39": {
+          "locator": 40,
+          "cell": "Extended Data Table 1: Gurung | Nepal | N",
+          "literal": "5"
+        },
+        "inputs.parts.40": {
+          "locator": 41,
+          "cell": "Extended Data Table 1: Magar | Nepal | N",
+          "literal": "6"
+        },
+        "inputs.parts.41": {
+          "locator": 42,
+          "cell": "Extended Data Table 1: Newar | Nepal | N",
+          "literal": "8"
+        },
+        "inputs.parts.42": {
+          "locator": 43,
+          "cell": "Extended Data Table 1: Rai | Nepal | N",
+          "literal": "5"
+        },
+        "inputs.parts.43": {
+          "locator": 44,
+          "cell": "Extended Data Table 1: Sherpa | Nepal | N",
+          "literal": "4"
+        },
+        "inputs.parts.44": {
+          "locator": 45,
+          "cell": "Extended Data Table 1: Tamang | Nepal | N",
+          "literal": "8"
+        },
+        "inputs.parts.45": {
+          "locator": 46,
+          "cell": "Extended Data Table 1: Tharu | Nepal | N",
+          "literal": "5"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "We collected DNA from 383 people",
+          "literal": "383"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both figures count the same people: the text says the 383 individuals were collected and genotyped, and Extended Data Table 1 lists the population of each. The text gives 337 for the China subset and 46 for Nepal.",
+        "alternative_explanation_checked": "Checked whether a whole-row exclusion explains the gap: removing the single one-person row (Yugur-Westem, 1) would give 337 for China, so a one-person exclusion cannot be ruled out from the text alone. The paper does not state an exclusion. Also checked whether a Nepal or pooled-count difference explains it: the Nepal rows sum to the printed 46. Rerun under each alternative is recorded in report.md; the check stays sealed as provisional."
+      }
+    },
+    {
+      "id": "nepal-subtotal",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7993749",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "and southern China 2 , and a paucity of ancient DNA data compared to West Eurasia 3 - 6 . We collected DNA from 383 people from 46 populations from China (n=337) and Nepal (n=46) who provided informed consent for broad studies of population history; we carried out community",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "383",
+          "46",
+          "337"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Turkic Sunan, Gansu, China 38.9 99.6 1 Salar Oghuz, Turkic Xunhua, Qinghai, China 35.8 102.5 8 Bahun Nepali, Indo-European Nepal 27.4 85.3 5 Gurung Tamangic, Sino-Tibetan Nepal 27.4 86.2 5 Magar",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Oghuz, Turkic Xunhua, Qinghai, China 35.8 102.5 8 Bahun Nepali, Indo-European Nepal 27.4 85.3 5 Gurung Tamangic, Sino-Tibetan Nepal 27.4 86.2 5 Magar Magaric, Sino-Tibetan Nepal 27.4 86.2 6 Newar",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Bahun Nepali, Indo-European Nepal 27.4 85.3 5 Gurung Tamangic, Sino-Tibetan Nepal 27.4 86.2 5 Magar Magaric, Sino-Tibetan Nepal 27.4 86.2 6 Newar Sino-Tibetan Nepal 27.4 85.3 8 Rai Kiranti/Nepali",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Gurung Tamangic, Sino-Tibetan Nepal 27.4 86.2 5 Magar Magaric, Sino-Tibetan Nepal 27.4 86.2 6 Newar Sino-Tibetan Nepal 27.4 85.3 8 Rai Kiranti/Nepali Nepal 27.4 85.3 5 Sherpa Tibetic, Bodish,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "86.2 5 Magar Magaric, Sino-Tibetan Nepal 27.4 86.2 6 Newar Sino-Tibetan Nepal 27.4 85.3 8 Rai Kiranti/Nepali Nepal 27.4 85.3 5 Sherpa Tibetic, Bodish, Sino-Tibetan Nepal 27.4 85.3 4 Tamang",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Nepal 27.4 86.2 6 Newar Sino-Tibetan Nepal 27.4 85.3 8 Rai Kiranti/Nepali Nepal 27.4 85.3 5 Sherpa Tibetic, Bodish, Sino-Tibetan Nepal 27.4 85.3 4 Tamang Tamangic, Sino-Tibetan Nepal 27.4 86.2",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Rai Kiranti/Nepali Nepal 27.4 85.3 5 Sherpa Tibetic, Bodish, Sino-Tibetan Nepal 27.4 85.3 4 Tamang Tamangic, Sino-Tibetan Nepal 27.4 86.2 8 Tharu Indo-Aryan, Indo-European Nepal 27.4 86.2 5",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7993749",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Tibetic, Bodish, Sino-Tibetan Nepal 27.4 85.3 4 Tamang Tamangic, Sino-Tibetan Nepal 27.4 86.2 8 Tharu Indo-Aryan, Indo-European Nepal 27.4 86.2 5",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            5,
+            5,
+            6,
+            8,
+            5,
+            4,
+            8,
+            5
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 46
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "Extended Data Table 1: Bahun | Nepal | N",
+          "literal": "5"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "Extended Data Table 1: Gurung | Nepal | N",
+          "literal": "5"
+        },
+        "inputs.parts.2": {
+          "locator": 3,
+          "cell": "Extended Data Table 1: Magar | Nepal | N",
+          "literal": "6"
+        },
+        "inputs.parts.3": {
+          "locator": 4,
+          "cell": "Extended Data Table 1: Newar | Nepal | N",
+          "literal": "8"
+        },
+        "inputs.parts.4": {
+          "locator": 5,
+          "cell": "Extended Data Table 1: Rai | Nepal | N",
+          "literal": "5"
+        },
+        "inputs.parts.5": {
+          "locator": 6,
+          "cell": "Extended Data Table 1: Sherpa | Nepal | N",
+          "literal": "4"
+        },
+        "inputs.parts.6": {
+          "locator": 7,
+          "cell": "Extended Data Table 1: Tamang | Nepal | N",
+          "literal": "8"
+        },
+        "inputs.parts.7": {
+          "locator": 8,
+          "cell": "Extended Data Table 1: Tharu | Nepal | N",
+          "literal": "5"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "We collected DNA ... Nepal (n=46)",
+          "literal": "46"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "and southern China 2 , and a paucity of ancient DNA data compared to West Eurasia 3 - 6 . We collected DNA from 383 people from 46 populations from China (n=337) and Nepal (n=46) who provided informed consent for broad studies of population history; we carried out community"
+      }
+    }
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "severity_tier": "tier2_table_arithmetic"
+}
