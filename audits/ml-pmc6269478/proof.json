@@ -1,0 +1,392 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc6269478",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This paper describes FastANI, a fast way to estimate how similar two bacterial genomes are, and reports that its results track a slower reference method. The printed speedups reproduce: the D3 and D5 speedups of 50x and 4608x match the runtimes in Table 3, and the D4 correlation of 0.681 matches the text. Table 2 correlations and the rest of the tables could not be recomputed from the values printed.",
+  "work_meta": {
+    "title": "High throughput ANI analysis of 90K prokaryotic genomes reveals clear species boundaries.",
+    "doi": "10.1038/s41467-018-07641-9",
+    "pmcid": "PMC6269478",
+    "openalex_id": "",
+    "pub_year": 2018,
+    "journal_name": "Nature communications",
+    "journal_issn": "2041-1723",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Chirag Jain",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Luis M Rodriguez-R",
+        "orcid": "0000-0001-7603-3093",
+        "position": "middle"
+      },
+      {
+        "name": "Adam M Phillippy",
+        "orcid": "0000-0003-2983-8934",
+        "position": "middle"
+      },
+      {
+        "name": "Konstantinos T Konstantinidis",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Srinivas Aluru",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Georgia Institute of Technology",
+        "ror": null
+      },
+      {
+        "name": "National Human Genome Research Institute",
+        "ror": null
+      },
+      {
+        "name": "Institute for Data Engineering and Science",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "FastANI reaches near-linear correlation with ANIb (>0.99 in four of five datasets)",
+      "location": "Table 2, FastANI column; Results correlation paragraph",
+      "status": "inconclusive",
+      "reason": "Pearson coefficients are printed without the number of pairs or intervals, so they cannot be recomputed. The 0.681 value for D4 is matched to the text (chk-3)."
+    },
+    {
+      "role": "primary",
+      "claim": "Runtime speedups of 50x (D3) to 4608x (D5) relative to ANIb",
+      "location": "Table 3, speedup column; Results runtime paragraph",
+      "status": "pass",
+      "check_id": "chk-1"
+    },
+    {
+      "role": "secondary",
+      "claim": "D5 speedup 4608x",
+      "location": "Table 3, D5 row; Results runtime paragraph",
+      "status": "pass",
+      "check_id": "chk-2"
+    },
+    {
+      "role": "secondary",
+      "claim": "D4 FastANI correlation 0.681",
+      "location": "Table 2, D4 row; Results correlation paragraph",
+      "status": "pass",
+      "check_id": "chk-3"
+    },
+    {
+      "role": "table",
+      "claim": "Genome flow: 91,761 assemblies, 2,262 removed, 89,499 retained",
+      "location": "Results, genome database analysis paragraph",
+      "status": "explained",
+      "reason": "Exact arithmetic: 89,499 + 2,262 = 91,761. The kernel flow mode accepts only people, pairs, observations, person-time, clusters or events as units, and genomes are not one of them, so no kernel check was sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Speedup column of Table 3 for D1, D2, D4 (782x, 69x, 52x)",
+      "location": "Table 3, rows D1, D2, D4",
+      "status": "explained",
+      "reason": "Reproduced by hand: ANIb runtime divided by FastANI compute runtime gives 782.4, 68.56 and 51.52, which round to the printed values. Table 3 has no kernel mode for a ratio of two printed runtimes, so these rows were not sealed as separate checks."
+    },
+    {
+      "role": "table",
+      "claim": "Dataset sizes in Table 1 (1675, 570, 4271, 464, 7897 genomes)",
+      "location": "Table 1, No. of genomes column",
+      "status": "untested",
+      "reason": "No total is printed in the table or the text, so the sum cannot be compared with any printed value."
+    },
+    {
+      "role": "abstract",
+      "claim": "99.8% of 8.01 billion pairs conform to the 95% and 83% bounds",
+      "location": "Abstract; Results Fig. 3 paragraph",
+      "status": "explained",
+      "reason": "The Results paragraph prints 17M pairs (0.21%) in the 83 to 95% range. 100 - 0.21 = 99.79, which rounds to 99.8. Recomputed: 17e6 / 8.01e9 = 0.212%. Not sealed as a check because the abstract and text quantities are not the same comparison."
+    },
+    {
+      "role": "abstract",
+      "claim": "Up to three orders of magnitude faster than alignment-based approaches",
+      "location": "Abstract, second paragraph",
+      "status": "inconclusive",
+      "reason": "Approximate wording. Table 3 prints speedups of 50x to 4608x; 4608x is about 3.7 orders of magnitude, so the wording does not match the top of the printed range, but it is not a numeric comparison of one printed quantity, so no check was sealed."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Figures 1 and 3 to 10 (replicate query sets, draft completeness, subsampling, taxonomy)",
+      "location": "Supplementary material, not in the cached source",
+      "status": "unavailable",
+      "reason": "Supplementary files were not retrieved; claims that depend on them were not checked."
+    },
+    {
+      "role": "omitted",
+      "claim": "Precision 93.1% and recall 98.5% of the 95% criterion against named species; 6.9% = 5.6% + 1.3%",
+      "location": "Results, species comparison paragraph",
+      "status": "explained",
+      "reason": "Arithmetic is consistent: 100 - 93.1 = 6.9 and 5.6 + 1.3 = 6.9. The precision and recall values have no printed counts, so they were not recomputed."
+    },
+    {
+      "role": "omitted",
+      "claim": "Pairwise comparisons: 89,499 genomes give 8.01 billion comparisons",
+      "location": "Results, genome database paragraph",
+      "status": "explained",
+      "reason": "89,499 x 89,498 ordered pairs = 8,009,981,502, which rounds to 8.01 billion. The text states that each pair was computed in both directions."
+    },
+    {
+      "role": "omitted",
+      "claim": "Parallel compute times of 2, 8, 46, 6 and 1 s for D1 to D5 on 80 processes",
+      "location": "Results, parallel runtime paragraph and Fig. 2",
+      "status": "untested",
+      "reason": "Parallel timings are shown in a figure and not printed as values; they were not checked against the Table 3 serial times."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "runtime speedup of FastANI compute time relative to ANIb",
+            "time": "as stated in each location",
+            "arm": "FastANI compute phase, serial",
+            "population": "dataset D3 (4,271 genomes)",
+            "adjustment": "none",
+            "scale": "ratio",
+            "unit": "fold",
+            "decimals": 0,
+            "location": "Results, runtime paragraph (speedup range, D3 end)",
+            "value": 50
+          },
+          "right": {
+            "endpoint": "runtime speedup of FastANI compute time relative to ANIb",
+            "time": "as stated in each location",
+            "arm": "FastANI compute phase, serial",
+            "population": "dataset D3 (4,271 genomes)",
+            "adjustment": "none",
+            "scale": "ratio",
+            "unit": "fold",
+            "decimals": 0,
+            "location": "Table 3, D3 row, speedup column",
+            "value": 50
+          }
+        }
+      },
+      "description": "Text states the lowest speedup as 50x for D3; Table 3 prints 50x for D3. Recomputed from printed runtimes: 99,317 / 1,981 = 50.13.",
+      "source_locator": {
+        "source_id": "pmc_pmc6269478",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='Sec2']",
+        "verbatim_quote": "with respect to FastANI compute time. We observe that the runtime improvement due to FastANI varied from 50x for D3 to 4608x for D5. FastANI speedup is much higher on D1 and D5 because these datasets contain a diverse set",
+        "anchored_numbers": []
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6269478",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "verbatim_quote": "Indexing (s) Compute (s) D1 468.2 16.76 13,113 782x D2 195.7 264.8 18,155 69x D3 1538 1981 99,317 50x D4 128.8 214.5 11,051 52x D5 2784 14.88 68,571 4608x Speedup in the last column is measured",
+          "anchored_numbers": [
+            "99",
+            "317"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, runtime paragraph (speedup range, D3 end)",
+          "literal": "50"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 3, D3 row, speedup column",
+          "literal": "50"
+        }
+      },
+      "counterfactual_summary": "Both values are the same speedup, defined in the Table 3 caption as ANIb runtime divided by FastANI compute runtime. Recomputation from printed runtimes gives 50.13, which rounds to 50, so the two printed values agree.",
+      "falsification_checks": {
+        "methods_quote": "datasets with modest compute resources. For FastANI’s sequential and parallel runtime evaluation, we used a single compute node with two Intel Xeon E5-2698 v4 20-core processors. First, we show runtime comparison of FastANI and ANI b using"
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "runtime speedup of FastANI compute time relative to ANIb",
+            "time": "as stated in each location",
+            "arm": "FastANI compute phase, serial",
+            "population": "dataset D5 (7,897 MAGs)",
+            "adjustment": "none",
+            "scale": "ratio",
+            "unit": "fold",
+            "decimals": 0,
+            "location": "Results, runtime paragraph (speedup range, D5 end)",
+            "value": 4608
+          },
+          "right": {
+            "endpoint": "runtime speedup of FastANI compute time relative to ANIb",
+            "time": "as stated in each location",
+            "arm": "FastANI compute phase, serial",
+            "population": "dataset D5 (7,897 MAGs)",
+            "adjustment": "none",
+            "scale": "ratio",
+            "unit": "fold",
+            "decimals": 0,
+            "location": "Table 3, D5 row, speedup column",
+            "value": 4608
+          }
+        }
+      },
+      "description": "Text states the highest speedup as 4608x for D5; Table 3 prints 4608x for D5. Recomputed: 68,571 / 14.88 = 4608.27.",
+      "source_locator": {
+        "source_id": "pmc_pmc6269478",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='Sec2']",
+        "verbatim_quote": "with respect to FastANI compute time. We observe that the runtime improvement due to FastANI varied from 50x for D3 to 4608x for D5. FastANI speedup is much higher on D1 and D5 because these datasets contain a diverse set",
+        "anchored_numbers": []
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6269478",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab3']",
+          "verbatim_quote": "D2 195.7 264.8 18,155 69x D3 1538 1981 99,317 50x D4 128.8 214.5 11,051 52x D5 2784 14.88 68,571 4608x Speedup in the last column is measured as the ratio of ANI b ’s runtime and FastANI’s compute",
+          "anchored_numbers": [
+            "68",
+            "571"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, runtime paragraph (speedup range, D5 end)",
+          "literal": "4608"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 3, D5 row, speedup column",
+          "literal": "4608"
+        }
+      },
+      "counterfactual_summary": "Both values are the same speedup, with the same definition as chk-1. Recomputation from printed runtimes gives 4608.27, which rounds to 4608, so the printed values agree.",
+      "falsification_checks": {
+        "methods_quote": "datasets with modest compute resources. For FastANI’s sequential and parallel runtime evaluation, we used a single compute node with two Intel Xeon E5-2698 v4 20-core processors. First, we show runtime comparison of FastANI and ANI b using"
+      }
+    },
+    {
+      "id": "chk-3",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Pearson correlation of ANI estimate with ANIb",
+            "time": "as stated in each location",
+            "arm": "FastANI",
+            "population": "dataset D4 (464 Bacillus anthracis genomes)",
+            "adjustment": "none",
+            "scale": "correlation coefficient",
+            "unit": "r",
+            "decimals": 3,
+            "location": "Results, correlation paragraph (D4 text)",
+            "value": 0.681
+          },
+          "right": {
+            "endpoint": "Pearson correlation of ANI estimate with ANIb",
+            "time": "as stated in each location",
+            "arm": "FastANI",
+            "population": "dataset D4 (464 Bacillus anthracis genomes)",
+            "adjustment": "none",
+            "scale": "correlation coefficient",
+            "unit": "r",
+            "decimals": 3,
+            "location": "Table 2, FastANI column, D4 row",
+            "value": 0.681
+          }
+        }
+      },
+      "description": "Text states the D4 FastANI correlation as 0.681; Table 2 prints 0.681 for the same dataset and method.",
+      "source_locator": {
+        "source_id": "pmc_pmc6269478",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab2']",
+        "verbatim_quote": "FastANI achieves >0.99 correlation with ANI b in all cases but D4. Its correlation value on D4 improves from 0.681 to 0.944 if the two poor assemblies present in D4 are not taken into account The best results are highlighted",
+        "anchored_numbers": [
+          "0.681",
+          "0.944"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6269478",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "verbatim_quote": "4 -s 10 5 D1 0.995 0.594 0.932 0.935 D2 0.999 0.996 0.997 0.997 D3 0.995 0.944 0.944 0.944 D4 0.681 -0.040 0.003 0.010 D5 0.998 0.634 0.997 0.999 The evaluation is done by measuring their Pearson correlation",
+          "anchored_numbers": [
+            "0.681",
+            "0.040"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, correlation paragraph (D4 text)",
+          "literal": "0.681"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 2, FastANI column, D4 row",
+          "literal": "0.681"
+        }
+      },
+      "counterfactual_summary": "Both values are the same Pearson correlation for dataset D4 against ANIb with all genomes included; the text's alternative value (0.944, excluding two assemblies) is not compared because the table does not print it.",
+      "falsification_checks": {
+        "methods_quote": "0.997 0.997 D3 0.995 0.944 0.944 0.944 D4 0.681 -0.040 0.003 0.010 D5 0.998 0.634 0.997 0.999 The evaluation is done by measuring their Pearson correlation coefficients with ANI b values. Mash is executed with sketch sizes (-s): 1000 (default), 10,000,"
+      }
+    }
+  ],
+  "prior_scrutiny": {
+    "status": "prior_scrutiny",
+    "kinds": [
+      "pubpeer_or_public_critique"
+    ],
+    "earliest_date": "2022-04-25",
+    "sources": [
+      "https://pubpeer.com/publications/A1652B2608E8772069B4AC21B2F013"
+    ],
+    "summary": "PubPeer thread with 2 comments, last dated 2022-04-25. The comments were not retrieved; their content is not assessed here."
+  },
+  "registry_history": {
+    "status": "unavailable",
+    "reason": "Computational method paper; no trial registration applies."
+  }
+}
