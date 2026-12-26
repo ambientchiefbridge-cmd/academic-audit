@@ -1,0 +1,556 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc10881515",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This paper trains a computer model to describe how cells look after a chemical or genetic treatment. The percentages printed for the training subsets (20% each) and for the strongest treatments selected from each dataset (35%, 23% and 23%) reproduce exactly from the printed counts and totals. The relative accuracy gains of 6% to 30% in the text rest on values shown only in figures, so they could not be recomputed. One printed size, 8.3 million single cells, differs from the 8,423,455 given in the Methods; it is listed in the report rather than sealed as a finding because the check cannot convert units.",
+  "work_meta": {
+    "title": "Learning representations for image-based profiling of perturbations.",
+    "doi": "10.1038/s41467-024-45999-1",
+    "pmcid": "PMC10881515",
+    "openalex_id": "",
+    "pub_year": 2024,
+    "journal_name": "Nature communications",
+    "journal_issn": "2041-1723",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Nikita Moshkov",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Michael Bornholdt",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Santiago Benoit",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Matthew Smith",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Juan C Caicedo",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Broad Institute of MIT and Harvard",
+        "ror": null
+      },
+      {
+        "name": "Morgridge Institute for Research",
+        "ror": null
+      },
+      {
+        "name": "University of Wisconsin-Madison",
+        "ror": null
+      },
+      {
+        "name": "Carnegie Mellon University",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Science Foundation (NSF)",
+      "NIGMS NIH HHS",
+      "National Science Foundation",
+      "Cancer Foundation Finland sr"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "claim": "Relative accuracy gains over CellProfiler features: MAP 7%, 8%, 23%; Folds of Enrichment 6%, 7%, 30% (three benchmarks).",
+      "location": "Results, Cell Painting CNN section; values plotted in Fig. 5A",
+      "status": "untested",
+      "role": "primary",
+      "reason": "The underlying MAP and Folds of Enrichment values appear only in the figure, which was not downloaded."
+    },
+    {
+      "claim": "Improvement of up to 30% over classical features in downstream analysis.",
+      "location": "Abstract",
+      "status": "inconclusive",
+      "role": "abstract",
+      "reason": "Matches the 30% Folds of Enrichment gain printed in the Results text; the figure values were not retrieved, so the abstract cannot be tested directly."
+    },
+    {
+      "claim": "Table 1: Weak, Median and Strong subsets are 20% of each dataset's All column (nine cells).",
+      "location": ".//table-wrap[@id='Tab1']",
+      "status": "pass",
+      "role": "table",
+      "check_id": "chk-1"
+    },
+    {
+      "claim": "Results: 348 (35%), 354 (23%) and 47 (23%) strongest treatments selected from BBBC022, BBBC036 and BBBC037.",
+      "location": ".//sec[@id='Sec2'], training resource paragraph",
+      "status": "pass",
+      "role": "results_text",
+      "check_id": "chk-2"
+    },
+    {
+      "claim": "Table 2 plate counts (136 + 16 + 55 + 20 + 5 = 232) against the Fig. 4 caption (232 plates).",
+      "location": ".//table-wrap[@id='Tab2'] and Fig. 4 caption",
+      "status": "explained",
+      "role": "table",
+      "reason": "Count-only sum that matches the caption total exactly; recorded but not counted as a substantive check."
+    },
+    {
+      "claim": "Single-cell total of the combined dataset: 8.3 million (Fig. 4 caption) against 8,423,455 (Methods).",
+      "location": "Fig. 4 caption; Methods, causal and training-resource paragraph",
+      "status": "inconclusive",
+      "role": "table",
+      "reason": "The printed values differ by 0.123 million cells against a combined tolerance of 0.050 million. Not sealed because the matched-value binding cannot convert millions to a count. Both printed values are reported in the report."
+    },
+    {
+      "claim": "Combined training set of 488 treatments, built from 348, 354 and 47 selected treatments plus replicates and new perturbations.",
+      "location": "Results, training resource paragraph",
+      "status": "inconclusive",
+      "role": "results_text",
+      "reason": "The overlap between sources is not printed in the text, and the Venn diagrams in Fig. 4 were not retrieved, so the total cannot be derived."
+    },
+    {
+      "claim": "Methods: 490 classes = 488 treatments + 2 negative controls.",
+      "location": "Methods, training resource paragraph",
+      "status": "explained",
+      "role": "table",
+      "reason": "Count-only sum that matches the printed treatment total; recorded but not counted as a substantive check."
+    },
+    {
+      "claim": "Supplementary Figures 1 to 8 and Supplementary Notes 1 to 3.",
+      "location": "Supplementary information",
+      "status": "untested",
+      "role": "supplement",
+      "reason": "Supplementary files were not downloaded."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 1 training subsets: each Weak, Median and Strong subset is printed as 20% of the dataset's All column.",
+      "params": {
+        "table": [
+          [
+            41,
+            41,
+            41
+          ],
+          [
+            199,
+            199,
+            199
+          ],
+          [
+            310,
+            310,
+            310
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 41,
+            "denominator": 205,
+            "reported_pct": 20,
+            "decimals": 0
+          },
+          {
+            "count": 41,
+            "denominator": 205,
+            "reported_pct": 20,
+            "decimals": 0
+          },
+          {
+            "count": 41,
+            "denominator": 205,
+            "reported_pct": 20,
+            "decimals": 0
+          },
+          {
+            "count": 199,
+            "denominator": 995,
+            "reported_pct": 20,
+            "decimals": 0
+          },
+          {
+            "count": 199,
+            "denominator": 995,
+            "reported_pct": 20,
+            "decimals": 0
+          },
+          {
+            "count": 199,
+            "denominator": 995,
+            "reported_pct": 20,
+            "decimals": 0
+          },
+          {
+            "count": 310,
+            "denominator": 1550,
+            "reported_pct": 20,
+            "decimals": 0
+          },
+          {
+            "count": 310,
+            "denominator": 1550,
+            "reported_pct": 20,
+            "decimals": 0
+          },
+          {
+            "count": 310,
+            "denominator": 1550,
+            "reported_pct": 20,
+            "decimals": 0
+          }
+        ]
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc10881515",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "training Dataset 20% Weak 20% Median 20% Strong All BBBC037 41 41 41 205 BBBC022 199 199 199 995 BBBC036 310 310 310 1,550",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "20",
+          "41",
+          "205",
+          "199",
+          "995",
+          "310",
+          "1,550"
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "took 20% in the bottom, middle and top of the distribution (Fig. 3B, Table 1)"
+      },
+      "input_bindings": {
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1 BBBC037 subset column 1",
+          "literal": "41"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Table 1 BBBC037 All column",
+          "literal": "205"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 column header 20%",
+          "literal": "20"
+        },
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1 BBBC037 subset column 1",
+          "literal": "41"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 1 BBBC037 subset column 2",
+          "literal": "41"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 0,
+          "cell": "Table 1 BBBC037 All column",
+          "literal": "205"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 column header 20%",
+          "literal": "20"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1 BBBC037 subset column 2",
+          "literal": "41"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Table 1 BBBC037 subset column 3",
+          "literal": "41"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 0,
+          "cell": "Table 1 BBBC037 All column",
+          "literal": "205"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 column header 20%",
+          "literal": "20"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Table 1 BBBC037 subset column 3",
+          "literal": "41"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "Table 1 BBBC022 subset column 1",
+          "literal": "199"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 0,
+          "cell": "Table 1 BBBC022 All column",
+          "literal": "995"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 column header 20%",
+          "literal": "20"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 1 BBBC022 subset column 1",
+          "literal": "199"
+        },
+        "reported_percentages.4.count": {
+          "locator": 0,
+          "cell": "Table 1 BBBC022 subset column 2",
+          "literal": "199"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 0,
+          "cell": "Table 1 BBBC022 All column",
+          "literal": "995"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 column header 20%",
+          "literal": "20"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 1 BBBC022 subset column 2",
+          "literal": "199"
+        },
+        "reported_percentages.5.count": {
+          "locator": 0,
+          "cell": "Table 1 BBBC022 subset column 3",
+          "literal": "199"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 0,
+          "cell": "Table 1 BBBC022 All column",
+          "literal": "995"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 column header 20%",
+          "literal": "20"
+        },
+        "table.1.2": {
+          "locator": 0,
+          "cell": "Table 1 BBBC022 subset column 3",
+          "literal": "199"
+        },
+        "reported_percentages.6.count": {
+          "locator": 0,
+          "cell": "Table 1 BBBC036 subset column 1",
+          "literal": "310"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 0,
+          "cell": "Table 1 BBBC036 All column",
+          "literal": "1,550"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 column header 20%",
+          "literal": "20"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "Table 1 BBBC036 subset column 1",
+          "literal": "310"
+        },
+        "reported_percentages.7.count": {
+          "locator": 0,
+          "cell": "Table 1 BBBC036 subset column 2",
+          "literal": "310"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 0,
+          "cell": "Table 1 BBBC036 All column",
+          "literal": "1,550"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 column header 20%",
+          "literal": "20"
+        },
+        "table.2.1": {
+          "locator": 0,
+          "cell": "Table 1 BBBC036 subset column 2",
+          "literal": "310"
+        },
+        "reported_percentages.8.count": {
+          "locator": 0,
+          "cell": "Table 1 BBBC036 subset column 3",
+          "literal": "310"
+        },
+        "reported_percentages.8.denominator": {
+          "locator": 0,
+          "cell": "Table 1 BBBC036 All column",
+          "literal": "1,550"
+        },
+        "reported_percentages.8.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 column header 20%",
+          "literal": "20"
+        },
+        "table.2.2": {
+          "locator": 0,
+          "cell": "Table 1 BBBC036 subset column 3",
+          "literal": "310"
+        }
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Results text: treatments selected as strongest per dataset (348 of 995 at 35%, 354 of 1,550 at 23%, 47 of 205 at 23%).",
+      "params": {
+        "table": [
+          [
+            348
+          ],
+          [
+            354
+          ],
+          [
+            47
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 348,
+            "denominator": 995,
+            "reported_pct": 35,
+            "decimals": 0
+          },
+          {
+            "count": 354,
+            "denominator": 1550,
+            "reported_pct": 23,
+            "decimals": 0
+          },
+          {
+            "count": 47,
+            "denominator": 205,
+            "reported_pct": 23,
+            "decimals": 0
+          }
+        ]
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc10881515",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "selected 348 treatments from BBBC022 (strongest 35%), 354 from BBBC036 (strongest 23%) and 47 treatments from BBBC037 (strongest 23%). We complemented these treatments with the corresponding replicates in the LINCS and BBBC043",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "348",
+          "35",
+          "354",
+          "23",
+          "47"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10881515",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "training Dataset 20% Weak 20% Median 20% Strong All BBBC037 41 41 41 205 BBBC022 199 199 199 995 BBBC036 310 310 310 1,550",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "205",
+            "995",
+            "1,550"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "We first filtered strong treatments from each source and prioritized treatments shared across sources (Methods and Fig. 4)"
+      },
+      "input_bindings": {
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Results strongest-treatment count, BBBC022",
+          "literal": "348"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1 All column, BBBC022",
+          "literal": "995"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Results strongest percentage, BBBC022",
+          "literal": "35"
+        },
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Results strongest-treatment count, BBBC022",
+          "literal": "348"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Results strongest-treatment count, BBBC036",
+          "literal": "354"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Table 1 All column, BBBC036",
+          "literal": "1,550"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Results strongest percentage, BBBC036",
+          "literal": "23"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Results strongest-treatment count, BBBC036",
+          "literal": "354"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Results strongest-treatment count, BBBC037",
+          "literal": "47"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "Table 1 All column, BBBC037",
+          "literal": "205"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Results strongest percentage, BBBC037",
+          "literal": "23"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "Results strongest-treatment count, BBBC037",
+          "literal": "47"
+        }
+      }
+    }
+  ]
+}
