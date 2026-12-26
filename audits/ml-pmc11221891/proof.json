@@ -1,0 +1,314 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc11221891",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "The study uses a cohort of 349 breast cancer patients, and the estrogen receptor and progesterone receptor splits each add up to that total. The triple-negative split does not: 110 triple-negative patients and 294 non-triple-negative patients make 404, not 349. The printed AUROC scores and their comparison p-values could not be recomputed because the data and the test used are not described. Other count checks reproduce.",
+  "work_meta": {
+    "title": "Integrating spatial transcriptomics and bulk RNA-seq: predicting gene expression with enhanced resolution through graph attention networks.",
+    "doi": "10.1093/bib/bbae316",
+    "pmcid": "PMC11221891",
+    "openalex_id": "",
+    "pub_year": 2024,
+    "journal_name": "Briefings in bioinformatics",
+    "journal_issn": "1467-5463",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Sudipto Baul",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Khandakar Tanvir Ahmed",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Qibing Jiang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Guangyu Wang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Wei Zhang",
+        "orcid": "0000-0003-3605-9373",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Central Florida",
+        "ror": null
+      },
+      {
+        "name": "Houston Methodist Research Institute",
+        "ror": null
+      },
+      {
+        "name": "St. Jude Children's Research Hospital",
+        "ror": null
+      },
+      {
+        "name": "University of Minnesota Twin Cities",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Institutes of Health",
+      "National Science Foundation",
+      "NIH HHS",
+      "NIGMS NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Spot-level gene expression estimated by STGAT improves breast cancer subtype and stage prediction (Tables 2 and 3)",
+      "location": "Results, TCGA evaluation",
+      "status": "untested",
+      "reason": "AUROC means and SDs are printed, but the classifier train/test splits, the comparison test and its p-values are not described well enough for a deterministic recomputation."
+    },
+    {
+      "role": "abstract",
+      "claim": "349 TCGA breast cancer patients used for the three subtype tasks",
+      "location": "Results, TCGA evaluation",
+      "status": "pass",
+      "check_id": "chk-pr-partition"
+    },
+    {
+      "role": "table",
+      "claim": "ER positive and negative counts (280 and 69) sum to the 349 cohort",
+      "location": "Results, subtype tasks",
+      "status": "pass",
+      "check_id": "chk-er-partition"
+    },
+    {
+      "role": "table",
+      "claim": "Triple-negative and non-triple-negative counts (110 and 294) sum to the 349 cohort",
+      "location": "Results, subtype tasks",
+      "status": "discrepancy",
+      "check_id": "chk-tn-nontn-partition"
+    },
+    {
+      "role": "supplement",
+      "claim": "Stage counts 93, 199, 43 and 12, with two patients lacking stage, sum to the 349 cohort",
+      "location": "Results, tumor stage prediction",
+      "status": "explained",
+      "reason": "The sum reproduces (347 staged plus two unstaged equals 349), but the two unstaged patients are printed as the word 'two', and a worded count cannot be bound to a numeric input, so the check was not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Ten percent of genes is approximately 1000 genes",
+      "location": "Results, gene-number experiment",
+      "status": "inconclusive",
+      "reason": "The paper says 'approximately'; 10 percent of 13,776 genes is 1,378 and of 10,397 overlapping genes is 1,040, so no exact denominator is stated."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-tn-nontn-partition",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc11221891",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Receptor positive (PR+) and 110 PR negative (PR-) samples, and 110 Triple-negative (TN) and 294 non-TN samples in the dataset.",
+        "xpath": ".//sec[@id='sec3']",
+        "anchored_numbers": [
+          "110",
+          "294"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11221891",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "we designed three cancer sub-type prediction tasks using 349 patient samples from the TCGA breast cancer dataset.",
+          "xpath": ".//sec[@id='sec3']",
+          "anchored_numbers": [
+            "349"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "printed triple-negative count (110)",
+          "literal": "110"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "printed non-TN count (294)",
+          "literal": "294"
+        },
+        "inputs.reported_total": {
+          "locator": 1,
+          "cell": "printed cohort total (349)",
+          "literal": "349"
+        }
+      },
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            110,
+            294
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 349
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both sentences describe the same TCGA breast cancer dataset of 349 patient samples. The same paragraph splits that cohort into ER positive and negative groups (280 and 69, total 349) and PR positive and negative groups (239 and 110, total 349). The triple-negative and non-triple-negative groups are described as a split of the dataset in the same sentence, so they are a partition of the same 349 patients.",
+        "alternative_explanation_checked": "Missing receptor status is the only benign reading that could produce a different denominator, and the paper does not state any missing or excluded status for triple-negative or other receptor groups. A total of 404 would contradict the 349 patients used for the ER and PR splits. The printed values are reported as printed, and no value was substituted. A single-digit test was run: changing 294 to 239 requires two digit changes, and changing 110 to 55 requires two digit changes, so no one-digit transposition closes the sum."
+      }
+    },
+    {
+      "id": "chk-er-partition",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11221891",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "There are 280 Estrogen Receptor positive (ER+) and 69 ER negative (ER-) samples, 239 Progesterone Receptor positive",
+        "xpath": ".//sec[@id='sec3']",
+        "anchored_numbers": [
+          "280",
+          "69",
+          "239"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11221891",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "we designed three cancer sub-type prediction tasks using 349 patient samples from the TCGA breast cancer dataset.",
+          "xpath": ".//sec[@id='sec3']",
+          "anchored_numbers": [
+            "349"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "printed ER positive count (280)",
+          "literal": "280"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "printed ER negative count (69)",
+          "literal": "69"
+        },
+        "inputs.reported_total": {
+          "locator": 1,
+          "cell": "printed cohort total (349)",
+          "literal": "349"
+        }
+      },
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            280,
+            69
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 349
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Among the 349 TCGA breast cancer patients"
+      }
+    },
+    {
+      "id": "chk-pr-partition",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc11221891",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "There are 280 Estrogen Receptor positive (ER+) and 69 ER negative (ER-) samples, 239 Progesterone Receptor positive",
+        "xpath": ".//sec[@id='sec3']",
+        "anchored_numbers": [
+          "280",
+          "69",
+          "239"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11221891",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Receptor positive (PR+) and 110 PR negative (PR-) samples, and 110 Triple-negative (TN) and 294 non-TN samples in the dataset.",
+          "xpath": ".//sec[@id='sec3']",
+          "anchored_numbers": [
+            "110",
+            "294"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11221891",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "we designed three cancer sub-type prediction tasks using 349 patient samples from the TCGA breast cancer dataset.",
+          "xpath": ".//sec[@id='sec3']",
+          "anchored_numbers": [
+            "349"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "printed PR positive count (239)",
+          "literal": "239"
+        },
+        "inputs.parts.1": {
+          "locator": 1,
+          "cell": "printed PR negative count (110)",
+          "literal": "110"
+        },
+        "inputs.reported_total": {
+          "locator": 2,
+          "cell": "printed cohort total (349)",
+          "literal": "349"
+        }
+      },
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            239,
+            110
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 349
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Among the 349 TCGA breast cancer patients"
+      }
+    }
+  ],
+  "headline_finding_impact": "unclear",
+  "headline_finding_note": "The triple-negative count bears on the triple-negative classification in Table 2, but the AUROC values were not recomputed, so the effect on the headline result cannot be determined from this audit.",
+  "severity_tier": "tier2_table_arithmetic"
+}
