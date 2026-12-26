@@ -1,0 +1,1938 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc11954538",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This audit checked the population table and results text of a study that uses EHR and retinal scan data to predict which patients with glaucoma will need surgery. The text gives 29.9% (N = 367) as the surgery share of 1,472 patients, but 367 of 1,472 is 24.9%. In the printed race counts, the White total of 425 is one more than its two group counts add to, and the surgery group's race counts sum to 366 rather than 367. The text's whole-cohort RNFL means (75.86 OD, 75.44 OS) match the no-surgery column, not the total column (75.68 and 75.1). Twelve checks were sealed: five findings and seven passing checks.",
+  "work_meta": {
+    "title": "Multimodal Artificial Intelligence Models Predicting Glaucoma Progression Using Electronic Health Records and Retinal Nerve Fiber Layer Scans.",
+    "doi": "10.1167/tvst.14.3.27",
+    "pmcid": "PMC11954538",
+    "openalex_id": "",
+    "pub_year": 2025,
+    "journal_name": "Translational vision science & technology",
+    "journal_issn": "2164-2591",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Abigail Koornwinder",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Youchen Zhang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Rohith Ravindranath",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Robert T Chang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Sophia Y Wang",
+        "orcid": "0000-0003-0916-9403",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Byers Eye Institute",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NEI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "TabNet fusion model AUROC 0.832 on the test set",
+      "location": "Results, paragraph 2; Table 2 TabNet fusion column",
+      "status": "pass",
+      "check_id": "chk-auroc-tabnet-fusion"
+    },
+    {
+      "role": "secondary",
+      "claim": "XGBoost fusion model AUROC 0.747",
+      "location": "Results, paragraph 2; Table 2 XGBoost fusion column",
+      "status": "pass",
+      "check_id": "chk-auroc-xgboost-fusion"
+    },
+    {
+      "role": "abstract",
+      "claim": "1472 patients, of which 29.9% (N = 367) progressed to glaucoma surgery",
+      "location": "Abstract, Results sentence",
+      "status": "discrepancy",
+      "check_id": "chk-surgery-share-29.9"
+    },
+    {
+      "role": "table",
+      "claim": "Surgery share in Results and Methods: 29.9% of 1472 with N = 367",
+      "location": "Results paragraph 1; Methods data split paragraph",
+      "status": "discrepancy",
+      "check_id": "chk-surgery-share-29.9"
+    },
+    {
+      "role": "table",
+      "claim": "White race row: 308 (No Surgery) + 116 (Surgery) = 425 (Total)",
+      "location": "Table 1, race/ethnicity block, White row",
+      "status": "discrepancy",
+      "check_id": "chk-race-white-row-margin"
+    },
+    {
+      "role": "table",
+      "claim": "Surgery column of race block sums to N = 367",
+      "location": "Table 1, race/ethnicity block, Surgery column",
+      "status": "discrepancy",
+      "check_id": "chk-race-surgery-column-margin"
+    },
+    {
+      "role": "table",
+      "claim": "18 race/ethnicity percentages in three columns",
+      "location": "Table 1, race/ethnicity block",
+      "status": "pass",
+      "check_id": "chk-race-percentages-all-cells"
+    },
+    {
+      "role": "table",
+      "claim": "Female 574 + 185 = 759 with printed percentages",
+      "location": "Table 1, Female row",
+      "status": "pass",
+      "check_id": "chk-female-row"
+    },
+    {
+      "role": "table",
+      "claim": "Age, y: subgroup means weighted to Total mean 67.71",
+      "location": "Table 1, Age row",
+      "status": "pass",
+      "check_id": "chk-age-wm"
+    },
+    {
+      "role": "table",
+      "claim": "Best logMAR VA, OD: subgroup means weighted to Total mean 0.16",
+      "location": "Table 1, VA OD row",
+      "status": "pass",
+      "check_id": "chk-va-od-wm"
+    },
+    {
+      "role": "table",
+      "claim": "Best logMAR VA, OS: subgroup means weighted to Total mean 0.19",
+      "location": "Table 1, VA OS row",
+      "status": "pass",
+      "check_id": "chk-va-os-wm"
+    },
+    {
+      "role": "table",
+      "claim": "Results text: mean RNFL thickness 75.86 (OD) for the entire cohort, against Table 1 Total 75.68",
+      "location": "Results, paragraph 1 (population description); Table 1 RNFL OD row",
+      "status": "discrepancy",
+      "check_id": "chk-rnfl-od-text-vs-total"
+    },
+    {
+      "role": "table",
+      "claim": "Results text: mean RNFL thickness 75.44 (OS) for the entire cohort, against Table 1 Total 75.1",
+      "location": "Results, paragraph 1 (population description); Table 1 RNFL OS row",
+      "status": "discrepancy",
+      "check_id": "chk-rnfl-os-text-vs-total"
+    },
+    {
+      "role": "table",
+      "claim": "Mean vCDR 0.68 (text, both eyes) against Table 1 Total 0.69",
+      "location": "Results, paragraph 1; Table 1 vCDR rows",
+      "status": "explained",
+      "reason": "Gap of 0.01 equals the two-half-unit tolerance for values printed to two decimals; inside rounding."
+    },
+    {
+      "role": "table",
+      "claim": "CCT, OD and OS subgroup means weighted to Total",
+      "location": "Table 1, CCT rows",
+      "status": "inconclusive",
+      "reason": "Mean imputation for missing CCT is disclosed and no overall n is printed; a permitted subset of 1,067 no-surgery and 367 surgery values reproduces 547.62 for OD (derived)."
+    },
+    {
+      "role": "table",
+      "claim": "IOP and spherical equivalent subgroup means weighted to Total",
+      "location": "Table 1, IOP and spherical equivalent rows",
+      "status": "explained",
+      "reason": "Mean imputation for missing IOP and spherical equivalent is disclosed, so a pass would not test the printed values."
+    },
+    {
+      "role": "table",
+      "claim": "RNFL and vertical cup-to-disc subgroup means weighted to Total",
+      "location": "Table 1, RNFL and vCDR rows",
+      "status": "explained",
+      "reason": "RNFL filtering (40 to 160), signal-strength cut-off and carry-forward are disclosed and no overall n is printed."
+    },
+    {
+      "role": "table",
+      "claim": "RNFL-only XGBoost specificity 0.838 (Table 2)",
+      "location": "Table 2, RNFL only model, XGBoost column",
+      "status": "inconclusive",
+      "reason": "No integer confusion matrix on the stated N = 250 test set reproduces all six printed metrics; the matrix that fits five of them gives specificity 0.875 (derived). The classification kernel needs counts that are not printed."
+    },
+    {
+      "role": "table",
+      "claim": "F1 values in Table 2 as harmonic mean of printed precision and recall",
+      "location": "Table 2, all six columns",
+      "status": "untested",
+      "reason": "Recomputed by hand and consistent at printed precision; not sealed as a separate check."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Figure S2 vCDR and RNFL distributions",
+      "location": "Results, paragraph 1 (cross-reference)",
+      "status": "unavailable",
+      "reason": "Supplementary figure not retrieved."
+    },
+    {
+      "role": "table",
+      "claim": "AUPRC 0.541 (TabNet fusion) and 0.510 (XGBoost fusion)",
+      "location": "Results, paragraph 2",
+      "status": "unavailable",
+      "reason": "Values appear only in the text and in a figure; no table prints them."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-surgery-share-29.9",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "Surgery share of the 1,472-patient cohort: printed 29.9% against printed 367 of 1,472.",
+      "source_locator": {
+        "source_id": "pmc_pmc11954538",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Table 1. Population Characteristics No Surgery N = 1105 Surgery N = 367 Total N = 1472 Mean Std Dev Mean Std Dev Mean Std Dev Age, y 67.24 15.57 69.12",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": [
+          "1",
+          "1105"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            367,
+            1105
+          ]
+        ],
+        "reported_row_totals": [
+          1472
+        ],
+        "reported_percentages": [
+          {
+            "count": 367,
+            "denominator": 1472,
+            "reported_pct": 29.9,
+            "decimals": 1
+          }
+        ]
+      },
+      "counterfactual_summary": "Printed Surgery N is 367 and Total N is 1472 (Table 1 header); the printed No Surgery N is 1,105, and 367 + 1,105 = 1,472 reproduces the printed total. The text states 29.9% for the same 367 patients, in the Results, the Abstract and the Methods. 367 / 1,472 = 24.93% (derived), which rounds to 24.9%, not 29.9%. The printed percentage is reproduced by 440 / 1,472 = 29.89% (derived, the only integer count in 1,472 that rounds to 29.9%). It is also reproduced by 367 / 1,227 = 29.91% (derived), but the paper prints no denominator of 1,227 and no exclusion that would give it. The kernel returns a percentage mismatch for the printed pair; the gap is 4.97 percentage points (derived).",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "CCT, central corneal thickness; IOP, intraocular pressure; OD, right eye; OS, left eye; RNFL, retinal nerve fiber layer; VA, visual acuity."
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "characteristics for the entire study cohort of 1472 patients with glaucoma are summarized in Table 1 . Of these patients, 29.9% ( N = 367) progressed to glaucoma surgery. The majority of the cohort was Asian (38.5%, N",
+          "xpath": ".//sec[@id='sec3']",
+          "anchored_numbers": [
+            "29.9"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "months (binary). Results We had 1472 patients with glaucoma who were included in this study, of which 29.9% ( N = 367) progressed to glaucoma surgery. The TabNet fusion model achieved the highest performance",
+          "xpath": ".//abstract",
+          "anchored_numbers": [
+            "29.9"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "for the test set. The data were split using stratified sampling due to the class imbalance (29.9% were positive class patients who progressed to surgery). Three datasets were formed for modeling and evaluation",
+          "xpath": ".//sec[@id='sec2']",
+          "anchored_numbers": [
+            "29.9"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed value 367 (table)",
+          "literal": "367"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "printed value 1105 (table)",
+          "literal": "1105"
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "printed value 1472 (reported_row_totals)",
+          "literal": "1472"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed value 367 (reported_percentages)",
+          "literal": "367"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "printed value 1472 (reported_percentages)",
+          "literal": "1472"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 1,
+          "cell": "printed value 29.9 (reported_percentages)",
+          "literal": "29.9"
+        }
+      }
+    },
+    {
+      "id": "chk-rnfl-od-text-vs-total",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "RNFL average thickness, OD (mean): text value 75.86 against Table 1 Total column 75.68.",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "RNFL average thickness, OD (mean)",
+            "arm": "all patients",
+            "time": "not stated",
+            "population": "entire study cohort, N = 1472",
+            "adjustment": "none (unadjusted mean)",
+            "scale": "mean",
+            "unit": "not printed in source",
+            "location": "Results, first paragraph (population description)",
+            "value": 75.86,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "RNFL average thickness, OD (mean)",
+            "arm": "all patients",
+            "time": "not stated",
+            "population": "entire study cohort, N = 1472",
+            "adjustment": "none (unadjusted mean)",
+            "scale": "mean",
+            "unit": "not printed in source",
+            "location": "Table 1, Total N = 1472 column",
+            "value": 75.68,
+            "decimals": 2
+          }
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc11954538",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(standard deviation = 15.43). Mean vCDR was 0.68 for both the right and left eye, whereas mean RNFL thickness was 75.86 (OD) and 75.44 (OS). The full distribution of vCDR and RNFL thickness for this cohort is shown",
+        "xpath": ".//sec[@id='sec3']",
+        "anchored_numbers": [
+          "75.86"
+        ]
+      },
+      "counterfactual_summary": "Text gives 75.86 for the entire cohort (OD). Table 1 Total N = 1472 column prints 75.68. The gap is 0.18 (derived), far above the two half-units (0.01) allowed for two values printed to 2 decimals. Recomputed from the printed group columns: (1,105 x 75.86 + 367 x 75.14) / 1,472 = 75.680 (derived), which reproduces the printed Total column. The text value 75.86 is identical to the printed No Surgery column mean, not to the Total column.",
+      "falsification_checks": {
+        "matched_context": "Both values are the mean RNFL average thickness, right eye, for the same 1,472 patients. The Table 1 title, column heads and footnote name no covariate or adjustment, and the text calls the value the mean for the entire study cohort of 1,472 patients. The Methods state that RNFL values outside 40 to 160 were filtered and that missing RNFL information was carried forward, but the table prints no RNFL n, so a different RNFL subset is not excluded by the printed text alone.",
+        "alternative_explanation_checked": "Checked whether the text value is the No Surgery column mean (75.86 printed), and whether the printed Total column is internally consistent with its group columns (it is, 75.68 derived). The coincidence with the No Surgery column is recorded as a fact; a separate RNFL subset that happens to yield exactly 75.86 is not ruled out by the paper, which is why the finding is provisional."
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "548.33 45.27 545.56 54.51 547.62 47.81 CCT, OS, um 551.11 54.74 546.54 47.73 549.94 53.05 RNFL average thickness, OD 75.86 14.26 75.14 16.78 75.68 14.93 RNFL average thickness, OS 75.44 14.16 74.06 16.18 75.1 14.7",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "75.86"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "printed value 75.86 (left)",
+          "literal": "75.86"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "printed value 75.68 (right)",
+          "literal": "75.68"
+        }
+      }
+    },
+    {
+      "id": "chk-rnfl-os-text-vs-total",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "RNFL average thickness, OS (mean): text value 75.44 against Table 1 Total column 75.1.",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "RNFL average thickness, OS (mean)",
+            "arm": "all patients",
+            "time": "not stated",
+            "population": "entire study cohort, N = 1472",
+            "adjustment": "none (unadjusted mean)",
+            "scale": "mean",
+            "unit": "not printed in source",
+            "location": "Results, first paragraph (population description)",
+            "value": 75.44,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "RNFL average thickness, OS (mean)",
+            "arm": "all patients",
+            "time": "not stated",
+            "population": "entire study cohort, N = 1472",
+            "adjustment": "none (unadjusted mean)",
+            "scale": "mean",
+            "unit": "not printed in source",
+            "location": "Table 1, Total N = 1472 column",
+            "value": 75.1,
+            "decimals": 1
+          }
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc11954538",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(standard deviation = 15.43). Mean vCDR was 0.68 for both the right and left eye, whereas mean RNFL thickness was 75.86 (OD) and 75.44 (OS). The full distribution of vCDR and RNFL thickness for this cohort is shown",
+        "xpath": ".//sec[@id='sec3']",
+        "anchored_numbers": [
+          "75.86"
+        ]
+      },
+      "counterfactual_summary": "Text gives 75.44 for the entire cohort (OS). Table 1 Total N = 1472 column prints 75.1. The gap is 0.34 (derived), above the 0.055 allowed for one value printed to 2 decimals and one printed to 1 decimal. Recomputed from the printed group columns: (1,105 x 75.44 + 367 x 74.06) / 1,472 = 75.096 (derived), which reproduces the printed Total column 75.1. The text value 75.44 is identical to the printed No Surgery column mean for OS.",
+      "falsification_checks": {
+        "matched_context": "Both values are the mean RNFL average thickness, left eye, for the same 1,472 patients. The Table 1 title, column heads and footnote name no covariate or adjustment, and the text calls the value the mean for the entire study cohort. The Methods state the RNFL filtering and carry-forward steps described for the OD check, and the table prints no RNFL n.",
+        "alternative_explanation_checked": "Checked whether the text value is the No Surgery column mean (75.44 printed for OS), and whether the printed Total column is consistent with its group columns (75.1 derived). A separate RNFL subset that happens to yield exactly 75.44 is not ruled out by the printed text alone, so the finding is provisional."
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "54.74 546.54 47.73 549.94 53.05 RNFL average thickness, OD 75.86 14.26 75.14 16.78 75.68 14.93 RNFL average thickness, OS 75.44 14.16 74.06 16.18 75.1 14.7 Vertical cup-to-disc ratio, OD 0.68 0.14 0.69 0.15 0.69 0.15 Vertical",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "75.44"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "printed value 75.44 (left)",
+          "literal": "75.44"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "printed value 75.1 (right)",
+          "literal": "75.1"
+        }
+      }
+    },
+    {
+      "id": "chk-race-white-row-margin",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "Race/ethnicity White row: printed No Surgery 308 + Surgery 116 against printed Total 425.",
+      "source_locator": {
+        "source_id": "pmc_pmc11954538",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.68 0.15 0.7 0.16 0.69 0.15 N % N % N % Female 574 51.95 185 50.41 759 51.56 Race/ethnicity White 308 27.87 116 31.61 425 28.87 Black 43 3.89 17 4.63 60 4.08 Asian 453 41.00 113 30.79 566 38.45 Hispanic",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": [
+          "308",
+          "27.87"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            308,
+            116
+          ]
+        ],
+        "reported_row_totals": [
+          425
+        ],
+        "reported_percentages": [
+          {
+            "count": 308,
+            "denominator": 1105,
+            "reported_pct": 27.87,
+            "decimals": 2
+          },
+          {
+            "count": 116,
+            "denominator": 367,
+            "reported_pct": 31.61,
+            "decimals": 2
+          },
+          {
+            "count": 425,
+            "denominator": 1472,
+            "reported_pct": 28.87,
+            "decimals": 2
+          }
+        ]
+      },
+      "counterfactual_summary": "Printed row cells are 308 (No Surgery) and 116 (Surgery); their sum is 424 (derived), while the printed Total for this row is 425, a gap of 1. The two cell percentages reproduce from their column denominators: 308 / 1,105 = 27.87% and 116 / 367 = 31.61%. The printed total percentage 28.87% reproduces from 425 / 1,472 and not from 424 / 1,472 (= 28.80%, derived). A change of one count closes the margin only if the Surgery cell is 117, but 117 / 367 = 31.88% (derived), which the printed 31.61% does not match. No single-digit transposition closes the margin. No benign denominator is printed for this row, and the table prints no missing-race row.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "CCT, central corneal thickness; IOP, intraocular pressure; OD, right eye; OS, left eye; RNFL, retinal nerve fiber layer; VA, visual acuity."
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1. Population Characteristics No Surgery N = 1105 Surgery N = 367 Total N = 1472 Mean Std Dev Mean Std Dev Mean Std Dev Age, y 67.24 15.57 69.12",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "1",
+            "1105"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed value 308 (table)",
+          "literal": "308"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "printed value 116 (table)",
+          "literal": "116"
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "printed value 425 (reported_row_totals)",
+          "literal": "425"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed value 308 (reported_percentages)",
+          "literal": "308"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "printed value 1105 (reported_percentages)",
+          "literal": "1105"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 27.87 (reported_percentages)",
+          "literal": "27.87"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "printed value 116 (reported_percentages)",
+          "literal": "116"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "printed value 367 (reported_percentages)",
+          "literal": "367"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 31.61 (reported_percentages)",
+          "literal": "31.61"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "printed value 425 (reported_percentages)",
+          "literal": "425"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "printed value 1472 (reported_percentages)",
+          "literal": "1472"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 28.87 (reported_percentages)",
+          "literal": "28.87"
+        }
+      }
+    },
+    {
+      "id": "chk-race-surgery-column-margin",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "Surgery column of the race/ethnicity block: six printed category counts against printed Surgery N = 367.",
+      "source_locator": {
+        "source_id": "pmc_pmc11954538",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.68 0.15 0.7 0.16 0.69 0.15 N % N % N % Female 574 51.95 185 50.41 759 51.56 Race/ethnicity White 308 27.87 116 31.61 425 28.87 Black 43 3.89 17 4.63 60 4.08 Asian 453 41.00 113 30.79 566 38.45 Hispanic",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": [
+          "308",
+          "27.87"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            116
+          ],
+          [
+            17
+          ],
+          [
+            113
+          ],
+          [
+            71
+          ],
+          [
+            46
+          ],
+          [
+            3
+          ]
+        ],
+        "reported_col_totals": [
+          367
+        ],
+        "reported_percentages": [
+          {
+            "count": 116,
+            "denominator": 367,
+            "reported_pct": 31.61,
+            "decimals": 2
+          },
+          {
+            "count": 17,
+            "denominator": 367,
+            "reported_pct": 4.63,
+            "decimals": 2
+          },
+          {
+            "count": 113,
+            "denominator": 367,
+            "reported_pct": 30.79,
+            "decimals": 2
+          },
+          {
+            "count": 71,
+            "denominator": 367,
+            "reported_pct": 19.35,
+            "decimals": 2
+          },
+          {
+            "count": 46,
+            "denominator": 367,
+            "reported_pct": 12.53,
+            "decimals": 2
+          },
+          {
+            "count": 3,
+            "denominator": 367,
+            "reported_pct": 0.82,
+            "decimals": 2
+          }
+        ]
+      },
+      "counterfactual_summary": "The six Surgery category counts are 116, 17, 113, 71, 46 and 3, which sum to 366 (derived), while the printed Surgery N is 367, a gap of 1. Each printed percentage reproduces from 367 (for example 116 / 367 = 31.61%), and the six printed percentages sum to 99.73% (derived), not 100%. The No Surgery column of the same block sums exactly to 1,105, and the Total column sums exactly to 1,472, so the single missing count sits in the Surgery column. If the White Surgery cell were 117, the column would sum to 367, but 117 / 367 = 31.88% (derived) and the printed 31.61% would then be wrong; the Total column's White count of 425 is consistent with 117. Either way one printed Surgery or Total cell is not reproduced. The paper prints no row for missing or unknown race, and it states no exclusion.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "CCT, central corneal thickness; IOP, intraocular pressure; OD, right eye; OS, left eye; RNFL, retinal nerve fiber layer; VA, visual acuity."
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "% Female 574 51.95 185 50.41 759 51.56 Race/ethnicity White 308 27.87 116 31.61 425 28.87 Black 43 3.89 17 4.63 60 4.08 Asian 453 41.00 113 30.79 566 38.45 Hispanic 118 10.68 71 19.35 189 12.84",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "43",
+            "3.89"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "759 51.56 Race/ethnicity White 308 27.87 116 31.61 425 28.87 Black 43 3.89 17 4.63 60 4.08 Asian 453 41.00 113 30.79 566 38.45 Hispanic 118 10.68 71 19.35 189 12.84 Other 162 14.66 46 12.53 208 14.13",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "453",
+            "41.00"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "27.87 116 31.61 425 28.87 Black 43 3.89 17 4.63 60 4.08 Asian 453 41.00 113 30.79 566 38.45 Hispanic 118 10.68 71 19.35 189 12.84 Other 162 14.66 46 12.53 208 14.13 Declines to state 21 1.90 3 0.82 24",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "118",
+            "10.68"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "17 4.63 60 4.08 Asian 453 41.00 113 30.79 566 38.45 Hispanic 118 10.68 71 19.35 189 12.84 Other 162 14.66 46 12.53 208 14.13 Declines to state 21 1.90 3 0.82 24 1.63 CCT, central corneal thickness;",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "162",
+            "14.66"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "113 30.79 566 38.45 Hispanic 118 10.68 71 19.35 189 12.84 Other 162 14.66 46 12.53 208 14.13 Declines to state 21 1.90 3 0.82 24 1.63 CCT, central corneal thickness; IOP, intraocular pressure; OD, right eye; OS,",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "21",
+            "1.90"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1. Population Characteristics No Surgery N = 1105 Surgery N = 367 Total N = 1472 Mean Std Dev Mean Std Dev Mean Std Dev Age, y 67.24 15.57 69.12",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "1",
+            "1105"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed value 116 (table)",
+          "literal": "116"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "printed value 17 (table)",
+          "literal": "17"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "printed value 113 (table)",
+          "literal": "113"
+        },
+        "table.3.0": {
+          "locator": 1,
+          "cell": "printed value 71 (table)",
+          "literal": "71"
+        },
+        "table.4.0": {
+          "locator": 2,
+          "cell": "printed value 46 (table)",
+          "literal": "46"
+        },
+        "table.5.0": {
+          "locator": 3,
+          "cell": "printed value 3 (table)",
+          "literal": "3"
+        },
+        "reported_col_totals.0": {
+          "locator": 6,
+          "cell": "printed value 367 (reported_col_totals)",
+          "literal": "367"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed value 116 (reported_percentages)",
+          "literal": "116"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 6,
+          "cell": "printed value 367 (reported_percentages)",
+          "literal": "367"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 31.61 (reported_percentages)",
+          "literal": "31.61"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "printed value 17 (reported_percentages)",
+          "literal": "17"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 6,
+          "cell": "printed value 367 (reported_percentages)",
+          "literal": "367"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 4.63 (reported_percentages)",
+          "literal": "4.63"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "printed value 113 (reported_percentages)",
+          "literal": "113"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 6,
+          "cell": "printed value 367 (reported_percentages)",
+          "literal": "367"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 30.79 (reported_percentages)",
+          "literal": "30.79"
+        },
+        "reported_percentages.3.count": {
+          "locator": 1,
+          "cell": "printed value 71 (reported_percentages)",
+          "literal": "71"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 6,
+          "cell": "printed value 367 (reported_percentages)",
+          "literal": "367"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 1,
+          "cell": "printed value 19.35 (reported_percentages)",
+          "literal": "19.35"
+        },
+        "reported_percentages.4.count": {
+          "locator": 2,
+          "cell": "printed value 46 (reported_percentages)",
+          "literal": "46"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 6,
+          "cell": "printed value 367 (reported_percentages)",
+          "literal": "367"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 2,
+          "cell": "printed value 12.53 (reported_percentages)",
+          "literal": "12.53"
+        },
+        "reported_percentages.5.count": {
+          "locator": 3,
+          "cell": "printed value 3 (reported_percentages)",
+          "literal": "3"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 6,
+          "cell": "printed value 367 (reported_percentages)",
+          "literal": "367"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 3,
+          "cell": "printed value 0.82 (reported_percentages)",
+          "literal": "0.82"
+        }
+      }
+    },
+    {
+      "id": "chk-race-percentages-all-cells",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "All 18 printed race/ethnicity percentages (No Surgery, Surgery and Total columns) against their printed counts and column Ns.",
+      "source_locator": {
+        "source_id": "pmc_pmc11954538",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.68 0.15 0.7 0.16 0.69 0.15 N % N % N % Female 574 51.95 185 50.41 759 51.56 Race/ethnicity White 308 27.87 116 31.61 425 28.87 Black 43 3.89 17 4.63 60 4.08 Asian 453 41.00 113 30.79 566 38.45 Hispanic",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": [
+          "308",
+          "27.87"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            308,
+            116
+          ],
+          [
+            43,
+            17
+          ],
+          [
+            453,
+            113
+          ],
+          [
+            118,
+            71
+          ],
+          [
+            162,
+            46
+          ],
+          [
+            21,
+            3
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 308,
+            "denominator": 1105,
+            "reported_pct": 27.87,
+            "decimals": 2
+          },
+          {
+            "count": 43,
+            "denominator": 1105,
+            "reported_pct": 3.89,
+            "decimals": 2
+          },
+          {
+            "count": 453,
+            "denominator": 1105,
+            "reported_pct": 41.0,
+            "decimals": 2
+          },
+          {
+            "count": 118,
+            "denominator": 1105,
+            "reported_pct": 10.68,
+            "decimals": 2
+          },
+          {
+            "count": 162,
+            "denominator": 1105,
+            "reported_pct": 14.66,
+            "decimals": 2
+          },
+          {
+            "count": 21,
+            "denominator": 1105,
+            "reported_pct": 1.9,
+            "decimals": 2
+          },
+          {
+            "count": 116,
+            "denominator": 367,
+            "reported_pct": 31.61,
+            "decimals": 2
+          },
+          {
+            "count": 17,
+            "denominator": 367,
+            "reported_pct": 4.63,
+            "decimals": 2
+          },
+          {
+            "count": 113,
+            "denominator": 367,
+            "reported_pct": 30.79,
+            "decimals": 2
+          },
+          {
+            "count": 71,
+            "denominator": 367,
+            "reported_pct": 19.35,
+            "decimals": 2
+          },
+          {
+            "count": 46,
+            "denominator": 367,
+            "reported_pct": 12.53,
+            "decimals": 2
+          },
+          {
+            "count": 3,
+            "denominator": 367,
+            "reported_pct": 0.82,
+            "decimals": 2
+          },
+          {
+            "count": 425,
+            "denominator": 1472,
+            "reported_pct": 28.87,
+            "decimals": 2
+          },
+          {
+            "count": 60,
+            "denominator": 1472,
+            "reported_pct": 4.08,
+            "decimals": 2
+          },
+          {
+            "count": 566,
+            "denominator": 1472,
+            "reported_pct": 38.45,
+            "decimals": 2
+          },
+          {
+            "count": 189,
+            "denominator": 1472,
+            "reported_pct": 12.84,
+            "decimals": 2
+          },
+          {
+            "count": 208,
+            "denominator": 1472,
+            "reported_pct": 14.13,
+            "decimals": 2
+          },
+          {
+            "count": 24,
+            "denominator": 1472,
+            "reported_pct": 1.63,
+            "decimals": 2
+          }
+        ]
+      },
+      "counterfactual_summary": "All 18 printed race percentages reproduce at the printed 2 decimals from their printed counts and column denominators (1,105, 367 and 1,472). Derived: the No Surgery column percentages sum to 100.00%, the Total column to 100.00%, and the Surgery column to 99.73%, consistent with the one-count gap reported in the margin checks.",
+      "falsification_checks": {
+        "methods_quote": "Table 1. Population Characteristics No Surgery N = 1105 Surgery N = 367 Total N = 1472 Mean Std Dev Mean Std Dev Mean Std Dev Age, y 67.24 15.57 69.12"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "% Female 574 51.95 185 50.41 759 51.56 Race/ethnicity White 308 27.87 116 31.61 425 28.87 Black 43 3.89 17 4.63 60 4.08 Asian 453 41.00 113 30.79 566 38.45 Hispanic 118 10.68 71 19.35 189 12.84",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "43",
+            "3.89"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "759 51.56 Race/ethnicity White 308 27.87 116 31.61 425 28.87 Black 43 3.89 17 4.63 60 4.08 Asian 453 41.00 113 30.79 566 38.45 Hispanic 118 10.68 71 19.35 189 12.84 Other 162 14.66 46 12.53 208 14.13",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "453",
+            "41.00"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "27.87 116 31.61 425 28.87 Black 43 3.89 17 4.63 60 4.08 Asian 453 41.00 113 30.79 566 38.45 Hispanic 118 10.68 71 19.35 189 12.84 Other 162 14.66 46 12.53 208 14.13 Declines to state 21 1.90 3 0.82 24",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "118",
+            "10.68"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "17 4.63 60 4.08 Asian 453 41.00 113 30.79 566 38.45 Hispanic 118 10.68 71 19.35 189 12.84 Other 162 14.66 46 12.53 208 14.13 Declines to state 21 1.90 3 0.82 24 1.63 CCT, central corneal thickness;",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "162",
+            "14.66"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "113 30.79 566 38.45 Hispanic 118 10.68 71 19.35 189 12.84 Other 162 14.66 46 12.53 208 14.13 Declines to state 21 1.90 3 0.82 24 1.63 CCT, central corneal thickness; IOP, intraocular pressure; OD, right eye; OS,",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "21",
+            "1.90"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1. Population Characteristics No Surgery N = 1105 Surgery N = 367 Total N = 1472 Mean Std Dev Mean Std Dev Mean Std Dev Age, y 67.24 15.57 69.12",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "1",
+            "1105"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed value 308 (table)",
+          "literal": "308"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "printed value 116 (table)",
+          "literal": "116"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "printed value 43 (table)",
+          "literal": "43"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "printed value 17 (table)",
+          "literal": "17"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "printed value 453 (table)",
+          "literal": "453"
+        },
+        "table.2.1": {
+          "locator": 0,
+          "cell": "printed value 113 (table)",
+          "literal": "113"
+        },
+        "table.3.0": {
+          "locator": 1,
+          "cell": "printed value 118 (table)",
+          "literal": "118"
+        },
+        "table.3.1": {
+          "locator": 1,
+          "cell": "printed value 71 (table)",
+          "literal": "71"
+        },
+        "table.4.0": {
+          "locator": 2,
+          "cell": "printed value 162 (table)",
+          "literal": "162"
+        },
+        "table.4.1": {
+          "locator": 2,
+          "cell": "printed value 46 (table)",
+          "literal": "46"
+        },
+        "table.5.0": {
+          "locator": 3,
+          "cell": "printed value 21 (table)",
+          "literal": "21"
+        },
+        "table.5.1": {
+          "locator": 3,
+          "cell": "printed value 3 (table)",
+          "literal": "3"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed value 308 (reported_percentages)",
+          "literal": "308"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 6,
+          "cell": "printed value 1105 (reported_percentages)",
+          "literal": "1105"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 27.87 (reported_percentages)",
+          "literal": "27.87"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "printed value 43 (reported_percentages)",
+          "literal": "43"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 6,
+          "cell": "printed value 1105 (reported_percentages)",
+          "literal": "1105"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 3.89 (reported_percentages)",
+          "literal": "3.89"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "printed value 453 (reported_percentages)",
+          "literal": "453"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 6,
+          "cell": "printed value 1105 (reported_percentages)",
+          "literal": "1105"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 41.00 (reported_percentages)",
+          "literal": "41.00"
+        },
+        "reported_percentages.3.count": {
+          "locator": 1,
+          "cell": "printed value 118 (reported_percentages)",
+          "literal": "118"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 6,
+          "cell": "printed value 1105 (reported_percentages)",
+          "literal": "1105"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 1,
+          "cell": "printed value 10.68 (reported_percentages)",
+          "literal": "10.68"
+        },
+        "reported_percentages.4.count": {
+          "locator": 2,
+          "cell": "printed value 162 (reported_percentages)",
+          "literal": "162"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 6,
+          "cell": "printed value 1105 (reported_percentages)",
+          "literal": "1105"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 2,
+          "cell": "printed value 14.66 (reported_percentages)",
+          "literal": "14.66"
+        },
+        "reported_percentages.5.count": {
+          "locator": 3,
+          "cell": "printed value 21 (reported_percentages)",
+          "literal": "21"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 6,
+          "cell": "printed value 1105 (reported_percentages)",
+          "literal": "1105"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 3,
+          "cell": "printed value 1.90 (reported_percentages)",
+          "literal": "1.90"
+        },
+        "reported_percentages.6.count": {
+          "locator": 0,
+          "cell": "printed value 116 (reported_percentages)",
+          "literal": "116"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 6,
+          "cell": "printed value 367 (reported_percentages)",
+          "literal": "367"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 31.61 (reported_percentages)",
+          "literal": "31.61"
+        },
+        "reported_percentages.7.count": {
+          "locator": 0,
+          "cell": "printed value 17 (reported_percentages)",
+          "literal": "17"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 6,
+          "cell": "printed value 367 (reported_percentages)",
+          "literal": "367"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 4.63 (reported_percentages)",
+          "literal": "4.63"
+        },
+        "reported_percentages.8.count": {
+          "locator": 0,
+          "cell": "printed value 113 (reported_percentages)",
+          "literal": "113"
+        },
+        "reported_percentages.8.denominator": {
+          "locator": 6,
+          "cell": "printed value 367 (reported_percentages)",
+          "literal": "367"
+        },
+        "reported_percentages.8.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 30.79 (reported_percentages)",
+          "literal": "30.79"
+        },
+        "reported_percentages.9.count": {
+          "locator": 1,
+          "cell": "printed value 71 (reported_percentages)",
+          "literal": "71"
+        },
+        "reported_percentages.9.denominator": {
+          "locator": 6,
+          "cell": "printed value 367 (reported_percentages)",
+          "literal": "367"
+        },
+        "reported_percentages.9.reported_pct": {
+          "locator": 1,
+          "cell": "printed value 19.35 (reported_percentages)",
+          "literal": "19.35"
+        },
+        "reported_percentages.10.count": {
+          "locator": 2,
+          "cell": "printed value 46 (reported_percentages)",
+          "literal": "46"
+        },
+        "reported_percentages.10.denominator": {
+          "locator": 6,
+          "cell": "printed value 367 (reported_percentages)",
+          "literal": "367"
+        },
+        "reported_percentages.10.reported_pct": {
+          "locator": 2,
+          "cell": "printed value 12.53 (reported_percentages)",
+          "literal": "12.53"
+        },
+        "reported_percentages.11.count": {
+          "locator": 3,
+          "cell": "printed value 3 (reported_percentages)",
+          "literal": "3"
+        },
+        "reported_percentages.11.denominator": {
+          "locator": 6,
+          "cell": "printed value 367 (reported_percentages)",
+          "literal": "367"
+        },
+        "reported_percentages.11.reported_pct": {
+          "locator": 3,
+          "cell": "printed value 0.82 (reported_percentages)",
+          "literal": "0.82"
+        },
+        "reported_percentages.12.count": {
+          "locator": 0,
+          "cell": "printed value 425 (reported_percentages)",
+          "literal": "425"
+        },
+        "reported_percentages.12.denominator": {
+          "locator": 6,
+          "cell": "printed value 1472 (reported_percentages)",
+          "literal": "1472"
+        },
+        "reported_percentages.12.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 28.87 (reported_percentages)",
+          "literal": "28.87"
+        },
+        "reported_percentages.13.count": {
+          "locator": 0,
+          "cell": "printed value 60 (reported_percentages)",
+          "literal": "60"
+        },
+        "reported_percentages.13.denominator": {
+          "locator": 6,
+          "cell": "printed value 1472 (reported_percentages)",
+          "literal": "1472"
+        },
+        "reported_percentages.13.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 4.08 (reported_percentages)",
+          "literal": "4.08"
+        },
+        "reported_percentages.14.count": {
+          "locator": 0,
+          "cell": "printed value 566 (reported_percentages)",
+          "literal": "566"
+        },
+        "reported_percentages.14.denominator": {
+          "locator": 6,
+          "cell": "printed value 1472 (reported_percentages)",
+          "literal": "1472"
+        },
+        "reported_percentages.14.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 38.45 (reported_percentages)",
+          "literal": "38.45"
+        },
+        "reported_percentages.15.count": {
+          "locator": 1,
+          "cell": "printed value 189 (reported_percentages)",
+          "literal": "189"
+        },
+        "reported_percentages.15.denominator": {
+          "locator": 6,
+          "cell": "printed value 1472 (reported_percentages)",
+          "literal": "1472"
+        },
+        "reported_percentages.15.reported_pct": {
+          "locator": 1,
+          "cell": "printed value 12.84 (reported_percentages)",
+          "literal": "12.84"
+        },
+        "reported_percentages.16.count": {
+          "locator": 2,
+          "cell": "printed value 208 (reported_percentages)",
+          "literal": "208"
+        },
+        "reported_percentages.16.denominator": {
+          "locator": 6,
+          "cell": "printed value 1472 (reported_percentages)",
+          "literal": "1472"
+        },
+        "reported_percentages.16.reported_pct": {
+          "locator": 2,
+          "cell": "printed value 14.13 (reported_percentages)",
+          "literal": "14.13"
+        },
+        "reported_percentages.17.count": {
+          "locator": 3,
+          "cell": "printed value 24 (reported_percentages)",
+          "literal": "24"
+        },
+        "reported_percentages.17.denominator": {
+          "locator": 6,
+          "cell": "printed value 1472 (reported_percentages)",
+          "literal": "1472"
+        },
+        "reported_percentages.17.reported_pct": {
+          "locator": 4,
+          "cell": "printed value 1.63 (reported_percentages)",
+          "literal": "1.63"
+        }
+      }
+    },
+    {
+      "id": "chk-female-row",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Female row: 574 (No Surgery) and 185 (Surgery), total 759, with printed percentages.",
+      "source_locator": {
+        "source_id": "pmc_pmc11954538",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.69 0.15 0.69 0.15 Vertical cup-to-disc ratio, OS 0.68 0.15 0.7 0.16 0.69 0.15 N % N % N % Female 574 51.95 185 50.41 759 51.56 Race/ethnicity White 308 27.87 116 31.61 425 28.87 Black 43 3.89 17 4.63",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": [
+          "574",
+          "51.95"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            574,
+            185
+          ]
+        ],
+        "reported_row_totals": [
+          759
+        ],
+        "reported_percentages": [
+          {
+            "count": 574,
+            "denominator": 1105,
+            "reported_pct": 51.95,
+            "decimals": 2
+          },
+          {
+            "count": 185,
+            "denominator": 367,
+            "reported_pct": 50.41,
+            "decimals": 2
+          },
+          {
+            "count": 759,
+            "denominator": 1472,
+            "reported_pct": 51.56,
+            "decimals": 2
+          }
+        ]
+      },
+      "counterfactual_summary": "574 + 185 = 759 (derived), which matches the printed Total. 574 / 1,105 = 51.95%, 185 / 367 = 50.41% and 759 / 1,472 = 51.56% reproduce at 2 decimals.",
+      "falsification_checks": {
+        "methods_quote": "Table 1. Population Characteristics No Surgery N = 1105 Surgery N = 367 Total N = 1472 Mean Std Dev Mean Std Dev Mean Std Dev Age, y 67.24 15.57 69.12"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1. Population Characteristics No Surgery N = 1105 Surgery N = 367 Total N = 1472 Mean Std Dev Mean Std Dev Mean Std Dev Age, y 67.24 15.57 69.12",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "1",
+            "1105"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed value 574 (table)",
+          "literal": "574"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "printed value 185 (table)",
+          "literal": "185"
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "printed value 759 (reported_row_totals)",
+          "literal": "759"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed value 574 (reported_percentages)",
+          "literal": "574"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "printed value 1105 (reported_percentages)",
+          "literal": "1105"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 51.95 (reported_percentages)",
+          "literal": "51.95"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "printed value 185 (reported_percentages)",
+          "literal": "185"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "printed value 367 (reported_percentages)",
+          "literal": "367"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 50.41 (reported_percentages)",
+          "literal": "50.41"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "printed value 759 (reported_percentages)",
+          "literal": "759"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "printed value 1472 (reported_percentages)",
+          "literal": "1472"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 51.56 (reported_percentages)",
+          "literal": "51.56"
+        }
+      }
+    },
+    {
+      "id": "chk-age-wm",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Age, y: raw subgroup means (n 1,105 and 367) against the printed Total mean (n 1,472).",
+      "source_locator": {
+        "source_id": "pmc_pmc11954538",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "No Surgery N = 1105 Surgery N = 367 Total N = 1472 Mean Std Dev Mean Std Dev Mean Std Dev Age, y 67.24 15.57 69.12 14.94 67.71 15.43 Best logMAR VA, OD 0.15 0.47 0.2 0.52 0.16 0.48 Best logMAR",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": [
+          "67.24"
+        ]
+      },
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "no_surgery",
+            "n": 1105,
+            "mean": 67.24
+          },
+          {
+            "label": "surgery",
+            "n": 367,
+            "mean": 69.12
+          }
+        ],
+        "total_n": 1472,
+        "total_mean": 67.71,
+        "mean_decimals": 2,
+        "missing_data_disclosed": false
+      },
+      "counterfactual_summary": "(1,105 x 67.24 + 367 x 69.12) / 1,472 = 67.709 (derived), which rounds to the printed 67.71. The printed group means and Total mean are all 2-decimal values, so the rounding bounds of the weighted mean are about plus or minus 0.0005 around 67.709 and contain the printed 67.71.",
+      "falsification_checks": {
+        "methods_quote": "Table 1. Population Characteristics No Surgery N = 1105 Surgery N = 367 Total N = 1472 Mean Std Dev Mean Std Dev Mean Std Dev Age, y 67.24 15.57 69.12"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1. Population Characteristics No Surgery N = 1105 Surgery N = 367 Total N = 1472 Mean Std Dev Mean Std Dev Mean Std Dev Age, y 67.24 15.57 69.12",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "1",
+            "1105"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "subgroups.0.n": {
+          "locator": 0,
+          "cell": "printed value 1105 (subgroups)",
+          "literal": "1105"
+        },
+        "subgroups.0.mean": {
+          "locator": 0,
+          "cell": "printed value 67.24 (subgroups)",
+          "literal": "67.24"
+        },
+        "subgroups.1.n": {
+          "locator": 0,
+          "cell": "printed value 367 (subgroups)",
+          "literal": "367"
+        },
+        "subgroups.1.mean": {
+          "locator": 0,
+          "cell": "printed value 69.12 (subgroups)",
+          "literal": "69.12"
+        },
+        "total_n": {
+          "locator": 0,
+          "cell": "printed value 1472 (total_n)",
+          "literal": "1472"
+        },
+        "total_mean": {
+          "locator": 0,
+          "cell": "printed value 67.71 (total_mean)",
+          "literal": "67.71"
+        }
+      }
+    },
+    {
+      "id": "chk-va-od-wm",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Best logMAR VA, OD: raw subgroup means (n 1,105 and 367) against the printed Total mean (n 1,472).",
+      "source_locator": {
+        "source_id": "pmc_pmc11954538",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "N = 1472 Mean Std Dev Mean Std Dev Mean Std Dev Age, y 67.24 15.57 69.12 14.94 67.71 15.43 Best logMAR VA, OD 0.15 0.47 0.2 0.52 0.16 0.48 Best logMAR VA, OS 0.18 0.45 0.18 0.45 0.19 0.53 IOP maximum, OD,",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": [
+          "0.15"
+        ]
+      },
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "no_surgery",
+            "n": 1105,
+            "mean": 0.15
+          },
+          {
+            "label": "surgery",
+            "n": 367,
+            "mean": 0.2
+          }
+        ],
+        "total_n": 1472,
+        "total_mean": 0.16,
+        "mean_decimals": 2,
+        "missing_data_disclosed": false
+      },
+      "counterfactual_summary": "(1,105 x 0.15 + 367 x 0.20) / 1,472 = 0.1625 (derived), which rounds to the printed 0.16. The printed 0.2 is read as 0.20 at the table's 2-decimal precision.",
+      "falsification_checks": {
+        "methods_quote": "Table 1. Population Characteristics No Surgery N = 1105 Surgery N = 367 Total N = 1472 Mean Std Dev Mean Std Dev Mean Std Dev Age, y 67.24 15.57 69.12"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1. Population Characteristics No Surgery N = 1105 Surgery N = 367 Total N = 1472 Mean Std Dev Mean Std Dev Mean Std Dev Age, y 67.24 15.57 69.12",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "1",
+            "1105"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "subgroups.0.n": {
+          "locator": 1,
+          "cell": "printed value 1105 (subgroups)",
+          "literal": "1105"
+        },
+        "subgroups.0.mean": {
+          "locator": 0,
+          "cell": "printed value 0.15 (subgroups)",
+          "literal": "0.15"
+        },
+        "subgroups.1.n": {
+          "locator": 1,
+          "cell": "printed value 367 (subgroups)",
+          "literal": "367"
+        },
+        "subgroups.1.mean": {
+          "locator": 0,
+          "cell": "printed value 0.2 (subgroups)",
+          "literal": "0.2"
+        },
+        "total_n": {
+          "locator": 0,
+          "cell": "printed value 1472 (total_n)",
+          "literal": "1472"
+        },
+        "total_mean": {
+          "locator": 0,
+          "cell": "printed value 0.16 (total_mean)",
+          "literal": "0.16"
+        }
+      }
+    },
+    {
+      "id": "chk-va-os-wm",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Best logMAR VA, OS: raw subgroup means (n 1,105 and 367) against the printed Total mean (n 1,472).",
+      "source_locator": {
+        "source_id": "pmc_pmc11954538",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Age, y 67.24 15.57 69.12 14.94 67.71 15.43 Best logMAR VA, OD 0.15 0.47 0.2 0.52 0.16 0.48 Best logMAR VA, OS 0.18 0.45 0.18 0.45 0.19 0.53 IOP maximum, OD, mm Hg 20.21 6.42 25.19 8.96 21.45 7.45 IOP maximum,",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": [
+          "0.18"
+        ]
+      },
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "no_surgery",
+            "n": 1105,
+            "mean": 0.18
+          },
+          {
+            "label": "surgery",
+            "n": 367,
+            "mean": 0.18
+          }
+        ],
+        "total_n": 1472,
+        "total_mean": 0.19,
+        "mean_decimals": 2,
+        "missing_data_disclosed": false
+      },
+      "counterfactual_summary": "Both printed group means are 0.18, so any weighting gives 0.1800 (derived). The printed Total of 0.19 lies at the upper edge of the rounding bounds: a true weighted mean of 0.185 would round to 0.19 at 2 decimals. The gap of 0.01 (derived) equals the two half-units allowed for this check, so the value is inside the kernel's tolerance and is recorded as a non-finding.",
+      "falsification_checks": {
+        "methods_quote": "Table 1. Population Characteristics No Surgery N = 1105 Surgery N = 367 Total N = 1472 Mean Std Dev Mean Std Dev Mean Std Dev Age, y 67.24 15.57 69.12"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1. Population Characteristics No Surgery N = 1105 Surgery N = 367 Total N = 1472 Mean Std Dev Mean Std Dev Mean Std Dev Age, y 67.24 15.57 69.12",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "1",
+            "1105"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "subgroups.0.n": {
+          "locator": 1,
+          "cell": "printed value 1105 (subgroups)",
+          "literal": "1105"
+        },
+        "subgroups.0.mean": {
+          "locator": 0,
+          "cell": "printed value 0.18 (subgroups)",
+          "literal": "0.18"
+        },
+        "subgroups.1.n": {
+          "locator": 1,
+          "cell": "printed value 367 (subgroups)",
+          "literal": "367"
+        },
+        "subgroups.1.mean": {
+          "locator": 0,
+          "cell": "printed value 0.18 (subgroups)",
+          "literal": "0.18"
+        },
+        "total_n": {
+          "locator": 1,
+          "cell": "printed value 1472 (total_n)",
+          "literal": "1472"
+        },
+        "total_mean": {
+          "locator": 0,
+          "cell": "printed value 0.19 (total_mean)",
+          "literal": "0.19"
+        }
+      }
+    },
+    {
+      "id": "chk-auroc-tabnet-fusion",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "AUROC, TabNet fusion model: Results text 0.832 against Table 2 0.832.",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "AUROC, TabNet fusion model",
+            "arm": "TabNet",
+            "time": "not stated",
+            "population": "test set",
+            "adjustment": "none",
+            "scale": "area under the ROC curve",
+            "unit": "unitless",
+            "location": "Results, paragraph 2",
+            "value": 0.832,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "AUROC, TabNet fusion model",
+            "arm": "TabNet",
+            "time": "not stated",
+            "population": "test set",
+            "adjustment": "none",
+            "scale": "area under the ROC curve",
+            "unit": "unitless",
+            "location": "Table 2, fusion model column",
+            "value": 0.832,
+            "decimals": 3
+          }
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc11954538",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "EHR data, and both of these approaches were superior to models trained with only RNFL data. Overall, the TabNet fusion model achieved the highest performance with AUROC of 0.832, and the XGBoost fusion model achieved AUROC of 0.747. The TabNet fusion model achieved an",
+        "xpath": ".//sec[@id='sec3']",
+        "anchored_numbers": [
+          "0.832"
+        ]
+      },
+      "counterfactual_summary": "Results text and Table 2 both print AUROC 0.832 for the TabNet fusion model; the gap is 0.000 (derived).",
+      "falsification_checks": {
+        "methods_quote": "Table 2. Model Performance Metrics TabNet XGBoost Fusion model AUROC 0.832 0.747 F1 0.587 0.469 Accuracy 0.764 0.728 Sensitivity, recall 0.724 0.517 Specificity 0.776 0.792"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 2. Model Performance Metrics TabNet XGBoost Fusion model AUROC 0.832 0.747 F1 0.587 0.469 Accuracy 0.764 0.728 Sensitivity, recall 0.724 0.517 Specificity 0.776 0.792",
+          "xpath": ".//table-wrap[@id='tbl2']",
+          "anchored_numbers": [
+            "0.832",
+            "0.747"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "printed value 0.832 (left)",
+          "literal": "0.832"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "printed value 0.832 (right)",
+          "literal": "0.832"
+        }
+      }
+    },
+    {
+      "id": "chk-auroc-xgboost-fusion",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "AUROC, XGBoost fusion model: Results text 0.747 against Table 2 0.747.",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "AUROC, XGBoost fusion model",
+            "arm": "XGBoost",
+            "time": "not stated",
+            "population": "test set",
+            "adjustment": "none",
+            "scale": "area under the ROC curve",
+            "unit": "unitless",
+            "location": "Results, paragraph 2",
+            "value": 0.747,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "AUROC, XGBoost fusion model",
+            "arm": "XGBoost",
+            "time": "not stated",
+            "population": "test set",
+            "adjustment": "none",
+            "scale": "area under the ROC curve",
+            "unit": "unitless",
+            "location": "Table 2, fusion model column",
+            "value": 0.747,
+            "decimals": 3
+          }
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc11954538",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Overall, the TabNet fusion model achieved the highest performance with AUROC of 0.832, and the XGBoost fusion model achieved AUROC of 0.747. The TabNet fusion model achieved an AUPRC of 0.541, whereas the XGBoost fusion model achieved",
+        "xpath": ".//sec[@id='sec3']",
+        "anchored_numbers": [
+          "0.747"
+        ]
+      },
+      "counterfactual_summary": "Results text and Table 2 both print AUROC 0.747 for the XGBoost fusion model; the gap is 0.000 (derived).",
+      "falsification_checks": {
+        "methods_quote": "Table 2. Model Performance Metrics TabNet XGBoost Fusion model AUROC 0.832 0.747 F1 0.587 0.469 Accuracy 0.764 0.728 Sensitivity, recall 0.724 0.517 Specificity 0.776 0.792"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11954538",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 2. Model Performance Metrics TabNet XGBoost Fusion model AUROC 0.832 0.747 F1 0.587 0.469 Accuracy 0.764 0.728 Sensitivity, recall 0.724 0.517 Specificity 0.776 0.792",
+          "xpath": ".//table-wrap[@id='tbl2']",
+          "anchored_numbers": [
+            "0.832",
+            "0.747"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "printed value 0.747 (left)",
+          "literal": "0.747"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "printed value 0.747 (right)",
+          "literal": "0.747"
+        }
+      }
+    }
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "severity_tier": "tier2_table_arithmetic",
+  "headline_finding_note": "The findings concern the printed surgery share, two whole-cohort RNFL means and one missing count in the race block. The model AUROC values match between text and Table 2 and are not altered by these items."
+}
