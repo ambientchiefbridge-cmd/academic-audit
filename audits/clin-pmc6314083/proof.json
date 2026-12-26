@@ -1,0 +1,216 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc6314083",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "A multi-country study of radiation doses from about 2 million CT scans reports a table entry where the point estimate sits outside its own confidence interval. For the Facility row in the chest column of Table 3, the printed ratio is 1.36 with an interval of 0.92 to 1.06; the point is 0.30 above the upper bound (derived). The other summed counts in Table 1 reconcile to the printed totals (derived), and the Table 5 tenth-scan rows match the text. The interval-excluded point does not appear in the Results text.",
+  "work_meta": {
+    "title": "International variation in radiation dose for computed tomography examinations: prospective cohort study.",
+    "doi": "10.1136/bmj.k4931",
+    "pmcid": "PMC6314083",
+    "openalex_id": "",
+    "pub_year": 2019,
+    "journal_name": "BMJ (Clinical research ed.)",
+    "journal_issn": "0959-8138",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT03000751"
+    ],
+    "authors": [
+      {
+        "name": "Rebecca Smith-Bindman",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Yifei Wang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Philip Chu",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Robert Chung",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Diana L Miglioretti",
+        "orcid": "0000-0002-5547-1833",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Philip R Lee Institute for Health Policy Studies",
+        "ror": null
+      },
+      {
+        "name": "University of California Davis School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "Kaiser Permanente Washington Health Research Institute",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Table 3 Facility row, chest column: ratio 1.36 with 95% CI 0.92 to 1.06",
+      "location": "Table 3 Volume block",
+      "status": "discrepancy",
+      "check_id": "chk-t3-facility-chest-ci"
+    },
+    {
+      "role": "primary",
+      "claim": "Table 3 other Volume and institutional cells (Machine, Facility in other columns, Manufacturer, Country)",
+      "location": "Table 3",
+      "status": "inconclusive",
+      "reason": "A scan of all Table 3 and Table 4 ratio cells against their printed intervals found no other impossible interval (derived); the cells were not sealed as separate checks."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract counts: 2 005 459 CT examinations, 151 institutions and 290 machines",
+      "location": "Abstract and Table 1 header",
+      "status": "inconclusive",
+      "reason": "The counts reconcile with the Table 1 column totals (derived). No kernel mode binds space-separated counts, so the abstract figures were not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 count blocks: anatomical area, age, sex, country and volume rows sum to the printed totals",
+      "location": "Table 1",
+      "status": "inconclusive",
+      "reason": "Counts are printed with space thousand-separators (for example 724 627), which the binding validator cannot match to an integer; the sums were checked by hand and are reported as derived, not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 adjusted mean doses and high-dose percentages",
+      "location": "Table 2",
+      "status": "untested",
+      "reason": "No kernel mode tests adjusted means against the model. Text values (abdomen 7.0 to 25.7 mSv; relative dose 0.97 from 12.1 and 12.5) were compared with Table 2 by reading (derived), not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 asterisks on intervals that include 1.0 (for example Netherlands abdomen 0.99 (0.71 to 1.39)*; Philips head 1.02 (0.86 to 1.21)*)",
+      "location": "Table 3",
+      "status": "inconclusive",
+      "reason": "Within each country or manufacturer block the asterisk is on every row of a column or on none, which fits a joint test of the factor; no cell-level P values are printed, so no check was run."
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 tenth-scan rows (31.0 vs 2.0 mSv and others) match the text",
+      "location": "Table 5",
+      "status": "untested",
+      "reason": "The row values were compared with the text by reading; no kernel mode applies. One cell is typeset as 31.0 (15.4 without its closing parenthesis."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Tables S1 and S2 and the unadjusted doses, benchmark and percentile figures quoted in the text",
+      "location": "Supplementary material",
+      "status": "unavailable",
+      "reason": "Not downloaded; the cached record lists one supplement, which was not retrieved."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-t3-facility-chest-ci",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6314083",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "1.00 (0.93 to 1.09) 1.04 (0.98 to 1.11) 0.97 (0.90 to 1.05) Facility 1.08 (1.03 to 1.13)* 1.36 (0.92 to 1.06) 0.98 (0.91 to 1.05) 1.01 (0.97 to 1.06) 1.05 (0.99 to 1.12) Manufacturer GE Reference Reference",
+        "xpath": ".//table-wrap[@id='tbl3']",
+        "anchored_numbers": [
+          "1.36",
+          "0.92",
+          "1.06"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6314083",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "for continuous variables and relative dose for categorical variables. SD=standard deviation; asterisks=P<0.05 Effect size (95% CI), by anatomical area of CT scan Abdomen Chest Combined chest and abdomen",
+          "xpath": ".//table-wrap[@id='tbl3']",
+          "anchored_numbers": [
+            "0.05"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6314083",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "of computed tomography (CT) examinations, institutions, and machines included in analyses CT examinations (n=2 005 459) Institutions (n=151) Machines (n=290) Anatomical area Abdomen 724 627 (36) — — Chest 515 007",
+          "xpath": ".//table-wrap[@id='tbl1']",
+          "anchored_numbers": [
+            "2",
+            "005",
+            "459"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "ratio": {
+          "locator": 0,
+          "cell": "Table 3, Volume, Facility row, Chest column: 1.36",
+          "literal": "1.36"
+        },
+        "ci_low": {
+          "locator": 0,
+          "cell": "Table 3, Volume, Facility row, Chest column: lower 0.92",
+          "literal": "0.92"
+        },
+        "ci_high": {
+          "locator": 0,
+          "cell": "Table 3, Volume, Facility row, Chest column: upper 1.06",
+          "literal": "1.06"
+        }
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.36,
+        "ci_low": 0.92,
+        "ci_high": 1.06,
+        "decimals": 2,
+        "ratio_kind": "OR",
+        "ci_level": 0.95,
+        "asymmetric_method_disclosed": false
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "No asymmetric interval method is named in the table footnotes; the interval is printed as a symmetric pair around the estimate on the log scale (kernel comparison, derived).",
+        "rounding_precision_and_catchment_verified": "Ratio and bounds are printed to 2 decimals. The point lies 0.30 above the upper bound, far outside the 0.005 rounding allowance (derived).",
+        "table_or_methods_quote": "Table 3, Volume, Facility row: 1.08 (1.03 to 1.13)* | 1.36 (0.92 to 1.06) | 0.98 (0.91 to 1.05) | 1.01 (0.97 to 1.06) | 1.05 (0.99 to 1.12). Footnote: asterisks = P<0.05."
+      },
+      "counterfactual_summary": "Printed chest-column estimate for Facility daily volume: 1.36 with 95% CI 0.92 to 1.06 (Table 3). A ratio estimate cannot lie outside its own interval; the printed point is 0.30 above the upper bound (derived). On the log scale the interval midpoint is exp((ln 0.92 + ln 1.06)/2) = 0.988 (derived), so the printed interval is not centred on 1.36 under any symmetric log-scale method. The kernel's asymmetry z-score is 8.86 (derived). Benign alternatives considered: a transcription error in one bound or in the point (the other cells in the row are internally consistent), or a different estimate in a different model; the table gives no alternative. A text search of the cached Results and Discussion for 'facility' and '1.36' finds no discussion of this cell, so it does not bear on the headline findings as written. Kernel result: RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY (point_outside_ci and log_ci_asymmetry_impossible).",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    }
+  ],
+  "verdict_codes": [
+    "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY"
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "severity_tier": "tier2_table_arithmetic",
+  "headline_finding_note": "One Table 3 cell (Facility, chest column) prints 1.36 outside its 0.92 to 1.06 interval. The cell is not discussed in the text; the reported dose findings are unchanged.",
+  "registry_history": {
+    "status": "unavailable",
+    "reason": "Registry record NCT03000751 was not retrieved (not downloaded); no registry_diff check was run."
+  }
+}
