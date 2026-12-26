@@ -1,0 +1,586 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc11478862",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "The cohort table in this paper mostly checks out: the race and sex percentages, and the metabolic syndrome count, reproduce from the printed counts over 43,426 children. One number does not match. The Results text gives the follow-up standard deviation as 3.60 years, while Table 1 prints 3.54 for the same mean of 8.47 years. The clustering comparisons rest on figures and supplementary tables that were not checked.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The gap is in the follow-up SD of the cohort description. The headline claims (algorithm ranking, cluster odds ratio) do not use it.",
+  "work_meta": {
+    "title": "Unsupervised clustering of longitudinal clinical measurements in electronic health records.",
+    "doi": "10.1371/journal.pdig.0000628",
+    "pmcid": "PMC11478862",
+    "openalex_id": "",
+    "pub_year": 2024,
+    "journal_name": "PLOS digital health",
+    "journal_issn": "2767-3170",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Arshiya Mariam",
+        "orcid": "0000-0003-4427-0275",
+        "position": "first"
+      },
+      {
+        "name": "Hamed Javidi",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Emily C Zabor",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Ran Zhao",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Daniel M Rotroff",
+        "orcid": "0000-0003-0553-3220",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Lerner Research Institute",
+        "ror": null
+      },
+      {
+        "name": "Cleveland Clinic",
+        "ror": null
+      },
+      {
+        "name": "Cleveland State University",
+        "ror": null
+      },
+      {
+        "name": "Endocrinology and Metabolism Institute",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Institute of Neurological Disorders and Stroke",
+      "NINDS NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Henry Horng-Shing Lu",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Table 1 race counts sum to N = 43,426 and their printed percentages reproduce",
+      "location": "Table 1, race block",
+      "status": "pass",
+      "check_id": "chk-1"
+    },
+    {
+      "role": "primary",
+      "claim": "Table 1 male 24,195 (55.7%) and metabolic syndrome 1,474 (3.4%) against N = 43,426",
+      "location": "Table 1, gender and metabolic syndrome rows",
+      "status": "pass",
+      "check_id": "chk-2"
+    },
+    {
+      "role": "primary",
+      "claim": "Mean follow-up 8.47 years with SD 3.60 (text) against SD 3.54 (Table 1)",
+      "location": "Results, cohort description paragraph; Table 1 follow-up row",
+      "status": "discrepancy",
+      "check_id": "chk-3"
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: N = 43,426 pediatric children, 3.4 percent with MetS, and cluster OR 4.87 (3.93 to 6.12)",
+      "location": "Abstract",
+      "status": "inconclusive",
+      "reason": "The cohort size and percentage match Table 1 and the Results text. The OR is printed in the Results text and passes the midpoint check, listed as a secondary row. The abstract's risk claim rests on the odds ratios, which are not in a table."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 age rows: first age 4.99 (3.60), last age 13.46 (3.72)",
+      "location": "Table 1, first age and last age rows",
+      "status": "untested",
+      "reason": "Means and SDs of age have no printed count or denominator, so no kernel check applies. The difference of the means, 13.46 minus 4.99 = 8.47 (derived), equals the printed follow-up mean."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary tables S1 to S5 and the supplementary methods text",
+      "location": "Supplementary material listing",
+      "status": "unavailable",
+      "reason": "Not retrieved; the supplementary DOCX files were not downloaded."
+    },
+    {
+      "role": "secondary",
+      "claim": "Odds ratios for clusters C1 (2.44), C2 (2.60), C3 (4.87) and C4 (1.35) lie at the log-scale midpoint of their printed CIs",
+      "location": "Results, cluster risk paragraph",
+      "status": "inconclusive",
+      "reason": "Passed the log-ratio midpoint check at printed precision (largest deviation 0.7 percent, below the 3 percent threshold). Not counted: the CI method is not stated, so asymmetry cannot be tested as a finding."
+    },
+    {
+      "role": "secondary",
+      "claim": "Cluster C3 female count 5,479 (50 percent)",
+      "location": "Results, cluster composition sentence; S4 Table",
+      "status": "unavailable",
+      "reason": "Denominator for the 50 percent figure is in supplementary table S4, which was not retrieved."
+    },
+    {
+      "role": "secondary",
+      "claim": "Follow-up by MetS status 7.17 vs 8.52 years and P values",
+      "location": "Results; S3 Table",
+      "status": "unavailable",
+      "reason": "Supplementary table S3 was not retrieved."
+    },
+    {
+      "role": "secondary",
+      "claim": "Weight-encounter percentages 47.7 and 41.5 by MetS status",
+      "location": "Results, COVID-19 sentence",
+      "status": "untested",
+      "reason": "No counts or denominators are printed in the text."
+    },
+    {
+      "role": "secondary",
+      "claim": "MetS diagnoses in 2019 and 2020 at 4.2 and 3.6 percent (P = 0.61)",
+      "location": "Results, COVID-19 sentence",
+      "status": "untested",
+      "reason": "No denominators are printed, so the percentages cannot be recomputed."
+    },
+    {
+      "role": "secondary",
+      "claim": "Algorithm ARI and rank values in Figures 2 to 5",
+      "location": "Results, Figures 2 to 5 and captions",
+      "status": "unavailable",
+      "reason": "Figure image files were not read; no value was taken from them."
+    },
+    {
+      "role": "secondary",
+      "claim": "Number of clustering algorithms: 30 (abstract, Results, Discussion) vs 29 applied (Methods)",
+      "location": "Abstract; Results overall; Methods, unsupervised machine learning",
+      "status": "inconclusive",
+      "reason": "The integer tolerance of the matched kernel passes, and the paper does not reconcile the two counts."
+    },
+    {
+      "role": "secondary",
+      "claim": "Magnitude cohorts: top five mean ranks 4.78 to 5.10, but fourth and fifth ranks 6.13 and 6.32",
+      "location": "Results, magnitude simulation paragraph",
+      "status": "inconclusive",
+      "reason": "Ranks come from Nemenyi tests on unpublished ARI distributions and cannot be recomputed from printed values."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 1 race block: the six printed counts sum to the printed N of 43,426, and each printed percentage reproduces at one decimal.",
+      "params": {
+        "table": [
+          [
+            38,
+            533,
+            6564,
+            32081,
+            2172,
+            2038
+          ]
+        ],
+        "reported_row_totals": [
+          43426
+        ],
+        "reported_percentages": [
+          {
+            "count": 38,
+            "denominator": 43426,
+            "reported_pct": 0.1,
+            "decimals": 1
+          },
+          {
+            "count": 533,
+            "denominator": 43426,
+            "reported_pct": 1.2,
+            "decimals": 1
+          },
+          {
+            "count": 6564,
+            "denominator": 43426,
+            "reported_pct": 15.1,
+            "decimals": 1
+          },
+          {
+            "count": 32081,
+            "denominator": 43426,
+            "reported_pct": 73.9,
+            "decimals": 1
+          },
+          {
+            "count": 2172,
+            "denominator": 43426,
+            "reported_pct": 5.0,
+            "decimals": 1
+          },
+          {
+            "count": 2038,
+            "denominator": 43426,
+            "reported_pct": 4.7,
+            "decimals": 1
+          }
+        ]
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc11478862",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Gender , Male (%) 24,195 (55.7) Race (%) American Indian or Alaska Native Asians Black race Caucasian Multiracial Unknown 38 (0.1) 533 (1.2) 6,564 (15.1) 32,081 (73.9) 2,172 (5.0) 2,038 (4.7)",
+        "xpath": ".//table-wrap[@id='pdig.0000628.t001']",
+        "anchored_numbers": [
+          "38",
+          "533",
+          "6,564",
+          "32,081",
+          "2,172",
+          "2,038"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11478862",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "N 43,426 Gender , Male (%) 24,195 (55.7)",
+          "xpath": ".//table-wrap[@id='pdig.0000628.t001']",
+          "anchored_numbers": [
+            "43",
+            "426"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1 race, American Indian or Alaska Native count",
+          "literal": "38"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1 race, Asian count",
+          "literal": "533"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Table 1 race, Black race count",
+          "literal": "6,564"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "Table 1 race, Caucasian count",
+          "literal": "32,081"
+        },
+        "table.0.4": {
+          "locator": 0,
+          "cell": "Table 1 race, Multiracial count",
+          "literal": "2,172"
+        },
+        "table.0.5": {
+          "locator": 0,
+          "cell": "Table 1 race, Unknown count",
+          "literal": "2,038"
+        },
+        "reported_row_totals.0": {
+          "locator": 1,
+          "cell": "Table 1 N",
+          "literal": "43,426"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1 race, American Indian or Alaska Native count",
+          "literal": "38"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1 N",
+          "literal": "43,426"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 race, American Indian or Alaska Native percentage",
+          "literal": "0.1"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 1 race, Asian count",
+          "literal": "533"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Table 1 N",
+          "literal": "43,426"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 race, Asian percentage",
+          "literal": "1.2"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Table 1 race, Black race count",
+          "literal": "6,564"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "Table 1 N",
+          "literal": "43,426"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 race, Black race percentage",
+          "literal": "15.1"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "Table 1 race, Caucasian count",
+          "literal": "32,081"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "Table 1 N",
+          "literal": "43,426"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 race, Caucasian percentage",
+          "literal": "73.9"
+        },
+        "reported_percentages.4.count": {
+          "locator": 0,
+          "cell": "Table 1 race, Multiracial count",
+          "literal": "2,172"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 1,
+          "cell": "Table 1 N",
+          "literal": "43,426"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 race, Multiracial percentage",
+          "literal": "5.0"
+        },
+        "reported_percentages.5.count": {
+          "locator": 0,
+          "cell": "Table 1 race, Unknown count",
+          "literal": "2,038"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 1,
+          "cell": "Table 1 N",
+          "literal": "43,426"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 race, Unknown percentage",
+          "literal": "4.7"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Children who had at least one weight and/or height measurement per year of age were included"
+      }
+    },
+    {
+      "id": "chk-2",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 1 male count (24,195, 55.7%) and metabolic syndrome count (1,474, 3.4%) against the printed N of 43,426.",
+      "params": {
+        "table": [
+          [
+            24195
+          ],
+          [
+            1474
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 24195,
+            "denominator": 43426,
+            "reported_pct": 55.7,
+            "decimals": 1
+          },
+          {
+            "count": 1474,
+            "denominator": 43426,
+            "reported_pct": 3.4,
+            "decimals": 1
+          }
+        ]
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc11478862",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Table 1 Descriptive statistics for pediatric metabolic syndrome cohort. N 43,426 Gender , Male (%) 24,195 (55.7) Race (%) American Indian or Alaska Native Asians Black race",
+        "xpath": ".//table-wrap[@id='pdig.0000628.t001']",
+        "anchored_numbers": [
+          "24",
+          "195",
+          "55.7"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11478862",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "N 43,426 Gender , Male (%) 24,195 (55.7)",
+          "xpath": ".//table-wrap[@id='pdig.0000628.t001']",
+          "anchored_numbers": [
+            "43",
+            "426"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11478862",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(mean (SD)) 13.46 (3.72) Follow-up time, years (mean (SD)) 8.47 (3.54) Metabolic Syndrome (%) 1,474 (3.4)",
+          "xpath": ".//table-wrap[@id='pdig.0000628.t001']",
+          "anchored_numbers": [
+            "474",
+            "3.4"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1 Male count",
+          "literal": "24,195"
+        },
+        "table.1.0": {
+          "locator": 2,
+          "cell": "Table 1 MetS count",
+          "literal": "1,474"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1 Male count",
+          "literal": "24,195"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1 N",
+          "literal": "43,426"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 Male percentage",
+          "literal": "55.7"
+        },
+        "reported_percentages.1.count": {
+          "locator": 2,
+          "cell": "Table 1 MetS count",
+          "literal": "1,474"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Table 1 N",
+          "literal": "43,426"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 2,
+          "cell": "Table 1 MetS percentage",
+          "literal": "3.4"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Children who had at least one weight and/or height measurement per year of age were included"
+      }
+    },
+    {
+      "id": "chk-3",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Standard deviation of follow-up duration for the cohort: Results text gives 3.60 years, Table 1 prints 3.54 years. Both state the same mean, 8.47 years.",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "follow-up duration in years, standard deviation",
+            "time": "entire follow-up period",
+            "arm": "whole cohort",
+            "population": "pediatric metabolic syndrome cohort, N = 43,426",
+            "adjustment": "none",
+            "scale": "descriptive statistic",
+            "unit": "years",
+            "location": "Results, cohort description paragraph",
+            "value": 3.6,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "follow-up duration in years, standard deviation",
+            "time": "entire follow-up period",
+            "arm": "whole cohort",
+            "population": "pediatric metabolic syndrome cohort, N = 43,426",
+            "adjustment": "none",
+            "scale": "descriptive statistic",
+            "unit": "years",
+            "location": "Table 1, follow-up time row",
+            "value": 3.54,
+            "decimals": 2
+          }
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc11478862",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "3.4% (N = 1,474) of the cohort either met the criteria for MetS or was diagnosed with MetS. Mean follow-up duration for the cohort was 8.47 years (SD = 3.60), and was significantly different between children with MetS and children without",
+        "xpath": ".//sec[@id='sec002']",
+        "anchored_numbers": [
+          "8.47",
+          "3.60"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11478862",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "2,172 (5.0) 2,038 (4.7) First age (mean (SD)) 4.99 (3.60) Last age (mean (SD)) 13.46 (3.72) Follow-up time, years (mean (SD)) 8.47 (3.54) Metabolic Syndrome (%) 1,474 (3.4)",
+          "xpath": ".//table-wrap[@id='pdig.0000628.t001']",
+          "anchored_numbers": [
+            "8.47",
+            "3.54"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results text, follow-up SD",
+          "literal": "3.60"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 1, follow-up time SD",
+          "literal": "3.54"
+        }
+      },
+      "counterfactual_summary": "Results text: 'Mean follow-up duration for the cohort was 8.47 years (SD = 3.60)'. Table 1: 'Follow-up time, years (mean (SD)) 8.47 (3.54)'. At two decimals each printed value carries a half-unit of 0.005, so the combined tolerance is 0.01. The observed gap is 0.06, six times that tolerance. If the Results value were 3.54, the two printed values would agree.",
+      "falsification_checks": {
+        "matched_context": "Both sentences describe the same pediatric cohort (N = 43,426, ages 2 to 18, Cleveland Clinic, 2000 to 2020), the same follow-up duration in years, unadjusted, as a descriptive summary. Both print the same mean of 8.47 years, so the mean agrees and only the SD differs. The Results sentence says 'for the cohort', which matches the Table 1 row. The comparison uses the same endpoint, population and unit on both sides.",
+        "alternative_explanation_checked": "The paper does not state a different subset, time window or SD formula for the Results value. The sample-versus-population SD choice changes an SD of this size by a factor of sqrt(43426/43425), about 0.00001, which cannot close a 0.06 gap. The value 3.60 is also printed in Table 1 as the SD of first age, and the paper does not say which value is intended. The kernel rerun at the printed precision still fails, so this is recorded as a mismatch between two printed values and no cause is asserted."
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    }
+  ]
+}
