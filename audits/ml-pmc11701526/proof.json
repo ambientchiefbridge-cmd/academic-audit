@@ -1,0 +1,387 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc11701526",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Harmonizome 3.0 is a database of processed gene datasets, and three of its printed numbers could be recomputed from the paper. The nine attribute group counts add to 391,426, not the printed total of 379,691. Weighted by gene-set count, the 26 added datasets average about 60.1 genes per gene set rather than the printed 74. In one Table 1 row the mean gene set length (9) is below the stated minimum (91). The 137 datasets in six categories and the 26 added datasets match their printed counts.",
+  "work_meta": {
+    "title": "Harmonizome 3.0: integrated knowledge about genes and proteins from diverse multi-omics resources.",
+    "doi": "10.1093/nar/gkae1080",
+    "pmcid": "PMC11701526",
+    "openalex_id": "",
+    "pub_year": 2025,
+    "journal_name": "Nucleic acids research",
+    "journal_issn": "0305-1048",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Ido Diamant",
+        "orcid": "0009-0004-7253-2556",
+        "position": "first"
+      },
+      {
+        "name": "Daniel J B Clarke",
+        "orcid": "0000-0003-3471-7416",
+        "position": "middle"
+      },
+      {
+        "name": "John Erol Evangelista",
+        "orcid": "0000-0003-4836-0518",
+        "position": "middle"
+      },
+      {
+        "name": "Nathania Lingam",
+        "orcid": "0009-0006-9938-4527",
+        "position": "middle"
+      },
+      {
+        "name": "Avi Ma'ayan",
+        "orcid": "0000-0002-6904-1017",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Mount Sinai Center for Bioinformatics",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIH HHS",
+      "NIH",
+      "NIDDK NIH HHS",
+      "NCI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Harmonizome 3.0 adds 26 datasets with nearly 12 million gene-attribute associations",
+      "location": "Abstract; Results, Added datasets",
+      "status": "inconclusive",
+      "reason": "The association total is printed as approximate. Summing attribute counts times printed mean gene set lengths gives 7,947,520, which does not match the approximate wording; not deterministic."
+    },
+    {
+      "role": "abstract",
+      "claim": "26 datasets added in the upgrade",
+      "location": "Abstract; Results, Added datasets; Table 1",
+      "status": "explained",
+      "reason": "Table 1 has 26 rows and the text gives 19 new plus 7 updated. This is a row count, not a recomputed statistic."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 minimum, mean and maximum gene set lengths",
+      "location": "Table 1, CellMarker row",
+      "status": "discrepancy",
+      "check_id": "ml-3"
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Table S1 and supplementary figures",
+      "location": "Supplementary Material",
+      "status": "unavailable",
+      "reason": "Supplementary files were not retrieved, so per-dataset URLs and additional attributes were not checked."
+    },
+    {
+      "role": "result",
+      "claim": "Attribute groups divided into nine groups; total 379,691 attributes",
+      "location": "Results, Added datasets, paragraph 1",
+      "status": "discrepancy",
+      "check_id": "ml-1"
+    },
+    {
+      "role": "result",
+      "claim": "Added datasets represent about 132,000 gene sets with an average set size of 74",
+      "location": "Results, Added datasets, sentence on gene sets",
+      "status": "discrepancy",
+      "check_id": "ml-2"
+    },
+    {
+      "role": "result",
+      "claim": "137 datasets in six categories (40 + 23 + 22 + 19 + 17 + 16)",
+      "location": "Results, Added datasets",
+      "status": "explained",
+      "reason": "The six printed category counts sum to 137. Count-only sum that matches, so not a substantive check."
+    },
+    {
+      "role": "omitted",
+      "claim": "About 132,000 gene sets",
+      "location": "Results, sentence on gene sets",
+      "status": "explained",
+      "reason": "Table 1 attribute counts sum to 132,254, consistent with the approximate wording."
+    },
+    {
+      "role": "omitted",
+      "claim": "Nearly 12 million gene-attribute associations for the 26 datasets",
+      "location": "Results, first sentence of the upgrade paragraph",
+      "status": "inconclusive",
+      "reason": "Approximate wording. Attribute counts times printed mean set lengths total 7,947,520; the paper does not state how associations were counted, so not deterministic."
+    },
+    {
+      "role": "omitted",
+      "claim": "Dataset pair crossing, LLM hypotheses, UMAP and knowledge-graph features",
+      "location": "Materials and methods; Results",
+      "status": "untested",
+      "reason": "Software features with no printed statistics to recompute."
+    },
+    {
+      "role": "omitted",
+      "claim": "Use-case gene and rat signature results (for example SLC25A16, SIK3, HMGCS2 drugs)",
+      "location": "Results, Use cases 1 and 2; Knowledge graph",
+      "status": "untested",
+      "reason": "Results are qualitative or depend on database queries not retrieved."
+    }
+  ],
+  "checks": [
+    {
+      "id": "ml-1",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY",
+      "source_locator": {
+        "source_id": "pmc_pmc11701526",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Results Added datasets and data resources The core Harmonizome 3.0 database currently contains 83 472 718 associations between 58 400 genes and their 379 691 attributes. The attributes are linked to ontologies and dictionaries with additional metadata that describes each one of the 79 resources. The 137 datasets created from the 79 resources in Harmonizome 3.0 can be divided into six categories based on their source type (Figure 1A ). These six categories are disease or phenotype associations, genomics, physical interactions, proteomics, structural or functional annotations, and transcriptomics. There are 40 transcriptomics datasets, 23 structural or functional annotation datasets, 22 disease and phenotype association datasets, 19 genomics datasets, 17 proteomics datasets, and 16 physical interaction datasets. Physical interactions include drug-target interactions, substrates for kinases and phosphatases, protein-protein interactions, metabolite-enzyme interactions, microRNAs and their direct targets, and viral-host protein-protein interactions. Similarly, attributes associated with genes can be divided into nine groups (Figure 1B ). The Harmonizome database contains 159 580 functional terms, phrases or references; 101 313 chemicals; 57 743 diseases, phenotypes or traits; 29 447 cell lines, cell types or tissues; 21 207 genes, proteins or microRNAs; 11 014 structural features; 7815 sequence features; 2873 molecular profiles; and 434 organisms. The number of attributes contributed by each resource follows a log-normal distribution (Figure 1C ). Resources providing structural and functional annotation datasets make up the second largest dataset",
+        "xpath": ".//sec[@id='SEC3']",
+        "anchored_numbers": [
+          "379",
+          "691"
+        ]
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 379691,
+        "supplement_subgroup_ns": [
+          159580,
+          101313,
+          57743,
+          29447,
+          21207,
+          11014,
+          7815,
+          2873,
+          434
+        ],
+        "declared_missing_or_excluded": 0,
+        "subgroup_labels": [
+          "functional terms, phrases or references",
+          "chemicals",
+          "diseases, phenotypes or traits",
+          "cell lines, cell types or tissues",
+          "genes, proteins or microRNAs",
+          "structural features",
+          "sequence features",
+          "molecular profiles",
+          "organisms"
+        ]
+      },
+      "falsification_checks": {
+        "supplement_footnotes_checked": "Supplementary Table S1 was not retrieved. The check uses only the main-text group counts and their stated total.",
+        "missing_data_or_covariate_rule_checked": "The text prints no missing or excluded count for the attribute groups, so declared_missing_or_excluded is 0.",
+        "methods_quote": "attributes associated with genes can be divided into nine groups"
+      }
+    },
+    {
+      "id": "ml-2",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc11701526",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Table 1. Summary of datasets added to the Harmonizome 3.0 upgrade. Datasets are listed by attribute groups, relevant publication, attributes, genes, and the mean and range of gene set length. Additional attributes such as URLs and other information are provided in Supplementary Table S1 Name PMID Attributes Genes Minimum gene set length Mean gene set length Maximum gene set length CellMarker Gene-Cell Type Associations 36300619 7217 13 607 91 9 1169 CCLE Cell Line Proteomics 31978347 375 8959 277 326 395 DepMap CRISPR Gene Dependency 34930405 1095 15 946 78 637 2999 GTEx Tissue Gene Expression Profiles 2023 32913098 54 17 369 1000 1000 1000 GTEx TIssue-Specific Aging Signatures 135 16 047 250 250 250 HuBMAP Azimuth Cell Type Annotations 31178118 1426 3560 3 10 12 MoTrPAC Rat Endurance Exercise Training 32589957 160 8833 1 78 4015 Sanger Cancer Dependency Map Cancer Cell Line Proteomics 35839778 949 8087 93 99 100 Tabula Sapiens Gene-Cell Associations 35549404 469 8184 100 100 100 DeepCoverMOA Drug Mechanisms of Action 36593396 874 7750 92 99 100 GlyGen Glycosylated Proteins 31616925 1910 2231 1 11 808 LINCS L1000 CMAP Chemical Perturbation Consensus Signatures 35524556 23913 12 126 1 114 577 MW Enzyme Metabolite Associations 26467476 734 1050 1 7 215 DisGeNET Gene-Disease Associations 31680165 15709 15 960 1 42 9666 DisGeNET Gene-Phenotype Associations 6832 14 002 1 29 5592 IMPC Knockout Mouse Phenotypes 36305825 667 6763 1 55 1896 MGI Mouse Phenotype Associations 2023 25348401 10234 12 894 1 20 2016 Gene Ontology Biological Process Annotations 2023 30395331 12318 14 811 1 16 2029 Gene Ontology Cellular Component Annotations 2023 926 11 089 1 45 5176 Gene Ontology Molecular Function Annotations 2023 3851 12 478 1 13 1412 SynGO Synaptic Gene Annotations 31171447 267 1593 1 15 291 Wikipathways PFOCR 33168034 35464 13 173 3 9 324 ChEA Transcription Factor Targets 2022 31114921 757 17 962 9 1211 4897 Kinase Library Serine Threonine Kinase Atlas 36631611 303 5046 100 100 100 KnockTF Gene Expression Profiles with Transcription Factor Perturbations 31598675 566 17 964 1 94 200 LINCS L1000 CRISPR Knockout Consensus Signatures 35524556 5049 9551 201 249 250",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": []
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11701526",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "These datasets contain nearly 12 million gene-attribute associations. The attributes of each of the new datasets fit into one of the following groups: (i) cell line, cell type, or tissue; (ii) chemical; (iii) disease, phenotype, or trait; (iv) functional term, phrase, or reference; or (v) gene, protein, or microRNA. The addition of these new and updated datasets represents ∼132 000 gene sets with an average set size of 74 genes per term. In addition to providing the new and updated processed datasets for download in various formats, several additional features were added to each dataset landing page. Each new and updated dataset can be downloaded as a set of KG assertions, and it is visualized as a Uniform Manifold Approximation and Projection (UMAP) ( 12 ) plot. To create the KG serializations, each dataset was organized",
+          "xpath": ".//sec[@id='SEC3']",
+          "anchored_numbers": [
+            "74"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "total_n": 132254,
+        "total_mean": 74,
+        "mean_decimals": 0,
+        "subgroups": [
+          {
+            "label": "CellMarker Gene-Cell Type Associations",
+            "n": 7217,
+            "mean": 9
+          },
+          {
+            "label": "CCLE Cell Line Proteomics",
+            "n": 375,
+            "mean": 326
+          },
+          {
+            "label": "DepMap CRISPR Gene Dependency",
+            "n": 1095,
+            "mean": 637
+          },
+          {
+            "label": "GTEx Tissue Gene Expression Profiles 2023",
+            "n": 54,
+            "mean": 1000
+          },
+          {
+            "label": "GTEx TIssue-Specific Aging Signatures",
+            "n": 135,
+            "mean": 250
+          },
+          {
+            "label": "HuBMAP Azimuth Cell Type Annotations",
+            "n": 1426,
+            "mean": 10
+          },
+          {
+            "label": "MoTrPAC Rat Endurance Exercise Training",
+            "n": 160,
+            "mean": 78
+          },
+          {
+            "label": "Sanger Cancer Dependency Map Cancer Cell Line Proteomics",
+            "n": 949,
+            "mean": 99
+          },
+          {
+            "label": "Tabula Sapiens Gene-Cell Associations",
+            "n": 469,
+            "mean": 100
+          },
+          {
+            "label": "DeepCoverMOA Drug Mechanisms of Action",
+            "n": 874,
+            "mean": 99
+          },
+          {
+            "label": "GlyGen Glycosylated Proteins",
+            "n": 1910,
+            "mean": 11
+          },
+          {
+            "label": "LINCS L1000 CMAP Chemical Perturbation Consensus Signatures",
+            "n": 23913,
+            "mean": 114
+          },
+          {
+            "label": "MW Enzyme Metabolite Associations",
+            "n": 734,
+            "mean": 7
+          },
+          {
+            "label": "DisGeNET Gene-Disease Associations",
+            "n": 15709,
+            "mean": 42
+          },
+          {
+            "label": "DisGeNET Gene-Phenotype Associations",
+            "n": 6832,
+            "mean": 29
+          },
+          {
+            "label": "IMPC Knockout Mouse Phenotypes",
+            "n": 667,
+            "mean": 55
+          },
+          {
+            "label": "MGI Mouse Phenotype Associations 2023",
+            "n": 10234,
+            "mean": 20
+          },
+          {
+            "label": "Gene Ontology Biological Process Annotations 2023",
+            "n": 12318,
+            "mean": 16
+          },
+          {
+            "label": "Gene Ontology Cellular Component Annotations 2023",
+            "n": 926,
+            "mean": 45
+          },
+          {
+            "label": "Gene Ontology Molecular Function Annotations 2023",
+            "n": 3851,
+            "mean": 13
+          },
+          {
+            "label": "SynGO Synaptic Gene Annotations",
+            "n": 267,
+            "mean": 15
+          },
+          {
+            "label": "Wikipathways PFOCR",
+            "n": 35464,
+            "mean": 9
+          },
+          {
+            "label": "ChEA Transcription Factor Targets 2022",
+            "n": 757,
+            "mean": 1211
+          },
+          {
+            "label": "Kinase Library Serine Threonine Kinase Atlas",
+            "n": 303,
+            "mean": 100
+          },
+          {
+            "label": "KnockTF Gene Expression Profiles with Transcription Factor Perturbations",
+            "n": 566,
+            "mean": 94
+          },
+          {
+            "label": "LINCS L1000 CRISPR Knockout Consensus Signatures",
+            "n": 5049,
+            "mean": 249
+          }
+        ]
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "No missing-data disclosure is printed for the 26 Table 1 rows. The subgroup gene-set counts sum to 132,254, consistent with the printed approximate total of about 132,000.",
+        "rounding_precision_and_catchment_verified": "Each printed mean is an integer (mean_decimals 0). The alternative averages tested were the unweighted mean of the 26 means (178.4) and the gene-count-weighted mean (246.1); neither gives 74.",
+        "table_or_methods_quote": "represents ∼132 000 gene sets with an average set size of 74 genes per term"
+      }
+    },
+    {
+      "id": "ml-3",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc11701526",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Table 1. Summary of datasets added to the Harmonizome 3.0 upgrade. Datasets are listed by attribute groups, relevant publication, attributes, genes, and the mean and range of gene set length. Additional attributes such as URLs and other information are provided in Supplementary Table S1 Name PMID Attributes Genes Minimum gene set length Mean gene set length Maximum gene set length CellMarker Gene-Cell Type Associations 36300619 7217 13 607 91 9 1169 CCLE Cell Line Proteomics 31978347 375 8959 277 326 395 DepMap CRISPR Gene Dependency 34930405 1095 15 946 78 637 2999 GTEx Tissue Gene Expression Profiles 2023 32913098 54 17 369 1000 1000 1000 GTEx TIssue-Specific Aging Signatures 135 16 047 250 250 250 HuBMAP Azimuth Cell Type Annotations 31178118 1426 3560 3 10 12 MoTrPAC Rat Endurance Exercise Training 32589957 160 8833 1 78 4015 Sanger Cancer Dependency Map Cancer Cell Line Proteomics 35839778 949 8087 93 99 100 Tabula Sapiens Gene-Cell Associations 35549404 469 8184 100 100 100 DeepCoverMOA Drug Mechanisms of Action 36593396 874 7750 92 99 100 GlyGen Glycosylated Proteins 31616925 1910 2231 1 11 808 LINCS L1000 CMAP Chemical Perturbation Consensus Signatures 35524556 23913 12 126 1 114 577 MW Enzyme Metabolite Associations 26467476 734 1050 1 7 215 DisGeNET Gene-Disease Associations 31680165 15709 15 960 1 42 9666 DisGeNET Gene-Phenotype Associations 6832 14 002 1 29 5592 IMPC Knockout Mouse Phenotypes 36305825 667 6763 1 55 1896 MGI Mouse Phenotype Associations 2023 25348401 10234 12 894 1 20 2016 Gene Ontology Biological Process Annotations 2023 30395331 12318 14 811 1 16 2029 Gene Ontology Cellular Component Annotations 2023 926 11 089 1 45 5176 Gene Ontology Molecular Function Annotations 2023 3851 12 478 1 13 1412 SynGO Synaptic Gene Annotations 31171447 267 1593 1 15 291 Wikipathways PFOCR 33168034 35464 13 173 3 9 324 ChEA Transcription Factor Targets 2022 31114921 757 17 962 9 1211 4897 Kinase Library Serine Threonine Kinase Atlas 36631611 303 5046 100 100 100 KnockTF Gene Expression Profiles with Transcription Factor Perturbations 31598675 566 17 964 1 94 200 LINCS L1000 CRISPR Knockout Consensus Signatures 35524556 5049 9551 201 249 250",
+        "xpath": ".//table-wrap[@id='tbl1']",
+        "anchored_numbers": []
+      },
+      "params": {
+        "n": 7217,
+        "reported_mean": "9",
+        "decimals": 0,
+        "items_per_score": 1,
+        "scale_min": 91,
+        "scale_max": 1169
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Each value is a whole number of genes per gene set (items_per_score 1).",
+        "items_quote": "Minimum gene set length Mean gene set length Maximum gene set length",
+        "unweighted_sample_confirmed": "The row summarizes the gene sets of one dataset, one count per gene set, as the column headers describe."
+      }
+    }
+  ],
+  "headline_finding_impact": "unclear",
+  "severity_tier": "tier2_table_arithmetic"
+}
