@@ -1,0 +1,327 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc6676151",
+  "track": "applied-econ",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Two totals in a computer simulation of free-roaming cat management do not match their printed parts. In the sterilize-low scenario, adults ever in the population are 146.51, but the two groups that make up the total sum to 145.93. In the cull-low scenario, total preventable deaths are 858.43, but kitten deaths plus removed cats sum to 855.87. The other six scenarios reproduce the adult total, and all seven reproduce the kitten death counts. The gaps do not change the ranking of the scenarios or the 31-fold difference between no action and high-intensity sterilization.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Gaps of 0.58 cats (sterilize-low) and 2.56 deaths (cull-low). The 1,000-versus-32 comparison and the scenario ordering are unchanged.",
+  "severity_tier": "tier2_table_arithmetic",
+  "work_meta": {
+    "title": "A Long-Term Lens: Cumulative Impacts of Free-Roaming Cat Management Strategy and Intensity on Preventable Cat Mortalities.",
+    "doi": "10.3389/fvets.2019.00238",
+    "pmcid": "PMC6676151",
+    "openalex_id": "",
+    "pub_year": 2019,
+    "journal_name": "Frontiers in veterinary science",
+    "journal_issn": "2297-1769",
+    "subfield": "Economics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "John D Boone",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Philip S Miller",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Joyce R Briggs",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Valerie A W Benka",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Stephen Zawistowski",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Hunter College",
+        "ror": null
+      },
+      {
+        "name": "University of Florida",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [
+      {
+        "name": "Mary M",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "//front"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Cumulative preventable deaths over 10 years are about 1,000 with no action and about 32 with high-intensity TNR; the no-action figure is about 31 times the TNR figure",
+      "location": "Abstract; Table 2, cumulative preventable deaths (kittens plus adults) row",
+      "status": "untested",
+      "reason": "The abstract prints \"estimated at 1,000\" and Table 2 prints 1000.89. This is a rounded restatement at fewer significant figures, so no discrepancy is sealed."
+    },
+    {
+      "role": "abstract",
+      "claim": "Estimated at 32 deaths for high-intensity TNR",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "Table 2 prints 32.13; the difference of 0.13 is inside the 0.505 tolerance, so the printed figure reproduces. Not sealed because it passes."
+    },
+    {
+      "role": "abstract",
+      "claim": "A 31-fold difference between no action and high-intensity TNR",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "Reproduces from printed values (1000.89 / 32.13 = 31.15, derived). No kernel mode tests a ratio of two printed means, so not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Sterilize-low: adults ever in the focal population equals adults born in plus outside the focal population",
+      "location": "Table 2, cumulative adults rows, Sterilize-low column",
+      "status": "discrepancy",
+      "check_id": "chk-t2-sterilize-low-adults-ever"
+    },
+    {
+      "role": "table",
+      "claim": "Cull-low: kittens-only preventable deaths plus cats removed or sterilized equals kittens-plus-adults preventable deaths",
+      "location": "Table 2, cumulative preventable deaths and removal rows, Cull-low column",
+      "status": "discrepancy",
+      "check_id": "chk-t2-cull-low-removal-identity"
+    },
+    {
+      "role": "table",
+      "claim": "Remove-low, remove-high and cull-high: kittens-only deaths plus removals equals kittens-plus-adults deaths",
+      "location": "Table 2, cumulative preventable deaths and removal rows",
+      "status": "inconclusive",
+      "reason": "Gaps of 0.18, 0.54 and 3.25 deaths appear under one reading of whether removals include kittens and vanish under the other. The Methods do not settle the reading, so not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Kittens born minus kittens surviving to 6 months equals kittens-only preventable deaths, in all seven scenarios",
+      "location": "Table 2, kitten rows",
+      "status": "untested",
+      "reason": "Reproduces to the printed precision in all seven columns (derived). Count-only identities that pass are not substantive, so not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Sterilize-low and sterilize-high: kittens-plus-adults deaths equal kittens-only deaths, since sterilization is not lethal",
+      "location": "Table 2, Sterilize columns",
+      "status": "untested",
+      "reason": "Reproduces exactly (290.32 and 32.13, derived). Count-only identity that passes; not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Living adults at the 10-year mark (both birth locations) against final population size, in the remove-low and sterilize-low columns",
+      "location": "Table 2, living adults rows and final population row; Methods on final population size",
+      "status": "inconclusive",
+      "reason": "Adults exceed the final population mean by 0.18 (remove-low) and 0.05 (sterilize-low) (derived). Direction is fixed by the Methods, but no kernel mode tests an inequality between two printed means, so not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 cumulative and final-population rows of the remaining scenarios",
+      "location": "Table 2",
+      "status": "untested",
+      "reason": "Min and max and SD rows were checked only for ordering within each row; no kernel check applies to them."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 model input values",
+      "location": "Table 1",
+      "status": "untested",
+      "reason": "Model inputs, not counts or statistics; no kernel check applies."
+    },
+    {
+      "role": "text",
+      "claim": "About 30% of living cats in the no-action focal population were born outside it",
+      "location": "Results, paragraph on the proportion of living cats born outside the focal population",
+      "status": "inconclusive",
+      "reason": "Derived value from printed means is 29.39% (14.52 / (34.88 + 14.52)). The text figure is rounded, the table prints no percentage, and Figure 5 was not read. Not sealed."
+    },
+    {
+      "role": "text",
+      "claim": "Sterilize scenarios reduce cumulative adults ever in the focal population by about one-half",
+      "location": "Results, first paragraph on cumulative adults",
+      "status": "untested",
+      "reason": "Derived reductions are 39.3% (sterilize-low) and 55.7% (sterilize-high). Approximate wording; not sealed."
+    },
+    {
+      "role": "text",
+      "claim": "More than 90% of living adults in the sterilize-high focal population were born outside it",
+      "location": "Results, paragraph on the proportion of living cats born outside the focal population",
+      "status": "untested",
+      "reason": "Reproduces from printed means (23.86 / (1.73 + 23.86) = 93.24%, derived). Not sealed because it passes."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary material",
+      "location": "Supplementary Material statement",
+      "status": "unavailable",
+      "reason": "Supplementary data file not retrieved"
+    },
+    {
+      "role": "figure",
+      "claim": "Figures 3 to 6 (scenario outcome plots and population trajectories)",
+      "location": "Figures 3 to 6",
+      "status": "unavailable",
+      "reason": "Figure images are not in the cached source and were not read"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-t2-sterilize-low-adults-ever",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            93.74,
+            52.19
+          ],
+          "unit": "observations",
+          "partition": true,
+          "reported_total": 146.51
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc6676151",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "75 16 Cumulative adults ever in focal population (Mean) 241.54 247.97 134.32 279.84 269.04 146.51 107.10 SD 35.19 50.10 17.88 38.57 35.57 17.63 10.62 Min 173 139 91 202 186 96 84 Max 353 432",
+        "xpath": ".//table-wrap[@id='T2']",
+        "anchored_numbers": [
+          "146.51"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6676151",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "187 133 Cumulative adults born in focal population (Mean) 188.43 192.95 81.07 228.35 216.06 93.74 54.54 SD 32.37 45.58 13.28 35.87 30.73 13.67 4.09 Min 122 93 51 146 137 62 47 Max 303 350",
+          "xpath": ".//table-wrap[@id='T2']",
+          "anchored_numbers": [
+            "93.74"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6676151",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "123 65 Cumulative adults born outside focal population (Mean) 53.11 55.02 53.25 51.49 52.98 52.19 52.56 SD 9.50 11.10 8.72 10.61 11.11 11.08 8.52 Min 25 26 31 25 32 0 33 Max 79 86 74 82 84",
+          "xpath": ".//table-wrap[@id='T2']",
+          "anchored_numbers": [
+            "52.19"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "Table 2, Cumulative adults born in focal population (Mean), Sterilize-low column",
+          "literal": "93.74"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "Table 2, Cumulative adults born outside focal population (Mean), Sterilize-low column",
+          "literal": "52.19"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Table 2, Cumulative adults ever in focal population (Mean), Sterilize-low column",
+          "literal": "146.51"
+        }
+      },
+      "counterfactual_summary": "Printed Sterilize-low values: adults ever in the focal population 146.51; adults born in the focal population 93.74; adults born outside the focal population 52.19. The two printed parts sum to 145.93 (derived by addition), 0.58 below the printed total. The same identity holds to the printed precision in the other six scenarios (derived: for example 188.43 + 53.11 = 241.54 for No action). A change of one digit in any of the three printed values does not close the gap (derived: closing it needs a change in at least two digits of the printed values), so this is not a single-digit transposition. Gap: 0.58 cats (derived).",
+      "falsification_checks": {
+        "matched_context": "Same table (Table 2), same column (Sterilize-low), same 10-year cumulative means over iterations. The two parts are birth-location categories of adults; the total is the number of adults that were ever in the focal population. Methods define dispersal and abandonment as movement into the focal population, and the table labels the birth location of those adults.",
+        "alternative_explanation_checked": "Unit: observations is the closest unit the kernel accepts for simulated cats. Sampling: the Table 2 footnote and Methods describe averaging over 100 randomly chosen iterations per time step and scenario; the sibling identities (kittens born minus kittens surviving equals kittens-only deaths, and adults ever equal adults born in plus outside the focal population) hold to the printed precision in the other scenarios, which is consistent with a shared subset within a scenario. No definition in the Methods removes the 0.58 gap."
+      }
+    },
+    {
+      "id": "chk-t2-cull-low-removal-identity",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            745.97,
+            109.9
+          ],
+          "unit": "observations",
+          "partition": true,
+          "reported_total": 858.43
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc6676151",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "100.03 103.60 Cumulative preventable deaths, kittens plus adults (Mean) 1000.89 614.91 222.50 858.43 737.98 290.32 32.13 SD 97.63 118.08 37.81 84.15 83.56 62.35 13.00 Min 731 323 144 640 549",
+        "xpath": ".//table-wrap[@id='T2']",
+        "anchored_numbers": [
+          "858.43"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6676151",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "347 1111 963 477 75 Cumulative preventable deaths, kittens only (Mean) 1000.89 447.07 95.72 745.97 598.68 290.32 32.13 SD 97.63 114.55 31.52 83.88 78.99 62.35 13.00 Min 731 196 38 543 418 154",
+          "xpath": ".//table-wrap[@id='T2']",
+          "anchored_numbers": [
+            "745.97"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6676151",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "5.31 8.90 8.37 7.42 Cumulative number of cats removed or sterilized (Mean) 0 168.02 127.32 109.90 142.55 100.03 103.60 Cumulative preventable deaths, kittens plus adults (Mean) 1000.89 614.91",
+          "xpath": ".//table-wrap[@id='T2']",
+          "anchored_numbers": [
+            "109.90"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "Table 2, Cumulative preventable deaths, kittens only (Mean), Cull-low column",
+          "literal": "745.97"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "Table 2, Cumulative number of cats removed or sterilized (Mean), Cull-low column",
+          "literal": "109.90"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Table 2, Cumulative preventable deaths, kittens plus adults (Mean), Cull-low column",
+          "literal": "858.43"
+        }
+      },
+      "counterfactual_summary": "Printed Cull-low values: preventable deaths, kittens plus adults, 858.43; preventable deaths, kittens only, 745.97; cumulative cats removed or sterilized, 109.90. The Methods define preventable deaths as kitten deaths plus deaths of cats by lethal management, and the culls are euthanasia. The implied adult lethal deaths, 858.43 - 745.97, are 112.46 (derived). That exceeds the printed cumulative removals of 109.90 by 2.56 (derived), and the printed parts sum to 855.87 (derived), 2.56 below the printed total. Rerun under the readings the paper leaves open: (a) if the removed count includes kittens culled, it is still at least the adult lethal deaths, so the implied 112.46 cannot be below it; (b) if kitten deaths in the total include culled kittens and the kittens-only row does not, the total must equal the kittens-only row plus all removals, which is 855.87, not 858.43. The gap is 2.56 under either reading. Gap: 2.56 deaths (derived).",
+      "falsification_checks": {
+        "matched_context": "Same table, same column (Cull-low), same 10-year cumulative means. The three rows are the endpoints the Methods define: total preventable deaths, kitten deaths counted as preventable, and cats removed by lethal management. Episodic culls are described in the Methods as euthanasia.",
+        "alternative_explanation_checked": "Two definitional readings were checked by hand: removals that include culled kittens, and kitten-death rows that exclude culled kittens. Each gives a printed total that exceeds what the printed parts allow, so no definition the Methods state closes the 2.56 gap. The same identity in Remove-low, Remove-high and Cull-high is not sealed, because it passes under one of the two readings and fails under the other. Sampling: the removal row prints no SD, minimum or maximum, but the Methods describe one random subset of 100 iterations for each time step and scenario, and no separate draw for removals is stated."
+      }
+    }
+  ]
+}
