@@ -1,0 +1,73 @@
+# Audit Report: Guided self-help to reduce psychological distress in South Sudanese female refugees in Uganda: a cluster randomised trial.
+
+- Work ID: `psyc-pmc9899129`
+- Track: `psych-behavior`
+- DOI: `10.1016/s2214-109x(19)30504-2`
+- PMCID: `PMC9899129`
+- Journal: The Lancet. Global health
+
+## Target Work & Canonical Source Anchors
+
+- `pmc_pmc9899129` (`jats_xml`): `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9899129&retmode=xml` (SHA-256: `a47d6d5fd5897a2b70105fba9b9cc4a18a963eb3f8eabb986d12a2a3bec242eb`)
+
+The target is a single-blind, parallel-group cluster randomised trial in 14 villages of Rhino Camp settlement, northwestern Uganda. It compares a five-session, facilitator-guided group self-help intervention (Self-Help Plus) with enhanced usual care. The printed sample is 694 female South Sudanese refugees: 331 in the intervention arm and 363 in the enhanced usual care arm. The article was published in The Lancet Global Health in 2020. The audited text is the JATS XML of the author manuscript, as cached on the date of the audit.
+
+Table 1 reports demographic characteristics for the total sample and for each arm, as counts with whole-number percentages, and the age mean and standard deviation. Table 2 reports baseline, post-treatment and follow-up summary values and mixed-model estimates for the primary outcome (Kessler 6) and eight secondary outcomes. The flow diagram is an image and was not read as text. The supplementary appendix was not in the cached source and was not retrieved. The trial registration (ISRCTN 50148022) was not retrieved, so no registry comparison was run.
+
+## Audited Claims & Verbatim Quotes
+
+The audited claims are the printed counts and percentages in each block of Table 1, the printed age mean and standard deviation, the explosive-anger odds ratios in Table 2 (post-treatment and follow-up), and the sample sizes given in the summary and results. Every percentage check quotes the Table 1 row it tests, for example: "Primary school 338 (49%) 158 (48%) 180 (50%) Secondary and higher 134 (19%) 62 (19%) 72 (20%) Missing 17 (3%) 13 (4%) 4 (1%)". The explosive-anger check quotes the printed row "Post treatment 49 (15·8) 99 (28·5) 0·50 (0·32 to 0·50) 0·002 0·50" with its middle-dot decimals as printed. The table footnote "Data are mean (SD) or n (%)." and the Table 2 footnote "Presence or not of explosive anger attacks, reported as odds ratio." are quoted as falsification fields.
+
+## Deterministic Forensic Verification
+
+Twenty-two checks were run and sealed. Fifteen are Table 1 block-by-column checks on the rows that pass. Three are single-row checks on the rows that fail. One is the Table 1 age check (subgroup weighted mean and standard deviation). Two are log-scale odds-ratio checks on the explosive-anger row of Table 2. One compares the PSYCHLOPS score range printed in the Methods with the range printed in Table 2.
+
+Table 1 contains 70 printed percentage cells with a numeric value across the total, intervention and enhanced usual care columns. Each block's counts sum to the printed column denominator (694, 331 or 363). The occupation retired count is printed as "<1%" in two columns; it is included in the sum but not tested as a percentage. Of the 70 cells, 67 reproduce at whole-percent precision and 3 do not. The three failing cells are: total, education, missing, printed 17 (3%), where 17 of 694 is 2.45% (derived; printed 3%, gap 0.55 against a half-unit tolerance of 0.5); total, marital status, single or never married, printed 260 (38%), where 260 of 694 is 37.46% (derived; printed 38%, gap 0.54); and intervention, ethnicity, other, printed 81 (25%), where 81 of 331 is 24.47% (derived; printed 25%, gap 0.53). Each is sealed as CONTINGENCY_MARGIN_IMPOSSIBILITY. Each exceeds the half-unit tolerance by 0.03 to 0.05 percentage points. All three are minor rounding-scale slips in the printed percentages.
+
+The age check reproduces. The intervention and enhanced usual care subgroup n's sum to 694, and the n-weighted mean of the subgroup means is 30.952 (derived); allowing for rounding of the subgroup means it lies between 30.90 and 31.00, which is consistent with the printed 30.9. The pooled standard deviation from the printed subgroup SDs lies between 10.83 and 10.93 (derived), which contains the printed 10.9. The age values are raw, unadjusted means, so the conservation test applies. No middle-dot decimals were bound, because this mode takes no bindings.
+
+The explosive-anger odds ratio at post-treatment is sealed as RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY. The printed odds ratio is 0.50, the printed 95% CI is 0.32 to 0.50 and the printed p is 0.002. A symmetric interval on the log scale has its midpoint at sqrt(0.32 x 0.50) = 0.40 (derived), not 0.50. Across the printed rounding bounds (ratio 0.495 to 0.505, lower limit 0.315 to 0.325, upper limit 0.495 to 0.505) the midpoint is at most 0.405 (derived). The follow-up odds ratio of 0.63 (95% CI 0.40 to 1.0, p = 0.04) reproduces: its log-scale midpoint is 0.632 (derived), and its Wald p from the interval is 0.048 (derived), with a feasible range of about 0.041 to 0.056 across rounding bounds, which contains the printed 0.04.
+
+Table 2 contains 18 printed p values for the nine outcomes at two time points. The two explosive-anger values are sealed above. For the remaining 16, neither a standard error nor the degrees of freedom is printed. They were recomputed by hand from the printed estimate and CI, using the same t distribution for the interval and the p value. All 16 are consistent with an unstated model degrees of freedom. Most agree with about 12, a natural value for 14 randomised villages: the interethnic relationship post-treatment row gives 0.35 to 0.40 (derived; printed 0.37), the AAQ-II follow-up row gives 0.66 (derived; printed 0.66), and the WHO-5 follow-up row gives 0.0026 to 0.0029 (derived; printed 0.0028). The PSYCHLOPS post-treatment row (printed <0.0001) needs a larger value, which a mixed model can assign to a different outcome.
+
+The PSYCHLOPS score range does not match between two passages. The Methods state a range of zero to 18, and the Table 2 row label states 0-20. The two upper limits differ by two points, and no second scoring is described.
+
+The printed sample sizes reproduce. The abstract's 694, 331 and 363 match the Table 1 totals and arm counts, and the results text's 582 (84%) of 694 and 613 (88%) completing assessments reproduce (derived 83.9% and 88.3%). Hand recomputation of every percentage in the results text gives the printed value on the group denominator: for example 58 of 363 = 16.0% (derived; printed 16%), 182 of 363 = 50.1% (derived; printed 50%), 76 of 363 = 20.9% (derived; printed 21%), 74 of 363 = 20.4% (derived; printed 20%), 48 of 331 = 14.50% (derived; printed 15%, borderline), and 35 of 331 = 10.6% (derived; printed 11%).
+
+Run count: 22 checks sealed, of which 17 are REPRODUCED_CLEAN and 5 are FINDING_CONFIRMED. Substantive checks counted toward the clean verdict are the 15 passing block checks, the age check and the follow-up odds-ratio check. The overall verdict is FINDING_CONFIRMED because the finding checks confirm defects.
+
+## Counterfactual Mechanism & Sensitivity Analysis
+
+![Mechanism diagram](diagrams/mechanism.svg)
+
+For each of the three percentage defects, the printed count and the printed percentage are inconsistent under the table's own denominator. The printed percentage of 3% for 17 of 694 implies a count between 18 and 24 of 694 (derived). The printed 38% for single or never married implies a count between 261 and 267 of 694 (derived), and the printed count of 260 gives 37.46%. The printed 25% for the intervention arm's other ethnicity category implies a count between 82 and 84 of 331 (derived), and the printed count of 81 gives 24.47%. In each case the printed count is the value that the table's other rows and column totals support, so the percentage is the value to revisit. The counts were not altered in any recomputation.
+
+For the explosive-anger post-treatment row, the printed estimate 0.50 and lower limit 0.32 imply a symmetric log-scale upper limit of 0.50 squared divided by 0.32, which is 0.78 (derived, 0.78125). That upper limit gives a standard error of 0.228 (derived), a z of -3.04 and a two-sided p of 0.0023 (derived), which rounds to the printed 0.002. The printed upper limit of 0.50 gives a Wald p below 0.0001 (derived, about 1 x 10^-9) instead of 0.002. The printed values therefore do not describe one symmetric interval, and the printed upper limit is the value that differs from the rest of the row.
+
+Sensitivity to rounding is small. Each Table 1 defect exceeds the half-unit tolerance by 0.03 to 0.05 percentage points, so no rounding of the printed count or denominator removes it. The odds-ratio defect is not a rounding matter: the midpoint cannot reach 0.50 within any printed rounding bounds. None of the findings alters the 3-month primary estimate, the sample sizes or the follow-up explosive-anger result.
+
+## Falsification Checks & Alternative Explanations
+
+Each finding was rerun under the benign alternatives that the paper does not rule out. For the three Table 1 percentage defects, the alternative denominator was the total excluding missing responses, which the paper does not state for Table 1. Under that denominator the defective cell does reproduce for one case (marital single, 260 of 678 = 38.35%, derived), but the same denominator fails on other rows of the same column: the married row gives 418 of 678 = 61.65% (derived; printed 60%). For the education total, the non-missing denominator of 677 gives 338 of 677 = 49.93% (derived; printed 49%) and 134 of 677 = 19.79% (derived; printed 19%), so it fails on other rows. For the intervention ethnicity block, the non-missing denominator of 317 gives 151 of 317 = 47.63% (derived; printed 46%) and fails on the Kakwa row. The block total is therefore the denominator that the other printed rows support, and the defective cells stay defective. The missing-data sentence in the Methods (listwise deletion) concerns the outcome analyses, not the Table 1 denominators, and the table footnote does not state any exclusion. Rounding method does not matter: 2.45, 37.46 and 24.47 round to the same whole number under half-up and half-even rules.
+
+For the explosive-anger post-treatment row, the rounding alternative fails as described above. The table footnote reports the value as an odds ratio, and the Methods describe adjusted odds ratios from mixed-effects models without naming an interval method. An asymmetric interval method would not place the printed estimate at its own upper limit with a p of 0.002, so the method alternative does not remove the inconsistency. The finding states an arithmetic inconsistency among printed values. It does not establish which printed value is wrong.
+
+Two Table 2 p values, 0.37 (interethnic relationship, post-treatment) and 0.66 (AAQ-II, follow-up), look low under a normal reference, which gives at least 0.38 and 0.68 (derived). A t reference with about 12 degrees of freedom reproduces both, so they are not discrepancies.
+
+For the PSYCHLOPS range, a shifted scoring convention would move both ends of the scale, but both passages start at zero. The WHODAS range (12 to 60 in the Methods, 0 to 48 in Table 2) is such a shift and is not a finding. The interethnic score range starts at zero in the Methods and at 3 in Table 2; the Methods print that limit as a word, which cannot be bound, so it is listed here only.
+
+The minimally important difference chi-square tests in the results text (primary 9.63, p = 0.022; PTSD 26.58, p < 0.0001; depression 10.47, p = 0.015) are unsealed. The category structure is not stated. The printed p values imply 3 degrees of freedom for the primary and depression tests. For PTSD, the counts 203, 93 and 35 against 182, 105 and 76 give a Pearson chi-square of 15.57 with 2 degrees of freedom (derived), and the 2 by 2 comparisons give 8.78 (improved) and 13.84 (deteriorated), so none reproduces 26.58. Because the categories are not stated, the test cannot be treated as deterministic.
+
+The post-treatment effect size d for K6 (-0.72) is not reproduced: the pooled-SD value from the printed SDs is -0.67 (derived). The formula and SD used are not stated, so this is not sealed.
+
+An automated screen listed six count and percentage pairs in the results text. Four of them and the two Table 1 entries were reviewed. The screen used the wrong group denominators, and the text values reproduce on the group denominators shown above. The two Table 1 entries are sealed findings.
+
+The statement that 613 participants (88%) completed all assessments is not contradicted by the printed post-treatment and follow-up losses of 34 and 36, because the union of losses is not stated (694 minus 613 is 81 incomplete). The statement of 22 clusters screened, 2 excluded and 14 analysed villages cannot be reconciled from the text, because 22 minus 2 gives 20 clusters (derived), and the disposition of the remaining six is in the figure, which was not read. This is unsealed. The power calculation (14 clusters of 42 gives 588 participants) is arithmetically consistent, but the minimum detectable effect of 0.219 was not recomputed because the design procedure is not fully specified.
+
+## Limitations & Scope of Verdict
+
+The verdict covers the printed values in Tables 1 and 2 and the sample sizes in the summary and results text of the cached JATS manuscript. It does not cover the flow diagram, the supplementary appendix, the trial registration or the protocol. The table values are the only values tested; no individual participant data were available.
+
+Most Table 2 p values could not be sealed, because no standard error is printed and several decimals use middle dots. Their hand recomputations are reported above and in the inventory, and they are not counted as verified checks. The mixed-model degrees of freedom, the effect-size formula and the MID test categories are not stated in the paper, so no check depends on them.
+
+The findings are deterministic inconsistencies among printed values. They are sealed with severity tiers as follows: the three Table 1 percentage slips are minor rounding-scale defects, and the explosive-anger post-treatment interval and the PSYCHLOPS range are table-level defects. None affects the primary 3-month estimate or the summary's headline sample sizes, so the headline impact is recorded as not affecting the headline claim. The verdict does not assess whether the trial's conclusions are correct.
