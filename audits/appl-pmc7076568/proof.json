@@ -1,0 +1,2851 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc7076568",
+  "track": "applied-econ",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "A study of adults with childhood ADHD and matched controls was rechecked against its own tables. Four printed values do not agree with the other numbers in the paper: a random forest accuracy (0.705, where its sensitivity and specificity give 0.808), the ADHD total symptom score (56.5, where the two subgroups average 48.47), the ADHD reaction-time average (422.8, where both subgroups are above 431), and the right-handed count (32, where the subgroups sum to 31). The main classifier ranking and ensemble results are not changed by these values. The no-difference statement for task performance depends on which reaction-time mean is correct.",
+  "work_meta": {
+    "title": "Multimodal neuroimaging-based prediction of adult outcomes in childhood-onset ADHD using ensemble learning techniques.",
+    "doi": "10.1016/j.nicl.2020.102238",
+    "pmcid": "PMC7076568",
+    "openalex_id": "",
+    "pub_year": 2020,
+    "journal_name": "NeuroImage. Clinical",
+    "journal_issn": "2213-1582",
+    "subfield": "Economics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Yuyang Luo",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Tara L Alvarez",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Jeffrey M Halperin",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Xiaobo Li",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "New Jersey Institute of Technology",
+        "ror": null
+      },
+      {
+        "name": "Queens College",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIMH NIH HHS",
+      "National Institutes of Health"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Bagging-based ensemble with SVM has the highest AUC for ADHD probands versus controls (0.89) and for persisters versus remitters (0.90)",
+      "location": "Results and Table 3",
+      "status": "untested",
+      "reason": "AUC values cannot be recomputed from the printed summaries: no confusion counts, ROC points or per-fold values are printed"
+    },
+    {
+      "role": "primary",
+      "claim": "Support vector machine is the best basic classifier on AUC (0.87), accuracy (0.816) and specificity (0.942) for probands versus controls",
+      "location": "Results, Table 3 Part I",
+      "status": "pass",
+      "check_id": "chk-t3-acc-identity-i-svm"
+    },
+    {
+      "role": "primary",
+      "claim": "Random forest accuracy for probands versus controls is 0.705, with sensitivity 0.75 and specificity 0.866",
+      "location": "Table 3 Part I, RF row",
+      "status": "discrepancy",
+      "check_id": "chk-t3-acc-identity-i-rf"
+    },
+    {
+      "role": "primary",
+      "claim": "Sample of 72 adults: 36 probands and 36 controls, with 18 remitters and 18 persisters",
+      "location": "Methods 2.1",
+      "status": "untested",
+      "reason": "Counts agree with the Table 1 headers and the Participants paragraph (read directly). No kernel check applies to sample counts."
+    },
+    {
+      "role": "primary",
+      "claim": "Overall age 24.4 (SD 2.1) years",
+      "location": "Methods 2.1 and Table 1",
+      "status": "untested",
+      "reason": "Weighted-mean kernel run in the working files: implied mean 24.48 against printed 24.4 (gap 0.08, inside the 0.10 tolerance); total SD 2.1 consistent with pooled SD 2.15. Not sealed because the 72 total is written in words."
+    },
+    {
+      "role": "primary",
+      "claim": "Elastic Net gives the best symptom regression (MSE 121.1 and 119.8; highest r)",
+      "location": "Results, Table 5",
+      "status": "untested",
+      "reason": "Pearson r values and MSEs are fold averages; the regression sample size is not printed (see Table 5 entries)"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Age row: subgroup means and SDs conserve the ADHD mean",
+      "location": "Table 1",
+      "status": "pass",
+      "check_id": "chk-t1-age-subgroup"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Full-scale IQ row: subgroup means and SDs conserve the ADHD mean",
+      "location": "Table 1",
+      "status": "pass",
+      "check_id": "chk-t1-fsiq-subgroup"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Inattentive T-score row conserves the ADHD mean (56.5)",
+      "location": "Table 1",
+      "status": "pass",
+      "check_id": "chk-t1-inatt-subgroup"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Hyperactive/impulsive T-score row conserves the ADHD mean (53.64)",
+      "location": "Table 1",
+      "status": "pass",
+      "check_id": "chk-t1-hyper-subgroup"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 ADHD Total T-score: overall mean 56.5 (SD 14.7) against subgroup means 42.61 and 54.33",
+      "location": "Table 1, ADHD Total row",
+      "status": "discrepancy",
+      "check_id": "chk-t1-adhd-total-subgroup"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Reaction time average: overall mean 422.8 (SD 74.3) against subgroup means 431.1 and 439.1",
+      "location": "Table 1, task performance block",
+      "status": "discrepancy",
+      "check_id": "chk-t1-rt-average-subgroup"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Reaction time SD row conserves the ADHD mean",
+      "location": "Table 1",
+      "status": "pass",
+      "check_id": "chk-t1-rtstd-subgroup"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Right-handed row: 32 of 36 probands; subgroups 15 and 16 of 18",
+      "location": "Table 1, demographic block",
+      "status": "discrepancy",
+      "check_id": "chk-t1-righthanded-count-flow"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 ADHD semistructured interview (number of symptoms): overall 6.17 against subgroup means 2.64 and 10.24, and controls 0.79",
+      "location": "Table 1",
+      "status": "inconclusive",
+      "reason": "The Participants paragraph says the 72 adults 'provided good quality data from multimodal neuroimaging and clinical assessments' and no interview n is printed. Unequal answered counts (for example 15 and 13 of 18) give 6.17, so the weighted-mean test and the GRIM tests on the printed n cannot be decided. Not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 commission error row conserves the ADHD mean",
+      "location": "Table 1, task performance block",
+      "status": "pass",
+      "check_id": "chk-t1-comm-subgroup"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 omission error row conserves the ADHD mean",
+      "location": "Table 1, task performance block",
+      "status": "pass",
+      "check_id": "chk-t1-omis-subgroup"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Male, race and ethnicity counts and percentages (N (%) rows)",
+      "location": "Table 1, demographic block",
+      "status": "untested",
+      "reason": "Not sealed. Hand computation in the working files: all 28 printed percentages reproduce to the printed decimals; race and ethnicity counts sum to 36 (controls and ADHD) and 18 (remitters and persisters); Pearson p values reproduce (race 0.17 and 0.59; ethnicity 0.09 and 0.74; male 0.74)."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 two-group p values (t tests on means and SDs)",
+      "location": "Table 1",
+      "status": "untested",
+      "reason": "Derived from printed means and SDs, not a printed t. Under Student's t 21 of 22 rows reproduce within rounding. Omission error, remitters versus persisters (printed 0.06): Student 0.050 to 0.053, Welch 0.056 to 0.058; reproduces only under Welch, and the test is not named. Not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 accuracy identity holds for 21 of 22 rows (Part I random forest excepted); sealed rows: Part I SVM and Part II ELT-Stacking shown",
+      "location": "Table 3",
+      "status": "pass",
+      "check_id": "chk-t3-acc-identity-ii-elt-stacking"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 sensitivity and specificity values for KNN (0.66 and 0.72 with 36 cases per class)",
+      "location": "Table 3 Part I",
+      "status": "untested",
+      "reason": "Values are group averages over 5 stratified folds, so they are not whole-number proportions of 36. GRIM is not applied to fold-averaged values."
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 regression Pearson r and printed p values (inattentive and hyperactive/impulsive T-scores)",
+      "location": "Table 5",
+      "status": "inconclusive",
+      "reason": "Each printed p reproduces with df = 70 (N = 72) to the printed decimals, but not with N = 36 (for example hyperactive OLS p = 0.0043 printed against 0.047 at N = 36). The Results say the regression was run 'in the ADHD probands' (N = 36). The sample size for the regression is not printed. Not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 6 Elastic Net feature r and p values",
+      "location": "Table 6",
+      "status": "inconclusive",
+      "reason": "Same as Table 5: all six printed p values fit N = 72 (the amygdala row r = -0.011, p = 0.928 fits N = 72 within rounding, range 0.924 to 0.930) and none fit N = 36. Regression sample size not printed. Not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 4 and Table 6 feature orderings and names match the Results text",
+      "location": "Results, Table 4 and Table 6",
+      "status": "untested",
+      "reason": "Read from the table text; no kernel check applies to importance scores."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract reports ensemble superiority, symptom-associated features and right amygdala volume",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "No kernel check; claims are qualitative and rest on Table 3 and Table 6, which are assessed above."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Table 1 (literature) and Supplementary Table 2 (ELT performance details)",
+      "location": "Supplementary material",
+      "status": "unavailable",
+      "reason": "Not downloaded (not retrieved). Supplementary Table 2 would be needed to test the ELT rows against fold-level values."
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 Part I, KNN: accuracy agrees with (sensitivity + specificity)/2 for 36 and 36 cases",
+      "location": "Table 3, Part I, KNN row",
+      "status": "pass",
+      "check_id": "chk-t3-acc-identity-i-knn"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 Part I, LR: accuracy agrees with (sensitivity + specificity)/2 for 36 and 36 cases",
+      "location": "Table 3, Part I, LR row",
+      "status": "pass",
+      "check_id": "chk-t3-acc-identity-i-lr"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 Part I, NB: accuracy agrees with (sensitivity + specificity)/2 for 36 and 36 cases",
+      "location": "Table 3, Part I, NB row",
+      "status": "pass",
+      "check_id": "chk-t3-acc-identity-i-nb"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 Part I, LDA: accuracy agrees with (sensitivity + specificity)/2 for 36 and 36 cases",
+      "location": "Table 3, Part I, LDA row",
+      "status": "pass",
+      "check_id": "chk-t3-acc-identity-i-lda"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 Part I, MLP: accuracy agrees with (sensitivity + specificity)/2 for 36 and 36 cases",
+      "location": "Table 3, Part I, MLP row",
+      "status": "pass",
+      "check_id": "chk-t3-acc-identity-i-mlp"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 Part I, ELT-Voting: accuracy agrees with (sensitivity + specificity)/2 for 36 and 36 cases",
+      "location": "Table 3, Part I, ELT-Voting row",
+      "status": "pass",
+      "check_id": "chk-t3-acc-identity-i-elt-voting"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 Part I, ELT-Bagging: accuracy agrees with (sensitivity + specificity)/2 for 36 and 36 cases",
+      "location": "Table 3, Part I, ELT-Bagging row",
+      "status": "pass",
+      "check_id": "chk-t3-acc-identity-i-elt-bagging"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 Part I, ELT-Boosting: accuracy agrees with (sensitivity + specificity)/2 for 36 and 36 cases",
+      "location": "Table 3, Part I, ELT-Boosting row",
+      "status": "pass",
+      "check_id": "chk-t3-acc-identity-i-elt-boosting"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 Part I, ELT-Stacking: accuracy agrees with (sensitivity + specificity)/2 for 36 and 36 cases",
+      "location": "Table 3, Part I, ELT-Stacking row",
+      "status": "pass",
+      "check_id": "chk-t3-acc-identity-i-elt-stacking"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 Part II, KNN: accuracy agrees with (sensitivity + specificity)/2 for 36 and 36 cases",
+      "location": "Table 3, Part II, KNN row",
+      "status": "pass",
+      "check_id": "chk-t3-acc-identity-ii-knn"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 Part II, SVM: accuracy agrees with (sensitivity + specificity)/2 for 36 and 36 cases",
+      "location": "Table 3, Part II, SVM row",
+      "status": "pass",
+      "check_id": "chk-t3-acc-identity-ii-svm"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 Part II, LR: accuracy agrees with (sensitivity + specificity)/2 for 36 and 36 cases",
+      "location": "Table 3, Part II, LR row",
+      "status": "pass",
+      "check_id": "chk-t3-acc-identity-ii-lr"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 Part II, NB: accuracy agrees with (sensitivity + specificity)/2 for 36 and 36 cases",
+      "location": "Table 3, Part II, NB row",
+      "status": "pass",
+      "check_id": "chk-t3-acc-identity-ii-nb"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 Part II, RF: accuracy agrees with (sensitivity + specificity)/2 for 36 and 36 cases",
+      "location": "Table 3, Part II, RF row",
+      "status": "pass",
+      "check_id": "chk-t3-acc-identity-ii-rf"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 Part II, LDA: accuracy agrees with (sensitivity + specificity)/2 for 36 and 36 cases",
+      "location": "Table 3, Part II, LDA row",
+      "status": "pass",
+      "check_id": "chk-t3-acc-identity-ii-lda"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 Part II, MLP: accuracy agrees with (sensitivity + specificity)/2 for 36 and 36 cases",
+      "location": "Table 3, Part II, MLP row",
+      "status": "pass",
+      "check_id": "chk-t3-acc-identity-ii-mlp"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 Part II, ELT-Voting: accuracy agrees with (sensitivity + specificity)/2 for 36 and 36 cases",
+      "location": "Table 3, Part II, ELT-Voting row",
+      "status": "pass",
+      "check_id": "chk-t3-acc-identity-ii-elt-voting"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 Part II, ELT-Bagging: accuracy agrees with (sensitivity + specificity)/2 for 36 and 36 cases",
+      "location": "Table 3, Part II, ELT-Bagging row",
+      "status": "pass",
+      "check_id": "chk-t3-acc-identity-ii-elt-bagging"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 Part II, ELT-Boosting: accuracy agrees with (sensitivity + specificity)/2 for 36 and 36 cases",
+      "location": "Table 3, Part II, ELT-Boosting row",
+      "status": "pass",
+      "check_id": "chk-t3-acc-identity-ii-elt-boosting"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Anticipation error row: subgroup means and SDs conserve the ADHD mean and SD",
+      "location": "Table 1, Anticipation error row",
+      "status": "pass",
+      "check_id": "chk-t1-antic-subgroup"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-t3-acc-identity-i-knn",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "persisters). Table 3 Classifiers Specificity Sensitivity Accuracy AUC Part I: ADHD vs. NC KNN 0.72 0.66 0.689 0.69 SVM 0.942 0.69 0.816 0.87 LR 0.756 0.742 0.75 0.85 NB 0.778 0.718 0.748 0.86 RF 0.866",
+        "anchored_numbers": [
+          "0.689",
+          "0.66",
+          "0.72"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.689,
+        "reported_recall": 0.66,
+        "reported_specificity": 0.72,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part I, KNN row, Accuracy column",
+          "literal": "0.689"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part I, KNN row, Sensitivity column",
+          "literal": "0.66"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part I, KNN row, Specificity column",
+          "literal": "0.72"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The accuracy of a machine learning classification algorithm is to measure how often the algorithm classifies a data point correctly."
+      }
+    },
+    {
+      "id": "chk-t3-acc-identity-i-svm",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "Classifiers Specificity Sensitivity Accuracy AUC Part I: ADHD vs. NC KNN 0.72 0.66 0.689 0.69 SVM 0.942 0.69 0.816 0.87 LR 0.756 0.742 0.75 0.85 NB 0.778 0.718 0.748 0.86 RF 0.866 0.75 0.705 0.82 LDA 0.734",
+        "anchored_numbers": [
+          "0.816",
+          "0.69",
+          "0.942"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.816,
+        "reported_recall": 0.69,
+        "reported_specificity": 0.942,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part I, SVM row, Accuracy column",
+          "literal": "0.816"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part I, SVM row, Sensitivity column",
+          "literal": "0.69"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part I, SVM row, Specificity column",
+          "literal": "0.942"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The accuracy of a machine learning classification algorithm is to measure how often the algorithm classifies a data point correctly."
+      }
+    },
+    {
+      "id": "chk-t3-acc-identity-i-lr",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "Sensitivity Accuracy AUC Part I: ADHD vs. NC KNN 0.72 0.66 0.689 0.69 SVM 0.942 0.69 0.816 0.87 LR 0.756 0.742 0.75 0.85 NB 0.778 0.718 0.748 0.86 RF 0.866 0.75 0.705 0.82 LDA 0.734 0.774 0.754 0.78 MLP 0.782",
+        "anchored_numbers": [
+          "0.75",
+          "0.742",
+          "0.756"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.75,
+        "reported_recall": 0.742,
+        "reported_specificity": 0.756,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part I, LR row, Accuracy column",
+          "literal": "0.75"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part I, LR row, Sensitivity column",
+          "literal": "0.742"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part I, LR row, Specificity column",
+          "literal": "0.756"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The accuracy of a machine learning classification algorithm is to measure how often the algorithm classifies a data point correctly."
+      }
+    },
+    {
+      "id": "chk-t3-acc-identity-i-nb",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "I: ADHD vs. NC KNN 0.72 0.66 0.689 0.69 SVM 0.942 0.69 0.816 0.87 LR 0.756 0.742 0.75 0.85 NB 0.778 0.718 0.748 0.86 RF 0.866 0.75 0.705 0.82 LDA 0.734 0.774 0.754 0.78 MLP 0.782 0.746 0.764 0.84 ELT-Voting",
+        "anchored_numbers": [
+          "0.748",
+          "0.718",
+          "0.778"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.748,
+        "reported_recall": 0.718,
+        "reported_specificity": 0.778,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part I, NB row, Accuracy column",
+          "literal": "0.748"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part I, NB row, Sensitivity column",
+          "literal": "0.718"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part I, NB row, Specificity column",
+          "literal": "0.778"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The accuracy of a machine learning classification algorithm is to measure how often the algorithm classifies a data point correctly."
+      }
+    },
+    {
+      "id": "chk-t3-acc-identity-i-rf",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "ML_METRIC_OR_NOTEBOOK_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "0.66 0.689 0.69 SVM 0.942 0.69 0.816 0.87 LR 0.756 0.742 0.75 0.85 NB 0.778 0.718 0.748 0.86 RF 0.866 0.75 0.705 0.82 LDA 0.734 0.774 0.754 0.78 MLP 0.782 0.746 0.764 0.84 ELT-Voting 0.808 0.718 0.763 0.87",
+        "anchored_numbers": [
+          "0.705",
+          "0.75",
+          "0.866"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.705,
+        "reported_recall": 0.75,
+        "reported_specificity": 0.866,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part I, RF row, Accuracy column",
+          "literal": "0.705"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part I, RF row, Sensitivity column",
+          "literal": "0.75"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part I, RF row, Specificity column",
+          "literal": "0.866"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "metric_scale_and_averaging_checked": "Balanced-accuracy identity: with 36 cases per class, pooled accuracy equals (sensitivity + specificity)/2 exactly, giving 0.808 here. The metric is a group average over 5 stratified folds with 7 or 8 cases per class per fold; averaging moves the value by at most |P-N|*|spec-sens|/(2(P+N)) <= 1/28 = 0.036 per fold, so a 0.103 gap cannot come from averaging. The other 21 rows of Table 3 agree within 0.004.",
+        "reimplementation_or_split_disclosure_searched": "No code, per-fold results or confusion matrices are printed in the article. Supplementary Table 2 was not downloaded (not retrieved), so no reimplementation was available to compare.",
+        "table_or_methods_quote": "split into a total of 5 stratified folds such that each fold consisted of balanced 20% of the entire data. Table 3, Part I, RF row prints 0.866, 0.75 and 0.705."
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic",
+      "counterfactual_summary": "Recomputed from the printed sensitivity 0.75 and specificity 0.866 with 36 positive and 36 negative cases: expected accuracy (0.75 + 0.866)/2 = 0.808. Printed accuracy 0.705 differs by 0.103, above the kernel tolerance of 0.008. The two values differ in two digits (705 against 808), so no single-digit change closes the gap. If the accuracy were 0.808, the basic-classifier ranking would still place SVM first (0.816), so the SVM claim is unchanged."
+    },
+    {
+      "id": "chk-t3-acc-identity-i-lda",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "0.69 0.816 0.87 LR 0.756 0.742 0.75 0.85 NB 0.778 0.718 0.748 0.86 RF 0.866 0.75 0.705 0.82 LDA 0.734 0.774 0.754 0.78 MLP 0.782 0.746 0.764 0.84 ELT-Voting 0.808 0.718 0.763 0.87 ELT-Bagging 0.734 0.798",
+        "anchored_numbers": [
+          "0.754",
+          "0.774",
+          "0.734"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.754,
+        "reported_recall": 0.774,
+        "reported_specificity": 0.734,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part I, LDA row, Accuracy column",
+          "literal": "0.754"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part I, LDA row, Sensitivity column",
+          "literal": "0.774"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part I, LDA row, Specificity column",
+          "literal": "0.734"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The accuracy of a machine learning classification algorithm is to measure how often the algorithm classifies a data point correctly."
+      }
+    },
+    {
+      "id": "chk-t3-acc-identity-i-mlp",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "0.742 0.75 0.85 NB 0.778 0.718 0.748 0.86 RF 0.866 0.75 0.705 0.82 LDA 0.734 0.774 0.754 0.78 MLP 0.782 0.746 0.764 0.84 ELT-Voting 0.808 0.718 0.763 0.87 ELT-Bagging 0.734 0.798 0.766 0.89 ELT-Boosting 0.67",
+        "anchored_numbers": [
+          "0.764",
+          "0.746",
+          "0.782"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.764,
+        "reported_recall": 0.746,
+        "reported_specificity": 0.782,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part I, MLP row, Accuracy column",
+          "literal": "0.764"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part I, MLP row, Sensitivity column",
+          "literal": "0.746"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part I, MLP row, Specificity column",
+          "literal": "0.782"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The accuracy of a machine learning classification algorithm is to measure how often the algorithm classifies a data point correctly."
+      }
+    },
+    {
+      "id": "chk-t3-acc-identity-i-elt-voting",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "0.748 0.86 RF 0.866 0.75 0.705 0.82 LDA 0.734 0.774 0.754 0.78 MLP 0.782 0.746 0.764 0.84 ELT-Voting 0.808 0.718 0.763 0.87 ELT-Bagging 0.734 0.798 0.766 0.89 ELT-Boosting 0.67 0.77 0.721 0.88 ELT-Stacking 0.756",
+        "anchored_numbers": [
+          "0.763",
+          "0.718",
+          "0.808"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.763,
+        "reported_recall": 0.718,
+        "reported_specificity": 0.808,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part I, ELT-Voting row, Accuracy column",
+          "literal": "0.763"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part I, ELT-Voting row, Sensitivity column",
+          "literal": "0.718"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part I, ELT-Voting row, Specificity column",
+          "literal": "0.808"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The accuracy of a machine learning classification algorithm is to measure how often the algorithm classifies a data point correctly."
+      }
+    },
+    {
+      "id": "chk-t3-acc-identity-i-elt-bagging",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "0.82 LDA 0.734 0.774 0.754 0.78 MLP 0.782 0.746 0.764 0.84 ELT-Voting 0.808 0.718 0.763 0.87 ELT-Bagging 0.734 0.798 0.766 0.89 ELT-Boosting 0.67 0.77 0.721 0.88 ELT-Stacking 0.756 0.742 0.75 0.82 Part II: ADHD-P",
+        "anchored_numbers": [
+          "0.766",
+          "0.798",
+          "0.734"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.766,
+        "reported_recall": 0.798,
+        "reported_specificity": 0.734,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part I, ELT-Bagging row, Accuracy column",
+          "literal": "0.766"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part I, ELT-Bagging row, Sensitivity column",
+          "literal": "0.798"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part I, ELT-Bagging row, Specificity column",
+          "literal": "0.734"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The accuracy of a machine learning classification algorithm is to measure how often the algorithm classifies a data point correctly."
+      }
+    },
+    {
+      "id": "chk-t3-acc-identity-i-elt-boosting",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "0.782 0.746 0.764 0.84 ELT-Voting 0.808 0.718 0.763 0.87 ELT-Bagging 0.734 0.798 0.766 0.89 ELT-Boosting 0.67 0.77 0.721 0.88 ELT-Stacking 0.756 0.742 0.75 0.82 Part II: ADHD-P vs. ADHD-R KNN 0.4 0.934 0.667 0.72",
+        "anchored_numbers": [
+          "0.721",
+          "0.77",
+          "0.67"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.721,
+        "reported_recall": 0.77,
+        "reported_specificity": 0.67,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part I, ELT-Boosting row, Accuracy column",
+          "literal": "0.721"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part I, ELT-Boosting row, Sensitivity column",
+          "literal": "0.77"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part I, ELT-Boosting row, Specificity column",
+          "literal": "0.67"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The accuracy of a machine learning classification algorithm is to measure how often the algorithm classifies a data point correctly."
+      }
+    },
+    {
+      "id": "chk-t3-acc-identity-i-elt-stacking",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "0.808 0.718 0.763 0.87 ELT-Bagging 0.734 0.798 0.766 0.89 ELT-Boosting 0.67 0.77 0.721 0.88 ELT-Stacking 0.756 0.742 0.75 0.82 Part II: ADHD-P vs. ADHD-R KNN 0.4 0.934 0.667 0.72 SVM 0.65 0.75 0.7 0.85 LR 0.6 0.682",
+        "anchored_numbers": [
+          "0.75",
+          "0.742",
+          "0.756"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.75,
+        "reported_recall": 0.742,
+        "reported_specificity": 0.756,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part I, ELT-Stacking row, Accuracy column",
+          "literal": "0.75"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part I, ELT-Stacking row, Sensitivity column",
+          "literal": "0.742"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part I, ELT-Stacking row, Specificity column",
+          "literal": "0.756"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The accuracy of a machine learning classification algorithm is to measure how often the algorithm classifies a data point correctly."
+      }
+    },
+    {
+      "id": "chk-t3-acc-identity-ii-knn",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "ELT-Boosting 0.67 0.77 0.721 0.88 ELT-Stacking 0.756 0.742 0.75 0.82 Part II: ADHD-P vs. ADHD-R KNN 0.4 0.934 0.667 0.72 SVM 0.65 0.75 0.7 0.85 LR 0.6 0.682 0.642 0.85 NB 0.734 0.65 0.692 0.77 RF 0.734 0.6",
+        "anchored_numbers": [
+          "0.667",
+          "0.934",
+          "0.4"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.667,
+        "reported_recall": 0.934,
+        "reported_specificity": 0.4,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part II, KNN row, Accuracy column",
+          "literal": "0.667"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part II, KNN row, Sensitivity column",
+          "literal": "0.934"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part II, KNN row, Specificity column",
+          "literal": "0.4"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The accuracy of a machine learning classification algorithm is to measure how often the algorithm classifies a data point correctly."
+      }
+    },
+    {
+      "id": "chk-t3-acc-identity-ii-svm",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "0.88 ELT-Stacking 0.756 0.742 0.75 0.82 Part II: ADHD-P vs. ADHD-R KNN 0.4 0.934 0.667 0.72 SVM 0.65 0.75 0.7 0.85 LR 0.6 0.682 0.642 0.85 NB 0.734 0.65 0.692 0.77 RF 0.734 0.6 0.667 0.76 LDA 0.568 0.518",
+        "anchored_numbers": [
+          "0.7",
+          "0.75",
+          "0.65"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.7,
+        "reported_recall": 0.75,
+        "reported_specificity": 0.65,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part II, SVM row, Accuracy column",
+          "literal": "0.7"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part II, SVM row, Sensitivity column",
+          "literal": "0.75"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part II, SVM row, Specificity column",
+          "literal": "0.65"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The accuracy of a machine learning classification algorithm is to measure how often the algorithm classifies a data point correctly."
+      }
+    },
+    {
+      "id": "chk-t3-acc-identity-ii-lr",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "0.742 0.75 0.82 Part II: ADHD-P vs. ADHD-R KNN 0.4 0.934 0.667 0.72 SVM 0.65 0.75 0.7 0.85 LR 0.6 0.682 0.642 0.85 NB 0.734 0.65 0.692 0.77 RF 0.734 0.6 0.667 0.76 LDA 0.568 0.518 0.542 0.63 MLP 0.634",
+        "anchored_numbers": [
+          "0.642",
+          "0.682",
+          "0.6"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.642,
+        "reported_recall": 0.682,
+        "reported_specificity": 0.6,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part II, LR row, Accuracy column",
+          "literal": "0.642"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part II, LR row, Sensitivity column",
+          "literal": "0.682"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part II, LR row, Specificity column",
+          "literal": "0.6"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The accuracy of a machine learning classification algorithm is to measure how often the algorithm classifies a data point correctly."
+      }
+    },
+    {
+      "id": "chk-t3-acc-identity-ii-nb",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "ADHD-P vs. ADHD-R KNN 0.4 0.934 0.667 0.72 SVM 0.65 0.75 0.7 0.85 LR 0.6 0.682 0.642 0.85 NB 0.734 0.65 0.692 0.77 RF 0.734 0.6 0.667 0.76 LDA 0.568 0.518 0.542 0.63 MLP 0.634 0.75 0.692 0.84 ELT-Voting",
+        "anchored_numbers": [
+          "0.692",
+          "0.65",
+          "0.734"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.692,
+        "reported_recall": 0.65,
+        "reported_specificity": 0.734,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part II, NB row, Accuracy column",
+          "literal": "0.692"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part II, NB row, Sensitivity column",
+          "literal": "0.65"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part II, NB row, Specificity column",
+          "literal": "0.734"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The accuracy of a machine learning classification algorithm is to measure how often the algorithm classifies a data point correctly."
+      }
+    },
+    {
+      "id": "chk-t3-acc-identity-ii-rf",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "0.4 0.934 0.667 0.72 SVM 0.65 0.75 0.7 0.85 LR 0.6 0.682 0.642 0.85 NB 0.734 0.65 0.692 0.77 RF 0.734 0.6 0.667 0.76 LDA 0.568 0.518 0.542 0.63 MLP 0.634 0.75 0.692 0.84 ELT-Voting 0.8 0.65 0.725 0.82 ELT-Bagging",
+        "anchored_numbers": [
+          "0.667",
+          "0.6",
+          "0.734"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.667,
+        "reported_recall": 0.6,
+        "reported_specificity": 0.734,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part II, RF row, Accuracy column",
+          "literal": "0.667"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part II, RF row, Sensitivity column",
+          "literal": "0.6"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part II, RF row, Specificity column",
+          "literal": "0.734"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The accuracy of a machine learning classification algorithm is to measure how often the algorithm classifies a data point correctly."
+      }
+    },
+    {
+      "id": "chk-t3-acc-identity-ii-lda",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "0.65 0.75 0.7 0.85 LR 0.6 0.682 0.642 0.85 NB 0.734 0.65 0.692 0.77 RF 0.734 0.6 0.667 0.76 LDA 0.568 0.518 0.542 0.63 MLP 0.634 0.75 0.692 0.84 ELT-Voting 0.8 0.65 0.725 0.82 ELT-Bagging 0.75 0.582 0.67",
+        "anchored_numbers": [
+          "0.542",
+          "0.518",
+          "0.568"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.542,
+        "reported_recall": 0.518,
+        "reported_specificity": 0.568,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part II, LDA row, Accuracy column",
+          "literal": "0.542"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part II, LDA row, Sensitivity column",
+          "literal": "0.518"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part II, LDA row, Specificity column",
+          "literal": "0.568"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The accuracy of a machine learning classification algorithm is to measure how often the algorithm classifies a data point correctly."
+      }
+    },
+    {
+      "id": "chk-t3-acc-identity-ii-mlp",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "0.682 0.642 0.85 NB 0.734 0.65 0.692 0.77 RF 0.734 0.6 0.667 0.76 LDA 0.568 0.518 0.542 0.63 MLP 0.634 0.75 0.692 0.84 ELT-Voting 0.8 0.65 0.725 0.82 ELT-Bagging 0.75 0.582 0.67 0.90 ELT-Boosting 0.75 0.682",
+        "anchored_numbers": [
+          "0.692",
+          "0.75",
+          "0.634"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.692,
+        "reported_recall": 0.75,
+        "reported_specificity": 0.634,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part II, MLP row, Accuracy column",
+          "literal": "0.692"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part II, MLP row, Sensitivity column",
+          "literal": "0.75"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part II, MLP row, Specificity column",
+          "literal": "0.634"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The accuracy of a machine learning classification algorithm is to measure how often the algorithm classifies a data point correctly."
+      }
+    },
+    {
+      "id": "chk-t3-acc-identity-ii-elt-voting",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "0.65 0.692 0.77 RF 0.734 0.6 0.667 0.76 LDA 0.568 0.518 0.542 0.63 MLP 0.634 0.75 0.692 0.84 ELT-Voting 0.8 0.65 0.725 0.82 ELT-Bagging 0.75 0.582 0.67 0.90 ELT-Boosting 0.75 0.682 0.717 0.86 ELT-Stacking 0.884",
+        "anchored_numbers": [
+          "0.725",
+          "0.65",
+          "0.8"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.725,
+        "reported_recall": 0.65,
+        "reported_specificity": 0.8,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part II, ELT-Voting row, Accuracy column",
+          "literal": "0.725"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part II, ELT-Voting row, Sensitivity column",
+          "literal": "0.65"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part II, ELT-Voting row, Specificity column",
+          "literal": "0.8"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The accuracy of a machine learning classification algorithm is to measure how often the algorithm classifies a data point correctly."
+      }
+    },
+    {
+      "id": "chk-t3-acc-identity-ii-elt-bagging",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "0.667 0.76 LDA 0.568 0.518 0.542 0.63 MLP 0.634 0.75 0.692 0.84 ELT-Voting 0.8 0.65 0.725 0.82 ELT-Bagging 0.75 0.582 0.67 0.90 ELT-Boosting 0.75 0.682 0.717 0.86 ELT-Stacking 0.884 0.684 0.783 0.82",
+        "anchored_numbers": [
+          "0.67",
+          "0.582",
+          "0.75"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.67,
+        "reported_recall": 0.582,
+        "reported_specificity": 0.75,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part II, ELT-Bagging row, Accuracy column",
+          "literal": "0.67"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part II, ELT-Bagging row, Sensitivity column",
+          "literal": "0.582"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part II, ELT-Bagging row, Specificity column",
+          "literal": "0.75"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The accuracy of a machine learning classification algorithm is to measure how often the algorithm classifies a data point correctly."
+      }
+    },
+    {
+      "id": "chk-t3-acc-identity-ii-elt-boosting",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "MLP 0.634 0.75 0.692 0.84 ELT-Voting 0.8 0.65 0.725 0.82 ELT-Bagging 0.75 0.582 0.67 0.90 ELT-Boosting 0.75 0.682 0.717 0.86 ELT-Stacking 0.884 0.684 0.783 0.82",
+        "anchored_numbers": [
+          "0.717",
+          "0.682",
+          "0.75"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.717,
+        "reported_recall": 0.682,
+        "reported_specificity": 0.75,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part II, ELT-Boosting row, Accuracy column",
+          "literal": "0.717"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part II, ELT-Boosting row, Sensitivity column",
+          "literal": "0.682"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part II, ELT-Boosting row, Specificity column",
+          "literal": "0.75"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The accuracy of a machine learning classification algorithm is to measure how often the algorithm classifies a data point correctly."
+      }
+    },
+    {
+      "id": "chk-t3-acc-identity-ii-elt-stacking",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0003']",
+        "verbatim_quote": "ELT-Voting 0.8 0.65 0.725 0.82 ELT-Bagging 0.75 0.582 0.67 0.90 ELT-Boosting 0.75 0.682 0.717 0.86 ELT-Stacking 0.884 0.684 0.783 0.82",
+        "anchored_numbers": [
+          "0.783",
+          "0.684",
+          "0.884"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "(and further in the sub-groups of remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3",
+          "anchored_numbers": [
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.783,
+        "reported_recall": 0.684,
+        "reported_specificity": 0.884,
+        "n_positive": 36,
+        "n_negative": 36,
+        "decimals": 3
+      },
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Table 3 Part II, ELT-Stacking row, Accuracy column",
+          "literal": "0.783"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Table 3 Part II, ELT-Stacking row, Sensitivity column",
+          "literal": "0.684"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "cell": "Table 3 Part II, ELT-Stacking row, Specificity column",
+          "literal": "0.884"
+        },
+        "n_positive": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "n_negative": {
+          "locator": 1,
+          "cell": "Table 1 header, Controls (N = 36)",
+          "literal": "36"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The accuracy of a machine learning classification algorithm is to measure how often the algorithm classifies a data point correctly."
+      }
+    },
+    {
+      "id": "chk-t1-adhd-total-subgroup",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "verbatim_quote": "0.001 Hyperactive/impulsive 42.97 (6.2) 53.64 (12.9) <0.001 46.17 (9.0) 61.11 (12.0) <0.001 ADHD Total 43.89 (8.2) 56.5 (14.7) <0.001 42.61 (7.5) 54.33 (8.8) <0.001 ADHD semistructured interview (number of",
+        "anchored_numbers": [
+          "56.5",
+          "14.7",
+          "42.61",
+          "7.5",
+          "54.33",
+          "8.8"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3 (2.3) 24.66 (2.0) 0.48 24.79 (2.2) 24.52",
+          "anchored_numbers": [
+            "18",
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 18,
+            "mean": 42.61,
+            "sd": 7.5
+          },
+          {
+            "n": 18,
+            "mean": 54.33,
+            "sd": 8.8
+          }
+        ],
+        "total_n": 36,
+        "total_mean": 56.5,
+        "total_sd": 14.7,
+        "mean_decimals": 1,
+        "sd_decimals": 1,
+        "missing_data_disclosed": false
+      },
+      "input_bindings": {
+        "subgroups.0.n": {
+          "locator": 1,
+          "cell": "Table 1 header, Remitted (N = 18)",
+          "literal": "18"
+        },
+        "subgroups.1.n": {
+          "locator": 1,
+          "cell": "Table 1 header, Persistent (N = 18)",
+          "literal": "18"
+        },
+        "total_n": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "subgroups.0.mean": {
+          "locator": 0,
+          "cell": "Table 1, ADHD Total row, remitter mean",
+          "literal": "42.61"
+        },
+        "subgroups.1.mean": {
+          "locator": 0,
+          "cell": "Table 1, ADHD Total row, persister mean",
+          "literal": "54.33"
+        },
+        "total_mean": {
+          "locator": 0,
+          "cell": "Table 1, ADHD Total row, ADHD mean",
+          "literal": "56.5"
+        },
+        "total_sd": {
+          "locator": 0,
+          "cell": "Table 1, ADHD Total row, ADHD SD",
+          "literal": "14.7"
+        }
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "Not a CI test. The Methods state that the 36 probands are split into 18 remitters and 18 persisters, so the overall mean is a weighted mean of the two subgroup means and must lie between 42.61 and 54.33 for any subset of those probands. The printed 56.5 lies above 54.33, so no subset, with or without missing data, gives it. The equal-n value is (42.61 + 54.33)/2 = 48.47.",
+        "rounding_precision_and_catchment_verified": "Subgroup means are printed to two decimals and the overall mean to one. The kernel used one decimal (tolerance 0.10); the gap is 8.03. Catchment not applicable.",
+        "table_or_methods_quote": "Among the 36 ADHD probands, 18 were classified as ADHD remitters, who were endorsed no more than 3 inattentive or 3 hyperactive/impulsive symptoms in adulthood"
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic",
+      "counterfactual_summary": "Remitter mean 42.61 and persister mean 54.33, each n = 18, give an overall mean of 48.47. The printed overall mean is 56.5, 8.03 higher, against a rounding tolerance of 0.10. Because 56.5 is above both subgroup means, no split of the 36 probands can produce it. The kernel also flags the printed overall SD: the subgroup values bound the overall SD at 9.97 to 10.06, against a printed 14.7. The ADHD total T-score is not an input to the classifiers or to the symptom regressions, so the classification and regression results are not affected."
+    },
+    {
+      "id": "chk-t1-rt-average-subgroup",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "verbatim_quote": "(47.2) 8 (44.4) 9 (50.0) Task performance measures Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Reaction time average 395.8 (53.1) 422.8 (74.3) 0.08 431.1 (67.0) 439.1 (107.8) 0.79 Reaction time std 129.6 (24.8) 137.2 (29.9)",
+        "anchored_numbers": [
+          "422.8",
+          "74.3",
+          "431.1",
+          "67.0",
+          "439.1",
+          "107.8"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3 (2.3) 24.66 (2.0) 0.48 24.79 (2.2) 24.52",
+          "anchored_numbers": [
+            "18",
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 18,
+            "mean": 431.1,
+            "sd": 67.0
+          },
+          {
+            "n": 18,
+            "mean": 439.1,
+            "sd": 107.8
+          }
+        ],
+        "total_n": 36,
+        "total_mean": 422.8,
+        "total_sd": 74.3,
+        "mean_decimals": 1,
+        "sd_decimals": 1,
+        "missing_data_disclosed": false
+      },
+      "input_bindings": {
+        "subgroups.0.n": {
+          "locator": 1,
+          "cell": "Table 1 header, Remitted (N = 18)",
+          "literal": "18"
+        },
+        "subgroups.1.n": {
+          "locator": 1,
+          "cell": "Table 1 header, Persistent (N = 18)",
+          "literal": "18"
+        },
+        "total_n": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "subgroups.0.mean": {
+          "locator": 0,
+          "cell": "Table 1, Reaction time average row, remitter mean",
+          "literal": "431.1"
+        },
+        "subgroups.1.mean": {
+          "locator": 0,
+          "cell": "Table 1, Reaction time average row, persister mean",
+          "literal": "439.1"
+        },
+        "total_mean": {
+          "locator": 0,
+          "cell": "Table 1, Reaction time average row, ADHD mean",
+          "literal": "422.8"
+        },
+        "total_sd": {
+          "locator": 0,
+          "cell": "Table 1, Reaction time average row, ADHD SD",
+          "literal": "74.3"
+        }
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "Not a CI test. The overall ADHD mean is a weighted mean of the remitter mean (431.1) and the persister mean (439.1), each over 18 probands. Any subset of those probands gives a value between 431.1 and 439.1, so the printed 422.8 cannot arise from any subset, with or without missing data.",
+        "rounding_precision_and_catchment_verified": "All three means and the overall SD are printed to one decimal; the kernel tolerance is 0.10 for the mean. The gap to the lower subgroup mean is 8.3 and to the equal-n mean is 12.3. Catchment not applicable.",
+        "table_or_methods_quote": "Among the 36 ADHD probands, 18 were classified as ADHD remitters, who were endorsed no more than 3 inattentive or 3 hyperactive/impulsive symptoms in adulthood"
+      },
+      "headline_finding_impact": "unclear",
+      "severity_tier": "tier2_table_arithmetic",
+      "counterfactual_summary": "Remitter mean 431.1 and persister mean 439.1 (each n = 18) bound the overall ADHD mean to the interval 431.1 to 439.1; the printed overall mean is 422.8, outside that interval. The equal-n mean is 435.1. The kernel also flags the printed overall SD 74.3 against a bound of 88.50 to 88.60. The Results state that task performance did not differ between groups (p > 0.05). The controls-versus-ADHD p of 0.08 was computed from the printed 422.8; with a mean of 435.1 and the printed SD of 74.3, the Welch t is about 2.6 (p about 0.01), so that statement depends on which printed ADHD mean is correct. The impact on the no-difference statement is not established."
+    },
+    {
+      "id": "chk-t1-righthanded-count-flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "verbatim_quote": "(3.6) <0.01 N (%) N (%) p N (%) N (%) p Male 31 (86.1) 30 (83.3) 0.74 16 (88.9) 14 (77.8) 0.37 Right-handed 32 (88.9) 32 (88.9) 1 15 (83.3) 16 (88.9) 0.63 Race 0.17 0.59 Caucasian 15 (41.7) 21 (58.3) 9 (50.0)",
+        "anchored_numbers": [
+          "32",
+          "15",
+          "16"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3 (2.3) 24.66 (2.0) 0.48 24.79 (2.2) 24.52",
+          "anchored_numbers": [
+            "18",
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            15,
+            16
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 32
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Table 1, Right-handed row, remitter count",
+          "literal": "15"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Table 1, Right-handed row, persister count",
+          "literal": "16"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Table 1, Right-handed row, ADHD count",
+          "literal": "32"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Methods state that the 36 ADHD probands were split into 18 remitters and 18 persisters, and Table 1 prints the handedness count for all 36 ADHD probands (32) and for each subgroup (15 and 16).",
+        "alternative_explanation_checked": "An unanswered handedness item would lower a subgroup count and the ADHD total together, so it cannot make the two subgroup counts sum to less than the total. Each printed subgroup percentage uses 18 as its denominator (83.3 = 15/18, 88.9 = 16/18), and 88.9 reproduces only from 32 of 36 (31 gives 86.1, 33 gives 91.7). Table 1 prints no missing-data count for handedness."
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic",
+      "counterfactual_summary": "Parts 15 and 16 sum to 31; the printed ADHD total is 32. The implied non-right-handed count is 5 (3 + 2) against 4 printed (36 - 32). The percentages 83.3 and 88.9 reproduce from 15 and 16 over 18, and 88.9 reproduces only from 32 of 36, so no single-digit change to the printed counts closes the gap while keeping the printed percentages. The handedness covariate is not used in the classifiers or the regressions."
+    },
+    {
+      "id": "chk-t1-age-subgroup",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "verbatim_quote": "= 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3 (2.3) 24.66 (2.0) 0.48 24.79 (2.2) 24.52 (2.0) 0.7 Full-scale IQ 103.83(15.4) 97.96 (14.1) 0.1 99.22 (14.9)",
+        "anchored_numbers": [
+          "24.66",
+          "2.0",
+          "24.79",
+          "2.2",
+          "24.52",
+          "2.0"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3 (2.3) 24.66 (2.0) 0.48 24.79 (2.2) 24.52",
+          "anchored_numbers": [
+            "18",
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 18,
+            "mean": 24.79,
+            "sd": 2.2
+          },
+          {
+            "n": 18,
+            "mean": 24.52,
+            "sd": 2.0
+          }
+        ],
+        "total_n": 36,
+        "total_mean": 24.66,
+        "total_sd": 2.0,
+        "mean_decimals": 2,
+        "sd_decimals": 1,
+        "missing_data_disclosed": false
+      },
+      "input_bindings": {
+        "subgroups.0.n": {
+          "locator": 1,
+          "cell": "Table 1 header, Remitted (N = 18)",
+          "literal": "18"
+        },
+        "subgroups.1.n": {
+          "locator": 1,
+          "cell": "Table 1 header, Persistent (N = 18)",
+          "literal": "18"
+        },
+        "total_n": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "subgroups.0.mean": {
+          "locator": 0,
+          "cell": "Table 1, Age row, remitter mean",
+          "literal": "24.79"
+        },
+        "subgroups.1.mean": {
+          "locator": 0,
+          "cell": "Table 1, Age row, persister mean",
+          "literal": "24.52"
+        },
+        "total_mean": {
+          "locator": 0,
+          "cell": "Table 1, Age row, ADHD mean",
+          "literal": "24.66"
+        },
+        "total_sd": {
+          "locator": 0,
+          "cell": "Table 1, Age row, ADHD SD",
+          "literal": "2.0"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Among the 36 ADHD probands, 18 were classified as ADHD remitters, who were endorsed no more than 3 inattentive or 3 hyperactive/impulsive symptoms in adulthood"
+      },
+      "counterfactual_summary": "Overall mean 24.66 against the remitter and persister means (24.79, 24.52, each n = 18): the equal-n weighted mean is within the printed rounding tolerance of the overall value. The kernel's pooled-SD bound also contains the printed overall SD."
+    },
+    {
+      "id": "chk-t1-fsiq-subgroup",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "verbatim_quote": "Mean (SD) p Mean (SD) Mean (SD) p Age 24.3 (2.3) 24.66 (2.0) 0.48 24.79 (2.2) 24.52 (2.0) 0.7 Full-scale IQ 103.83(15.4) 97.96 (14.1) 0.1 99.22 (14.9) 96.71 (13.6) 0.6 Conners’ Adult ADHD Rating Scale (T score)",
+        "anchored_numbers": [
+          "97.96",
+          "14.1",
+          "99.22",
+          "14.9",
+          "96.71",
+          "13.6"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3 (2.3) 24.66 (2.0) 0.48 24.79 (2.2) 24.52",
+          "anchored_numbers": [
+            "18",
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 18,
+            "mean": 99.22,
+            "sd": 14.9
+          },
+          {
+            "n": 18,
+            "mean": 96.71,
+            "sd": 13.6
+          }
+        ],
+        "total_n": 36,
+        "total_mean": 97.96,
+        "total_sd": 14.1,
+        "mean_decimals": 2,
+        "sd_decimals": 1,
+        "missing_data_disclosed": false
+      },
+      "input_bindings": {
+        "subgroups.0.n": {
+          "locator": 1,
+          "cell": "Table 1 header, Remitted (N = 18)",
+          "literal": "18"
+        },
+        "subgroups.1.n": {
+          "locator": 1,
+          "cell": "Table 1 header, Persistent (N = 18)",
+          "literal": "18"
+        },
+        "total_n": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "subgroups.0.mean": {
+          "locator": 0,
+          "cell": "Table 1, Full-scale IQ row, remitter mean",
+          "literal": "99.22"
+        },
+        "subgroups.1.mean": {
+          "locator": 0,
+          "cell": "Table 1, Full-scale IQ row, persister mean",
+          "literal": "96.71"
+        },
+        "total_mean": {
+          "locator": 0,
+          "cell": "Table 1, Full-scale IQ row, ADHD mean",
+          "literal": "97.96"
+        },
+        "total_sd": {
+          "locator": 0,
+          "cell": "Table 1, Full-scale IQ row, ADHD SD",
+          "literal": "14.1"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Among the 36 ADHD probands, 18 were classified as ADHD remitters, who were endorsed no more than 3 inattentive or 3 hyperactive/impulsive symptoms in adulthood"
+      },
+      "counterfactual_summary": "Overall mean 97.96 against the remitter and persister means (99.22, 96.71, each n = 18): the equal-n weighted mean is within the printed rounding tolerance of the overall value. The kernel's pooled-SD bound also contains the printed overall SD."
+    },
+    {
+      "id": "chk-t1-inatt-subgroup",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "verbatim_quote": "97.96 (14.1) 0.1 99.22 (14.9) 96.71 (13.6) 0.6 Conners’ Adult ADHD Rating Scale (T score) Inattentive 45.75 (8.8) 56.5 (13.2) <0.001 49.83 (10.9) 63.17 (12.0) 0.001 Hyperactive/impulsive 42.97 (6.2) 53.64",
+        "anchored_numbers": [
+          "56.5",
+          "13.2",
+          "49.83",
+          "10.9",
+          "63.17",
+          "12.0"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3 (2.3) 24.66 (2.0) 0.48 24.79 (2.2) 24.52",
+          "anchored_numbers": [
+            "18",
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 18,
+            "mean": 49.83,
+            "sd": 10.9
+          },
+          {
+            "n": 18,
+            "mean": 63.17,
+            "sd": 12.0
+          }
+        ],
+        "total_n": 36,
+        "total_mean": 56.5,
+        "total_sd": 13.2,
+        "mean_decimals": 1,
+        "sd_decimals": 1,
+        "missing_data_disclosed": false
+      },
+      "input_bindings": {
+        "subgroups.0.n": {
+          "locator": 1,
+          "cell": "Table 1 header, Remitted (N = 18)",
+          "literal": "18"
+        },
+        "subgroups.1.n": {
+          "locator": 1,
+          "cell": "Table 1 header, Persistent (N = 18)",
+          "literal": "18"
+        },
+        "total_n": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "subgroups.0.mean": {
+          "locator": 0,
+          "cell": "Table 1, Inattentive T-score row, remitter mean",
+          "literal": "49.83"
+        },
+        "subgroups.1.mean": {
+          "locator": 0,
+          "cell": "Table 1, Inattentive T-score row, persister mean",
+          "literal": "63.17"
+        },
+        "total_mean": {
+          "locator": 0,
+          "cell": "Table 1, Inattentive T-score row, ADHD mean",
+          "literal": "56.5"
+        },
+        "total_sd": {
+          "locator": 0,
+          "cell": "Table 1, Inattentive T-score row, ADHD SD",
+          "literal": "13.2"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Among the 36 ADHD probands, 18 were classified as ADHD remitters, who were endorsed no more than 3 inattentive or 3 hyperactive/impulsive symptoms in adulthood"
+      },
+      "counterfactual_summary": "Overall mean 56.5 against the remitter and persister means (49.83, 63.17, each n = 18): the equal-n weighted mean is within the printed rounding tolerance of the overall value. The kernel's pooled-SD bound also contains the printed overall SD."
+    },
+    {
+      "id": "chk-t1-hyper-subgroup",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "verbatim_quote": "Scale (T score) Inattentive 45.75 (8.8) 56.5 (13.2) <0.001 49.83 (10.9) 63.17 (12.0) 0.001 Hyperactive/impulsive 42.97 (6.2) 53.64 (12.9) <0.001 46.17 (9.0) 61.11 (12.0) <0.001 ADHD Total 43.89 (8.2) 56.5 (14.7) <0.001",
+        "anchored_numbers": [
+          "53.64",
+          "12.9",
+          "46.17",
+          "9.0",
+          "61.11",
+          "12.0"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3 (2.3) 24.66 (2.0) 0.48 24.79 (2.2) 24.52",
+          "anchored_numbers": [
+            "18",
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 18,
+            "mean": 46.17,
+            "sd": 9.0
+          },
+          {
+            "n": 18,
+            "mean": 61.11,
+            "sd": 12.0
+          }
+        ],
+        "total_n": 36,
+        "total_mean": 53.64,
+        "total_sd": 12.9,
+        "mean_decimals": 2,
+        "sd_decimals": 1,
+        "missing_data_disclosed": false
+      },
+      "input_bindings": {
+        "subgroups.0.n": {
+          "locator": 1,
+          "cell": "Table 1 header, Remitted (N = 18)",
+          "literal": "18"
+        },
+        "subgroups.1.n": {
+          "locator": 1,
+          "cell": "Table 1 header, Persistent (N = 18)",
+          "literal": "18"
+        },
+        "total_n": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "subgroups.0.mean": {
+          "locator": 0,
+          "cell": "Table 1, Hyperactive/impulsive T-score row, remitter mean",
+          "literal": "46.17"
+        },
+        "subgroups.1.mean": {
+          "locator": 0,
+          "cell": "Table 1, Hyperactive/impulsive T-score row, persister mean",
+          "literal": "61.11"
+        },
+        "total_mean": {
+          "locator": 0,
+          "cell": "Table 1, Hyperactive/impulsive T-score row, ADHD mean",
+          "literal": "53.64"
+        },
+        "total_sd": {
+          "locator": 0,
+          "cell": "Table 1, Hyperactive/impulsive T-score row, ADHD SD",
+          "literal": "12.9"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Among the 36 ADHD probands, 18 were classified as ADHD remitters, who were endorsed no more than 3 inattentive or 3 hyperactive/impulsive symptoms in adulthood"
+      },
+      "counterfactual_summary": "Overall mean 53.64 against the remitter and persister means (46.17, 61.11, each n = 18): the equal-n weighted mean is within the printed rounding tolerance of the overall value. The kernel's pooled-SD bound also contains the printed overall SD."
+    },
+    {
+      "id": "chk-t1-rtstd-subgroup",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "verbatim_quote": "(SD) p Reaction time average 395.8 (53.1) 422.8 (74.3) 0.08 431.1 (67.0) 439.1 (107.8) 0.79 Reaction time std 129.6 (24.8) 137.2 (29.9) 0.25 136.2 (27.6) 138.2 (32.8) 0.84 Anticipation error 1.86 (2.1) 1.74 (1.6)",
+        "anchored_numbers": [
+          "137.2",
+          "29.9",
+          "136.2",
+          "27.6",
+          "138.2",
+          "32.8"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3 (2.3) 24.66 (2.0) 0.48 24.79 (2.2) 24.52",
+          "anchored_numbers": [
+            "18",
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 18,
+            "mean": 136.2,
+            "sd": 27.6
+          },
+          {
+            "n": 18,
+            "mean": 138.2,
+            "sd": 32.8
+          }
+        ],
+        "total_n": 36,
+        "total_mean": 137.2,
+        "total_sd": 29.9,
+        "mean_decimals": 1,
+        "sd_decimals": 1,
+        "missing_data_disclosed": false
+      },
+      "input_bindings": {
+        "subgroups.0.n": {
+          "locator": 1,
+          "cell": "Table 1 header, Remitted (N = 18)",
+          "literal": "18"
+        },
+        "subgroups.1.n": {
+          "locator": 1,
+          "cell": "Table 1 header, Persistent (N = 18)",
+          "literal": "18"
+        },
+        "total_n": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "subgroups.0.mean": {
+          "locator": 0,
+          "cell": "Table 1, Reaction time SD row, remitter mean",
+          "literal": "136.2"
+        },
+        "subgroups.1.mean": {
+          "locator": 0,
+          "cell": "Table 1, Reaction time SD row, persister mean",
+          "literal": "138.2"
+        },
+        "total_mean": {
+          "locator": 0,
+          "cell": "Table 1, Reaction time SD row, ADHD mean",
+          "literal": "137.2"
+        },
+        "total_sd": {
+          "locator": 0,
+          "cell": "Table 1, Reaction time SD row, ADHD SD",
+          "literal": "29.9"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Among the 36 ADHD probands, 18 were classified as ADHD remitters, who were endorsed no more than 3 inattentive or 3 hyperactive/impulsive symptoms in adulthood"
+      },
+      "counterfactual_summary": "Overall mean 137.2 against the remitter and persister means (136.2, 138.2, each n = 18): the equal-n weighted mean is within the printed rounding tolerance of the overall value. The kernel's pooled-SD bound also contains the printed overall SD."
+    },
+    {
+      "id": "chk-t1-antic-subgroup",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "verbatim_quote": "(107.8) 0.79 Reaction time std 129.6 (24.8) 137.2 (29.9) 0.25 136.2 (27.6) 138.2 (32.8) 0.84 Anticipation error 1.86 (2.1) 1.74 (1.6) 0.78 1.69 (1.6) 1.78 (1.7) 0.88 Commission error 0.33 (0.8) 0.85 (1.4) 0.07 0.75",
+        "anchored_numbers": [
+          "1.74",
+          "1.6",
+          "1.69",
+          "1.6",
+          "1.78",
+          "1.7"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3 (2.3) 24.66 (2.0) 0.48 24.79 (2.2) 24.52",
+          "anchored_numbers": [
+            "18",
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 18,
+            "mean": 1.69,
+            "sd": 1.6
+          },
+          {
+            "n": 18,
+            "mean": 1.78,
+            "sd": 1.7
+          }
+        ],
+        "total_n": 36,
+        "total_mean": 1.74,
+        "total_sd": 1.6,
+        "mean_decimals": 2,
+        "sd_decimals": 1,
+        "missing_data_disclosed": false
+      },
+      "input_bindings": {
+        "subgroups.0.n": {
+          "locator": 1,
+          "cell": "Table 1 header, Remitted (N = 18)",
+          "literal": "18"
+        },
+        "subgroups.1.n": {
+          "locator": 1,
+          "cell": "Table 1 header, Persistent (N = 18)",
+          "literal": "18"
+        },
+        "total_n": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "subgroups.0.mean": {
+          "locator": 0,
+          "cell": "Table 1, Anticipation error row, remitter mean",
+          "literal": "1.69"
+        },
+        "subgroups.1.mean": {
+          "locator": 0,
+          "cell": "Table 1, Anticipation error row, persister mean",
+          "literal": "1.78"
+        },
+        "total_mean": {
+          "locator": 0,
+          "cell": "Table 1, Anticipation error row, ADHD mean",
+          "literal": "1.74"
+        },
+        "total_sd": {
+          "locator": 0,
+          "cell": "Table 1, Anticipation error row, ADHD SD",
+          "literal": "1.6"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Among the 36 ADHD probands, 18 were classified as ADHD remitters, who were endorsed no more than 3 inattentive or 3 hyperactive/impulsive symptoms in adulthood"
+      },
+      "counterfactual_summary": "Overall mean 1.74 against the remitter and persister means (1.69, 1.78, each n = 18): the equal-n weighted mean is within the printed rounding tolerance of the overall value. The kernel's pooled-SD bound also contains the printed overall SD."
+    },
+    {
+      "id": "chk-t1-comm-subgroup",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "verbatim_quote": "138.2 (32.8) 0.84 Anticipation error 1.86 (2.1) 1.74 (1.6) 0.78 1.69 (1.6) 1.78 (1.7) 0.88 Commission error 0.33 (0.8) 0.85 (1.4) 0.07 0.75 (1.6) 0.94 (1.3) 0.7 Omission error 4.97 (5.8) 8 (10.8) 0.15 4.38 (4.0)",
+        "anchored_numbers": [
+          "0.85",
+          "1.4",
+          "0.75",
+          "1.6",
+          "0.94",
+          "1.3"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3 (2.3) 24.66 (2.0) 0.48 24.79 (2.2) 24.52",
+          "anchored_numbers": [
+            "18",
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 18,
+            "mean": 0.75,
+            "sd": 1.6
+          },
+          {
+            "n": 18,
+            "mean": 0.94,
+            "sd": 1.3
+          }
+        ],
+        "total_n": 36,
+        "total_mean": 0.85,
+        "total_sd": 1.4,
+        "mean_decimals": 2,
+        "sd_decimals": 1,
+        "missing_data_disclosed": false
+      },
+      "input_bindings": {
+        "subgroups.0.n": {
+          "locator": 1,
+          "cell": "Table 1 header, Remitted (N = 18)",
+          "literal": "18"
+        },
+        "subgroups.1.n": {
+          "locator": 1,
+          "cell": "Table 1 header, Persistent (N = 18)",
+          "literal": "18"
+        },
+        "total_n": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "subgroups.0.mean": {
+          "locator": 0,
+          "cell": "Table 1, Commission error row, remitter mean",
+          "literal": "0.75"
+        },
+        "subgroups.1.mean": {
+          "locator": 0,
+          "cell": "Table 1, Commission error row, persister mean",
+          "literal": "0.94"
+        },
+        "total_mean": {
+          "locator": 0,
+          "cell": "Table 1, Commission error row, ADHD mean",
+          "literal": "0.85"
+        },
+        "total_sd": {
+          "locator": 0,
+          "cell": "Table 1, Commission error row, ADHD SD",
+          "literal": "1.4"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Among the 36 ADHD probands, 18 were classified as ADHD remitters, who were endorsed no more than 3 inattentive or 3 hyperactive/impulsive symptoms in adulthood"
+      },
+      "counterfactual_summary": "Overall mean 0.85 against the remitter and persister means (0.75, 0.94, each n = 18): the equal-n weighted mean is within the printed rounding tolerance of the overall value. The kernel's pooled-SD bound also contains the printed overall SD."
+    },
+    {
+      "id": "chk-t1-omis-subgroup",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7076568",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='tbl0001']",
+        "verbatim_quote": "(1.6) 1.78 (1.7) 0.88 Commission error 0.33 (0.8) 0.85 (1.4) 0.07 0.75 (1.6) 0.94 (1.3) 0.7 Omission error 4.97 (5.8) 8 (10.8) 0.15 4.38 (4.0) 11.22 (13.8) 0.06",
+        "anchored_numbers": [
+          "8",
+          "10.8",
+          "4.38",
+          "4.0",
+          "11.22",
+          "13.8"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7076568",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='tbl0001']",
+          "verbatim_quote": "remitters and persisters of the ADHD probands). Table 1 Controls ( N = 36) ADHD ( N = 36) Remitted ( N = 18) Persistent ( N = 18) Mean (SD) Mean (SD) p Mean (SD) Mean (SD) p Age 24.3 (2.3) 24.66 (2.0) 0.48 24.79 (2.2) 24.52",
+          "anchored_numbers": [
+            "18",
+            "36"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 18,
+            "mean": 4.38,
+            "sd": 4.0
+          },
+          {
+            "n": 18,
+            "mean": 11.22,
+            "sd": 13.8
+          }
+        ],
+        "total_n": 36,
+        "total_mean": 8.0,
+        "total_sd": 10.8,
+        "mean_decimals": 0,
+        "sd_decimals": 1,
+        "missing_data_disclosed": false
+      },
+      "input_bindings": {
+        "subgroups.0.n": {
+          "locator": 1,
+          "cell": "Table 1 header, Remitted (N = 18)",
+          "literal": "18"
+        },
+        "subgroups.1.n": {
+          "locator": 1,
+          "cell": "Table 1 header, Persistent (N = 18)",
+          "literal": "18"
+        },
+        "total_n": {
+          "locator": 1,
+          "cell": "Table 1 header, ADHD (N = 36)",
+          "literal": "36"
+        },
+        "subgroups.0.mean": {
+          "locator": 0,
+          "cell": "Table 1, Omission error row, remitter mean",
+          "literal": "4.38"
+        },
+        "subgroups.1.mean": {
+          "locator": 0,
+          "cell": "Table 1, Omission error row, persister mean",
+          "literal": "11.22"
+        },
+        "total_mean": {
+          "locator": 0,
+          "cell": "Table 1, Omission error row, ADHD mean",
+          "literal": "8"
+        },
+        "total_sd": {
+          "locator": 0,
+          "cell": "Table 1, Omission error row, ADHD SD",
+          "literal": "10.8"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Among the 36 ADHD probands, 18 were classified as ADHD remitters, who were endorsed no more than 3 inattentive or 3 hyperactive/impulsive symptoms in adulthood"
+      },
+      "counterfactual_summary": "Overall mean 8 against the remitter and persister means (4.38, 11.22, each n = 18): the equal-n weighted mean is within the printed rounding tolerance of the overall value. The kernel's pooled-SD bound also contains the printed overall SD."
+    }
+  ],
+  "severity_tier": "tier2_table_arithmetic",
+  "headline_finding_impact": "unclear",
+  "headline_finding_note": "The classifier ranking and ensemble results are not changed by the sealed values. The task no-difference statement depends on which reaction-time mean is correct."
+}
