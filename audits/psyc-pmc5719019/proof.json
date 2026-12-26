@@ -1,0 +1,639 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "psyc-pmc5719019",
+  "track": "psych-behavior",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Two reported tests in this brain-synchrony study do not match their own printed numbers, though neither changes a conclusion. The conversation-content test prints a chi-square of 0.011 with p = 0.97, but the printed counts give 0.023 and p = 0.99. The effect of behavior condition prints F(2,148) = 7.48 with p = 0.02, but that F value gives p = 0.0008. The conversation-content percentages and the group effect, F(1,148) = 12.64, reproduce. Several t-tests and correlations could only be checked by hand because their degrees of freedom are not printed.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The chi-square concerns a control comparison and is far from 0.05 under both values. The condition effect stays significant at 0.05 under both the printed and the recomputed p.",
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "ANOVA main effect of group, F(1,148) = 12.64, p = 0.00.",
+      "location": ".//sec[@id='Sec2']",
+      "status": "pass",
+      "check_id": "chk-1"
+    },
+    {
+      "role": "table",
+      "claim": "Conversation content counts for couples (11, 8, 5 of 24) with printed percentages.",
+      "location": ".//sec[@id='Sec2']",
+      "status": "pass",
+      "check_id": "chk-5"
+    },
+    {
+      "role": "table",
+      "claim": "Conversation content counts for strangers (12, 8, 5 of 25 pairs) with printed percentages.",
+      "location": ".//sec[@id='Sec2']",
+      "status": "pass",
+      "check_id": "chk-6"
+    },
+    {
+      "role": "table",
+      "claim": "Conversation content chi-square, printed x2 = 0.011 and p = 0.97, against the 2 x 3 counts.",
+      "location": ".//sec[@id='Sec2']",
+      "status": "discrepancy",
+      "check_id": "chk-10"
+    },
+    {
+      "role": "primary",
+      "claim": "Paired and between-group t-tests (couples and strangers rest-to-interaction p values 0.00075 and 0.0878; gaze t = 19.86, p = 0.0001; positive affect t = 0.71, p = 0.6089).",
+      "location": ".//sec[@id='Sec2']",
+      "status": "inconclusive",
+      "reason": "Degrees of freedom follow from the printed group sizes (N minus 1 or N minus 2), but the binding gate accepts only a printed N minus the constant 2, so these t-tests cannot be bound and were not sealed. Hand recomputation is in the report."
+    },
+    {
+      "role": "primary",
+      "claim": "ANOVA condition main effect, F(2,148) = 7.48, p = 0.02.",
+      "location": ".//sec[@id='Sec2']",
+      "status": "discrepancy",
+      "check_id": "chk-11"
+    },
+    {
+      "role": "primary",
+      "claim": "Within-group and between-group correlations (R values with p values).",
+      "location": ".//sec[@id='Sec2']",
+      "status": "inconclusive",
+      "reason": "The coefficient type is not stated for each correlation. Fig. 3 captions print 24 or 25 dyads for three of them, but a Spearman p value depends on the approximation used, so these are hand-checked only."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract makes qualitative claims only; it prints no test statistic.",
+      "location": ".//abstract",
+      "status": "explained",
+      "reason": "No numerical claim to test."
+    },
+    {
+      "role": "figure",
+      "claim": "Figures 1 to 3 (topographies, gaze and affect bar plots, correlation scatter plots).",
+      "location": ".//fig",
+      "status": "untested",
+      "reason": "Figure images not read; no value taken from them."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Tables 2 and 3 (gaze and affect percentages; questionnaire correlations).",
+      "location": ".//supplementary-material",
+      "status": "unavailable",
+      "reason": "Not retrieved for this audit."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "ANOVA main effect of group, F(1,148) = 12.64, printed p = 0.00 (recomputed 0.00051, consistent at two decimals).",
+      "source_locator": {
+        "source_id": "pmc_pmc5719019",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "condition (gaze, affect, none) as the between-subject factors. Main effects were found for group, F (1,148) = 12.64, p = 0.00, and condition, F (2,148) = 7.48, p = 0.02, pointing to the effect of these key nonverbal",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "1",
+          "148",
+          "12.64",
+          "0.00"
+        ]
+      },
+      "params": {
+        "test_type": "f",
+        "stat": 12.64,
+        "df1": 1,
+        "df2": 148,
+        "reported_p": 0.0,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "stat_decimals": 2,
+        "df1_decimals": 0,
+        "df2_decimals": 0
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "ANOVA group main effect F",
+          "literal": "12.64"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "ANOVA group main effect numerator df",
+          "literal": "1"
+        },
+        "df2": {
+          "locator": 0,
+          "cell": "ANOVA error df",
+          "literal": "148"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "ANOVA group main effect p",
+          "literal": "0.00"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "corresponding behavioral data, including questionnaires, gaze, and affect variables. First, we performed an ANOVA with gamma synchrony as the dependent variable and group (couples vs strangers), and condition (gaze, affect, none) as the between-subject"
+      }
+    },
+    {
+      "id": "chk-5",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Conversation content, couples (11, 8, 5 of 24): printed counts reproduce their printed percentages.",
+      "source_locator": {
+        "source_id": "pmc_pmc5719019",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "between groups was found in the content of the conversation (see below Method). Among couples, 11 couples engaged in practical discussion that consisted of practical plans and considerations (45.8%), conversation in 8 couples was of the emotional type and involved the expression of feelings",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "11",
+          "45.8"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5719019",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "considerations (45.8%), conversation in 8 couples was of the emotional type and involved the expression of feelings and desires (33.3%), and 5 couples engaged in a reminiscent conversation that focused around sharing past memories",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "33.3"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5719019",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "was of the emotional type and involved the expression of feelings and desires (33.3%), and 5 couples engaged in a reminiscent conversation that focused around sharing past memories (20.8%). Among strangers, 12 pairs engaged in a practical conversation (48%), 8 pairs in an emotional",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "5",
+            "20.8"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5719019",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "least 12 years of education, and had no current psychopathology. The final “couples” group included 24 heterosexual couples (48 participants) who were romantically involved for at least one year. Couples were together",
+          "xpath": ".//sec[@id='Sec12']",
+          "anchored_numbers": [
+            "24"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            11,
+            8,
+            5
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 11,
+            "denominator": 24,
+            "reported_pct": 45.8,
+            "decimals": 1
+          },
+          {
+            "count": 8,
+            "denominator": 24,
+            "reported_pct": 33.3,
+            "decimals": 1
+          },
+          {
+            "count": 5,
+            "denominator": 24,
+            "reported_pct": 20.8,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "couples practical conversation count",
+          "literal": "11"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "couples emotional conversation count",
+          "literal": "8"
+        },
+        "table.0.2": {
+          "locator": 2,
+          "cell": "couples reminiscent conversation count",
+          "literal": "5"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "couples practical count",
+          "literal": "11"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 3,
+          "cell": "couples n",
+          "literal": "24"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "couples practical percentage",
+          "literal": "45.8"
+        },
+        "reported_percentages.1.count": {
+          "locator": 1,
+          "cell": "couples emotional count",
+          "literal": "8"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 3,
+          "cell": "couples n",
+          "literal": "24"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 1,
+          "cell": "couples emotional percentage",
+          "literal": "33.3"
+        },
+        "reported_percentages.2.count": {
+          "locator": 2,
+          "cell": "couples reminiscent count",
+          "literal": "5"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 3,
+          "cell": "couples n",
+          "literal": "24"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 2,
+          "cell": "couples reminiscent percentage",
+          "literal": "20.8"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "(couples vs strangers), and condition (gaze, affect, none) as the between-subject factors. Following, t-tests explored differences between groups’ averaged values (see Results section for data on group and Fig. 2 for data on condition)."
+      }
+    },
+    {
+      "id": "chk-6",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Conversation content, strangers (12, 8, 5 of 25 pairs): printed counts reproduce their printed percentages.",
+      "source_locator": {
+        "source_id": "pmc_pmc5719019",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "couples engaged in a reminiscent conversation that focused around sharing past memories (20.8%). Among strangers, 12 pairs engaged in a practical conversation (48%), 8 pairs in an emotional conversation (32%), and 5 pairs in a reminiscent conversation (20%).",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "12",
+          "48"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5719019",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "2.7 ± 1.7 years (age 25 ± 4.1 years, 13.5 ± 1.9 years of education). The “strangers” group included 25 males and 25 females who did not meet prior to the experiment and the study was their first social encounter (age",
+          "xpath": ".//sec[@id='Sec12']",
+          "anchored_numbers": [
+            "25"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            12,
+            8,
+            5
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 12,
+            "denominator": 25,
+            "reported_pct": 48,
+            "decimals": 0
+          },
+          {
+            "count": 8,
+            "denominator": 25,
+            "reported_pct": 32,
+            "decimals": 0
+          },
+          {
+            "count": 5,
+            "denominator": 25,
+            "reported_pct": 20,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "strangers practical conversation count",
+          "literal": "12"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "strangers emotional conversation count",
+          "literal": "8"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "strangers reminiscent conversation count",
+          "literal": "5"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "strangers practical count",
+          "literal": "12"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "strangers pairs",
+          "literal": "25"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "strangers practical percentage",
+          "literal": "48"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "strangers emotional count",
+          "literal": "8"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "strangers pairs",
+          "literal": "25"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "strangers emotional percentage",
+          "literal": "32"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "strangers reminiscent count",
+          "literal": "5"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "strangers pairs",
+          "literal": "25"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "strangers reminiscent percentage",
+          "literal": "20"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "(couples vs strangers), and condition (gaze, affect, none) as the between-subject factors. Following, t-tests explored differences between groups’ averaged values (see Results section for data on group and Fig. 2 for data on condition)."
+      }
+    },
+    {
+      "id": "chk-10",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "Conversation content by group: 2 x 3 table of printed counts (couples 11, 8, 5; strangers 12, 8, 5); printed x2 = 0.011, p = 0.97.",
+      "source_locator": {
+        "source_id": "pmc_pmc5719019",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "conversation (20%). No differences in the content of conversation was found among groups (x 2 = 0.011, p = 0.97), suggesting that the difference in neural synchrony between couples and strangers was not",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "0.011",
+          "0.97"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5719019",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "between groups was found in the content of the conversation (see below Method). Among couples, 11 couples engaged in practical discussion that consisted of practical plans and considerations (45.8%), conversation in 8 couples was of the emotional type and involved the expression of feelings",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "11",
+            "45.8"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5719019",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "considerations (45.8%), conversation in 8 couples was of the emotional type and involved the expression of feelings and desires (33.3%), and 5 couples engaged in a reminiscent conversation that focused around sharing past memories",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "33.3"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5719019",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "was of the emotional type and involved the expression of feelings and desires (33.3%), and 5 couples engaged in a reminiscent conversation that focused around sharing past memories (20.8%). Among strangers, 12 pairs engaged in a practical conversation (48%), 8 pairs in an emotional",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "5",
+            "20.8"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5719019",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "couples engaged in a reminiscent conversation that focused around sharing past memories (20.8%). Among strangers, 12 pairs engaged in a practical conversation (48%), 8 pairs in an emotional conversation (32%), and 5 pairs in a reminiscent conversation (20%).",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "12",
+            "48"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5719019",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "least 12 years of education, and had no current psychopathology. The final “couples” group included 24 heterosexual couples (48 participants) who were romantically involved for at least one year. Couples were together",
+          "xpath": ".//sec[@id='Sec12']",
+          "anchored_numbers": [
+            "24"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            11,
+            8,
+            5
+          ],
+          [
+            12,
+            8,
+            5
+          ]
+        ],
+        "reported_p": 0.97,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "test_method": "chi2_uncorrected"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 1,
+          "cell": "couples practical count",
+          "literal": "11"
+        },
+        "table.0.1": {
+          "locator": 2,
+          "cell": "couples emotional count",
+          "literal": "8"
+        },
+        "table.0.2": {
+          "locator": 3,
+          "cell": "couples reminiscent count",
+          "literal": "5"
+        },
+        "table.1.0": {
+          "locator": 4,
+          "cell": "strangers practical count",
+          "literal": "12"
+        },
+        "table.1.1": {
+          "locator": 4,
+          "cell": "strangers emotional count",
+          "literal": "8"
+        },
+        "table.1.2": {
+          "locator": 4,
+          "cell": "strangers reminiscent count",
+          "literal": "5"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "printed p for conversation content",
+          "literal": "0.97"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "least 12 years of education, and had no current psychopathology. The final “couples” group included 24 heterosexual couples (48 participants) who were romantically involved for at least one year. Couples were together"
+      },
+      "counterfactual_summary": "Derived from the printed counts: Pearson x2 = 0.0231 on 2 degrees of freedom, p = 0.9885 (the likelihood-ratio form gives the same values; a continuity correction is not applied to a 2 x 3 table). Printed: x2 = 0.011, p = 0.97. Both the printed statistic and the printed p differ from the recomputed values; the printed p (0.97) is below the unadjusted p, so no correction explains it. The decision (no difference in content) is unchanged. Row percentages reproduce (checked in separate checks).",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-11",
+      "check_type": "nhst",
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "description": "ANOVA main effect of condition, F(2,148) = 7.48, printed p = 0.02 (recomputed 0.00080).",
+      "source_locator": {
+        "source_id": "pmc_pmc5719019",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Main effects were found for group, F (1,148) = 12.64, p = 0.00, and condition, F (2,148) = 7.48, p = 0.02, pointing to the effect of these key nonverbal behavior on the degree of gamma synchrony.",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "7.48",
+          "0.02"
+        ]
+      },
+      "params": {
+        "test_type": "f",
+        "stat": 7.48,
+        "df1": 2,
+        "df2": 148,
+        "reported_p": 0.02,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "stat_decimals": 2,
+        "df1_decimals": 0,
+        "df2_decimals": 0
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "ANOVA condition main effect F",
+          "literal": "7.48"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "ANOVA condition main effect numerator df",
+          "literal": "2"
+        },
+        "df2": {
+          "locator": 0,
+          "cell": "ANOVA error df",
+          "literal": "148"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "ANOVA condition main effect p",
+          "literal": "0.02"
+        }
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": "The Methods apply an FDR correction to 'the resulting correlation p values', not to the ANOVA. An FDR adjustment would also have to raise the group effect: both ANOVA p values would be multiplied by similar factors, and a factor large enough to move 0.00080 to 0.02 would move the group p of 0.00051 above the printed 0.00 (derived).",
+        "methods_quote": "FDR correction was applied to the resulting correlation p values of comparisons and tested at 0.05 level",
+        "tailedness_verified": "An F test uses the upper tail only."
+      },
+      "counterfactual_summary": "F(2,148) = 7.48 gives p = 0.00080 (derived), which prints as 0.00 at two decimals; the printed value is 0.02. The printed p would need F of about 4.0 at these degrees of freedom (derived). The effect is significant at 0.05 under both values.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    }
+  ],
+  "work_meta": {
+    "title": "Brain-to-Brain Synchrony during Naturalistic Social Interactions.",
+    "doi": "10.1038/s41598-017-17339-5",
+    "pmcid": "PMC5719019",
+    "openalex_id": "",
+    "pub_year": 2017,
+    "journal_name": "Scientific reports",
+    "journal_issn": "2045-2322",
+    "subfield": "Psychology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Sivan Kinreich",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Amir Djalovski",
+        "orcid": "0000-0002-3381-6087",
+        "position": "middle"
+      },
+      {
+        "name": "Lior Kraus",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Yoram Louzoun",
+        "orcid": "0000-0003-1714-6148",
+        "position": "middle"
+      },
+      {
+        "name": "Ruth Feldman",
+        "orcid": "0000-0001-5048-1381",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Yale University Child Study Center",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  }
+}
