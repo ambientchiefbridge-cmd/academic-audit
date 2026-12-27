@@ -1,0 +1,41 @@
+## Target Work & Canonical Source Anchors
+
+The audited article is "Residential Greenness and Cardiovascular Disease Incidence, Readmission, and Mortality" by Chen and colleagues, published in Environmental Health Perspectives in 2020 (DOI 10.1289/ehp6161; PMCID PMC7446772). The canonical source is the PMC full-text JATS XML for this identifier, cached with its source snapshot. The study constructs four population-based cohorts of urban adults in Ontario: a full cohort of 1,362,723 adults, an incidence cohort of 1,290,288 adults free of acute myocardial infarction and heart failure at baseline, and two patient cohorts from the EFFECT study (10,790 AMI survivors and 10,676 heart failure survivors). Exposure is residential green space measured by the Normalized Difference Vegetation Index within 250 metres of each postal code. The primary outputs are fully adjusted hazard ratios scaled to an interquartile increase in NDVI.
+
+The bundle checks the printed counts and percentages in the baseline characteristics table (Table 1), which is the only table in the paper that prints counts alongside percentages for the two population cohorts. Table 2 reports percentages only, and Tables 3 and 4 report hazard ratios with confidence intervals and event counts. The hazard ratios, the abstract and the supplementary material were not recomputed.
+
+![Mechanism: printed counts, cohort denominators and the contingency checks](diagrams/mechanism.svg)
+
+## Audited Claims & Verbatim Quotes
+
+Each checked row is quoted from the Table 1 source text. The header line gives the two cohort sizes, printed as "n = 1,362,723" for the full cohort and "n = 1,290,288" for the incidence cohort. The sex rows print "Male 637,754 47 602,564 47" and "Female 724,969 53 687,724 53", so the printed percentages are whole numbers of the cohort total. Comorbidity rows print counts and integer percentages in the same pattern, for example "Hypertension 402,004 30 350,959 27". The income quintile rows print the same pattern, for example "Lowest 246,244 18 229,155 18" and "Upper 281,947 21 270,057 21". The row for dementia prints "Dementia 25,892 2 19,354 2", so the incidence-cohort cell is the 19,354 count with printed percentage 2.
+
+The Methods state how missing covariate values were handled: "for which we created a separate category of missing values to avoid losing substantial statistical power". The Table 1 footnote states "Note: —, no data; AMI, acute myocardial infarction; HF, heart failure; SD, standard deviation." The footnote contains no statement about rounding, denominators or missing categories.
+
+## Deterministic Forensic Verification
+
+Each printed percentage was recomputed as count divided by the cohort size and rounded half-up to the printed integer. The paper's Table 1 contains 30 printed count-and-percentage cells: 26 in the 13 rows for sex, comorbidities and income quintiles across both cohorts, 3 single-column full-cohort cells (acute myocardial infarction, heart failure and dementia), and 1 incidence-cohort dementia cell. Twenty-nine of the 30 cells reproduce exactly. The one cell that does not reproduce is the incidence-cohort dementia percentage: 19,354 divided by 1,290,288 is 1.49998 percent, which rounds to 1, while the table prints 2.
+
+Two passing checks cover the 29 reproducing cells: one covering the 26 two-cohort cells and one covering the three full-cohort singles. The failing check covers the incidence dementia cell. Each check binds every numeric value it uses to a printed token in a verified source locator. The sex rows sum exactly to each cohort size (637,754 plus 724,969 equals 1,362,723, and 602,564 plus 687,724 equals 1,290,288). The income quintile rows sum to 1,361,905 in the full cohort, 818 below the printed n, and to 1,289,643 in the incidence cohort, 645 below. No missing-income row is printed, so these shortfalls were not sealed as a kernel failure; they are noted as an observation. Table 2 contains no counts, so none of its cells could be bound. Tables 3 and 4 print hazard ratios and event counts, which were not checked against a percentage.
+
+## Counterfactual Mechanism & Sensitivity Analysis
+
+The incidence-cohort dementia cell fails on the count and on the denominator. With the printed count of 19,354, the printed percentage of 2 would require a denominator of 1,290,266 or lower (19,354 divided by 1,290,266 is 1.50000 percent). With the printed denominator of 1,290,288, the printed percentage of 2 would require a count of at least 19,355 (19,355 divided by 1,290,288 is 1.50005 percent). The gap is 0.00002 percentage points below the half-unit boundary, so it is a minimal rounding-scale difference rather than a large numerical shift.
+
+The sensitivity of the finding to the other cells is shown by the passing checks. All 26 two-cohort cells and all 3 full-cohort singles reproduce with the same denominators. The incidence-cohort dementia cell is the only cell whose printed value depends on a count or denominator that does not reproduce the printed rounding.
+
+The printed Results text attributes approximately 32 percent of nonaccidental deaths to cardiovascular causes, and the sentence applies to both cohorts. Recomputed from the Table 3 footnote event counts, the incidence cohort gives 88,263 of 277,174 (31.8 percent), which agrees with the approximate figure, while the full cohort gives 114,208 of 330,560 (34.5 percent). The approximate value therefore fits one cohort and not the other. This was not sealed because the printed figure is approximate and the sentence does not name the cohort it describes.
+
+## Falsification Checks & Alternative Explanations
+
+Three alternative explanations were considered for the incidence-cohort dementia cell. First, a different cohort size could explain the difference. The printed incidence n of 1,290,288 is the same value the paper gives in the header, the Results and the Table 1 footnote, and no alternative size reproduces the printed percentage without changing the count. Second, a missing-value category could alter the denominator. The Methods state that missing values for marital and employment status were held in a separate category, and no such category appears in Table 1 for dementia, so the printed denominator is the cohort size. Third, rounding conventions could explain the cell. Half-up and half-even rounding both give 1 for 1.49998, so the choice of convention does not reconcile the printed value.
+
+The Table 1 footnote does not state that dementia counts are restricted, that the incidence cohort excludes any individuals with dementia at baseline, or that the percentages use a different denominator. The footnote therefore does not explain the difference.
+
+Two additional observations were not sealed. The Discussion states an 11 percent reduction in cardiovascular mortality in the incidence cohort, while the Results report a hazard ratio of 0.90 for the same outcome, which corresponds to a 10 percent reduction. This comparison involves a hazard ratio and cannot be recomputed from the printed counts, so it was not sealed. The income quintile shortfalls noted above were not sealed for the same reason.
+
+## Limitations & Scope of Verdict
+
+The verdict is limited to the printed counts and percentages in the baseline characteristics table and to the cited approximate percentage in the Results. It does not assess the hazard ratios, confidence intervals, model specifications, mediation analysis or subgroup analyses, because the paper prints hazard ratios without standard errors or model output. The abstract and the supplementary material were not recomputed; the supplementary material was not retrieved. Table 2 prints percentages without counts, so its cells cannot be bound to a denominator.
+
+The one sealed discrepancy is a rounding-scale difference of 0.00002 percentage points below the half-unit boundary, in a baseline descriptor. It is recorded at tier 3. The finding does not change the reported hazard ratios and is not judged to affect the headline findings, but this judgment rests on the hazard ratios not being recomputed in this bundle. The verdict makes no claim about the intent of the authors; each entry is a difference between a printed value and a recomputation from the printed counts and denominators.
