@@ -1,0 +1,2137 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc13820706",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "The paper's Table 1 is a demographic table for five cohorts, and the counts in two cohort columns (the PPMI MRI subset and the UM cohort) do not reproduce their printed percentages. For example, 178 White participants out of 197 gives 90.4%, not the printed 90.3%, and in the UM column the printed White share of 81.5% would need a denominator near 119, not the printed 157. Each failing percentage was sealed as a separate contingency check against the printed N; the model results in Tables 2 and 3 were not recomputed.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Descriptive Table 1 percentages only; no AUROC, sensitivity, specificity, PPV or NPV in the abstract is computed from these cells.",
+  "severity_tier": "tier2_table_arithmetic",
+  "work_meta": {
+    "title": "Baseline clinical features outperform structural MRI in predicting rapid cognitive and motor decline in Parkinson's disease.",
+    "doi": "10.1038/s41531-026-01530-5",
+    "pmcid": "PMC13820706",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "NPJ Parkinson's disease",
+    "journal_issn": "2373-8057",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Yusen Wu",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Jose A Santiago",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Tatjana Rundek",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Phuong Nguyen",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Ihtsham U Haq",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Miller School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "Evelyn F. McKnight Brain Institute",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Parkinson's Foundation"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "AUROC and classification metrics for rapid cognitive decline (Task A) and rapid motor decline (Task B)",
+      "location": "Results, prognostic performance; Table 2A and 2B",
+      "status": "untested",
+      "reason": "Test-set predictions and class counts are not printed; PPV and NPV cannot be recomputed without the test-set prevalence. Each printed value lies inside its own CI (93 pairs, checked by hand)."
+    },
+    {
+      "role": "abstract",
+      "claim": "External NPV 0.908 (0.872-0.940) for cognition and 0.863 (0.818-0.901) for motor",
+      "location": "Abstract, Findings; Table 2B",
+      "status": "untested",
+      "reason": "Copied values match Table 2B by hand; no kernel check applies to a text-to-table match alone."
+    },
+    {
+      "role": "table",
+      "claim": "PPMI MRI subset, age: printed 56.1% for '<65' (109) does not equal the exact value over N = 197.",
+      "location": "Table 1, PPMI MRI subset, age",
+      "status": "discrepancy",
+      "check_id": "chk-mri-age-r1"
+    },
+    {
+      "role": "table",
+      "claim": "PPMI MRI subset, age: printed 32.5% for '65-74' (68) does not equal the exact value over N = 197.",
+      "location": "Table 1, PPMI MRI subset, age",
+      "status": "discrepancy",
+      "check_id": "chk-mri-age-r2"
+    },
+    {
+      "role": "table",
+      "claim": "PPMI MRI subset, age: printed 9.4% for '>=75' (20) does not equal the exact value over N = 197.",
+      "location": "Table 1, PPMI MRI subset, age",
+      "status": "discrepancy",
+      "check_id": "chk-mri-age-r3"
+    },
+    {
+      "role": "table",
+      "claim": "PPMI MRI subset, race: printed 90.3% for 'White' (178) does not equal the exact value over N = 197.",
+      "location": "Table 1, PPMI MRI subset, race",
+      "status": "discrepancy",
+      "check_id": "chk-mri-race-r1"
+    },
+    {
+      "role": "table",
+      "claim": "PPMI MRI subset, race: printed 3.1% for 'Black' (6) does not equal the exact value over N = 197.",
+      "location": "Table 1, PPMI MRI subset, race",
+      "status": "discrepancy",
+      "check_id": "chk-mri-race-r2"
+    },
+    {
+      "role": "table",
+      "claim": "PPMI MRI subset, race: printed 2.4% for 'Asian' (4) does not equal the exact value over N = 197.",
+      "location": "Table 1, PPMI MRI subset, race",
+      "status": "discrepancy",
+      "check_id": "chk-mri-race-r3"
+    },
+    {
+      "role": "table",
+      "claim": "PPMI MRI subset, race: printed 3.8% for 'Other (includes multi-racial)' (8) does not equal the exact value over N = 197.",
+      "location": "Table 1, PPMI MRI subset, race",
+      "status": "discrepancy",
+      "check_id": "chk-mri-race-r4"
+    },
+    {
+      "role": "table",
+      "claim": "UM pre-DBS cohort, age: printed 36.3% for '<65' (58) does not equal the exact value over N = 157.",
+      "location": "Table 1, UM pre-DBS cohort, age",
+      "status": "discrepancy",
+      "check_id": "chk-um-age-r1"
+    },
+    {
+      "role": "table",
+      "claim": "UM pre-DBS cohort, sex: printed 28.5% for 'Male' (49) does not equal the exact value over N = 157.",
+      "location": "Table 1, UM pre-DBS cohort, sex",
+      "status": "discrepancy",
+      "check_id": "chk-um-sex-r1"
+    },
+    {
+      "role": "table",
+      "claim": "UM pre-DBS cohort, sex: printed 71.5% for 'Female' (108) does not equal the exact value over N = 157.",
+      "location": "Table 1, UM pre-DBS cohort, sex",
+      "status": "discrepancy",
+      "check_id": "chk-um-sex-r2"
+    },
+    {
+      "role": "table",
+      "claim": "UM pre-DBS cohort, race: printed 81.5% for 'White' (97) does not equal the exact value over N = 157.",
+      "location": "Table 1, UM pre-DBS cohort, race",
+      "status": "discrepancy",
+      "check_id": "chk-um-race-r1"
+    },
+    {
+      "role": "table",
+      "claim": "UM pre-DBS cohort, race: printed 4.2% for 'Black' (5) does not equal the exact value over N = 157.",
+      "location": "Table 1, UM pre-DBS cohort, race",
+      "status": "discrepancy",
+      "check_id": "chk-um-race-r2"
+    },
+    {
+      "role": "table",
+      "claim": "UM pre-DBS cohort, race: printed 2.5% for 'Asian' (3) does not equal the exact value over N = 157.",
+      "location": "Table 1, UM pre-DBS cohort, race",
+      "status": "discrepancy",
+      "check_id": "chk-um-race-r3"
+    },
+    {
+      "role": "table",
+      "claim": "UM pre-DBS cohort, race: printed 2.5% for 'Other (includes multi-racial)' (3) does not equal the exact value over N = 157.",
+      "location": "Table 1, UM pre-DBS cohort, race",
+      "status": "discrepancy",
+      "check_id": "chk-um-race-r4"
+    },
+    {
+      "role": "table",
+      "claim": "UM pre-DBS cohort, Hoehn & Yahr stage: printed 50.6% for 'Stage 2' (83) does not equal the exact value over N = 157.",
+      "location": "Table 1, UM pre-DBS cohort, Hoehn & Yahr stage",
+      "status": "discrepancy",
+      "check_id": "chk-um-hy-r1"
+    },
+    {
+      "role": "table",
+      "claim": "UM pre-DBS cohort, Hoehn & Yahr stage: printed 3.5% for 'Stages 3-5' (9) does not equal the exact value over N = 157.",
+      "location": "Table 1, UM pre-DBS cohort, Hoehn & Yahr stage",
+      "status": "discrepancy",
+      "check_id": "chk-um-hy-r2"
+    },
+    {
+      "role": "table",
+      "claim": "UM pre-DBS cohort, Hoehn & Yahr stage: printed 40.2% for 'Unknown' (66) does not equal the exact value over N = 157.",
+      "location": "Table 1, UM pre-DBS cohort, Hoehn & Yahr stage",
+      "status": "discrepancy",
+      "check_id": "chk-um-hy-r3"
+    },
+    {
+      "role": "table",
+      "claim": "UM pre-DBS Hoehn & Yahr counts sum to N = 157",
+      "location": "Table 1, UM column, Hoehn & Yahr block",
+      "status": "discrepancy",
+      "check_id": "chk-um-hy-row-total"
+    },
+    {
+      "role": "table",
+      "claim": "PPMI MRI Hoehn & Yahr block sums to 424 while the text gives N = 197 for the same subset",
+      "location": "Table 1, PPMI (MRI) column, Hoehn & Yahr block",
+      "status": "explained",
+      "reason": "Percentages reproduce on 424, and the Methods state that the 197 patients contributed 424 total time points. The block counts time points, so the total is explained by the text."
+    },
+    {
+      "role": "table",
+      "claim": "UM disease-duration block sums to 146 against N = 157",
+      "location": "Table 1, UM column, disease duration",
+      "status": "inconclusive",
+      "reason": "Percentages reproduce on 146 by hand. No unknown row is printed for this block and the paper states no complete-data claim, so the 11-person shortfall is not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "PPMI clinical disease-duration block sums to 1474 against an implied N of 1475",
+      "location": "Table 1, PPMI (Clinical) column, disease duration",
+      "status": "inconclusive",
+      "reason": "Percentages reproduce on 1475 by hand (1388 = 94.1%). The one-count shortfall has no printed unknown row, so it is not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Remaining Table 1 blocks (PPMI MRI sex and duration; LORIS and OpenNeuro; PPMI clinical; PDBP; UM age 41 and 16; UM race unknown) reproduce by hand on their block sums or printed N",
+      "location": "Table 1, all other blocks",
+      "status": "untested",
+      "reason": "Reproduced by hand; not sealed as clean checks because the verdict is set by the failing rows and the 2-check minimum is not needed for a finding."
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 significance label 'ns' for updrs4 (p = 0.0478)",
+      "location": "Table 3, updrs4 row and footnote",
+      "status": "inconclusive",
+      "reason": "The footnote defines * for p < 0.05. The test is not named in the paper, and the means 1.56 and 1.56 (SDs 2.58 and 1.95) cannot give a t-test p near 0.048 at any realistic sample size (derived). No kernel mode takes a star label, so not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 Cohen's d and p values for the other 28 rows",
+      "location": "Table 3",
+      "status": "untested",
+      "reason": "Group sizes are not printed, so d and p cannot be recomputed from the means and SDs."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary 1 and supplementary tables (UM results and secondary analyses)",
+      "location": "Supplementary material statement",
+      "status": "unavailable",
+      "reason": "Supplementary material not retrieved."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-mri-age-r1",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "PPMI MRI subset, age: printed 56.1% for '<65' (109) does not equal the exact value over N = 197.",
+      "source_locator": {
+        "source_id": "pmc_pmc13820706",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(63.5-73.5) 63.9 (28.3-85.2) 63.0 (32-85) 65.0 (22.6-87.0) Unknown: 42 (26.8%) <65—no. (%) 109 (56.1%) 51 (51.5%) 19 (34.5%) 803 (54.4%) 311 (57.5%) 58 (36.3%) 65-74—no. (%) 68 (32.5%) 35 (35.4%) 24 (43.6%)",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "109",
+          "56.1"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "<65—no. (%) 109 (56.1%) 51 (51.5%) 19 (34.5%) 803 (54.4%) 311 (57.5%) 58 (36.3%) 65-74—no. (%) 68 (32.5%) 35 (35.4%) 24 (43.6%) 530 (35.9%) 188 (34.8%) 41 (26.1%) ≥75—no. (%) 20 (9.4%) 13 (13.1%) 12 (21.8%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "65-74—no. (%) 68 (32.5%) 35 (35.4%) 24 (43.6%) 530 (35.9%) 188 (34.8%) 41 (26.1%) ≥75—no. (%) 20 (9.4%) 13 (13.1%) 12 (21.8%) 142 (9.6%) 42 (7.8%) 16 (10.2%) Sex—no. (%) Male 132 (67.0%) 60 (60.6%) 29 (52.7%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "additionally trained using the subset of patients with both clinical and longitudinal MRI data ( N = 197; Task A: 6% positive, Task B: 18.1% positive). This represented a smaller and lower-prevalence sample",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            109,
+            68,
+            20
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 109,
+            "denominator": 197,
+            "reported_pct": 56.1,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, age count row 1",
+          "literal": "109"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, age count row 2",
+          "literal": "68"
+        },
+        "table.0.2": {
+          "locator": 1,
+          "cell": "PPMI MRI subset, age count row 3",
+          "literal": "20"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, age printed count 109",
+          "literal": "109"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 3,
+          "cell": "printed N = 197",
+          "literal": "197"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, age printed percentage 56.1",
+          "literal": "56.1"
+        }
+      },
+      "counterfactual_summary": "Printed 56.1 for <65 count 109 over N 197 (printed in the paper). Exact value 109/197 = 55.33 (derived), which rounds to 55.3 at 1 decimal place; the printed value differs by 0.77 points (derived). Alternative denominators tested: the block sum 197 and N 197, and every integer from 150 to 450: none reproduces the printed value (derived). Whole counts over 197 that round to 56.1: none (derived); the count nearest to 56.1% of 197 is 111 (derived). Block: PPMI MRI subset, age.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "The rate of missing value among the included clinical features was generally low, with a median missingness rate of 6.0% and a range from 0% to 49.2%"
+      }
+    },
+    {
+      "id": "chk-mri-age-r2",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "PPMI MRI subset, age: printed 32.5% for '65-74' (68) does not equal the exact value over N = 197.",
+      "source_locator": {
+        "source_id": "pmc_pmc13820706",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "<65—no. (%) 109 (56.1%) 51 (51.5%) 19 (34.5%) 803 (54.4%) 311 (57.5%) 58 (36.3%) 65-74—no. (%) 68 (32.5%) 35 (35.4%) 24 (43.6%) 530 (35.9%) 188 (34.8%) 41 (26.1%) ≥75—no. (%) 20 (9.4%) 13 (13.1%) 12 (21.8%)",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "68",
+          "32.5"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(63.5-73.5) 63.9 (28.3-85.2) 63.0 (32-85) 65.0 (22.6-87.0) Unknown: 42 (26.8%) <65—no. (%) 109 (56.1%) 51 (51.5%) 19 (34.5%) 803 (54.4%) 311 (57.5%) 58 (36.3%) 65-74—no. (%) 68 (32.5%) 35 (35.4%) 24 (43.6%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "65-74—no. (%) 68 (32.5%) 35 (35.4%) 24 (43.6%) 530 (35.9%) 188 (34.8%) 41 (26.1%) ≥75—no. (%) 20 (9.4%) 13 (13.1%) 12 (21.8%) 142 (9.6%) 42 (7.8%) 16 (10.2%) Sex—no. (%) Male 132 (67.0%) 60 (60.6%) 29 (52.7%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "additionally trained using the subset of patients with both clinical and longitudinal MRI data ( N = 197; Task A: 6% positive, Task B: 18.1% positive). This represented a smaller and lower-prevalence sample",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            109,
+            68,
+            20
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 68,
+            "denominator": 197,
+            "reported_pct": 32.5,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, age count row 1",
+          "literal": "109"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, age count row 2",
+          "literal": "68"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, age count row 3",
+          "literal": "20"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, age printed count 68",
+          "literal": "68"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 3,
+          "cell": "printed N = 197",
+          "literal": "197"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, age printed percentage 32.5",
+          "literal": "32.5"
+        }
+      },
+      "counterfactual_summary": "Printed 32.5 for 65-74 count 68 over N 197 (printed in the paper). Exact value 68/197 = 34.52 (derived), which rounds to 34.5 at 1 decimal place; the printed value differs by 2.02 points (derived). Alternative denominators tested: the block sum 197 and N 197, and every integer from 150 to 450: reproducing: 209 (derived). Whole counts over 197 that round to 32.5: 64 (derived); the count nearest to 32.5% of 197 is 64 (derived). Block: PPMI MRI subset, age.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "The rate of missing value among the included clinical features was generally low, with a median missingness rate of 6.0% and a range from 0% to 49.2%"
+      }
+    },
+    {
+      "id": "chk-mri-age-r3",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "PPMI MRI subset, age: printed 9.4% for '>=75' (20) does not equal the exact value over N = 197.",
+      "source_locator": {
+        "source_id": "pmc_pmc13820706",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "65-74—no. (%) 68 (32.5%) 35 (35.4%) 24 (43.6%) 530 (35.9%) 188 (34.8%) 41 (26.1%) ≥75—no. (%) 20 (9.4%) 13 (13.1%) 12 (21.8%) 142 (9.6%) 42 (7.8%) 16 (10.2%) Sex—no. (%) Male 132 (67.0%) 60 (60.6%) 29 (52.7%)",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "20",
+          "9.4"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(63.5-73.5) 63.9 (28.3-85.2) 63.0 (32-85) 65.0 (22.6-87.0) Unknown: 42 (26.8%) <65—no. (%) 109 (56.1%) 51 (51.5%) 19 (34.5%) 803 (54.4%) 311 (57.5%) 58 (36.3%) 65-74—no. (%) 68 (32.5%) 35 (35.4%) 24 (43.6%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "<65—no. (%) 109 (56.1%) 51 (51.5%) 19 (34.5%) 803 (54.4%) 311 (57.5%) 58 (36.3%) 65-74—no. (%) 68 (32.5%) 35 (35.4%) 24 (43.6%) 530 (35.9%) 188 (34.8%) 41 (26.1%) ≥75—no. (%) 20 (9.4%) 13 (13.1%) 12 (21.8%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "additionally trained using the subset of patients with both clinical and longitudinal MRI data ( N = 197; Task A: 6% positive, Task B: 18.1% positive). This represented a smaller and lower-prevalence sample",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            109,
+            68,
+            20
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 20,
+            "denominator": 197,
+            "reported_pct": 9.4,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 1,
+          "cell": "PPMI MRI subset, age count row 1",
+          "literal": "109"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, age count row 2",
+          "literal": "68"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, age count row 3",
+          "literal": "20"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, age printed count 20",
+          "literal": "20"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 3,
+          "cell": "printed N = 197",
+          "literal": "197"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, age printed percentage 9.4",
+          "literal": "9.4"
+        }
+      },
+      "counterfactual_summary": "Printed 9.4 for >=75 count 20 over N 197 (printed in the paper). Exact value 20/197 = 10.15 (derived), which rounds to 10.2 at 1 decimal place; the printed value differs by 0.75 points (derived). Alternative denominators tested: the block sum 197 and N 197, and every integer from 150 to 450: reproducing: 212, 213 (derived). Whole counts over 197 that round to 9.4: none (derived); the count nearest to 9.4% of 197 is 19 (derived). Block: PPMI MRI subset, age.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "The rate of missing value among the included clinical features was generally low, with a median missingness rate of 6.0% and a range from 0% to 49.2%"
+      }
+    },
+    {
+      "id": "chk-mri-race-r1",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "PPMI MRI subset, race: printed 90.3% for 'White' (178) does not equal the exact value over N = 197.",
+      "source_locator": {
+        "source_id": "pmc_pmc13820706",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "65 (33.0%) 39 (39.4%) 26 (47.3%) 565 (38.3%) 213 (39.4%) 108 (71.5%) Race/Ethnicity—no. (%) White 178 (90.3%) Not reported Not reported 1376 (93.3%) 472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "178",
+          "90.3"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Race/Ethnicity—no. (%) White 178 (90.3%) Not reported Not reported 1376 (93.3%) 472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported Not reported 22 (1.5%) 46 (8.5%) 5 (4.2%) Asian 4 (2.4%) Not reported Not reported",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported Not reported 22 (1.5%) 46 (8.5%) 5 (4.2%) Asian 4 (2.4%) Not reported Not reported 20 (1.4%) 8 (1.5%) 3 (2.5%) Other (includes multi-racial) 8 (3.8%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(2.4%) Not reported Not reported 20 (1.4%) 8 (1.5%) 3 (2.5%) Other (includes multi-racial) 8 (3.8%) Not reported Not reported 49 (3.3%) 9 (1.7%) 3 (2.5%) Unknown / Not reported 1 (0.5%) Not reported Not",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Other (includes multi-racial) 8 (3.8%) Not reported Not reported 49 (3.3%) 9 (1.7%) 3 (2.5%) Unknown / Not reported 1 (0.5%) Not reported Not reported 8 (0.5%) 6 (1.1%) 49 (31.2%) Hoehn & Yahr stage—no. (%) Stage 0",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "additionally trained using the subset of patients with both clinical and longitudinal MRI data ( N = 197; Task A: 6% positive, Task B: 18.1% positive). This represented a smaller and lower-prevalence sample",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            178,
+            6,
+            4,
+            8,
+            1
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 178,
+            "denominator": 197,
+            "reported_pct": 90.3,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, race count row 1",
+          "literal": "178"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, race count row 2",
+          "literal": "6"
+        },
+        "table.0.2": {
+          "locator": 1,
+          "cell": "PPMI MRI subset, race count row 3",
+          "literal": "4"
+        },
+        "table.0.3": {
+          "locator": 2,
+          "cell": "PPMI MRI subset, race count row 4",
+          "literal": "8"
+        },
+        "table.0.4": {
+          "locator": 3,
+          "cell": "PPMI MRI subset, race count row 5",
+          "literal": "1"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, race printed count 178",
+          "literal": "178"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 5,
+          "cell": "printed N = 197",
+          "literal": "197"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, race printed percentage 90.3",
+          "literal": "90.3"
+        }
+      },
+      "counterfactual_summary": "Printed 90.3 for White count 178 over N 197 (printed in the paper). Exact value 178/197 = 90.36 (derived), which rounds to 90.4 at 1 decimal place; the printed value differs by 0.06 points (derived). Alternative denominators tested: the block sum 197 and N 197, and every integer from 150 to 450: none reproduces the printed value (derived). Whole counts over 197 that round to 90.3: none (derived); the count nearest to 90.3% of 197 is 178 (derived). Block: PPMI MRI subset, race.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Unknown / Not reported 1 (0.5%) Not reported Not reported 8 (0.5%) 6 (1.1%) 49 (31.2%)"
+      }
+    },
+    {
+      "id": "chk-mri-race-r2",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "PPMI MRI subset, race: printed 3.1% for 'Black' (6) does not equal the exact value over N = 197.",
+      "source_locator": {
+        "source_id": "pmc_pmc13820706",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Race/Ethnicity—no. (%) White 178 (90.3%) Not reported Not reported 1376 (93.3%) 472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported Not reported 22 (1.5%) 46 (8.5%) 5 (4.2%) Asian 4 (2.4%) Not reported Not reported",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "6",
+          "3.1"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "65 (33.0%) 39 (39.4%) 26 (47.3%) 565 (38.3%) 213 (39.4%) 108 (71.5%) Race/Ethnicity—no. (%) White 178 (90.3%) Not reported Not reported 1376 (93.3%) 472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported Not reported 22 (1.5%) 46 (8.5%) 5 (4.2%) Asian 4 (2.4%) Not reported Not reported 20 (1.4%) 8 (1.5%) 3 (2.5%) Other (includes multi-racial) 8 (3.8%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(2.4%) Not reported Not reported 20 (1.4%) 8 (1.5%) 3 (2.5%) Other (includes multi-racial) 8 (3.8%) Not reported Not reported 49 (3.3%) 9 (1.7%) 3 (2.5%) Unknown / Not reported 1 (0.5%) Not reported Not",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Other (includes multi-racial) 8 (3.8%) Not reported Not reported 49 (3.3%) 9 (1.7%) 3 (2.5%) Unknown / Not reported 1 (0.5%) Not reported Not reported 8 (0.5%) 6 (1.1%) 49 (31.2%) Hoehn & Yahr stage—no. (%) Stage 0",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "additionally trained using the subset of patients with both clinical and longitudinal MRI data ( N = 197; Task A: 6% positive, Task B: 18.1% positive). This represented a smaller and lower-prevalence sample",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            178,
+            6,
+            4,
+            8,
+            1
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 6,
+            "denominator": 197,
+            "reported_pct": 3.1,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, race count row 1",
+          "literal": "178"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, race count row 2",
+          "literal": "6"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, race count row 3",
+          "literal": "4"
+        },
+        "table.0.3": {
+          "locator": 2,
+          "cell": "PPMI MRI subset, race count row 4",
+          "literal": "8"
+        },
+        "table.0.4": {
+          "locator": 3,
+          "cell": "PPMI MRI subset, race count row 5",
+          "literal": "1"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, race printed count 6",
+          "literal": "6"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 5,
+          "cell": "printed N = 197",
+          "literal": "197"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, race printed percentage 3.1",
+          "literal": "3.1"
+        }
+      },
+      "counterfactual_summary": "Printed 3.1 for Black count 6 over N 197 (printed in the paper). Exact value 6/197 = 3.05 (derived), which rounds to 3.0 at 1 decimal place; the printed value differs by 0.05 points (derived). Alternative denominators tested: the block sum 197 and N 197, and every integer from 150 to 450: reproducing: 191, 192, 193, 194, 195, 196 (derived). Whole counts over 197 that round to 3.1: none (derived); the count nearest to 3.1% of 197 is 6 (derived). Block: PPMI MRI subset, race.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Unknown / Not reported 1 (0.5%) Not reported Not reported 8 (0.5%) 6 (1.1%) 49 (31.2%)"
+      }
+    },
+    {
+      "id": "chk-mri-race-r3",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "PPMI MRI subset, race: printed 2.4% for 'Asian' (4) does not equal the exact value over N = 197.",
+      "source_locator": {
+        "source_id": "pmc_pmc13820706",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported Not reported 22 (1.5%) 46 (8.5%) 5 (4.2%) Asian 4 (2.4%) Not reported Not reported 20 (1.4%) 8 (1.5%) 3 (2.5%) Other (includes multi-racial) 8 (3.8%)",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "4",
+          "2.4"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "65 (33.0%) 39 (39.4%) 26 (47.3%) 565 (38.3%) 213 (39.4%) 108 (71.5%) Race/Ethnicity—no. (%) White 178 (90.3%) Not reported Not reported 1376 (93.3%) 472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Race/Ethnicity—no. (%) White 178 (90.3%) Not reported Not reported 1376 (93.3%) 472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported Not reported 22 (1.5%) 46 (8.5%) 5 (4.2%) Asian 4 (2.4%) Not reported Not reported",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(2.4%) Not reported Not reported 20 (1.4%) 8 (1.5%) 3 (2.5%) Other (includes multi-racial) 8 (3.8%) Not reported Not reported 49 (3.3%) 9 (1.7%) 3 (2.5%) Unknown / Not reported 1 (0.5%) Not reported Not",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Other (includes multi-racial) 8 (3.8%) Not reported Not reported 49 (3.3%) 9 (1.7%) 3 (2.5%) Unknown / Not reported 1 (0.5%) Not reported Not reported 8 (0.5%) 6 (1.1%) 49 (31.2%) Hoehn & Yahr stage—no. (%) Stage 0",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "additionally trained using the subset of patients with both clinical and longitudinal MRI data ( N = 197; Task A: 6% positive, Task B: 18.1% positive). This represented a smaller and lower-prevalence sample",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            178,
+            6,
+            4,
+            8,
+            1
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 4,
+            "denominator": 197,
+            "reported_pct": 2.4,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 1,
+          "cell": "PPMI MRI subset, race count row 1",
+          "literal": "178"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, race count row 2",
+          "literal": "6"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, race count row 3",
+          "literal": "4"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, race count row 4",
+          "literal": "8"
+        },
+        "table.0.4": {
+          "locator": 3,
+          "cell": "PPMI MRI subset, race count row 5",
+          "literal": "1"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, race printed count 4",
+          "literal": "4"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 5,
+          "cell": "printed N = 197",
+          "literal": "197"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, race printed percentage 2.4",
+          "literal": "2.4"
+        }
+      },
+      "counterfactual_summary": "Printed 2.4 for Asian count 4 over N 197 (printed in the paper). Exact value 4/197 = 2.03 (derived), which rounds to 2.0 at 1 decimal place; the printed value differs by 0.37 points (derived). Alternative denominators tested: the block sum 197 and N 197, and every integer from 150 to 450: reproducing: 164, 165, 166, 167, 168, 169, 170 (derived). Whole counts over 197 that round to 2.4: none (derived); the count nearest to 2.4% of 197 is 5 (derived). Block: PPMI MRI subset, race.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Unknown / Not reported 1 (0.5%) Not reported Not reported 8 (0.5%) 6 (1.1%) 49 (31.2%)"
+      }
+    },
+    {
+      "id": "chk-mri-race-r4",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "PPMI MRI subset, race: printed 3.8% for 'Other (includes multi-racial)' (8) does not equal the exact value over N = 197.",
+      "source_locator": {
+        "source_id": "pmc_pmc13820706",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(2.4%) Not reported Not reported 20 (1.4%) 8 (1.5%) 3 (2.5%) Other (includes multi-racial) 8 (3.8%) Not reported Not reported 49 (3.3%) 9 (1.7%) 3 (2.5%) Unknown / Not reported 1 (0.5%) Not reported Not",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "8",
+          "3.8"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "65 (33.0%) 39 (39.4%) 26 (47.3%) 565 (38.3%) 213 (39.4%) 108 (71.5%) Race/Ethnicity—no. (%) White 178 (90.3%) Not reported Not reported 1376 (93.3%) 472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Race/Ethnicity—no. (%) White 178 (90.3%) Not reported Not reported 1376 (93.3%) 472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported Not reported 22 (1.5%) 46 (8.5%) 5 (4.2%) Asian 4 (2.4%) Not reported Not reported",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported Not reported 22 (1.5%) 46 (8.5%) 5 (4.2%) Asian 4 (2.4%) Not reported Not reported 20 (1.4%) 8 (1.5%) 3 (2.5%) Other (includes multi-racial) 8 (3.8%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Other (includes multi-racial) 8 (3.8%) Not reported Not reported 49 (3.3%) 9 (1.7%) 3 (2.5%) Unknown / Not reported 1 (0.5%) Not reported Not reported 8 (0.5%) 6 (1.1%) 49 (31.2%) Hoehn & Yahr stage—no. (%) Stage 0",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "additionally trained using the subset of patients with both clinical and longitudinal MRI data ( N = 197; Task A: 6% positive, Task B: 18.1% positive). This represented a smaller and lower-prevalence sample",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            178,
+            6,
+            4,
+            8,
+            1
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 8,
+            "denominator": 197,
+            "reported_pct": 3.8,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 1,
+          "cell": "PPMI MRI subset, race count row 1",
+          "literal": "178"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "PPMI MRI subset, race count row 2",
+          "literal": "6"
+        },
+        "table.0.2": {
+          "locator": 2,
+          "cell": "PPMI MRI subset, race count row 3",
+          "literal": "4"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, race count row 4",
+          "literal": "8"
+        },
+        "table.0.4": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, race count row 5",
+          "literal": "1"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, race printed count 8",
+          "literal": "8"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 5,
+          "cell": "printed N = 197",
+          "literal": "197"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "PPMI MRI subset, race printed percentage 3.8",
+          "literal": "3.8"
+        }
+      },
+      "counterfactual_summary": "Printed 3.8 for Other (includes multi-racial) count 8 over N 197 (printed in the paper). Exact value 8/197 = 4.06 (derived), which rounds to 4.1 at 1 decimal place; the printed value differs by 0.26 points (derived). Alternative denominators tested: the block sum 197 and N 197, and every integer from 150 to 450: reproducing: 208, 209, 210, 211, 212, 213 (derived). Whole counts over 197 that round to 3.8: none (derived); the count nearest to 3.8% of 197 is 7 (derived). Block: PPMI MRI subset, race.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Unknown / Not reported 1 (0.5%) Not reported Not reported 8 (0.5%) 6 (1.1%) 49 (31.2%)"
+      }
+    },
+    {
+      "id": "chk-um-age-r1",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "UM pre-DBS cohort, age: printed 36.3% for '<65' (58) does not equal the exact value over N = 157.",
+      "source_locator": {
+        "source_id": "pmc_pmc13820706",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Unknown: 42 (26.8%) <65—no. (%) 109 (56.1%) 51 (51.5%) 19 (34.5%) 803 (54.4%) 311 (57.5%) 58 (36.3%) 65-74—no. (%) 68 (32.5%) 35 (35.4%) 24 (43.6%) 530 (35.9%) 188 (34.8%) 41 (26.1%) ≥75—no. (%) 20",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "58",
+          "36.3"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(57.5%) 58 (36.3%) 65-74—no. (%) 68 (32.5%) 35 (35.4%) 24 (43.6%) 530 (35.9%) 188 (34.8%) 41 (26.1%) ≥75—no. (%) 20 (9.4%) 13 (13.1%) 12 (21.8%) 142 (9.6%) 42 (7.8%) 16 (10.2%) Sex—no. (%) Male",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(35.9%) 188 (34.8%) 41 (26.1%) ≥75—no. (%) 20 (9.4%) 13 (13.1%) 12 (21.8%) 142 (9.6%) 42 (7.8%) 16 (10.2%) Sex—no. (%) Male 132 (67.0%) 60 (60.6%) 29 (52.7%) 910 (61.7%) 328 (60.6%) 49 (28.5%) Female",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "OpenNeuro 23 datasets provided healthy control comparisons for group-level atrophy analyses. The UM cohort ( N = 157, Stage 1 = 0%, Stage 2 = 50.6%) consisted of pre-DBS patients from our institutional referral",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            58,
+            41,
+            16
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 58,
+            "denominator": 157,
+            "reported_pct": 36.3,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, age count row 1",
+          "literal": "58"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, age count row 2",
+          "literal": "41"
+        },
+        "table.0.2": {
+          "locator": 1,
+          "cell": "UM pre-DBS cohort, age count row 3",
+          "literal": "16"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, age printed count 58",
+          "literal": "58"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 3,
+          "cell": "printed N = 157",
+          "literal": "157"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, age printed percentage 36.3",
+          "literal": "36.3"
+        }
+      },
+      "counterfactual_summary": "Printed 36.3 for <65 count 58 over N 157 (printed in the paper). Exact value 58/157 = 36.94 (derived), which rounds to 36.9 at 1 decimal place; the printed value differs by 0.64 points (derived). Alternative denominators tested: the block sum 115 and N 157, and every integer from 150 to 450: reproducing: 160 (derived). Whole counts over 157 that round to 36.3: 57 (derived); the count nearest to 36.3% of 157 is 57 (derived). Block: UM pre-DBS cohort, age.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Unknown: 42 (26.8%)"
+      }
+    },
+    {
+      "id": "chk-um-sex-r1",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "UM pre-DBS cohort, sex: printed 28.5% for 'Male' (49) does not equal the exact value over N = 157.",
+      "source_locator": {
+        "source_id": "pmc_pmc13820706",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(61.7%) 328 (60.6%) 49 (28.5%) Female 65 (33.0%) 39 (39.4%) 26 (47.3%) 565 (38.3%) 213 (39.4%) 108 (71.5%) Race/Ethnicity—no. (%) White 178 (90.3%) Not reported Not reported 1376 (93.3%) 472 (87.2%)",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "49",
+          "28.5"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "OpenNeuro 23 datasets provided healthy control comparisons for group-level atrophy analyses. The UM cohort ( N = 157, Stage 1 = 0%, Stage 2 = 50.6%) consisted of pre-DBS patients from our institutional referral",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            49,
+            108
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 49,
+            "denominator": 157,
+            "reported_pct": 28.5,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, sex count row 1",
+          "literal": "49"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, sex count row 2",
+          "literal": "108"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, sex printed count 49",
+          "literal": "49"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "printed N = 157",
+          "literal": "157"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, sex printed percentage 28.5",
+          "literal": "28.5"
+        }
+      },
+      "counterfactual_summary": "Printed 28.5 for Male count 49 over N 157 (printed in the paper). Exact value 49/157 = 31.21 (derived), which rounds to 31.2 at 1 decimal place; the printed value differs by 2.71 points (derived). Alternative denominators tested: the block sum 157 and N 157, and every integer from 150 to 450: reproducing: 172 (derived). Whole counts over 157 that round to 28.5: none (derived); the count nearest to 28.5% of 157 is 45 (derived). Block: UM pre-DBS cohort, sex.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "The rate of missing value among the included clinical features was generally low, with a median missingness rate of 6.0% and a range from 0% to 49.2%"
+      }
+    },
+    {
+      "id": "chk-um-sex-r2",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "UM pre-DBS cohort, sex: printed 71.5% for 'Female' (108) does not equal the exact value over N = 157.",
+      "source_locator": {
+        "source_id": "pmc_pmc13820706",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(61.7%) 328 (60.6%) 49 (28.5%) Female 65 (33.0%) 39 (39.4%) 26 (47.3%) 565 (38.3%) 213 (39.4%) 108 (71.5%) Race/Ethnicity—no. (%) White 178 (90.3%) Not reported Not reported 1376 (93.3%) 472 (87.2%)",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "108",
+          "71.5"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "OpenNeuro 23 datasets provided healthy control comparisons for group-level atrophy analyses. The UM cohort ( N = 157, Stage 1 = 0%, Stage 2 = 50.6%) consisted of pre-DBS patients from our institutional referral",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            49,
+            108
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 108,
+            "denominator": 157,
+            "reported_pct": 71.5,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, sex count row 1",
+          "literal": "49"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, sex count row 2",
+          "literal": "108"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, sex printed count 108",
+          "literal": "108"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "printed N = 157",
+          "literal": "157"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, sex printed percentage 71.5",
+          "literal": "71.5"
+        }
+      },
+      "counterfactual_summary": "Printed 71.5 for Female count 108 over N 157 (printed in the paper). Exact value 108/157 = 68.79 (derived), which rounds to 68.8 at 1 decimal place; the printed value differs by 2.71 points (derived). Alternative denominators tested: the block sum 157 and N 157, and every integer from 150 to 450: reproducing: 151 (derived). Whole counts over 157 that round to 71.5: none (derived); the count nearest to 71.5% of 157 is 112 (derived). Block: UM pre-DBS cohort, sex.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "The rate of missing value among the included clinical features was generally low, with a median missingness rate of 6.0% and a range from 0% to 49.2%"
+      }
+    },
+    {
+      "id": "chk-um-race-r1",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "UM pre-DBS cohort, race: printed 81.5% for 'White' (97) does not equal the exact value over N = 157.",
+      "source_locator": {
+        "source_id": "pmc_pmc13820706",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "65 (33.0%) 39 (39.4%) 26 (47.3%) 565 (38.3%) 213 (39.4%) 108 (71.5%) Race/Ethnicity—no. (%) White 178 (90.3%) Not reported Not reported 1376 (93.3%) 472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "97",
+          "81.5"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Race/Ethnicity—no. (%) White 178 (90.3%) Not reported Not reported 1376 (93.3%) 472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported Not reported 22 (1.5%) 46 (8.5%) 5 (4.2%) Asian 4 (2.4%) Not reported Not reported",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported Not reported 22 (1.5%) 46 (8.5%) 5 (4.2%) Asian 4 (2.4%) Not reported Not reported 20 (1.4%) 8 (1.5%) 3 (2.5%) Other (includes multi-racial) 8 (3.8%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(2.4%) Not reported Not reported 20 (1.4%) 8 (1.5%) 3 (2.5%) Other (includes multi-racial) 8 (3.8%) Not reported Not reported 49 (3.3%) 9 (1.7%) 3 (2.5%) Unknown / Not reported 1 (0.5%) Not reported Not",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Other (includes multi-racial) 8 (3.8%) Not reported Not reported 49 (3.3%) 9 (1.7%) 3 (2.5%) Unknown / Not reported 1 (0.5%) Not reported Not reported 8 (0.5%) 6 (1.1%) 49 (31.2%) Hoehn & Yahr stage—no. (%) Stage 0",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "OpenNeuro 23 datasets provided healthy control comparisons for group-level atrophy analyses. The UM cohort ( N = 157, Stage 1 = 0%, Stage 2 = 50.6%) consisted of pre-DBS patients from our institutional referral",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            97,
+            5,
+            3,
+            3,
+            49
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 97,
+            "denominator": 157,
+            "reported_pct": 81.5,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, race count row 1",
+          "literal": "97"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "UM pre-DBS cohort, race count row 2",
+          "literal": "5"
+        },
+        "table.0.2": {
+          "locator": 2,
+          "cell": "UM pre-DBS cohort, race count row 3",
+          "literal": "3"
+        },
+        "table.0.3": {
+          "locator": 2,
+          "cell": "UM pre-DBS cohort, race count row 4",
+          "literal": "3"
+        },
+        "table.0.4": {
+          "locator": 3,
+          "cell": "UM pre-DBS cohort, race count row 5",
+          "literal": "49"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, race printed count 97",
+          "literal": "97"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 5,
+          "cell": "printed N = 157",
+          "literal": "157"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, race printed percentage 81.5",
+          "literal": "81.5"
+        }
+      },
+      "counterfactual_summary": "Printed 81.5 for White count 97 over N 157 (printed in the paper). Exact value 97/157 = 61.78 (derived), which rounds to 61.8 at 1 decimal place; the printed value differs by 19.72 points (derived). Alternative denominators tested: the block sum 157 and N 157, and every integer from 150 to 450: none reproduces the printed value (derived). Whole counts over 157 that round to 81.5: 128 (derived); the count nearest to 81.5% of 157 is 128 (derived). Block: UM pre-DBS cohort, race.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Unknown / Not reported 1 (0.5%) Not reported Not reported 8 (0.5%) 6 (1.1%) 49 (31.2%)"
+      }
+    },
+    {
+      "id": "chk-um-race-r2",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "UM pre-DBS cohort, race: printed 4.2% for 'Black' (5) does not equal the exact value over N = 157.",
+      "source_locator": {
+        "source_id": "pmc_pmc13820706",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Race/Ethnicity—no. (%) White 178 (90.3%) Not reported Not reported 1376 (93.3%) 472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported Not reported 22 (1.5%) 46 (8.5%) 5 (4.2%) Asian 4 (2.4%) Not reported Not reported",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "5",
+          "4.2"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "65 (33.0%) 39 (39.4%) 26 (47.3%) 565 (38.3%) 213 (39.4%) 108 (71.5%) Race/Ethnicity—no. (%) White 178 (90.3%) Not reported Not reported 1376 (93.3%) 472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported Not reported 22 (1.5%) 46 (8.5%) 5 (4.2%) Asian 4 (2.4%) Not reported Not reported 20 (1.4%) 8 (1.5%) 3 (2.5%) Other (includes multi-racial) 8 (3.8%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(2.4%) Not reported Not reported 20 (1.4%) 8 (1.5%) 3 (2.5%) Other (includes multi-racial) 8 (3.8%) Not reported Not reported 49 (3.3%) 9 (1.7%) 3 (2.5%) Unknown / Not reported 1 (0.5%) Not reported Not",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Other (includes multi-racial) 8 (3.8%) Not reported Not reported 49 (3.3%) 9 (1.7%) 3 (2.5%) Unknown / Not reported 1 (0.5%) Not reported Not reported 8 (0.5%) 6 (1.1%) 49 (31.2%) Hoehn & Yahr stage—no. (%) Stage 0",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "OpenNeuro 23 datasets provided healthy control comparisons for group-level atrophy analyses. The UM cohort ( N = 157, Stage 1 = 0%, Stage 2 = 50.6%) consisted of pre-DBS patients from our institutional referral",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            97,
+            5,
+            3,
+            3,
+            49
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 5,
+            "denominator": 157,
+            "reported_pct": 4.2,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, race count row 1",
+          "literal": "97"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, race count row 2",
+          "literal": "5"
+        },
+        "table.0.2": {
+          "locator": 2,
+          "cell": "UM pre-DBS cohort, race count row 3",
+          "literal": "3"
+        },
+        "table.0.3": {
+          "locator": 2,
+          "cell": "UM pre-DBS cohort, race count row 4",
+          "literal": "3"
+        },
+        "table.0.4": {
+          "locator": 3,
+          "cell": "UM pre-DBS cohort, race count row 5",
+          "literal": "49"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, race printed count 5",
+          "literal": "5"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 5,
+          "cell": "printed N = 157",
+          "literal": "157"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, race printed percentage 4.2",
+          "literal": "4.2"
+        }
+      },
+      "counterfactual_summary": "Printed 4.2 for Black count 5 over N 157 (printed in the paper). Exact value 5/157 = 3.18 (derived), which rounds to 3.2 at 1 decimal place; the printed value differs by 1.02 points (derived). Alternative denominators tested: the block sum 157 and N 157, and every integer from 150 to 450: none reproduces the printed value (derived). Whole counts over 157 that round to 4.2: none (derived); the count nearest to 4.2% of 157 is 7 (derived). Block: UM pre-DBS cohort, race.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Unknown / Not reported 1 (0.5%) Not reported Not reported 8 (0.5%) 6 (1.1%) 49 (31.2%)"
+      }
+    },
+    {
+      "id": "chk-um-race-r3",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "UM pre-DBS cohort, race: printed 2.5% for 'Asian' (3) does not equal the exact value over N = 157.",
+      "source_locator": {
+        "source_id": "pmc_pmc13820706",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported Not reported 22 (1.5%) 46 (8.5%) 5 (4.2%) Asian 4 (2.4%) Not reported Not reported 20 (1.4%) 8 (1.5%) 3 (2.5%) Other (includes multi-racial) 8 (3.8%)",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "3",
+          "2.5"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "65 (33.0%) 39 (39.4%) 26 (47.3%) 565 (38.3%) 213 (39.4%) 108 (71.5%) Race/Ethnicity—no. (%) White 178 (90.3%) Not reported Not reported 1376 (93.3%) 472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Race/Ethnicity—no. (%) White 178 (90.3%) Not reported Not reported 1376 (93.3%) 472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported Not reported 22 (1.5%) 46 (8.5%) 5 (4.2%) Asian 4 (2.4%) Not reported Not reported",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(2.4%) Not reported Not reported 20 (1.4%) 8 (1.5%) 3 (2.5%) Other (includes multi-racial) 8 (3.8%) Not reported Not reported 49 (3.3%) 9 (1.7%) 3 (2.5%) Unknown / Not reported 1 (0.5%) Not reported Not",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Other (includes multi-racial) 8 (3.8%) Not reported Not reported 49 (3.3%) 9 (1.7%) 3 (2.5%) Unknown / Not reported 1 (0.5%) Not reported Not reported 8 (0.5%) 6 (1.1%) 49 (31.2%) Hoehn & Yahr stage—no. (%) Stage 0",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "OpenNeuro 23 datasets provided healthy control comparisons for group-level atrophy analyses. The UM cohort ( N = 157, Stage 1 = 0%, Stage 2 = 50.6%) consisted of pre-DBS patients from our institutional referral",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            97,
+            5,
+            3,
+            3,
+            49
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 3,
+            "denominator": 157,
+            "reported_pct": 2.5,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, race count row 1",
+          "literal": "97"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, race count row 2",
+          "literal": "5"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, race count row 3",
+          "literal": "3"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, race count row 4",
+          "literal": "3"
+        },
+        "table.0.4": {
+          "locator": 3,
+          "cell": "UM pre-DBS cohort, race count row 5",
+          "literal": "49"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, race printed count 3",
+          "literal": "3"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 5,
+          "cell": "printed N = 157",
+          "literal": "157"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, race printed percentage 2.5",
+          "literal": "2.5"
+        }
+      },
+      "counterfactual_summary": "Printed 2.5 for Asian count 3 over N 157 (printed in the paper). Exact value 3/157 = 1.91 (derived), which rounds to 1.9 at 1 decimal place; the printed value differs by 0.59 points (derived). Alternative denominators tested: the block sum 157 and N 157, and every integer from 150 to 450: none reproduces the printed value (derived). Whole counts over 157 that round to 2.5: 4 (derived); the count nearest to 2.5% of 157 is 4 (derived). Block: UM pre-DBS cohort, race.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Unknown / Not reported 1 (0.5%) Not reported Not reported 8 (0.5%) 6 (1.1%) 49 (31.2%)"
+      }
+    },
+    {
+      "id": "chk-um-race-r4",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "UM pre-DBS cohort, race: printed 2.5% for 'Other (includes multi-racial)' (3) does not equal the exact value over N = 157.",
+      "source_locator": {
+        "source_id": "pmc_pmc13820706",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(2.4%) Not reported Not reported 20 (1.4%) 8 (1.5%) 3 (2.5%) Other (includes multi-racial) 8 (3.8%) Not reported Not reported 49 (3.3%) 9 (1.7%) 3 (2.5%) Unknown / Not reported 1 (0.5%) Not reported Not",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "3",
+          "2.5"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "65 (33.0%) 39 (39.4%) 26 (47.3%) 565 (38.3%) 213 (39.4%) 108 (71.5%) Race/Ethnicity—no. (%) White 178 (90.3%) Not reported Not reported 1376 (93.3%) 472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Race/Ethnicity—no. (%) White 178 (90.3%) Not reported Not reported 1376 (93.3%) 472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported Not reported 22 (1.5%) 46 (8.5%) 5 (4.2%) Asian 4 (2.4%) Not reported Not reported",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "472 (87.2%) 97 (81.5%) Black 6 (3.1%) Not reported Not reported 22 (1.5%) 46 (8.5%) 5 (4.2%) Asian 4 (2.4%) Not reported Not reported 20 (1.4%) 8 (1.5%) 3 (2.5%) Other (includes multi-racial) 8 (3.8%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Other (includes multi-racial) 8 (3.8%) Not reported Not reported 49 (3.3%) 9 (1.7%) 3 (2.5%) Unknown / Not reported 1 (0.5%) Not reported Not reported 8 (0.5%) 6 (1.1%) 49 (31.2%) Hoehn & Yahr stage—no. (%) Stage 0",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "OpenNeuro 23 datasets provided healthy control comparisons for group-level atrophy analyses. The UM cohort ( N = 157, Stage 1 = 0%, Stage 2 = 50.6%) consisted of pre-DBS patients from our institutional referral",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            97,
+            5,
+            3,
+            3,
+            49
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 3,
+            "denominator": 157,
+            "reported_pct": 2.5,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 1,
+          "cell": "UM pre-DBS cohort, race count row 1",
+          "literal": "97"
+        },
+        "table.0.1": {
+          "locator": 2,
+          "cell": "UM pre-DBS cohort, race count row 2",
+          "literal": "5"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, race count row 3",
+          "literal": "3"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, race count row 4",
+          "literal": "3"
+        },
+        "table.0.4": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, race count row 5",
+          "literal": "49"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, race printed count 3",
+          "literal": "3"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 5,
+          "cell": "printed N = 157",
+          "literal": "157"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, race printed percentage 2.5",
+          "literal": "2.5"
+        }
+      },
+      "counterfactual_summary": "Printed 2.5 for Other (includes multi-racial) count 3 over N 157 (printed in the paper). Exact value 3/157 = 1.91 (derived), which rounds to 1.9 at 1 decimal place; the printed value differs by 0.59 points (derived). Alternative denominators tested: the block sum 157 and N 157, and every integer from 150 to 450: none reproduces the printed value (derived). Whole counts over 157 that round to 2.5: 4 (derived); the count nearest to 2.5% of 157 is 4 (derived). Block: UM pre-DBS cohort, race.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Unknown / Not reported 1 (0.5%) Not reported Not reported 8 (0.5%) 6 (1.1%) 49 (31.2%)"
+      }
+    },
+    {
+      "id": "chk-um-hy-r1",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "UM pre-DBS cohort, Hoehn & Yahr stage: printed 50.6% for 'Stage 2' (83) does not equal the exact value over N = 157.",
+      "source_locator": {
+        "source_id": "pmc_pmc13820706",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(4.4%) 0 (0.0%) Stage 1 93 (21.9%) Not reported Not reported 466 (31.6%) 214 (39.6%) 0 (0.0%) Stage 2 280 (66%) Not reported Not reported 893 (60.5%) 289 (53.4%) 83 (50.6%) Stages 3-5 15 (3.5%) Not reported",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "83",
+          "50.6"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(39.6%) 0 (0.0%) Stage 2 280 (66%) Not reported Not reported 893 (60.5%) 289 (53.4%) 83 (50.6%) Stages 3-5 15 (3.5%) Not reported Not reported 24 (1.6%) 14 (2.6%) 9 (3.5%) Unknown 36 (8.5%) Not reported Not",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(53.4%) 83 (50.6%) Stages 3-5 15 (3.5%) Not reported Not reported 24 (1.6%) 14 (2.6%) 9 (3.5%) Unknown 36 (8.5%) Not reported Not reported 89 (6.0%) 0 (0.0%) 66 (40.2%) MoCA score Median (IQR) 27.0 (IQR",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "OpenNeuro 23 datasets provided healthy control comparisons for group-level atrophy analyses. The UM cohort ( N = 157, Stage 1 = 0%, Stage 2 = 50.6%) consisted of pre-DBS patients from our institutional referral",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            0,
+            0,
+            83,
+            9,
+            66
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 83,
+            "denominator": 157,
+            "reported_pct": 50.6,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, Hoehn & Yahr stage count row 1",
+          "literal": "0"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, Hoehn & Yahr stage count row 2",
+          "literal": "0"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, Hoehn & Yahr stage count row 3",
+          "literal": "83"
+        },
+        "table.0.3": {
+          "locator": 1,
+          "cell": "UM pre-DBS cohort, Hoehn & Yahr stage count row 4",
+          "literal": "9"
+        },
+        "table.0.4": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, Hoehn & Yahr stage count row 5",
+          "literal": "66"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, Hoehn & Yahr stage printed count 83",
+          "literal": "83"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 3,
+          "cell": "printed N = 157",
+          "literal": "157"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, Hoehn & Yahr stage printed percentage 50.6",
+          "literal": "50.6"
+        }
+      },
+      "counterfactual_summary": "Printed 50.6 for Stage 2 count 83 over N 157 (printed in the paper). Exact value 83/157 = 52.87 (derived), which rounds to 52.9 at 1 decimal place; the printed value differs by 2.27 points (derived). Alternative denominators tested: the block sum 158 and N 157, and every integer from 150 to 450: reproducing: 164 (derived). Whole counts over 157 that round to 50.6: none (derived); the count nearest to 50.6% of 157 is 79 (derived). Block: UM pre-DBS cohort, Hoehn & Yahr stage.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Unknown 36 (8.5%) Not reported Not reported 89 (6.0%) 0 (0.0%) 66 (40.2%)"
+      }
+    },
+    {
+      "id": "chk-um-hy-r2",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "UM pre-DBS cohort, Hoehn & Yahr stage: printed 3.5% for 'Stages 3-5' (9) does not equal the exact value over N = 157.",
+      "source_locator": {
+        "source_id": "pmc_pmc13820706",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(39.6%) 0 (0.0%) Stage 2 280 (66%) Not reported Not reported 893 (60.5%) 289 (53.4%) 83 (50.6%) Stages 3-5 15 (3.5%) Not reported Not reported 24 (1.6%) 14 (2.6%) 9 (3.5%) Unknown 36 (8.5%) Not reported Not",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "9",
+          "3.5"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(4.4%) 0 (0.0%) Stage 1 93 (21.9%) Not reported Not reported 466 (31.6%) 214 (39.6%) 0 (0.0%) Stage 2 280 (66%) Not reported Not reported 893 (60.5%) 289 (53.4%) 83 (50.6%) Stages 3-5 15 (3.5%) Not reported",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(53.4%) 83 (50.6%) Stages 3-5 15 (3.5%) Not reported Not reported 24 (1.6%) 14 (2.6%) 9 (3.5%) Unknown 36 (8.5%) Not reported Not reported 89 (6.0%) 0 (0.0%) 66 (40.2%) MoCA score Median (IQR) 27.0 (IQR",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "OpenNeuro 23 datasets provided healthy control comparisons for group-level atrophy analyses. The UM cohort ( N = 157, Stage 1 = 0%, Stage 2 = 50.6%) consisted of pre-DBS patients from our institutional referral",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            0,
+            0,
+            83,
+            9,
+            66
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 9,
+            "denominator": 157,
+            "reported_pct": 3.5,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, Hoehn & Yahr stage count row 1",
+          "literal": "0"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, Hoehn & Yahr stage count row 2",
+          "literal": "0"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, Hoehn & Yahr stage count row 3",
+          "literal": "83"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, Hoehn & Yahr stage count row 4",
+          "literal": "9"
+        },
+        "table.0.4": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, Hoehn & Yahr stage count row 5",
+          "literal": "66"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, Hoehn & Yahr stage printed count 9",
+          "literal": "9"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 3,
+          "cell": "printed N = 157",
+          "literal": "157"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, Hoehn & Yahr stage printed percentage 3.5",
+          "literal": "3.5"
+        }
+      },
+      "counterfactual_summary": "Printed 3.5 for Stages 3-5 count 9 over N 157 (printed in the paper). Exact value 9/157 = 5.73 (derived), which rounds to 5.7 at 1 decimal place; the printed value differs by 2.23 points (derived). Alternative denominators tested: the block sum 158 and N 157, and every integer from 150 to 450: reproducing: 254, 255, 256, 257, 258, 259, 260 (derived). Whole counts over 157 that round to 3.5: none (derived); the count nearest to 3.5% of 157 is 5 (derived). Block: UM pre-DBS cohort, Hoehn & Yahr stage.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Unknown 36 (8.5%) Not reported Not reported 89 (6.0%) 0 (0.0%) 66 (40.2%)"
+      }
+    },
+    {
+      "id": "chk-um-hy-r3",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "UM pre-DBS cohort, Hoehn & Yahr stage: printed 40.2% for 'Unknown' (66) does not equal the exact value over N = 157.",
+      "source_locator": {
+        "source_id": "pmc_pmc13820706",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(53.4%) 83 (50.6%) Stages 3-5 15 (3.5%) Not reported Not reported 24 (1.6%) 14 (2.6%) 9 (3.5%) Unknown 36 (8.5%) Not reported Not reported 89 (6.0%) 0 (0.0%) 66 (40.2%) MoCA score Median (IQR) 27.0 (IQR",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "66",
+          "40.2"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(4.4%) 0 (0.0%) Stage 1 93 (21.9%) Not reported Not reported 466 (31.6%) 214 (39.6%) 0 (0.0%) Stage 2 280 (66%) Not reported Not reported 893 (60.5%) 289 (53.4%) 83 (50.6%) Stages 3-5 15 (3.5%) Not reported",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(39.6%) 0 (0.0%) Stage 2 280 (66%) Not reported Not reported 893 (60.5%) 289 (53.4%) 83 (50.6%) Stages 3-5 15 (3.5%) Not reported Not reported 24 (1.6%) 14 (2.6%) 9 (3.5%) Unknown 36 (8.5%) Not reported Not",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "OpenNeuro 23 datasets provided healthy control comparisons for group-level atrophy analyses. The UM cohort ( N = 157, Stage 1 = 0%, Stage 2 = 50.6%) consisted of pre-DBS patients from our institutional referral",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            0,
+            0,
+            83,
+            9,
+            66
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 66,
+            "denominator": 157,
+            "reported_pct": 40.2,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, Hoehn & Yahr stage count row 1",
+          "literal": "0"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, Hoehn & Yahr stage count row 2",
+          "literal": "0"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, Hoehn & Yahr stage count row 3",
+          "literal": "83"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, Hoehn & Yahr stage count row 4",
+          "literal": "9"
+        },
+        "table.0.4": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, Hoehn & Yahr stage count row 5",
+          "literal": "66"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, Hoehn & Yahr stage printed count 66",
+          "literal": "66"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 3,
+          "cell": "printed N = 157",
+          "literal": "157"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "UM pre-DBS cohort, Hoehn & Yahr stage printed percentage 40.2",
+          "literal": "40.2"
+        }
+      },
+      "counterfactual_summary": "Printed 40.2 for Unknown count 66 over N 157 (printed in the paper). Exact value 66/157 = 42.04 (derived), which rounds to 42.0 at 1 decimal place; the printed value differs by 1.84 points (derived). Alternative denominators tested: the block sum 158 and N 157, and every integer from 150 to 450: reproducing: 164 (derived). Whole counts over 157 that round to 40.2: none (derived); the count nearest to 40.2% of 157 is 63 (derived). Block: UM pre-DBS cohort, Hoehn & Yahr stage.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Unknown 36 (8.5%) Not reported Not reported 89 (6.0%) 0 (0.0%) 66 (40.2%)"
+      }
+    },
+    {
+      "id": "chk-um-hy-row-total",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "UM pre-DBS Hoehn & Yahr counts (0, 0, 83, 9, 66) sum to 158, against the printed N = 157.",
+      "source_locator": {
+        "source_id": "pmc_pmc13820706",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(4.4%) 0 (0.0%) Stage 1 93 (21.9%) Not reported Not reported 466 (31.6%) 214 (39.6%) 0 (0.0%) Stage 2 280 (66%) Not reported Not reported 893 (60.5%) 289 (53.4%) 83 (50.6%) Stages 3-5 15 (3.5%) Not reported",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "83"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(53.4%) 83 (50.6%) Stages 3-5 15 (3.5%) Not reported Not reported 24 (1.6%) 14 (2.6%) 9 (3.5%) Unknown 36 (8.5%) Not reported Not reported 89 (6.0%) 0 (0.0%) 66 (40.2%) MoCA score Median (IQR) 27.0 (IQR",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(39.6%) 0 (0.0%) Stage 2 280 (66%) Not reported Not reported 893 (60.5%) 289 (53.4%) 83 (50.6%) Stages 3-5 15 (3.5%) Not reported Not reported 24 (1.6%) 14 (2.6%) 9 (3.5%) Unknown 36 (8.5%) Not reported Not",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc13820706",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "OpenNeuro 23 datasets provided healthy control comparisons for group-level atrophy analyses. The UM cohort ( N = 157, Stage 1 = 0%, Stage 2 = 50.6%) consisted of pre-DBS patients from our institutional referral",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            0,
+            0,
+            83,
+            9,
+            66
+          ]
+        ],
+        "reported_row_totals": [
+          157
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "UM H&Y stage count 1",
+          "literal": "0"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "UM H&Y stage count 2",
+          "literal": "0"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "UM H&Y stage count 3",
+          "literal": "83"
+        },
+        "table.0.3": {
+          "locator": 1,
+          "cell": "UM H&Y stage count 4",
+          "literal": "9"
+        },
+        "table.0.4": {
+          "locator": 0,
+          "cell": "UM H&Y stage count 5",
+          "literal": "66"
+        },
+        "reported_row_totals.0": {
+          "locator": 3,
+          "cell": "printed N = 157",
+          "literal": "157"
+        }
+      },
+      "counterfactual_summary": "Printed stage counts 0, 0, 83, 9 and 66 sum to 158 (derived), against the printed N = 157. Changing any one count by one closes the gap: 82, 8 or 65 would give 157 (derived). The printed percentages in the same block (50.6, 3.5, 40.2) reproduce on a denominator of 164 for two of the three non-zero rows (derived), not on 157 or 158. The paper does not state a different denominator for this block.",
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Unknown 36 (8.5%) Not reported Not reported 89 (6.0%) 0 (0.0%) 66 (40.2%)"
+      }
+    }
+  ]
+}
