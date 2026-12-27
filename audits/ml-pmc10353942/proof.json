@@ -1,0 +1,216 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc10353942",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This study sorted brain immune cells (microglia) from 22 donors, 12 with Alzheimer's pathology and 10 controls, and checked the arithmetic of its demographic table. The printed overall average postmortem interval is 5.42 hours, but the two group averages (5.53 hours for 10 controls and 4.67 hours for 12 Alzheimer's donors) weight to 5.06 hours, a gap of 0.36 hours that the paper does not account for. The overall average age of 86.23 years and the sex and genotype counts reproduce exactly from the printed group values.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Demographic summary value in Table 1; no reported analysis result uses the overall PMI.",
+  "severity_tier": "tier2_table_arithmetic",
+  "work_meta": {
+    "title": "Human microglia show unique transcriptional changes in Alzheimer's disease.",
+    "doi": "10.1038/s43587-023-00424-y",
+    "pmcid": "PMC10353942",
+    "openalex_id": "",
+    "pub_year": 2023,
+    "journal_name": "Nature aging",
+    "journal_issn": "2662-8465",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Katherine E Prater",
+        "orcid": "0000-0001-8615-207X",
+        "position": "first"
+      },
+      {
+        "name": "Kevin J Green",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Sainath Mamde",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Wei Sun",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Suman Jayadev",
+        "orcid": "0000-0003-3164-9665",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Washington",
+        "ror": null
+      },
+      {
+        "name": "Institute for Stem Cell and Regenerative Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIA NIH HHS",
+      "U.S. Department of Health & Human Services | NIH | National Institute on Aging",
+      "Ellison Foundation, Weill Neurohub",
+      "NICHD NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Cluster 6 contains more AD nuclei than expected (chi-square FDR-corrected P = 0.0064 in Fig. 5a legend; adjusted P = 0.006 in text)",
+      "location": "Results, 'Inflammatory ELN profile microglia are increased in AD cases'; Fig. 5a legend",
+      "status": "untested",
+      "reason": "Per-cluster counts of AD and control nuclei are printed only in a figure that was not read; the chi-square statistic cannot be recomputed from the printed text or tables."
+    },
+    {
+      "role": "abstract",
+      "claim": "Cohort of 22 individuals with and without AD",
+      "location": "Main, paragraph 2 ('cohort of 22 individuals')",
+      "status": "untested",
+      "reason": "Matches the Table 1 totals (12 AD, 10 control) by hand; no kernel check was sealed for this count statement."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 overall Avg. PMI (5.42 h) equals the n-weighted mean of the group averages (5.53 h, n = 10; 4.67 h, n = 12)",
+      "location": "Table 1, Total row, Avg. PMI column",
+      "status": "discrepancy",
+      "check_id": "chk-table1-avg-pmi-weighted-mean"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 overall Avg. age (86.23 years) equals the n-weighted mean of the group averages (85.9, n = 10; 86.5, n = 12)",
+      "location": "Table 1, Total row, Avg. age column",
+      "status": "pass",
+      "check_id": "chk-table1-avg-age-weighted-mean"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Males, Females, and APOE genotype counts sum to group and total values",
+      "location": "Table 1, all count columns",
+      "status": "untested",
+      "reason": "Every row and column reconciles by hand, but the counts carry no percentages and count-only sums are not substantive; not sealed."
+    },
+    {
+      "role": "text",
+      "claim": "20x more microglia nuclei in PU.1-sorted than unsorted data (23,310 vs 1,032)",
+      "location": "Results, 'FANS for PU.1 expression enriches microglia nuclei 20-fold'",
+      "status": "inconclusive",
+      "reason": "Printed counts give 23,310 / 1,032 = 22.6 (proportion ratio 25.1). No kernel mode tests a ratio of two printed counts without a printed confidence interval, so the statement was not sealed."
+    },
+    {
+      "role": "text",
+      "claim": "13 of 22 samples homozygous for APOE e3; seven controls and six AD in the e3/e3 subset",
+      "location": "Results, APOE section",
+      "status": "untested",
+      "reason": "Matches the Table 1 E3/3 totals (13; 7 and 6) by hand; no kernel check sealed for this text statement."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Data 1 and 2: per-cluster DEGs, GSEA and pseudobulk AD versus control results",
+      "location": "Supplementary information",
+      "status": "unavailable",
+      "reason": "Supplementary data hosted on Synapse were not downloaded."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-table1-avg-pmi-weighted-mean",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "Table 1 overall average postmortem interval (Avg. PMI) of 5.42 h is not the n-weighted mean of the two printed group averages (Ctrl 5.53 h, n = 10; AD 4.67 h, n = 12), which is 5.06 h.",
+      "source_locator": {
+        "source_id": "pmc_pmc10353942",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "Table 1 Postmortem brain sample demographics Group Males Females Avg. age Avg. PMI ADNC E2/3 E3/3 E3/4 E4/4 Ctrl 4 6 85.9 5.53 0-1 2 7 1 AD 3 9 86.5 4.67 2-3 6 5 1 Total 7 15 86.23 5.42 2 13 6 1 AD, Alzheimer’s disease",
+        "anchored_numbers": [
+          "5.53",
+          "4.67",
+          "5.42"
+        ]
+      },
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "Ctrl (ADNC 0-1), n from Males 4 + Females 6",
+            "n": 10,
+            "mean": 5.53
+          },
+          {
+            "label": "AD (ADNC 2-3), n from Males 3 + Females 9",
+            "n": 12,
+            "mean": 4.67
+          }
+        ],
+        "total_n": 22,
+        "total_mean": 5.42,
+        "mean_decimals": 2,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "No missing-PMI count is printed, and the Methods state 'No data were excluded from the analyses' (Statistics and reproducibility section). The printed Total row sums the printed subgroup counts (7 + 15 = 22; 10 + 12 = 22), so the denominator is 22. No subset of the printed group sizes gives 5.42: the Ctrl share would have to be 0.872 (about 19.2 of 22 donors), but the table prints 10 controls.",
+        "rounding_precision_and_catchment_verified": "Means are printed to 2 decimals (half-unit 0.005). Weighted bounds from the group means: 5.056 to 5.066. Printed total bounds: 5.415 to 5.425. The intervals do not overlap; the gap of 0.359 h exceeds the kernel tolerance of 0.010 h (2 x half-unit) by 0.349 h.",
+        "table_or_methods_quote": "Table 1: 'Ctrl 4 6 85.9 5.53' ; 'AD 3 9 86.5 4.67' ; 'Total 7 15 86.23 5.42'. Methods: 'No data were excluded from the analyses.' Table 1 footnote: 'Avg. PMI, average postmortem interval in hours.'"
+      },
+      "counterfactual_summary": "Printed inputs: Ctrl mean 5.53 h (n = 10, from the printed 4 males and 6 females), AD mean 4.67 h (n = 12, from 3 males and 9 females), printed overall mean 5.42 h (n = 22). Derived: the n-weighted mean of the two group means is (10 x 5.53 + 12 x 4.67) / 22 = 5.061 h, with rounding bounds 5.056 to 5.066. The gap to the printed overall mean is 0.359 h. The unweighted mean of the two group means is 5.10 h, which also does not give 5.42. Derived: the printed group sums are 111.34 h-donors (10 x 5.53 + 12 x 4.67), while 5.42 x 22 = 119.24 h-donors, a shortfall of 7.90. For 5.42 to follow from the printed group means, the Ctrl share would be (5.42 - 4.67) / (5.53 - 4.67) = 0.872, or about 19.2 of 22 donors. No benign denominator in the paper reproduces it. Figure images were not read for these values."
+    },
+    {
+      "id": "chk-table1-avg-age-weighted-mean",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc10353942",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "verbatim_quote": "Table 1 Postmortem brain sample demographics Group Males Females Avg. age Avg. PMI ADNC E2/3 E3/3 E3/4 E4/4 Ctrl 4 6 85.9 5.53 0-1 2 7 1 AD 3 9 86.5 4.67 2-3 6 5 1 Total 7 15 86.23 5.42 2 13 6 1 AD, Alzheimer’s disease",
+        "anchored_numbers": [
+          "85.9",
+          "86.5",
+          "86.23"
+        ]
+      },
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "Ctrl, n = 10",
+            "n": 10,
+            "mean": 85.9
+          },
+          {
+            "label": "AD, n = 12",
+            "n": 12,
+            "mean": 86.5
+          }
+        ],
+        "total_n": 22,
+        "total_mean": 86.23,
+        "mean_decimals": 2,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "methods_quote": "Methods: 'No data were excluded from the analyses.' Table 1 prints n = 10 controls and 12 AD donors in the same table, with 'Avg. age' in years at death."
+      },
+      "counterfactual_summary": "Derived: the n-weighted mean of the printed group means is (10 x 85.9 + 12 x 86.5) / 22 = 86.227 years, with rounding bounds 86.222 to 86.232. The printed overall value 86.23 lies inside those bounds, so the difference is inside the 2-decimal half-unit tolerance and the check reproduces."
+    }
+  ]
+}
