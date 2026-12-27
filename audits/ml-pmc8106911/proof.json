@@ -1,0 +1,301 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc8106911",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This audit checked the scores in a study of a tool that predicts whether a virus that infects bacteria is temperate or virulent. The confusion matrices reproduce the printed accuracies, and the balanced accuracy and correlation values reproduce by hand. Two printed values do not: the F1 score for the Mavrich and Hatfull method (0.939) recomputes to 0.959, and the text gives 415 correct predictions out of 423 where the matrix gives 416. Both are small and neither changes which method performs best.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "severity_tier": "tier2_table_arithmetic",
+  "work_meta": {
+    "title": "BACPHLIP: predicting bacteriophage lifestyle from conserved protein domains.",
+    "doi": "10.7717/peerj.11396",
+    "pmcid": "PMC8106911",
+    "openalex_id": "",
+    "pub_year": 2021,
+    "journal_name": "PeerJ",
+    "journal_issn": "2167-8359",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Adam J Hockenberry",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Claus O Wilke",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "The University of Texas",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Institutes of Health",
+      "NIGMS NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Mya Breitbart",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "BACPHLIP testing-set accuracy 98.3 percent (416 of 423) and F1 0.985",
+      "location": "Table 1; Table 2; Results, Evaluating paragraph",
+      "status": "pass",
+      "check_id": "chk-02"
+    },
+    {
+      "role": "abstract",
+      "claim": "Accuracy of 98 percent for BACPHLIP and 79 percent for the PHACTS software on the testing set",
+      "location": "Abstract",
+      "status": "pass",
+      "check_id": "chk-03"
+    },
+    {
+      "role": "table",
+      "claim": "Mavrich and Hatfull F1 score 0.939 (Table 1)",
+      "location": "Table 1, F1-score row",
+      "status": "discrepancy",
+      "check_id": "chk-01"
+    },
+    {
+      "role": "text",
+      "claim": "415 of 423 correct predictions for BACPHLIP",
+      "location": "Results, Evaluating paragraph",
+      "status": "discrepancy",
+      "check_id": "chk-04"
+    },
+    {
+      "role": "table",
+      "claim": "Confusion matrices for Tables 2, 3 and 4 with 423 testing phages (183 virulent, 240 temperate)",
+      "location": "Tables 2 to 4",
+      "status": "explained",
+      "reason": "Every row total reproduces 183 and 240, and every column total is consistent with the matrix sum of 423. Counts only, so no kernel mode applies."
+    },
+    {
+      "role": "table",
+      "claim": "Balanced accuracy 0.97, 0.917 and 0.528 and MCC 0.967, 0.911 and 0.586 (Table 1)",
+      "location": "Table 1",
+      "status": "explained",
+      "reason": "Recomputed by hand from Tables 2 to 4 (adjusted balanced accuracy and Matthews correlation); each reproduces within rounding. No kernel mode covers these metrics."
+    },
+    {
+      "role": "text",
+      "claim": "BACPHLIP achieved 96.5 percent accuracy on the 157 phylogenetically independent genomes, against 82 and 93 percent for the other two methods",
+      "location": "Results, Phylogenetic paragraph",
+      "status": "inconclusive",
+      "reason": "Derived: 151 of 157 is 96.2 percent and 152 of 157 is 96.8 percent, so no integer count gives 96.5. The 82 and 93 percent values fit 157 (128 or 129 of 157; 146 of 157). Not sealed: the percent-to-proportion conversion constant 100 is not printed in any passage, so the value cannot be bound to a source passage."
+    },
+    {
+      "role": "text",
+      "claim": "Error counts: 7 for BACPHLIP (6 temperate called virulent, 1 virulent called temperate), more than twice as many for Mavrich and Hatfull, and a bias toward calling virulent phages temperate for PHACTS",
+      "location": "Results, Exploration of classification errors; Tables 2 to 4",
+      "status": "explained",
+      "reason": "Counts reproduce from the matrices: 7, 19 and 89 errors; error rates 1.7, 4.5 and 21 percent (derived)."
+    },
+    {
+      "role": "text",
+      "claim": "Training set of 634 and testing set of 423 phages from 1,057 total (60:40 split)",
+      "location": "Methods, Fitting a random forest; Results",
+      "status": "explained",
+      "reason": "634 plus 423 is 1,057, and 634 and 423 are 60.0 and 40.0 percent of that total (derived)."
+    },
+    {
+      "role": "table",
+      "claim": "Search-term counts for 371 starting domains and 206 model domains (Table 5)",
+      "location": "Table 5",
+      "status": "untested",
+      "reason": "Descriptions can contain several search terms, so columns are not partitions and their sums are not tested. Each row decreases from starting to model to top 50 to top 20 as printed."
+    },
+    {
+      "role": "supplement",
+      "claim": "Code and processed data in the two GitHub repositories and the Zenodo archive",
+      "location": "Data and code availability",
+      "status": "unavailable",
+      "reason": "Not downloaded or retrieved; no reimplementation was run."
+    },
+    {
+      "role": "supplement",
+      "claim": "Figure 1 testing-set accuracy figure",
+      "location": "Results, Evaluating paragraph",
+      "status": "unavailable",
+      "reason": "Not downloaded; no figure value was read."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-01",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "ML_METRIC_OR_NOTEBOOK_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc8106911",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='table-1']",
+        "verbatim_quote": "PHACTS Accuracy 0.983 0.955 0.79 Balanced accuracy 0.97 0.917 0.528 MCC 0.967 0.911 0.586 F1-score 0.985 0.939 0.837",
+        "anchored_numbers": [
+          "0.939",
+          "0.955",
+          "0.985"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 224,
+        "fp": 3,
+        "tn": 180,
+        "fn": 16,
+        "reported_accuracy": 0.955,
+        "reported_f1": 0.939,
+        "decimals": 3
+      },
+      "falsification_checks": {
+        "metric_scale_and_averaging_checked": true,
+        "reimplementation_or_split_disclosure_searched": true,
+        "table_or_methods_quote": "Table 1 prints F1 0.985, 0.939 and 0.837 for BACPHLIP, Mavrich and PHACTS. The counts in Table 3 (Virulent 180 3; Temperate 16 224) give 0.959 for the temperate class as positive, the same convention that reproduces the printed BACPHLIP F1 of 0.985 and PHACTS F1 of 0.837. Other conventions do not give 0.939 either (virulent positive 0.950; macro average 0.955; support-weighted average 0.955, all derived). The paper does not state the positive class. The Methods describe one random 60:40 split and one Random Forest; the repositories named in the Data and code availability statement were not retrieved, so no reimplementation was checked."
+      },
+      "counterfactual_summary": "Printed Mavrich F1 is 0.939. From the Table 3 counts with the temperate class as positive (TP 224, FP 3, FN 16), the derived F1 is 0.9593 (precision 0.9868, recall 0.9333). The gap of 0.020 is far above the 0.008 tolerance used for a 3-decimal print. The same convention reproduces the printed BACPHLIP F1 of 0.985 (derived 0.9853) and PHACTS F1 of 0.837 (derived 0.8373). Changing one digit of the printed value, from 0.939 to 0.959, would close the gap. The printed accuracy 0.955 reproduces (derived 404/423 = 0.9551). The F1 ranking is unchanged: BACPHLIP 0.985 remains above Mavrich at either value.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-02",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8106911",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='table-1']",
+        "verbatim_quote": "PHACTS Accuracy 0.983 0.955 0.79 Balanced accuracy 0.97 0.917 0.528 MCC 0.967 0.911 0.586 F1-score 0.985 0.939 0.837",
+        "anchored_numbers": [
+          "0.983",
+          "0.985",
+          "0.97"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 234,
+        "fp": 1,
+        "tn": 182,
+        "fn": 6,
+        "reported_accuracy": 0.983,
+        "reported_f1": 0.985,
+        "decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "Given that our classes are relatively well balanced, accuracy is an appropriate and easy to interpret measurement."
+      }
+    },
+    {
+      "id": "chk-03",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8106911",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='table-1']",
+        "verbatim_quote": "PHACTS Accuracy 0.983 0.955 0.79 Balanced accuracy 0.97 0.917 0.528 MCC 0.967 0.911 0.586 F1-score 0.985 0.939 0.837",
+        "anchored_numbers": [
+          "0.79",
+          "0.837",
+          "0.528"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 229,
+        "fp": 78,
+        "tn": 105,
+        "fn": 11,
+        "reported_accuracy": 0.79,
+        "reported_f1": 0.837,
+        "decimals": 3
+      },
+      "falsification_checks": {
+        "methods_quote": "Given that our classes are relatively well balanced, accuracy is an appropriate and easy to interpret measurement."
+      }
+    },
+    {
+      "id": "chk-04",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc8106911",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "BACPHLIP achieved a low error rate of only 1.7% (equivalent to a 98.3% classification accuracy with 415/423 correct predictions, Fig. 1 ). On the same testing set of phages, the accuracy of BACPHLIP exceeded that of the",
+        "anchored_numbers": [
+          "415",
+          "423"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8106911",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='table-2']",
+          "verbatim_quote": "depicted in rows, predicted classes in columns. Predicted class Virulent Temperate Virulent 182 1 Temperate 6 234",
+          "anchored_numbers": [
+            "182",
+            "234"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            182,
+            234
+          ],
+          "unit": "observations",
+          "partition": true,
+          "reported_total": 415
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "Table 2, Virulent actual row, Virulent predicted column",
+          "literal": "182"
+        },
+        "inputs.parts.1": {
+          "locator": 1,
+          "cell": "Table 2, Temperate actual row, Temperate predicted column",
+          "literal": "234"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Results, Evaluating paragraph, \"415/423 correct predictions\"",
+          "literal": "415"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Table 2 is the BACPHLIP testing-set confusion matrix (423 phages) and the Results sentence gives the BACPHLIP testing-set result on the same 423 phages, so both quantities count correct predictions on one set. The two diagonal cells are disjoint classes of true lifestyle and together contain every correct prediction.",
+        "alternative_explanation_checked": "A count of 415 could follow from a different denominator or from one excluded genome. The paper gives 423 with no exclusion, and the printed 98.3 percent accuracy and 1.7 percent error rate match 416 correct and 7 incorrect (derived 416/423 = 98.35 percent; 7/423 = 1.65 percent), not 415 (derived 98.11 percent, and 8 errors giving 1.89 percent)."
+      },
+      "counterfactual_summary": "Printed: 415/423 correct predictions. Table 2 diagonal (182 virulent correct, 234 temperate correct) gives 416 correct, and the derived error count is 7 (1 plus 6), which matches the printed 1.7 percent error rate (7/423 = 1.65 percent). 415 would imply 8 errors (1.89 percent) and an accuracy of 98.11 percent, both contrary to printed values. The printed 98.3 percent accuracy reproduces at 416. Changing 415 to 416 would close the discrepancy, so a one-digit typographical error is the likeliest explanation; the paper does not state the intended value, and the headline accuracy is unaffected.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    }
+  ]
+}
