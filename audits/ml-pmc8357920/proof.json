@@ -1,0 +1,451 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc8357920",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This paper describes a neural network that predicts how strongly molecules hold on to or release electrons. For the drug-like ChEMBL-20 set, the text gives electron affinity and ionization potential errors of 2.7 and 2.4 kcal/mol in the opposite order to Table 1, which prints 2.4 for electron affinity and 2.7 for ionization potential. The text also rounds the validation accuracy of its random forest to 90%, while Table 2 prints 0.906, which is 91% when rounded. The remaining headline numbers could be compared with the tables but not recomputed from printed counts.",
+  "work_meta": {
+    "title": "Teaching a neural network to attach and detach electrons from molecules.",
+    "doi": "10.1038/s41467-021-24904-0",
+    "pmcid": "PMC8357920",
+    "openalex_id": "",
+    "pub_year": 2021,
+    "journal_name": "Nature communications",
+    "journal_issn": "2041-1723",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Roman Zubatyuk",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Justin S Smith",
+        "orcid": "0000-0001-7314-7896",
+        "position": "middle"
+      },
+      {
+        "name": "Benjamin T Nebgen",
+        "orcid": "0000-0001-5310-3263",
+        "position": "middle"
+      },
+      {
+        "name": "Sergei Tretiak",
+        "orcid": "0000-0001-5547-3647",
+        "position": "middle"
+      },
+      {
+        "name": "Olexandr Isayev",
+        "orcid": "0000-0001-7581-8497",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Carnegie Mellon University",
+        "ror": null
+      },
+      {
+        "name": "Los Alamos National Laboratory",
+        "ror": null
+      },
+      {
+        "name": "Center for Integrated Nanotechnologies",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "DOE | LDRD | Los Alamos National Laboratory",
+      "NSF | Directorate for Mathematical & Physical Sciences | Division of Chemistry"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "claim": "Results, ChEMBL-20 sentence: AIMNet-NSE errors of 2.7 and 2.4 kcal/mol, read as EA and IP respectively, against Table 1 ChEMBL-20 (ens5) row.",
+      "location": ".//sec[@id='Sec2']",
+      "status": "discrepancy",
+      "check_id": "chk-1",
+      "role": "primary"
+    },
+    {
+      "claim": "Same sentence, IP reading (2.4) against Table 1 IP column (2.7).",
+      "location": ".//table-wrap[@id='Tab1']",
+      "status": "discrepancy",
+      "check_id": "chk-2",
+      "role": "table"
+    },
+    {
+      "claim": "Results, RF classifier sentence: 90% on the validation set against Table 2 validation accuracy 0.906.",
+      "location": ".//sec[@id='Sec2']",
+      "status": "discrepancy",
+      "check_id": "chk-3",
+      "role": "primary"
+    },
+    {
+      "claim": "Results, RF classifier sentence: 85% on the test set against Table 2 test accuracy 0.850. Matches to printed precision by hand (85.0%).",
+      "location": ".//sec[@id='Sec2']",
+      "status": "untested",
+      "reason": "Text-table match checked by hand; not sealed, because a passing check needs a methods quote and this row does not change the verdict.",
+      "role": "primary"
+    },
+    {
+      "claim": "Results: RegioSQM-combined RF 93% against Table 2 0.931; WLNN approaching 90% against Table 2 0.895. Both match to printed precision by hand.",
+      "location": ".//sec[@id='Sec5']",
+      "status": "untested",
+      "reason": "Text-table matches checked by hand; not sealed.",
+      "role": "primary"
+    },
+    {
+      "claim": "Abstract: energy errors of about 2-3 kcal/mol for the model.",
+      "location": ".//abstract",
+      "status": "inconclusive",
+      "reason": "The word 'about' gives no deterministic bound. Table 1 AIMNet-NSE energy RMSEs range from 2.5 (ens5, Ions-16 anion) to 4.0 kcal/mol; the Discussion gives 3-4 kcal/mol for 13-20 atom molecules.",
+      "role": "abstract"
+    },
+    {
+      "claim": "Results and Discussion: IP and EA errors approach 0.1 eV for optimized structures and 0.15 eV for off-equilibrium geometries (0.10-0.15 eV).",
+      "location": ".//sec[@id='Sec2']",
+      "status": "inconclusive",
+      "reason": "Unit conversion needed (1 eV = 23.06 kcal/mol). Table 1 Ions-16 AIMNet-NSE gives IP 4.1 kcal/mol (0.178 eV) and EA 3.6 kcal/mol (0.156 eV). No kernel binding converts units; not sealed.",
+      "role": "table"
+    },
+    {
+      "claim": "Results: ensemble (ens5) gives an average gain of 0.5 kcal/mol for energy-based quantities.",
+      "location": ".//sec[@id='Sec2']",
+      "status": "inconclusive",
+      "reason": "Row differences from Table 1 (Ions-16, individual vs ens5) are 0.5-0.6 kcal/mol, mean 0.56. Each printed value carries rounding of up to 0.05, so the mean difference is not fixed to one decimal; not sealed.",
+      "role": "table"
+    },
+    {
+      "claim": "Results: Ions-16 composition given as 48%, 24% and 26% (neutral, anionic, cationic), which sum to 98%.",
+      "location": ".//sec[@id='Sec5']",
+      "status": "inconclusive",
+      "reason": "The three categories are presented as the full set. Whole-number rounding of three values cannot total less than 98.5% or more than 99.5%, so they cannot total 100%. No printed count exists in the main text and no kernel mode tests a percentage partition without counts. Reported here, not sealed.",
+      "role": "primary"
+    },
+    {
+      "claim": "Methods: Ions-12 composition 45%, 25% and 30% (neutral, cationic, anionic) with 6.44 M structures.",
+      "location": ".//sec[@id='Sec5']",
+      "status": "untested",
+      "reason": "Percentages sum to 100 and no counts are printed in the main text; Supplementary Table 1 was not retrieved.",
+      "role": "primary"
+    },
+    {
+      "claim": "Supplementary Table 1 and Supplementary Figs. 1-5 (data set composition and additional correlation plots).",
+      "location": "Supplementary Information",
+      "status": "unavailable",
+      "reason": "Not retrieved. The supplement is not in the cached source bundle.",
+      "role": "supplement"
+    },
+    {
+      "claim": "Methods: up to 70 single-point DFT calculations per molecule (10 snapshots, charge states per MD run).",
+      "location": ".//sec[@id='Sec5']",
+      "status": "untested",
+      "reason": "Recomputed by hand: 10 snapshots x (2 + 3 + 2) charge-state calculations = 70, consistent with the text. Not a printed-statistic check, so not sealed.",
+      "role": "primary"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "electron affinity RMSE, ChEMBL-20 molecules",
+            "time": "not stated",
+            "arm": "AIMNet-NSE",
+            "population": "ChEMBL-20 equilibrium conformations (13-20 non-H atoms)",
+            "adjustment": "none",
+            "scale": "absolute",
+            "unit": "kcal/mol",
+            "location": "Results, ChEMBL-20 sentence (text)",
+            "value": 2.7,
+            "decimals": 1
+          },
+          "right": {
+            "endpoint": "electron affinity RMSE, ChEMBL-20 molecules",
+            "time": "not stated",
+            "arm": "AIMNet-NSE",
+            "population": "ChEMBL-20 equilibrium conformations (13-20 non-H atoms)",
+            "adjustment": "none",
+            "scale": "absolute",
+            "unit": "kcal/mol",
+            "location": "Table 1, ChEMBL-20 (ens5) row, EA column",
+            "value": 2.4,
+            "decimals": 1
+          }
+        }
+      },
+      "description": "Electron affinity RMSE for AIMNet-NSE on ChEMBL-20: text 2.7 kcal/mol versus Table 1 2.4 kcal/mol.",
+      "source_locator": {
+        "source_id": "pmc_pmc8357920",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "ChEMBL-20 data set, the RMSE of IPEA-xTB EA and IP vs PBE0/ma-def2-SVP are 4.6 and 10.6 kcal/mol, compared to AIMNet-NSE errors of 2.7 and 2.4 kcal/mol, respectively. Therefore, the AIMNet-NSE is considerably more accurate and at least two orders of magnitude",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "2.7",
+          "2.4"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8357920",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Ions-12 3.6 3.4 2.9 4.1 3.9 Ions-16 3.9 3.1 3.1 4.1 3.6 Ions-16 (ens5) 3.4 2.5 2.6 3.5 3.0 ChEMBL-20 (ens5) 4.0 3.4 3.8 2.7 2.4 Best results are marked in bold. Results obtained for the individual models and an ensemble",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "20",
+            "4.0",
+            "2.7",
+            "2.4"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc8357920",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Model Test data set Cation Neutral Anion IP EA ANI Ions-12 8.4 5.1 5.0 9.4 6.9 Ions-16 10.8 4.4 4.9 11.0 5.9 Ions-16 (ens5) 10.0 4.0",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "8.4"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc8357920",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "selected 800 of organic molecules from ChEMBL database 69 , 70 with 13-20 non-hydrogen atoms, 100 per molecular size. The neutral state of each molecule was optimized with B97-3c composite DFT method 71 , then",
+          "xpath": ".//sec[@id='Sec5']",
+          "anchored_numbers": [
+            "100"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "ChEMBL-20 sentence, first of the two AIMNet-NSE values (read as EA)",
+          "literal": "2.7"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 1 ChEMBL-20 (ens5) row, fifth value (EA column)",
+          "literal": "2.4"
+        }
+      },
+      "counterfactual_summary": "Gap between the two printed values is 2.7 - 2.4 = 0.3 kcal/mol, against a tolerance of 0.05 + 0.05 = 0.1 kcal/mol. The same two values appear in both places in opposite order. If the text pair had been given as IP then EA, or if the table columns were transposed, the values would agree, so a swapped pair in one place is the simplest explanation. The printed wording and the printed header support neither swap.",
+      "falsification_checks": {
+        "matched_context": "Both sides give the AIMNet-NSE RMSE in kcal/mol for the ChEMBL-20 set of equilibrium drug-like molecules, electron-affinity quantity. The only ChEMBL-20 AIMNet-NSE row in Table 1 is labelled ens5; the text gives no ensemble label, but no other ChEMBL-20 AIMNet-NSE value is printed.",
+        "alternative_explanation_checked": "Two readings would remove the gap: the text pair listed in IP-then-EA order, or Table 1 columns transposed. The sentence says 'EA and IP ... respectively' and the table header prints IP before EA, so neither reading matches what is printed. The article does not say which place is correct."
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-2",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "ionization potential RMSE, ChEMBL-20 molecules",
+            "time": "not stated",
+            "arm": "AIMNet-NSE",
+            "population": "ChEMBL-20 equilibrium conformations (13-20 non-H atoms)",
+            "adjustment": "none",
+            "scale": "absolute",
+            "unit": "kcal/mol",
+            "location": "Results, ChEMBL-20 sentence (text)",
+            "value": 2.4,
+            "decimals": 1
+          },
+          "right": {
+            "endpoint": "ionization potential RMSE, ChEMBL-20 molecules",
+            "time": "not stated",
+            "arm": "AIMNet-NSE",
+            "population": "ChEMBL-20 equilibrium conformations (13-20 non-H atoms)",
+            "adjustment": "none",
+            "scale": "absolute",
+            "unit": "kcal/mol",
+            "location": "Table 1, ChEMBL-20 (ens5) row, IP column",
+            "value": 2.7,
+            "decimals": 1
+          }
+        }
+      },
+      "description": "Ionization potential RMSE for AIMNet-NSE on ChEMBL-20: text 2.4 kcal/mol versus Table 1 2.7 kcal/mol.",
+      "source_locator": {
+        "source_id": "pmc_pmc8357920",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "ChEMBL-20 data set, the RMSE of IPEA-xTB EA and IP vs PBE0/ma-def2-SVP are 4.6 and 10.6 kcal/mol, compared to AIMNet-NSE errors of 2.7 and 2.4 kcal/mol, respectively. Therefore, the AIMNet-NSE is considerably more accurate and at least two orders of magnitude",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "2.7",
+          "2.4"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8357920",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Ions-12 3.6 3.4 2.9 4.1 3.9 Ions-16 3.9 3.1 3.1 4.1 3.6 Ions-16 (ens5) 3.4 2.5 2.6 3.5 3.0 ChEMBL-20 (ens5) 4.0 3.4 3.8 2.7 2.4 Best results are marked in bold. Results obtained for the individual models and an ensemble",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "20",
+            "2.7",
+            "2.4"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc8357920",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Model Test data set Cation Neutral Anion IP EA ANI Ions-12 8.4 5.1 5.0 9.4 6.9 Ions-16 10.8 4.4 4.9 11.0 5.9 Ions-16 (ens5) 10.0 4.0",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "8.4"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc8357920",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "selected 800 of organic molecules from ChEMBL database 69 , 70 with 13-20 non-hydrogen atoms, 100 per molecular size. The neutral state of each molecule was optimized with B97-3c composite DFT method 71 , then",
+          "xpath": ".//sec[@id='Sec5']",
+          "anchored_numbers": [
+            "100"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "ChEMBL-20 sentence, second of the two AIMNet-NSE values (read as IP)",
+          "literal": "2.4"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 1 ChEMBL-20 (ens5) row, fourth value (IP column)",
+          "literal": "2.7"
+        }
+      },
+      "counterfactual_summary": "Gap between the two printed values is 2.7 - 2.4 = 0.3 kcal/mol against a tolerance of 0.05 + 0.05 = 0.1 kcal/mol, so the check fails. This is the same swapped pair as the electron-affinity check, read on the other quantity.",
+      "falsification_checks": {
+        "matched_context": "Both sides give the AIMNet-NSE RMSE in kcal/mol for the ChEMBL-20 equilibrium set, ionization-potential quantity. The Table 1 row is the only ChEMBL-20 AIMNet-NSE row and carries the ens5 label; no other ChEMBL-20 AIMNet-NSE value is printed in the text or table.",
+        "alternative_explanation_checked": "The sentence names EA first and IP second, and 'respectively' pairs the printed values in that order, so the text reads IP as 2.4. The table header prints IP before EA and the table row is 4.0 3.4 3.8 2.7 2.4, so the table reads IP as 2.7. Both are as printed; the mismatch is between the two locations, not a transcription choice of this audit."
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-3",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Results, RF classifier sentence (text)",
+            "endpoint": "validation accuracy, EAS regioselectivity classifier with AIMNet-NSE-derived descriptors",
+            "time": "not stated",
+            "arm": "AIM vector random forest (present work)",
+            "population": "EAS regioselectivity validation set",
+            "adjustment": "none",
+            "scale": "proportion",
+            "unit": "fraction of correct site predictions",
+            "value": 0.9,
+            "decimals": 2
+          },
+          "right": {
+            "location": "Table 2, validation accuracy column, AIM vector RF (present work) row",
+            "endpoint": "validation accuracy, EAS regioselectivity classifier with AIMNet-NSE-derived descriptors",
+            "time": "not stated",
+            "arm": "AIM vector random forest (present work)",
+            "population": "EAS regioselectivity validation set",
+            "adjustment": "none",
+            "scale": "proportion",
+            "unit": "fraction of correct site predictions",
+            "value": 0.906,
+            "decimals": 3
+          }
+        }
+      },
+      "description": "Validation accuracy of the AIM-vector random forest: text '90%' versus Table 2 0.906 (90.6%, which rounds to 91% at whole-percent precision).",
+      "source_locator": {
+        "source_id": "pmc_pmc8357920",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "representation. The RF classifier trained with AIMNet-NSE descriptors displays an excellent performance of 90% on the validation set and 85% on the test set. While obtained predictions for the electrophilic aromatic substitution",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "90",
+          "85"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8357920",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "\\begin{document}$$\\omega ,{\\omega }_{a}^{-}$$\\end{document} ω , ω a - , AIM vector RF (present work) 0.906 0.850 a Results from ref. 60 . b Results from ref. 62 .",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "anchored_numbers": [
+            "0.906",
+            "0.850"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc8357920",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "selected 800 of organic molecules from ChEMBL database 69 , 70 with 13-20 non-hydrogen atoms, 100 per molecular size. The neutral state of each molecule was optimized with B97-3c composite DFT method 71 , then",
+          "xpath": ".//sec[@id='Sec5']",
+          "anchored_numbers": [
+            "100"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "RF sentence, validation accuracy printed as 90%, converted to a proportion",
+          "literal": "90",
+          "operation": "ratio",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "RF sentence, 90% on the validation set",
+              "literal": "90"
+            },
+            {
+              "locator": 2,
+              "cell": "constant 100 converting percent to proportion (ChEMBL sentence)",
+              "literal": "100"
+            }
+          ]
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 2 AIM vector RF (present work) row, validation accuracy column",
+          "literal": "0.906"
+        }
+      },
+      "counterfactual_summary": "Table 2 prints 0.906. As a proportion of 1, the text value 0.90 differs by 0.006. The tolerance is 0.005 (half a unit of a whole-percent value) + 0.0005 (half a unit of three decimals) = 0.0055, so the check fails by 0.0005. In percent, 90.6 rounds to 91, so a whole-percent printed value of 90 is 0.6 percentage points below the table. If the authors truncated instead of rounding, 90.6 would print as 90 and the pair would agree; the paper states no rounding rule, and truncation is not one of the non-findings, so the check is sealed.",
+      "falsification_checks": {
+        "matched_context": "Both sides describe the validation accuracy of the random forest that uses the AIMNet-NSE Fukui, philicity and AIM-layer descriptors for the EAS regioselectivity task. Table 2 row 'AIM vector RF (present work)' lists the descriptors omega, omega_a^- and AIM vector, matching the text.",
+        "alternative_explanation_checked": "Checked: (i) a different validation split for the table row; the table and text both use the validation column, and no other split is named. (ii) The 90% figure belongs to a different row: the ref. 60 RF row prints 0.899 but uses q, BO, SAS and f- descriptors and is labelled as a reference result, so it is not the same quantity. (iii) Truncation rather than rounding, discussed in the counterfactual summary, is the only reading that clears the check, and the paper does not state it."
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier3_minor_rounding"
+    }
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Three sealed mismatches: a swapped EA/IP pair in Table 1 and one rounded text accuracy. Neither affects the stated headline ranges."
+}
