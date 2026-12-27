@@ -1,0 +1,267 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "psyc-pmc6425557",
+  "track": "psych-behavior",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "The printed accuracy, sensitivity and specificity in this breast-tissue machine-learning tutorial match its result tables, but only if benign samples count as the \"positive\" group. The audit recomputed all nine values for three classifiers from the printed counts. On that reading, the printed sensitivity of .97 to .99 is the share of benign samples identified correctly; the share of malignant samples identified correctly is .86 to .94, printed as specificity. The article does not say which group is positive. The ensemble and curve results could not be checked because their data are not printed.",
+  "work_meta": {
+    "title": "Machine learning in medicine: a practical introduction.",
+    "doi": "10.1186/s12874-019-0681-4",
+    "pmcid": "PMC6425557",
+    "openalex_id": "",
+    "pub_year": 2019,
+    "journal_name": "BMC medical research methodology",
+    "journal_issn": "1471-2288",
+    "subfield": "Psychology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Jenni A M Sidey-Gibbons",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Chris J Sidey-Gibbons",
+        "orcid": "0000-0002-4732-7305",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Harvard Medical School",
+        "ror": null
+      },
+      {
+        "name": "Brigham and Women's Hospital",
+        "ror": null
+      },
+      {
+        "name": "University of Cambridge Psychometrics Centre",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Research Trainees Coordinating Centre",
+      "National Institute for Health Research (NIHR)"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "check_id": "chk-t3-glm",
+      "role": "table",
+      "claim": "Table 3: GLM accuracy .95, sensitivity .99, specificity .87 from the printed confusion matrix",
+      "location": "Table 3",
+      "status": "pass",
+      "reason": "Recomputed from the printed 148/10/2/67 matrix with the benign class as positive; all three values reproduce at two decimals."
+    },
+    {
+      "check_id": "chk-t3-svm",
+      "role": "table",
+      "claim": "Table 3: SVM accuracy .96, sensitivity .97, specificity .94 from the printed confusion matrix",
+      "location": "Table 3; Results first paragraph",
+      "status": "pass",
+      "reason": "Recomputed from the printed 146/5/4/72 matrix with the benign class as positive; the specificity 72/77 = .935 rounds to .94 within tolerance."
+    },
+    {
+      "check_id": "chk-t3-ann",
+      "role": "table",
+      "claim": "Table 3: ANN accuracy .94, sensitivity .99, specificity .86 from the printed confusion matrix",
+      "location": "Table 3",
+      "status": "pass",
+      "reason": "Recomputed from the printed 148/11/2/66 matrix with the benign class as positive; all three values reproduce at two decimals."
+    },
+    {
+      "check_id": "chk-t3-svm",
+      "role": "primary",
+      "claim": "Maximum accuracy .96 is achieved by the SVM algorithm",
+      "location": "Results, first paragraph; Table 3",
+      "status": "pass",
+      "reason": "The SVM accuracy recomputes to .9604 (218/227) and is the highest of the three printed accuracies."
+    },
+    {
+      "role": "abstract",
+      "claim": "Accuracy .94 to .96, sensitivity .97 to .99 and specificity .85 to .94 across the three algorithms",
+      "location": "Abstract; Results first paragraph",
+      "status": "explained",
+      "reason": "Accuracy and sensitivity ranges match the printed values. The specificity lower limit .85 is 0.01 below the printed ANN value .86 (66/77 = .857, derived); that gap equals two half-units at two decimals, so it lies inside the rounding tolerance and is not sealed."
+    },
+    {
+      "role": "abstract",
+      "claim": "Voting ensemble accuracy .97, sensitivity .99 and specificity .95",
+      "location": "Abstract; Results second paragraph",
+      "status": "untested",
+      "reason": "No ensemble confusion matrix is printed, so the values cannot be recomputed from the paper. The R code in the additional file was not retrieved."
+    },
+    {
+      "role": "abstract",
+      "claim": "Area under the curve .97 for the SVM",
+      "location": "Abstract; Results first paragraph",
+      "status": "untested",
+      "reason": "No ROC values or curve data are printed in the article, so the area cannot be recomputed."
+    },
+    {
+      "role": "table",
+      "claim": "Validation sample n = 227 and evaluation sample n = 456 from N = 683",
+      "location": "Abstract; Methods",
+      "status": "inconclusive",
+      "reason": "Each printed matrix totals 227 (derived), and 456 + 227 = 683, but these are count-only sums and no kernel check was sealed for them."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1: example dataset rows",
+      "location": "Table 1",
+      "status": "untested",
+      "reason": "Illustrative rows from the public dataset with no statistics to recompute."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2: example confusion matrix layout",
+      "location": "Table 2",
+      "status": "untested",
+      "reason": "Template without numbers. Its lower-right cell is labelled False Negative (TN), a label error with no numerical content."
+    },
+    {
+      "role": "table",
+      "claim": "Table 4: example term-document matrix",
+      "location": "Table 4",
+      "status": "untested",
+      "reason": "Illustrative rows with no statistics to recompute."
+    },
+    {
+      "role": "table",
+      "claim": "Table 5: GLM coefficients for selected features",
+      "location": "Table 5",
+      "status": "untested",
+      "reason": "Coefficients without standard errors or fit statistics; no kernel mode applies."
+    },
+    {
+      "role": "supplement",
+      "claim": "R code and output in Additional file 2",
+      "location": "Additional files",
+      "status": "unavailable",
+      "reason": "The supplementary PDF was not retrieved."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-t3-glm",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6425557",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab3']",
+        "verbatim_quote": "Actual outcome Benign (0) Malignant (1) Sensitivity Specificity Accuracy Predicted Outcomes GLM Benign (0) 148 10 .99 .87 .95 Malignant (1) 2 67 SVM Benign (0) 146 5 .97 .94 .96 Malignant (1) 4 72 ANN Benign",
+        "anchored_numbers": [
+          "148",
+          "10",
+          "67",
+          "2",
+          ".99",
+          ".87",
+          ".95"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 148,
+        "fp": 10,
+        "tn": 67,
+        "fn": 2,
+        "reported_accuracy": 0.95,
+        "reported_recall": 0.99,
+        "reported_specificity": 0.87,
+        "n_positive": 150,
+        "n_negative": 77,
+        "is_percent": false,
+        "decimals": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "compared the predictions made on the validation datasets with the real-world diagnostic decisions to calculate the accuracy, sensitivity, and specificity of the three models. We explored the use of averaging and voting ensembles to improve predictive"
+      }
+    },
+    {
+      "id": "chk-t3-svm",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6425557",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab3']",
+        "verbatim_quote": "Specificity Accuracy Predicted Outcomes GLM Benign (0) 148 10 .99 .87 .95 Malignant (1) 2 67 SVM Benign (0) 146 5 .97 .94 .96 Malignant (1) 4 72 ANN Benign (0) 148 11 .99 .86 .94 Malignant (1) 2 66",
+        "anchored_numbers": [
+          "146",
+          "5",
+          "72",
+          "4",
+          ".97",
+          ".94",
+          ".96"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 146,
+        "fp": 5,
+        "tn": 72,
+        "fn": 4,
+        "reported_accuracy": 0.96,
+        "reported_recall": 0.97,
+        "reported_specificity": 0.94,
+        "n_positive": 150,
+        "n_negative": 77,
+        "is_percent": false,
+        "decimals": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "compared the predictions made on the validation datasets with the real-world diagnostic decisions to calculate the accuracy, sensitivity, and specificity of the three models. We explored the use of averaging and voting ensembles to improve predictive"
+      }
+    },
+    {
+      "id": "chk-t3-ann",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6425557",
+        "source_kind": "jats_xml",
+        "xpath": ".//table-wrap[@id='Tab3']",
+        "verbatim_quote": "148 10 .99 .87 .95 Malignant (1) 2 67 SVM Benign (0) 146 5 .97 .94 .96 Malignant (1) 4 72 ANN Benign (0) 148 11 .99 .86 .94 Malignant (1) 2 66",
+        "anchored_numbers": [
+          "148",
+          "11",
+          "66",
+          "2",
+          ".99",
+          ".86",
+          ".94"
+        ]
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 148,
+        "fp": 11,
+        "tn": 66,
+        "fn": 2,
+        "reported_accuracy": 0.94,
+        "reported_recall": 0.99,
+        "reported_specificity": 0.86,
+        "n_positive": 150,
+        "n_negative": 77,
+        "is_percent": false,
+        "decimals": 2
+      },
+      "falsification_checks": {
+        "methods_quote": "compared the predictions made on the validation datasets with the real-world diagnostic decisions to calculate the accuracy, sensitivity, and specificity of the three models. We explored the use of averaging and voting ensembles to improve predictive"
+      }
+    }
+  ]
+}
