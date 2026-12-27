@@ -1,0 +1,273 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc12892893",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "unclear",
+  "headline_finding_note": "The abstract's dose 4 AUC of 0.76 falls below the paper's own 0.80 cutoff for excellent prediction, while the Results print 0.81 and 0.80. The trial enrollment sentence does not enter the assay analyses.",
+  "severity_tier": "tier2_table_arithmetic",
+  "plain_summary": "Two sets of numbers in this malaria vaccine paper do not agree with each other. The abstract gives prediction scores (AUC) of 0.80 and 0.76 after the fourth dose for two versions of a lab assay, but the Results give 0.81 and 0.80 and say both reached at least 0.80. The Methods say 245 adults were randomized into three arms of 56, 61 and 119, which add up to 236; the trial registry shows the same arm sizes. The sample counts and the percentages printed with counts reproduce. The regression tables are images and were not read.",
+  "work_meta": {
+    "title": "Epitope-specific competitive ELISA predicts malaria transmission-blocking vaccine Pfs230D1 activity measured in standard membrane feeding assay.",
+    "doi": "10.1172/jci.insight.198414",
+    "pmcid": "PMC12892893",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "JCI insight",
+    "journal_issn": "2379-3708",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT02942277"
+    ],
+    "authors": [
+      {
+        "name": "Cristina A Meehan",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Matthew V Cowles",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Robert D Morrison",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Yuyan Yi",
+        "orcid": "0000-0001-7772-8743",
+        "position": "middle"
+      },
+      {
+        "name": "Patrick E Duffy",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "National Institute of Allergy and Infectious Diseases",
+        "ror": null
+      },
+      {
+        "name": "Heersink School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Institutes of Health"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "EUF and IgG1F predict TRA of 80% or higher (AUC 0.81 after dose 3 for both assays; Table 2)",
+      "location": "Results, 'P230Compete results predict TRA of 80% or higher'; Table 2",
+      "status": "untested",
+      "reason": "Table 2 is an image in the cached XML and was not read; the AUCs come from held-out test sets whose predictions are not printed, so they cannot be recomputed from the text."
+    },
+    {
+      "role": "abstract",
+      "claim": "Analysis used 171 serum samples collected at two post-vaccination time points",
+      "location": "Abstract, sentence 3",
+      "status": "untested",
+      "reason": "Matches 94 (dose 3) plus 77 (dose 4) by hand; a count-only statement, no check sealed."
+    },
+    {
+      "role": "abstract",
+      "claim": "AUC after dose 4 printed as 0.80 and 0.76 for the two assays named (EUF and IgG1F), against Results values 0.81 (EUF) and 0.80 (IgG1F)",
+      "location": "Abstract, sentence 4 (AUC clause)",
+      "status": "discrepancy",
+      "reason": "0.76 matches neither Results value (0.81 or 0.80) under either assignment.",
+      "check_id": "chk-abstract-auc-dose4"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1: summary of P230Compete ODSera results by time point",
+      "location": "Table 1",
+      "status": "unavailable",
+      "reason": "Image-only in the cached XML; not retrieved."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2: univariate logistic regression results (AUC, AIC, F1)",
+      "location": "Table 2",
+      "status": "unavailable",
+      "reason": "Image-only in the cached XML; not retrieved."
+    },
+    {
+      "role": "text",
+      "claim": "245 adults were randomized into three arms of 56, 61 and 119",
+      "location": "Methods, Pfs230D1 trial design",
+      "status": "discrepancy",
+      "check_id": "chk-trial-randomized-arm-sum"
+    },
+    {
+      "role": "text",
+      "claim": "174 SMFA samples, of which 171 had sufficient volume (3 missing); 94 analysed after dose 3 and 77 after dose 4",
+      "location": "Results, pilot study paragraph",
+      "status": "untested",
+      "reason": "Reconciles by hand (94 + 3 = 97 post-dose-3 samples; 97 + 77 = 174 if all post-dose-4 samples were SMFA-tested); count-only, not sealed."
+    },
+    {
+      "role": "text",
+      "claim": "Baseline TRA strata: 25 and 69 after dose 3 (sum 94); 23 and 54 after dose 4 (sum 77)",
+      "location": "Results, baseline TRA paragraph",
+      "status": "untested",
+      "reason": "Count-only sums that reconcile by hand; not substantive, not sealed."
+    },
+    {
+      "role": "text",
+      "claim": "Percentages with counts: 49/87 (56%), 36/60 (60%), 63/94 (67%), 68/77 (88%), 65/93 (70%), 56/77 (73%), 10/94 (11%)",
+      "location": "Results, P230Compete pilot study paragraphs",
+      "status": "untested",
+      "reason": "Each reproduces at the printed precision by hand; not sealed because the paper's own percentages with counts were not run through a contingency check in this audit."
+    },
+    {
+      "role": "text",
+      "claim": "C1q-positive samples: 97% vs 66% (dose 3) and 90% vs 59% (dose 4) with P < 0.05",
+      "location": "Results, C1qF association paragraph",
+      "status": "inconclusive",
+      "reason": "The counts for C1q-positive and C1q-negative groups are not printed in the text; the denominators cannot be fixed, so no percentage can be tested."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplemental Figures 1-10 and Supplemental Tables 1-5 (correlations, AUC comparisons, multivariate models)",
+      "location": "Supplemental material",
+      "status": "unavailable",
+      "reason": "Supplementary files were not downloaded."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-trial-randomized-arm-sum",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "The Methods state that 245 adults were randomized into three arms and print arm sizes of 56, 61 and 119. The printed arm sizes sum to 236, not 245; the paper gives no other arm, withdrawal or exclusion count.",
+      "source_locator": {
+        "source_id": "pmc_pmc12892893",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "adults aged 18-50 years, with exclusion criteria for pregnant or breastfeeding women, and 245 adults were randomized into 3 arms: full group ( n = 56), fractional group ( n = 61), and comparator arm ( n = 119).",
+        "anchored_numbers": [
+          "245",
+          "56",
+          "61",
+          "119"
+        ]
+      },
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 245,
+        "supplement_subgroup_ns": [
+          56,
+          61,
+          119
+        ],
+        "declared_missing_or_excluded": 0,
+        "subgroup_labels": [
+          "full group",
+          "fractional group",
+          "comparator arm"
+        ],
+        "partition_confirmed": true
+      },
+      "falsification_checks": {
+        "supplement_footnotes_checked": "The supplemental files were not downloaded, so supplement footnotes were not checked. The main text, Methods, figure legends and abstract were searched for any other count, withdrawal, exclusion or unassigned group; none is printed. The cached registry record for NCT02942277 prints no total of 245 or 236.",
+        "missing_data_or_covariate_rule_checked": "The paper declares no missing, withdrawn or excluded randomized participants (declared count entered as 0). The three arms are described as the whole randomized population ('245 adults were randomized into 3 arms'), so the arms are a partition. The registry participant flow lists started counts of 56, 61 and 119 for the same three arms (sum 236), which match the paper and do not reconcile with 245.",
+        "methods_quote": "adults aged 18-50 years, with exclusion criteria for pregnant or breastfeeding women, and 245 adults were randomized into 3 arms: full group ( n = 56), fractional group ( n = 61), and comparator arm ( n = 119)."
+      },
+      "counterfactual_summary": "Printed arm sizes 56 (full), 61 (fractional) and 119 (comparator) sum to 236 (derived), against a printed randomized total of 245. The shortfall is 9 people, or 3.7% of 245 (derived). With the printed arm sizes fixed, the sentence would reproduce at 236; with the total fixed, the arms would have to sum to 245 (for example, a comparator arm of 128 instead of 119; derived). The registry's started counts for the same three arms reproduce the printed arm sizes, so the gap lies in the printed total. The paper gives no reason for the 9-person difference."
+    },
+    {
+      "id": "chk-abstract-auc-dose4",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "unclear",
+      "description": "The abstract prints AUCs of 0.80 and 0.76 after dose 4 for EUF and IgG1F. The Results print 0.81 (EUF) and 0.80 (IgG1F) and state that both assays reached 0.80 or higher after both doses. The abstract's 0.76 matches neither value under either assignment.",
+      "source_locator": {
+        "source_id": "pmc_pmc12892893",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "TRA (≥80%) in logistic regression analysis (AUC of 0.81 for both assays after dose 3, and 0.80 and 0.76 after dose 4). Furthermore, combining EU F and IgG1 F showed even better predictive performance at each",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "0.80",
+          "0.76",
+          "4"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12892893",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0.81 after dose 3 and 0.81 after dose 4. IgG1 F demonstrated an AUC of 0.81 after dose 3 and 0.80 after dose 4, with F1 scores of 0.70 or higher at both time points. IgG3 F and IgG4 F were not predictive of TRA,",
+          "xpath": ".//body",
+          "anchored_numbers": [
+            "0.80",
+            "4"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Abstract, AUC clause, dose 4",
+            "endpoint": "AUC of the univariate logistic regression predicting TRA of 80% or higher, lower of the EUF and IgG1F values",
+            "time": "after dose 4",
+            "arm": "not applicable (assay prediction)",
+            "population": "phase I trial serum samples analysed by P230Compete",
+            "adjustment": "univariate logistic regression",
+            "scale": "AUC",
+            "unit": "AUC",
+            "value": 0.76,
+            "decimals": 2
+          },
+          "right": {
+            "location": "Results, 'P230Compete results predict TRA', dose 4",
+            "endpoint": "AUC of the univariate logistic regression predicting TRA of 80% or higher, lower of the EUF and IgG1F values",
+            "time": "after dose 4",
+            "arm": "not applicable (assay prediction)",
+            "population": "phase I trial serum samples analysed by P230Compete",
+            "adjustment": "univariate logistic regression",
+            "scale": "AUC",
+            "unit": "AUC",
+            "value": 0.8,
+            "decimals": 2
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Abstract, second AUC after dose 4 (lower of the two)",
+          "literal": "0.76"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Results, IgG1F AUC after dose 4 (lower of the two)",
+          "literal": "0.80"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both passages give the AUC for predicting TRA of 80% or higher after dose 4 for the same two assays, EUF and IgG1F, and both give 0.81 for each assay after dose 3. The abstract names EUF then IgG1F and prints 0.80 and 0.76; the Results print 0.81 and 0.80.",
+        "alternative_explanation_checked": "Order of the two abstract values: if 0.76 is IgG1F it stands against 0.80 (gap 0.04); if it is EUF it stands against 0.81 (gap 0.05). Both exceed the 0.01 tolerance. The Results also state that both assays reported AUC 0.80 or higher after doses 3 and 4. The abstract names no other model or scale (such as %OD) for these values. Table 2 is image-only and was not read."
+      },
+      "counterfactual_summary": "The abstract reproduces from the Results if its dose 4 values were 0.81 and 0.80. The paper defines excellent prediction as an AUC of 0.80 or higher with F1 of 0.70 or higher, so 0.76 would fall below that cutoff while 0.80 meets it. The text does not show which value is right."
+    }
+  ]
+}
