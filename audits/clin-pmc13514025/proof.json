@@ -1,0 +1,354 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc13514025",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Across 2016 to 2024, FDA novel drug approvals were supported by fewer trials, and a larger share of the supporting trials were industry-sponsored. One printed chi-square p value does not match its statistic: X2 = 26.20 with 8 degrees of freedom gives p = .00097, printed as p < .0001. The significance decision is unchanged. Two linear-trend ANOVA F statistics reproduce from their printed degrees of freedom. The regression on industry share does not reproduce from Table 1, and the unit of analysis is not stated.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The sealed p-value misstatement concerns one trend test. The significance decision is unchanged, and the headline claims do not depend on it.",
+  "severity_tier": "tier2_table_arithmetic",
+  "work_meta": {
+    "title": "Changes in evidence used for FDA Novel Drug Approvals: 2016-2024.",
+    "doi": "10.1371/journal.pone.0342878",
+    "pmcid": "PMC13514025",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Aditya Narayan",
+        "orcid": "0000-0002-2427-6445",
+        "position": "first"
+      },
+      {
+        "name": "Veronica L Irvin",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Amanda J Koong",
+        "orcid": "0000-0002-2447-4695",
+        "position": "middle"
+      },
+      {
+        "name": "Sujin Song",
+        "orcid": "0009-0002-5742-4667",
+        "position": "middle"
+      },
+      {
+        "name": "Robert M Kaplan",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Stanford University School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "Stanford University Graduate School of Business",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [
+      {
+        "name": "Niccolò Tempini",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-f-chi2-p",
+      "check_type": "nhst",
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "source_locator": {
+        "source_id": "pmc_pmc13514025",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "a significant linear decline in the number approved on the basis of 3 or more studies X² = 26.20, df = 8, p < .0001) The Analysis of Variance contrast test for linear trend was highly significant",
+        "xpath": ".//sec[@id='sec009']",
+        "anchored_numbers": [
+          "26.20"
+        ]
+      },
+      "params": {
+        "test_type": "chi2",
+        "stat": 26.2,
+        "stat_decimals": 2,
+        "reported_p": 0.0001,
+        "p_operator": "<",
+        "p_decimals": 4,
+        "df1": 8,
+        "tails": 2,
+        "alpha": 0.05
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "chi-square statistic (trend, 3 or more trials)",
+          "literal": "26.20"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "printed p value",
+          "literal": ".0001"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "degrees of freedom",
+          "literal": "8"
+        }
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": "Pearson chi-square on a years-by-category table of trial counts (one, two, three or more). The paper names no covariate adjustment and no continuity or other correction for this test.",
+        "methods_quote": "A Pearson chi-square test was employed to evaluate changes in the distribution of the number of trials used for approval (categorized",
+        "tailedness_verified": "The chi-square p is the upper tail (stats.chi2.sf) and the statistic is non-negative; the paper names no one-sided test for it."
+      }
+    },
+    {
+      "id": "chk-f-anova-1",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13514025",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Analysis of Variance planned contrast for linear trend was highly significant (F 1/6753 = 417.98,p < .0001). 10.1371/journal.pone.0342878.g001 Fig 1 Mean number of trials in FDA approval",
+        "xpath": ".//sec[@id='sec009']",
+        "anchored_numbers": [
+          "417.98"
+        ]
+      },
+      "params": {
+        "test_type": "f",
+        "stat": 417.98,
+        "stat_decimals": 2,
+        "reported_p": 0.0001,
+        "p_operator": "<",
+        "p_decimals": 4,
+        "df1": 1,
+        "df2": 6753,
+        "tails": 2,
+        "alpha": 0.05
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "ANOVA linear-trend F statistic",
+          "literal": "417.98"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "printed p value",
+          "literal": ".0001"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "numerator df (linear contrast)",
+          "literal": "1"
+        },
+        "df2": {
+          "locator": 0,
+          "cell": "denominator df",
+          "literal": "6753"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Analysis of Variance (ANOVA) to assess linear trends in the mean number of trials over time"
+      }
+    },
+    {
+      "id": "chk-f-anova-2",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13514025",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "The Analysis of Variance contrast test for linear trend was highly significant (F 1/6006 = 129.96, p < .001) ( Fig 2 ). 10.1371/journal.pone.0342878.g002 Fig 2 Approvals with one, two, or",
+        "xpath": ".//sec[@id='sec009']",
+        "anchored_numbers": [
+          "129.96"
+        ]
+      },
+      "params": {
+        "test_type": "f",
+        "stat": 129.96,
+        "stat_decimals": 2,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "p_decimals": 3,
+        "df1": 1,
+        "df2": 6006,
+        "tails": 2,
+        "alpha": 0.05
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "ANOVA linear-trend F statistic (3 or more trials)",
+          "literal": "129.96"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "printed p value",
+          "literal": ".001"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "numerator df (linear contrast)",
+          "literal": "1"
+        },
+        "df2": {
+          "locator": 0,
+          "cell": "denominator df",
+          "literal": "6006"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Analysis of Variance (ANOVA) to assess linear trends in the mean number of trials over time"
+      }
+    }
+  ],
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Linear trend in the mean number of trials per approval (ANOVA F 1/6753 = 417.98, p < .0001)",
+      "location": "Results, Number of trials in approvals",
+      "status": "pass",
+      "check_id": "chk-f-anova-1"
+    },
+    {
+      "role": "primary",
+      "claim": "Linear trend in approvals with three or more trials (ANOVA F 1/6006 = 129.96, p < .001)",
+      "location": "Results, Number of trials in approvals",
+      "status": "pass",
+      "check_id": "chk-f-anova-2"
+    },
+    {
+      "role": "primary",
+      "claim": "Chi-square for the change in trials-per-approval distribution: X2 = 26.20, df = 8, p < .0001",
+      "location": "Results, Number of trials in approvals",
+      "status": "discrepancy",
+      "check_id": "chk-f-chi2-p"
+    },
+    {
+      "role": "primary",
+      "claim": "Chi-square X2 = 48.19 with p < 0.001 for the change in the distribution",
+      "location": "Results, Number of trials in approvals",
+      "status": "inconclusive",
+      "reason": "Degrees of freedom are not printed. The nine-year by three-category table implies df 16 (derived), where p = 4.4e-05, which is consistent with p < 0.001. The df was not bound, so no check was sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 sponsor shares by year: each column sums to 100% within rounding, except 2021 (99.9) and 2022 (100.1)",
+      "location": "Table 1",
+      "status": "inconclusive",
+      "reason": "No counts or column n are printed, so the shares cannot be recomputed. The 2021 and 2022 totals (99.9 and 100.1) lie inside the rounding tolerance of five one-decimal entries (up to 0.25 in total). Whole-number denominators that fit every printed share of a year exist (smallest n, derived: 2016 166, 2017 414, 2018 87, 2019 223, 2020 83, 2021 343, 2022 381, 2023 229, 2024 296). Table 1 is not sealed because no n is printed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 industry share 2016 44.6% and 2024 80.4%, consistent with the text",
+      "location": "Table 1",
+      "status": "inconclusive",
+      "reason": "Matches the text's 44.6% (2016), 66.4% (2019) and 80.4% (2024) by reading; no kernel check was sealed for a percentage with no count."
+    },
+    {
+      "role": "text",
+      "claim": "NIH-funded share 2.97% in 2016 and 0.41% in 2023 (text) against 3% and 0.4% (Table 1)",
+      "location": "Results and Discussion",
+      "status": "inconclusive",
+      "reason": "Checked by hand: 2.97 rounds to the printed 3 and 0.41 rounds to the printed 0.4 at the table's precision. No claim_consistency check was sealed for this text-table pair."
+    },
+    {
+      "role": "text",
+      "claim": "Regression: percent industry funded = 0.037 X year - 73.74; R2 = .45, p < .01",
+      "location": "Results, Funding sources",
+      "status": "inconclusive",
+      "reason": "The unit of analysis is not stated. Recomputed from the nine printed industry shares in Table 1 (derived): slope 4.105 percentage points per year (0.04105 on the proportion scale), intercept -8232 (percent scale), R2 0.668, p = 0.007. The printed slope (0.037), intercept (-73.74) and R2 (.45) do not reproduce from Table 1. With n = 9 points and R2 .45, the F(1,7) p would be 0.048 (derived), not below .01. No check sealed because the regression data are not printed."
+    },
+    {
+      "role": "text",
+      "claim": "Mean number of trials per approval: 3.41 (2016), 3.11 (2017), 1.50 (2022), 2.49 (2023), 1.85 without the outlier, 1.39 (2024)",
+      "location": "Results, Number of trials in approvals",
+      "status": "inconclusive",
+      "reason": "Only means are printed; no counts, n per year or dispersion. Shown in Figure 1, not in a table. Not testable deterministically."
+    },
+    {
+      "role": "text",
+      "claim": "Share of approvals with three or more trials (59.1% in 2016, 11.8% in 2021, 5.6% in 2024) and single-trial shares (76.5% in 2021, 69.4% in 2024)",
+      "location": "Results, Number of trials in approvals; Figure 2",
+      "status": "inconclusive",
+      "reason": "Given as percentages without counts or n per year; the figure was not read. The 2021 shares (11.8% and 76.5%) leave 11.7% for two trials, which is possible (derived)."
+    },
+    {
+      "role": "text",
+      "claim": "Average days from primary completion to results posting: 840.7 (2016), 1,226 (2020, clinical trials), 1,068.8 (2020, all trials)",
+      "location": "Results, Timing; Discussion",
+      "status": "inconclusive",
+      "reason": "Means only, with no n or dispersion printed. The 1,226-day figure appears identically in Results and Discussion; no kernel check applies."
+    },
+    {
+      "role": "abstract",
+      "claim": "Sample of approvals: N = 6,763 studies linked to approved drugs",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "No table prints the same count, so there is no second value to compare."
+    },
+    {
+      "role": "abstract",
+      "claim": "Beginning in 2017, the modal number of studies per approval fell to one",
+      "location": "Abstract",
+      "status": "inconclusive",
+      "reason": "The modal count per approval is not printed and no counts per approval are given, so the mode cannot be recomputed."
+    },
+    {
+      "role": "text",
+      "claim": "Studies with missing posting or completion dates were excluded; ANOVA df 6753 implies N of 6755 for a two-parameter linear model, 8 fewer than 6763 (derived)",
+      "location": "Methods; Results",
+      "status": "inconclusive",
+      "reason": "The number of excluded studies and the ANOVA unit (studies or approvals) are not stated, so the df cannot be tied to N. Not sealed."
+    },
+    {
+      "role": "text",
+      "claim": "Discussion: 65% of drugs approved on a single study in 2022 (external review)",
+      "location": "Discussion",
+      "status": "untested",
+      "reason": "The figure is attributed to an external review (reference 22) and does not come from this paper's data."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary material",
+      "location": "Not applicable",
+      "status": "untested",
+      "reason": "No supplementary file is in the cached source (precheck supplements=0)."
+    },
+    {
+      "role": "figure",
+      "claim": "Figures 1 to 3 (trend lines, distribution bars, reporting-delay plot)",
+      "location": "Figures",
+      "status": "untested",
+      "reason": "Figure images were not read; figure values are not used in any check."
+    },
+    {
+      "role": "text",
+      "claim": "Discussion: industry accounted for the majority of funding across all years; Table 1 prints 44.6% (2016), 43.5% (2017) and 42.2% (2020)",
+      "location": "Discussion; Table 1",
+      "status": "inconclusive",
+      "reason": "The worded claim does not match three printed shares, but no kernel compares a worded claim with a table cell, so it is not sealed."
+    }
+  ]
+}
