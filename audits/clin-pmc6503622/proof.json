@@ -1,0 +1,1499 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc6503622",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Two percentages in this five-year melanoma trial report do not match the paper's own numbers. The Abstract says treatment-related side effects led 7.8% of patients to discontinue, but the Results give 65 patients (10%) out of 655. One treatment-naive response is printed as 27%, but 40 of 151 patients is 26.49%, which rounds to 26%. The other recomputed count-and-percentage pairs match, for example 423 of 655 giving 65%. Neither problem affects the five-year survival estimates.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Neither the partial-response rounding miss nor the side-effect discontinuation mismatch feeds the five-year survival estimates.",
+  "severity_tier": "tier3_minor_rounding",
+  "work_meta": {
+    "title": "Five-year survival outcomes for patients with advanced melanoma treated with pembrolizumab in KEYNOTE-001.",
+    "doi": "10.1093/annonc/mdz011",
+    "pmcid": "PMC6503622",
+    "openalex_id": "",
+    "pub_year": 2019,
+    "journal_name": "Annals of oncology : official journal of the European Society for Medical Oncology",
+    "journal_issn": "0923-7534",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT01295827"
+    ],
+    "authors": [
+      {
+        "name": "O Hamid",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "C Robert",
+        "orcid": "0000-0002-9493-0238",
+        "position": "middle"
+      },
+      {
+        "name": "A Daud",
+        "orcid": "0000-0002-6617-8421",
+        "position": "middle"
+      },
+      {
+        "name": "F S Hodi",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "A Ribas",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "The Angeles Clinic and Research Institute",
+        "ror": null
+      },
+      {
+        "name": "David Geffen School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "The University of Texas MD Anderson Cancer Center",
+        "ror": null
+      },
+      {
+        "name": "Memorial Sloan Kettering Cancer Center",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Inc.",
+      "Merck Sharp & Dohme Corp.",
+      "Merck & Co.",
+      "NCI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Estimated 5-year overall survival 34% in all patients and 41% in treatment-naive patients; median OS 23.8 months (95% CI 20.2-30.4) and 38.6 months (27.2-NR)",
+      "location": "Results, first paragraph; Figure 1 A and B",
+      "status": "untested",
+      "reason": "The survival rates are read from Kaplan-Meier curves in Figure 1, which were not read as numbers; the printed medians lie inside their printed CIs."
+    },
+    {
+      "role": "primary",
+      "claim": "Estimated 5-year PFS 21% and 29%; median PFS 8.3 months (5.8-11.1) and 16.9 months (9.3-35.5)",
+      "location": "Results, first paragraph; Figure 1 C and D",
+      "status": "untested",
+      "reason": "Kaplan-Meier estimates are in Figure 1 and were not read as numbers; the printed medians lie inside their printed CIs."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 all-patient best response counts (CR 104, PR 163, SD 156, PD 164) against printed percentages and DCR 423 (65%)",
+      "location": "Results, paragraph beginning 'Among all 655 treated patients'; Table 1",
+      "status": "pass",
+      "check_id": "chk-contingency-all-bor-pct"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 treatment-naive best response: CR 25%, SD 20%, PD 21% match counts 38, 30, 32 over n = 151",
+      "location": "Results, paragraph beginning 'In the treatment-naive population'; Table 1",
+      "status": "pass",
+      "check_id": "chk-contingency-naive-bor-pass-cells"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 treatment-naive best response: PR 27% against count 40 over n = 151",
+      "location": "Results, 'BOR was CR in 38 patients (25%); 40 (27%) achieved PR'; Table 1 PR row, treatment-naive column",
+      "status": "discrepancy",
+      "check_id": "chk-contingency-naive-pr-27pct"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 all-patient DCR 65% from 423 patients who contributed to the DCR",
+      "location": "Results, 'Of the 423 patients who contributed to the DCR'",
+      "status": "pass",
+      "check_id": "chk-contingency-all-dcr-pct"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 treatment-naive CR 25% and ORR 52%, DCR 72%: printed CIs",
+      "location": "Table 1, 95% CI columns",
+      "status": "inconclusive",
+      "reason": "The printed CI limits match Clopper-Pearson in some cells and Wilson in others (for example naive CR 25% (19-33) matches Wilson; naive ORR 52% (43-60) matches Clopper-Pearson). The method is not stated, so the limits are not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 four patients who received a second course, with response and progression times",
+      "location": "Table 2; Results, second-course paragraph",
+      "status": "untested",
+      "reason": "Table 2 prints months per patient with no totals or percentages; no kernel check applies."
+    },
+    {
+      "role": "table",
+      "claim": "Ongoing response: 93 of 104 CR (89%) and 102 of 163 PR (63%) in the all-patient group",
+      "location": "Results, first response paragraph",
+      "status": "pass",
+      "check_id": "chk-contingency-cr-ongoing-89pct"
+    },
+    {
+      "role": "table",
+      "claim": "Ongoing response: 102 of 163 PR (63%)",
+      "location": "Results, first response paragraph",
+      "status": "pass",
+      "check_id": "chk-contingency-pr-ongoing-63pct"
+    },
+    {
+      "role": "table",
+      "claim": "Treatment-naive ongoing response: 35 of 38 CR (92%)",
+      "location": "Results, treatment-naive paragraph",
+      "status": "pass",
+      "check_id": "chk-contingency-naive-cr-ongoing-92pct"
+    },
+    {
+      "role": "table",
+      "claim": "Treatment-naive ongoing response: 29 of 40 PR (73%)",
+      "location": "Results, treatment-naive paragraph",
+      "status": "pass",
+      "check_id": "chk-contingency-naive-pr-ongoing-73pct"
+    },
+    {
+      "role": "table",
+      "claim": "Discontinued because of progressive disease: 275 (42%) of 655",
+      "location": "Results, first paragraph",
+      "status": "pass",
+      "check_id": "chk-contingency-all-pd-status-42pct"
+    },
+    {
+      "role": "table",
+      "claim": "Deaths at data cut-off: 412 (63%) of all patients; 81 (54%) of treatment-naive patients",
+      "location": "Results, first paragraph",
+      "status": "pass",
+      "check_id": "chk-contingency-all-death-63pct"
+    },
+    {
+      "role": "table",
+      "claim": "Deaths at data cut-off: 81 (54%) of treatment-naive patients",
+      "location": "Results, first paragraph",
+      "status": "pass",
+      "check_id": "chk-contingency-naive-death-54pct"
+    },
+    {
+      "role": "abstract",
+      "claim": "Treatment-related AEs in 86% of patients; grade 3/4 in 17%",
+      "location": "Abstract, Results sentence; Results, treatment-related AE paragraph",
+      "status": "pass",
+      "check_id": "chk-contingency-trae-any-86pct"
+    },
+    {
+      "role": "abstract",
+      "claim": "Grade 3/4 treatment-related AEs in 17% of patients",
+      "location": "Results, treatment-related AE paragraph",
+      "status": "pass",
+      "check_id": "chk-contingency-trae-g34-17pct"
+    },
+    {
+      "role": "abstract",
+      "claim": "Treatment-related AE discontinuation 10% (65 patients)",
+      "location": "Results, treatment-related AE paragraph",
+      "status": "pass",
+      "check_id": "chk-contingency-trae-disc-10pct"
+    },
+    {
+      "role": "abstract",
+      "claim": "73% of all responses and 82% of treatment-naive responses ongoing at data cut-off",
+      "location": "Abstract, Results",
+      "status": "inconclusive",
+      "reason": "Recomputed from printed counts as (93 + 102) / (104 + 163) = 73.03% and (35 + 29) / (38 + 40) = 82.05%, which both round to the printed values. The summed counts are derived, not printed, so no check was sealed for them."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Tables S1-S4 and Figures S1-S3 (baseline characteristics, status, ipilimumab subgroup, GEP and immune-mediated AE data)",
+      "location": "Supplementary material cited in Results and Discussion",
+      "status": "unavailable",
+      "reason": "Supplementary material was not retrieved. The ipilimumab-naive and ipilimumab-exposed ORR (46% and 36%) and DCR (66% and 64%) could not be checked."
+    },
+    {
+      "role": "registry",
+      "claim": "Registered trial NCT01295827 and its listed primary outcomes",
+      "location": "ClinicalTrials.gov record",
+      "status": "inconclusive",
+      "reason": "The registry record describes the whole KEYNOTE-001 study (1,260 enrolled, several tumour types, interim database cut-offs in 2015) and lists outcome measures that are not a like-for-like match for the 655-patient melanoma analysis, so no registry comparison was sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Status at data cut-off: 33 (5%) still on treatment; 569 (87%) discontinued, listed by reason",
+      "location": "Results, first paragraph",
+      "status": "inconclusive",
+      "reason": "The printed categories sum to 602 of 655 (33 + 569), so 53 patients have no printed status. The paper prints no total for the status list, and Supplementary Table S2 was not retrieved."
+    },
+    {
+      "check_id": "chk-trae-discontinuation-abstract-vs-results",
+      "role": "text_claim",
+      "claim": "Discontinuation because of treatment-related AEs: 7.8% in the Abstract, 65 (10%) in the Results",
+      "location": "Abstract; Results",
+      "status": "discrepancy",
+      "reason": "The gap of 2.2 points is outside rounding, and the article defines no separate measure for the two sentences."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-contingency-naive-pr-27pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6503622",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "progressive disease; PR, partial response; SD, stable disease. In the treatment-naive population, BOR was CR in 38 patients (25%); 40 (27%) achieved PR and 30 (20%) experienced SD, for a DCR of 72% (Table 1 ). BOR in 32 patients (21%) was PD. Median time to response was",
+        "anchored_numbers": [
+          "38",
+          "25",
+          "40",
+          "27",
+          "30",
+          "20"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6503622",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='mdz011-T1']",
+          "verbatim_quote": "patients and treatment-naive patients a Response Total, % (95% CI) Treatment-naive, % (95% CI) N = 655 n = 151 ORR 41 (37-45) 52 (43-60) DCR 65 (61-68) 72 (64-79) Best response CR 16 (13-19) 25 (19-33) PR 25",
+          "anchored_numbers": [
+            "655",
+            "151",
+            "41"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            40
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 40,
+            "denominator": 151,
+            "reported_pct": 27,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Only confirmed responses."
+      },
+      "counterfactual_summary": "Treatment-naive PR count 40 over the printed n = 151 is 26.49%, which rounds to 26%, not the printed 27%. The miss is 0.51 points, against a half-unit tolerance of 0.50. Rounding convention does not change the result: half-up and half-even both give 26. Denominator alternatives: n = 151 is printed in Table 1 and in the Results. n = 150 would give 27% but is not the printed n. n = 148 gives 27% but 32/148 = 21.62% (printed 21%), so it is excluded. The printed 27% implies a count of at least 41 (41/151 = 27.15%); 41 would conflict with the printed 73% ongoing (29/41 = 70.7%) and the abstract 82% (64/79 = 81.0%). The printed Table 1 cell and the Results sentence both print 27%; the count 40 is printed three times and is consistent with 73% and 82%. Single-digit change: 27 to 26.",
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed value 40",
+          "literal": "40"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed value 40",
+          "literal": "40"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "printed value 151",
+          "literal": "151"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 27",
+          "literal": "27"
+        }
+      }
+    },
+    {
+      "id": "chk-contingency-all-bor-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6503622",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "two-image criterion for timepoint overall response of PD). Among all 655 treated patients, 104 (16%) achieved CR, 163 (25%) achieved PR, and 156 (24%) achieved SD, for a disease control rate (DCR) of 65% (Table 1 ; Figure 2 ). In total, 164 (25%) patients",
+        "anchored_numbers": [
+          "104",
+          "16",
+          "163",
+          "25",
+          "156",
+          "24"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            104,
+            163,
+            156,
+            164
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 104,
+            "denominator": 655,
+            "reported_pct": 16,
+            "decimals": 0
+          },
+          {
+            "count": 163,
+            "denominator": 655,
+            "reported_pct": 25,
+            "decimals": 0
+          },
+          {
+            "count": 156,
+            "denominator": 655,
+            "reported_pct": 24,
+            "decimals": 0
+          },
+          {
+            "count": 164,
+            "denominator": 655,
+            "reported_pct": 25,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Objective response rate and PFS were based on immune-related response criteria by investigator assessment (data cut-off, September 1, 2017)."
+      },
+      "counterfactual_summary": "Counts 104, 163, 156 and 164 over N = 655 give 15.88%, 24.89%, 23.82%, 25.04%; printed 16%, 25%, 24%, 25%. Each rounds to the printed value.",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6503622",
+          "source_kind": "jats_xml",
+          "xpath": ".//body",
+          "verbatim_quote": "and 156 (24%) achieved SD, for a disease control rate (DCR) of 65% (Table 1 ; Figure 2 ). In total, 164 (25%) patients experienced a BOR of PD. Of the 423 patients who contributed to the DCR, 165 (13 CR, 61 PR, 91 SD) experienced subsequent",
+          "anchored_numbers": [
+            "164",
+            "25"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6503622",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='mdz011-T1']",
+          "verbatim_quote": "patients and treatment-naive patients a Response Total, % (95% CI) Treatment-naive, % (95% CI) N = 655 n = 151 ORR 41 (37-45) 52 (43-60) DCR 65 (61-68) 72 (64-79) Best response CR 16 (13-19) 25 (19-33) PR 25",
+          "anchored_numbers": [
+            "655",
+            "151",
+            "41"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed value 104",
+          "literal": "104"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "printed value 163",
+          "literal": "163"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "printed value 156",
+          "literal": "156"
+        },
+        "table.0.3": {
+          "locator": 1,
+          "cell": "printed value 164",
+          "literal": "164"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed value 104",
+          "literal": "104"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 2,
+          "cell": "printed value 655",
+          "literal": "655"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 16",
+          "literal": "16"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "printed value 163",
+          "literal": "163"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 2,
+          "cell": "printed value 655",
+          "literal": "655"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 25",
+          "literal": "25"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "printed value 156",
+          "literal": "156"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 2,
+          "cell": "printed value 655",
+          "literal": "655"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 24",
+          "literal": "24"
+        },
+        "reported_percentages.3.count": {
+          "locator": 1,
+          "cell": "printed value 164",
+          "literal": "164"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 2,
+          "cell": "printed value 655",
+          "literal": "655"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 25",
+          "literal": "25"
+        }
+      }
+    },
+    {
+      "id": "chk-contingency-all-dcr-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6503622",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "(DCR) of 65% (Table 1 ; Figure 2 ). In total, 164 (25%) patients experienced a BOR of PD. Of the 423 patients who contributed to the DCR, 165 (13 CR, 61 PR, 91 SD) experienced subsequent disease progression. Median time to response",
+        "anchored_numbers": [
+          "423"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            423
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 423,
+            "denominator": 655,
+            "reported_pct": 65,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Objective response rate and PFS were based on immune-related response criteria by investigator assessment (data cut-off, September 1, 2017)."
+      },
+      "counterfactual_summary": "423 patients contributed to the DCR; 423/655 = 64.58%, which rounds to the printed 65%.",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6503622",
+          "source_kind": "jats_xml",
+          "xpath": ".//body",
+          "verbatim_quote": "treated patients, 104 (16%) achieved CR, 163 (25%) achieved PR, and 156 (24%) achieved SD, for a disease control rate (DCR) of 65% (Table 1 ; Figure 2 ). In total, 164 (25%) patients experienced a BOR of PD. Of the 423 patients",
+          "anchored_numbers": [
+            "65"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6503622",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='mdz011-T1']",
+          "verbatim_quote": "patients and treatment-naive patients a Response Total, % (95% CI) Treatment-naive, % (95% CI) N = 655 n = 151 ORR 41 (37-45) 52 (43-60) DCR 65 (61-68) 72 (64-79) Best response CR 16 (13-19) 25 (19-33) PR 25",
+          "anchored_numbers": [
+            "655",
+            "151",
+            "41"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed value 423",
+          "literal": "423"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed value 423",
+          "literal": "423"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 2,
+          "cell": "printed value 655",
+          "literal": "655"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 1,
+          "cell": "printed value 65",
+          "literal": "65"
+        }
+      }
+    },
+    {
+      "id": "chk-contingency-naive-bor-pass-cells",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6503622",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "progressive disease; PR, partial response; SD, stable disease. In the treatment-naive population, BOR was CR in 38 patients (25%); 40 (27%) achieved PR and 30 (20%) experienced SD, for a DCR of 72% (Table 1 ). BOR in 32 patients (21%) was PD. Median time to response was",
+        "anchored_numbers": [
+          "38",
+          "25",
+          "40",
+          "27",
+          "30",
+          "20"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            38,
+            30,
+            32
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 38,
+            "denominator": 151,
+            "reported_pct": 25,
+            "decimals": 0
+          },
+          {
+            "count": 30,
+            "denominator": 151,
+            "reported_pct": 20,
+            "decimals": 0
+          },
+          {
+            "count": 32,
+            "denominator": 151,
+            "reported_pct": 21,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Objective response rate and PFS were based on immune-related response criteria by investigator assessment (data cut-off, September 1, 2017)."
+      },
+      "counterfactual_summary": "Treatment-naive counts over n = 151: CR 38 = 25.17% (printed 25%), SD 30 = 19.87% (printed 20%), PD 32 = 21.19% (printed 21%). The PR cell is in its own sealed check.",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6503622",
+          "source_kind": "jats_xml",
+          "xpath": ".//body",
+          "verbatim_quote": "patients (25%); 40 (27%) achieved PR and 30 (20%) experienced SD, for a DCR of 72% (Table 1 ). BOR in 32 patients (21%) was PD. Median time to response was 2.8 months (range: 2.5-32.0), and median duration of response",
+          "anchored_numbers": [
+            "32",
+            "21"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6503622",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='mdz011-T1']",
+          "verbatim_quote": "patients and treatment-naive patients a Response Total, % (95% CI) Treatment-naive, % (95% CI) N = 655 n = 151 ORR 41 (37-45) 52 (43-60) DCR 65 (61-68) 72 (64-79) Best response CR 16 (13-19) 25 (19-33) PR 25",
+          "anchored_numbers": [
+            "655",
+            "151",
+            "41"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed value 38",
+          "literal": "38"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "printed value 30",
+          "literal": "30"
+        },
+        "table.0.2": {
+          "locator": 1,
+          "cell": "printed value 32",
+          "literal": "32"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed value 38",
+          "literal": "38"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 2,
+          "cell": "printed value 151",
+          "literal": "151"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 25",
+          "literal": "25"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "printed value 30",
+          "literal": "30"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 2,
+          "cell": "printed value 151",
+          "literal": "151"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 20",
+          "literal": "20"
+        },
+        "reported_percentages.2.count": {
+          "locator": 1,
+          "cell": "printed value 32",
+          "literal": "32"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 2,
+          "cell": "printed value 151",
+          "literal": "151"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 1,
+          "cell": "printed value 21",
+          "literal": "21"
+        }
+      }
+    },
+    {
+      "id": "chk-contingency-cr-ongoing-89pct",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6503622",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "median duration of response was NR (range: 3.8+ to 66.3+ months). Response was ongoing in 89% ( n = 93) of patients who achieved CR. In patients with PR, median time to response was 2.8 months (range: 1.7-49.6), and median",
+        "anchored_numbers": [
+          "93"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            93
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 93,
+            "denominator": 104,
+            "reported_pct": 89,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Objective response rate and PFS were based on immune-related response criteria by investigator assessment (data cut-off, September 1, 2017)."
+      },
+      "counterfactual_summary": "93 of 104 CR responders: 93/104 = 89.42%, printed 89%. The other CR count (13 progressed) is in the unsealed list.",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6503622",
+          "source_kind": "jats_xml",
+          "xpath": ".//body",
+          "verbatim_quote": "months (range: 0.5-11.0), and median duration of response was NR (range: 3.8+ to 66.3+ months). Response was ongoing in 89% ( n = 93) of patients who achieved CR. In patients with PR, median time to response was 2.8",
+          "anchored_numbers": [
+            "89"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6503622",
+          "source_kind": "jats_xml",
+          "xpath": ".//body",
+          "verbatim_quote": "two-image criterion for timepoint overall response of PD). Among all 655 treated patients, 104 (16%) achieved CR, 163 (25%) achieved PR, and 156 (24%) achieved SD, for a disease control rate (DCR) of 65% (Table 1 ; Figure 2 ). In total, 164 (25%) patients",
+          "anchored_numbers": [
+            "104",
+            "16",
+            "163",
+            "25",
+            "156",
+            "24"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed value 93",
+          "literal": "93"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed value 93",
+          "literal": "93"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 2,
+          "cell": "printed value 104",
+          "literal": "104"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 1,
+          "cell": "printed value 89",
+          "literal": "89"
+        }
+      }
+    },
+    {
+      "id": "chk-contingency-pr-ongoing-63pct",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6503622",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "response was NR (range: 1.3+ to 63.5+ months). At data cut-off, response was ongoing in 63% ( n = 102) of patients who achieved PR. Figure 2. Responders who stopped pembrolizumab during observation ( n = 72). CR, complete",
+        "anchored_numbers": [
+          "102"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            102
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 102,
+            "denominator": 163,
+            "reported_pct": 63,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Objective response rate and PFS were based on immune-related response criteria by investigator assessment (data cut-off, September 1, 2017)."
+      },
+      "counterfactual_summary": "102 of 163 PR responders: 102/163 = 62.58%, printed 63%. Note 163 - 102 = 61 equals the printed PR progression count.",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6503622",
+          "source_kind": "jats_xml",
+          "xpath": ".//body",
+          "verbatim_quote": "months (range: 1.7-49.6), and median duration of response was NR (range: 1.3+ to 63.5+ months). At data cut-off, response was ongoing in 63% ( n = 102) of patients who achieved PR. Figure 2. Responders who stopped pembrolizumab during",
+          "anchored_numbers": [
+            "63"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6503622",
+          "source_kind": "jats_xml",
+          "xpath": ".//body",
+          "verbatim_quote": "two-image criterion for timepoint overall response of PD). Among all 655 treated patients, 104 (16%) achieved CR, 163 (25%) achieved PR, and 156 (24%) achieved SD, for a disease control rate (DCR) of 65% (Table 1 ; Figure 2 ). In total, 164 (25%) patients",
+          "anchored_numbers": [
+            "104",
+            "16",
+            "163",
+            "25",
+            "156",
+            "24"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed value 102",
+          "literal": "102"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed value 102",
+          "literal": "102"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 2,
+          "cell": "printed value 163",
+          "literal": "163"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 1,
+          "cell": "printed value 63",
+          "literal": "63"
+        }
+      }
+    },
+    {
+      "id": "chk-contingency-naive-cr-ongoing-92pct",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6503622",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "months (range: 2.5-8.3), and median duration of response was NR (range: 6.0+ to 60.8+ months). Response was ongoing in 35 patients (92%) at the time of data cut-off. Of the 40 who achieved PR, median time to response was 2.8 months",
+        "anchored_numbers": [
+          "35",
+          "92"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            35
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 35,
+            "denominator": 38,
+            "reported_pct": 92,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Objective response rate and PFS were based on immune-related response criteria by investigator assessment (data cut-off, September 1, 2017)."
+      },
+      "counterfactual_summary": "35 of 38 treatment-naive CR responders: 35/38 = 92.11%, printed 92%.",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6503622",
+          "source_kind": "jats_xml",
+          "xpath": ".//body",
+          "verbatim_quote": "progressive disease; PR, partial response; SD, stable disease. In the treatment-naive population, BOR was CR in 38 patients (25%); 40 (27%) achieved PR and 30 (20%) experienced SD, for a DCR of 72% (Table 1 ). BOR in 32 patients (21%) was PD. Median time to response was",
+          "anchored_numbers": [
+            "38",
+            "25",
+            "40",
+            "27",
+            "30",
+            "20"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed value 35",
+          "literal": "35"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed value 35",
+          "literal": "35"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "printed value 38",
+          "literal": "38"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 92",
+          "literal": "92"
+        }
+      }
+    },
+    {
+      "id": "chk-contingency-naive-pr-ongoing-73pct",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6503622",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "months (range: 2.5-32.0), and median duration of response was NR (range: 1.3+ to 51.4+ months). Response was ongoing in 29 treatment-naive patients (73%) who achieved PR. Response by prior ipilimumab treatment was also evaluated ( supplementary",
+        "anchored_numbers": [
+          "29",
+          "73"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            29
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 29,
+            "denominator": 40,
+            "reported_pct": 73,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Objective response rate and PFS were based on immune-related response criteria by investigator assessment (data cut-off, September 1, 2017)."
+      },
+      "counterfactual_summary": "29 of 40 treatment-naive PR responders: 29/40 = 72.50%% exactly. Printed 73%% under half-up rounding (72%% under half-even); both conventions are within the rounding rule. The count 40 is shared with the sealed PR check.",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6503622",
+          "source_kind": "jats_xml",
+          "xpath": ".//body",
+          "verbatim_quote": "6.0+ to 60.8+ months). Response was ongoing in 35 patients (92%) at the time of data cut-off. Of the 40 who achieved PR, median time to response was 2.8 months (range: 2.5-32.0), and median duration of response",
+          "anchored_numbers": [
+            "40"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed value 29",
+          "literal": "29"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed value 29",
+          "literal": "29"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "printed value 40",
+          "literal": "40"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 73",
+          "literal": "73"
+        }
+      }
+    },
+    {
+      "id": "chk-contingency-all-pd-status-42pct",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6503622",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "still receiving treatment, and 569 patients (87%) discontinued because of progressive disease (PD; n = 275; 42%), adverse events ( n = 166; 25%), physician decision ( n = 80; 12%), patient withdrawal (",
+        "anchored_numbers": [
+          "275",
+          "42"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            275
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 275,
+            "denominator": 655,
+            "reported_pct": 42,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "KEYNOTE-001 enrolled 655 patients with melanoma; median follow-up was 55 months."
+      },
+      "counterfactual_summary": "275 patients discontinued because of PD over N = 655: 275/655 = 41.98%, printed 42%.",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6503622",
+          "source_kind": "jats_xml",
+          "xpath": ".//body",
+          "verbatim_quote": "cut-off, 33 (5%) patients, including 2 on second course, were still receiving treatment, and 569 patients (87%) discontinued because of progressive disease (PD; n = 275; 42%), adverse events ( n = 166; 25%), physician decision ( n = 80; 12%), patient",
+          "anchored_numbers": [
+            "569",
+            "87"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6503622",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='mdz011-T1']",
+          "verbatim_quote": "patients and treatment-naive patients a Response Total, % (95% CI) Treatment-naive, % (95% CI) N = 655 n = 151 ORR 41 (37-45) 52 (43-60) DCR 65 (61-68) 72 (64-79) Best response CR 16 (13-19) 25 (19-33) PR 25",
+          "anchored_numbers": [
+            "655",
+            "151",
+            "41"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed value 275",
+          "literal": "275"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed value 275",
+          "literal": "275"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 2,
+          "cell": "printed value 655",
+          "literal": "655"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 42",
+          "literal": "42"
+        }
+      }
+    },
+    {
+      "id": "chk-contingency-all-death-63pct",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6503622",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "<1%) ( supplementary Table S2 , available at Annals of Oncology online). At data cut-off, 63% ( n = 412) of all patients and 54% ( n = 81) of treatment-naive patients had died. The estimated 5-year OS rate was 34%",
+        "anchored_numbers": [
+          "63",
+          "412"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            412
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 412,
+            "denominator": 655,
+            "reported_pct": 63,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "KEYNOTE-001 enrolled 655 patients with melanoma; median follow-up was 55 months."
+      },
+      "counterfactual_summary": "412 deaths over N = 655: 412/655 = 62.90%, printed 63%.",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6503622",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='mdz011-T1']",
+          "verbatim_quote": "patients and treatment-naive patients a Response Total, % (95% CI) Treatment-naive, % (95% CI) N = 655 n = 151 ORR 41 (37-45) 52 (43-60) DCR 65 (61-68) 72 (64-79) Best response CR 16 (13-19) 25 (19-33) PR 25",
+          "anchored_numbers": [
+            "655",
+            "151",
+            "41"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed value 412",
+          "literal": "412"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed value 412",
+          "literal": "412"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "printed value 655",
+          "literal": "655"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 63",
+          "literal": "63"
+        }
+      }
+    },
+    {
+      "id": "chk-contingency-naive-death-54pct",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6503622",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "available at Annals of Oncology online). At data cut-off, 63% ( n = 412) of all patients and 54% ( n = 81) of treatment-naive patients had died. The estimated 5-year OS rate was 34% in all patients and 41% in treatment-naive patients.",
+        "anchored_numbers": [
+          "54",
+          "81"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            81
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 81,
+            "denominator": 151,
+            "reported_pct": 54,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "KEYNOTE-001 enrolled 655 patients with melanoma; median follow-up was 55 months."
+      },
+      "counterfactual_summary": "81 deaths over treatment-naive n = 151: 81/151 = 53.64%, printed 54%.",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6503622",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='mdz011-T1']",
+          "verbatim_quote": "patients and treatment-naive patients a Response Total, % (95% CI) Treatment-naive, % (95% CI) N = 655 n = 151 ORR 41 (37-45) 52 (43-60) DCR 65 (61-68) 72 (64-79) Best response CR 16 (13-19) 25 (19-33) PR 25",
+          "anchored_numbers": [
+            "655",
+            "151",
+            "41"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed value 81",
+          "literal": "81"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed value 81",
+          "literal": "81"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "printed value 151",
+          "literal": "151"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 54",
+          "literal": "54"
+        }
+      }
+    },
+    {
+      "id": "chk-contingency-trae-any-86pct",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6503622",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "ipilimumab-exposed patients ( supplementary Figure S2C , available at Annals of Oncology online). Treatment-related AEs occurred in 562 patients (86%) ( supplementary Table S4 , available at Annals of Oncology online); 114 (17%) experienced",
+        "anchored_numbers": [
+          "562",
+          "86"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            562
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 562,
+            "denominator": 655,
+            "reported_pct": 86,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "KEYNOTE-001 enrolled 655 patients with melanoma; median follow-up was 55 months."
+      },
+      "counterfactual_summary": "562 patients with treatment-related AEs over N = 655: 562/655 = 85.80%, printed 86%.",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6503622",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='mdz011-T1']",
+          "verbatim_quote": "patients and treatment-naive patients a Response Total, % (95% CI) Treatment-naive, % (95% CI) N = 655 n = 151 ORR 41 (37-45) 52 (43-60) DCR 65 (61-68) 72 (64-79) Best response CR 16 (13-19) 25 (19-33) PR 25",
+          "anchored_numbers": [
+            "655",
+            "151",
+            "41"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed value 562",
+          "literal": "562"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed value 562",
+          "literal": "562"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "printed value 655",
+          "literal": "655"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 86",
+          "literal": "86"
+        }
+      }
+    },
+    {
+      "id": "chk-contingency-trae-g34-17pct",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6503622",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "in 562 patients (86%) ( supplementary Table S4 , available at Annals of Oncology online); 114 (17%) experienced grade 3-4 treatment-related AEs, 65 (10%) discontinued because of a treatment-related AE and none",
+        "anchored_numbers": [
+          "114",
+          "17",
+          "3"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            114
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 114,
+            "denominator": 655,
+            "reported_pct": 17,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "KEYNOTE-001 enrolled 655 patients with melanoma; median follow-up was 55 months."
+      },
+      "counterfactual_summary": "114 patients with grade 3-4 treatment-related AEs over N = 655: 114/655 = 17.40%, printed 17%.",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6503622",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='mdz011-T1']",
+          "verbatim_quote": "patients and treatment-naive patients a Response Total, % (95% CI) Treatment-naive, % (95% CI) N = 655 n = 151 ORR 41 (37-45) 52 (43-60) DCR 65 (61-68) 72 (64-79) Best response CR 16 (13-19) 25 (19-33) PR 25",
+          "anchored_numbers": [
+            "655",
+            "151",
+            "41"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed value 114",
+          "literal": "114"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed value 114",
+          "literal": "114"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "printed value 655",
+          "literal": "655"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 17",
+          "literal": "17"
+        }
+      }
+    },
+    {
+      "id": "chk-contingency-trae-disc-10pct",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6503622",
+        "source_kind": "jats_xml",
+        "xpath": ".//body",
+        "verbatim_quote": "available at Annals of Oncology online); 114 (17%) experienced grade 3-4 treatment-related AEs, 65 (10%) discontinued because of a treatment-related AE and none experienced treatment-related death. Immune-mediated AEs are shown in supplementary",
+        "anchored_numbers": [
+          "65",
+          "10"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            65
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 65,
+            "denominator": 655,
+            "reported_pct": 10,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "KEYNOTE-001 enrolled 655 patients with melanoma; median follow-up was 55 months."
+      },
+      "counterfactual_summary": "65 patients discontinued because of a treatment-related AE over N = 655: 65/655 = 9.92%, printed 10%. The abstract's 7.8% is in the unsealed list.",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6503622",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='mdz011-T1']",
+          "verbatim_quote": "patients and treatment-naive patients a Response Total, % (95% CI) Treatment-naive, % (95% CI) N = 655 n = 151 ORR 41 (37-45) 52 (43-60) DCR 65 (61-68) 72 (64-79) Best response CR 16 (13-19) 25 (19-33) PR 25",
+          "anchored_numbers": [
+            "655",
+            "151",
+            "41"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed value 65",
+          "literal": "65"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed value 65",
+          "literal": "65"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "printed value 655",
+          "literal": "655"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed value 10",
+          "literal": "10"
+        }
+      }
+    },
+    {
+      "id": "chk-trae-discontinuation-abstract-vs-results",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic",
+      "source_locator": {
+        "source_id": "pmc_pmc6503622",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "response (after data cut-off). Treatment-related AEs (TRAEs) occurred in 86% of patients and resulted in study discontinuation in 7.8%; 17% experienced grade 3/4 TRAE. Conclusions This 5-year analysis of KEYNOTE-001 represents",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "7.8"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6503622",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "available at Annals of Oncology online); 114 (17%) experienced grade 3-4 treatment-related AEs, 65 (10%) discontinued because of a treatment-related AE and none experienced treatment-related death. Immune-mediated AEs are shown in supplementary",
+          "xpath": ".//body",
+          "anchored_numbers": [
+            "65",
+            "10"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "discontinuation because of a treatment-related adverse event",
+            "arm": "all pembrolizumab-treated patients",
+            "time": "data cut-off, September 1, 2017",
+            "population": "treated melanoma population (N = 655)",
+            "adjustment": "none",
+            "scale": "percentage of patients",
+            "unit": "percent",
+            "location": "Abstract, Results",
+            "value": 7.8,
+            "decimals": 1
+          },
+          "right": {
+            "endpoint": "discontinuation because of a treatment-related adverse event",
+            "arm": "all pembrolizumab-treated patients",
+            "time": "data cut-off, September 1, 2017",
+            "population": "treated melanoma population (N = 655)",
+            "adjustment": "none",
+            "scale": "percentage of patients",
+            "unit": "percent",
+            "location": "Results, treatment-related AE paragraph",
+            "value": 10,
+            "decimals": 0
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Abstract, discontinuation from TRAEs",
+          "literal": "7.8"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Results, 65 (10%)",
+          "literal": "10"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both sentences give the share of all treated patients whose treatment-related adverse events led to discontinuation, next to the same 86% (any) and 17% (grade 3-4) figures.",
+        "alternative_explanation_checked": "The Abstract says 'study discontinuation' and the Results say 'discontinued'. The article defines no separate measure for the two wordings and prints no other count. 7.8% of 655 is about 51 patients (derived), against the printed 65."
+      },
+      "counterfactual_summary": "Abstract 7.8%; Results 65 (10%), where 65/655 = 9.92% (derived). The gap of 2.2 points is larger than the 0.55 points that rounding of the two printed values allows."
+    }
+  ]
+}
