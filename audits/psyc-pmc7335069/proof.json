@@ -1,0 +1,170 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "psyc-pmc7335069",
+  "track": "psych-behavior",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "work_meta": {
+    "title": "Transcriptomic and cellular decoding of regional brain vulnerability to neurogenetic disorders.",
+    "doi": "10.1038/s41467-020-17051-5",
+    "pmcid": "PMC7335069",
+    "journal_name": "Nature communications",
+    "journal_issn": "2041-1723",
+    "subfield": "Psychology",
+    "authors": [
+      {"name": "Jakob Seidlitz", "orcid": "0000-0002-8164-7476", "position": "first"},
+      {"name": "Ajay Nadig", "orcid": null, "position": "middle"},
+      {"name": "Siyuan Liu", "orcid": null, "position": "middle"},
+      {"name": "Richard A. I. Bethlehem", "orcid": null, "position": "middle"},
+      {"name": "Petra E. Vértes", "orcid": null, "position": "middle"},
+      {"name": "Sarah E. Morgan", "orcid": "0000-0002-1261-5884", "position": "middle"},
+      {"name": "František Váša", "orcid": null, "position": "middle"},
+      {"name": "Rafael Romero-Garcia", "orcid": "0000-0002-5199-4573", "position": "middle"},
+      {"name": "François M. Lalonde", "orcid": "0000-0002-4945-0032", "position": "middle"},
+      {"name": "Liv S. Clasen", "orcid": null, "position": "middle"},
+      {"name": "Jonathan D. Blumenthal", "orcid": null, "position": "middle"},
+      {"name": "Casey Paquola", "orcid": "0000-0002-0190-4103", "position": "middle"},
+      {"name": "Boris Bernhardt", "orcid": null, "position": "middle"},
+      {"name": "Konrad Wagstyl", "orcid": null, "position": "middle"},
+      {"name": "Damon Polioudakis", "orcid": null, "position": "middle"},
+      {"name": "Luis de la Torre-Ubieta", "orcid": null, "position": "middle"},
+      {"name": "Daniel H. Geschwind", "orcid": "0000-0003-2896-3450", "position": "middle"},
+      {"name": "Joan C. Han", "orcid": null, "position": "middle"},
+      {"name": "Nancy R. Lee", "orcid": null, "position": "middle"},
+      {"name": "Declan G. Murphy", "orcid": "0000-0002-6664-7451", "position": "middle"},
+      {"name": "Edward T. Bullmore", "orcid": null, "position": "middle"},
+      {"name": "Armin Raznahan", "orcid": "0000-0002-5622-1190", "position": "last"}
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": "2019-11-15",
+      "accepted_date": "2020-05-11",
+      "published_date": "2020-07-03",
+      "turnaround_days": 178
+    }
+  },
+  "checks": [
+    {
+      "id": "chk-sec26-karyotype-sum",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc7335069",
+        "source_kind": "jats_xml",
+        "xpath": "//sec[@id='Sec26']",
+        "verbatim_quote": "a subset of 55 CNV carriers in our study from whom we had gathered measures of LCL gene expression as well as sMRI brain scans. These study participants all carried an extra X-chromosome (11 XXX, 23 XXY, 11 XXYY)",
+        "anchored_numbers": ["55", "11", "23", "11"]
+      },
+      "params": {
+        "table": [[11, 23, 11]],
+        "reported_row_totals": [55]
+      },
+      "input_bindings": {
+        "table.0.0": {"locator": 0, "cell": "Sec26 XXX count", "literal": "11"},
+        "table.0.1": {"locator": 0, "cell": "Sec26 XXY count", "literal": "23"},
+        "table.0.2": {"locator": 0, "cell": "Sec26 XXYY count", "literal": "11"},
+        "reported_row_totals.0": {"locator": 0, "cell": "Sec26 stated subset N", "literal": "55"}
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "A subset of 55 patients in our study that carried an extra X-chromosomes had previously provided a blood sample for gene expression analysis ( N = 55, karyotypes: XXX, XXY, XXYY)."
+      },
+      "counterfactual_summary": "Summing the three disclosed karyotype subgroups (11 XXX + 23 XXY + 11 XXYY) yields 45 participants, leaving an unattributed deficit of 10 relative to the stated N = 55 in both Results (Sec7) and Methods (Sec26). Neither section nor the 2020 Author Correction (PMC7672093) reports a fourth karyotype, missing genotype, or subgroup correction."
+    },
+    {
+      "id": "chk-github-hpa-repro",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc7335069",
+        "source_kind": "jats_xml",
+        "xpath": "//sec[@id='Sec27']",
+        "verbatim_quote": "yielding a list of N = 7971 genes with detected brain expression",
+        "anchored_numbers": ["7971"]
+      },
+      "params": {
+        "script": "repro.py",
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "hpa_brain_gene_count",
+        "published_target": 7971.0,
+        "tolerance": 0.0,
+        "datasets": [
+          {"filename": "data/brain_genes_HPA.txt", "sha256": "d5c25ab8059a7d966330603faa9ceb64300810d5d7da3a1290562faea96ab2bd"},
+          {"filename": "data/SCAx_MSNs_LOFO.txt", "sha256": "861f2525ce0e48ddf5a850ab76ad150afc4fb026ca9f720bcf214c677541322c"},
+          {"filename": "data/SCAx_GM_DXvNV.txt", "sha256": "d074ae1fb279c4da58a0363c1b6d714eb64819e7cc33ce40c808763e0107ded9"},
+          {"filename": "data/SCAy_MSNs_LOFO.txt", "sha256": "26be2212f99ef85f02388987282b61c1d5aab9c68ea905dcb14492b1ed05c95a"},
+          {"filename": "data/SCAy_GM_DXvNV.txt", "sha256": "a51787d6b0d1db6ec5b0e889e91cae38b8a6b6d6ebaf40a9ce2892c295fbdd9d"},
+          {"filename": "data/Turner_MSNs_LOFO.txt", "sha256": "e820eb993cfcbf5621384c2e2a8af2cc15019224c56837c0d1599745046ac2bc"},
+          {"filename": "data/Turner_GM_DXvNV.txt", "sha256": "6bc7c65fe909d956cff0af5bd0ad70eb77b7f7df0c722de69a8659c504b2594b"},
+          {"filename": "data/Downs_MSNs_LOFO.txt", "sha256": "e2052378adccd6485786a7bc27cefc5979c185f198fc0cb06923311e24095b39"},
+          {"filename": "data/Downs_GM_DXvNV.txt", "sha256": "66f98285d011902072983f100838551e36791f5d092b2c4ee273c78e0fd9289a"},
+          {"filename": "data/VELOC_MSNs_LOFO.txt", "sha256": "e86674c3a7706b9b4cf44c1e1e795ac1b260809a51f67e007ce2296dc9ac16f0"},
+          {"filename": "data/VELOC_GM_DXvNV.txt", "sha256": "5221fb31948402635a720331b1ace5cf9d80ca93fd02a79d7fd7d6f4bbd0439a"},
+          {"filename": "data/WAGR_MSNs_LOFO.txt", "sha256": "e6c8d5a4efc246f265efa9e23f0d209214dc84f0a7941cc0af0ec39bb2d00967"},
+          {"filename": "data/WAGR_GM_DXvNV.txt", "sha256": "7b1fb6e42b883c7ac25df8d5163b151743c60ad5ded473a621e11ef951ebab35"}
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "Genes whose levels of expression were not-detected (as determined by the HPA) in the cerebral cortex were excluded, yielding a list of N = 7971 genes with detected brain expression"
+      },
+      "counterfactual_summary": "The deposited brain_genes_HPA.txt file contains 7,971 non-empty gene symbols, matching Sec27 verbatim. The same sandbox script also inspects all six deposited *_MSNs_LOFO.txt tables and logs two unaddressed data-deposit anomalies: string-identical duplication of CT, SA, MC, and IC across all 152 regions in WAGR_MSNs_LOFO.txt, and exact affine identity (r = 1.000000000000, max residual <= 1.421e-14) between the LOFO GM column and single-feature GM_DXvNV in Turner, Downs, and WAGR."
+    }
+  ],
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Spatial correspondence between cortical MS change maps and expression of causal CNV-region genes across six neurogenetic conditions",
+      "location": "Results Sec4 (Fig. 1b)",
+      "status": "untested",
+      "reason": "Full 152 x 15,043 AHBA expression matrix (gene_expression_n15043.csv, 41.7 MB) and supplementary Excel workbooks (MOESM4-MOESM10) were not retrievable from Springer Nature (HTTP 503) for full PLS permutation re-execution."
+    },
+    {
+      "role": "abstract",
+      "claim": "Transcriptomic and cellular decoding overview across six neurogenetic disorders",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "High-level summary depends on the full AHBA matrix and closed/unavailable supplementary workbooks."
+    },
+    {
+      "role": "table",
+      "claim": "Main-text tables count and Supplementary Table 1 cohort breakdown (Sec3 518 scans vs. Sec10 696 scans)",
+      "location": "Results Sec3 and Methods Sec10 (Supplementary Table 1)",
+      "status": "unavailable",
+      "reason": "Zero main-text JATS tables exist; Supplementary Table 1 (41467_2020_17051_MOESM1_ESM.docx) returned HTTP 503 from Springer Nature, so the Sec10 vs. Sec3 scan-count gap is not scored as a confirmed finding."
+    },
+    {
+      "role": "supplement",
+      "claim": "Leave-one-feature-out (LOFO) cortical feature ablation tables deposited on GitHub",
+      "location": "GitHub jms290/PolySyn_MSNs Data/CNVs/*_MSNs_LOFO.txt (Supplementary Fig. 2b)",
+      "status": "inconclusive",
+      "reason": "Pinned sandbox script repro.py verifies string-identical duplication of CT, SA, MC, and IC in WAGR_MSNs_LOFO.txt and exact affine identity (r = 1.0, max residual <= 1.421e-14) between LOFO GM and single-feature GM_DXvNV in Turner, Downs, and WAGR, reported descriptively because local kernel lacks a PAPER_CODE_IMPLEMENTATION_DRIFT handler."
+    },
+    {
+      "role": "secondary",
+      "check_id": "chk-sec26-karyotype-sum",
+      "claim": "Extra-X LCL-MRI validation subset stated as N = 55 with karyotype breakdown 11 XXX, 23 XXY, 11 XXYY (sum = 45)",
+      "location": "Methods Sec26 and Results Sec7",
+      "status": "discrepancy"
+    },
+    {
+      "role": "secondary",
+      "claim": "Functional-network ANOVA main effect F(6)Class = 6.323, P = 1.6e-6",
+      "location": "Results Sec3",
+      "status": "explained",
+      "reason": "Residual df2 is omitted from Sec3; under inferred df2 = 870 (6 CNVs x 152 regions - 42 parameters), scipy F-distribution gives p = 1.5959e-06, matching reported 1.6e-6."
+    },
+    {
+      "role": "secondary",
+      "claim": "Functional-network ANOVA interaction F(30)Group x Class = 3.466, P = 2e-9",
+      "location": "Results Sec3",
+      "status": "explained",
+      "reason": "Residual df2 is omitted from Sec3; under inferred df2 = 870, scipy F-distribution gives p = 2.0101e-09, matching reported 2e-9."
+    },
+    {
+      "role": "secondary",
+      "check_id": "chk-github-hpa-repro",
+      "claim": "HPA cerebral-cortex expressed gene count N = 7,971",
+      "location": "Methods Sec27 and GitHub brain_genes_HPA.txt",
+      "status": "pass"
+    }
+  ]
+}
