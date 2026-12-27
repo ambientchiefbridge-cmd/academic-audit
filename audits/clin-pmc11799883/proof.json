@@ -1,0 +1,831 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc11799883",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "A COPD trial's baseline table prints one percentage that does not match its own count, and one count that does not add up across its two ECG columns. Most cells reproduce, including the smoking rows and the other heart-failure cells. The White race cell for CIIS of 20 or more is 1332 of 1633, which is 81.6 percent, printed as 81. For heart failure without P pulmonale, 488 of 8704 is 5.6 percent, printed as 5, and the two ECG splits of that row differ by 40.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "severity_tier": "tier2_table_arithmetic",
+  "headline_finding_note": "The sealed defects are a one-cell rounding miss in a race row and a heart-failure count that does not close. Neither is a regression estimate, so no printed odds ratio changes.",
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Odds of adverse cardiopulmonary events by CIIS threshold and by P pulmonale (text odds ratios; figures 1 and 2)",
+      "location": "Results, Outcomes by CIIS and Outcomes by P pulmonale status",
+      "status": "untested",
+      "reason": "The odds ratios and CIs appear only in the text and in figures. The event counts by CIIS and by P pulmonale group are not printed, so the odds ratios cannot be recomputed. Figure values were not read."
+    },
+    {
+      "role": "abstract",
+      "claim": "9448 patients with CIIS and P pulmonale data",
+      "location": "Abstract, Results; Table 1 footnote",
+      "status": "explained",
+      "reason": "9448 = 7815 + 1633 = 744 + 8704. The randomised arms (3786 + 3771 + 1891) also sum to 9448."
+    },
+    {
+      "role": "abstract",
+      "claim": "IMPACT intent-to-treat population N = 10 355",
+      "location": "Results, Patient population",
+      "status": "explained",
+      "reason": "Matches the Overall IMPACT population column of Table 1."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 race, CIIS >=20 column: White 1332 (81)",
+      "location": "Table 1, Race block",
+      "status": "discrepancy",
+      "check_id": "chk-race-ge20-white"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 race, CIIS >=20 column: American Indian or Alaskan Native 22 (1) and Black 63 (4)",
+      "location": "Table 1, Race block",
+      "status": "pass",
+      "check_id": "chk-race-ge20-ai-black"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 congestive heart failure, P pulmonale absent: 488 (5)",
+      "location": "Table 1, Cardiovascular risk factors block",
+      "status": "discrepancy",
+      "check_id": "chk-chf-no-column"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 congestive heart failure: CIIS <20 4, CIIS >=20 9, P pulmonale present 3",
+      "location": "Table 1, Cardiovascular risk factors block",
+      "status": "pass",
+      "check_id": "chk-chf-other-cells"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 current smoking status, four cells",
+      "location": "Table 1, Smoking status block",
+      "status": "pass",
+      "check_id": "chk-smoking-current"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 race block column sums: 7814 (CIIS <20), 8703 (P pulmonale absent), 10354 (overall) against column n 7815, 8704 and 10355",
+      "location": "Table 1, Race block",
+      "status": "explained",
+      "reason": "Race is an item a participant can leave unanswered, and the paper prints no missing count for it. A one-participant shortfall per column is not treated as a finding."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 cells printed with an upper bound (for example Asian, CIIS <20: 1367 (<19))",
+      "location": "Table 1, Race, Cardiovascular, Exacerbation and Smoking blocks",
+      "status": "explained",
+      "reason": "Every exact value lies below its printed bound (for example 1367/7815 = 17.5 percent, below 19). The bounds were tested as upper bounds only."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 remaining printed percentages",
+      "location": "Table 1, all blocks",
+      "status": "explained",
+      "reason": "Every other printed integer percentage was recomputed over its column n and reproduces at integer precision. The overall column uses n = 10355. The partition check (CIIS <20 plus CIIS >=20 equals P pulmonale yes plus no) holds for every row except congestive heart failure."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 moderate exacerbation block, marked with the # footnote",
+      "location": "Table 1, exacerbation blocks; footnote #",
+      "status": "inconclusive",
+      "reason": "The # footnote gives n = 7814, 1632, 8702 and 10352, but the exacerbation rows sum to 7815, 1633, 8704 and 10355, which equal the column n. The marker is printed on both the BMI row and the exacerbation heading, so it is not clear which rows the footnote covers. Not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 mean differences, 95% CIs and p-values, five outcomes",
+      "location": "Table 2",
+      "status": "explained",
+      "reason": "Each printed mean difference lies within 0.01 of the difference of printed means. Each CI reproduces from the printed means, SDs and n with a pooled-variance t interval, to 0.01. Each p < 0.001 agrees with the implied z (3.4 to 6.7)."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 group sizes for each outcome",
+      "location": "Table 2",
+      "status": "explained",
+      "reason": "Yes and No counts sum to 9448 for all five outcomes. Count-only sums are not substantive."
+    },
+    {
+      "role": "abstract",
+      "claim": "Text FEV1 values: 46.1 +/- 14.86 versus 42.9 +/- 14.56; 46.3 +/- 14.71 versus 36.8 +/- 13.66",
+      "location": "Results, Patient population",
+      "status": "explained",
+      "reason": "Both pairs match Table 1 exactly. This is a text-table match only."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary figure E1 (CIIS <10 and >=10 sensitivity analysis)",
+      "location": "Results, Outcomes by CIIS",
+      "status": "unavailable",
+      "reason": "The supplementary material was not retrieved."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-race-ge20-white",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "Table 1, race, CIIS >=20 column: White, 1332 of 1633 is 81.57 percent, which rounds to 82 at the printed integer precision. The printed value is 81.",
+      "source_locator": {
+        "source_id": "pmc_pmc11799883",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "264 (3) Native Hawaiian or other Pacific Islander 7 (<1) 0 0 7 (<1) 7 (<1) White 5995 (<77) 1332 (81) 478 (<65) 6849 (<79) 8083 (78) Multiple 84 (1) 16 (<1) 13 (2) 87 (<1) 103 (<1) Smoking status",
+        "xpath": ".//table-wrap[@id='TB1']",
+        "anchored_numbers": [
+          "1332",
+          "81",
+          "16"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11799883",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(1) 197 (2) 218 (2) Asian 1367 (<19) 200 (<14) 208 (<29) 1359 (<17) 1679 (16) Black 175 (2) 63 (4) 34 (5) 204 (2) 264 (3) Native Hawaiian or other Pacific Islander 7 (<1) 0 0 7 (<1) 7 (<1)",
+          "xpath": ".//table-wrap[@id='TB1']",
+          "anchored_numbers": [
+            "63",
+            "4"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11799883",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Race American Indian or Alaskan Native 186 (2) 22 (1) 11 (1) 197 (2) 218 (2) Asian 1367 (<19) 200 (<14) 208 (<29) 1359 (<17) 1679 (16) Black 175",
+          "xpath": ".//table-wrap[@id='TB1']",
+          "anchored_numbers": [
+            "22",
+            "1",
+            "200"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11799883",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Characteristic CIIS threshold P pulmonale presence Overall IMPACT population <20 ≥20 Yes No Participants, n 7815 1633 744 8704 10 355 Age, years 64.9±8.26 66.3±8.23 64.1±7.77 65.2±8.31 65.3±8.27",
+          "xpath": ".//table-wrap[@id='TB1']",
+          "anchored_numbers": [
+            "7815",
+            "1633",
+            "744",
+            "8704"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            22,
+            200,
+            63,
+            1332,
+            16
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 1332,
+            "denominator": 1633,
+            "reported_pct": 81,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 2,
+          "cell": "American Indian or Alaskan Native ≥20",
+          "literal": "22"
+        },
+        "table.0.1": {
+          "locator": 2,
+          "cell": "Asian ≥20",
+          "literal": "200"
+        },
+        "table.0.2": {
+          "locator": 1,
+          "cell": "Black ≥20",
+          "literal": "63"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "White ≥20",
+          "literal": "1332"
+        },
+        "table.0.4": {
+          "locator": 0,
+          "cell": "Multiple ≥20",
+          "literal": "16"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "White >=20 count",
+          "literal": "1332"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 3,
+          "cell": "White >=20 column n",
+          "literal": "1633"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "White >=20 printed percentage",
+          "literal": "81"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "Table 1 footnotes give n values for the rows marked #, + and section sign only; none covers the race rows. The race rows of the CIIS >=20 column sum to 1633, the printed column n. Using the # footnote n of 1632 instead gives 81.62, which also rounds to 82.",
+        "missing_data_footnote_quote": "Data were available for n=9448 patients for both CIIS score and presence or absence of P pulmonale."
+      }
+    },
+    {
+      "id": "chk-race-ge20-ai-black",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 1, race, CIIS >=20 column: American Indian or Alaskan Native (22 of 1633 = 1.35 percent) and Black (63 of 1633 = 3.86 percent) reproduce at integer precision.",
+      "source_locator": {
+        "source_id": "pmc_pmc11799883",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Race American Indian or Alaskan Native 186 (2) 22 (1) 11 (1) 197 (2) 218 (2) Asian 1367 (<19) 200 (<14) 208 (<29) 1359 (<17) 1679 (16) Black 175",
+        "xpath": ".//table-wrap[@id='TB1']",
+        "anchored_numbers": [
+          "22",
+          "1",
+          "200"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11799883",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(1) 197 (2) 218 (2) Asian 1367 (<19) 200 (<14) 208 (<29) 1359 (<17) 1679 (16) Black 175 (2) 63 (4) 34 (5) 204 (2) 264 (3) Native Hawaiian or other Pacific Islander 7 (<1) 0 0 7 (<1) 7 (<1)",
+          "xpath": ".//table-wrap[@id='TB1']",
+          "anchored_numbers": [
+            "63",
+            "4"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11799883",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Characteristic CIIS threshold P pulmonale presence Overall IMPACT population <20 ≥20 Yes No Participants, n 7815 1633 744 8704 10 355 Age, years 64.9±8.26 66.3±8.23 64.1±7.77 65.2±8.31 65.3±8.27",
+          "xpath": ".//table-wrap[@id='TB1']",
+          "anchored_numbers": [
+            "7815",
+            "1633",
+            "744",
+            "8704"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc11799883",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "264 (3) Native Hawaiian or other Pacific Islander 7 (<1) 0 0 7 (<1) 7 (<1) White 5995 (<77) 1332 (81) 478 (<65) 6849 (<79) 8083 (78) Multiple 84 (1) 16 (<1) 13 (2) 87 (<1) 103 (<1) Smoking status",
+          "xpath": ".//table-wrap[@id='TB1']",
+          "anchored_numbers": [
+            "1332",
+            "81",
+            "16"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            22,
+            200,
+            63,
+            1332,
+            16
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 22,
+            "denominator": 1633,
+            "reported_pct": 1,
+            "decimals": 0
+          },
+          {
+            "count": 63,
+            "denominator": 1633,
+            "reported_pct": 4,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "American Indian or Alaskan Native >=20 count",
+          "literal": "22"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Asian >=20 count",
+          "literal": "200"
+        },
+        "table.0.2": {
+          "locator": 1,
+          "cell": "Black >=20 count",
+          "literal": "63"
+        },
+        "table.0.3": {
+          "locator": 3,
+          "cell": "White >=20 count",
+          "literal": "1332"
+        },
+        "table.0.4": {
+          "locator": 3,
+          "cell": "Multiple >=20 count",
+          "literal": "16"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "American Indian >=20 count",
+          "literal": "22"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 2,
+          "cell": "Participants, n CIIS >=20 column",
+          "literal": "1633"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "American Indian >=20 printed percentage",
+          "literal": "1"
+        },
+        "reported_percentages.1.count": {
+          "locator": 1,
+          "cell": "Black >=20 count",
+          "literal": "63"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 2,
+          "cell": "Participants, n CIIS >=20 column",
+          "literal": "1633"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 1,
+          "cell": "Black >=20 printed percentage",
+          "literal": "4"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Data are presented as mean± sd or n (%), unless otherwise indicated. Data were available for n=9448 patients for both CIIS score and presence or absence of P pulmonale."
+      }
+    },
+    {
+      "id": "chk-chf-no-column",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "Table 1, congestive heart failure, P pulmonale absent column: 488 of 8704 is 5.61 percent, which rounds to 6. The printed value is 5. The CIIS columns (318 + 152 = 470) and the P pulmonale columns (22 + 488 = 510) also differ by 40 for this row.",
+      "source_locator": {
+        "source_id": "pmc_pmc11799883",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Arrhythmia 522 (7) 164 (10) 32 (4) 654 (8) 816 (8) Congestive heart failure 318 (4) 152 (9) 22 (3) 488 (5) 539 (5) Hypertension 3999 (51) 921 (56) 299 (40) 4621 (53) 5446 (53) Cerebrovascular accident",
+        "xpath": ".//table-wrap[@id='TB1']",
+        "anchored_numbers": [
+          "318",
+          "152",
+          "22",
+          "488",
+          "5"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11799883",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Characteristic CIIS threshold P pulmonale presence Overall IMPACT population <20 ≥20 Yes No Participants, n 7815 1633 744 8704 10 355 Age, years 64.9±8.26 66.3±8.23 64.1±7.77 65.2±8.31 65.3±8.27",
+          "xpath": ".//table-wrap[@id='TB1']",
+          "anchored_numbers": [
+            "7815",
+            "1633",
+            "744",
+            "8704"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            318,
+            152,
+            22,
+            488
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 488,
+            "denominator": 8704,
+            "reported_pct": 5,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "CHF CIIS <20 count",
+          "literal": "318"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "CHF CIIS >=20 count",
+          "literal": "152"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "CHF P pulmonale yes count",
+          "literal": "22"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "CHF P pulmonale no count",
+          "literal": "488"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "CHF P pulmonale no count",
+          "literal": "488"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "CHF P pulmonale no column n",
+          "literal": "8704"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "CHF P pulmonale no printed percentage",
+          "literal": "5"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "The congestive heart failure row carries no footnote marker. The footnote n values (# n=7814 for CIIS <20; n=8702 for P pulmonale absent) do not apply to this row. With n=8702, 488 gives 5.61 percent, which still rounds to 6.",
+        "missing_data_footnote_quote": "Data were available for n=9448 patients for both CIIS score and presence or absence of P pulmonale."
+      }
+    },
+    {
+      "id": "chk-chf-other-cells",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 1, congestive heart failure: the CIIS <20, CIIS >=20 and P pulmonale yes cells reproduce at integer precision (4.07, 9.31 and 2.96 percent).",
+      "source_locator": {
+        "source_id": "pmc_pmc11799883",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Arrhythmia 522 (7) 164 (10) 32 (4) 654 (8) 816 (8) Congestive heart failure 318 (4) 152 (9) 22 (3) 488 (5) 539 (5) Hypertension 3999 (51) 921 (56) 299 (40) 4621 (53) 5446 (53) Cerebrovascular accident",
+        "xpath": ".//table-wrap[@id='TB1']",
+        "anchored_numbers": [
+          "318",
+          "152",
+          "22",
+          "488",
+          "5"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11799883",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Characteristic CIIS threshold P pulmonale presence Overall IMPACT population <20 ≥20 Yes No Participants, n 7815 1633 744 8704 10 355 Age, years 64.9±8.26 66.3±8.23 64.1±7.77 65.2±8.31 65.3±8.27",
+          "xpath": ".//table-wrap[@id='TB1']",
+          "anchored_numbers": [
+            "7815",
+            "1633",
+            "744",
+            "8704"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            318,
+            152,
+            22
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 318,
+            "denominator": 7815,
+            "reported_pct": 4,
+            "decimals": 0
+          },
+          {
+            "count": 152,
+            "denominator": 1633,
+            "reported_pct": 9,
+            "decimals": 0
+          },
+          {
+            "count": 22,
+            "denominator": 744,
+            "reported_pct": 3,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "CHF CIIS <20 count",
+          "literal": "318"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "CHF CIIS >=20 count",
+          "literal": "152"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "CHF P pulmonale yes count",
+          "literal": "22"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "CHF CIIS <20 count",
+          "literal": "318"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "CHF CIIS <20 column n",
+          "literal": "7815"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "CHF CIIS <20 printed percentage",
+          "literal": "4"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "CHF CIIS >=20 count",
+          "literal": "152"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "CHF CIIS >=20 column n",
+          "literal": "1633"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "CHF CIIS >=20 printed percentage",
+          "literal": "9"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "CHF P pulmonale yes count",
+          "literal": "22"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "CHF P pulmonale yes column n",
+          "literal": "744"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "CHF P pulmonale yes printed percentage",
+          "literal": "3"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Data are presented as mean± sd or n (%), unless otherwise indicated. Data were available for n=9448 patients for both CIIS score and presence or absence of P pulmonale."
+      }
+    },
+    {
+      "id": "chk-smoking-current",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 1, current smoking status: the four cells with a CIIS or P pulmonale column denominator reproduce at integer precision (34.74, 35.88, 43.55 and 34.21 percent).",
+      "source_locator": {
+        "source_id": "pmc_pmc11799883",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "8083 (78) Multiple 84 (1) 16 (<1) 13 (2) 87 (<1) 103 (<1) Smoking status at screening Current 2715 (35) 586 (36) 324 (44) 2977 (34) 3587 (35) Former 5100 (65) 1047 (64) 420 (56)",
+        "xpath": ".//table-wrap[@id='TB1']",
+        "anchored_numbers": [
+          "2715",
+          "586",
+          "324",
+          "2977",
+          "35",
+          "36",
+          "44",
+          "34"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11799883",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Characteristic CIIS threshold P pulmonale presence Overall IMPACT population <20 ≥20 Yes No Participants, n 7815 1633 744 8704 10 355 Age, years 64.9±8.26 66.3±8.23 64.1±7.77 65.2±8.31 65.3±8.27",
+          "xpath": ".//table-wrap[@id='TB1']",
+          "anchored_numbers": [
+            "7815",
+            "1633",
+            "744",
+            "8704"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            2715,
+            586,
+            324,
+            2977
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 2715,
+            "denominator": 7815,
+            "reported_pct": 35,
+            "decimals": 0
+          },
+          {
+            "count": 586,
+            "denominator": 1633,
+            "reported_pct": 36,
+            "decimals": 0
+          },
+          {
+            "count": 324,
+            "denominator": 744,
+            "reported_pct": 44,
+            "decimals": 0
+          },
+          {
+            "count": 2977,
+            "denominator": 8704,
+            "reported_pct": 34,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Current smoker CIIS <20 count",
+          "literal": "2715"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Current smoker CIIS >=20 count",
+          "literal": "586"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Current smoker P pulmonale yes count",
+          "literal": "324"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "Current smoker P pulmonale no count",
+          "literal": "2977"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Current CIIS <20 count",
+          "literal": "2715"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Current CIIS <20 column n",
+          "literal": "7815"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Current CIIS <20 printed percentage",
+          "literal": "35"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Current CIIS >=20 count",
+          "literal": "586"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Current CIIS >=20 column n",
+          "literal": "1633"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Current CIIS >=20 printed percentage",
+          "literal": "36"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Current P pulmonale yes count",
+          "literal": "324"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "Current P pulmonale yes column n",
+          "literal": "744"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Current P pulmonale yes printed percentage",
+          "literal": "44"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "Current P pulmonale no count",
+          "literal": "2977"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "Current P pulmonale no column n",
+          "literal": "8704"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "Current P pulmonale no printed percentage",
+          "literal": "34"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Data are presented as mean± sd or n (%), unless otherwise indicated. Data were available for n=9448 patients for both CIIS score and presence or absence of P pulmonale."
+      }
+    }
+  ],
+  "work_meta": {
+    "title": "ECG-based risk factors for adverse cardiopulmonary events and treatment outcomes in COPD.",
+    "doi": "10.1183/13993003.00171-2024",
+    "pmcid": "PMC11799883",
+    "openalex_id": "",
+    "pub_year": 2025,
+    "journal_name": "The European respiratory journal",
+    "journal_issn": "0903-1936",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT01313676",
+      "NCT02164513"
+    ],
+    "authors": [
+      {
+        "name": "R Chad Wade",
+        "orcid": "0000-0001-7771-9855",
+        "position": "first"
+      },
+      {
+        "name": "Fernando J Martinez",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Gerard J Criner",
+        "orcid": "0000-0003-1267-3483",
+        "position": "middle"
+      },
+      {
+        "name": "Lee Tombs",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Mark T Dransfield",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Alabama at Birmingham",
+        "ror": null
+      },
+      {
+        "name": "Weill Cornell Medicine",
+        "ror": null
+      },
+      {
+        "name": "Lewis Katz School of Medicine at Temple University",
+        "ror": null
+      },
+      {
+        "name": "Perelman School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "GlaxoSmithKline"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  }
+}
