@@ -1,0 +1,946 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc6868495",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This check compared the printed numbers in a 2019 report on a blood-thinner trial in heart failure with the other numbers printed in the same report. In the baseline table, for patients without a stroke, the dual antiplatelet therapy counts appear in the wrong columns: two groups of 1,696 and 883 are shown with a total of 813, while 883 plus 813 equals 1,696. The average age of the same patients (66.4) lies above both group averages (66.0 and 66.2), and one regional p value (0.149) recomputes to 0.202. The primary hazard ratio of 0.68 agrees with its interval and p value, so the main conclusions are not affected.",
+  "work_meta": {
+    "title": "A comprehensive analysis of the effects of rivaroxaban on stroke or transient ischaemic attack in patients with heart failure, coronary artery disease, and sinus rhythm: the COMMANDER HF trial.",
+    "doi": "10.1093/eurheartj/ehz427",
+    "pmcid": "PMC6868495",
+    "openalex_id": "",
+    "pub_year": 2019,
+    "journal_name": "European heart journal",
+    "journal_issn": "0195-668X",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT01877915"
+    ],
+    "authors": [
+      {
+        "name": "Mandeep R Mehra",
+        "orcid": "0000-0001-8683-7044",
+        "position": "first"
+      },
+      {
+        "name": "Muthiah Vaduganathan",
+        "orcid": "0000-0003-0885-1953",
+        "position": "middle"
+      },
+      {
+        "name": "Min Fu",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "João Pedro Ferreira",
+        "orcid": "0000-0002-2304-6138",
+        "position": "middle"
+      },
+      {
+        "name": "Barry Greenberg",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Brigham and Women's Hospital",
+        "ror": null
+      },
+      {
+        "name": "University of California",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Janssen Research & Development LLC"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Primary endpoint, all-cause stroke or TIA: hazard ratio 0.68 (0.49 to 0.94), p = 0.02",
+      "location": "Table 3, primary endpoint row",
+      "status": "pass",
+      "check_id": "chk-primary-hr"
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract and Results counts: 150 with stroke/TIA and 4872 without, 5022 in total",
+      "location": "Abstract and Results, first paragraph",
+      "status": "explained",
+      "reason": "150 = 127 + 23 and 4872 + 150 = 5022 reconcile with the printed group sizes; the counts were checked by hand and no discrepancy was found"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1, dual antiplatelet therapy, no stroke/TIA row: counts 1696 and 883, total 813",
+      "location": "Table 1, dual antiplatelet therapy row",
+      "status": "discrepancy",
+      "check_id": "chk-dapt-flow"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1, dual antiplatelet therapy, no stroke/TIA row: percentages 34.8, 36.1 and 33.5",
+      "location": "Table 1, dual antiplatelet therapy row",
+      "status": "discrepancy",
+      "check_id": "chk-dapt-pct"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1, region distribution p-value 0.149",
+      "location": "Table 1, region row",
+      "status": "discrepancy",
+      "check_id": "chk-region-p"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1, age arm means 66.0 and 66.2 with total mean 66.4 (no stroke/TIA)",
+      "location": "Table 1, age row",
+      "status": "discrepancy",
+      "check_id": "chk-age-nostroke"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1, age arm means 66.5 and 68.3 with total mean 67.5 (stroke/TIA)",
+      "location": "Table 1, age row",
+      "status": "pass",
+      "check_id": "chk-age-stroke"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1, NYHA class distribution p-value 0.974",
+      "location": "Table 1, NYHA row",
+      "status": "pass",
+      "check_id": "chk-nyha-p"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1, no stroke/TIA NYHA block sums to 4871 against a printed total of 4872",
+      "location": "Table 1, NYHA block",
+      "status": "inconclusive",
+      "reason": "The paper prints no missing-count for NYHA class; the one-participant shortfall is reported here and was not sealed as a check. The NYHA p-value reproduces from the printed block."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2, history of prior stroke: Wald chi-square 10.09 with p = 0.002",
+      "location": "Table 2, prior stroke row",
+      "status": "inconclusive",
+      "reason": "The 1-df chi-square recomputation gives p = 0.00149, which rounds to 0.001 at three decimals, against the printed 0.002. The paper does not print the degrees of freedom of this Wald test, so the kernel check cannot be anchored to a source for that input; the discrepancy is reported here and not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 3, rivaroxaban arm: ischaemic 41, haemorrhagic 6, subarachnoid 1, uncertain 4 against all-cause stroke 51",
+      "location": "Table 3, stroke-type rows",
+      "status": "explained",
+      "reason": "The four rows sum to 52 against 51. Each row reports its own first events with its own hazard ratio, and the Results report recurrent events during follow-up (two in the rivaroxaban arm). A patient with events of two types would be counted in two rows and once in the all-cause row, so a sum one above the total is not a contradiction. Not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 4, CHA2DS2-VASc at most 4: hazard ratio 0.79 (0.49 to 1.26), p = 0.382",
+      "location": "Table 4, CHA2DS2-VASc at most 4 row",
+      "status": "untested",
+      "reason": "The interval is written as a hyphenated range, and the binding rules cannot anchor its upper bound; the midpoint and p-value were checked by hand and sit within rounding"
+    },
+    {
+      "role": "table",
+      "claim": "Table 4, CHA2DS2-VASc above 4: hazard ratio 0.59 (0.37 to 0.93)",
+      "location": "Table 4, CHA2DS2-VASc above 4 row",
+      "status": "untested",
+      "reason": "Same hyphenated-range limitation as the at-most-4 row; checked by hand and within rounding, not sealed"
+    },
+    {
+      "role": "table",
+      "claim": "Table 4, CHA2DS2-VASc above 4 rows: p-values",
+      "location": "Table 4, CHA2DS2-VASc above 4 rows",
+      "status": "inconclusive",
+      "reason": "The printed p-value cells for the above-4 efficacy and safety rows are not present in the extracted row text; no p-value was recomputed for those rows"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 and Table 3 remaining Wald and hazard-ratio p-values; Table 3 n/N percentages; Table 4 number needed to treat",
+      "location": "Tables 2 to 4",
+      "status": "untested",
+      "reason": "Checked by hand against the printed intervals and counts (all within rounding) but not sealed as kernel checks; the remaining rows were not run through the kernel"
+    },
+    {
+      "role": "text",
+      "claim": "Results: CHA2DS2-VASc at most 4 hazard ratio 0.78 (0.49 to 1.25) and above 4 upper bound 0.92, against Table 4",
+      "location": "Results, CHA2DS2-VASc paragraph",
+      "status": "explained",
+      "reason": "Each difference from Table 4 (0.79 and 0.93) is 0.01 in one bound, which is two half-units at two decimals and inside the matched tolerance"
+    },
+    {
+      "role": "text",
+      "claim": "Results: modified Rankin scale categories 41, 22 and 68 with percentages on denominators 133, 127 and 126",
+      "location": "Results, functional outcome paragraph",
+      "status": "inconclusive",
+      "reason": "The denominators are not printed, and the three counts sum to 131 of 133; the percentages were not sealed"
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary material",
+      "location": "Supplementary files",
+      "status": "untested",
+      "reason": "Supplementary tables and figures were not downloaded for this audit"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-dapt-flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Dual antiplatelet therapy, no stroke/TIA: rivaroxaban 1696 and placebo 883 against a printed total of 813.",
+      "source_locator": {
+        "source_id": "pmc_pmc6868495",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "1013 (41.4) 943 (38.9) 1956 (40.1) Dual antiplatelet therapy 24 (39.3) 26 (29.2) 50 (33.3) 1696 (34.8) 883 (36.1) 813 (33.5) ACEi or ARB 55 (90.2) 83 (93.3) 138 (92.0) 2291 (93.7) 2231 (92.0) 4522",
+        "xpath": ".//table-wrap[@id='ehz427-T1']",
+        "anchored_numbers": [
+          "1696",
+          "34.8"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6868495",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "follow-up Stroke/TIA No stroke/TIA Rivaroxaban ( n = 61) Placebo ( n = 89) Total ( N = 150) Rivaroxaban ( n = 2446) Placebo ( n = 2426) Total ( N = 4872) Age, mean (SD) (years) 66.5 (9.6) 68.3 (10.2) 67.5 (10.0)",
+          "xpath": ".//table-wrap[@id='ehz427-T1']",
+          "anchored_numbers": [
+            "2446"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            1696,
+            883
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 813
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Table 1, no stroke/TIA, dual antiplatelet therapy, rivaroxaban count",
+          "literal": "1696"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "Table 1, no stroke/TIA, dual antiplatelet therapy, placebo count",
+          "literal": "883"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Table 1, no stroke/TIA, dual antiplatelet therapy, total count",
+          "literal": "813"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Table 1, dual antiplatelet therapy row, no stroke/TIA block: the rivaroxaban and placebo counts are arm-level counts of the same category, so with a partition they should sum to the printed total for that category.",
+        "alternative_explanation_checked": "Checked whether the printed total covers a different subset. The footnote defines the table's percentages by arm and category, no exclusion or missing-data count is printed for this row, and no subset reconciles 1696 and 883 with 813."
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic",
+      "counterfactual_summary": "Summing the two arm counts gives 2579; the printed total is 813, a gap of 1766. The three printed counts do reconcile in another order: 883 + 813 = 1696. With 883 as the rivaroxaban count, 813 as the placebo count and 1696 as the total, the printed percentages also reproduce (883/2446 = 36.1%, 813/2426 = 33.5%, 1696/4872 = 34.8%). The cells therefore appear to be printed in the wrong columns; as printed, the row does not add up."
+    },
+    {
+      "id": "chk-dapt-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "Dual antiplatelet therapy, no stroke/TIA: printed percentages 34.8, 36.1 and 33.5 against the arm and total denominators.",
+      "source_locator": {
+        "source_id": "pmc_pmc6868495",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "1013 (41.4) 943 (38.9) 1956 (40.1) Dual antiplatelet therapy 24 (39.3) 26 (29.2) 50 (33.3) 1696 (34.8) 883 (36.1) 813 (33.5) ACEi or ARB 55 (90.2) 83 (93.3) 138 (92.0) 2291 (93.7) 2231 (92.0) 4522",
+        "xpath": ".//table-wrap[@id='ehz427-T1']",
+        "anchored_numbers": [
+          "1696",
+          "34.8"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6868495",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "follow-up Stroke/TIA No stroke/TIA Rivaroxaban ( n = 61) Placebo ( n = 89) Total ( N = 150) Rivaroxaban ( n = 2446) Placebo ( n = 2426) Total ( N = 4872) Age, mean (SD) (years) 66.5 (9.6) 68.3 (10.2) 67.5 (10.0)",
+          "xpath": ".//table-wrap[@id='ehz427-T1']",
+          "anchored_numbers": [
+            "2446"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6868495",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Analysis Set includes all randomized unique subjects who have a signed valid informed consent. Percentages are calculated with the number of subjects in each category and treatment group as denominator. Race and ethnicity are self-reported",
+          "xpath": ".//table-wrap[@id='ehz427-T1']"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            1696,
+            883
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 1696,
+            "denominator": 2446,
+            "reported_pct": 34.8,
+            "decimals": 1
+          },
+          {
+            "count": 883,
+            "denominator": 2426,
+            "reported_pct": 36.1,
+            "decimals": 1
+          },
+          {
+            "count": 813,
+            "denominator": 4872,
+            "reported_pct": 33.5,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, no stroke/TIA, dual antiplatelet therapy, rivaroxaban count",
+          "literal": "1696"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1, no stroke/TIA, dual antiplatelet therapy, placebo count",
+          "literal": "883"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "rivaroxaban count",
+          "literal": "1696"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "no stroke/TIA rivaroxaban n",
+          "literal": "2446"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed rivaroxaban percentage",
+          "literal": "34.8"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "placebo count",
+          "literal": "883"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "no stroke/TIA placebo n",
+          "literal": "2426"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "printed placebo percentage",
+          "literal": "36.1"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "total count",
+          "literal": "813"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "no stroke/TIA total N",
+          "literal": "4872"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "printed total percentage",
+          "literal": "33.5"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Analysis Set includes all randomized unique subjects who have a signed valid informed consent. Percentages are calculated with the number of subjects in each category and treatment group as denominator. Race and ethnicity are self-reported"
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic",
+      "counterfactual_summary": "Recomputed with the column denominators: 1696/2446 = 69.3%, 883/2426 = 36.4%, 813/4872 = 16.7%. Printed 34.8, 36.1 and 33.5. Each printed pair is correct on another column's denominator: 1696/4872 = 34.8%, 883/2446 = 36.1%, 813/2426 = 33.5%. This is the same column displacement as in chk-dapt-flow, seen in the percentages."
+    },
+    {
+      "id": "chk-age-nostroke",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "description": "Age, no stroke/TIA block: arm means 66.0 and 66.2 against a printed total mean of 66.4.",
+      "source_locator": {
+        "source_id": "pmc_pmc6868495",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Placebo ( n = 2426) Total ( N = 4872) Age, mean (SD) (years) 66.5 (9.6) 68.3 (10.2) 67.5 (10.0) 66.0 (10.1) 66.2 (10.3) 66.4 (10.2) Women, n (%) 13 (21.3) 24 (27.0) 37 (24.7) 538 (22.0) 575 (23.7) 1113",
+        "xpath": ".//table-wrap[@id='ehz427-T1']",
+        "anchored_numbers": [
+          "66.0",
+          "10.1"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6868495",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "follow-up Stroke/TIA No stroke/TIA Rivaroxaban ( n = 61) Placebo ( n = 89) Total ( N = 150) Rivaroxaban ( n = 2446) Placebo ( n = 2426) Total ( N = 4872) Age, mean (SD) (years) 66.5 (9.6) 68.3 (10.2) 67.5 (10.0)",
+          "xpath": ".//table-wrap[@id='ehz427-T1']",
+          "anchored_numbers": [
+            "2446"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 2446,
+            "mean": 66.0,
+            "sd": 10.1
+          },
+          {
+            "n": 2426,
+            "mean": 66.2,
+            "sd": 10.3
+          }
+        ],
+        "total_n": 4872,
+        "total_mean": 66.4,
+        "total_sd": 10.2,
+        "mean_decimals": 1,
+        "sd_decimals": 1,
+        "missing_data_disclosed": false
+      },
+      "input_bindings": {
+        "subgroups.0.n": {
+          "locator": 1,
+          "cell": "no stroke/TIA, rivaroxaban n",
+          "literal": "2446"
+        },
+        "subgroups.0.mean": {
+          "locator": 0,
+          "cell": "no stroke/TIA, rivaroxaban age mean",
+          "literal": "66.0"
+        },
+        "subgroups.0.sd": {
+          "locator": 0,
+          "cell": "no stroke/TIA, rivaroxaban age SD",
+          "literal": "10.1"
+        },
+        "subgroups.1.n": {
+          "locator": 0,
+          "cell": "no stroke/TIA, placebo n",
+          "literal": "2426"
+        },
+        "subgroups.1.mean": {
+          "locator": 0,
+          "cell": "no stroke/TIA, placebo age mean",
+          "literal": "66.2"
+        },
+        "subgroups.1.sd": {
+          "locator": 0,
+          "cell": "no stroke/TIA, placebo age SD",
+          "literal": "10.3"
+        },
+        "total_n": {
+          "locator": 0,
+          "cell": "no stroke/TIA, total N",
+          "literal": "4872"
+        },
+        "total_mean": {
+          "locator": 0,
+          "cell": "no stroke/TIA, total age mean",
+          "literal": "66.4"
+        },
+        "total_sd": {
+          "locator": 0,
+          "cell": "no stroke/TIA, total age SD",
+          "literal": "10.2"
+        }
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "No missing-age count is printed for either no-stroke arm and the row carries no footnote. Arm sizes 2446 and 2426 sum to the printed total 4872, so missingness in the printed denominators does not explain the gap.",
+        "rounding_precision_and_catchment_verified": "At one decimal, each arm mean and total mean can move by at most 0.05. The largest weighted mean reachable from the arm bounds is 66.15, against a printed total of 66.4 (bounds 66.35 to 66.45). The gap of about 0.3 years exceeds the rounding window.",
+        "table_or_methods_quote": "Placebo ( n = 2426) Total ( N = 4872) Age, mean (SD) (years) 66.5 (9.6) 68.3 (10.2) 67.5 (10.0) 66.0 (10.1) 66.2 (10.3) 66.4 (10.2) Women, n (%) 13 (21.3) 24 (27.0) 37 (24.7) 538 (22.0) 575 (23.7) 1113"
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic",
+      "counterfactual_summary": "Weighted mean of the two arms: (2446 x 66.0 + 2426 x 66.2) / 4872 = 66.10, against the printed 66.4. The stroke/TIA block reproduces (weighted 67.57 against 67.5)."
+    },
+    {
+      "id": "chk-age-stroke",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Age, stroke/TIA block: arm means 66.5 and 68.3 against a printed total mean of 67.5.",
+      "source_locator": {
+        "source_id": "pmc_pmc6868495",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Placebo ( n = 2426) Total ( N = 4872) Age, mean (SD) (years) 66.5 (9.6) 68.3 (10.2) 67.5 (10.0) 66.0 (10.1) 66.2 (10.3) 66.4 (10.2) Women, n (%) 13 (21.3) 24 (27.0) 37 (24.7) 538 (22.0) 575 (23.7) 1113",
+        "xpath": ".//table-wrap[@id='ehz427-T1']",
+        "anchored_numbers": [
+          "66.0",
+          "10.1"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6868495",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "follow-up Stroke/TIA No stroke/TIA Rivaroxaban ( n = 61) Placebo ( n = 89) Total ( N = 150) Rivaroxaban ( n = 2446) Placebo ( n = 2426) Total ( N = 4872) Age, mean (SD) (years) 66.5 (9.6) 68.3 (10.2) 67.5 (10.0)",
+          "xpath": ".//table-wrap[@id='ehz427-T1']",
+          "anchored_numbers": [
+            "2446"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6868495",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Analysis Set includes all randomized unique subjects who have a signed valid informed consent. Percentages are calculated with the number of subjects in each category and treatment group as denominator. Race and ethnicity are self-reported",
+          "xpath": ".//table-wrap[@id='ehz427-T1']"
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 61,
+            "mean": 66.5,
+            "sd": 9.6
+          },
+          {
+            "n": 89,
+            "mean": 68.3,
+            "sd": 10.2
+          }
+        ],
+        "total_n": 150,
+        "total_mean": 67.5,
+        "total_sd": 10.0,
+        "mean_decimals": 1,
+        "sd_decimals": 1,
+        "missing_data_disclosed": false
+      },
+      "input_bindings": {
+        "subgroups.0.n": {
+          "locator": 1,
+          "cell": "stroke/TIA, rivaroxaban n",
+          "literal": "61"
+        },
+        "subgroups.0.mean": {
+          "locator": 0,
+          "cell": "stroke/TIA, rivaroxaban age mean",
+          "literal": "66.5"
+        },
+        "subgroups.0.sd": {
+          "locator": 0,
+          "cell": "stroke/TIA, rivaroxaban age SD",
+          "literal": "9.6"
+        },
+        "subgroups.1.n": {
+          "locator": 1,
+          "cell": "stroke/TIA, placebo n",
+          "literal": "89"
+        },
+        "subgroups.1.mean": {
+          "locator": 0,
+          "cell": "stroke/TIA, placebo age mean",
+          "literal": "68.3"
+        },
+        "subgroups.1.sd": {
+          "locator": 0,
+          "cell": "stroke/TIA, placebo age SD",
+          "literal": "10.2"
+        },
+        "total_n": {
+          "locator": 1,
+          "cell": "stroke/TIA, total N",
+          "literal": "150"
+        },
+        "total_mean": {
+          "locator": 0,
+          "cell": "stroke/TIA, total age mean",
+          "literal": "67.5"
+        },
+        "total_sd": {
+          "locator": 0,
+          "cell": "stroke/TIA, total age SD",
+          "literal": "10.0"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Analysis Set includes all randomized unique subjects who have a signed valid informed consent. Percentages are calculated with the number of subjects in each category and treatment group as denominator. Race and ethnicity are self-reported"
+      },
+      "headline_finding_impact": "does_not_affect_headline"
+    },
+    {
+      "id": "chk-region-p",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "Table 1 region distribution, stroke/TIA against no stroke/TIA: printed p = 0.149.",
+      "source_locator": {
+        "source_id": "pmc_pmc6868495",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(%) 45 (73.8) 73 (82.0) 118 (78.7) 2018 (82.5) 1992 (82.1) 4010 (82.3) Region, n (%) 0.149 Eastern Europe 37 (60.7) 46 (51.7) 83 (55.3) 1573 (64.3) 1568 (64.6) 3141 (64.5) North America 1 ( 1.6) 4 ( 4.5) 5",
+        "xpath": ".//table-wrap[@id='ehz427-T1']",
+        "anchored_numbers": [
+          "37",
+          "60.7"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6868495",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(%) 0.149 Eastern Europe 37 (60.7) 46 (51.7) 83 (55.3) 1573 (64.3) 1568 (64.6) 3141 (64.5) North America 1 ( 1.6) 4 ( 4.5) 5 ( 3.3) 73 ( 3.0) 71 ( 2.9) 144 ( 3.0) Asia Pacific 13 (21.3) 12 (13.5) 25 (16.7)",
+          "xpath": ".//table-wrap[@id='ehz427-T1']",
+          "anchored_numbers": [
+            "1",
+            "1.6"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6868495",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(64.6) 3141 (64.5) North America 1 ( 1.6) 4 ( 4.5) 5 ( 3.3) 73 ( 3.0) 71 ( 2.9) 144 ( 3.0) Asia Pacific 13 (21.3) 12 (13.5) 25 (16.7) 354 (14.5) 354 (14.6) 708 (14.5) Latin America 7 (11.5) 11 (12.4) 18 (12.0)",
+          "xpath": ".//table-wrap[@id='ehz427-T1']",
+          "anchored_numbers": [
+            "13",
+            "21.3"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6868495",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(14.6) 708 (14.5) Latin America 7 (11.5) 11 (12.4) 18 (12.0) 222 ( 9.1) 218 ( 9.0) 440 ( 9.0) Western Europe And South Africa 3 ( 4.9) 16 (18.0) 19 (12.7) 224 ( 9.2) 215 ( 8.9) 439 ( 9.0) Medical history, n (%) Myocardial",
+          "xpath": ".//table-wrap[@id='ehz427-T1']",
+          "anchored_numbers": [
+            "3"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6868495",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "follow-up Stroke/TIA No stroke/TIA Rivaroxaban ( n = 61) Placebo ( n = 89) Total ( N = 150) Rivaroxaban ( n = 2446) Placebo ( n = 2426) Total ( N = 4872) Age, mean (SD) (years) 66.5 (9.6) 68.3 (10.2) 67.5 (10.0)",
+          "xpath": ".//table-wrap[@id='ehz427-T1']",
+          "anchored_numbers": [
+            "2446"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6868495",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0.525 Ischaemic stroke or TIA 51/2507 (2.03) 1.08 76/2515 (3.02) 1.62 0.66 (0.46, 0.95) 0.023 Cox proportional hazards models were used to determine hazard ratios (HR) and 95% confidence intervals, adjusted for time from index heart failure event to randomization",
+          "xpath": ".//table-wrap[@id='ehz427-T3']"
+        },
+        {
+          "source_id": "pmc_pmc6868495",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "calculated for subgroups above and below the median (closest integer) CHA 2 DS 2 -VASc risk score. Two-sided P -values with significance threshold of P < 0.05 were considered statistically significant, and no multiplicity adjustments were",
+          "xpath": ".//body"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            83,
+            3141
+          ],
+          [
+            5,
+            144
+          ],
+          [
+            25,
+            708
+          ],
+          [
+            18,
+            440
+          ],
+          [
+            19,
+            439
+          ]
+        ],
+        "reported_col_totals": [
+          150,
+          4872
+        ],
+        "reported_p": 0.149,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "test_method": "chi2_uncorrected"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "stroke/TIA, Eastern Europe count",
+          "literal": "83"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "no stroke/TIA, Eastern Europe count",
+          "literal": "3141"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "stroke/TIA, North America count",
+          "literal": "5"
+        },
+        "table.1.1": {
+          "locator": 1,
+          "cell": "no stroke/TIA, North America count",
+          "literal": "144"
+        },
+        "table.2.0": {
+          "locator": 1,
+          "cell": "stroke/TIA, Asia Pacific count",
+          "literal": "25"
+        },
+        "table.2.1": {
+          "locator": 2,
+          "cell": "no stroke/TIA, Asia Pacific count",
+          "literal": "708"
+        },
+        "table.3.0": {
+          "locator": 2,
+          "cell": "stroke/TIA, Latin America count",
+          "literal": "18"
+        },
+        "table.3.1": {
+          "locator": 3,
+          "cell": "no stroke/TIA, Latin America count",
+          "literal": "440"
+        },
+        "table.4.0": {
+          "locator": 3,
+          "cell": "stroke/TIA, Western Europe and South Africa count",
+          "literal": "19"
+        },
+        "table.4.1": {
+          "locator": 3,
+          "cell": "no stroke/TIA, Western Europe and South Africa count",
+          "literal": "439"
+        },
+        "reported_col_totals.0": {
+          "locator": 4,
+          "cell": "stroke/TIA total N",
+          "literal": "150"
+        },
+        "reported_col_totals.1": {
+          "locator": 4,
+          "cell": "no stroke/TIA total N",
+          "literal": "4872"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "printed region p-value",
+          "literal": "0.149"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Analysis Set includes all randomized unique subjects who have a signed valid informed consent. Percentages are calculated with the number of subjects in each category and treatment group as denominator. Race and ethnicity are self-reported"
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic",
+      "counterfactual_summary": "Five-region by two-group table, unadjusted: Pearson chi-square p = 0.2025; likelihood-ratio p = 0.2248; Monte Carlo exact about 0.20. None matches the printed 0.149. The paper does not name the test used for Table 1, but the NYHA p value in the same table (0.974) reproduces with the Pearson test on the same two total columns."
+    },
+    {
+      "id": "chk-nyha-p",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 1 NYHA class, stroke/TIA against no stroke/TIA: printed p = 0.974.",
+      "source_locator": {
+        "source_id": "pmc_pmc6868495",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "950.0) 390.00 (267.5, 710.0) 360.0 (215.0, 680.0) 360.0 (215.0, 640.0) 360.00 (215.0, 665.0) New York Heart Association classification, n (%) 0.974 I 4 ( 6.6) 0 4 ( 2.7) 76 ( 3.1) 69 ( 2.8) 145 ( 3.0) II 20 (32.8) 44 (49.4) 64 (42.7)",
+        "xpath": ".//table-wrap[@id='ehz427-T1']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6868495",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Association classification, n (%) 0.974 I 4 ( 6.6) 0 4 ( 2.7) 76 ( 3.1) 69 ( 2.8) 145 ( 3.0) II 20 (32.8) 44 (49.4) 64 (42.7) 1102 (45.1) 1052 (43.4) 2154 (44.2) III 33 (54.1) 43 (48.3) 76 (50.7)",
+          "xpath": ".//table-wrap[@id='ehz427-T1']",
+          "anchored_numbers": [
+            "20",
+            "32.8"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6868495",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "69 ( 2.8) 145 ( 3.0) II 20 (32.8) 44 (49.4) 64 (42.7) 1102 (45.1) 1052 (43.4) 2154 (44.2) III 33 (54.1) 43 (48.3) 76 (50.7) 1175 (48.1) 1211 (49.9) 2386 (49.0) IV 4 ( 6.6) 2 ( 2.2) 6 ( 4.0)",
+          "xpath": ".//table-wrap[@id='ehz427-T1']",
+          "anchored_numbers": [
+            "33"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6868495",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "1052 (43.4) 2154 (44.2) III 33 (54.1) 43 (48.3) 76 (50.7) 1175 (48.1) 1211 (49.9) 2386 (49.0) IV 4 ( 6.6) 2 ( 2.2) 6 ( 4.0) 92 ( 3.8) 94 ( 3.9) 186 ( 3.8) CHA 2 DS 2 -VASC Score, median (IQR) 4 (3,",
+          "xpath": ".//table-wrap[@id='ehz427-T1']",
+          "anchored_numbers": [
+            "4",
+            "6.6"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            4,
+            64,
+            76,
+            6
+          ],
+          [
+            145,
+            2154,
+            2386,
+            186
+          ]
+        ],
+        "reported_p": 0.974,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "test_method": "chi2_uncorrected"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "stroke/TIA, NYHA class I",
+          "literal": "4"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "stroke/TIA, NYHA class II",
+          "literal": "64"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "stroke/TIA, NYHA class III",
+          "literal": "76"
+        },
+        "table.0.3": {
+          "locator": 2,
+          "cell": "stroke/TIA, NYHA class IV",
+          "literal": "6"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "no stroke/TIA, NYHA class I",
+          "literal": "145"
+        },
+        "table.1.1": {
+          "locator": 1,
+          "cell": "no stroke/TIA, NYHA class II",
+          "literal": "2154"
+        },
+        "table.1.2": {
+          "locator": 2,
+          "cell": "no stroke/TIA, NYHA class III",
+          "literal": "2386"
+        },
+        "table.1.3": {
+          "locator": 3,
+          "cell": "no stroke/TIA, NYHA class IV",
+          "literal": "186"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "printed NYHA p-value",
+          "literal": "0.974"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "calculated for subgroups above and below the median (closest integer) CHA 2 DS 2 -VASc risk score. Two-sided P -values with significance threshold of P < 0.05 were considered statistically significant, and no multiplicity adjustments were"
+      },
+      "headline_finding_impact": "does_not_affect_headline"
+    },
+    {
+      "id": "chk-primary-hr",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 3, primary endpoint: hazard ratio 0.68 (0.49 to 0.94), p = 0.02.",
+      "source_locator": {
+        "source_id": "pmc_pmc6868495",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "patient-years n / N (%) Incidence rate per 100 patient-years HR (95% CI) P -value Primary neurological endpoint: all-cause stroke or TIA 61/2507 (2.43) 1.29 89/2515 (3.54) 1.9 0.68 (0.49, 0.94) 0.02 All-cause stroke 51/2507 (2.03) 1.08",
+        "xpath": ".//table-wrap[@id='ehz427-T3']",
+        "anchored_numbers": [
+          "61",
+          "2507"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6868495",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "0.525 Ischaemic stroke or TIA 51/2507 (2.03) 1.08 76/2515 (3.02) 1.62 0.66 (0.46, 0.95) 0.023 Cox proportional hazards models were used to determine hazard ratios (HR) and 95% confidence intervals, adjusted for time from index heart failure event to randomization",
+          "xpath": ".//table-wrap[@id='ehz427-T3']"
+        }
+      ],
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.68,
+        "ci_low": 0.49,
+        "ci_high": 0.94,
+        "decimals": 2,
+        "reported_p": 0.02,
+        "p_operator": "=",
+        "p_decimals": 2
+      },
+      "input_bindings": {
+        "ratio": {
+          "locator": 0,
+          "cell": "Table 3, primary endpoint, hazard ratio",
+          "literal": "0.68"
+        },
+        "ci_low": {
+          "locator": 0,
+          "cell": "Table 3, primary endpoint, CI lower",
+          "literal": "0.49"
+        },
+        "ci_high": {
+          "locator": 0,
+          "cell": "Table 3, primary endpoint, CI upper",
+          "literal": "0.94"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 3, primary endpoint, p-value",
+          "literal": "0.02"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "0.525 Ischaemic stroke or TIA 51/2507 (2.03) 1.08 76/2515 (3.02) 1.62 0.66 (0.46, 0.95) 0.023 Cox proportional hazards models were used to determine hazard ratios (HR) and 95% confidence intervals, adjusted for time from index heart failure event to randomization"
+      },
+      "headline_finding_impact": "does_not_affect_headline"
+    }
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The failing values are one antiplatelet row, one age total and one region p value in baseline Table 1. The primary hazard ratio agrees with its interval and p value.",
+  "severity_tier": "tier2_table_arithmetic"
+}
