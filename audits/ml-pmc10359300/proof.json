@@ -1,0 +1,857 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc10359300",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This genetics paper's counts mostly add up, but several printed figures disagree. The Results give 59% and 23% for 10 and 6 of 22 new loci, which compute to 45% and 27%, and 0.52% for 56 of 10,880 people, which computes to 0.51%. The meta-analysis has 26,699 cases in the Introduction and 25,345 in the Table 1 caption. The abstract counts 248,751 additional people and the Results 238,161. The Discussion says 25 loci are novel and the abstract says 22. Table 3's p-values, proportions and relative risks reproduce; Tables 1 and 2 are images.",
+  "work_meta": {
+    "title": "Genome-wide identification and phenotypic characterization of seizure-associated copy number variations in 741,075 individuals.",
+    "doi": "10.1038/s41467-023-39539-6",
+    "pmcid": "PMC10359300",
+    "openalex_id": "",
+    "pub_year": 2023,
+    "journal_name": "Nature communications",
+    "journal_issn": "2041-1723",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Ludovica Montanucci",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "David Lewis-Smith",
+        "orcid": "0000-0002-1735-8178",
+        "position": "middle"
+      },
+      {
+        "name": "Ryan L Collins",
+        "orcid": "0000-0003-1268-9995",
+        "position": "middle"
+      },
+      {
+        "name": "Lisa-Marie Niestroj",
+        "orcid": "0000-0002-6986-0549",
+        "position": "middle"
+      },
+      {
+        "name": "Dennis Lal",
+        "orcid": "0000-0002-5173-9636",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Genomic Medicine Institute",
+        "ror": null
+      },
+      {
+        "name": "Broad Institute of Massachusetts Institute of Technology (M.I.T.) and Harvard",
+        "ror": null
+      },
+      {
+        "name": "Broad Institute of Harvard and M.I.T",
+        "ror": null
+      },
+      {
+        "name": "Neurological Institute",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NHGRI NIH HHS",
+      "Wellcome Trust",
+      "National Science Foundation",
+      "NICHD NIH HHS",
+      "NCATS NIH HHS",
+      "Deutsche Forschungsgemeinschaft"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "claim": "Abstract and Results: 25 seizure-associated CNV loci reach genome-wide significance in the meta-analysis of 26,699 cases and 492,324 controls.",
+      "location": "Abstract, Results, first paragraphs",
+      "status": "untested",
+      "role": "primary",
+      "reason": "Association statistics for the 25 loci are printed only in Table 1, which is an image in the source; the meta-analysis summary statistics are not in the source, so the genome-wide significance claim cannot be recomputed."
+    },
+    {
+      "claim": "Results: 22/25 (88%) of the CNVs are new loci.",
+      "location": "Results, paragraph 2",
+      "status": "explained",
+      "reason": "22/25 = 88.0%; the count reproduces. Not a separate kernel check."
+    },
+    {
+      "claim": "Results: new-locus categories 10/22 (59%) previously implicated in neurological or psychiatric disorders.",
+      "location": "Results, paragraph 2",
+      "status": "discrepancy",
+      "check_id": "chk-1",
+      "role": "text"
+    },
+    {
+      "claim": "Results: 6/22 (23%) specifically in epilepsy by studies without genome-wide support.",
+      "location": "Results, paragraph 2",
+      "status": "discrepancy",
+      "check_id": "chk-2",
+      "role": "text"
+    },
+    {
+      "claim": "Results: 2/22 (9%) and 4/22 (18%) of the new loci.",
+      "location": "Results, paragraph 2",
+      "status": "pass",
+      "check_id": "chk-3",
+      "role": "text"
+    },
+    {
+      "claim": "Results: 15q11.2 deletion N = 56, 0.52% of the Phenomic cohort.",
+      "location": "Results, Phenomic paragraph",
+      "status": "discrepancy",
+      "check_id": "chk-4",
+      "role": "text"
+    },
+    {
+      "claim": "Results: 498 (4.6%) carried one credible interval; 64 (0.6%) carried 2 to 5.",
+      "location": "Results, Phenomic paragraph",
+      "status": "pass",
+      "check_id": "chk-5",
+      "role": "text"
+    },
+    {
+      "claim": "Table 1 caption: genome-wide CNV meta-analysis in 25,345 individuals with seizures, against the 26,699 in the Introduction.",
+      "location": "Table 1 caption; Introduction, GWAS meta-analysis paragraph",
+      "status": "discrepancy",
+      "check_id": "chk-6",
+      "role": "table"
+    },
+    {
+      "claim": "Table 3: all 19 raw Fisher p-values, proportions of carriers and relative risks recomputed from the printed counts; all match at printed precision. None of these rows is sealed.",
+      "location": "Table 3, columns 5, 6 and 8",
+      "status": "explained",
+      "reason": "Recomputed for all 19 rows with scipy (two-sided Fisher exact p from the printed 2x2 counts, with the non-carrier complement derived from the printed row total; proportions; ratio of proportions). All 19 match at printed precision. The Fisher p checks were not sealed: the non-carrier totals are printed with thousands separators, and the binding rules cannot express a derived complement from such a total, so the kernel cannot be bound for these rows."
+    },
+    {
+      "claim": "Table 3: odds ratios and 95% CIs for the 17 finite estimates (column 4).",
+      "location": "Table 3, column 4",
+      "status": "explained",
+      "reason": "Exact conditional odds ratios and CIs match 14 of 17 point estimates and all 17 lower limits at printed precision. The two Inf rows have matching lower limits and infinite upper limits."
+    },
+    {
+      "claim": "Table 3: odds ratios 93.8, 69.1 and 81.5 and upper CI limits 482, 3540, 471 and 18.4.",
+      "location": "Table 3, column 4",
+      "status": "untested",
+      "reason": "Computed conditional estimates are 93.7, 69.2 and 81.6, and upper limits 477.1, 3640.7, 472.7 and 18.35. The paper names R fisher.test, whose uniroot-based estimate and interval can differ for sparse, extreme tables; R is not available here to reproduce its output, so these are not sealed."
+    },
+    {
+      "claim": "Table 3: minP step-down adjusted p-values (column 7).",
+      "location": "Table 3, column 7",
+      "status": "untested",
+      "reason": "minP uses 100,000 random groups per CNV and the HPO correlation structure, which are not reproducible from the paper alone."
+    },
+    {
+      "claim": "Results: 19 associations robust to multiple testing (minP-adjusted P < 0.05).",
+      "location": "Results, Table 3",
+      "status": "explained",
+      "reason": "Table 3 has 19 rows; the printed adjusted values range from 0.0086 to 0.0484, all below 0.05."
+    },
+    {
+      "claim": "Results: 622 nominally significant associations among 32 detected credible intervals and 1,667 HPO concepts.",
+      "location": "Results, Phenomic paragraph",
+      "status": "untested",
+      "reason": "Supplementary Data 3 is not in the source, so the count cannot be recomputed.",
+      "role": "supplement"
+    },
+    {
+      "claim": "Abstract: for six CNVs, 19 significant associations with specific HPO terms.",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "Table 3 lists associations at five distinct CNV loci (15q13.2-q13.3, 1p36.33 [0.91-1.51 Mb], 2p21-p16.3, 15q12-q13.1, 16p11.2). The text also discusses 1p36.33 [2.02-2.49 Mb] as enriched, which has no Table 3 row. The paper does not say whether the abstract's six includes that locus.",
+      "role": "abstract"
+    },
+    {
+      "claim": "Discussion: of the 25 loci, 16 were previously implicated in neurological and psychiatric disorders, including epilepsy.",
+      "location": "Discussion",
+      "status": "untested",
+      "reason": "Results list 3 loci with prior genome-wide support for epilepsy, 6 epilepsy loci without it and 10 neurological or psychiatric loci. Summing gives 19 or 16 depending on whether the 3 are counted, and the paper does not state which."
+    },
+    {
+      "claim": "Results: about two thirds (60%) of CNVs were highly pleiotropic (more than 10 meta-analyses).",
+      "location": "Results, pleiotropy paragraph",
+      "status": "unavailable",
+      "reason": "The Table 1 pleiotropy column is an image in the source. 60% of 25 = 15 is an integer, but the count cannot be read from the text; 'about two thirds' is a wording choice that the printed 60% does not match exactly."
+    },
+    {
+      "claim": "Discussion: median OR = 11, range 2 to 53 across the 25 CNVs.",
+      "location": "Discussion",
+      "status": "unavailable",
+      "reason": "Column 9 of Table 1 is an image in the source."
+    },
+    {
+      "claim": "Results: neurodevelopmental abnormality associated with 36% of CNVs.",
+      "location": "Results, pleiotropy paragraph",
+      "status": "unavailable",
+      "reason": "Requires the Table 1 pleiotropy columns; 36% of 25 = 9, an integer."
+    },
+    {
+      "claim": "Effective sample size N_eff = 101,302.",
+      "location": "Introduction",
+      "status": "explained",
+      "reason": "4/(1/26,699 + 1/492,324) = 101,302.3; reproduces. Used as counterfactual support for chk-6, not a separate check."
+    },
+    {
+      "claim": "Figure 3 legend: binomial 95% CIs for a cohort of 10,880 are no wider than 1.9%.",
+      "location": "Figure 3 legend",
+      "status": "explained",
+      "reason": "Recomputed maximum full width at p = 0.5: 2 x 1.96 x sqrt(0.25/10,880) = 1.88%."
+    },
+    {
+      "claim": "Tables 1 and 2 contents.",
+      "location": "Tables 1 and 2",
+      "status": "unavailable",
+      "reason": "Both are image files (GIF) in the source; no cell text is available."
+    },
+    {
+      "claim": "Abstract: additional 248,751 individuals with 23 neuropsychiatric phenotypes, against 238,161 in the Results.",
+      "location": "Abstract; Results, pleiotropy paragraph",
+      "status": "discrepancy",
+      "check_id": "chk-7",
+      "role": "abstract"
+    },
+    {
+      "claim": "Discussion: 25 novel loci, against 22 novel loci in the Abstract.",
+      "location": "Discussion, first paragraph; Abstract",
+      "status": "discrepancy",
+      "check_id": "chk-8",
+      "role": "text"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "Results, new loci (n = 22): printed 59% for 10 loci (10/22).",
+      "source_locator": {
+        "source_id": "pmc_pmc10359300",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "identified CNVs (22/25, 88%) represent new genome-wide significant loci for seizures, with 10/22 (59%) loci previously implicated in neurological and psychiatric disorders, 6/22 (23%) specifically in epilepsy by studies",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "10",
+          "22",
+          "59"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            10
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 10,
+            "denominator": 22,
+            "reported_pct": 59,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "new loci previously implicated in neurological or psychiatric disorders, count",
+          "literal": "10"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "new loci previously implicated in neurological or psychiatric disorders, count",
+          "literal": "10"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "new loci total, stated as 22 in 22/25",
+          "literal": "22"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "new loci previously implicated in neurological or psychiatric disorders, percent",
+          "literal": "59"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "identified CNVs (22/25, 88%) represent new genome-wide significant loci for seizures"
+      },
+      "counterfactual_summary": "Computed: 10/22 = 45.45%, which rounds to 45, not 59. Denominator 22 is the stated new-locus total (22/25). Scanning whole-number denominators 1 to 199 for 10 giving 59% returns only 17 (10/17 = 58.8%), which does not match the stated 22. The printed 59% is reproduced by 13/22 = 59.09%, and the other printed shares imply 5 of 22 for 23% (5/22 = 22.7%), so the four printed shares would imply counts 13, 5, 2 and 4, summing to 24 rather than 22. No single count change reconciles the 22-locus total with all four printed percentages.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-2",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "Results, new loci (n = 22): printed 23% for 6 loci (6/22).",
+      "source_locator": {
+        "source_id": "pmc_pmc10359300",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "identified CNVs (22/25, 88%) represent new genome-wide significant loci for seizures, with 10/22 (59%) loci previously implicated in neurological and psychiatric disorders, 6/22 (23%) specifically in epilepsy by studies",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "10",
+          "22",
+          "59"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10359300",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "disorders, 6/22 (23%) specifically in epilepsy by studies without genome-wide statistical support, 2/22 (9%) reported in individuals without neurological or psychiatric disorders, and 4/22 (18%) not previously reported regions.",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "6",
+            "22",
+            "23"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            6
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 6,
+            "denominator": 22,
+            "reported_pct": 23,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 1,
+          "cell": "new loci specifically in epilepsy by studies without genome-wide support, count",
+          "literal": "6"
+        },
+        "reported_percentages.0.count": {
+          "locator": 1,
+          "cell": "new loci specifically in epilepsy by studies without genome-wide support, count",
+          "literal": "6"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "new loci total, stated as 22 in 22/25",
+          "literal": "22"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 1,
+          "cell": "new loci specifically in epilepsy by studies without genome-wide support, percent",
+          "literal": "23"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "identified CNVs (22/25, 88%) represent new genome-wide significant loci for seizures"
+      },
+      "counterfactual_summary": "Computed: 6/22 = 27.27%, which rounds to 27, not 23. The printed 23% is reproduced by 5/22 = 22.73%. Whole-number denominators 1 to 199 that give 23% for a count of 6 are only 26 (6/26 = 23.08%), which is not the stated 22-locus total. With the stated denominator of 22, the printed 23% implies 5 loci; substituting 5 for 6 gives 10 + 5 + 2 + 4 = 21, so that alternative also fails the 22-locus total, while the printed counts 10 + 6 + 2 + 4 do total 22. No benign denominator in the paper reproduces this share.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-3",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Results, new loci (n = 22): printed 9% for 2 loci and 18% for 4 loci.",
+      "source_locator": {
+        "source_id": "pmc_pmc10359300",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "disorders, 6/22 (23%) specifically in epilepsy by studies without genome-wide statistical support, 2/22 (9%) reported in individuals without neurological or psychiatric disorders, and 4/22 (18%) not previously reported regions.",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "2",
+          "22",
+          "9"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            2
+          ],
+          [
+            4
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 2,
+            "denominator": 22,
+            "reported_pct": 9,
+            "decimals": 0
+          },
+          {
+            "count": 4,
+            "denominator": 22,
+            "reported_pct": 18,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "2 loci reported in individuals without neurological or psychiatric disorders, count",
+          "literal": "2"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "4 loci not previously reported, count",
+          "literal": "4"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "2 loci reported in individuals without neurological or psychiatric disorders, count",
+          "literal": "2"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "new loci total, stated as 22 in 22/25",
+          "literal": "22"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "2 loci reported in individuals without neurological or psychiatric disorders, percent",
+          "literal": "9"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "4 loci not previously reported, count",
+          "literal": "4"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 0,
+          "cell": "new loci total, stated as 22 in 22/25",
+          "literal": "22"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "4 loci not previously reported, percent",
+          "literal": "18"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "identified CNVs (22/25, 88%) represent new genome-wide significant loci for seizures, with 10/22 (59%) loci previously implicated in neurological and psychiatric disorders"
+      },
+      "counterfactual_summary": "Computed: 2/22 = 9.09% (printed 9) and 4/22 = 18.18% (printed 18). Both reproduce at zero decimals."
+    },
+    {
+      "id": "chk-4",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "Results, Phenomic cohort: 15q11.2 deletion, N = 56 printed as 0.52% of 10,880.",
+      "source_locator": {
+        "source_id": "pmc_pmc10359300",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "( N = 114, 1.05%, generalized tonic-clonic and absence seizures), 15q11.2 ( N = 56, 0.52%, eyelid myoclonia and absence seizures), 16p13.11 ( N = 42, 0.39%, generalized tonic-clonic seizures), 15q13.2-q13.3 ( N = 24, 0.22%,",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": []
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10359300",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "performed on a subset of the Epi25 Collaborative cohort (Phenomic cohort, Supplementary Table 1 ) comprising 10,880 individuals with non-acquired epilepsy and deep phenotypic data (the clinical presentation of this cohort of 10,880 individuals and",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "10",
+            "880"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            56
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 56,
+            "denominator": 10880,
+            "reported_pct": 0.52,
+            "decimals": 2
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "15q11.2 deletion carriers, count",
+          "literal": "56"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "15q11.2 deletion carriers, count",
+          "literal": "56"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Phenomic cohort size",
+          "literal": "10,880"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "15q11.2 deletion carriers, percent",
+          "literal": "0.52"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "comprising 10,880 individuals with non-acquired epilepsy and deep phenotypic data"
+      },
+      "counterfactual_summary": "Computed: 56/10,880 = 0.5147%, which rounds to 0.51, not 0.52. The printed 0.52% is reproduced by 57/10,880 = 0.5239% (a one-digit change in the count). Other percentages in the same paragraph (for example 42 = 0.39%, 114 = 1.05%) reproduce with denominator 10,880, so the denominator is not the discrepancy. Denominators from 10,667 to 10,873 would give 0.52% for a count of 56, but the paper states 10,880 for this cohort, so no stated denominator reproduces the printed value.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier3_minor_rounding"
+    },
+    {
+      "id": "chk-5",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Results, Phenomic cohort: 498 carriers of one credible interval (4.6%) and 64 carriers of 2 to 5 (0.6%).",
+      "source_locator": {
+        "source_id": "pmc_pmc10359300",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "cohort, 562 individuals (5.2%) carried at least one seizure-associated credible interval ( N = 498 / 4.6% carried one credible interval, N = 64 / 0.6% carried 2-5 credible intervals). The most common credible interval (deletion",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "498",
+          "4.6"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10359300",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "performed on a subset of the Epi25 Collaborative cohort (Phenomic cohort, Supplementary Table 1 ) comprising 10,880 individuals with non-acquired epilepsy and deep phenotypic data (the clinical presentation of this cohort of 10,880 individuals and",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "10",
+            "880"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            498
+          ],
+          [
+            64
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 498,
+            "denominator": 10880,
+            "reported_pct": 4.6,
+            "decimals": 1
+          },
+          {
+            "count": 64,
+            "denominator": 10880,
+            "reported_pct": 0.6,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "carriers of one credible interval, count",
+          "literal": "498"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "carriers of 2 to 5 credible intervals, count",
+          "literal": "64"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "carriers of one credible interval, count",
+          "literal": "498"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Phenomic cohort size",
+          "literal": "10,880"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "carriers of one credible interval, percent",
+          "literal": "4.6"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "carriers of 2 to 5 credible intervals, count",
+          "literal": "64"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Phenomic cohort size",
+          "literal": "10,880"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "carriers of 2 to 5 credible intervals, percent",
+          "literal": "0.6"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "comprising 10,880 individuals with non-acquired epilepsy and deep phenotypic data"
+      },
+      "counterfactual_summary": "Computed: 498/10,880 = 4.58% (printed 4.6) and 64/10,880 = 0.59% (printed 0.6). Both reproduce at one decimal."
+    },
+    {
+      "id": "chk-6",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Size of the genome-wide CNV meta-analysis of individuals with seizures: 26,699 in the Introduction, 25,345 in the Table 1 caption.",
+      "source_locator": {
+        "source_id": "pmc_pmc10359300",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "previously 20 . To explore this hypothesis, we performed a meta-analysis of GWAS studies comprising 26,699 individuals with diagnosed epilepsy or seizures and 492,324 controls. Since both definitions are based on the presence of seizures,",
+        "xpath": ".//sec[@id='Sec1']",
+        "anchored_numbers": [
+          "26",
+          "699"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10359300",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "corresponding odds ratios (OR) (with 95% confidence interval) of the genome-wide CNV meta-analysis in 25,345 individuals with seizures and 492,324 controls. Column 7: GRCh37 coordinates of the credible interval(s) that contained",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "25",
+            "345"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Introduction, GWAS meta-analysis paragraph",
+            "endpoint": "individuals with seizures in the genome-wide CNV meta-analysis",
+            "time": "not stated",
+            "arm": "cases",
+            "population": "individuals with diagnosed epilepsy or seizures, meta-analysis versus 492,324 controls",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "individuals",
+            "value": 26699,
+            "decimals": 0
+          },
+          "right": {
+            "location": "Table 1 caption, genome-wide CNV meta-analysis",
+            "endpoint": "individuals with seizures in the genome-wide CNV meta-analysis",
+            "time": "not stated",
+            "arm": "cases",
+            "population": "individuals with diagnosed epilepsy or seizures, meta-analysis versus 492,324 controls",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "individuals",
+            "value": 25345,
+            "decimals": 0
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Introduction, 26,699 individuals in the meta-analysis",
+          "literal": "26,699"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 1 caption, 25,345 individuals in the meta-analysis",
+          "literal": "25,345"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both quotes describe the genome-wide CNV meta-analysis of individuals with seizures against 492,324 controls. The Abstract gives 10,590 seizure-disorder cases plus 16,109 epilepsy cases, which sum to 26,699. Neither quote gives a QC or exclusion step that would reduce the count to 25,345.",
+        "alternative_explanation_checked": "A separate analysis subset of 25,345 is not described anywhere in the text. Recomputing the printed effective sample size from 26,699 cases and 492,324 controls gives 101,302.3, which matches the printed Neff of 101,302; 25,345 cases would give 96,416.4."
+      },
+      "counterfactual_summary": "Computed: 4/(1/26,699 + 1/492,324) = 101,302.3, which reproduces the printed effective sample size of 101,302. Substituting 25,345 gives 96,416.4. The caption's 25,345 is therefore not the cohort size used for the printed Neff.",
+      "headline_finding_impact": "unclear",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-7",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Additional individuals with 23 neuropsychiatric disorders used for the pleiotropy analysis: 248,751 in the Abstract, 238,161 in the Results.",
+      "source_locator": {
+        "source_id": "pmc_pmc10359300",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "2q13, 9q34.3, 16p13.3, 17q12, 19p13.3, 20q13.33, and reciprocal CNVs at 16p11.2, and 22q11.21. Using genetic data from additional 248,751 individuals with 23 neuropsychiatric phenotypes, we explored the pleiotropy of these 25 loci. Finally, in a subset of individuals with epilepsy",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "248",
+          "751",
+          "23"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10359300",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "meta-analyses of epilepsy with 23 other neuropsychiatric disorders (listed in Supplementary Table 2 ) in an additional 238,161 individuals with neuropsychiatric disorders and 492,324 controls to explore pleiotropy of the 25 identified CNVs. 24 out of 25 seizure-associated",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "238",
+            "161"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "additional individuals with 23 neuropsychiatric disorders used to explore pleiotropy of the 25 loci",
+            "time": "not stated",
+            "arm": "cases",
+            "population": "individuals with neuropsychiatric disorders, additional to the seizure and epilepsy cases",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "individuals",
+            "location": "Abstract, pleiotropy sentence",
+            "value": 248751,
+            "decimals": 0
+          },
+          "right": {
+            "endpoint": "additional individuals with 23 neuropsychiatric disorders used to explore pleiotropy of the 25 loci",
+            "time": "not stated",
+            "arm": "cases",
+            "population": "individuals with neuropsychiatric disorders, additional to the seizure and epilepsy cases",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "individuals",
+            "location": "Results, pleiotropy paragraph",
+            "value": 238161,
+            "decimals": 0
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Abstract, pleiotropy sentence",
+          "literal": "248,751"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Results, pleiotropy paragraph",
+          "literal": "238,161"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both sentences describe the individuals added to the seizure and epilepsy cases to explore the pleiotropy of the 25 loci across 23 neuropsychiatric disorders, and both call them additional. The Introduction repeats 238,161 as independent individuals.",
+        "alternative_explanation_checked": "The Methods describe an aggregated dataset of 248,751 individuals with at least one of 24 disorders, including 10,590 individuals with seizures. Removing those 10,590 gives 238,161, so the Abstract figure is the whole dataset. The Abstract already lists the 10,590 separately as pooled seizure cases, so they are not additional there, and it says 23 disorders, not 24."
+      },
+      "counterfactual_summary": "248,751 minus 10,590 = 238,161 (derived), which is the Results figure. The Abstract figure therefore counts the 10,590 seizure cases twice within the same abstract. The title total of 741,075 equals 248,751 + 492,324 (derived).",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-8",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Number of novel genome-wide significant loci for seizure disorders: 25 in the Discussion, 22 in the Abstract.",
+      "source_locator": {
+        "source_id": "pmc_pmc10359300",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "26,699 individuals with various types of seizure disorders against 492,324 population controls. We identified 25 novel loci with genome-wide significance for seizure disorders. In addition, all three previously reported epilepsy-associated loci",
+        "xpath": ".//sec[@id='Sec7']",
+        "anchored_numbers": [
+          "25"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10359300",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "epilepsy, and 492,324 population controls and identified 25 genome-wide significant loci, 22 of which are novel for seizure disorders, such as deletions at 1p36.33, 1q44, 2p21-p16.3, 3q29, 8p23.3-p23.2, 9p24.3, 10q26.3, 15q11.2,",
+          "xpath": ".//abstract",
+          "anchored_numbers": [
+            "22"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "novel loci with genome-wide significance for seizure disorders",
+            "time": "not stated",
+            "arm": "cases versus controls",
+            "population": "meta-analysis of individuals with seizures and 492,324 controls",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "loci",
+            "location": "Discussion, first paragraph",
+            "value": 25,
+            "decimals": 0
+          },
+          "right": {
+            "endpoint": "novel loci with genome-wide significance for seizure disorders",
+            "time": "not stated",
+            "arm": "cases versus controls",
+            "population": "meta-analysis of individuals with seizures and 492,324 controls",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "loci",
+            "location": "Abstract, main result sentence",
+            "value": 22,
+            "decimals": 0
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Discussion, first paragraph",
+          "literal": "25"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Abstract, main result sentence",
+          "literal": "22"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both sentences count the novel loci reaching genome-wide significance for seizure disorders in the same meta-analysis against 492,324 controls.",
+        "alternative_explanation_checked": "The Results give 25 loci in total, three with earlier genome-wide support and 22 of 25 (88%) new. The Discussion adds the three earlier loci to its 25 ('In addition'), so reading its 25 as the total does not fit the sentence that follows."
+      },
+      "counterfactual_summary": "25 total minus 3 with earlier genome-wide support = 22 (derived), matching the Abstract and the 22/25 in the Results. The Discussion figure is the total number of loci, not the number of novel loci.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    }
+  ],
+  "headline_finding_impact": "unclear",
+  "headline_finding_note": "The 26,699 vs 25,345 sample-size mismatch is unclear: Table 1 is an image, so its odds ratios cannot be checked. The other five failures are percentages or descriptive counts and do not bear on the 25 loci."
+}
