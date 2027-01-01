@@ -1,0 +1,636 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc12250315",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "The released alarm calculation can use information that arrives after the warning time. It averages 60 scores, including 29 later scores spaced 20 seconds apart. At a nominal three-minute lead the average can include seizure-period scores. A past-only sensitivity run still showed separation between events and non-events.",
+  "work_meta": {
+    "title": "Short-horizon neonatal seizure prediction using EEG-based deep learning.",
+    "doi": "10.1371/journal.pdig.0000890",
+    "pmcid": "PMC12250315",
+    "openalex_id": "",
+    "pub_year": 2025,
+    "journal_name": "PLOS digital health",
+    "journal_issn": "2767-3170",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Jonathan Kim",
+        "orcid": "0000-0002-1050-6115",
+        "position": "first"
+      },
+      {
+        "name": "Edilberto Amorim",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Vikram R Rao",
+        "orcid": "0000-0002-6389-2638",
+        "position": "middle"
+      },
+      {
+        "name": "Hannah C Glass",
+        "orcid": "0000-0002-3879-1966",
+        "position": "middle"
+      },
+      {
+        "name": "Danilo Bernardo",
+        "orcid": "0000-0003-1077-2963",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Stanford University. Palo Alto",
+        "ror": null
+      },
+      {
+        "name": "University of California San Francisco",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [
+      {
+        "name": "Hualou Liang",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      },
+      {
+        "name": "Nadav Rappoport",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/sub-article[1]/front-stub/contrib-group/contrib[2]"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "The best alarm setting provides a three-minute minimum prediction horizon",
+      "location": "Abstract, Methods, S1 Fig and helper lines 49–53, 119 and 293",
+      "status": "discrepancy",
+      "check_id": "lookahead"
+    },
+    {
+      "role": "supplement",
+      "claim": "The warning trigger satisfies a single occurrence window",
+      "location": "S1 Fig caption and helper lines 92–175",
+      "status": "discrepancy",
+      "check_id": "alarm-extension"
+    },
+    {
+      "role": "methods",
+      "claim": "Precision and sensitivity use time points",
+      "location": "Seizure prediction methods and notebook_utils.py lines 639–667",
+      "status": "discrepancy",
+      "check_id": "time-vs-events"
+    },
+    {
+      "role": "table",
+      "claim": "Location of the best AUROC",
+      "location": "Figure 4A and cached Jupyter outputs",
+      "status": "discrepancy",
+      "check_id": "stored-grid"
+    },
+    {
+      "role": "methods",
+      "claim": "Seizure merging depends on the horizon",
+      "location": "Methods and Figure 4 notebook parameters",
+      "status": "discrepancy",
+      "check_id": "fixed-merge"
+    },
+    {
+      "role": "table",
+      "claim": "Subjects with seizures for Helsinki",
+      "location": "Data sources and Dataset characteristics",
+      "status": "discrepancy",
+      "check_id": "huh-share"
+    },
+    {
+      "role": "table",
+      "claim": "Selected horizon for peak AUPRC of 0.23 for ConvLSTM-QEEG",
+      "location": "Alarm results and Figure 4B caption",
+      "status": "discrepancy",
+      "check_id": "auprc-horizon"
+    },
+    {
+      "role": "abstract",
+      "claim": "Combined cohort size",
+      "location": "Results and abstract",
+      "status": "pass",
+      "check_id": "dataset-size"
+    },
+    {
+      "role": "supplement",
+      "claim": "Helsinki totals and fold sizes",
+      "location": "S2 and S3 Tables, Zenodo 4940267 and 7477575",
+      "status": "inconclusive",
+      "reason": "S2 header 74 conflicts with 35+44 and 79 annotations. S3 sums to 49,797. The score file has 48,081 ConvLSTM rows. An epoch mapping is unavailable."
+    },
+    {
+      "role": "table",
+      "claim": "Preictal classification with AUROC 0.742",
+      "location": "Table 1 and preds_df.pd",
+      "status": "inconclusive",
+      "reason": "Published score-file epoch labels may be meant for alarm evaluation only. The training exclusions and final Table 1 inputs are unknown."
+    },
+    {
+      "role": "methods",
+      "claim": "Individual calibration and probabilistic skill",
+      "location": "Figure 5 and calibration methods",
+      "status": "untested",
+      "reason": "The targeted replay used Figure 4 alarm processing. Calibration sets and the fitted reference were not established."
+    },
+    {
+      "role": "registry_history",
+      "claim": "Historical registration or protocol comparison",
+      "location": "Article metadata and Data Availability",
+      "status": "unavailable",
+      "reason": "Secondary analysis of existing EEG data. The article metadata supplies no trial registry key for a dated comparison."
+    }
+  ],
+  "checks": [
+    {
+      "id": "lookahead",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "params": {
+        "mode": "parameter_or_logic_contradiction",
+        "repo": "dbernardo05/neoSeer",
+        "commit_sha": "2fbe8f84e76494a76ed4ed044c7766de173f8265",
+        "file_path": "notebooks/notebook_utils.py",
+        "code_source_id": "util",
+        "line_start": 49,
+        "line_end": 53,
+        "paper_claim_contradicted": true,
+        "required_code_substrings": [
+          "np.pad(y, (N//2, N-1-N//2), mode='edge')",
+          "np.convolve(y_padded, np.ones((N,))/N, mode='valid')"
+        ],
+        "forbidden_override_substrings": []
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc12250315",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[6]/p[1]",
+        "verbatim_quote": "A minimum SPH is designated to ensure sufficient lead time preceding a seizure"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12250315",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/front/article-meta/abstract[1]/p",
+          "verbatim_quote": "identified optimal performance at SPH 3 min and SOP 7 min, with AUROC 0.8."
+        },
+        {
+          "source_id": "pmc_pmc12250315",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[5]/supplementary-material[1]/caption/p[1]",
+          "verbatim_quote": "a true positive alarm occurs if a seizure initiates between t + SPH and t + SPH + SOP"
+        },
+        {
+          "source_id": "util",
+          "source_kind": "repo_code_file",
+          "line_start": 291,
+          "line_end": 294,
+          "verbatim_quote": "df_pred_mva = running_mean(y_pred_tile_mean, wins_per_min*20)"
+        },
+        {
+          "source_id": "fig4",
+          "source_kind": "repo_code_file",
+          "line_start": 172,
+          "line_end": 179,
+          "verbatim_quote": "wins_per_min = 3"
+        },
+        {
+          "source_id": "util",
+          "source_kind": "repo_code_file",
+          "line_start": 119,
+          "line_end": 121,
+          "verbatim_quote": "df_pred_mva_alarming = df_pred_mva >= thresh"
+        },
+        {
+          "source_id": "util",
+          "source_kind": "repo_code_file",
+          "line_start": 224,
+          "line_end": 226,
+          "verbatim_quote": "alarm_t_corr = alarm_t"
+        }
+      ],
+      "falsification_checks": {
+        "other_branches_or_configs_checked": "Only main and no tags were advertised. Traced Figures_4.ipynb from the supplied predictions through run_sph_sop_exp, including flags for parallelism and time normalization.",
+        "paper_version_matches_repo_timeline": "Commit 19 April 2025 precedes acceptance on 11 May. It is linked by the paper but the run that generated the final plot has no pinned identifier.",
+        "commit_sha_pinned_verified": "Matched the file bytes to the repository archive at 2fbe8f84e76494a76ed4ed044c7766de173f8265. SHA-256 ecdc7d1d102d99b859f26415588ffca4db86dc969ebb309973d318f1653460aa."
+      },
+      "counterfactual_delta": "The score at bin t can depend on t+29. Delay to availability or average the past 60 scores before evaluating a three-minute lead. A timing-safe smoothing sensitivity retained discrimination."
+    },
+    {
+      "id": "alarm-extension",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "params": {
+        "mode": "parameter_or_logic_contradiction",
+        "repo": "dbernardo05/neoSeer",
+        "commit_sha": "2fbe8f84e76494a76ed4ed044c7766de173f8265",
+        "file_path": "notebooks/notebook_utils.py",
+        "code_source_id": "util",
+        "line_start": 92,
+        "line_end": 120,
+        "paper_claim_contradicted": true,
+        "required_code_substrings": [
+          "result[pos:pos+sop+1] = 1",
+          "df_pred_mva_alarming = extend_sop(df_pred_mva_alarming, sop)"
+        ],
+        "forbidden_override_substrings": []
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc12250315",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[5]/supplementary-material[1]/caption/p[1]",
+        "verbatim_quote": "a true positive alarm occurs if a seizure initiates between t + SPH and t + SPH + SOP"
+      },
+      "additional_locators": [
+        {
+          "source_id": "util",
+          "source_kind": "repo_code_file",
+          "line_start": 173,
+          "line_end": 180,
+          "verbatim_quote": "if np.any(df_pred_mva_alarming[st:nd] == 1):"
+        },
+        {
+          "source_id": "util",
+          "source_kind": "repo_code_file",
+          "line_start": 123,
+          "line_end": 140,
+          "verbatim_quote": "sz_onsets_sopsph = np.array(sz_onsets) - sph - sop"
+        }
+      ],
+      "falsification_checks": {
+        "other_branches_or_configs_checked": "Only main and no tags were advertised. Traced Figures_4.ipynb from the supplied predictions through run_sph_sop_exp, including flags for parallelism and time normalization.",
+        "paper_version_matches_repo_timeline": "Commit 19 April 2025 precedes acceptance on 11 May. It is linked by the paper but the run that generated the final plot has no pinned identifier.",
+        "commit_sha_pinned_verified": "Matched the file bytes to the repository archive at 2fbe8f84e76494a76ed4ed044c7766de173f8265. SHA-256 ecdc7d1d102d99b859f26415588ffca4db86dc969ebb309973d318f1653460aa."
+      },
+      "counterfactual_delta": "A threshold crossing can count up to two SOPs plus one SPH before onset. Test raw crossings in the intended window before extending any display state."
+    },
+    {
+      "id": "time-vs-events",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "params": {
+        "mode": "parameter_or_logic_contradiction",
+        "repo": "dbernardo05/neoSeer",
+        "commit_sha": "2fbe8f84e76494a76ed4ed044c7766de173f8265",
+        "file_path": "notebooks/notebook_utils.py",
+        "code_source_id": "util",
+        "line_start": 639,
+        "line_end": 667,
+        "paper_claim_contradicted": true,
+        "required_code_substrings": [
+          "use_time_proportion=False",
+          "precision = TP / (TP + FP)",
+          "recall = TP / (TP + FN)"
+        ],
+        "forbidden_override_substrings": []
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc12250315",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[6]/p[2]",
+        "verbatim_quote": "total number of time points in all alarm states"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12250315",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[2]/sec[6]/p[2]",
+          "verbatim_quote": "Sensitivity as defined by Proix et al. as the number of time points"
+        },
+        {
+          "source_id": "util",
+          "source_kind": "repo_code_file",
+          "line_start": 173,
+          "line_end": 177,
+          "verbatim_quote": "TP += 1"
+        },
+        {
+          "source_id": "util",
+          "source_kind": "repo_code_file",
+          "line_start": 211,
+          "line_end": 216,
+          "verbatim_quote": "FP_time = np.sum(df_pred_mva_falsealarming)"
+        },
+        {
+          "source_id": "util",
+          "source_kind": "repo_code_file",
+          "line_start": 825,
+          "line_end": 829,
+          "verbatim_quote": "calc_precision_recall_norm(all_TPs, all_TP_time, all_FPs, all_FNs, all_FNtime, sz_hrs"
+        }
+      ],
+      "falsification_checks": {
+        "other_branches_or_configs_checked": "Only main and no tags were advertised. Traced Figures_4.ipynb from the supplied predictions through run_sph_sop_exp, including flags for parallelism and time normalization.",
+        "paper_version_matches_repo_timeline": "Commit 19 April 2025 precedes acceptance on 11 May. It is linked by the paper but the run that generated the final plot has no pinned identifier.",
+        "commit_sha_pinned_verified": "Matched the file bytes to the repository archive at 2fbe8f84e76494a76ed4ed044c7766de173f8265. SHA-256 ecdc7d1d102d99b859f26415588ffca4db86dc969ebb309973d318f1653460aa."
+      },
+      "counterfactual_delta": "Compute the numerator and denominator from time points under identical masks. Here detections are events while false alarms contribute 20-second bins."
+    },
+    {
+      "id": "stored-grid",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "params": {
+        "mode": "parameter_or_logic_contradiction",
+        "repo": "dbernardo05/neoSeer",
+        "commit_sha": "2fbe8f84e76494a76ed4ed044c7766de173f8265",
+        "file_path": "notebooks/Figures_4.ipynb",
+        "code_source_id": "fig4",
+        "line_start": 124,
+        "line_end": 166,
+        "paper_claim_contradicted": true,
+        "required_code_substrings": [
+          "SOP7, SPH3 AUC: 0.7999902576955953",
+          "SOP7, SPH6 AUC: 0.8027953763251099"
+        ],
+        "forbidden_override_substrings": []
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc12250315",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[3]/p[1]",
+        "verbatim_quote": "ConvLSTM-QEEG had peak AUROC of 0.80 under SPH of 3 minutes and SOP of 7 minute."
+      },
+      "additional_locators": [
+        {
+          "source_id": "fig4",
+          "source_kind": "repo_code_file",
+          "line_start": 180,
+          "line_end": 188,
+          "verbatim_quote": "run_sph_sop_exp(sel_pred_df, arch,"
+        }
+      ],
+      "falsification_checks": {
+        "other_branches_or_configs_checked": "Only main and no tags were advertised. Traced Figures_4.ipynb from the supplied predictions through run_sph_sop_exp, including flags for parallelism and time normalization.",
+        "paper_version_matches_repo_timeline": "Commit 19 April 2025 precedes acceptance on 11 May. It is linked by the paper but the run that generated the final plot has no pinned identifier.",
+        "commit_sha_pinned_verified": "Matched the file bytes to the repository archive at 2fbe8f84e76494a76ed4ed044c7766de173f8265. SHA-256 cda546e5668633ca01f97ab8bc06f2d8ca480980db3bd71f2860346ecb50c903."
+      },
+      "counterfactual_delta": "Both stored areas round to 0.80. The exact saved maximum is at a six-minute horizon. An earlier run or selection among rounded ties could explain the manuscript setting."
+    },
+    {
+      "id": "fixed-merge",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "params": {
+        "mode": "parameter_or_logic_contradiction",
+        "repo": "dbernardo05/neoSeer",
+        "commit_sha": "2fbe8f84e76494a76ed4ed044c7766de173f8265",
+        "file_path": "notebooks/Figures_4.ipynb",
+        "code_source_id": "fig4",
+        "line_start": 172,
+        "line_end": 187,
+        "paper_claim_contradicted": true,
+        "required_code_substrings": [
+          "SPHs = range(1,8, 1)",
+          "GLUE_TIME = 3",
+          "GLUE_TIME, wins_per_min"
+        ],
+        "forbidden_override_substrings": []
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc12250315",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[6]/p[1]",
+        "verbatim_quote": "For seizures that are less than the SPH from the previous seizure, we consider them as a single seizure event."
+      },
+      "additional_locators": [
+        {
+          "source_id": "util",
+          "source_kind": "repo_code_file",
+          "line_start": 753,
+          "line_end": 758,
+          "verbatim_quote": "curr_sz_mask = glue_szs(curr_sz_mask, wins_per_min, glue_time=glue_time)"
+        },
+        {
+          "source_id": "util",
+          "source_kind": "repo_code_file",
+          "line_start": 238,
+          "line_end": 241,
+          "verbatim_quote": "if start_of_next - end_of_prev <= wins_per_min*glue_time:"
+        }
+      ],
+      "falsification_checks": {
+        "other_branches_or_configs_checked": "Only main and no tags were advertised. Traced Figures_4.ipynb from the supplied predictions through run_sph_sop_exp, including flags for parallelism and time normalization.",
+        "paper_version_matches_repo_timeline": "Commit 19 April 2025 precedes acceptance on 11 May. It is linked by the paper but the run that generated the final plot has no pinned identifier.",
+        "commit_sha_pinned_verified": "Matched the file bytes to the repository archive at 2fbe8f84e76494a76ed4ed044c7766de173f8265. SHA-256 cda546e5668633ca01f97ab8bc06f2d8ca480980db3bd71f2860346ecb50c903."
+      },
+      "counterfactual_delta": "Recompute merged events at every horizon. This code uses the same three-minute threshold, including equality, across all seven horizons."
+    },
+    {
+      "id": "huh-share",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "value": 52.0,
+            "decimals": 0,
+            "location": "Data sources",
+            "endpoint": "Subjects with seizures",
+            "arm": "Helsinki",
+            "time": "full recorded cohort",
+            "population": "79 HUH infants",
+            "adjustment": "as reported without reweighting",
+            "scale": "original",
+            "unit": "percent"
+          },
+          "right": {
+            "value": 49.0,
+            "decimals": 0,
+            "location": "Dataset characteristics",
+            "endpoint": "Subjects with seizures",
+            "arm": "Helsinki",
+            "time": "full recorded cohort",
+            "population": "79 HUH infants",
+            "adjustment": "as reported without reweighting",
+            "scale": "original",
+            "unit": "percent"
+          }
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc12250315",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[1]/p",
+        "verbatim_quote": "the majority of HUH subjects (52%) contained seizures"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12250315",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/p",
+          "verbatim_quote": "among whom 39 subjects (49%) experienced seizures"
+        }
+      ],
+      "falsification_checks": {
+        "matched_context": "Subjects with seizures for Helsinki in 79 HUH infants at full recorded cohort in percent.",
+        "alternative_explanation_checked": "39/79 is 49.37%. The supplementary header lists 74, whereas the monitoring categories sum to 79. The two main-text passages explicitly use 79."
+      },
+      "counterfactual_delta": "39/79 is 49.37%. The supplementary header lists 74, whereas the monitoring categories sum to 79. The two main-text passages explicitly use 79.",
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "literal": "52",
+          "cell": "Data sources"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "literal": "49",
+          "cell": "Dataset characteristics"
+        }
+      }
+    },
+    {
+      "id": "auprc-horizon",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "value": 1.0,
+            "decimals": 0,
+            "location": "Alarm results",
+            "endpoint": "Selected horizon for peak AUPRC of 0.23",
+            "arm": "ConvLSTM-QEEG",
+            "time": "SOP seven minutes",
+            "population": "pooled neonatal alarm analysis",
+            "adjustment": "as reported without reweighting",
+            "scale": "original",
+            "unit": "minutes"
+          },
+          "right": {
+            "value": 3.0,
+            "decimals": 0,
+            "location": "Figure 4B caption",
+            "endpoint": "Selected horizon for peak AUPRC of 0.23",
+            "arm": "ConvLSTM-QEEG",
+            "time": "SOP seven minutes",
+            "population": "pooled neonatal alarm analysis",
+            "adjustment": "as reported without reweighting",
+            "scale": "original",
+            "unit": "minutes"
+          }
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc12250315",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[3]/p[1]",
+        "verbatim_quote": "The peak AUPRC was 0.23 with SPH of 1 minute and SOP of 7 minutes"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12250315",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[3]/sec[3]/fig[1]/caption/p",
+          "verbatim_quote": "The best AUPRC was 0.23 at SOP of 7 minutes and SPH of 3 minutes"
+        }
+      ],
+      "falsification_checks": {
+        "matched_context": "Selected horizon for peak AUPRC of 0.23 for ConvLSTM-QEEG in pooled neonatal alarm analysis at SOP seven minutes in minutes.",
+        "alternative_explanation_checked": "These are distinct grid settings. A tie at the reported precision could account for the two descriptions. Neither passage explicitly states a tie."
+      },
+      "counterfactual_delta": "These are distinct grid settings. A tie at the reported precision could account for the two descriptions. Neither passage explicitly states a tie.",
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "literal": "1",
+          "cell": "Alarm results"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "literal": "3",
+          "cell": "Figure 4B caption"
+        }
+      }
+    },
+    {
+      "id": "dataset-size",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            53,
+            79
+          ],
+          "reported_total": 132,
+          "partition": true,
+          "unit": "people"
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc12250315",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/p",
+        "verbatim_quote": "The Cork EEG dataset comprises 53 subjects"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12250315",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[3]/sec[1]/p",
+          "verbatim_quote": "The HUH EEG dataset comprises 79 subjects"
+        },
+        {
+          "source_id": "pmc_pmc12250315",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/front/article-meta/abstract[1]/p",
+          "verbatim_quote": "two publicly available EEG seizure datasets with a total of 132 neonates"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "two publicly available EEG seizure datasets with a total of 132 neonates"
+      },
+      "counterfactual_delta": "Exhaustive count sum is 132. No adjustment needed.",
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "literal": "53",
+          "cell": "Cork"
+        },
+        "inputs.parts.1": {
+          "locator": 1,
+          "literal": "79",
+          "cell": "Helsinki"
+        },
+        "inputs.reported_total": {
+          "locator": 2,
+          "literal": "132",
+          "cell": "Total"
+        }
+      }
+    }
+  ],
+  "headline_finding_impact": "affects_headline",
+  "headline_evidence": {
+    "check_id": "lookahead",
+    "primary_claim": "identified optimal performance at SPH 3 min and SOP 7 min, with AUROC 0.8.",
+    "reviewed_by": "OpenAI Codex",
+    "corrected_result": "The release gives a retrospective alarm calculation with up to 580 seconds of look-ahead. The replay yielded AUROC 0.8131 with centered smoothing and 0.8103 with past-only smoothing.",
+    "reason": "A three-minute minimum lead requires decisions from information available by that time. A centered average cannot establish that lead without correcting the decision timestamp."
+  }
+}
