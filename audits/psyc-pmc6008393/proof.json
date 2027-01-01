@@ -1,0 +1,1304 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "psyc-pmc6008393",
+  "track": "psych-behavior",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Brain activity was recorded from a listener and two speakers during noisy group conversation, and some printed p-values do not match their own test statistics. This audit recomputed the t and F statistics in the text from their printed degrees of freedom. Ten reproduce, but 8 printed p-values do not, including three brain-to-speech values that are above the paper's stated P < 0.0005 threshold when recomputed. The age comparison also prints 62 error degrees of freedom, where 63 people in three roles give 60.",
+  "work_meta": {
+    "title": "Neural mechanisms for selectively tuning in to the target speaker in a naturalistic noisy situation.",
+    "doi": "10.1038/s41467-018-04819-z",
+    "pmcid": "PMC6008393",
+    "openalex_id": "",
+    "pub_year": 2018,
+    "journal_name": "Nature communications",
+    "journal_issn": "2041-1723",
+    "subfield": "Psychology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Bohan Dai",
+        "orcid": "0000-0001-8915-6711",
+        "position": "first"
+      },
+      {
+        "name": "Chuansheng Chen",
+        "orcid": "0000-0002-8224-1005",
+        "position": "middle"
+      },
+      {
+        "name": "Yuhang Long",
+        "orcid": "0000-0002-0812-9170",
+        "position": "middle"
+      },
+      {
+        "name": "Lifen Zheng",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Chunming Lu",
+        "orcid": "0000-0002-0040-0587",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "State Key Laboratory of Cognitive Neuroscience and Learning & IDG/McGovern Institute for Brain Research",
+        "ror": null
+      },
+      {
+        "name": "University of California",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "National Natural Science Foundation of China (National Science Foundation of China)"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "verdict_codes": [
+    "DECISION_P_MISMATCH",
+    "MINOR_NHST_DRIFT",
+    "DF_SAMPLE_SIZE_MISMATCH"
+  ],
+  "severity_tier": "tier2_table_arithmetic",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Eight printed p-values miss their statistics and one printed error df does not fit the 63 participants. The abstract prints no statistic; the TPJ-TPJ comparisons stay significant at P < 0.05 when recomputed.",
+  "examination_scope": {
+    "schema": "academic-audit-scope.v1",
+    "examined_layers": [
+      "jats_xml",
+      "statistical_tables"
+    ],
+    "source_kinds_available": [
+      "jats_xml"
+    ],
+    "unexamined_layers": [
+      "supplementary_files",
+      "raw_dataset_reexecution",
+      "figures_and_plots",
+      "trial_registry"
+    ],
+    "examined_labels": [
+      "JATS full-text XML",
+      "printed test statistics in the Results text",
+      "Table 1"
+    ],
+    "unexamined_labels": [
+      "supplementary information",
+      "raw fNIRS data",
+      "figure panels",
+      "trial registry"
+    ],
+    "scope_summary": "Examined: JATS full-text XML, the printed t and F statistics in the Results text, and Table 1. Not in scope: supplementary information, raw fNIRS data, figure panels."
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Listener-attended vs unattended INS difference at TPJ-TPJ is significant in the face-to-face condition (t(20) = 4.049)",
+      "location": "Results, selective enhancement paragraph",
+      "status": "pass",
+      "check_id": "chk-pass-tpj-f2f"
+    },
+    {
+      "role": "primary",
+      "claim": "Omnibus ANOVA main effect of LA vs LU at TPJ-TPJ, F(1, 20) = 42.097",
+      "location": "Results, first paragraph of selective enhancement section",
+      "status": "pass",
+      "check_id": "chk-pass-omnibus"
+    },
+    {
+      "role": "primary",
+      "claim": "ANCOVA results after removing brain-to-speech covariates, F(1, 15) = 7.056",
+      "location": "Results, brain-to-speech section",
+      "status": "pass",
+      "check_id": "chk-pass-ancova-f2f"
+    },
+    {
+      "role": "primary",
+      "claim": "Back-to-back TPJ-TPJ LA vs LU difference printed as t(20) = 3.756, P < 0.001",
+      "location": "Results, selective enhancement paragraph",
+      "status": "discrepancy",
+      "check_id": "chk-find-tpj-b2b"
+    },
+    {
+      "role": "primary",
+      "claim": "Single-speaker pSTC-TPJ difference printed as t(20) = 3.314, P < 0.001",
+      "location": "Results, single-speaker paragraph",
+      "status": "discrepancy",
+      "check_id": "chk-find-pstc-tpj-single"
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: selective INS at left TPJ; INS rises before verbal responses; INS is independent of brain-to-speech synchronization in location and frequency",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "The abstract prints no numerical value. Its claims about location and frequency rest on the brain-to-speech rows, which are sealed separately and do not change the TPJ-TPJ result."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 prediction accuracy (LA, LU, total) by condition and task",
+      "location": "Table 1",
+      "status": "inconclusive",
+      "reason": "Table 1 prints percentages without counts. Four printed 91% cells do not reproduce with 21 pairs per class (19/21 = 90.5%, which rounds to 90). Under the denominator test 10/11 = 90.9% is the only denominator up to 21 that rounds to 91, so the cells are not sealed and are listed in the report."
+    },
+    {
+      "role": "text",
+      "claim": "Text averages of prediction accuracy: 83% LA, 90% LU, 87% total",
+      "location": "Results, prediction section",
+      "status": "explained",
+      "reason": "Recomputed by hand as the unweighted mean of the four Table 1 cells per column: LA 83.25, LU 90.75, total 87.00. With cell rounding the LU mean lies between 90.25 and 91.25, and the printed 90 requires a value below 90.5, so the two are consistent within rounding."
+    },
+    {
+      "role": "text",
+      "claim": "Age comparison across the three participant roles, F(2, 62) = 1.639, P = 0.203",
+      "location": "Results, participants paragraph",
+      "status": "discrepancy",
+      "check_id": "chk-find-age-anova-df"
+    },
+    {
+      "role": "text",
+      "claim": "Pearson correlation between TPJ-TPJ INS increase and communication quality, r = 0.634, P = 0.002",
+      "location": "Results, level-of-information section",
+      "status": "explained",
+      "reason": "Recomputed p = 0.00203 at n = 21 groups, which rounds to 0.002. The number of observations entering this correlation is not printed, so the check is not sealed as an nhst row with a bound df."
+    },
+    {
+      "role": "text",
+      "claim": "Brain-to-speech df of 14 (15 pairs) in the t tests and df of 15 in the ANCOVA are not matched to the stated 21 groups",
+      "location": "Results, brain-to-speech section",
+      "status": "explained",
+      "reason": "The number of pairs entering the brain-to-speech and ANCOVA analyses is not stated. The printed df are consistent with that number being 15 or 16, which the text does not explain. Not a kernel failure; listed for reader attention."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Figures 1-3, Supplementary Methods and Supplementary Table 1",
+      "location": "Electronic supplementary material",
+      "status": "unavailable",
+      "reason": "Supplementary Information was not downloaded; its permutation figure, behavioural table and exclusion analyses were not examined."
+    },
+    {
+      "role": "text",
+      "claim": "Face-to-face TPJ-TPJ LA vs LU difference, two-sample t. Printed t(20) = 4.049, P < 0.001 (two-tailed as stated in the text).",
+      "location": "Results text, statistic printed with df and p",
+      "status": "pass",
+      "check_id": "chk-pass-tpj-f2f"
+    },
+    {
+      "role": "text",
+      "claim": "Back-to-back TPJ-TPJ, listener-silent re-analysis. Printed t(20) = 3.855, P < 0.001 (two-tailed as stated in the text).",
+      "location": "Results text, statistic printed with df and p",
+      "status": "pass",
+      "check_id": "chk-pass-tpj-b2b-listen"
+    },
+    {
+      "role": "text",
+      "claim": "Face-to-face TPJ-TPJ, listener-silent re-analysis. Printed t(20) = 4.126, P < 0.001 (two-tailed as stated in the text).",
+      "location": "Results text, statistic printed with df and p",
+      "status": "pass",
+      "check_id": "chk-pass-tpj-f2f-listen"
+    },
+    {
+      "role": "text",
+      "claim": "Face-to-face pSTC-TPJ (CH7-CH3) LA vs LU. Printed t(20) = 3.878, P < 0.001 (two-tailed as stated in the text).",
+      "location": "Results text, statistic printed with df and p",
+      "status": "pass",
+      "check_id": "chk-pass-pstc-tpj-f2f"
+    },
+    {
+      "role": "text",
+      "claim": "Face-to-face pSTC-TPJ re-analysis. Printed t(20) = 4.056, P < 0.001 (two-tailed as stated in the text).",
+      "location": "Results text, statistic printed with df and p",
+      "status": "pass",
+      "check_id": "chk-pass-pstc-tpj-f2f-only"
+    },
+    {
+      "role": "text",
+      "claim": "Face-to-face ANCOVA, LA vs LU with brain-to-speech covariates. Printed F (1, 15) = 7.056, P = 0.018 (two-tailed as stated in the text).",
+      "location": "Results text, statistic printed with df and p",
+      "status": "pass",
+      "check_id": "chk-pass-ancova-f2f"
+    },
+    {
+      "role": "text",
+      "claim": "Back-to-back ANCOVA, LA vs LU with covariates. Printed F (1, 15) = 5.588, P = 0.032 (two-tailed as stated in the text).",
+      "location": "Results text, statistic printed with df and p",
+      "status": "pass",
+      "check_id": "chk-pass-ancova-b2b"
+    },
+    {
+      "role": "text",
+      "claim": "Omnibus ANOVA main effect LA vs LU. Printed F (1, 20) = 42.097, P < 0.001 (two-tailed as stated in the text).",
+      "location": "Results text, statistic printed with df and p",
+      "status": "pass",
+      "check_id": "chk-pass-omnibus"
+    },
+    {
+      "role": "text",
+      "claim": "Back-to-back brain-to-speech, CH5 (listener). Printed t(14) = 4.618, P = 0.0004 (two-tailed as stated in the text).",
+      "location": "Results text, statistic printed with df and p",
+      "status": "pass",
+      "check_id": "chk-pass-b2s-back-ch5"
+    },
+    {
+      "role": "text",
+      "claim": "Back-to-back brain-to-speech, CH1 (listener). Printed t(14) = 4.569, P = 0.00044 (two-tailed as stated in the text).",
+      "location": "Results text, statistic printed with df and p",
+      "status": "pass",
+      "check_id": "chk-pass-b2s-back-ch1"
+    },
+    {
+      "role": "text",
+      "claim": "CH5 face-to-face: printed t(14) = 4.425, P = 0.00049; recomputed two-tailed p at df 14 = 0.000576. The paper's stated uncorrected threshold is P < 0.0005, so the printed value passes it and the recomputed value does not.",
+      "location": "Results text, statistic printed with df and p",
+      "status": "discrepancy",
+      "check_id": "chk-find-bts-ch5-f2f"
+    },
+    {
+      "role": "text",
+      "claim": "CH8 face-to-face: printed t(14) = 4.45, P = 0.00047; recomputed two-tailed p at df 14 = 0.000549. The paper's stated uncorrected threshold is P < 0.0005, so the printed value passes it and the recomputed value does not.",
+      "location": "Results text, statistic printed with df and p",
+      "status": "discrepancy",
+      "check_id": "chk-find-bts-ch8-f2f"
+    },
+    {
+      "role": "text",
+      "claim": "Speaker CH4 face-to-face: printed t(14) = 4.41, P = 0.00049; recomputed two-tailed p at df 14 = 0.000593. The paper's stated uncorrected threshold is P < 0.0005, so the printed value passes it and the recomputed value does not.",
+      "location": "Results text, statistic printed with df and p",
+      "status": "discrepancy",
+      "check_id": "chk-find-bts-spk-ch4-f2f"
+    },
+    {
+      "role": "text",
+      "claim": "CH9 face-to-face: printed t(14) = 4.862, P = 0.00021; recomputed two-tailed p = 0.000252.",
+      "location": "Results text, statistic printed with df and p",
+      "status": "discrepancy",
+      "check_id": "chk-find-bts-ch9-f2f"
+    },
+    {
+      "role": "text",
+      "claim": "CH10 face-to-face: printed t(14) = 4.917, P = 0.00019; recomputed two-tailed p = 0.000227.",
+      "location": "Results text, statistic printed with df and p",
+      "status": "discrepancy",
+      "check_id": "chk-find-bts-ch10-f2f"
+    },
+    {
+      "role": "text",
+      "claim": "Speaker CH4 back-to-back: printed t(14) = 4.606, P = 0.00039; recomputed two-tailed p = 0.000408.",
+      "location": "Results text, statistic printed with df and p",
+      "status": "discrepancy",
+      "check_id": "chk-find-bts-spk-ch4-b2b"
+    },
+    {
+      "role": "text",
+      "claim": "Back-to-back TPJ-TPJ LA vs LU: printed t(20) = 3.756, P < 0.001; recomputed two-tailed p = 0.001244.",
+      "location": "Results text, statistic printed with df and p",
+      "status": "discrepancy",
+      "check_id": "chk-find-tpj-b2b"
+    },
+    {
+      "role": "text",
+      "claim": "Single-speaker pSTC-TPJ (CH7-CH3) LA vs LU: printed t(20) = 3.314, P < 0.001; recomputed two-tailed p = 0.003463.",
+      "location": "Results text, statistic printed with df and p",
+      "status": "discrepancy",
+      "check_id": "chk-find-pstc-tpj-single"
+    }
+  ],
+  "registry_history": {
+    "status": "not applicable",
+    "reason": "Laboratory neuroimaging study without a trial or pre-registration; no registry entry is expected."
+  },
+  "checks": [
+    {
+      "id": "chk-pass-tpj-f2f",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Face-to-face TPJ-TPJ LA vs LU difference, two-sample t. Printed t(20) = 4.049, P < 0.001 (two-tailed as stated in the text).",
+      "source_locator": {
+        "source_id": "pmc_pmc6008393",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "significantly stronger for the LA pairs than for the LU pairs (two-sample t -test, face-to-face: t (20) = 4.049, P < 0.001, two-tailed; back-to-back: t (20) = 3.756, P < 0.001, two-tailed) (Fig. 3a, b ). Compared",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "20",
+          "4.049",
+          "0.001"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 4.049,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 20,
+        "p_decimals": 3,
+        "tails": 2,
+        "stat_decimals": 3
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Face-to-face TPJ-TPJ LA vs LU difference, two-sample t t statistic",
+          "literal": "4.049"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Face-to-face TPJ-TPJ LA vs LU difference, two-sample t degrees of freedom",
+          "literal": "20"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Face-to-face TPJ-TPJ LA vs LU difference, two-sample t printed p",
+          "literal": "0.001"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "with FDR correction for all CH combinations ( P < 0.05). Significant results were followed by pairwise comparisons using two-sample t -test with FDR correction for all CH combinations ( P < 0.05, two-tailed). To verify that the INS increase was specific"
+      }
+    },
+    {
+      "id": "chk-pass-tpj-b2b-listen",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Back-to-back TPJ-TPJ, listener-silent re-analysis. Printed t(20) = 3.855, P < 0.001 (two-tailed as stated in the text).",
+      "source_locator": {
+        "source_id": "pmc_pmc6008393",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(two-sample t -test, CH3-CH3, face-to-face: t (20) = 4.126, P < 0.001, two-tailed; back-to-back: t (20) = 3.855, P < 0.001, two-tailed) and pSTC-TPJ (two-sample t -test, CH7-CH3, face-to-face only: t (20) = 4.056,",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "20",
+          "3.855",
+          "0.001"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 3.855,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 20,
+        "p_decimals": 3,
+        "tails": 2,
+        "stat_decimals": 3
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Back-to-back TPJ-TPJ, listener-silent re-analysis t statistic",
+          "literal": "3.855"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Back-to-back TPJ-TPJ, listener-silent re-analysis degrees of freedom",
+          "literal": "20"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Back-to-back TPJ-TPJ, listener-silent re-analysis printed p",
+          "literal": "0.001"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "with FDR correction for all CH combinations ( P < 0.05). Significant results were followed by pairwise comparisons using two-sample t -test with FDR correction for all CH combinations ( P < 0.05, two-tailed). To verify that the INS increase was specific"
+      }
+    },
+    {
+      "id": "chk-pass-tpj-f2f-listen",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Face-to-face TPJ-TPJ, listener-silent re-analysis. Printed t(20) = 4.126, P < 0.001 (two-tailed as stated in the text).",
+      "source_locator": {
+        "source_id": "pmc_pmc6008393",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "differences between the LA and LU pairs at TPJ-TPJ (two-sample t -test, CH3-CH3, face-to-face: t (20) = 4.126, P < 0.001, two-tailed; back-to-back: t (20) = 3.855, P < 0.001, two-tailed) and pSTC-TPJ (two-sample",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "20",
+          "4.126",
+          "0.001"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 4.126,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 20,
+        "p_decimals": 3,
+        "tails": 2,
+        "stat_decimals": 3
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Face-to-face TPJ-TPJ, listener-silent re-analysis t statistic",
+          "literal": "4.126"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Face-to-face TPJ-TPJ, listener-silent re-analysis degrees of freedom",
+          "literal": "20"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Face-to-face TPJ-TPJ, listener-silent re-analysis printed p",
+          "literal": "0.001"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "with FDR correction for all CH combinations ( P < 0.05). Significant results were followed by pairwise comparisons using two-sample t -test with FDR correction for all CH combinations ( P < 0.05, two-tailed). To verify that the INS increase was specific"
+      }
+    },
+    {
+      "id": "chk-pass-pstc-tpj-f2f",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Face-to-face pSTC-TPJ (CH7-CH3) LA vs LU. Printed t(20) = 3.878, P < 0.001 (two-tailed as stated in the text).",
+      "source_locator": {
+        "source_id": "pmc_pmc6008393",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "between the LA and LU pairs in the increase of INS at pSTC-TPJ (CH7-CH3) (two-sample t -test, t (20) = 3.878, P < 0.001, two-tailed). No other significant differences were found between the LA and LU pairs for",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "20",
+          "3.878",
+          "0.001"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 3.878,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 20,
+        "p_decimals": 3,
+        "tails": 2,
+        "stat_decimals": 3
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Face-to-face pSTC-TPJ (CH7-CH3) LA vs LU t statistic",
+          "literal": "3.878"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Face-to-face pSTC-TPJ (CH7-CH3) LA vs LU degrees of freedom",
+          "literal": "20"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Face-to-face pSTC-TPJ (CH7-CH3) LA vs LU printed p",
+          "literal": "0.001"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "with FDR correction for all CH combinations ( P < 0.05). Significant results were followed by pairwise comparisons using two-sample t -test with FDR correction for all CH combinations ( P < 0.05, two-tailed). To verify that the INS increase was specific"
+      }
+    },
+    {
+      "id": "chk-pass-pstc-tpj-f2f-only",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Face-to-face pSTC-TPJ re-analysis. Printed t(20) = 4.056, P < 0.001 (two-tailed as stated in the text).",
+      "source_locator": {
+        "source_id": "pmc_pmc6008393",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "3.855, P < 0.001, two-tailed) and pSTC-TPJ (two-sample t -test, CH7-CH3, face-to-face only: t (20) = 4.056, P < 0.001, two-tailed). Second, we analyzed the data from the single-speaker tasks. Results showed no",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "20",
+          "4.056",
+          "0.001"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 4.056,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 20,
+        "p_decimals": 3,
+        "tails": 2,
+        "stat_decimals": 3
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Face-to-face pSTC-TPJ re-analysis t statistic",
+          "literal": "4.056"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Face-to-face pSTC-TPJ re-analysis degrees of freedom",
+          "literal": "20"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Face-to-face pSTC-TPJ re-analysis printed p",
+          "literal": "0.001"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "with FDR correction for all CH combinations ( P < 0.05). Significant results were followed by pairwise comparisons using two-sample t -test with FDR correction for all CH combinations ( P < 0.05, two-tailed). To verify that the INS increase was specific"
+      }
+    },
+    {
+      "id": "chk-pass-ancova-f2f",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Face-to-face ANCOVA, LA vs LU with brain-to-speech covariates. Printed F (1, 15) = 7.056, P = 0.018 (two-tailed as stated in the text).",
+      "source_locator": {
+        "source_id": "pmc_pmc6008393",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "higher INS increase in the LA pairs than in the LU pairs in the face-to-face condition (ANCOVA, F (1, 15) = 7.056, P = 0.018). Also, in the back-to-back condition, even after adding the covariates, i.e., the INS increase",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "1",
+          "15",
+          "7.056",
+          "0.018"
+        ]
+      },
+      "params": {
+        "test_type": "f",
+        "stat": 7.056,
+        "reported_p": 0.018,
+        "p_operator": "=",
+        "df1": 1,
+        "df2": 15,
+        "p_decimals": 3,
+        "stat_decimals": 3
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Face-to-face ANCOVA, LA vs LU with brain-to-speech covariates t statistic",
+          "literal": "7.056"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Face-to-face ANCOVA, LA vs LU with brain-to-speech covariates degrees of freedom",
+          "literal": "1"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Face-to-face ANCOVA, LA vs LU with brain-to-speech covariates printed p",
+          "literal": "0.018"
+        },
+        "df2": {
+          "locator": 0,
+          "cell": "chk-pass-ancova-f2f denominator df",
+          "literal": "15"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "synchronization, the INS increases for CH combinations related to brain-to-speech synchronization were averaged and used as the covariates when comparing the INS increase between the LA and LU pairs using ANCOVA. Code availability All analyses were performed using Matlab R2016b, with standard functions"
+      }
+    },
+    {
+      "id": "chk-pass-ancova-b2b",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Back-to-back ANCOVA, LA vs LU with covariates. Printed F (1, 15) = 5.588, P = 0.032 (two-tailed as stated in the text).",
+      "source_locator": {
+        "source_id": "pmc_pmc6008393",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "TPJ-TPJ (CH3-CH3) was still significantly higher in the LA pairs than in the LU pairs (ANCOVA, F (1, 15) = 5.588, P = 0.032). In sum, these results excluded the possibility that the selectively enhanced INS at TPJ",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "1",
+          "15",
+          "5.588",
+          "0.032"
+        ]
+      },
+      "params": {
+        "test_type": "f",
+        "stat": 5.588,
+        "reported_p": 0.032,
+        "p_operator": "=",
+        "df1": 1,
+        "df2": 15,
+        "p_decimals": 3,
+        "stat_decimals": 3
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Back-to-back ANCOVA, LA vs LU with covariates t statistic",
+          "literal": "5.588"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Back-to-back ANCOVA, LA vs LU with covariates degrees of freedom",
+          "literal": "1"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Back-to-back ANCOVA, LA vs LU with covariates printed p",
+          "literal": "0.032"
+        },
+        "df2": {
+          "locator": 0,
+          "cell": "chk-pass-ancova-b2b denominator df",
+          "literal": "15"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "synchronization, the INS increases for CH combinations related to brain-to-speech synchronization were averaged and used as the covariates when comparing the INS increase between the LA and LU pairs using ANCOVA. Code availability All analyses were performed using Matlab R2016b, with standard functions"
+      }
+    },
+    {
+      "id": "chk-pass-omnibus",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Omnibus ANOVA main effect LA vs LU. Printed F (1, 20) = 42.097, P < 0.001 (two-tailed as stated in the text).",
+      "source_locator": {
+        "source_id": "pmc_pmc6008393",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "the temporal-parietal junction (TPJ, CH3) of the speaker and that of the listener (ANOVA, F (1, 20) = 42.097, P < 0.001). No other significant effects (either main effects or interactions) were found (ANOVA, P",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "1",
+          "20",
+          "42.097",
+          "0.001"
+        ]
+      },
+      "params": {
+        "test_type": "f",
+        "stat": 42.097,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 1,
+        "df2": 20,
+        "p_decimals": 3,
+        "stat_decimals": 3
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Omnibus ANOVA main effect LA vs LU t statistic",
+          "literal": "42.097"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Omnibus ANOVA main effect LA vs LU degrees of freedom",
+          "literal": "1"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Omnibus ANOVA main effect LA vs LU printed p",
+          "literal": "0.001"
+        },
+        "df2": {
+          "locator": 0,
+          "cell": "chk-pass-omnibus denominator df",
+          "literal": "20"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "with FDR correction for all CH combinations ( P < 0.05). Significant results were followed by pairwise comparisons using two-sample t -test with FDR correction for all CH combinations ( P < 0.05, two-tailed). To verify that the INS increase was specific"
+      }
+    },
+    {
+      "id": "chk-pass-b2s-back-ch5",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Back-to-back brain-to-speech, CH5 (listener). Printed t(14) = 4.618, P = 0.0004 (two-tailed as stated in the text).",
+      "source_locator": {
+        "source_id": "pmc_pmc6008393",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "frequency range as that in the face-to-face condition (i.e., around 0.8 Hz) (two-sample t -test, t (14) = 4.618, P = 0.0004, two-tailed). The back-to-back condition had an additional result at CH1 that covered the",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "14",
+          "4.618",
+          "0.0004"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 4.618,
+        "reported_p": 0.0004,
+        "p_operator": "=",
+        "df1": 14,
+        "p_decimals": 4,
+        "tails": 2,
+        "stat_decimals": 3
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Back-to-back brain-to-speech, CH5 (listener) t statistic",
+          "literal": "4.618"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Back-to-back brain-to-speech, CH5 (listener) degrees of freedom",
+          "literal": "14"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Back-to-back brain-to-speech, CH5 (listener) printed p",
+          "literal": "0.0004"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "CH-speech pairs over the full frequency ranges (11 pairs in total, 0.01-0.8 Hz) at P < 0.05 level, uncorrected results at a significance level of P < 0.0005 were reported (two-sample t -test, two-tailed). As expected, only the LA pairs had significant brain-to-speech"
+      }
+    },
+    {
+      "id": "chk-pass-b2s-back-ch1",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Back-to-back brain-to-speech, CH1 (listener). Printed t(14) = 4.569, P = 0.00044 (two-tailed as stated in the text).",
+      "source_locator": {
+        "source_id": "pmc_pmc6008393",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "inferior frontal cortex (IFC) at a lower frequency range of around 0.05 Hz (two-sample t -test, t (14) = 4.569, P = 0.00044, two-tailed) (Fig. 6a ). No significant results were found in the LU pairs. Also, no significant",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "14",
+          "4.569",
+          "0.00044"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 4.569,
+        "reported_p": 0.00044,
+        "p_operator": "=",
+        "df1": 14,
+        "p_decimals": 5,
+        "tails": 2,
+        "stat_decimals": 3
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Back-to-back brain-to-speech, CH1 (listener) t statistic",
+          "literal": "4.569"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Back-to-back brain-to-speech, CH1 (listener) degrees of freedom",
+          "literal": "14"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Back-to-back brain-to-speech, CH1 (listener) printed p",
+          "literal": "0.00044"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "CH-speech pairs over the full frequency ranges (11 pairs in total, 0.01-0.8 Hz) at P < 0.05 level, uncorrected results at a significance level of P < 0.0005 were reported (two-sample t -test, two-tailed). As expected, only the LA pairs had significant brain-to-speech"
+      }
+    },
+    {
+      "id": "chk-find-bts-ch5-f2f",
+      "check_type": "nhst",
+      "claimed_verdict": "DECISION_P_MISMATCH",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "CH5 face-to-face: printed t(14) = 4.425, P = 0.00049; recomputed two-tailed p at df 14 = 0.000576. The paper's stated uncorrected threshold is P < 0.0005, so the printed value passes it and the recomputed value does not.",
+      "source_locator": {
+        "source_id": "pmc_pmc6008393",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "and temporal auditory cortices at a frequency range of around 0.8 Hz (two-sample t -test, CH5: t (14) = 4.425, P = 0.00049, two-tailed; CH8: t (14) = 4.45, P = 0.00047, two-tailed; CH9: t (14) = 4.862, P = 0.00021,",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "14",
+          "4.425",
+          "0.00049"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 4.425,
+        "reported_p": 0.00049,
+        "p_operator": "=",
+        "df1": 14,
+        "p_decimals": 5,
+        "tails": 2,
+        "alpha": 0.0005,
+        "stat_decimals": 3
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Face-to-face CH5 brain-to-speech t statistic",
+          "literal": "4.425"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Face-to-face CH5 brain-to-speech degrees of freedom",
+          "literal": "14"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Face-to-face CH5 brain-to-speech printed p",
+          "literal": "0.00049"
+        }
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "CH-speech pairs over the full frequency ranges (11 pairs in total, 0.01-0.8 Hz) at P < 0.05 level, uncorrected results at a significance level of P < 0.0005 were reported (two-sample t -test, two-tailed). As expected, only the LA pairs had significant brain-to-speech",
+        "tailedness_verified": true
+      },
+      "counterfactual_summary": "Printed: t(14) = 4.425, P = 0.00049, two-tailed (text). Derived from the printed t and df = 14 (two-tailed Student t survival function): p = 0.000576, which rounds to 0.00058 and is above the paper's stated uncorrected threshold P < 0.0005. Benign alternative, df = 15 (not printed in this sentence): p = 0.000492, which rounds to 0.00049 and reproduces the printed value. The paper prints df = 14 for this test, so df = 15 is not a reading the paper supports, and the check is sealed as a discrepancy. A one-tailed reading (0.000288) is ruled out by the printed 'two-tailed'. Precision half-unit at five decimals is 0.000005, so the 0.00049 print cannot be reproduced at df = 14."
+    },
+    {
+      "id": "chk-find-bts-ch8-f2f",
+      "check_type": "nhst",
+      "claimed_verdict": "DECISION_P_MISMATCH",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "CH8 face-to-face: printed t(14) = 4.45, P = 0.00047; recomputed two-tailed p at df 14 = 0.000549. The paper's stated uncorrected threshold is P < 0.0005, so the printed value passes it and the recomputed value does not.",
+      "source_locator": {
+        "source_id": "pmc_pmc6008393",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "range of around 0.8 Hz (two-sample t -test, CH5: t (14) = 4.425, P = 0.00049, two-tailed; CH8: t (14) = 4.45, P = 0.00047, two-tailed; CH9: t (14) = 4.862, P = 0.00021, two-tailed; CH10: t (14) = 4.917, P = 0.00019,",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "14",
+          "4.45",
+          "0.00047"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 4.45,
+        "reported_p": 0.00047,
+        "p_operator": "=",
+        "df1": 14,
+        "p_decimals": 5,
+        "tails": 2,
+        "alpha": 0.0005,
+        "stat_decimals": 2
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Face-to-face CH8 brain-to-speech t statistic",
+          "literal": "4.45"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Face-to-face CH8 brain-to-speech degrees of freedom",
+          "literal": "14"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Face-to-face CH8 brain-to-speech printed p",
+          "literal": "0.00047"
+        }
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "CH-speech pairs over the full frequency ranges (11 pairs in total, 0.01-0.8 Hz) at P < 0.05 level, uncorrected results at a significance level of P < 0.0005 were reported (two-sample t -test, two-tailed). As expected, only the LA pairs had significant brain-to-speech",
+        "tailedness_verified": true
+      },
+      "counterfactual_summary": "Printed: t(14) = 4.45, P = 0.00047, two-tailed (text). Derived from the printed t and df = 14 (two-tailed Student t survival function): p = 0.000549, which rounds to 0.00055 and is above the paper's stated uncorrected threshold P < 0.0005. Benign alternative, df = 15 (not printed in this sentence): p = 0.000468, which rounds to 0.00047 and reproduces the printed value. The paper prints df = 14 for this test, so df = 15 is not a reading the paper supports, and the check is sealed as a discrepancy. A one-tailed reading (0.000275) is ruled out by the printed 'two-tailed'. Precision half-unit at five decimals is 0.000005, so the 0.00049 print cannot be reproduced at df = 14."
+    },
+    {
+      "id": "chk-find-bts-spk-ch4-f2f",
+      "check_type": "nhst",
+      "claimed_verdict": "DECISION_P_MISMATCH",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "Speaker CH4 face-to-face: printed t(14) = 4.41, P = 0.00049; recomputed two-tailed p at df 14 = 0.000593. The paper's stated uncorrected threshold is P < 0.0005, so the printed value passes it and the recomputed value does not.",
+      "source_locator": {
+        "source_id": "pmc_pmc6008393",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "listener’s brain (i.e., around 0.8 Hz) in both the face-to-face condition (two-sample t -test, t (14) = 4.41, P = 0.00049, two-tailed) and the back-to-back condition (two-sample t -test, t (14) = 4.606, P = 0.00039,",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "14",
+          "4.41",
+          "0.00049"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 4.41,
+        "reported_p": 0.00049,
+        "p_operator": "=",
+        "df1": 14,
+        "p_decimals": 5,
+        "tails": 2,
+        "alpha": 0.0005,
+        "stat_decimals": 2
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Face-to-face speaker CH4 brain-to-speech t statistic",
+          "literal": "4.41"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Face-to-face speaker CH4 brain-to-speech degrees of freedom",
+          "literal": "14"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Face-to-face speaker CH4 brain-to-speech printed p",
+          "literal": "0.00049"
+        }
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "CH-speech pairs over the full frequency ranges (11 pairs in total, 0.01-0.8 Hz) at P < 0.05 level, uncorrected results at a significance level of P < 0.0005 were reported (two-sample t -test, two-tailed). As expected, only the LA pairs had significant brain-to-speech",
+        "tailedness_verified": true
+      },
+      "counterfactual_summary": "Printed: t(14) = 4.41, P = 0.00049, two-tailed (text). Derived from the printed t and df = 14 (two-tailed Student t survival function): p = 0.000593, which rounds to 0.00059 and is above the paper's stated uncorrected threshold P < 0.0005. Benign alternative, df = 15 (not printed in this sentence): p = 0.000507, which rounds to 0.00051 and reproduces the printed value. The paper prints df = 14 for this test, so df = 15 is not a reading the paper supports, and the check is sealed as a discrepancy. A one-tailed reading (0.000297) is ruled out by the printed 'two-tailed'. Precision half-unit at five decimals is 0.000005, so the 0.00049 print cannot be reproduced at df = 14."
+    },
+    {
+      "id": "chk-find-bts-ch9-f2f",
+      "check_type": "nhst",
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "CH9 face-to-face: printed t(14) = 4.862, P = 0.00021; recomputed two-tailed p = 0.000252.",
+      "source_locator": {
+        "source_id": "pmc_pmc6008393",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "CH5: t (14) = 4.425, P = 0.00049, two-tailed; CH8: t (14) = 4.45, P = 0.00047, two-tailed; CH9: t (14) = 4.862, P = 0.00021, two-tailed; CH10: t (14) = 4.917, P = 0.00019, two-tailed). No CHs survived the thresholding",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "14",
+          "4.862",
+          "0.00021"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 4.862,
+        "reported_p": 0.00021,
+        "p_operator": "=",
+        "df1": 14,
+        "p_decimals": 5,
+        "tails": 2,
+        "stat_decimals": 3
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Face-to-face CH9 brain-to-speech t statistic",
+          "literal": "4.862"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Face-to-face CH9 brain-to-speech degrees of freedom",
+          "literal": "14"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Face-to-face CH9 brain-to-speech printed p",
+          "literal": "0.00021"
+        }
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "CH-speech pairs over the full frequency ranges (11 pairs in total, 0.01-0.8 Hz) at P < 0.05 level, uncorrected results at a significance level of P < 0.0005 were reported (two-sample t -test, two-tailed). As expected, only the LA pairs had significant brain-to-speech",
+        "tailedness_verified": true
+      },
+      "counterfactual_summary": "Printed: t(14) = 4.862, P = 0.00021, two-tailed (text). Derived two-tailed p at df = 14: 0.000252, which rounds to 0.00025, not 0.00021. At df = 15 the value is 0.000207, also not 0.00021 to five decimals, so no df reading reproduces this print. The gap is far below the paper's P < 0.05 and P < 0.0005 thresholds in both readings, so no significance decision changes. Half-unit at five decimals is 0.000005."
+    },
+    {
+      "id": "chk-find-bts-ch10-f2f",
+      "check_type": "nhst",
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "CH10 face-to-face: printed t(14) = 4.917, P = 0.00019; recomputed two-tailed p = 0.000227.",
+      "source_locator": {
+        "source_id": "pmc_pmc6008393",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "CH8: t (14) = 4.45, P = 0.00047, two-tailed; CH9: t (14) = 4.862, P = 0.00021, two-tailed; CH10: t (14) = 4.917, P = 0.00019, two-tailed). No CHs survived the thresholding at any frequency ranges in the LU pairs (two-sample",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "14",
+          "4.917",
+          "0.00019"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 4.917,
+        "reported_p": 0.00019,
+        "p_operator": "=",
+        "df1": 14,
+        "p_decimals": 5,
+        "tails": 2,
+        "stat_decimals": 3
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Face-to-face CH10 brain-to-speech t statistic",
+          "literal": "4.917"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Face-to-face CH10 brain-to-speech degrees of freedom",
+          "literal": "14"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Face-to-face CH10 brain-to-speech printed p",
+          "literal": "0.00019"
+        }
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "CH-speech pairs over the full frequency ranges (11 pairs in total, 0.01-0.8 Hz) at P < 0.05 level, uncorrected results at a significance level of P < 0.0005 were reported (two-sample t -test, two-tailed). As expected, only the LA pairs had significant brain-to-speech",
+        "tailedness_verified": true
+      },
+      "counterfactual_summary": "Printed: t(14) = 4.917, P = 0.00019, two-tailed (text). Derived two-tailed p at df = 14: 0.000227, which rounds to 0.00023, not 0.00019. At df = 15 the value is 0.000186, also not 0.00019 to five decimals, so no df reading reproduces this print. The gap is far below the paper's P < 0.05 and P < 0.0005 thresholds in both readings, so no significance decision changes. Half-unit at five decimals is 0.000005."
+    },
+    {
+      "id": "chk-find-bts-spk-ch4-b2b",
+      "check_type": "nhst",
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "Speaker CH4 back-to-back: printed t(14) = 4.606, P = 0.00039; recomputed two-tailed p = 0.000408.",
+      "source_locator": {
+        "source_id": "pmc_pmc6008393",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(14) = 4.41, P = 0.00049, two-tailed) and the back-to-back condition (two-sample t -test, t (14) = 4.606, P = 0.00039, two-tailed) (Fig. 6b ). Again, TPJ (CH3) did not show any significant brain-to-speech synchronization",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "14",
+          "4.606",
+          "0.00039"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 4.606,
+        "reported_p": 0.00039,
+        "p_operator": "=",
+        "df1": 14,
+        "p_decimals": 5,
+        "tails": 2,
+        "stat_decimals": 3
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Back-to-back speaker CH4 brain-to-speech t statistic",
+          "literal": "4.606"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Back-to-back speaker CH4 brain-to-speech degrees of freedom",
+          "literal": "14"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Back-to-back speaker CH4 brain-to-speech printed p",
+          "literal": "0.00039"
+        }
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "CH-speech pairs over the full frequency ranges (11 pairs in total, 0.01-0.8 Hz) at P < 0.05 level, uncorrected results at a significance level of P < 0.0005 were reported (two-sample t -test, two-tailed). As expected, only the LA pairs had significant brain-to-speech",
+        "tailedness_verified": true
+      },
+      "counterfactual_summary": "Printed: t(14) = 4.606, P = 0.00039, two-tailed (text). Derived two-tailed p at df = 14: 0.000408, which rounds to 0.00041, not 0.00039. At df = 15 the value is 0.000343, also not 0.00039 to five decimals, so no df reading reproduces this print. The gap is far below the paper's P < 0.05 and P < 0.0005 thresholds in both readings, so no significance decision changes. Half-unit at five decimals is 0.000005."
+    },
+    {
+      "id": "chk-find-tpj-b2b",
+      "check_type": "nhst",
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "Back-to-back TPJ-TPJ LA vs LU: printed t(20) = 3.756, P < 0.001; recomputed two-tailed p = 0.001244.",
+      "source_locator": {
+        "source_id": "pmc_pmc6008393",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "for the LU pairs (two-sample t -test, face-to-face: t (20) = 4.049, P < 0.001, two-tailed; back-to-back: t (20) = 3.756, P < 0.001, two-tailed) (Fig. 3a, b ). Compared with the back-to-back condition, the face-to-face condition",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "20",
+          "3.756",
+          "0.001"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 3.756,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 20,
+        "p_decimals": 3,
+        "tails": 2,
+        "stat_decimals": 3
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Back-to-back TPJ-TPJ LA vs LU t statistic",
+          "literal": "3.756"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Back-to-back TPJ-TPJ LA vs LU degrees of freedom",
+          "literal": "20"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Back-to-back TPJ-TPJ LA vs LU printed p bound",
+          "literal": "0.001"
+        }
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "with FDR correction for all CH combinations ( P < 0.05). Significant results were followed by pairwise comparisons using two-sample t -test with FDR correction for all CH combinations ( P < 0.05, two-tailed). To verify that the INS increase was specific",
+        "tailedness_verified": true
+      },
+      "counterfactual_summary": "Printed: t(20) = 3.756, P < 0.001, two-tailed (text). Derived two-tailed p at df = 20: 0.001244, which is above the printed bound of 0.001. The one-tailed value 0.000622 would satisfy the bound, but the text says two-tailed. The text applies FDR correction across all CH combinations; an FDR-adjusted p is never smaller than the raw p, so a correction cannot bring 0.001244 below 0.001. Df = 20 follows from the 21 groups stated in the Methods. No significance decision at P < 0.05 changes."
+    },
+    {
+      "id": "chk-find-pstc-tpj-single",
+      "check_type": "nhst",
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "Single-speaker pSTC-TPJ (CH7-CH3) LA vs LU: printed t(20) = 3.314, P < 0.001; recomputed two-tailed p = 0.003463.",
+      "source_locator": {
+        "source_id": "pmc_pmc6008393",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "LA and LU pairs showed a significant difference at pSTC-TPJ (CH7-CH3, two-sample t -test, t (20) = 3.314, P < 0.001, two-tailed), but the difference at pSTC-PFC (CH7-CH11) did not survive the FDR correction",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "20",
+          "3.314",
+          "0.001"
+        ]
+      },
+      "params": {
+        "test_type": "t",
+        "stat": 3.314,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 20,
+        "p_decimals": 3,
+        "tails": 2,
+        "stat_decimals": 3
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Single-speaker pSTC-TPJ (CH7-CH3) LA vs LU t statistic",
+          "literal": "3.314"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Single-speaker pSTC-TPJ (CH7-CH3) LA vs LU degrees of freedom",
+          "literal": "20"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Single-speaker pSTC-TPJ (CH7-CH3) LA vs LU printed p bound",
+          "literal": "0.001"
+        }
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "with FDR correction for all CH combinations ( P < 0.05). Significant results were followed by pairwise comparisons using two-sample t -test with FDR correction for all CH combinations ( P < 0.05, two-tailed). To verify that the INS increase was specific",
+        "tailedness_verified": true
+      },
+      "counterfactual_summary": "Printed: t(20) = 3.314, P < 0.001, two-tailed (text). Derived two-tailed p at df = 20: 0.003463, which is above the printed bound of 0.001. The one-tailed value 0.001732 would satisfy the bound, but the text says two-tailed. The text applies FDR correction across all CH combinations; an FDR-adjusted p is never smaller than the raw p, so a correction cannot bring 0.003463 below 0.001. Df = 20 follows from the 21 groups stated in the Methods. No significance decision at P < 0.05 changes."
+    },
+    {
+      "id": "chk-find-age-anova-df",
+      "check_type": "nhst",
+      "claimed_verdict": "DF_SAMPLE_SIZE_MISMATCH",
+      "description": "Age ANOVA across three roles: printed error df 62 against 60 for 63 participants in three groups",
+      "source_locator": {
+        "source_id": "pmc_pmc6008393",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "There were no significant differences across the three participants in age (ANOVA, F (2, 62) = 1.639, P = 0.203). Each participant group performed six tasks: two experimental conditions by three",
+        "xpath": ".//sec[@id='Sec9']",
+        "anchored_numbers": [
+          "2",
+          "62",
+          "1.639",
+          "0.203"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6008393",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "validation approach was applied to the tasks involving competing speech. That is, for each task, all 63 participants were randomly assigned to 21 new three-member groups, and then the INS analysis was re-conducted.",
+          "xpath": ".//sec[@id='Sec9']",
+          "anchored_numbers": [
+            "63"
+          ]
+        }
+      ],
+      "params": {
+        "test_type": "f",
+        "stat": 1.639,
+        "reported_p": 0.203,
+        "p_operator": "=",
+        "df1": 2,
+        "df2": 62,
+        "p_decimals": 3,
+        "stat_decimals": 3,
+        "stated_total_n": 63,
+        "num_groups_or_params": 3
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Age ANOVA F statistic",
+          "literal": "1.639"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Age ANOVA numerator df",
+          "literal": "2"
+        },
+        "df2": {
+          "locator": 0,
+          "cell": "Age ANOVA denominator df",
+          "literal": "62"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Age ANOVA printed P",
+          "literal": "0.203"
+        },
+        "stated_total_n": {
+          "locator": 1,
+          "cell": "Methods: number of participants",
+          "literal": "63"
+        }
+      },
+      "falsification_checks": {
+        "model_adjustment_checked": true,
+        "methods_quote": "There were no significant differences across the three participants in age (ANOVA, F (2, 62) = 1.639, P = 0.203). Each participant group performed six tasks: two experimental conditions by three",
+        "exclusions_searched": "The one excluded female group was removed before the 21 remaining groups (63 people) were formed. With that group restored, 66 people would give df 63, not 62. A repeated-measures reading with 21 groups gives an error df of 40."
+      },
+      "counterfactual_summary": "Three roles and 63 participants give an error df of 60; 62 is the total df (63 minus 1). The p value is 0.203 at either df at the printed rounding range, so the conclusion of no age difference is unchanged.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier3_minor_rounding"
+    }
+  ]
+}
