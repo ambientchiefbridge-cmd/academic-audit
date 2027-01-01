@@ -1,0 +1,1171 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc11329720",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "A transformer model reads sequences of retinal photographs to estimate the later risk of eye disease. The check recomputed the counts, weighted averages and censoring percentages in the paper's Table 1 and compared them with the text. Three text figures differ from Table 1: the AREDS image count (49,452 in the introduction, 49,592 in the table) and two OHTS figures (88.1% censored and 7.22 years, against 88.8% and 7.38 in the table). The table's own arithmetic reproduces, and these descriptive figures do not bear on the reported prediction accuracy.",
+  "work_meta": {
+    "title": "Harnessing the power of longitudinal medical imaging for eye disease prognosis using Transformer-based sequence modeling.",
+    "doi": "10.1038/s41746-024-01207-4",
+    "pmcid": "PMC11329720",
+    "openalex_id": "",
+    "pub_year": 2024,
+    "journal_name": "NPJ digital medicine",
+    "journal_issn": "2398-6352",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Gregory Holste",
+        "orcid": "0000-0002-5657-3081",
+        "position": "first"
+      },
+      {
+        "name": "Mingquan Lin",
+        "orcid": "0000-0003-0862-6588",
+        "position": "middle"
+      },
+      {
+        "name": "Ruiwen Zhou",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Fei Wang",
+        "orcid": "0000-0001-9459-9461",
+        "position": "middle"
+      },
+      {
+        "name": "Yifan Peng",
+        "orcid": "0000-0001-9309-8331",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Weill Cornell Medicine",
+        "ror": null
+      },
+      {
+        "name": "The University of Texas at Austin",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NEI NIH HHS",
+      "U.S. Department of Health & Human Services | NIH | National Eye Institute (NEI)",
+      "U.S. Department of Health & Human Services | NIH | National Eye Institute"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "check_id": "chk-ml-aareds-image-count-intro-vs-table1",
+      "role": "supporting",
+      "claim": "AREDS image count: introduction prints 49,452 images; the data description and Table 1 print 49,592 for the same AREDS dataset (difference 140 images).",
+      "location": ".//sec[@id='Sec1']",
+      "status": "discrepancy",
+      "reason": "Printed values disagree; sealed as a finding with the headline impact stated above."
+    },
+    {
+      "check_id": "chk-ml-ohts-censoring-text-vs-table1",
+      "role": "supporting",
+      "claim": "OHTS censoring rate: the data description prints 88.1% censored for the full OHTS dataset; Table 1 prints 2830 (88.8) censored of 3188 eyes in the OHTS overall column.",
+      "location": ".//sec[@id='Sec2']",
+      "status": "discrepancy",
+      "reason": "Printed values disagree; sealed as a finding with the headline impact stated above."
+    },
+    {
+      "check_id": "chk-ml-ohts-years-to-disease-text-vs-table1",
+      "role": "supporting",
+      "claim": "OHTS mean time to disease: the data description prints 7.22 years for the full OHTS dataset; Table 1 prints 7.38 (3.52) in the OHTS Total column (7.22 is the Training column).",
+      "location": ".//sec[@id='Sec2']",
+      "status": "discrepancy",
+      "reason": "Printed values disagree; sealed as a finding with the headline impact stated above."
+    },
+    {
+      "check_id": "chk-ml-aareds-visits-weighted-mean",
+      "role": "supporting",
+      "claim": "AREDS visits per eye: split means and SDs against the Total column (raw means, eye denominators).",
+      "location": ".//table-wrap[@id='Tab1']",
+      "status": "pass",
+      "reason": "Recomputed from the printed values; reproduces within the kernel tolerance."
+    },
+    {
+      "check_id": "chk-ml-aareds-years-observed-weighted-mean",
+      "role": "supporting",
+      "claim": "AREDS years observed per eye: split means and SDs against the Total column.",
+      "location": ".//table-wrap[@id='Tab1']",
+      "status": "pass",
+      "reason": "Recomputed from the printed values; reproduces within the kernel tolerance."
+    },
+    {
+      "check_id": "chk-ml-ohts-visits-weighted-mean",
+      "role": "supporting",
+      "claim": "OHTS visits per eye: split means and SDs against the Total column.",
+      "location": ".//table-wrap[@id='Tab1']",
+      "status": "pass",
+      "reason": "Recomputed from the printed values; reproduces within the kernel tolerance."
+    },
+    {
+      "check_id": "chk-ml-ohts-years-observed-weighted-mean",
+      "role": "supporting",
+      "claim": "OHTS years observed per eye: split means and SDs against the Total column.",
+      "location": ".//table-wrap[@id='Tab1']",
+      "status": "pass",
+      "reason": "Recomputed from the printed values; reproduces within the kernel tolerance."
+    },
+    {
+      "check_id": "chk-ml-aareds-censoring-partitions",
+      "role": "supporting",
+      "claim": "AREDS censored cases and censoring percentages by partition, each percentage against the eyes printed for that partition.",
+      "location": ".//table-wrap[@id='Tab1']",
+      "status": "pass",
+      "reason": "Recomputed from the printed values; reproduces within the kernel tolerance."
+    },
+    {
+      "check_id": "chk-ml-ohts-censoring-partitions",
+      "role": "supporting",
+      "claim": "OHTS censored cases and censoring percentages by partition, each percentage against the eyes printed for that partition.",
+      "location": ".//table-wrap[@id='Tab1']",
+      "status": "pass",
+      "reason": "Recomputed from the printed values; reproduces within the kernel tolerance."
+    },
+    {
+      "role": "primary",
+      "claim": "Table 1 dataset description: image, patient and eye counts, censoring counts and percentages, visits, years observed and years to disease",
+      "location": "Table 1",
+      "status": "inconclusive",
+      "reason": "Counts and percentages reproduce and the split means reproduce the Total column within rounding. Three text-against-table figures do not match and are sealed as findings."
+    },
+    {
+      "role": "primary",
+      "claim": "Concordance indices of the baseline and LTSA models with bootstrap 95 percent confidence intervals",
+      "location": "Results, AMD and POAG prognosis paragraphs",
+      "status": "inconclusive",
+      "reason": "The point estimates and intervals are computed from bootstrap resampling of the test set. The resampled values are not printed, so the estimates cannot be recomputed. The intervals contain each printed estimate (containment only, not counted as substantive)."
+    },
+    {
+      "role": "primary",
+      "claim": "One-sided Welch t-test P values for the LTSA versus baseline comparisons and the Bonferroni multiplier of 40",
+      "location": "Methods, statistical analysis; Results",
+      "status": "inconclusive",
+      "reason": "No t statistic or degrees of freedom are printed with the P values, so the nhst kernel cannot test them."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract and introduction: the LTSA model outperforms the single-image baseline in time-dependent concordance for late AMD and POAG prognosis",
+      "location": "Abstract and Introduction",
+      "status": "untested",
+      "reason": "The comparison rests on bootstrap concordance estimates that are not reproducible from the printed values. The dataset counts in the abstract are checked against Table 1 in the table items."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 as a whole: the reconciliation of counts, split means and SDs, and censoring percentages",
+      "location": "Table 1",
+      "status": "inconclusive",
+      "reason": "Every count sum and percentage reproduces. Per-row checks are listed as separate items; the three failing text-against-table values are the discrepancy items."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary results (full concordance tables by prediction and evaluation time) cited in the text",
+      "location": "Results, AMD and POAG prognosis paragraphs",
+      "status": "unavailable",
+      "reason": "Supplementary files were not downloaded, so the full concordance tables were not examined."
+    },
+    {
+      "role": "secondary",
+      "claim": "Attention analysis: last visit receives the highest attention in about 96 percent of cases; median normalized attention 0.864 and 0.812 for the two preceding visits",
+      "location": "Results, temporal attention paragraph",
+      "status": "inconclusive",
+      "reason": "Per-eye attention values are not printed, so the percentages cannot be recomputed from counts."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-ml-aareds-image-count-intro-vs-table1",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "AREDS image count: introduction prints 49,452 images; the data description and Table 1 print 49,592 for the same AREDS dataset (difference 140 images).",
+      "source_locator": {
+        "source_id": "pmc_pmc11329720",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "single last available image. This study leveraged two large, longitudinal imaging datasets: 49,452 images from 4274 participants from the Age-Related Eye Disease Study (AREDS) for late AMD prognosis and 30,932 images from",
+        "xpath": ".//sec[@id='Sec1']",
+        "anchored_numbers": [
+          "49",
+          "452",
+          "4274"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11329720",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Description of longitudinal eye disease datasets Total Training Validation Test AREDS (Late AMD) Images, n 49,592 34,399 5129 10,064 Patients, n 4274 2991 427 856 Eyes, n 7818 5461 782 1575 Visits, mean (sd)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "49",
+            "592"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Introduction, sentence beginning 'This study leveraged two large, longitudinal imaging datasets'",
+            "endpoint": "number of fundus images in the AREDS longitudinal dataset",
+            "time": "full follow-up of the dataset",
+            "arm": "not applicable (single dataset)",
+            "population": "AREDS participants in the analysis dataset (4274 participants)",
+            "adjustment": "none (raw count)",
+            "scale": "count",
+            "unit": "images",
+            "value": 49452,
+            "decimals": 0
+          },
+          "right": {
+            "location": "Table 1, Images, n row, AREDS Total column",
+            "endpoint": "number of fundus images in the AREDS longitudinal dataset",
+            "time": "full follow-up of the dataset",
+            "arm": "not applicable (single dataset)",
+            "population": "AREDS participants in the analysis dataset (4274 participants)",
+            "adjustment": "none (raw count)",
+            "scale": "count",
+            "unit": "images",
+            "value": 49592,
+            "decimals": 0
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Introduction text, printed 49,452 images",
+          "literal": "49,452"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 1 Images, n row, AREDS Total 49,592",
+          "literal": "49,592"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "The Data description (Sec2) prints 49,592 images from 4274 unique patients for AREDS, and Table 1 prints 49,592 as the AREDS total, equal to 34,399 + 5,129 + 10,064 = 49,592 (derived by summing the printed split counts). The introduction prints 49,452 for the same dataset, the same 4274 participants and the same unit. No other printed count gives 49,452.",
+        "alternative_explanation_checked": "A different image subset would explain a different total only if the paper described one; the Methods describe removal of final-visit images for the cohort that Table 1 counts, and no printed subset gives 49,452. The gap of 140 images is 0.28 percent of 49,592, far outside the half-unit rounding of an integer count (0.5 images). The paper does not state a reason for the different introduction figure, so the discrepancy is sealed as printed."
+      }
+    },
+    {
+      "id": "chk-ml-ohts-censoring-text-vs-table1",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "OHTS censoring rate: the data description prints 88.1% censored for the full OHTS dataset; Table 1 prints 2830 (88.8) censored of 3188 eyes in the OHTS overall column.",
+      "source_locator": {
+        "source_id": "pmc_pmc11329720",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "years with a minimum of 1 year between visits. Approximately 11.9% of eyes developed glaucoma (88.1% censored) in an average of 7.22 years. For model development and evaluation, each dataset was then",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "88.1"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11329720",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(3.60) 9.80 (3.61) Years observed, mean (sd) 9.20 (3.70) 9.14 (3.74) 9.41 (3.56) 9.29 (3.61) Censored cases, n (%) 2830 (88.8) 1966 (88.1) 289 (90.3) 575 (90.3) Years to disease, mean (sd) 7.38 (3.52) 7.22 (3.61) 7.71",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "2830",
+            "88.8"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Data description (Sec2), OHTS sentence beginning 'For OHTS, eyes were examined'",
+            "endpoint": "proportion of eyes censored before disease onset, OHTS dataset",
+            "time": "end of follow-up",
+            "arm": "not applicable (single dataset)",
+            "population": "OHTS eyes, full dataset (3188 eyes)",
+            "adjustment": "none (raw proportion)",
+            "scale": "percent of eyes",
+            "unit": "percent",
+            "value": 88.1,
+            "decimals": 1
+          },
+          "right": {
+            "location": "Table 1, Censored cases n (%) row, OHTS Total column",
+            "endpoint": "proportion of eyes censored before disease onset, OHTS dataset",
+            "time": "end of follow-up",
+            "arm": "not applicable (single dataset)",
+            "population": "OHTS eyes, full dataset (3188 eyes)",
+            "adjustment": "none (raw proportion)",
+            "scale": "percent of eyes",
+            "unit": "percent",
+            "value": 88.8,
+            "decimals": 1
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Data description text, printed 88.1% censored",
+          "literal": "88.1"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 1 OHTS Censored cases, Total column 2830 (88.8)",
+          "literal": "88.8"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "The sentence follows the full-dataset OHTS values (9.70 visits and 9.20 years, which equal the Table 1 OHTS Total column) and precedes the partitioning sentence, so it describes the full OHTS dataset. Table 1 Total column: 2830 of 3188 eyes censored, 88.8 percent. The printed 88.1 equals the Training column (1966 of 2231, 88.1 percent), not the Total column. The analogous AREDS sentence (87.8 percent) matches the AREDS Total column, which supports the full-dataset reading.",
+        "alternative_explanation_checked": "If the sentence were read as describing only the training partition, 88.1 percent would match Table 1, but the paper does not say that and the sentence precedes the partitioning. The Total column is 0.7 percentage points from the text value, a difference of 0.7 at one decimal, far outside the half-unit tolerance of 0.05. Treated as sealed as printed; the paper does not state which subset the sentence describes."
+      }
+    },
+    {
+      "id": "chk-ml-ohts-years-to-disease-text-vs-table1",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "OHTS mean time to disease: the data description prints 7.22 years for the full OHTS dataset; Table 1 prints 7.38 (3.52) in the OHTS Total column (7.22 is the Training column).",
+      "source_locator": {
+        "source_id": "pmc_pmc11329720",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "years with a minimum of 1 year between visits. Approximately 11.9% of eyes developed glaucoma (88.1% censored) in an average of 7.22 years. For model development and evaluation, each dataset was then",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "88.1"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11329720",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Censored cases, n (%) 2830 (88.8) 1966 (88.1) 289 (90.3) 575 (90.3) Years to disease, mean (sd) 7.38 (3.52) 7.22 (3.61) 7.71 (3.22) 7.94 (3.18) Characteristics of AREDS and OHTS longitudinal imaging",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "7.38",
+            "3.52"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Data description (Sec2), OHTS sentence beginning 'For OHTS, eyes were examined'",
+            "endpoint": "mean years to disease among eyes that developed the disease, OHTS dataset",
+            "time": "time from enrolment to disease onset",
+            "arm": "not applicable (single dataset)",
+            "population": "OHTS eyes with disease onset (uncensored eyes, full dataset)",
+            "adjustment": "none (raw mean)",
+            "scale": "years",
+            "unit": "years",
+            "value": 7.22,
+            "decimals": 2
+          },
+          "right": {
+            "location": "Table 1, Years to disease mean (sd) row, OHTS Total column",
+            "endpoint": "mean years to disease among eyes that developed the disease, OHTS dataset",
+            "time": "time from enrolment to disease onset",
+            "arm": "not applicable (single dataset)",
+            "population": "OHTS eyes with disease onset (uncensored eyes, full dataset)",
+            "adjustment": "none (raw mean)",
+            "scale": "years",
+            "unit": "years",
+            "value": 7.38,
+            "decimals": 2
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Data description text, printed 7.22 years",
+          "literal": "7.22"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 1 OHTS Years to disease, Total column 7.38 (3.52)",
+          "literal": "7.38"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Table 1 footnote: the number of years to develop the disease is computed only from uncensored eyes, the same population for the text sentence. The Total column prints 7.38 (3.52). The Training column prints 7.22 (3.61), which is the text value. The paper does not state that the sentence refers to the Training column.",
+        "alternative_explanation_checked": "Reading the sentence as a training-partition value would reconcile it with Table 1, but the sentence is not labelled as such and precedes the partitioning sentence. The gap is 0.16 years, far outside the half-unit tolerance of 0.005 years at two decimals. The check is sealed on the full-dataset reading that the paper's own structure indicates."
+      }
+    },
+    {
+      "id": "chk-ml-aareds-visits-weighted-mean",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "AREDS visits per eye: split means and SDs against the Total column (raw means, eye denominators).",
+      "source_locator": {
+        "source_id": "pmc_pmc11329720",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Validation Test AREDS (Late AMD) Images, n 49,592 34,399 5129 10,064 Patients, n 4274 2991 427 856 Eyes, n 7818 5461 782 1575 Visits, mean (sd) 6.34 (3.23) 6.30 (3.23) 6.56 (3.16) 6.39 (3.27) Years observed,",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "7818"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11329720",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Images, n 49,592 34,399 5129 10,064 Patients, n 4274 2991 427 856 Eyes, n 7818 5461 782 1575 Visits, mean (sd) 6.34 (3.23) 6.30 (3.23) 6.56 (3.16) 6.39 (3.27) Years observed, mean (sd) 6.47 (3.43) 6.44 (3.44) 6.63",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "6.34",
+            "3.23"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 5461,
+            "mean": 6.3,
+            "sd": 3.23
+          },
+          {
+            "n": 782,
+            "mean": 6.56,
+            "sd": 3.16
+          },
+          {
+            "n": 1575,
+            "mean": 6.39,
+            "sd": 3.27
+          }
+        ],
+        "total_n": 7818,
+        "total_mean": 6.34,
+        "total_sd": 3.23,
+        "mean_decimals": 2,
+        "sd_decimals": 2
+      },
+      "input_bindings": {
+        "subgroups.0.n": {
+          "locator": 0,
+          "cell": "AREDS visits split 0 n",
+          "literal": "5461"
+        },
+        "subgroups.0.mean": {
+          "locator": 0,
+          "cell": "AREDS visits split 0 mean",
+          "literal": "6.30"
+        },
+        "subgroups.0.sd": {
+          "locator": 0,
+          "cell": "AREDS visits split 0 sd",
+          "literal": "3.23"
+        },
+        "subgroups.1.n": {
+          "locator": 0,
+          "cell": "AREDS visits split 1 n",
+          "literal": "782"
+        },
+        "subgroups.1.mean": {
+          "locator": 0,
+          "cell": "AREDS visits split 1 mean",
+          "literal": "6.56"
+        },
+        "subgroups.1.sd": {
+          "locator": 0,
+          "cell": "AREDS visits split 1 sd",
+          "literal": "3.16"
+        },
+        "subgroups.2.n": {
+          "locator": 0,
+          "cell": "AREDS visits split 2 n",
+          "literal": "1575"
+        },
+        "subgroups.2.mean": {
+          "locator": 0,
+          "cell": "AREDS visits split 2 mean",
+          "literal": "6.39"
+        },
+        "subgroups.2.sd": {
+          "locator": 0,
+          "cell": "AREDS visits split 2 sd",
+          "literal": "3.27"
+        },
+        "total_n": {
+          "locator": 0,
+          "cell": "AREDS Eyes Total n",
+          "literal": "7818"
+        },
+        "total_mean": {
+          "locator": 0,
+          "cell": "AREDS visits Total mean",
+          "literal": "6.34"
+        },
+        "total_sd": {
+          "locator": 0,
+          "cell": "AREDS visits Total sd",
+          "literal": "3.23"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The number of visits and years observed are reported per eye since each eye can possess a distinct disease status."
+      }
+    },
+    {
+      "id": "chk-ml-aareds-years-observed-weighted-mean",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "AREDS years observed per eye: split means and SDs against the Total column.",
+      "source_locator": {
+        "source_id": "pmc_pmc11329720",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Validation Test AREDS (Late AMD) Images, n 49,592 34,399 5129 10,064 Patients, n 4274 2991 427 856 Eyes, n 7818 5461 782 1575 Visits, mean (sd) 6.34 (3.23) 6.30 (3.23) 6.56 (3.16) 6.39 (3.27) Years observed,",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "7818"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11329720",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Eyes, n 7818 5461 782 1575 Visits, mean (sd) 6.34 (3.23) 6.30 (3.23) 6.56 (3.16) 6.39 (3.27) Years observed, mean (sd) 6.47 (3.43) 6.44 (3.44) 6.63 (3.33) 6.50 (3.46) Censored cases, n (%) 6862 (87.8) 4777 (87.5) 695 (88.9) 1390 (88.3) Years to disease, mean",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "6.47",
+            "3.43",
+            "6.44",
+            "3.44",
+            "6.63",
+            "3.33"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 5461,
+            "mean": 6.44,
+            "sd": 3.44
+          },
+          {
+            "n": 782,
+            "mean": 6.63,
+            "sd": 3.33
+          },
+          {
+            "n": 1575,
+            "mean": 6.5,
+            "sd": 3.46
+          }
+        ],
+        "total_n": 7818,
+        "total_mean": 6.47,
+        "total_sd": 3.43,
+        "mean_decimals": 2,
+        "sd_decimals": 2
+      },
+      "input_bindings": {
+        "subgroups.0.n": {
+          "locator": 0,
+          "cell": "AREDS years observed split 0 n",
+          "literal": "5461"
+        },
+        "subgroups.0.mean": {
+          "locator": 1,
+          "cell": "AREDS years observed split 0 mean",
+          "literal": "6.44"
+        },
+        "subgroups.0.sd": {
+          "locator": 1,
+          "cell": "AREDS years observed split 0 sd",
+          "literal": "3.44"
+        },
+        "subgroups.1.n": {
+          "locator": 0,
+          "cell": "AREDS years observed split 1 n",
+          "literal": "782"
+        },
+        "subgroups.1.mean": {
+          "locator": 1,
+          "cell": "AREDS years observed split 1 mean",
+          "literal": "6.63"
+        },
+        "subgroups.1.sd": {
+          "locator": 1,
+          "cell": "AREDS years observed split 1 sd",
+          "literal": "3.33"
+        },
+        "subgroups.2.n": {
+          "locator": 0,
+          "cell": "AREDS years observed split 2 n",
+          "literal": "1575"
+        },
+        "subgroups.2.mean": {
+          "locator": 1,
+          "cell": "AREDS years observed split 2 mean",
+          "literal": "6.50"
+        },
+        "subgroups.2.sd": {
+          "locator": 1,
+          "cell": "AREDS years observed split 2 sd",
+          "literal": "3.46"
+        },
+        "total_n": {
+          "locator": 0,
+          "cell": "AREDS Eyes Total n",
+          "literal": "7818"
+        },
+        "total_mean": {
+          "locator": 1,
+          "cell": "AREDS years observed Total mean",
+          "literal": "6.47"
+        },
+        "total_sd": {
+          "locator": 1,
+          "cell": "AREDS years observed Total sd",
+          "literal": "3.43"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The number of visits and years observed are reported per eye since each eye can possess a distinct disease status."
+      }
+    },
+    {
+      "id": "chk-ml-ohts-visits-weighted-mean",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "OHTS visits per eye: split means and SDs against the Total column.",
+      "source_locator": {
+        "source_id": "pmc_pmc11329720",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(3.19) 4.97 (3.12) OHTS (POAG) Images, n 30,932 21,525 3166 6241 Patients, n 1597 1117 160 320 Eyes, n 3188 2231 320 637 Visits, mean (sd) 9.70 (3.68) 9.65 (3.71) 9.89 (3.60) 9.80 (3.61) Years observed,",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "3188"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11329720",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Images, n 30,932 21,525 3166 6241 Patients, n 1597 1117 160 320 Eyes, n 3188 2231 320 637 Visits, mean (sd) 9.70 (3.68) 9.65 (3.71) 9.89 (3.60) 9.80 (3.61) Years observed, mean (sd) 9.20 (3.70) 9.14 (3.74) 9.41",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "9.70",
+            "3.68"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 2231,
+            "mean": 9.65,
+            "sd": 3.71
+          },
+          {
+            "n": 320,
+            "mean": 9.89,
+            "sd": 3.6
+          },
+          {
+            "n": 637,
+            "mean": 9.8,
+            "sd": 3.61
+          }
+        ],
+        "total_n": 3188,
+        "total_mean": 9.7,
+        "total_sd": 3.68,
+        "mean_decimals": 2,
+        "sd_decimals": 2
+      },
+      "input_bindings": {
+        "subgroups.0.n": {
+          "locator": 0,
+          "cell": "OHTS visits split 0 n",
+          "literal": "2231"
+        },
+        "subgroups.0.mean": {
+          "locator": 0,
+          "cell": "OHTS visits split 0 mean",
+          "literal": "9.65"
+        },
+        "subgroups.0.sd": {
+          "locator": 0,
+          "cell": "OHTS visits split 0 sd",
+          "literal": "3.71"
+        },
+        "subgroups.1.n": {
+          "locator": 0,
+          "cell": "OHTS visits split 1 n",
+          "literal": "320"
+        },
+        "subgroups.1.mean": {
+          "locator": 0,
+          "cell": "OHTS visits split 1 mean",
+          "literal": "9.89"
+        },
+        "subgroups.1.sd": {
+          "locator": 0,
+          "cell": "OHTS visits split 1 sd",
+          "literal": "3.60"
+        },
+        "subgroups.2.n": {
+          "locator": 0,
+          "cell": "OHTS visits split 2 n",
+          "literal": "637"
+        },
+        "subgroups.2.mean": {
+          "locator": 0,
+          "cell": "OHTS visits split 2 mean",
+          "literal": "9.80"
+        },
+        "subgroups.2.sd": {
+          "locator": 0,
+          "cell": "OHTS visits split 2 sd",
+          "literal": "3.61"
+        },
+        "total_n": {
+          "locator": 0,
+          "cell": "OHTS Eyes Total n",
+          "literal": "3188"
+        },
+        "total_mean": {
+          "locator": 0,
+          "cell": "OHTS visits Total mean",
+          "literal": "9.70"
+        },
+        "total_sd": {
+          "locator": 0,
+          "cell": "OHTS visits Total sd",
+          "literal": "3.68"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The number of visits and years observed are reported per eye since each eye can possess a distinct disease status."
+      }
+    },
+    {
+      "id": "chk-ml-ohts-years-observed-weighted-mean",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "OHTS years observed per eye: split means and SDs against the Total column.",
+      "source_locator": {
+        "source_id": "pmc_pmc11329720",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(3.19) 4.97 (3.12) OHTS (POAG) Images, n 30,932 21,525 3166 6241 Patients, n 1597 1117 160 320 Eyes, n 3188 2231 320 637 Visits, mean (sd) 9.70 (3.68) 9.65 (3.71) 9.89 (3.60) 9.80 (3.61) Years observed,",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "3188"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11329720",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Eyes, n 3188 2231 320 637 Visits, mean (sd) 9.70 (3.68) 9.65 (3.71) 9.89 (3.60) 9.80 (3.61) Years observed, mean (sd) 9.20 (3.70) 9.14 (3.74) 9.41 (3.56) 9.29 (3.61) Censored cases, n (%) 2830 (88.8) 1966 (88.1) 289 (90.3) 575 (90.3) Years to disease, mean",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "9.20",
+            "3.70",
+            "9.14",
+            "3.74",
+            "9.41",
+            "3.56"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 2231,
+            "mean": 9.14,
+            "sd": 3.74
+          },
+          {
+            "n": 320,
+            "mean": 9.41,
+            "sd": 3.56
+          },
+          {
+            "n": 637,
+            "mean": 9.29,
+            "sd": 3.61
+          }
+        ],
+        "total_n": 3188,
+        "total_mean": 9.2,
+        "total_sd": 3.7,
+        "mean_decimals": 2,
+        "sd_decimals": 2
+      },
+      "input_bindings": {
+        "subgroups.0.n": {
+          "locator": 0,
+          "cell": "OHTS years observed split 0 n",
+          "literal": "2231"
+        },
+        "subgroups.0.mean": {
+          "locator": 1,
+          "cell": "OHTS years observed split 0 mean",
+          "literal": "9.14"
+        },
+        "subgroups.0.sd": {
+          "locator": 1,
+          "cell": "OHTS years observed split 0 sd",
+          "literal": "3.74"
+        },
+        "subgroups.1.n": {
+          "locator": 0,
+          "cell": "OHTS years observed split 1 n",
+          "literal": "320"
+        },
+        "subgroups.1.mean": {
+          "locator": 1,
+          "cell": "OHTS years observed split 1 mean",
+          "literal": "9.41"
+        },
+        "subgroups.1.sd": {
+          "locator": 1,
+          "cell": "OHTS years observed split 1 sd",
+          "literal": "3.56"
+        },
+        "subgroups.2.n": {
+          "locator": 0,
+          "cell": "OHTS years observed split 2 n",
+          "literal": "637"
+        },
+        "subgroups.2.mean": {
+          "locator": 1,
+          "cell": "OHTS years observed split 2 mean",
+          "literal": "9.29"
+        },
+        "subgroups.2.sd": {
+          "locator": 0,
+          "cell": "OHTS years observed split 2 sd",
+          "literal": "3.61"
+        },
+        "total_n": {
+          "locator": 0,
+          "cell": "OHTS Eyes Total n",
+          "literal": "3188"
+        },
+        "total_mean": {
+          "locator": 1,
+          "cell": "OHTS years observed Total mean",
+          "literal": "9.20"
+        },
+        "total_sd": {
+          "locator": 1,
+          "cell": "OHTS years observed Total sd",
+          "literal": "3.70"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The number of visits and years observed are reported per eye since each eye can possess a distinct disease status."
+      }
+    },
+    {
+      "id": "chk-ml-aareds-censoring-partitions",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "AREDS censored cases and censoring percentages by partition, each percentage against the eyes printed for that partition.",
+      "source_locator": {
+        "source_id": "pmc_pmc11329720",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Validation Test AREDS (Late AMD) Images, n 49,592 34,399 5129 10,064 Patients, n 4274 2991 427 856 Eyes, n 7818 5461 782 1575 Visits, mean (sd) 6.34 (3.23) 6.30 (3.23) 6.56 (3.16) 6.39 (3.27) Years observed,",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "7818"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11329720",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(3.16) 6.39 (3.27) Years observed, mean (sd) 6.47 (3.43) 6.44 (3.44) 6.63 (3.33) 6.50 (3.46) Censored cases, n (%) 6862 (87.8) 4777 (87.5) 695 (88.9) 1390 (88.3) Years to disease, mean (sd) 5.27 (3.18) 5.27 (3.18) 5.84 (3.19) 4.97 (3.12) OHTS (POAG) Images,",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "6862",
+            "87.8",
+            "4777",
+            "87.5",
+            "695",
+            "88.9"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            4777,
+            695,
+            1390
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 4777,
+            "denominator": 5461,
+            "reported_pct": 87.5,
+            "decimals": 1
+          },
+          {
+            "count": 695,
+            "denominator": 782,
+            "reported_pct": 88.9,
+            "decimals": 1
+          },
+          {
+            "count": 1390,
+            "denominator": 1575,
+            "reported_pct": 88.3,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 1,
+          "cell": "AREDS censored cases, Training column",
+          "literal": "4777"
+        },
+        "reported_percentages.0.count": {
+          "locator": 1,
+          "cell": "AREDS censored cases, Training column",
+          "literal": "4777"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "AREDS eyes, Training column",
+          "literal": "5461"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 1,
+          "cell": "AREDS censoring percent, Training column",
+          "literal": "87.5"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "AREDS censored cases, Validation column",
+          "literal": "695"
+        },
+        "reported_percentages.1.count": {
+          "locator": 1,
+          "cell": "AREDS censored cases, Validation column",
+          "literal": "695"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 0,
+          "cell": "AREDS eyes, Validation column",
+          "literal": "782"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 1,
+          "cell": "AREDS censoring percent, Validation column",
+          "literal": "88.9"
+        },
+        "table.0.2": {
+          "locator": 1,
+          "cell": "AREDS censored cases, Test column",
+          "literal": "1390"
+        },
+        "reported_percentages.2.count": {
+          "locator": 1,
+          "cell": "AREDS censored cases, Test column",
+          "literal": "1390"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 0,
+          "cell": "AREDS eyes, Test column",
+          "literal": "1575"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 1,
+          "cell": "AREDS censoring percent, Test column",
+          "literal": "88.3"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The censoring rate is reported as a percentage of the number of unique eyes in the dataset."
+      }
+    },
+    {
+      "id": "chk-ml-ohts-censoring-partitions",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "OHTS censored cases and censoring percentages by partition, each percentage against the eyes printed for that partition.",
+      "source_locator": {
+        "source_id": "pmc_pmc11329720",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(3.19) 4.97 (3.12) OHTS (POAG) Images, n 30,932 21,525 3166 6241 Patients, n 1597 1117 160 320 Eyes, n 3188 2231 320 637 Visits, mean (sd) 9.70 (3.68) 9.65 (3.71) 9.89 (3.60) 9.80 (3.61) Years observed,",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "3188"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11329720",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(3.60) 9.80 (3.61) Years observed, mean (sd) 9.20 (3.70) 9.14 (3.74) 9.41 (3.56) 9.29 (3.61) Censored cases, n (%) 2830 (88.8) 1966 (88.1) 289 (90.3) 575 (90.3) Years to disease, mean (sd) 7.38 (3.52) 7.22 (3.61) 7.71 (3.22) 7.94 (3.18) Characteristics",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "2830",
+            "88.8",
+            "1966",
+            "88.1",
+            "289",
+            "90.3"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            1966,
+            289,
+            575
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 1966,
+            "denominator": 2231,
+            "reported_pct": 88.1,
+            "decimals": 1
+          },
+          {
+            "count": 289,
+            "denominator": 320,
+            "reported_pct": 90.3,
+            "decimals": 1
+          },
+          {
+            "count": 575,
+            "denominator": 637,
+            "reported_pct": 90.3,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 1,
+          "cell": "OHTS censored cases, Training column",
+          "literal": "1966"
+        },
+        "reported_percentages.0.count": {
+          "locator": 1,
+          "cell": "OHTS censored cases, Training column",
+          "literal": "1966"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "OHTS eyes, Training column",
+          "literal": "2231"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 1,
+          "cell": "OHTS censoring percent, Training column",
+          "literal": "88.1"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "OHTS censored cases, Validation column",
+          "literal": "289"
+        },
+        "reported_percentages.1.count": {
+          "locator": 1,
+          "cell": "OHTS censored cases, Validation column",
+          "literal": "289"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 0,
+          "cell": "OHTS eyes, Validation column",
+          "literal": "320"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 1,
+          "cell": "OHTS censoring percent, Validation column",
+          "literal": "90.3"
+        },
+        "table.0.2": {
+          "locator": 1,
+          "cell": "OHTS censored cases, Test column",
+          "literal": "575"
+        },
+        "reported_percentages.2.count": {
+          "locator": 1,
+          "cell": "OHTS censored cases, Test column",
+          "literal": "575"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 0,
+          "cell": "OHTS eyes, Test column",
+          "literal": "637"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 1,
+          "cell": "OHTS censoring percent, Test column",
+          "literal": "90.3"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The censoring rate is reported as a percentage of the number of unique eyes in the dataset."
+      }
+    }
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "severity_tier": "tier2_table_arithmetic",
+  "headline_finding_note": "The three sealed mismatches are digit-level differences in the dataset description. The prediction comparison does not rely on them, so the impact is stated as not affecting the headline.",
+  "prior_scrutiny": {
+    "status": "prior_scrutiny",
+    "kinds": [
+      "published_correction"
+    ],
+    "earliest_date": "2024-09-09",
+    "sources": [
+      "https://doi.org/10.1038/s41746-024-01243-0",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11385618/"
+    ],
+    "summary": "Author Correction dated 2024-09-09 to this paper. The notice corrects the affiliation of one author only and reports no change to any number in the paper."
+  }
+}
