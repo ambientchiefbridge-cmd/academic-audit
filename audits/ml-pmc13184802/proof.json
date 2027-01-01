@@ -1,0 +1,487 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc13184802",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "The MARC paper prints a training count of 3,205 and a test count of 801 that add to 4,006, while the same sentence says the dataset has 4,007 compounds. One framework percentage is printed as 3% for 1 of 28, but 1 of 28 is 3.57%, which rounds to 4%. The other framework percentages (61%, 29%, 7%) and the 263 of 544 (48%) reproduce exactly.",
+  "affects": [
+    "Results",
+    "Materials and methods"
+  ],
+  "work_meta": {
+    "title": "Molecular arms race classifier for decrypting venom peptide and ion channel interactions.",
+    "doi": "10.1039/d5dd00498e",
+    "pmcid": "PMC13184802",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "Digital discovery",
+    "journal_issn": "2635-098X",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Favour Achimba",
+        "orcid": "0000-0003-1051-1480",
+        "position": "first"
+      },
+      {
+        "name": "Arezoo Bybordi",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Mariam Gelashvili",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Jessy Ramirez",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Mandë Holford",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "City University of New York NY USA",
+        "ror": null
+      },
+      {
+        "name": "Hunter College",
+        "ror": null
+      },
+      {
+        "name": "Harvard University Cambridge MA USA mholford@fas.harvard.edu",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCCIH NIH HHS",
+      "NCI NIH HHS",
+      "National Cancer Institute",
+      "National Institutes of Health"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Classifier performance and the 80/20 split of 4007 venom compounds used to train and test MARC",
+      "location": "Results, first paragraphs; Materials and methods, machine learning section",
+      "status": "discrepancy",
+      "check_id": "chk-3-train-test-split-sum"
+    },
+    {
+      "role": "primary",
+      "claim": "Framework percentages for K+ channel targeting teretoxins (17, 8, 1, 2 of 28) and the 263 of 544 K+ compounds",
+      "location": "Results, framework paragraph",
+      "status": "discrepancy",
+      "check_id": "chk-2-framework-22-three-percent"
+    },
+    {
+      "role": "primary",
+      "claim": "Framework 9 (61%, 17 of 28), frameworks 33 (29%) and novel (7%), and 263 of 544 (48%)",
+      "location": "Results, framework paragraph",
+      "status": "pass",
+      "check_id": "chk-1-framework-cells-reproduce"
+    },
+    {
+      "role": "primary",
+      "claim": "263 of 544 K+ channel targeting compounds is 48%",
+      "location": "Results, framework paragraph",
+      "status": "pass",
+      "check_id": "chk-4-text-263-of-544"
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: MARC predicts ion channel targets of venom peptides and is evaluated with accuracy, precision, recall and F1",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "The abstract prints no numerical value that the kernel can test. Its methodological claims are qualitative."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 summary of organisms and molecular targets in the training and testing sets, with sum margins and total",
+      "location": "Table 1",
+      "status": "unavailable",
+      "reason": "Table 1 is a graphic in the source XML. The image was not retrieved, so its cell values and margins were not read. The class totals printed in the text (696, 544, 220, 2547; sum 4007) were tested instead."
+    },
+    {
+      "role": "table",
+      "claim": "Figure 2A accuracy, precision, recall and F1 per model",
+      "location": "Figure 2A",
+      "status": "unavailable",
+      "reason": "Figure graphic not retrieved. Plotted values were not read, and the text does not print them."
+    },
+    {
+      "role": "table",
+      "claim": "Figure 2B and Figure 2C micro-average AUC values 0.80 and 0.98 or 0.99",
+      "location": "Figure 2B and legend; Results paragraph on AUC",
+      "status": "explained",
+      "reason": "Text reads 0.98 and the legend 0.99 for the same panel. The 0.01 gap equals the two half-units of the printed precision, so it is within tolerance. The 0.80 value agrees in both places."
+    },
+    {
+      "role": "text",
+      "claim": "Introduction UniProt counts: 810 (about 6%) of 13,267 and 368 (about 35%) of 1037",
+      "location": "Introduction",
+      "status": "explained",
+      "reason": "Recomputed by hand: 810/13267 = 6.10%, and 368/1037 = 35.49%. Both round to the printed values. Not sealed because they reproduce."
+    },
+    {
+      "role": "text",
+      "claim": "Class totals 696 + 544 + 220 + 2547 = 4007 and the split 3205 + 801",
+      "location": "Materials and methods; Results",
+      "status": "discrepancy",
+      "check_id": "chk-3-train-test-split-sum",
+      "reason": "The class totals sum to the printed 4007. The split counts sum to 4006."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary data and code archive for the split and the metrics",
+      "location": "Data availability statement (Zenodo and GitHub records)",
+      "status": "unavailable",
+      "reason": "Not retrieved. Any site- or class-level split counts in it could bear on the split discrepancy."
+    },
+    {
+      "role": "text",
+      "claim": "Stratified 80/20 split with SMOTE on the training set",
+      "location": "Materials and methods",
+      "status": "untested",
+      "reason": "The method is qualitative. Per-class split counts are not printed, so stratification cannot be recomputed."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1-framework-cells-reproduce",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13184802",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "in our consolidated dataset with that of the teretoxins targeting K + channels ( Fig. 3B ). Framework 9 was the most abundant, representing 61% of the K + channel targeting teretoxins (17 out of 28) and 48% of the total",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "17",
+          "28",
+          "61"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13184802",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "544). Other major conotoxin frameworks observed included framework 33 (29%, 8 out of 28), framework 22 (3%, 1 out of 28), and a novel framework (7%, 2 out of 28). Clustering the K + channel targeting teretoxins",
+          "xpath": ".//body",
+          "anchored_numbers": [
+            "8",
+            "28",
+            "29",
+            "2",
+            "7"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            17,
+            8,
+            2
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 17,
+            "denominator": 28,
+            "reported_pct": 61.0,
+            "decimals": 0
+          },
+          {
+            "count": 8,
+            "denominator": 28,
+            "reported_pct": 29.0,
+            "decimals": 0
+          },
+          {
+            "count": 2,
+            "denominator": 28,
+            "reported_pct": 7.0,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "K+ teretoxin framework 9 count (17 out of 28)",
+          "literal": "17"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "K+ teretoxin framework 33 count (8 out of 28)",
+          "literal": "8"
+        },
+        "table.0.2": {
+          "locator": 1,
+          "cell": "K+ teretoxin novel framework count (2 out of 28)",
+          "literal": "2"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "framework 9 count",
+          "literal": "17"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "framework 9 denominator",
+          "literal": "28"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "framework 9 printed percentage",
+          "literal": "61"
+        },
+        "reported_percentages.1.count": {
+          "locator": 1,
+          "cell": "framework 33 count",
+          "literal": "8"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "framework 33 denominator",
+          "literal": "28"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 1,
+          "cell": "framework 33 printed percentage",
+          "literal": "29"
+        },
+        "reported_percentages.2.count": {
+          "locator": 1,
+          "cell": "novel framework count",
+          "literal": "2"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "novel framework denominator",
+          "literal": "28"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 1,
+          "cell": "novel framework printed percentage",
+          "literal": "7"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "in our consolidated dataset with that of the teretoxins targeting K + channels ( Fig. 3B ). Framework 9 was the most abundant, representing 61% of the K + channel targeting teretoxins (17 out of 28) and 48% of the total"
+      }
+    },
+    {
+      "id": "chk-2-framework-22-three-percent",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "Framework 22 is printed as 3% (1 out of 28). One of 28 is 3.57%, which rounds to 4% at whole-number precision. No integer count out of 28 rounds to 3%.",
+      "source_locator": {
+        "source_id": "pmc_pmc13184802",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "544). Other major conotoxin frameworks observed included framework 33 (29%, 8 out of 28), framework 22 (3%, 1 out of 28), and a novel framework (7%, 2 out of 28). Clustering the K + channel targeting teretoxins",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "1",
+          "3",
+          "28"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            1
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 1,
+            "denominator": 28,
+            "reported_pct": 3.0,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "framework 22 count (1 out of 28)",
+          "literal": "1"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "framework 22 count",
+          "literal": "1"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "framework 22 denominator",
+          "literal": "28"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "framework 22 printed percentage",
+          "literal": "3"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "Checked the results paragraph on K+ channel targeting teretoxin frameworks, the Fig. 3 legend and the article's table and figure legends in the JATS XML. No footnote or legend gives a different denominator for the framework counts. The same paragraph prints 28 as the total in four places, and the four framework counts (17, 8, 1, 2) sum to 28.",
+        "missing_data_footnote_quote": "representing 61% of the K + channel targeting teretoxins (17 out of 28)"
+      }
+    },
+    {
+      "id": "chk-3-train-test-split-sum",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "The printed training count (3205) and testing count (801) sum to 4006, but the same sentence and the Methods state the dataset has 4007 compounds. The two printed parts are one short of the printed total. Changing the training count from 3205 to 3206 would close the gap.",
+      "source_locator": {
+        "source_id": "pmc_pmc13184802",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "MARC was trained using a multi-class classifier on sequences of 3205 (out of 4007; 80%) and tested on 801 (out of 4007; 20%) benchmarked venom compounds confirmed to interact with Na + , K + , and Ca 2+ channels or",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "3205",
+          "801",
+          "4007",
+          "80",
+          "20"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13184802",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "diverse library of venom peptides and proteins For the testing and training of the MARC model, we examined 4007 venom compounds, not including teretoxins, from over 500 species of venomous snakes, scorpions, spiders, cone",
+          "xpath": ".//body",
+          "anchored_numbers": [
+            "4007"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc13184802",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(SMOTE). 44 In our dataset, the total sample/venom compound counts for each class are as follows: sodium (Na + ): 696, potassium (K + ): 544, calcium (Ca 2+ ): 220, and non-ion channel targeting: 2547. The number",
+          "xpath": ".//body",
+          "anchored_numbers": [
+            "696",
+            "544",
+            "220",
+            "2547"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc13184802",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "of ion channel targeting venom compounds and non-ion channel targeting venom compounds is divided into a training (80%) and a testing (20%) set. We used stratified sampling to split the dataset into training and test sets with an 80 :",
+          "xpath": ".//body",
+          "anchored_numbers": [
+            "80",
+            "20"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 4007,
+        "supplement_subgroup_ns": [
+          3205,
+          801
+        ],
+        "subgroup_labels": [
+          "training set, printed as 3205 (out of 4007; 80%)",
+          "testing set, printed as 801 (out of 4007; 20%)"
+        ],
+        "declared_missing_or_excluded": 0,
+        "partition_confirmed": true
+      },
+      "falsification_checks": {
+        "supplement_footnotes_checked": true,
+        "missing_data_or_covariate_rule_checked": true,
+        "methods_quote": "of ion channel targeting venom compounds and non-ion channel targeting venom compounds is divided into a training (80%) and a testing (20%) set. We used stratified sampling to split the dataset into training and test sets with an 80 :"
+      }
+    },
+    {
+      "id": "chk-4-text-263-of-544",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13184802",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "targeting teretoxins (17 out of 28) and 48% of the total K + channel targeting compounds (263 out of 544). Other major conotoxin frameworks observed included framework 33 (29%, 8 out of 28), framework",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "263",
+          "544",
+          "48"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            263
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 263,
+            "denominator": 544,
+            "reported_pct": 48.0,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "K+ teretoxin-compounds count (263 out of 544)",
+          "literal": "263"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "K+ compounds count",
+          "literal": "263"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "K+ compounds denominator",
+          "literal": "544"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "K+ compounds printed percentage",
+          "literal": "48"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "(SMOTE). 44 In our dataset, the total sample/venom compound counts for each class are as follows: sodium (Na + ): 696, potassium (K + ): 544, calcium (Ca 2+ ): 220, and non-ion channel targeting: 2547. The number"
+      }
+    }
+  ],
+  "registry_history": {
+    "status": "not applicable",
+    "reason": "Computational classifier study with no trial or registry. Its only counts come from sequence databases and the authors' own dataset."
+  },
+  "headline_finding_impact": "does_not_affect_headline",
+  "severity_tier": "tier2_table_arithmetic"
+}
