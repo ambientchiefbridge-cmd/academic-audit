@@ -1,0 +1,392 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc13679253",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This study describes P2MAT, software that predicts the melting points of chemical compounds with machine learning. Three error values in the text do not match the paper's own tables. The text gives the XGBoost model 29.08 K with PCA features and 39.21 K with all features, while Table 6 lists 39.21 K and 28.50 K. The text also gives an error of 22.20 K on one outside dataset where Table 8 lists 25.51 K. The stacking model's percentage gains (4.4%, 2.4% and 4.3%), the outlier-removal results and the compound counts reproduce from the tables.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Two XGBoost values in one PCA-benefit sentence and one benchmark error in the text differ from Tables 6 and 8. The headline stack-versus-best-model comparison uses correct table values and reproduces.",
+  "severity_tier": "tier2_table_arithmetic",
+  "work_meta": {
+    "title": "P2MAT: A machine learning (ML) driven software for Property Prediction of MATerial.",
+    "doi": "10.1186/s13321-026-01247-w",
+    "pmcid": "PMC13679253",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "Journal of cheminformatics",
+    "journal_issn": "1758-2946",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Methun Kamruzzaman",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Alexander Landera",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Nalini Menon",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Mark D Allendorf",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Kunal Poorey",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Meharry Medical College",
+        "ror": null
+      },
+      {
+        "name": "Washington University in St. Louis",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Stacking reduces test MAE relative to the best individual model: CHO 26.46 to 25.29 K (4.4%), CHON 29.45 to 28.73 K (2.4%), Full 28.29 to 27.07 K (4.3%)",
+      "location": "Results, Stacking ensemble performance; Table 6",
+      "status": "explained",
+      "reason": "Recomputed by hand from Table 6: best individual entries are CHO LGBM Whole 26.46, CHON XGB Whole 29.45, Full LGBM Correlation 28.29; percentage reductions 4.42%, 2.44% and 4.31% match the text. Not a kernel check: the stack values come from Table 6 and the comparison is a text-to-table match."
+    },
+    {
+      "role": "primary",
+      "claim": "Removing response outliers and bad-leverage compounds: Full removes 204 compounds (1.3% of training), test MAE 27.32 to 27.23 K; cleaned CHO +0.64 K (+2.5%), CHON +0.28 K",
+      "location": "Results, outlier removal; Table 7",
+      "status": "explained",
+      "reason": "Recomputed by hand from Table 7: 204 / 15,428 = 1.32%; 27.32 - 27.23 = 0.09 K; CHO 25.93 - 25.29 = 0.64 K (2.53%); CHON 29.01 - 28.73 = 0.28 K (0.97%). The removed counts 74, 68 and 204 equal n_train minus n_clean in Table 7. No kernel check; text-to-table match."
+    },
+    {
+      "role": "primary",
+      "claim": "Nearest-neighbour disagreement correlates with absolute error: Spearman rho 0.227 (CHO), 0.175 (CHON), 0.201 (Full), each p < 0.0001",
+      "location": "Results, model disagreement analysis",
+      "status": "inconclusive",
+      "reason": "The number of observations behind each rho is not printed, so the p values cannot be recomputed. Under a t approximation at the test size (CHO n = 1,374) the reported p < 0.0001 is consistent, but the sample size is not stated."
+    },
+    {
+      "role": "table",
+      "claim": "Table 6: XGBoost test MAE under PCA feature selection, Full dataset, as stated in the text",
+      "location": "Table 6, Full, PCA row, XGB column; text sentence 'For instance, XGBoost performs 29.08 K'",
+      "status": "discrepancy",
+      "check_id": "chk-xgb-pca-value"
+    },
+    {
+      "role": "table",
+      "claim": "Table 6: XGBoost test MAE with the full feature set, Full dataset, as stated in the text",
+      "location": "Table 6, Full, Whole row, XGB column; text sentence 'compared to 39.21 K with the full feature set'",
+      "status": "discrepancy",
+      "check_id": "chk-xgb-full-value"
+    },
+    {
+      "role": "table",
+      "claim": "Table 8: P2MAT MAE on the reference [14] dataset, as stated in the text (22.20 K)",
+      "location": "Results, Benchmark analysis; Table 8, row A. Jain [14]",
+      "status": "discrepancy",
+      "check_id": "chk-benchmark-ref14-mae"
+    },
+    {
+      "role": "table",
+      "claim": "Table 4: compound counts per dataset, training and test (CHO 6,957; CHON 8,078; Full 19,288) and 80/20 split",
+      "location": "Table 4; Data partitioning",
+      "status": "explained",
+      "reason": "Sums recomputed by hand: CHO 5,583 + 1,374 = 6,957; CHON 6,431 + 1,647 = 8,078; Full 15,428 + 3,860 = 19,288. Training shares 80.3%, 79.6%, 80.0%. Not a kernel check (compound units are outside the flow mode's allowed units)."
+    },
+    {
+      "role": "table",
+      "claim": "Table 7: Full-dataset outlier-removal row and test R2 0.81 (all compounds) versus Table 5 test R2 0.82",
+      "location": "Table 7; Table 5",
+      "status": "explained",
+      "reason": "Table 7 R2 differs from Table 5 by 0.01, within two half-units of the printed precision. Matched by hand; no kernel check."
+    },
+    {
+      "role": "primary",
+      "claim": "Full dataset is about 2.4 times larger than the CHO and CHON datasets",
+      "location": "Results, Table 4 description",
+      "status": "explained",
+      "reason": "19,288 / 6,957 = 2.77 (CHO) and 19,288 / 8,078 = 2.39 (CHON). Matches CHON; the CHO ratio is larger. Approximate wording; not sealed."
+    },
+    {
+      "role": "primary",
+      "claim": "Linear models (Ridge, ElasticNet) are about 3 to 5 K worse than the best individual model under every feature-selection strategy",
+      "location": "Results, individual model performance, paragraph after Table 6",
+      "status": "inconclusive",
+      "reason": "Gaps from Table 6 range from 3.16 K to 9.67 K. Five of the twelve dataset-by-strategy rows exceed 5 K (Full Boruta, Full Correlation, Full PCA, CHO Boruta, CHO PCA). The statement is a range claim, which the matched-value check cannot evaluate, so it is listed as unsealed."
+    },
+    {
+      "role": "abstract",
+      "claim": "ML models can significantly improve melting-point predictions",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "The abstract prints no numeric result, so there is no abstract value to recompute."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary figures S1 and S2 and supplementary tables",
+      "location": "Supplementary material",
+      "status": "unavailable",
+      "reason": "The supplement was not retrieved and its figures were not examined."
+    },
+    {
+      "role": "text",
+      "claim": "Across all 12 dataset and feature-selection combinations the stack improved MAE by 2-4% over the best individual base model",
+      "location": "Discussion",
+      "status": "inconclusive",
+      "reason": "Gains computed from Table 6 are 2.4% to 4.9% in the nine non-PCA rows and 25.8%, 29.5% and 21.9% in the three PCA rows. This is a range statement about derived percentages, which the matched-value check cannot evaluate, so it is listed as unsealed."
+    },
+    {
+      "role": "text",
+      "claim": "Full dataset stacking test R2 of 0.818 in the text versus 0.81 in Table 7",
+      "location": "Results, Stacking ensemble performance; Table 7",
+      "status": "inconclusive",
+      "reason": "The sentence follows the best-setup comparison (27.07 K, correlation features) and does not say which feature set gave 0.818; Table 7 is the 27.32 K full-feature model. The contexts are not stated to match, so it is unsealed."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-xgb-pca-value",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Text gives XGBoost test MAE of 29.08 K with PCA-based feature selection (Full dataset). Table 6 gives XGBoost 39.21 K in the same PCA row; 29.08 K is the stacking value in that row.",
+      "source_locator": {
+        "source_id": "pmc_pmc13679253",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "For instance, XGBoost performs 29.08 K compared to 39.21 K with the full feature set.",
+        "xpath": ".//sec[@id='Sec16']",
+        "anchored_numbers": [
+          "29.08",
+          "39.21"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13679253",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "PCA 48.88 48.88 41.47 39.37 39.21 43.78 29 . 08",
+          "xpath": ".//table-wrap[@id='Tab6']",
+          "anchored_numbers": [
+            "39.21"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "test MAE (K)",
+            "arm": "XGBoost (individual base learner)",
+            "time": "single reported evaluation",
+            "population": "Full dataset, test set",
+            "adjustment": "PCA feature selection",
+            "scale": "absolute MAE",
+            "unit": "K",
+            "location": "Results, Stacking ensemble performance: sentence beginning 'For instance, XGBoost performs'",
+            "value": 29.08,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "test MAE (K)",
+            "arm": "XGBoost (individual base learner)",
+            "time": "single reported evaluation",
+            "population": "Full dataset, test set",
+            "adjustment": "PCA feature selection",
+            "scale": "absolute MAE",
+            "unit": "K",
+            "location": "Table 6, Full dataset, PCA row, XGB column",
+            "value": 39.21,
+            "decimals": 2
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Text: XGBoost value with PCA-based selection",
+          "literal": "29.08"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 6 Full PCA row, XGB column",
+          "literal": "39.21"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both values are absolute MAE in K for XGBoost on the Full dataset with PCA feature selection. The text does not name the endpoint; test MAE is assumed because the same section and Table 6 report test MAE (the text states LGBM test MAE 28.29 K for the correlation-based Full row, which matches Table 6). The sentence does not name the dataset; Full is used because 29.08 and 39.21 both occur in the Full PCA row. No dataset in Table 6 gives XGBoost 39.21 K with the full feature set (28.50, 26.90 and 29.45 K) or 29.08 K with PCA (39.21, 39.47 and 39.77 K).",
+        "alternative_explanation_checked": "Checked whether 29.08 K could be the XGBoost value under another label. It equals the Full PCA stacking entry exactly (Table 6, last column), so the text appears to have assigned the stacking value to XGBoost. Checked whether 39.21 K could be the full-feature XGBoost value: Table 6 gives 28.50 K for that row. The column order was confirmed from the table header in the source XML (Dataset, FS, LR, E.Net, E.Trees, LGBM, XGB, DNN, Stack). A typesetting or label error is the likely cause; the source alone cannot establish which number the authors intended."
+      },
+      "counterfactual_summary": "Derived from Table 6 (Full, PCA row): XGB = 39.21 K, Stack = 29.08 K. The text value for XGBoost (29.08 K) is 10.13 K below the table value (39.21 - 29.08). Stack improvement over the best individual model in that row is (39.21 - 29.08) / 39.21 = 25.8%. If the text had reported 39.21 K for XGBoost with PCA, the value would match."
+    },
+    {
+      "id": "chk-xgb-full-value",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Text gives XGBoost test MAE of 39.21 K with the full feature set (Full dataset). Table 6 gives XGBoost 28.50 K in the Whole (full feature set) row.",
+      "source_locator": {
+        "source_id": "pmc_pmc13679253",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "For instance, XGBoost performs 29.08 K compared to 39.21 K with the full feature set.",
+        "xpath": ".//sec[@id='Sec16']",
+        "anchored_numbers": [
+          "39.21",
+          "29.08"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13679253",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Full Whole 32.53 32.18 29.68 28.49 28.50 43.57 27 . 32",
+          "xpath": ".//table-wrap[@id='Tab6']",
+          "anchored_numbers": [
+            "28.50"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "test MAE (K)",
+            "arm": "XGBoost (individual base learner)",
+            "time": "single reported evaluation",
+            "population": "Full dataset, test set",
+            "adjustment": "full feature set (no selection)",
+            "scale": "absolute MAE",
+            "unit": "K",
+            "location": "Results, Stacking ensemble performance: sentence beginning 'For instance, XGBoost performs'",
+            "value": 39.21,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "test MAE (K)",
+            "arm": "XGBoost (individual base learner)",
+            "time": "single reported evaluation",
+            "population": "Full dataset, test set",
+            "adjustment": "full feature set (no selection)",
+            "scale": "absolute MAE",
+            "unit": "K",
+            "location": "Table 6, Full dataset, Whole row, XGB column",
+            "value": 28.5,
+            "decimals": 2
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Text: XGBoost value with the full feature set",
+          "literal": "39.21"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 6 Full Whole row, XGB column",
+          "literal": "28.50"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both values are absolute MAE in K for XGBoost on the Full dataset with the full feature set (no selection). Endpoint assumed to be test MAE, as for the PCA check; the text sentence is the same one quoted in the previous check. The sentence does not name the dataset; Full is used because 29.08 and 39.21 both occur in the Full PCA row. No dataset in Table 6 gives XGBoost 39.21 K with the full feature set (28.50, 26.90 and 29.45 K) or 29.08 K with PCA (39.21, 39.47 and 39.77 K).",
+        "alternative_explanation_checked": "The 39.21 K value in the text is the Full PCA XGBoost entry, so the number appears under the wrong feature-selection label as well as the wrong model. Checked whether the Whole row could be a different model (LR 32.53, ENet 32.18, ETrees 29.68, LGBM 28.49, XGB 28.50, DNN 43.57, Stack 27.32): none equals 39.21. The text therefore cannot be reconciled with Table 6 under either feature-selection label."
+      },
+      "counterfactual_summary": "Derived from Table 6 (Full, Whole row): XGB = 28.50 K. The text value 39.21 K is 10.71 K above it (39.21 - 28.50). Under the full feature set XGBoost is not a poor performer in this row: it is second-lowest after LGBM (28.49 K) and above the stack (27.32 K)."
+    },
+    {
+      "id": "chk-benchmark-ref14-mae",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Text says P2MAT lowered the reported MLR error on the reference [14] dataset from 33.20 to 22.20 K. Table 8 gives a P2MAT MAE of 25.51 K for reference [14]; 22.20 K is the next row (reference [58]).",
+      "source_locator": {
+        "source_id": "pmc_pmc13679253",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "results. On the dataset from McDonagh et al. [ 14 ] (MMTS = 0.623, LF = 34.05% 34.05 % ), P2MAT lowered the reported MLR error from 33.20 to 22.20 K, marking an improvement of roughly 23% 23 % . For the large MDPI dataset",
+        "xpath": ".//sec[@id='Sec16']",
+        "anchored_numbers": [
+          "33.20",
+          "22.20"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13679253",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "A. Jain [ 14 ] 1, 215 MLR 33.20 25.51 37.17 0.86 0.623 34.05 Karthikeyan [ 58 ] 4, 173 ANN 32.60 49.30 0.66 22.20 35.65 0.68 0.685 45.13",
+          "xpath": ".//table-wrap[@id='Tab8']",
+          "anchored_numbers": [
+            "25.51",
+            "22.20"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "MAE (K)",
+            "arm": "P2MAT (best stacking model)",
+            "time": "single reported evaluation",
+            "population": "external benchmark compound set of reference [14] (MMTS 0.623, LF 34.05%)",
+            "adjustment": "none",
+            "scale": "absolute MAE",
+            "unit": "K",
+            "location": "Results, Benchmark analysis: sentence beginning 'On the dataset from McDonagh et al. [14]'",
+            "value": 22.2,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "MAE (K)",
+            "arm": "P2MAT (best stacking model)",
+            "time": "single reported evaluation",
+            "population": "external benchmark compound set of reference [14] (MMTS 0.623, LF 34.05%)",
+            "adjustment": "none",
+            "scale": "absolute MAE",
+            "unit": "K",
+            "location": "Table 8, row A. Jain [14], P2MAT MAE column",
+            "value": 25.51,
+            "decimals": 2
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Text: P2MAT error on the reference [14] dataset",
+          "literal": "22.20"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 8, reference [14] row, P2MAT MAE",
+          "literal": "25.51"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "The sentence and the table row share the citation number [14], the method (MLR), the published error 33.20 K, MMTS 0.623 and LF 34.05%. The text says 'error'; 33.20 is printed in the MAE column of Table 8, so the P2MAT MAE is the matching cell.",
+        "alternative_explanation_checked": "RMSE for the same row is 37.17 K, so 22.20 K is not the RMSE. 22.20 K is the P2MAT MAE printed for reference [58] in the next row. The text's own improvement of roughly 23% fits 25.51 K (23.2%) and not 22.20 K (33.1%)."
+      },
+      "counterfactual_summary": "Replacing 22.20 K with 25.51 K in the sentence makes it agree with Table 8 and with the printed improvement of roughly 23% ((33.20 - 25.51) / 33.20 = 23.2%).",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    }
+  ]
+}
