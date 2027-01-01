@@ -1,0 +1,1763 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc12032126",
+  "track": "ml-compbio",
+  "work_meta": {
+    "title": "Trade-offs between machine learning and deep learning for mental illness detection on social media.",
+    "doi": "10.1038/s41598-025-99167-6",
+    "pmcid": "PMC12032126",
+    "openalex_id": "",
+    "pub_year": 2025,
+    "journal_name": "Scientific reports",
+    "journal_issn": "2045-2322",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Zhanyi Ding",
+        "orcid": "0009-0005-7748-0852",
+        "position": "first"
+      },
+      {
+        "name": "Zhongyan Wang",
+        "orcid": "0009-0005-6630-268X",
+        "position": "middle"
+      },
+      {
+        "name": "Yeyubei Zhang",
+        "orcid": "0009-0007-7838-5691",
+        "position": "middle"
+      },
+      {
+        "name": "Yuchen Cao",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Jianglai Dai",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "New York University",
+        "ror": null
+      },
+      {
+        "name": "University of California",
+        "ror": null
+      },
+      {
+        "name": "University of Pennsylvania",
+        "ror": null
+      },
+      {
+        "name": "Khoury College of Computer Science",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "overall_verdict": "FINDING_CONFIRMED",
+  "severity_tier": "tier1_headline_structural",
+  "headline_finding_impact": "affects_headline",
+  "checks": [
+    {
+      "id": "multiclass-winners",
+      "check_type": "paper_code_drift",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//p[@id='Par73']",
+        "verbatim_quote": "compare model performance scores (e.g., F1 scores) across different cross-validation runs"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12032126",
+          "source_kind": "jats_xml",
+          "xpath": "//p[@id='Par75']",
+          "verbatim_quote": "GRU significantly outperformed ALBERT in pairwise comparisons"
+        },
+        {
+          "source_id": "pmc_pmc12032126",
+          "source_kind": "jats_xml",
+          "xpath": "//table-wrap[@id='Tab6']//tbody/tr[15]",
+          "verbatim_quote": "ALBERT GRU 918038.0 <0.001 GRU <0.001 Yes"
+        },
+        {
+          "source_id": "multi",
+          "source_kind": "repo_code_file",
+          "line_start": 11635,
+          "line_end": 11638,
+          "verbatim_quote": "LGBM_preds = LGBM.predict(X_test_1)"
+        },
+        {
+          "source_id": "multi",
+          "source_kind": "repo_code_file",
+          "line_start": 9748,
+          "line_end": 9750,
+          "verbatim_quote": "preds = torch.argmax(outputs.logits, dim=1)"
+        },
+        {
+          "source_id": "multi",
+          "source_kind": "repo_code_file",
+          "line_start": 11545,
+          "line_end": 11546,
+          "verbatim_quote": "preds = torch.argmax(probs, dim=1)"
+        },
+        {
+          "source_id": "multi",
+          "source_kind": "repo_code_file",
+          "line_start": 12221,
+          "line_end": 12231,
+          "verbatim_quote": "run_wilcoxon_test_multiclass(y_test_1, model_preds)"
+        },
+        {
+          "source_id": "multi",
+          "source_kind": "repo_code_file",
+          "line_start": 11669,
+          "line_end": 11697,
+          "verbatim_quote": "stat, p_value = wilcoxon(score_1, score_2)"
+        }
+      ],
+      "params": {
+        "mode": "parameter_or_logic_contradiction",
+        "repo": "VVVVVOID/Tutorial-on-Using-Machine-Learning-and-Deep-Learning-Models-for-Mental-Illness-Detection",
+        "commit_sha": "3b0488d443b2262a6c80e3e45302bc5238e67922",
+        "file_path": "Multi_class.ipynb",
+        "code_source_id": "multi",
+        "line_start": 11669,
+        "line_end": 11697,
+        "required_code_substrings": [
+          "len(y_true) == len(preds)",
+          "score_1 = y_pred_1",
+          "score_2 = y_pred_2",
+          "stat, p_value = wilcoxon(score_1, score_2)",
+          "elif stat > 0:",
+          "winner = f\\\"{m2} > {m1}\\\""
+        ],
+        "forbidden_override_substrings": [
+          "wilcoxon(f1_scores_1, f1_scores_2)",
+          "score_1 = cross_val_score("
+        ]
+      },
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "falsification_checks": {
+        "commit_sha_pinned_verified": "SHA-256 checked against the raw file at 3b0488d443b2262a6c80e3e45302bc5238e67922.",
+        "other_branches_or_configs_checked": "The sole public branch main had no tags. Inspected both notebook definitions and saved outputs. Swapping the same two hard prediction vectors preserves the two-sided statistic and exchanges the named winner. Even the probability branch compares confidence without checking correctness.",
+        "paper_version_matches_repo_timeline": "The linked commit dates to 12 April 2025, before the 25 April article. Cell outputs differ for GRU, so exact run identity is unresolved.",
+        "counterfactual": "Swapping the same two hard prediction vectors preserves the two-sided statistic and exchanges the named winner. Even the probability branch compares confidence without checking correctness."
+      },
+      "counterfactual_delta": "Swapping the order in the refit reverses the winner without changing the two-sided p-value. Re-encoding categories moves the p-value from approximately 0.0000356 to 0.264. Performance should be compared on paired scores."
+    },
+    {
+      "id": "binary-direction",
+      "check_type": "claim_consistency",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab5']//tbody/tr[15]",
+        "verbatim_quote": "ALBERT GRU 42.05 <0.001 ALBERT <0.001 Yes"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12032126",
+          "source_kind": "jats_xml",
+          "xpath": "//p[@id='Par75']",
+          "verbatim_quote": "GRU significantly outperformed ALBERT in pairwise comparisons"
+        },
+        {
+          "source_id": "pmc_pmc12032126",
+          "source_kind": "jats_xml",
+          "xpath": "//p[@id='Par75']",
+          "verbatim_quote": "both binary and multi-class classification tasks"
+        }
+      ],
+      "params": {
+        "mode": "design",
+        "inputs": {
+          "specified": {
+            "event_direction": "ALBERT"
+          },
+          "implemented": {
+            "event_direction": "GRU"
+          }
+        }
+      },
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "falsification_checks": {
+        "matched_context": "Same binary pair, same test, same dataset, winner direction only.",
+        "alternative_explanation_checked": "The sentence also names the multiclass test. Reading it as applying only to Table 6 leaves the explicit reference to McNemar unexplained."
+      },
+      "input_bindings": {
+        "inputs.specified.event_direction": {
+          "locator": 0,
+          "cell": "Table 5 Winner",
+          "literal": "ALBERT"
+        },
+        "inputs.implemented.event_direction": {
+          "locator": 1,
+          "cell": "Paragraph 75 comparison",
+          "literal": "GRU"
+        }
+      },
+      "counterfactual_delta": "Exchanging the GRU and ALBERT labels reconciles the two directional statements. The test statistic alone does not identify the winner."
+    },
+    {
+      "id": "auc-average",
+      "check_type": "paper_code_drift",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab3']//thead/tr[1]",
+        "verbatim_quote": "Micro-average AUC"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12032126",
+          "source_kind": "jats_xml",
+          "xpath": "//table-wrap[@id='Tab3']//tbody/tr[5]",
+          "verbatim_quote": "ALBERT 0.7917 (0.7842, 0.7992) 0.9676 (0.9655, 0.9698)"
+        },
+        {
+          "source_id": "multi",
+          "source_kind": "repo_code_file",
+          "line_start": 9693,
+          "line_end": 9694,
+          "verbatim_quote": "Macro-Averaged AUC: 0.9676"
+        }
+      ],
+      "params": {
+        "mode": "parameter_or_logic_contradiction",
+        "repo": "VVVVVOID/Tutorial-on-Using-Machine-Learning-and-Deep-Learning-Models-for-Mental-Illness-Detection",
+        "commit_sha": "3b0488d443b2262a6c80e3e45302bc5238e67922",
+        "file_path": "Multi_class.ipynb",
+        "code_source_id": "multi",
+        "line_start": 9605,
+        "line_end": 9609,
+        "required_code_substrings": [
+          "macro_auc = roc_auc_score(all_labels_onehot, all_probs, average='macro')"
+        ],
+        "forbidden_override_substrings": [
+          "macro_auc = roc_auc_score(all_labels_onehot, all_probs, average='micro')"
+        ]
+      },
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "falsification_checks": {
+        "commit_sha_pinned_verified": "SHA-256 checked against the raw file at 3b0488d443b2262a6c80e3e45302bc5238e67922.",
+        "other_branches_or_configs_checked": "The sole public branch main had no tags. Inspected both notebook definitions and saved outputs. The macro output and both interval endpoints match the table. The corresponding refit of logistic regression separates the two averages.",
+        "paper_version_matches_repo_timeline": "The linked commit dates to 12 April 2025, before the 25 April article. Cell outputs differ for GRU, so exact run identity is unresolved.",
+        "counterfactual": "The macro output and both interval endpoints match the table. The corresponding refit of logistic regression separates the two averages."
+      },
+      "counterfactual_delta": "A micro-average pools label decisions. On the independent logistic refit, changing macro to micro moves AUC from 0.9480 to 0.9626. This does not recover the historical ALBERT predictions."
+    },
+    {
+      "id": "mcnemar-01",
+      "check_type": "nhst",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab5']//tbody/tr[1]",
+        "verbatim_quote": "SVM lightGBM 6.75 0.009 SVM 0.037 Yes"
+      },
+      "additional_locators": [
+        {
+          "source_id": "mc",
+          "source_kind": "repo_code_file",
+          "line_start": 1348,
+          "line_end": 1350,
+          "verbatim_quote": "df = 1"
+        },
+        {
+          "source_id": "binary",
+          "source_kind": "repo_code_file",
+          "line_start": 6533,
+          "line_end": 6533,
+          "verbatim_quote": "mcnemar(table, exact=False, correction=True)"
+        },
+        {
+          "source_id": "pmc_pmc12032126",
+          "source_kind": "jats_xml",
+          "xpath": "//p[@id='Par72']",
+          "verbatim_quote": "For binary classification tasks, we applied McNemar’s test"
+        }
+      ],
+      "params": {
+        "test_type": "chi2",
+        "stat": 6.75,
+        "reported_p": 0.009,
+        "p_operator": "=",
+        "df1": 1,
+        "p_decimals": 3,
+        "stat_decimals": 2
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "model_adjustment_checked": "Used the raw probability column. Holm correction across all 15 pairs was checked separately. Continuity correction is already in the statistic.",
+        "methods_quote": "For binary classification tasks, we applied McNemar’s test",
+        "tailedness_verified": "Binary_class.ipynb specifies the asymptotic McNemar test. Its two-sided alternative uses the upper chi-square tail with one degree of freedom."
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "SVM versus lightGBM Statistic",
+          "literal": "6.75"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "SVM versus lightGBM raw p",
+          "literal": "0.009"
+        },
+        "df1": {
+          "locator": 1,
+          "cell": "McNemar asymptotic degrees of freedom",
+          "literal": "1"
+        }
+      }
+    },
+    {
+      "id": "mcnemar-02",
+      "check_type": "nhst",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab5']//tbody/tr[2]",
+        "verbatim_quote": "SVM RandomForest 9.73 0.001 SVM 0.009 Yes"
+      },
+      "additional_locators": [
+        {
+          "source_id": "mc",
+          "source_kind": "repo_code_file",
+          "line_start": 1348,
+          "line_end": 1350,
+          "verbatim_quote": "df = 1"
+        },
+        {
+          "source_id": "binary",
+          "source_kind": "repo_code_file",
+          "line_start": 6533,
+          "line_end": 6533,
+          "verbatim_quote": "mcnemar(table, exact=False, correction=True)"
+        },
+        {
+          "source_id": "pmc_pmc12032126",
+          "source_kind": "jats_xml",
+          "xpath": "//p[@id='Par72']",
+          "verbatim_quote": "For binary classification tasks, we applied McNemar’s test"
+        }
+      ],
+      "params": {
+        "test_type": "chi2",
+        "stat": 9.73,
+        "reported_p": 0.001,
+        "p_operator": "=",
+        "df1": 1,
+        "p_decimals": 3,
+        "stat_decimals": 2
+      },
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "falsification_checks": {
+        "model_adjustment_checked": "Used the raw probability column. Holm correction across all 15 pairs was checked separately. Continuity correction is already in the statistic.",
+        "methods_quote": "For binary classification tasks, we applied McNemar’s test",
+        "tailedness_verified": "Binary_class.ipynb specifies the asymptotic McNemar test. Its two-sided alternative uses the upper chi-square tail with one degree of freedom."
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "SVM versus RandomForest Statistic",
+          "literal": "9.73"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "SVM versus RandomForest raw p",
+          "literal": "0.001"
+        },
+        "df1": {
+          "locator": 1,
+          "cell": "McNemar asymptotic degrees of freedom",
+          "literal": "1"
+        }
+      },
+      "counterfactual_delta": "With the displayed chi-square statistic and one degree of freedom the upper tail is 0.0018128449. This changes the printed probability by +0.00081284488 and preserves the decision at 0.05."
+    },
+    {
+      "id": "mcnemar-03",
+      "check_type": "nhst",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab5']//tbody/tr[3]",
+        "verbatim_quote": "SVM LogisticRegression 13.27 <0.001 SVM <0.001 Yes"
+      },
+      "additional_locators": [
+        {
+          "source_id": "mc",
+          "source_kind": "repo_code_file",
+          "line_start": 1348,
+          "line_end": 1350,
+          "verbatim_quote": "df = 1"
+        },
+        {
+          "source_id": "binary",
+          "source_kind": "repo_code_file",
+          "line_start": 6533,
+          "line_end": 6533,
+          "verbatim_quote": "mcnemar(table, exact=False, correction=True)"
+        },
+        {
+          "source_id": "pmc_pmc12032126",
+          "source_kind": "jats_xml",
+          "xpath": "//p[@id='Par72']",
+          "verbatim_quote": "For binary classification tasks, we applied McNemar’s test"
+        }
+      ],
+      "params": {
+        "test_type": "chi2",
+        "stat": 13.27,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 1,
+        "p_decimals": 3,
+        "stat_decimals": 2
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "model_adjustment_checked": "Used the raw probability column. Holm correction across all 15 pairs was checked separately. Continuity correction is already in the statistic.",
+        "methods_quote": "For binary classification tasks, we applied McNemar’s test",
+        "tailedness_verified": "Binary_class.ipynb specifies the asymptotic McNemar test. Its two-sided alternative uses the upper chi-square tail with one degree of freedom."
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "SVM versus LogisticRegression Statistic",
+          "literal": "13.27"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "SVM versus LogisticRegression raw p",
+          "literal": "0.001"
+        },
+        "df1": {
+          "locator": 1,
+          "cell": "McNemar asymptotic degrees of freedom",
+          "literal": "1"
+        }
+      }
+    },
+    {
+      "id": "mcnemar-04",
+      "check_type": "nhst",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab5']//tbody/tr[4]",
+        "verbatim_quote": "SVM ALBERT 107.57 <0.001 ALBERT <0.001 Yes"
+      },
+      "additional_locators": [
+        {
+          "source_id": "mc",
+          "source_kind": "repo_code_file",
+          "line_start": 1348,
+          "line_end": 1350,
+          "verbatim_quote": "df = 1"
+        },
+        {
+          "source_id": "binary",
+          "source_kind": "repo_code_file",
+          "line_start": 6533,
+          "line_end": 6533,
+          "verbatim_quote": "mcnemar(table, exact=False, correction=True)"
+        },
+        {
+          "source_id": "pmc_pmc12032126",
+          "source_kind": "jats_xml",
+          "xpath": "//p[@id='Par72']",
+          "verbatim_quote": "For binary classification tasks, we applied McNemar’s test"
+        }
+      ],
+      "params": {
+        "test_type": "chi2",
+        "stat": 107.57,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 1,
+        "p_decimals": 3,
+        "stat_decimals": 2
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "model_adjustment_checked": "Used the raw probability column. Holm correction across all 15 pairs was checked separately. Continuity correction is already in the statistic.",
+        "methods_quote": "For binary classification tasks, we applied McNemar’s test",
+        "tailedness_verified": "Binary_class.ipynb specifies the asymptotic McNemar test. Its two-sided alternative uses the upper chi-square tail with one degree of freedom."
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "SVM versus ALBERT Statistic",
+          "literal": "107.57"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "SVM versus ALBERT raw p",
+          "literal": "0.001"
+        },
+        "df1": {
+          "locator": 1,
+          "cell": "McNemar asymptotic degrees of freedom",
+          "literal": "1"
+        }
+      }
+    },
+    {
+      "id": "mcnemar-05",
+      "check_type": "nhst",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab5']//tbody/tr[5]",
+        "verbatim_quote": "SVM GRU 21.04 <0.001 GRU <0.001 Yes"
+      },
+      "additional_locators": [
+        {
+          "source_id": "mc",
+          "source_kind": "repo_code_file",
+          "line_start": 1348,
+          "line_end": 1350,
+          "verbatim_quote": "df = 1"
+        },
+        {
+          "source_id": "binary",
+          "source_kind": "repo_code_file",
+          "line_start": 6533,
+          "line_end": 6533,
+          "verbatim_quote": "mcnemar(table, exact=False, correction=True)"
+        },
+        {
+          "source_id": "pmc_pmc12032126",
+          "source_kind": "jats_xml",
+          "xpath": "//p[@id='Par72']",
+          "verbatim_quote": "For binary classification tasks, we applied McNemar’s test"
+        }
+      ],
+      "params": {
+        "test_type": "chi2",
+        "stat": 21.04,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 1,
+        "p_decimals": 3,
+        "stat_decimals": 2
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "model_adjustment_checked": "Used the raw probability column. Holm correction across all 15 pairs was checked separately. Continuity correction is already in the statistic.",
+        "methods_quote": "For binary classification tasks, we applied McNemar’s test",
+        "tailedness_verified": "Binary_class.ipynb specifies the asymptotic McNemar test. Its two-sided alternative uses the upper chi-square tail with one degree of freedom."
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "SVM versus GRU Statistic",
+          "literal": "21.04"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "SVM versus GRU raw p",
+          "literal": "0.001"
+        },
+        "df1": {
+          "locator": 1,
+          "cell": "McNemar asymptotic degrees of freedom",
+          "literal": "1"
+        }
+      }
+    },
+    {
+      "id": "mcnemar-06",
+      "check_type": "nhst",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab5']//tbody/tr[6]",
+        "verbatim_quote": "lightGBM RandomForest 0.44 0.508 lightGBM 1.000 No"
+      },
+      "additional_locators": [
+        {
+          "source_id": "mc",
+          "source_kind": "repo_code_file",
+          "line_start": 1348,
+          "line_end": 1350,
+          "verbatim_quote": "df = 1"
+        },
+        {
+          "source_id": "binary",
+          "source_kind": "repo_code_file",
+          "line_start": 6533,
+          "line_end": 6533,
+          "verbatim_quote": "mcnemar(table, exact=False, correction=True)"
+        },
+        {
+          "source_id": "pmc_pmc12032126",
+          "source_kind": "jats_xml",
+          "xpath": "//p[@id='Par72']",
+          "verbatim_quote": "For binary classification tasks, we applied McNemar’s test"
+        }
+      ],
+      "params": {
+        "test_type": "chi2",
+        "stat": 0.44,
+        "reported_p": 0.508,
+        "p_operator": "=",
+        "df1": 1,
+        "p_decimals": 3,
+        "stat_decimals": 2
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "model_adjustment_checked": "Used the raw probability column. Holm correction across all 15 pairs was checked separately. Continuity correction is already in the statistic.",
+        "methods_quote": "For binary classification tasks, we applied McNemar’s test",
+        "tailedness_verified": "Binary_class.ipynb specifies the asymptotic McNemar test. Its two-sided alternative uses the upper chi-square tail with one degree of freedom."
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "lightGBM versus RandomForest Statistic",
+          "literal": "0.44"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "lightGBM versus RandomForest raw p",
+          "literal": "0.508"
+        },
+        "df1": {
+          "locator": 1,
+          "cell": "McNemar asymptotic degrees of freedom",
+          "literal": "1"
+        }
+      }
+    },
+    {
+      "id": "mcnemar-07",
+      "check_type": "nhst",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab5']//tbody/tr[7]",
+        "verbatim_quote": "lightGBM LogisticRegression 0.00 0.964 Tie 1.000 No"
+      },
+      "additional_locators": [
+        {
+          "source_id": "mc",
+          "source_kind": "repo_code_file",
+          "line_start": 1348,
+          "line_end": 1350,
+          "verbatim_quote": "df = 1"
+        },
+        {
+          "source_id": "binary",
+          "source_kind": "repo_code_file",
+          "line_start": 6533,
+          "line_end": 6533,
+          "verbatim_quote": "mcnemar(table, exact=False, correction=True)"
+        },
+        {
+          "source_id": "pmc_pmc12032126",
+          "source_kind": "jats_xml",
+          "xpath": "//p[@id='Par72']",
+          "verbatim_quote": "For binary classification tasks, we applied McNemar’s test"
+        }
+      ],
+      "params": {
+        "test_type": "chi2",
+        "stat": 0.0,
+        "reported_p": 0.964,
+        "p_operator": "=",
+        "df1": 1,
+        "p_decimals": 3,
+        "stat_decimals": 2
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "model_adjustment_checked": "Used the raw probability column. Holm correction across all 15 pairs was checked separately. Continuity correction is already in the statistic.",
+        "methods_quote": "For binary classification tasks, we applied McNemar’s test",
+        "tailedness_verified": "Binary_class.ipynb specifies the asymptotic McNemar test. Its two-sided alternative uses the upper chi-square tail with one degree of freedom."
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "lightGBM versus LogisticRegression Statistic",
+          "literal": "0.00"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "lightGBM versus LogisticRegression raw p",
+          "literal": "0.964"
+        },
+        "df1": {
+          "locator": 1,
+          "cell": "McNemar asymptotic degrees of freedom",
+          "literal": "1"
+        }
+      }
+    },
+    {
+      "id": "mcnemar-08",
+      "check_type": "nhst",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab5']//tbody/tr[8]",
+        "verbatim_quote": "lightGBM ALBERT 159.51 <0.001 ALBERT <0.001 Yes"
+      },
+      "additional_locators": [
+        {
+          "source_id": "mc",
+          "source_kind": "repo_code_file",
+          "line_start": 1348,
+          "line_end": 1350,
+          "verbatim_quote": "df = 1"
+        },
+        {
+          "source_id": "binary",
+          "source_kind": "repo_code_file",
+          "line_start": 6533,
+          "line_end": 6533,
+          "verbatim_quote": "mcnemar(table, exact=False, correction=True)"
+        },
+        {
+          "source_id": "pmc_pmc12032126",
+          "source_kind": "jats_xml",
+          "xpath": "//p[@id='Par72']",
+          "verbatim_quote": "For binary classification tasks, we applied McNemar’s test"
+        }
+      ],
+      "params": {
+        "test_type": "chi2",
+        "stat": 159.51,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 1,
+        "p_decimals": 3,
+        "stat_decimals": 2
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "model_adjustment_checked": "Used the raw probability column. Holm correction across all 15 pairs was checked separately. Continuity correction is already in the statistic.",
+        "methods_quote": "For binary classification tasks, we applied McNemar’s test",
+        "tailedness_verified": "Binary_class.ipynb specifies the asymptotic McNemar test. Its two-sided alternative uses the upper chi-square tail with one degree of freedom."
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "lightGBM versus ALBERT Statistic",
+          "literal": "159.51"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "lightGBM versus ALBERT raw p",
+          "literal": "0.001"
+        },
+        "df1": {
+          "locator": 1,
+          "cell": "McNemar asymptotic degrees of freedom",
+          "literal": "1"
+        }
+      }
+    },
+    {
+      "id": "mcnemar-09",
+      "check_type": "nhst",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab5']//tbody/tr[9]",
+        "verbatim_quote": "lightGBM GRU 49.60 <0.001 GRU <0.001 Yes"
+      },
+      "additional_locators": [
+        {
+          "source_id": "mc",
+          "source_kind": "repo_code_file",
+          "line_start": 1348,
+          "line_end": 1350,
+          "verbatim_quote": "df = 1"
+        },
+        {
+          "source_id": "binary",
+          "source_kind": "repo_code_file",
+          "line_start": 6533,
+          "line_end": 6533,
+          "verbatim_quote": "mcnemar(table, exact=False, correction=True)"
+        },
+        {
+          "source_id": "pmc_pmc12032126",
+          "source_kind": "jats_xml",
+          "xpath": "//p[@id='Par72']",
+          "verbatim_quote": "For binary classification tasks, we applied McNemar’s test"
+        }
+      ],
+      "params": {
+        "test_type": "chi2",
+        "stat": 49.6,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 1,
+        "p_decimals": 3,
+        "stat_decimals": 2
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "model_adjustment_checked": "Used the raw probability column. Holm correction across all 15 pairs was checked separately. Continuity correction is already in the statistic.",
+        "methods_quote": "For binary classification tasks, we applied McNemar’s test",
+        "tailedness_verified": "Binary_class.ipynb specifies the asymptotic McNemar test. Its two-sided alternative uses the upper chi-square tail with one degree of freedom."
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "lightGBM versus GRU Statistic",
+          "literal": "49.60"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "lightGBM versus GRU raw p",
+          "literal": "0.001"
+        },
+        "df1": {
+          "locator": 1,
+          "cell": "McNemar asymptotic degrees of freedom",
+          "literal": "1"
+        }
+      }
+    },
+    {
+      "id": "mcnemar-10",
+      "check_type": "nhst",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab5']//tbody/tr[10]",
+        "verbatim_quote": "RandomForest LogisticRegression 0.26 0.672 LogisticRegression 1.000 No"
+      },
+      "additional_locators": [
+        {
+          "source_id": "mc",
+          "source_kind": "repo_code_file",
+          "line_start": 1348,
+          "line_end": 1350,
+          "verbatim_quote": "df = 1"
+        },
+        {
+          "source_id": "binary",
+          "source_kind": "repo_code_file",
+          "line_start": 6533,
+          "line_end": 6533,
+          "verbatim_quote": "mcnemar(table, exact=False, correction=True)"
+        },
+        {
+          "source_id": "pmc_pmc12032126",
+          "source_kind": "jats_xml",
+          "xpath": "//p[@id='Par72']",
+          "verbatim_quote": "For binary classification tasks, we applied McNemar’s test"
+        }
+      ],
+      "params": {
+        "test_type": "chi2",
+        "stat": 0.26,
+        "reported_p": 0.672,
+        "p_operator": "=",
+        "df1": 1,
+        "p_decimals": 3,
+        "stat_decimals": 2
+      },
+      "claimed_verdict": "MINOR_NHST_DRIFT",
+      "falsification_checks": {
+        "model_adjustment_checked": "Used the raw probability column. Holm correction across all 15 pairs was checked separately. Continuity correction is already in the statistic.",
+        "methods_quote": "For binary classification tasks, we applied McNemar’s test",
+        "tailedness_verified": "Binary_class.ipynb specifies the asymptotic McNemar test. Its two-sided alternative uses the upper chi-square tail with one degree of freedom."
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "RandomForest versus LogisticRegression Statistic",
+          "literal": "0.26"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "RandomForest versus LogisticRegression raw p",
+          "literal": "0.672"
+        },
+        "df1": {
+          "locator": 1,
+          "cell": "McNemar asymptotic degrees of freedom",
+          "literal": "1"
+        }
+      },
+      "counterfactual_delta": "With the displayed chi-square statistic and one degree of freedom the upper tail is 0.61012015. This changes the printed probability by -0.061879845 and preserves the decision at 0.05."
+    },
+    {
+      "id": "mcnemar-11",
+      "check_type": "nhst",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab5']//tbody/tr[11]",
+        "verbatim_quote": "RandomForest ALBERT 158.77 <0.001 ALBERT <0.001 Yes"
+      },
+      "additional_locators": [
+        {
+          "source_id": "mc",
+          "source_kind": "repo_code_file",
+          "line_start": 1348,
+          "line_end": 1350,
+          "verbatim_quote": "df = 1"
+        },
+        {
+          "source_id": "binary",
+          "source_kind": "repo_code_file",
+          "line_start": 6533,
+          "line_end": 6533,
+          "verbatim_quote": "mcnemar(table, exact=False, correction=True)"
+        },
+        {
+          "source_id": "pmc_pmc12032126",
+          "source_kind": "jats_xml",
+          "xpath": "//p[@id='Par72']",
+          "verbatim_quote": "For binary classification tasks, we applied McNemar’s test"
+        }
+      ],
+      "params": {
+        "test_type": "chi2",
+        "stat": 158.77,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 1,
+        "p_decimals": 3,
+        "stat_decimals": 2
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "model_adjustment_checked": "Used the raw probability column. Holm correction across all 15 pairs was checked separately. Continuity correction is already in the statistic.",
+        "methods_quote": "For binary classification tasks, we applied McNemar’s test",
+        "tailedness_verified": "Binary_class.ipynb specifies the asymptotic McNemar test. Its two-sided alternative uses the upper chi-square tail with one degree of freedom."
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "RandomForest versus ALBERT Statistic",
+          "literal": "158.77"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "RandomForest versus ALBERT raw p",
+          "literal": "0.001"
+        },
+        "df1": {
+          "locator": 1,
+          "cell": "McNemar asymptotic degrees of freedom",
+          "literal": "1"
+        }
+      }
+    },
+    {
+      "id": "mcnemar-12",
+      "check_type": "nhst",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab5']//tbody/tr[12]",
+        "verbatim_quote": "RandomForest GRU 54.86 <0.001 GRU <0.001 Yes"
+      },
+      "additional_locators": [
+        {
+          "source_id": "mc",
+          "source_kind": "repo_code_file",
+          "line_start": 1348,
+          "line_end": 1350,
+          "verbatim_quote": "df = 1"
+        },
+        {
+          "source_id": "binary",
+          "source_kind": "repo_code_file",
+          "line_start": 6533,
+          "line_end": 6533,
+          "verbatim_quote": "mcnemar(table, exact=False, correction=True)"
+        },
+        {
+          "source_id": "pmc_pmc12032126",
+          "source_kind": "jats_xml",
+          "xpath": "//p[@id='Par72']",
+          "verbatim_quote": "For binary classification tasks, we applied McNemar’s test"
+        }
+      ],
+      "params": {
+        "test_type": "chi2",
+        "stat": 54.86,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 1,
+        "p_decimals": 3,
+        "stat_decimals": 2
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "model_adjustment_checked": "Used the raw probability column. Holm correction across all 15 pairs was checked separately. Continuity correction is already in the statistic.",
+        "methods_quote": "For binary classification tasks, we applied McNemar’s test",
+        "tailedness_verified": "Binary_class.ipynb specifies the asymptotic McNemar test. Its two-sided alternative uses the upper chi-square tail with one degree of freedom."
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "RandomForest versus GRU Statistic",
+          "literal": "54.86"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "RandomForest versus GRU raw p",
+          "literal": "0.001"
+        },
+        "df1": {
+          "locator": 1,
+          "cell": "McNemar asymptotic degrees of freedom",
+          "literal": "1"
+        }
+      }
+    },
+    {
+      "id": "mcnemar-13",
+      "check_type": "nhst",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab5']//tbody/tr[13]",
+        "verbatim_quote": "LogisticRegression ALBERT 184.25 <0.001 ALBERT <0.001 Yes"
+      },
+      "additional_locators": [
+        {
+          "source_id": "mc",
+          "source_kind": "repo_code_file",
+          "line_start": 1348,
+          "line_end": 1350,
+          "verbatim_quote": "df = 1"
+        },
+        {
+          "source_id": "binary",
+          "source_kind": "repo_code_file",
+          "line_start": 6533,
+          "line_end": 6533,
+          "verbatim_quote": "mcnemar(table, exact=False, correction=True)"
+        },
+        {
+          "source_id": "pmc_pmc12032126",
+          "source_kind": "jats_xml",
+          "xpath": "//p[@id='Par72']",
+          "verbatim_quote": "For binary classification tasks, we applied McNemar’s test"
+        }
+      ],
+      "params": {
+        "test_type": "chi2",
+        "stat": 184.25,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 1,
+        "p_decimals": 3,
+        "stat_decimals": 2
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "model_adjustment_checked": "Used the raw probability column. Holm correction across all 15 pairs was checked separately. Continuity correction is already in the statistic.",
+        "methods_quote": "For binary classification tasks, we applied McNemar’s test",
+        "tailedness_verified": "Binary_class.ipynb specifies the asymptotic McNemar test. Its two-sided alternative uses the upper chi-square tail with one degree of freedom."
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "LogisticRegression versus ALBERT Statistic",
+          "literal": "184.25"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "LogisticRegression versus ALBERT raw p",
+          "literal": "0.001"
+        },
+        "df1": {
+          "locator": 1,
+          "cell": "McNemar asymptotic degrees of freedom",
+          "literal": "1"
+        }
+      }
+    },
+    {
+      "id": "mcnemar-14",
+      "check_type": "nhst",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab5']//tbody/tr[14]",
+        "verbatim_quote": "LogisticRegression GRU 43.95 <0.001 GRU <0.001 Yes"
+      },
+      "additional_locators": [
+        {
+          "source_id": "mc",
+          "source_kind": "repo_code_file",
+          "line_start": 1348,
+          "line_end": 1350,
+          "verbatim_quote": "df = 1"
+        },
+        {
+          "source_id": "binary",
+          "source_kind": "repo_code_file",
+          "line_start": 6533,
+          "line_end": 6533,
+          "verbatim_quote": "mcnemar(table, exact=False, correction=True)"
+        },
+        {
+          "source_id": "pmc_pmc12032126",
+          "source_kind": "jats_xml",
+          "xpath": "//p[@id='Par72']",
+          "verbatim_quote": "For binary classification tasks, we applied McNemar’s test"
+        }
+      ],
+      "params": {
+        "test_type": "chi2",
+        "stat": 43.95,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 1,
+        "p_decimals": 3,
+        "stat_decimals": 2
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "model_adjustment_checked": "Used the raw probability column. Holm correction across all 15 pairs was checked separately. Continuity correction is already in the statistic.",
+        "methods_quote": "For binary classification tasks, we applied McNemar’s test",
+        "tailedness_verified": "Binary_class.ipynb specifies the asymptotic McNemar test. Its two-sided alternative uses the upper chi-square tail with one degree of freedom."
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "LogisticRegression versus GRU Statistic",
+          "literal": "43.95"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "LogisticRegression versus GRU raw p",
+          "literal": "0.001"
+        },
+        "df1": {
+          "locator": 1,
+          "cell": "McNemar asymptotic degrees of freedom",
+          "literal": "1"
+        }
+      }
+    },
+    {
+      "id": "mcnemar-15",
+      "check_type": "nhst",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab5']//tbody/tr[15]",
+        "verbatim_quote": "ALBERT GRU 42.05 <0.001 ALBERT <0.001 Yes"
+      },
+      "additional_locators": [
+        {
+          "source_id": "mc",
+          "source_kind": "repo_code_file",
+          "line_start": 1348,
+          "line_end": 1350,
+          "verbatim_quote": "df = 1"
+        },
+        {
+          "source_id": "binary",
+          "source_kind": "repo_code_file",
+          "line_start": 6533,
+          "line_end": 6533,
+          "verbatim_quote": "mcnemar(table, exact=False, correction=True)"
+        },
+        {
+          "source_id": "pmc_pmc12032126",
+          "source_kind": "jats_xml",
+          "xpath": "//p[@id='Par72']",
+          "verbatim_quote": "For binary classification tasks, we applied McNemar’s test"
+        }
+      ],
+      "params": {
+        "test_type": "chi2",
+        "stat": 42.05,
+        "reported_p": 0.001,
+        "p_operator": "<",
+        "df1": 1,
+        "p_decimals": 3,
+        "stat_decimals": 2
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "model_adjustment_checked": "Used the raw probability column. Holm correction across all 15 pairs was checked separately. Continuity correction is already in the statistic.",
+        "methods_quote": "For binary classification tasks, we applied McNemar’s test",
+        "tailedness_verified": "Binary_class.ipynb specifies the asymptotic McNemar test. Its two-sided alternative uses the upper chi-square tail with one degree of freedom."
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "ALBERT versus GRU Statistic",
+          "literal": "42.05"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "ALBERT versus GRU raw p",
+          "literal": "0.001"
+        },
+        "df1": {
+          "locator": 1,
+          "cell": "McNemar asymptotic degrees of freedom",
+          "literal": "1"
+        }
+      }
+    },
+    {
+      "id": "class-f1-1",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab4']//tbody/tr[1]",
+        "verbatim_quote": "Anxiety (0) 0.7947 0.8358 0.8147 0.98"
+      },
+      "additional_locators": [],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "decimals": 4,
+        "reported_precision": 0.7947,
+        "reported_recall": 0.8358,
+        "reported_f1": 0.8147
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "methods_quote": "Anxiety (0) 0.7947 0.8358 0.8147 0.98",
+        "table_or_methods_quote": "Anxiety (0) 0.7947 0.8358 0.8147 0.98",
+        "metric_scale_and_averaging_checked": "Table 4 reports per-class values on the 0 to 1 scale. Reconstructed integer supports and checked the implied F1 separately at four places.",
+        "reimplementation_or_split_disclosure_searched": "The repository uses a fixed 20 percent test split. Weighted averages and bootstrap limits were kept separate.",
+        "counterfactual": "Reconstructed integer supports and checked the implied F1 separately at four places."
+      },
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Anxiety (0) reported_precision",
+          "literal": "0.7947"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Anxiety (0) reported_recall",
+          "literal": "0.8358"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "Anxiety (0) reported_f1",
+          "literal": "0.8147"
+        }
+      }
+    },
+    {
+      "id": "class-f1-2",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab4']//tbody/tr[2]",
+        "verbatim_quote": "Bipolar (1) 0.8809 0.8140 0.8462 0.98"
+      },
+      "additional_locators": [],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "decimals": 4,
+        "reported_precision": 0.8809,
+        "reported_recall": 0.814,
+        "reported_f1": 0.8462
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "methods_quote": "Bipolar (1) 0.8809 0.8140 0.8462 0.98",
+        "table_or_methods_quote": "Bipolar (1) 0.8809 0.8140 0.8462 0.98",
+        "metric_scale_and_averaging_checked": "Table 4 reports per-class values on the 0 to 1 scale. Reconstructed integer supports and checked the implied F1 separately at four places.",
+        "reimplementation_or_split_disclosure_searched": "The repository uses a fixed 20 percent test split. Weighted averages and bootstrap limits were kept separate.",
+        "counterfactual": "Reconstructed integer supports and checked the implied F1 separately at four places."
+      },
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Bipolar (1) reported_precision",
+          "literal": "0.8809"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Bipolar (1) reported_recall",
+          "literal": "0.8140"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "Bipolar (1) reported_f1",
+          "literal": "0.8462"
+        }
+      }
+    },
+    {
+      "id": "class-f1-3",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab4']//tbody/tr[3]",
+        "verbatim_quote": "Depression (2) 0.7158 0.7016 0.7086 0.90"
+      },
+      "additional_locators": [],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "decimals": 4,
+        "reported_precision": 0.7158,
+        "reported_recall": 0.7016,
+        "reported_f1": 0.7086
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "methods_quote": "Depression (2) 0.7158 0.7016 0.7086 0.90",
+        "table_or_methods_quote": "Depression (2) 0.7158 0.7016 0.7086 0.90",
+        "metric_scale_and_averaging_checked": "Table 4 reports per-class values on the 0 to 1 scale. Reconstructed integer supports and checked the implied F1 separately at four places.",
+        "reimplementation_or_split_disclosure_searched": "The repository uses a fixed 20 percent test split. Weighted averages and bootstrap limits were kept separate.",
+        "counterfactual": "Reconstructed integer supports and checked the implied F1 separately at four places."
+      },
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Depression (2) reported_precision",
+          "literal": "0.7158"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Depression (2) reported_recall",
+          "literal": "0.7016"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "Depression (2) reported_f1",
+          "literal": "0.7086"
+        }
+      }
+    },
+    {
+      "id": "class-f1-4",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab4']//tbody/tr[4]",
+        "verbatim_quote": "Normal (3) 0.9078 0.9202 0.9140 0.99"
+      },
+      "additional_locators": [],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "decimals": 4,
+        "reported_precision": 0.9078,
+        "reported_recall": 0.9202,
+        "reported_f1": 0.914
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "methods_quote": "Normal (3) 0.9078 0.9202 0.9140 0.99",
+        "table_or_methods_quote": "Normal (3) 0.9078 0.9202 0.9140 0.99",
+        "metric_scale_and_averaging_checked": "Table 4 reports per-class values on the 0 to 1 scale. Reconstructed integer supports and checked the implied F1 separately at four places.",
+        "reimplementation_or_split_disclosure_searched": "The repository uses a fixed 20 percent test split. Weighted averages and bootstrap limits were kept separate.",
+        "counterfactual": "Reconstructed integer supports and checked the implied F1 separately at four places."
+      },
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Normal (3) reported_precision",
+          "literal": "0.9078"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Normal (3) reported_recall",
+          "literal": "0.9202"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "Normal (3) reported_f1",
+          "literal": "0.9140"
+        }
+      }
+    },
+    {
+      "id": "class-f1-5",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab4']//tbody/tr[5]",
+        "verbatim_quote": "Personality Disorder (4) 0.8750 0.5612 0.6838 0.97"
+      },
+      "additional_locators": [],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "decimals": 4,
+        "reported_precision": 0.875,
+        "reported_recall": 0.5612,
+        "reported_f1": 0.6838
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "methods_quote": "Personality Disorder (4) 0.8750 0.5612 0.6838 0.97",
+        "table_or_methods_quote": "Personality Disorder (4) 0.8750 0.5612 0.6838 0.97",
+        "metric_scale_and_averaging_checked": "Table 4 reports per-class values on the 0 to 1 scale. Reconstructed integer supports and checked the implied F1 separately at four places.",
+        "reimplementation_or_split_disclosure_searched": "The repository uses a fixed 20 percent test split. Weighted averages and bootstrap limits were kept separate.",
+        "counterfactual": "Reconstructed integer supports and checked the implied F1 separately at four places."
+      },
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Personality Disorder (4) reported_precision",
+          "literal": "0.8750"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Personality Disorder (4) reported_recall",
+          "literal": "0.5612"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "Personality Disorder (4) reported_f1",
+          "literal": "0.6838"
+        }
+      }
+    },
+    {
+      "id": "class-f1-6",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab4']//tbody/tr[6]",
+        "verbatim_quote": "Stress (5) 0.6331 0.5989 0.6155 0.96"
+      },
+      "additional_locators": [],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "decimals": 4,
+        "reported_precision": 0.6331,
+        "reported_recall": 0.5989,
+        "reported_f1": 0.6155
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "methods_quote": "Stress (5) 0.6331 0.5989 0.6155 0.96",
+        "table_or_methods_quote": "Stress (5) 0.6331 0.5989 0.6155 0.96",
+        "metric_scale_and_averaging_checked": "Table 4 reports per-class values on the 0 to 1 scale. Reconstructed integer supports and checked the implied F1 separately at four places.",
+        "reimplementation_or_split_disclosure_searched": "The repository uses a fixed 20 percent test split. Weighted averages and bootstrap limits were kept separate.",
+        "counterfactual": "Reconstructed integer supports and checked the implied F1 separately at four places."
+      },
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Stress (5) reported_precision",
+          "literal": "0.6331"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Stress (5) reported_recall",
+          "literal": "0.5989"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "Stress (5) reported_f1",
+          "literal": "0.6155"
+        }
+      }
+    },
+    {
+      "id": "class-f1-7",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc12032126",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='Tab4']//tbody/tr[7]",
+        "verbatim_quote": "Suicidal (6) 0.6613 0.7011 0.6806 0.92"
+      },
+      "additional_locators": [],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "decimals": 4,
+        "reported_precision": 0.6613,
+        "reported_recall": 0.7011,
+        "reported_f1": 0.6806
+      },
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "methods_quote": "Suicidal (6) 0.6613 0.7011 0.6806 0.92",
+        "table_or_methods_quote": "Suicidal (6) 0.6613 0.7011 0.6806 0.92",
+        "metric_scale_and_averaging_checked": "Table 4 reports per-class values on the 0 to 1 scale. Reconstructed integer supports and checked the implied F1 separately at four places.",
+        "reimplementation_or_split_disclosure_searched": "The repository uses a fixed 20 percent test split. Weighted averages and bootstrap limits were kept separate.",
+        "counterfactual": "Reconstructed integer supports and checked the implied F1 separately at four places."
+      },
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "Suicidal (6) reported_precision",
+          "literal": "0.6613"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "Suicidal (6) reported_recall",
+          "literal": "0.7011"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "Suicidal (6) reported_f1",
+          "literal": "0.6806"
+        }
+      }
+    }
+  ],
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "The signed-rank comparison establishes a GRU advantage over ALBERT across runs.",
+      "location": "Paragraphs 73 and 75, Table 6 and Multi_class.ipynb",
+      "status": "discrepancy",
+      "check_id": "multiclass-winners"
+    },
+    {
+      "role": "table",
+      "claim": "The direction of the binary ALBERT versus GRU comparison agrees across table and prose.",
+      "location": "Table 5, last pair and paragraph 75",
+      "status": "discrepancy",
+      "check_id": "binary-direction"
+    },
+    {
+      "role": "table",
+      "claim": "The ALBERT AUC uses micro-averaging.",
+      "location": "Table 3 and Multi_class.ipynb",
+      "status": "discrepancy",
+      "check_id": "auc-average"
+    },
+    {
+      "role": "table",
+      "claim": "Unadjusted McNemar probability for SVM versus lightGBM",
+      "location": "Table 5, row 1",
+      "status": "pass",
+      "check_id": "mcnemar-01"
+    },
+    {
+      "role": "table",
+      "claim": "Unadjusted McNemar probability for SVM versus RandomForest",
+      "location": "Table 5, row 2",
+      "status": "discrepancy",
+      "check_id": "mcnemar-02"
+    },
+    {
+      "role": "table",
+      "claim": "Unadjusted McNemar probability for SVM versus LogisticRegression",
+      "location": "Table 5, row 3",
+      "status": "pass",
+      "check_id": "mcnemar-03"
+    },
+    {
+      "role": "table",
+      "claim": "Unadjusted McNemar probability for SVM versus ALBERT",
+      "location": "Table 5, row 4",
+      "status": "pass",
+      "check_id": "mcnemar-04"
+    },
+    {
+      "role": "table",
+      "claim": "Unadjusted McNemar probability for SVM versus GRU",
+      "location": "Table 5, row 5",
+      "status": "pass",
+      "check_id": "mcnemar-05"
+    },
+    {
+      "role": "table",
+      "claim": "Unadjusted McNemar probability for lightGBM versus RandomForest",
+      "location": "Table 5, row 6",
+      "status": "pass",
+      "check_id": "mcnemar-06"
+    },
+    {
+      "role": "table",
+      "claim": "Unadjusted McNemar probability for lightGBM versus LogisticRegression",
+      "location": "Table 5, row 7",
+      "status": "pass",
+      "check_id": "mcnemar-07"
+    },
+    {
+      "role": "table",
+      "claim": "Unadjusted McNemar probability for lightGBM versus ALBERT",
+      "location": "Table 5, row 8",
+      "status": "pass",
+      "check_id": "mcnemar-08"
+    },
+    {
+      "role": "table",
+      "claim": "Unadjusted McNemar probability for lightGBM versus GRU",
+      "location": "Table 5, row 9",
+      "status": "pass",
+      "check_id": "mcnemar-09"
+    },
+    {
+      "role": "table",
+      "claim": "Unadjusted McNemar probability for RandomForest versus LogisticRegression",
+      "location": "Table 5, row 10",
+      "status": "discrepancy",
+      "check_id": "mcnemar-10"
+    },
+    {
+      "role": "table",
+      "claim": "Unadjusted McNemar probability for RandomForest versus ALBERT",
+      "location": "Table 5, row 11",
+      "status": "pass",
+      "check_id": "mcnemar-11"
+    },
+    {
+      "role": "table",
+      "claim": "Unadjusted McNemar probability for RandomForest versus GRU",
+      "location": "Table 5, row 12",
+      "status": "pass",
+      "check_id": "mcnemar-12"
+    },
+    {
+      "role": "table",
+      "claim": "Unadjusted McNemar probability for LogisticRegression versus ALBERT",
+      "location": "Table 5, row 13",
+      "status": "pass",
+      "check_id": "mcnemar-13"
+    },
+    {
+      "role": "table",
+      "claim": "Unadjusted McNemar probability for LogisticRegression versus GRU",
+      "location": "Table 5, row 14",
+      "status": "pass",
+      "check_id": "mcnemar-14"
+    },
+    {
+      "role": "table",
+      "claim": "Unadjusted McNemar probability for ALBERT versus GRU",
+      "location": "Table 5, row 15",
+      "status": "pass",
+      "check_id": "mcnemar-15"
+    },
+    {
+      "role": "table",
+      "claim": "F1 agrees with precision and recall for Anxiety (0)",
+      "location": "Table 4, row 1",
+      "status": "pass",
+      "check_id": "class-f1-1"
+    },
+    {
+      "role": "table",
+      "claim": "F1 agrees with precision and recall for Bipolar (1)",
+      "location": "Table 4, row 2",
+      "status": "pass",
+      "check_id": "class-f1-2"
+    },
+    {
+      "role": "table",
+      "claim": "F1 agrees with precision and recall for Depression (2)",
+      "location": "Table 4, row 3",
+      "status": "pass",
+      "check_id": "class-f1-3"
+    },
+    {
+      "role": "table",
+      "claim": "F1 agrees with precision and recall for Normal (3)",
+      "location": "Table 4, row 4",
+      "status": "pass",
+      "check_id": "class-f1-4"
+    },
+    {
+      "role": "table",
+      "claim": "F1 agrees with precision and recall for Personality Disorder (4)",
+      "location": "Table 4, row 5",
+      "status": "pass",
+      "check_id": "class-f1-5"
+    },
+    {
+      "role": "table",
+      "claim": "F1 agrees with precision and recall for Stress (5)",
+      "location": "Table 4, row 6",
+      "status": "pass",
+      "check_id": "class-f1-6"
+    },
+    {
+      "role": "table",
+      "claim": "F1 agrees with precision and recall for Suicidal (6)",
+      "location": "Table 4, row 7",
+      "status": "pass",
+      "check_id": "class-f1-7"
+    },
+    {
+      "role": "abstract",
+      "claim": "Comparable predictive performance, interpretability and robustness",
+      "location": "Abstract and Tables 1–3",
+      "status": "inconclusive",
+      "reason": "The benchmark reports F1 and AUC. There is no prespecified equivalence margin or independent linguistic robustness benchmark."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary comparisons and trained weights",
+      "location": "Linked author repository and data statement",
+      "status": "unavailable",
+      "reason": "Notebooks and static vectorizer metadata are available. No matched per-run F1 series was found to establish the asserted stability advantage."
+    },
+    {
+      "role": "table",
+      "claim": "Class totals and unique text",
+      "location": "Paragraph 51 and class distribution",
+      "status": "inconclusive",
+      "reason": "All seven counts agree in the retrieved Kaggle copy, but 52,681 complete rows contain 51,073 distinct strings. The original study extract was not version-pinned."
+    },
+    {
+      "role": "table",
+      "claim": "Training times, aggregate F1 and bootstrap intervals",
+      "location": "Tables 1–3",
+      "status": "inconclusive",
+      "reason": "Static output comparisons and two multiclass refits cannot recreate the original hardware times, complete prediction arrays or all resamples."
+    },
+    {
+      "role": "table",
+      "claim": "Adjusted McNemar probabilities",
+      "location": "Table 5, corrected column",
+      "status": "explained",
+      "reason": "Separate interval calculation shows the SVM versus logistic value is too small. The decision remains significant. The replay checks the raw column only."
+    },
+    {
+      "role": "table",
+      "claim": "Class-specific narrative and labels",
+      "location": "Table 4 and paragraphs 77–79",
+      "status": "explained",
+      "reason": "Reconstructed class indices from sorted target names. The prose uses several other indices. The class names and counts are recoverable."
+    },
+    {
+      "role": "registry_history",
+      "claim": "Trial registration and amendments",
+      "location": "Methods and linked data availability",
+      "status": "unavailable",
+      "reason": "This secondary benchmark compares classifiers on pre-existing records. No interventional trial or trial identifier was reported."
+    }
+  ],
+  "plain_summary": "The published procedure can switch the winning model simply by reversing the order of comparison. It ranks category numbers instead of comparing performance across repeated runs. All 14 significant comparisons in Table 6 select the second model. Table 5 names ALBERT as the binary winner against GRU, reversing the description in the text. The comparisons cannot establish that GRU was more consistent.",
+  "headline_finding_note": "The named GRU advantage is a central comparative result. Table 6 tests predictions without a correctness score and chooses the second model whenever the positive rank statistic is significant.",
+  "headline_evidence": {
+    "check_id": "multiclass-winners",
+    "primary_claim": "GRU significantly outperformed ALBERT in pairwise comparisons",
+    "corrected_result": "No paired performance advantage or stability difference follows from these tests. The observed binary winner is ALBERT.",
+    "reason": "The named GRU advantage is a central comparative result. Table 6 tests predictions without a correctness score and chooses the second model whenever the positive rank statistic is significant.",
+    "reviewed_by": "OpenAI Codex, independent computational audit"
+  }
+}
