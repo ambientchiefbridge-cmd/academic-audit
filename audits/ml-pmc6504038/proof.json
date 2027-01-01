@@ -1,0 +1,1327 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc6504038",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Some people appear in more than one test group. For each of two channels, six people had nights in different groups and seven of twenty groups were affected. The released loader puts the other night into the training set. The predictions reproduce 84.26% accuracy, but the original training lists are unavailable.",
+  "work_meta": {
+    "title": "SleepEEGNet: Automated sleep stage scoring with sequence to sequence deep learning approach.",
+    "doi": "10.1371/journal.pone.0216456",
+    "pmcid": "PMC6504038",
+    "openalex_id": "",
+    "pub_year": 2019,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Sajad Mousavi",
+        "orcid": "0000-0002-3806-8487",
+        "position": "first"
+      },
+      {
+        "name": "Fatemeh Afghah",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "U Rajendra Acharya",
+        "orcid": "0000-0003-2689-8552",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Northern Arizona University",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIMHD NIH HHS",
+      "National Institute On Minority Health and Health Disparities of the National Institutes of Health",
+      "National Science Foundation"
+    ],
+    "editors": [
+      {
+        "name": "Paweł Pławiak",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Test and training subjects are disjoint",
+      "location": "Discussion of Table 4, cross-validation methods and loader lines 102–151",
+      "status": "discrepancy",
+      "check_id": "night-split"
+    },
+    {
+      "role": "methods",
+      "claim": "The held-out fold is used as test set",
+      "location": "Evaluation procedure and training lines 684–705",
+      "status": "discrepancy",
+      "check_id": "test-selection"
+    },
+    {
+      "role": "methods",
+      "claim": "Accuracy denominator includes all outcomes once",
+      "location": "Equation 10 and summary.py line 52",
+      "status": "discrepancy",
+      "check_id": "accuracy-formula"
+    },
+    {
+      "role": "table",
+      "claim": "Sleep-EDF-13 class counts sum to total",
+      "location": "Table 1, Sleep-EDF-13",
+      "status": "pass",
+      "check_id": "epochs-1"
+    },
+    {
+      "role": "table",
+      "claim": "Sleep-EDF-18 class counts sum to total",
+      "location": "Table 1, Sleep-EDF-18",
+      "status": "pass",
+      "check_id": "epochs-2"
+    },
+    {
+      "role": "table",
+      "claim": "W1 performance from counts",
+      "location": "Table 2, W1",
+      "status": "pass",
+      "check_id": "matrix-2-1"
+    },
+    {
+      "role": "table",
+      "claim": "N1 performance from counts",
+      "location": "Table 2, N1",
+      "status": "pass",
+      "check_id": "matrix-2-2"
+    },
+    {
+      "role": "table",
+      "claim": "N2 performance from counts",
+      "location": "Table 2, N2",
+      "status": "pass",
+      "check_id": "matrix-2-3"
+    },
+    {
+      "role": "table",
+      "claim": "N3 performance from counts",
+      "location": "Table 2, N3",
+      "status": "pass",
+      "check_id": "matrix-2-4"
+    },
+    {
+      "role": "table",
+      "claim": "REM performance from counts",
+      "location": "Table 2, REM",
+      "status": "pass",
+      "check_id": "matrix-2-5"
+    },
+    {
+      "role": "table",
+      "claim": "W1 performance from counts",
+      "location": "Table 3, W1",
+      "status": "pass",
+      "check_id": "matrix-3-1"
+    },
+    {
+      "role": "table",
+      "claim": "N1 performance from counts",
+      "location": "Table 3, N1",
+      "status": "pass",
+      "check_id": "matrix-3-2"
+    },
+    {
+      "role": "table",
+      "claim": "N2 performance from counts",
+      "location": "Table 3, N2",
+      "status": "pass",
+      "check_id": "matrix-3-3"
+    },
+    {
+      "role": "table",
+      "claim": "N3 performance from counts",
+      "location": "Table 3, N3",
+      "status": "pass",
+      "check_id": "matrix-3-4"
+    },
+    {
+      "role": "table",
+      "claim": "REM performance from counts",
+      "location": "Table 3, REM",
+      "status": "pass",
+      "check_id": "matrix-3-5"
+    },
+    {
+      "role": "abstract",
+      "claim": "Accuracy, macro F1, kappa",
+      "location": "Abstract and Table 4, Fpz-Cz",
+      "status": "explained",
+      "reason": "All 40,600 Fpz-Cz outputs reproduce 84.26%, 79.66% and 0.79. This calculation is conditional on the available held-out predictions."
+    },
+    {
+      "role": "supplement",
+      "claim": "Published training logs and participant grouping",
+      "location": "Public repository, outputs_2013",
+      "status": "unavailable",
+      "reason": "The 40 prediction files allow label reconstruction. No historical seed manifest or training lists were found."
+    },
+    {
+      "role": "table",
+      "claim": "Macro F1 from five reported classes",
+      "location": "Table 4, 2018 Pz-Oz row",
+      "status": "inconclusive",
+      "reason": "The five displayed percentages average 75.84%, versus 70.00%. The 2018 outputs needed to identify the erroneous field or an alternative weighting are missing."
+    },
+    {
+      "role": "table",
+      "claim": "Prediction outside five stages",
+      "location": "Table 3, Pz-Oz",
+      "status": "explained",
+      "reason": "A single extra predicted label drops out of the five-class matrix. Its 40,599 retained cells reproduce the reported macro F1."
+    },
+    {
+      "role": "registry_history",
+      "claim": "Historical registration or protocol comparison",
+      "location": "Article metadata and Data Availability",
+      "status": "unavailable",
+      "reason": "Secondary analysis of existing EEG data. The article metadata supplies no trial registry key for a dated comparison."
+    }
+  ],
+  "checks": [
+    {
+      "id": "night-split",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "params": {
+        "mode": "parameter_or_logic_contradiction",
+        "repo": "SajadMo/SleepEEGNet",
+        "commit_sha": "288ee50700ef34780c6e056a884cf22308aa6de2",
+        "file_path": "dataloader.py",
+        "code_source_id": "loader",
+        "line_start": 102,
+        "line_end": 151,
+        "paper_claim_contradicted": true,
+        "required_code_substrings": [
+          "r_permute = np.random.permutation(len(npzfiles))",
+          "npzfiles = np.asarray(npzfiles)[r_permute]",
+          "train_files = np.array_split(npzfiles, self.n_folds)",
+          "subject_files = train_files[self.fold_idx]",
+          "train_files = list(set(npzfiles) - set(subject_files))",
+          "data_train, label_train = self._load_npz_list_files(train_files)",
+          "data_test, label_test = self._load_npz_list_files(subject_files)"
+        ],
+        "forbidden_override_substrings": []
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc6504038",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/p[2]",
+        "verbatim_quote": "the results and comparisons presented in this study are based on the inter-patient paradigm."
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[1]/p[2]",
+          "verbatim_quote": "the fold is taken as test set and the remaining folds as a training set"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/front/article-meta/abstract/p",
+          "verbatim_quote": "an overall accuracy of 84.26%, a macro F1-score of 79.66% and κ = 0.79."
+        },
+        {
+          "source_id": "fit",
+          "source_kind": "repo_code_file",
+          "line_start": 496,
+          "line_end": 503,
+          "verbatim_quote": "X_train, y_train, X_test, y_test = data_loader.load_data(seq_len=hparams.max_time_step)"
+        },
+        {
+          "source_id": "fit",
+          "source_kind": "repo_code_file",
+          "line_start": 540,
+          "line_end": 546,
+          "verbatim_quote": "X_train, y_train,_ = data_loader.load_npz_file(fname)"
+        }
+      ],
+      "falsification_checks": {
+        "other_branches_or_configs_checked": "The only advertised branch was master. No tags were listed. Checked the commented grouping logic, the saved permutation option and the actual fold outputs against the night labels.",
+        "paper_version_matches_repo_timeline": "Loader and all 40 arrays are byte-identical in 530f3bc36d82ffbf4cd878a97e860fd7dc41c8e2 of 18 March 2019 and the pinned 27 August 2021 head. Training code was edited later. The test-selection block is present in both.",
+        "commit_sha_pinned_verified": "Matched the file bytes to the repository archive at 288ee50700ef34780c6e056a884cf22308aa6de2. SHA-256 f3fe78e8dce8b48c34f5af938052459348b1b456ad0a2ce7c273f21c17b4aca3."
+      },
+      "counterfactual_delta": "Split by participant before loading nights. The initial file complement places the opposite night in training for six participants across seven test folds per channel under this procedure. Historical training membership needs logs."
+    },
+    {
+      "id": "test-selection",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "params": {
+        "mode": "parameter_or_logic_contradiction",
+        "repo": "SajadMo/SleepEEGNet",
+        "commit_sha": "288ee50700ef34780c6e056a884cf22308aa6de2",
+        "file_path": "seq2seq_sleep_sleep-EDF.py",
+        "code_source_id": "fit",
+        "line_start": 684,
+        "line_end": 705,
+        "paper_claim_contradicted": true,
+        "required_code_substrings": [
+          "evaluate_model(hparams,X_test, y_test,classes)",
+          "if np.nan_to_num(f1_macro) > pre_f1_macro:",
+          "saver.save(sess, save_path)",
+          "np.savez(save_path, **save_dict)"
+        ],
+        "forbidden_override_substrings": []
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc6504038",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[1]/p[2]",
+        "verbatim_quote": "the fold is taken as test set and the remaining folds as a training set"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[1]/p[2]",
+          "verbatim_quote": "trained the model using the training set and evaluated the model using the test set"
+        },
+        {
+          "source_id": "fit",
+          "source_kind": "repo_code_file",
+          "line_start": 748,
+          "line_end": 754,
+          "verbatim_quote": "test_step=5"
+        }
+      ],
+      "falsification_checks": {
+        "other_branches_or_configs_checked": "The only advertised branch was master. No tags were listed. Checked the commented grouping logic, the saved permutation option and the actual fold outputs against the night labels.",
+        "paper_version_matches_repo_timeline": "Loader and all 40 arrays are byte-identical in 530f3bc36d82ffbf4cd878a97e860fd7dc41c8e2 of 18 March 2019 and the pinned 27 August 2021 head. Training code was edited later. The test-selection block is present in both.",
+        "commit_sha_pinned_verified": "Matched the file bytes to the repository archive at 288ee50700ef34780c6e056a884cf22308aa6de2. SHA-256 496bdcb027b3dbc744f249d53f82388a833617204c881223074fd16e8b07f6bb."
+      },
+      "counterfactual_delta": "Use a separate tuning fold to select a checkpoint and evaluate the outer fold once. The published code selects checkpoints from repeated outer-fold scores. Original checkpoints were unavailable."
+    },
+    {
+      "id": "accuracy-formula",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "params": {
+        "mode": "parameter_or_logic_contradiction",
+        "repo": "SajadMo/SleepEEGNet",
+        "commit_sha": "288ee50700ef34780c6e056a884cf22308aa6de2",
+        "file_path": "summary.py",
+        "code_source_id": "summary",
+        "line_start": 49,
+        "line_end": 54,
+        "paper_claim_contradicted": true,
+        "required_code_substrings": [
+          "ACC = (TP + TN) / (TP + FP + FN + TN)"
+        ],
+        "forbidden_override_substrings": []
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc6504038",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[2]/p",
+        "verbatim_quote": "A c c u r a c y = T P + T N T N + F P + F P + F N (10)"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[2]/p",
+          "verbatim_quote": "We have used different metrics to evaluate the performance of the proposed approach"
+        }
+      ],
+      "falsification_checks": {
+        "other_branches_or_configs_checked": "The only advertised branch was master. No tags were listed. Checked the commented grouping logic, the saved permutation option and the actual fold outputs against the night labels.",
+        "paper_version_matches_repo_timeline": "Loader and all 40 arrays are byte-identical in 530f3bc36d82ffbf4cd878a97e860fd7dc41c8e2 of 18 March 2019 and the pinned 27 August 2021 head. Training code was edited later. The test-selection block is present in both.",
+        "commit_sha_pinned_verified": "Matched the file bytes to the repository archive at 288ee50700ef34780c6e056a884cf22308aa6de2. SHA-256 81445219123433d121169d5622f2fabd79cf4f11a7d8100b21097dc48bca2af7."
+      },
+      "counterfactual_delta": "Replace one repeated false-positive term in Eq 10 with true positives. Correct-count aggregation recovers the abstract score."
+    },
+    {
+      "id": "epochs-1",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            8285,
+            2804,
+            17799,
+            5703,
+            7717
+          ],
+          "reported_total": 42308,
+          "partition": true,
+          "unit": "observations"
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc6504038",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/table-wrap/alternatives/table/tbody/tr[1]",
+        "verbatim_quote": "Sleep-EDF-13 8,285 2,804 17,799 5,703 7,717 42,308"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[3]/table-wrap/alternatives/table/thead/tr",
+          "verbatim_quote": "Dataset W N1 N2 N3-N4 REM Total"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "Dataset W N1 N2 N3-N4 REM Total"
+      },
+      "counterfactual_delta": "Exhaustive count sum is 42308. No adjustment needed.",
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "literal": "8,285",
+          "cell": "W"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "literal": "2,804",
+          "cell": "N1"
+        },
+        "inputs.parts.2": {
+          "locator": 0,
+          "literal": "17,799",
+          "cell": "N2"
+        },
+        "inputs.parts.3": {
+          "locator": 0,
+          "literal": "5,703",
+          "cell": "N3–N4"
+        },
+        "inputs.parts.4": {
+          "locator": 0,
+          "literal": "7,717",
+          "cell": "REM"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "literal": "42,308",
+          "cell": "Total"
+        }
+      }
+    },
+    {
+      "id": "epochs-2",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            65951,
+            21522,
+            96132,
+            13039,
+            25835
+          ],
+          "reported_total": 222479,
+          "partition": true,
+          "unit": "observations"
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc6504038",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[3]/table-wrap/alternatives/table/tbody/tr[2]",
+        "verbatim_quote": "Sleep-EDF-18 65,951 21,522 96,132 13,039 25,835 222,479"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[3]/table-wrap/alternatives/table/thead/tr",
+          "verbatim_quote": "Dataset W N1 N2 N3-N4 REM Total"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "Dataset W N1 N2 N3-N4 REM Total"
+      },
+      "counterfactual_delta": "Exhaustive count sum is 222479. No adjustment needed.",
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "literal": "65,951",
+          "cell": "W"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "literal": "21,522",
+          "cell": "N1"
+        },
+        "inputs.parts.2": {
+          "locator": 0,
+          "literal": "96,132",
+          "cell": "N2"
+        },
+        "inputs.parts.3": {
+          "locator": 0,
+          "literal": "13,039",
+          "cell": "N3–N4"
+        },
+        "inputs.parts.4": {
+          "locator": 0,
+          "literal": "25,835",
+          "cell": "REM"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "literal": "222,479",
+          "cell": "Total"
+        }
+      }
+    },
+    {
+      "id": "matrix-2-1",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 7161,
+        "fp": 991,
+        "tn": 31703,
+        "fn": 745,
+        "is_percent": true,
+        "decimals": 2,
+        "reported_precision": 87.84,
+        "reported_recall": 90.58,
+        "reported_specificity": 96.97,
+        "reported_f1": 89.19
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc6504038",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[1]",
+        "verbatim_quote": "W1 7161 432 67 27 219 87.84 90.58 96.97 89.19"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[2]",
+          "verbatim_quote": "N1 442 1486 364 25 409 50.05 54.51 96.08 52.19"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[3]",
+          "verbatim_quote": "N2 359 735 14187 1035 837 91.26 82.71 94.20 86.77"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[4]",
+          "verbatim_quote": "N3 37 9 560 4857 2 81.69 88.87 96.90 85.13"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[5]",
+          "verbatim_quote": "REM 153 307 368 2 6520 81.63 88.71 95.59 85.02"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/p[1]",
+          "verbatim_quote": "the precision, recall, specificity and F1 score"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "the precision, recall, specificity and F1 score"
+      },
+      "counterfactual_delta": "One-versus-rest counts from the five matrix rows. Diagonal, off-diagonal column, off-diagonal row and remaining cells give TP, FP, FN and TN.",
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "literal": "87.84",
+          "cell": "Table 2, W1 reported_precision"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "literal": "90.58",
+          "cell": "Table 2, W1 reported_recall"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "literal": "96.97",
+          "cell": "Table 2, W1 reported_specificity"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "literal": "89.19",
+          "cell": "Table 2, W1 reported_f1"
+        }
+      }
+    },
+    {
+      "id": "matrix-2-2",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 1486,
+        "fp": 1483,
+        "tn": 36391,
+        "fn": 1240,
+        "is_percent": true,
+        "decimals": 2,
+        "reported_precision": 50.05,
+        "reported_recall": 54.51,
+        "reported_specificity": 96.08,
+        "reported_f1": 52.19
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc6504038",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[2]",
+        "verbatim_quote": "N1 442 1486 364 25 409 50.05 54.51 96.08 52.19"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[1]",
+          "verbatim_quote": "W1 7161 432 67 27 219 87.84 90.58 96.97 89.19"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[3]",
+          "verbatim_quote": "N2 359 735 14187 1035 837 91.26 82.71 94.20 86.77"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[4]",
+          "verbatim_quote": "N3 37 9 560 4857 2 81.69 88.87 96.90 85.13"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[5]",
+          "verbatim_quote": "REM 153 307 368 2 6520 81.63 88.71 95.59 85.02"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/p[1]",
+          "verbatim_quote": "the precision, recall, specificity and F1 score"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "the precision, recall, specificity and F1 score"
+      },
+      "counterfactual_delta": "One-versus-rest counts from the five matrix rows. Diagonal, off-diagonal column, off-diagonal row and remaining cells give TP, FP, FN and TN.",
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "literal": "50.05",
+          "cell": "Table 2, N1 reported_precision"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "literal": "54.51",
+          "cell": "Table 2, N1 reported_recall"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "literal": "96.08",
+          "cell": "Table 2, N1 reported_specificity"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "literal": "52.19",
+          "cell": "Table 2, N1 reported_f1"
+        }
+      }
+    },
+    {
+      "id": "matrix-2-3",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 14187,
+        "fp": 1359,
+        "tn": 22088,
+        "fn": 2966,
+        "is_percent": true,
+        "decimals": 2,
+        "reported_precision": 91.26,
+        "reported_recall": 82.71,
+        "reported_specificity": 94.2,
+        "reported_f1": 86.77
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc6504038",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[3]",
+        "verbatim_quote": "N2 359 735 14187 1035 837 91.26 82.71 94.20 86.77"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[1]",
+          "verbatim_quote": "W1 7161 432 67 27 219 87.84 90.58 96.97 89.19"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[2]",
+          "verbatim_quote": "N1 442 1486 364 25 409 50.05 54.51 96.08 52.19"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[4]",
+          "verbatim_quote": "N3 37 9 560 4857 2 81.69 88.87 96.90 85.13"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[5]",
+          "verbatim_quote": "REM 153 307 368 2 6520 81.63 88.71 95.59 85.02"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/p[1]",
+          "verbatim_quote": "the precision, recall, specificity and F1 score"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "the precision, recall, specificity and F1 score"
+      },
+      "counterfactual_delta": "One-versus-rest counts from the five matrix rows. Diagonal, off-diagonal column, off-diagonal row and remaining cells give TP, FP, FN and TN.",
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "literal": "91.26",
+          "cell": "Table 2, N2 reported_precision"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "literal": "82.71",
+          "cell": "Table 2, N2 reported_recall"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "literal": "94.20",
+          "cell": "Table 2, N2 reported_specificity"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "literal": "86.77",
+          "cell": "Table 2, N2 reported_f1"
+        }
+      }
+    },
+    {
+      "id": "matrix-2-4",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 4857,
+        "fp": 1089,
+        "tn": 34046,
+        "fn": 608,
+        "is_percent": true,
+        "decimals": 2,
+        "reported_precision": 81.69,
+        "reported_recall": 88.87,
+        "reported_specificity": 96.9,
+        "reported_f1": 85.13
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc6504038",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[4]",
+        "verbatim_quote": "N3 37 9 560 4857 2 81.69 88.87 96.90 85.13"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[1]",
+          "verbatim_quote": "W1 7161 432 67 27 219 87.84 90.58 96.97 89.19"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[2]",
+          "verbatim_quote": "N1 442 1486 364 25 409 50.05 54.51 96.08 52.19"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[3]",
+          "verbatim_quote": "N2 359 735 14187 1035 837 91.26 82.71 94.20 86.77"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[5]",
+          "verbatim_quote": "REM 153 307 368 2 6520 81.63 88.71 95.59 85.02"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/p[1]",
+          "verbatim_quote": "the precision, recall, specificity and F1 score"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "the precision, recall, specificity and F1 score"
+      },
+      "counterfactual_delta": "One-versus-rest counts from the five matrix rows. Diagonal, off-diagonal column, off-diagonal row and remaining cells give TP, FP, FN and TN.",
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "literal": "81.69",
+          "cell": "Table 2, N3 reported_precision"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "literal": "88.87",
+          "cell": "Table 2, N3 reported_recall"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "literal": "96.90",
+          "cell": "Table 2, N3 reported_specificity"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "literal": "85.13",
+          "cell": "Table 2, N3 reported_f1"
+        }
+      }
+    },
+    {
+      "id": "matrix-2-5",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 6520,
+        "fp": 1467,
+        "tn": 31783,
+        "fn": 830,
+        "is_percent": true,
+        "decimals": 2,
+        "reported_precision": 81.63,
+        "reported_recall": 88.71,
+        "reported_specificity": 95.59,
+        "reported_f1": 85.02
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc6504038",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[5]",
+        "verbatim_quote": "REM 153 307 368 2 6520 81.63 88.71 95.59 85.02"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[1]",
+          "verbatim_quote": "W1 7161 432 67 27 219 87.84 90.58 96.97 89.19"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[2]",
+          "verbatim_quote": "N1 442 1486 364 25 409 50.05 54.51 96.08 52.19"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[3]",
+          "verbatim_quote": "N2 359 735 14187 1035 837 91.26 82.71 94.20 86.77"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[1]/alternatives/table/tbody/tr[4]",
+          "verbatim_quote": "N3 37 9 560 4857 2 81.69 88.87 96.90 85.13"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/p[1]",
+          "verbatim_quote": "the precision, recall, specificity and F1 score"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "the precision, recall, specificity and F1 score"
+      },
+      "counterfactual_delta": "One-versus-rest counts from the five matrix rows. Diagonal, off-diagonal column, off-diagonal row and remaining cells give TP, FP, FN and TN.",
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "literal": "81.63",
+          "cell": "Table 2, REM reported_precision"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "literal": "88.71",
+          "cell": "Table 2, REM reported_recall"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "literal": "95.59",
+          "cell": "Table 2, REM reported_specificity"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "literal": "85.02",
+          "cell": "Table 2, REM reported_f1"
+        }
+      }
+    },
+    {
+      "id": "matrix-3-1",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 7094,
+        "fp": 770,
+        "tn": 31976,
+        "fn": 759,
+        "is_percent": true,
+        "decimals": 2,
+        "reported_precision": 90.2,
+        "reported_recall": 90.33,
+        "reported_specificity": 97.65,
+        "reported_f1": 90.27
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc6504038",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[1]",
+        "verbatim_quote": "W1 7094 398 82 41 238 90.20 90.33 97.65 90.27"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[2]",
+          "verbatim_quote": "N1 539 1167 455 29 492 45.84 43.51 96.36 44.64"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[3]",
+          "verbatim_quote": "N2 114 655 14220 1157 971 88.58 83.07 92.19 85.74"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[4]",
+          "verbatim_quote": "N3 17 12 791 4658 10 78.48 84.88 96.36 81.55"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[5]",
+          "verbatim_quote": "REM 100 314 506 50 6489 79.13 87.00 94.84 82.88"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/p[1]",
+          "verbatim_quote": "the precision, recall, specificity and F1 score"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "the precision, recall, specificity and F1 score"
+      },
+      "counterfactual_delta": "One-versus-rest counts from the five matrix rows. Diagonal, off-diagonal column, off-diagonal row and remaining cells give TP, FP, FN and TN.",
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "literal": "90.20",
+          "cell": "Table 3, W1 reported_precision"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "literal": "90.33",
+          "cell": "Table 3, W1 reported_recall"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "literal": "97.65",
+          "cell": "Table 3, W1 reported_specificity"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "literal": "90.27",
+          "cell": "Table 3, W1 reported_f1"
+        }
+      }
+    },
+    {
+      "id": "matrix-3-2",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 1167,
+        "fp": 1379,
+        "tn": 36538,
+        "fn": 1515,
+        "is_percent": true,
+        "decimals": 2,
+        "reported_precision": 45.84,
+        "reported_recall": 43.51,
+        "reported_specificity": 96.36,
+        "reported_f1": 44.64
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc6504038",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[2]",
+        "verbatim_quote": "N1 539 1167 455 29 492 45.84 43.51 96.36 44.64"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[1]",
+          "verbatim_quote": "W1 7094 398 82 41 238 90.20 90.33 97.65 90.27"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[3]",
+          "verbatim_quote": "N2 114 655 14220 1157 971 88.58 83.07 92.19 85.74"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[4]",
+          "verbatim_quote": "N3 17 12 791 4658 10 78.48 84.88 96.36 81.55"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[5]",
+          "verbatim_quote": "REM 100 314 506 50 6489 79.13 87.00 94.84 82.88"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/p[1]",
+          "verbatim_quote": "the precision, recall, specificity and F1 score"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "the precision, recall, specificity and F1 score"
+      },
+      "counterfactual_delta": "One-versus-rest counts from the five matrix rows. Diagonal, off-diagonal column, off-diagonal row and remaining cells give TP, FP, FN and TN.",
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "literal": "45.84",
+          "cell": "Table 3, N1 reported_precision"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "literal": "43.51",
+          "cell": "Table 3, N1 reported_recall"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "literal": "96.36",
+          "cell": "Table 3, N1 reported_specificity"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "literal": "44.64",
+          "cell": "Table 3, N1 reported_f1"
+        }
+      }
+    },
+    {
+      "id": "matrix-3-3",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 14220,
+        "fp": 1834,
+        "tn": 21648,
+        "fn": 2897,
+        "is_percent": true,
+        "decimals": 2,
+        "reported_precision": 88.58,
+        "reported_recall": 83.07,
+        "reported_specificity": 92.19,
+        "reported_f1": 85.74
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc6504038",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[3]",
+        "verbatim_quote": "N2 114 655 14220 1157 971 88.58 83.07 92.19 85.74"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[1]",
+          "verbatim_quote": "W1 7094 398 82 41 238 90.20 90.33 97.65 90.27"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[2]",
+          "verbatim_quote": "N1 539 1167 455 29 492 45.84 43.51 96.36 44.64"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[4]",
+          "verbatim_quote": "N3 17 12 791 4658 10 78.48 84.88 96.36 81.55"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[5]",
+          "verbatim_quote": "REM 100 314 506 50 6489 79.13 87.00 94.84 82.88"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/p[1]",
+          "verbatim_quote": "the precision, recall, specificity and F1 score"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "the precision, recall, specificity and F1 score"
+      },
+      "counterfactual_delta": "One-versus-rest counts from the five matrix rows. Diagonal, off-diagonal column, off-diagonal row and remaining cells give TP, FP, FN and TN.",
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "literal": "88.58",
+          "cell": "Table 3, N2 reported_precision"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "literal": "83.07",
+          "cell": "Table 3, N2 reported_recall"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "literal": "92.19",
+          "cell": "Table 3, N2 reported_specificity"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "literal": "85.74",
+          "cell": "Table 3, N2 reported_f1"
+        }
+      }
+    },
+    {
+      "id": "matrix-3-4",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 4658,
+        "fp": 1277,
+        "tn": 33834,
+        "fn": 830,
+        "is_percent": true,
+        "decimals": 2,
+        "reported_precision": 78.48,
+        "reported_recall": 84.88,
+        "reported_specificity": 96.36,
+        "reported_f1": 81.55
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc6504038",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[4]",
+        "verbatim_quote": "N3 17 12 791 4658 10 78.48 84.88 96.36 81.55"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[1]",
+          "verbatim_quote": "W1 7094 398 82 41 238 90.20 90.33 97.65 90.27"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[2]",
+          "verbatim_quote": "N1 539 1167 455 29 492 45.84 43.51 96.36 44.64"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[3]",
+          "verbatim_quote": "N2 114 655 14220 1157 971 88.58 83.07 92.19 85.74"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[5]",
+          "verbatim_quote": "REM 100 314 506 50 6489 79.13 87.00 94.84 82.88"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/p[1]",
+          "verbatim_quote": "the precision, recall, specificity and F1 score"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "the precision, recall, specificity and F1 score"
+      },
+      "counterfactual_delta": "One-versus-rest counts from the five matrix rows. Diagonal, off-diagonal column, off-diagonal row and remaining cells give TP, FP, FN and TN.",
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "literal": "78.48",
+          "cell": "Table 3, N3 reported_precision"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "literal": "84.88",
+          "cell": "Table 3, N3 reported_recall"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "literal": "96.36",
+          "cell": "Table 3, N3 reported_specificity"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "literal": "81.55",
+          "cell": "Table 3, N3 reported_f1"
+        }
+      }
+    },
+    {
+      "id": "matrix-3-5",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "classification_metric_algebra",
+        "tp": 6489,
+        "fp": 1711,
+        "tn": 31429,
+        "fn": 970,
+        "is_percent": true,
+        "decimals": 2,
+        "reported_precision": 79.13,
+        "reported_recall": 87.0,
+        "reported_specificity": 94.84,
+        "reported_f1": 82.88
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc6504038",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[5]",
+        "verbatim_quote": "REM 100 314 506 50 6489 79.13 87.00 94.84 82.88"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[1]",
+          "verbatim_quote": "W1 7094 398 82 41 238 90.20 90.33 97.65 90.27"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[2]",
+          "verbatim_quote": "N1 539 1167 455 29 492 45.84 43.51 96.36 44.64"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[3]",
+          "verbatim_quote": "N2 114 655 14220 1157 971 88.58 83.07 92.19 85.74"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/table-wrap[2]/alternatives/table/tbody/tr[4]",
+          "verbatim_quote": "N3 17 12 791 4658 10 78.48 84.88 96.36 81.55"
+        },
+        {
+          "source_id": "pmc_pmc6504038",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/p[1]",
+          "verbatim_quote": "the precision, recall, specificity and F1 score"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "the precision, recall, specificity and F1 score"
+      },
+      "counterfactual_delta": "One-versus-rest counts from the five matrix rows. Diagonal, off-diagonal column, off-diagonal row and remaining cells give TP, FP, FN and TN.",
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "literal": "79.13",
+          "cell": "Table 3, REM reported_precision"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "literal": "87.00",
+          "cell": "Table 3, REM reported_recall"
+        },
+        "reported_specificity": {
+          "locator": 0,
+          "literal": "94.84",
+          "cell": "Table 3, REM reported_specificity"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "literal": "82.88",
+          "cell": "Table 3, REM reported_f1"
+        }
+      }
+    }
+  ],
+  "headline_finding_impact": "affects_headline",
+  "headline_evidence": {
+    "check_id": "night-split",
+    "primary_claim": "the results and comparisons presented in this study are based on the inter-patient paradigm.",
+    "reviewed_by": "OpenAI Codex",
+    "corrected_result": "The public outputs give 84.26% for Fpz-Cz with six people split across folds. Accuracy under fully independent participant grouping remains unknown.",
+    "reason": "The comparison with other models presumes new people at test time. The file-level complement does not preserve that separation on the reconstructed split."
+  }
+}
