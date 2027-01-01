@@ -1,0 +1,523 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "psyc-pmc13475866",
+  "track": "psych-behavior",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This paper presents a software tool that checks clinical trial data for contradictions, tested on a synthetic benchmark and on two real oncology trials. The counts and percentages that could be recomputed from the printed figures reproduce: 85 of 122 rules ported (69.7%), the 50, 30 and 5 split of those ports, and 760 of 815 visits (93%) passing the diameter-sum rule. The exact confidence intervals for the detection rates and the McNemar p values also reproduce when recomputed. Two subject counts in the benchmark text do not reconcile and are left unsealed.",
+  "work_meta": {
+    "title": "CAVE-Onc: Graph-constrained agentic validation for cross-domain contradictions in CDISC oncology submissions.",
+    "doi": "10.1371/journal.pone.0350376",
+    "pmcid": "PMC13475866",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Psychology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Jaime Yan",
+        "orcid": "0009-0007-1786-7259",
+        "position": "first"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Harrisburg University of Science and Technology",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [
+      {
+        "name": "Le Zhang",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "registry_history": {
+    "status": "not applicable",
+    "reason": "The paper names an OSF pre-registration for its hypotheses. It was not retrieved, so no registry comparison was run. No clinical trial registry is involved."
+  },
+  "examination_inventory": [
+    {
+      "role": "abstract",
+      "claim": "Abstract figures: CAVE 20/20 with 95% interval 83.2% to 100.0%; non-CORE 10/10 against 0/10 for both industry engines; Fleiss kappa 0.705; real-trial detection 10/11 and 16/18",
+      "location": "Abstract; Results",
+      "status": "explained",
+      "reason": "Each figure matches the Results text and Tables 3, 5 and 6, and the recomputed values listed above."
+    },
+    {
+      "role": "primary",
+      "claim": "Track B detection rates and 95% intervals: CAVE 20/20 [83.2%, 100.0%]; CORE 8/20 [19.1%, 63.9%]; Pinnacle 21 FDA 6/20 [11.9%, 54.3%]; L1-only 19/20 [75.1%, 99.9%]",
+      "location": "Track B results; Table 3",
+      "status": "explained",
+      "reason": "Recomputed as exact Clopper-Pearson intervals (full precision: 83.16, 19.12 to 63.95, 11.89 to 54.28, 75.13 to 99.87). Each printed bound matches at one decimal."
+    },
+    {
+      "role": "primary",
+      "claim": "McNemar p = 0.002 for CAVE against CORE and against the FDA engine on the 10 non-CORE archetypes",
+      "location": "Track B; Abstract",
+      "status": "explained",
+      "reason": "Exact two-sided McNemar with 10 discordant pairs in one direction and none in the other gives p = 0.00195."
+    },
+    {
+      "role": "primary",
+      "claim": "McNemar exact p < 0.001 across all 20 archetypes against CORE (12 discordant) and against the FDA engine (14 discordant)",
+      "location": "Track B",
+      "status": "explained",
+      "reason": "Exact p = 0.00049 and 0.00012; both below 0.001. Discordant counts follow from 20 minus 8 and 20 minus 6, as the paper states."
+    },
+    {
+      "role": "table",
+      "claim": "Track A Jaccard 0.004 from 24 shared (USUBJID, rule) pairs",
+      "location": "Track A; Table 2; H1",
+      "status": "inconclusive",
+      "reason": "The deduplicated union size is not printed. Table 2 gives raw flag totals (5,803 and 941), which do not equal pair counts. Using those totals as a stand-in gives 24 / 6,720 = 0.0036, which rounds to 0.004. No kernel mode applies to a Jaccard index."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 domain breakdown: L1 DM 5,108 + EX 591 + Unknown 104 = 5,803; CORE DM 343 + EX 598 = 941",
+      "location": "Table 2",
+      "status": "explained",
+      "reason": "Both sums reproduce. Count-only sums are not substantive on their own."
+    },
+    {
+      "role": "table",
+      "claim": "Port-kind split 50 / 30 / 5 of 85 ported shapes",
+      "location": "SHACL shape porting pipeline",
+      "status": "pass",
+      "check_id": "chk-port-kind-partition"
+    },
+    {
+      "role": "text",
+      "claim": "Port success 85 of 122 rules (69.7%); 37 unportable",
+      "location": "SHACL shape porting pipeline",
+      "status": "pass",
+      "check_id": "chk-port-success-85-of-122"
+    },
+    {
+      "role": "text",
+      "claim": "Sum-of-longest-diameters invariant held in 760 of 815 Synta visits (93%), 55 exceptions",
+      "location": "Real-world data validation",
+      "status": "pass",
+      "check_id": "chk-sld-invariant-synta"
+    },
+    {
+      "role": "text",
+      "claim": "Per-domain port counts DM 74, EX 5, TR 4, RS 2 (sum 85) with port rates 67.9%, 71.4%, 100%, 100%",
+      "location": "SHACL shape porting pipeline",
+      "status": "explained",
+      "reason": "The counts sum to 85, and the unportable counts 35 (DM) and 2 (EX) sum with them to 122. The port rates reproduce only if the DM base is 109 and the EX base is 7, and neither base is printed. Derived, not sealed."
+    },
+    {
+      "role": "text",
+      "claim": "SHACL shape count 111 = 85 CORE-ported + 8 RECIST + 18 archetype-specific",
+      "location": "Abstract; Two-layer architecture",
+      "status": "explained",
+      "reason": "85 + 8 + 18 = 111."
+    },
+    {
+      "role": "text",
+      "claim": "18 archetype-specific SHACL-SPARQL shapes cover A01 to A15, A17, A18 and A20; nine constraint patterns",
+      "location": "Archetype-specific SHACL-SPARQL shapes",
+      "status": "explained",
+      "reason": "The pattern groups list 18 archetypes (3+1+3+1+2+1+3+3+1) and match the stated set exactly."
+    },
+    {
+      "role": "text",
+      "claim": "Twenty archetypes: ten CORE-seeded (A08 to A17) and ten non-CORE (A01 to A07, A18 to A20)",
+      "location": "Contradiction injection corpus",
+      "status": "explained",
+      "reason": "Ten and ten, and the ten non-CORE archetypes are the complement of the CORE-seeded set."
+    },
+    {
+      "role": "table",
+      "claim": "Runtime: L1 110.032 s + L3 0.025 s = 110.057 s; overhead ratio 1.06 over the clean baseline of 103.390 s",
+      "location": "Runtime performance",
+      "status": "explained",
+      "reason": "110.057 / 103.390 = 1.0645, which rounds to 1.06. The sum reproduces."
+    },
+    {
+      "role": "text",
+      "claim": "SPARQL time 48.6 s to 1.4 s, a 34.7 times aggregate speedup",
+      "location": "Discussion",
+      "status": "explained",
+      "reason": "48.6 / 1.4 = 34.71. Median 32.3 times is not recomputable from the printed values."
+    },
+    {
+      "role": "text",
+      "claim": "L3 derivation cost about 25 ms, about 3.1 ms per subject across 8 subjects",
+      "location": "Runtime performance",
+      "status": "explained",
+      "reason": "25 / 8 = 3.125. The subject count of 8 is not reconciled with the 6 subjects in Track A (see the inventory item below)."
+    },
+    {
+      "role": "table",
+      "claim": "Maintainability: 36 vs 241 lines; branch points 41 vs 62 (mean 2.82) across 22 blocks; depth 34 vs 7",
+      "location": "Maintainability table; Discussion",
+      "status": "explained",
+      "reason": "22 blocks times a mean of 2.82 is 62.0, matching the printed branch count. Line counts and depths match the text."
+    },
+    {
+      "role": "table",
+      "claim": "Expert Fleiss kappa 0.705 with unanimous valid 14/20, majority valid 16/20, majority uncertain 4/20, invalid 0/20",
+      "location": "Expert validation; Table 5",
+      "status": "explained",
+      "reason": "Under the rating pattern that the printed counts and text imply (14 items all valid, 2 items 2 valid and 1 uncertain, 3 items all uncertain, 1 item 1 valid and 2 uncertain), kappa is 0.7054. Individual ratings are not printed, so this shows consistency, not a recomputation."
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 percentages 70%, 80%, 20%, 0%",
+      "location": "Table 5",
+      "status": "explained",
+      "reason": "14/20, 16/20, 4/20 and 0/20 reproduce exactly."
+    },
+    {
+      "role": "text",
+      "claim": "Synta 10 of 11 applicable archetypes (90.9%); CA012 16 of 18 (88.9%)",
+      "location": "Real-world data validation; Table 6",
+      "status": "explained",
+      "reason": "10/11 = 90.91 and 16/18 = 88.89, both rounding to the printed values. The non-detected counts are not printed, so no contingency row was built."
+    },
+    {
+      "role": "text",
+      "claim": "Held-out probe detected 3 of 5 (H01, H03, H04); 2 of 5 via the intended mechanism",
+      "location": "Generalization beyond constructed archetypes; Table 4",
+      "status": "explained",
+      "reason": "Table 4 lists Yes for H01, H03 and H04 and No for H02 and H05. The counts agree with the text."
+    },
+    {
+      "role": "text",
+      "claim": "Track A: 2 of 18 CORE rules with recall 1.0 and the remaining 16 with recall 0.0",
+      "location": "Track A results",
+      "status": "explained",
+      "reason": "2 + 16 = 18, consistent with the 18 CORE rules. Per-rule values are in a supplement not in the cached source."
+    },
+    {
+      "role": "text",
+      "claim": "Clean-data A03 flags 121 reduced to 3; total clean-data flags after hardening stated as 4",
+      "location": "Limitations; Discussion",
+      "status": "inconclusive",
+      "reason": "Only 3 flags are attributed (to A03). The paper does not say which shape produces the fourth flag, so the total of 4 cannot be reconciled with the text. Reported, not sealed: no kernel mode applies to this count."
+    },
+    {
+      "role": "text",
+      "claim": "Track B benchmark subject count: 6 subjects (Track A note, RECIST data used for injection) and 8 subjects (runtime per-subject figure and scaling start point)",
+      "location": "Track A; Runtime performance; Supplementary scaling",
+      "status": "inconclusive",
+      "reason": "The two statements may describe different subject sets, and the paper does not say. If they describe the same set, the counts disagree. Replicate sizes 918, 2,142 and 4,896 are multiples of 6 but 918 and 2,142 are not multiples of 8. Unresolved from the text."
+    },
+    {
+      "role": "text",
+      "claim": "Clean-data flag totals and false-positive rates per subject: 0.06 (Synta), 0.09 (CA012)",
+      "location": "Real-world validation E1",
+      "status": "untested",
+      "reason": "Flag counts are not printed. The per-subject rates are consistent with the subject counts 325 and 227 at two decimals, but that cannot be tested."
+    },
+    {
+      "role": "text",
+      "claim": "Scaling exponent 0.982 (R squared 0.99); pipeline exponent 1.11; throughput 200 to 234 subjects per second",
+      "location": "Discussion; supplement S1 Fig",
+      "status": "untested",
+      "reason": "The fit data are not printed. The throughput range implies about 4.3 to 5.0 ms per subject, which is consistent with the stated 5 ms."
+    },
+    {
+      "role": "text",
+      "claim": "LLM cross-verification agreement 100% (DeepSeek, GPT-4o) and 75% (Claude, GLM); API cost per call",
+      "location": "L3 invocation rate and cost",
+      "status": "unavailable",
+      "reason": "The per-case matrix is in supplement S9 Table, which is not in the cached source."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary tables S1 to S12 and figures S1 and S2",
+      "location": "Supporting information",
+      "status": "unavailable",
+      "reason": "Precheck reports two supplements. Their content is not in the cached source, so the per-archetype adjudications and the bootstrap intervals were not checked."
+    },
+    {
+      "role": "text",
+      "claim": "Pre-registration at OSF (four hypotheses H1 to H4); GitHub code and benchmark repository",
+      "location": "Evaluation design; Data availability",
+      "status": "unavailable",
+      "reason": "Neither the OSF protocol nor the repository was retrieved, so the thresholds and code were not compared with the paper."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-port-kind-partition",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Port-kind split of the 85 ported SHACL shapes: 50 De Morgan expansion, 30 polarity flip, 5 no change, each with its printed percentage of 85.",
+      "source_locator": {
+        "source_id": "pmc_pmc13475866",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "unportable rules fell into two buckets: 31 cross-domain join rules and 6 row-set uniqueness rules. Port-kind distribution: De Morgan expansion (50/85, 58.8%), polarity flip (30/85, 35.3%), no change (5/85, 5.9%). Per-domain breakdown: DM = 74 shapes",
+        "xpath": ".//sec[@id='sec002']",
+        "anchored_numbers": [
+          "50",
+          "85",
+          "58.8",
+          "30",
+          "35.3",
+          "5",
+          "5.9"
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Port-kind distribution: De Morgan expansion, printed 50",
+          "literal": "50"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Port-kind distribution: polarity flip, printed 30",
+          "literal": "30"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Port-kind distribution: no change, printed 5",
+          "literal": "5"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "De Morgan expansion count 50",
+          "literal": "50"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "printed denominator 85 (50/85)",
+          "literal": "85"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed 58.8%",
+          "literal": "58.8"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "polarity flip count 30",
+          "literal": "30"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 0,
+          "cell": "printed denominator 85 (30/85)",
+          "literal": "85"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "printed 35.3%",
+          "literal": "35.3"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "no change count 5",
+          "literal": "5"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 0,
+          "cell": "printed denominator 85 (5/85)",
+          "literal": "85"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "printed 5.9%",
+          "literal": "5.9"
+        },
+        "stated_subject_n": {
+          "locator": 0,
+          "cell": "printed ported total 85",
+          "literal": "85"
+        }
+      },
+      "params": {
+        "table": [
+          [
+            50,
+            30,
+            5
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 50,
+            "denominator": 85,
+            "reported_pct": 58.8,
+            "decimals": 1
+          },
+          {
+            "count": 30,
+            "denominator": 85,
+            "reported_pct": 35.3,
+            "decimals": 1
+          },
+          {
+            "count": 5,
+            "denominator": 85,
+            "reported_pct": 5.9,
+            "decimals": 1
+          }
+        ],
+        "stated_subject_n": 85
+      },
+      "falsification_checks": {
+        "methods_quote": "Classification pipeline: Rules were classified as single-domain (portable to SHACL) or cross-domain (unportable)."
+      },
+      "counterfactual_summary": "50/85 = 58.82 (derived) rounds to 58.8; 30/85 = 35.29 (derived) rounds to 35.3; 5/85 = 5.88 (derived) rounds to 5.9. The three counts sum to 85 (derived), the ported total printed in the same paragraph. Each percentage reproduces at one decimal with no rounding slack needed."
+    },
+    {
+      "id": "chk-port-success-85-of-122",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Port success for the 122 oncology CORE rules: 85 ported (69.7%) and 37 unportable.",
+      "source_locator": {
+        "source_id": "pmc_pmc13475866",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(unportable). Single-domain rules underwent polarity auditing and recursive De Morgan expansion. Port success: 85/122 rules (69.7%) ported with zero expressiveness compromise. The 37 unportable rules fell into two buckets:",
+        "xpath": ".//sec[@id='sec002']",
+        "anchored_numbers": [
+          "85",
+          "122",
+          "69.7",
+          "37"
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Port success: printed 85 ported rules",
+          "literal": "85"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "The 37 unportable rules",
+          "literal": "37"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed 85 ported rules",
+          "literal": "85"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "printed 122 rules (85/122)",
+          "literal": "122"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed 69.7%",
+          "literal": "69.7"
+        },
+        "stated_subject_n": {
+          "locator": 0,
+          "cell": "printed 122 rules",
+          "literal": "122"
+        }
+      },
+      "params": {
+        "table": [
+          [
+            85,
+            37
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 85,
+            "denominator": 122,
+            "reported_pct": 69.7,
+            "decimals": 1
+          }
+        ],
+        "stated_subject_n": 122
+      },
+      "falsification_checks": {
+        "methods_quote": "Classification pipeline: Rules were classified as single-domain (portable to SHACL) or cross-domain (unportable)."
+      },
+      "counterfactual_summary": "85/122 = 69.67 (derived) rounds to 69.7. 85 + 37 = 122 (derived), with 37 printed as the unportable total and also printed as 31 + 6."
+    },
+    {
+      "id": "chk-sld-invariant-synta",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Sum-of-longest-diameters invariant on the Synta trial: 760 of 815 visits hold it (93%), with 55 exceptions.",
+      "source_locator": {
+        "source_id": "pmc_pmc13475866",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "the sum-of-longest-diameters invariant ( S U M D I A M = ∑ target LDIAM per visit) held in 760/815 (93%) of Synta visits (the 55 exceptions being systematic lymph-node short-axis cases, a disclosed mapping limitation)",
+        "xpath": ".//sec[@id='sec011']",
+        "anchored_numbers": [
+          "760",
+          "815",
+          "93",
+          "55"
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "printed 760 visits holding the invariant",
+          "literal": "760"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "printed 55 exceptions",
+          "literal": "55"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "printed 760 visits",
+          "literal": "760"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "printed 815 visits",
+          "literal": "815"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed 93%",
+          "literal": "93"
+        },
+        "stated_subject_n": {
+          "locator": 0,
+          "cell": "printed 815 visits",
+          "literal": "815"
+        }
+      },
+      "params": {
+        "table": [
+          [
+            760,
+            55
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 760,
+            "denominator": 815,
+            "reported_pct": 93,
+            "decimals": 0
+          }
+        ],
+        "stated_subject_n": 815
+      },
+      "falsification_checks": {
+        "methods_quote": "Mapping fidelity, the principal validity threat, was locked by regression tests"
+      },
+      "counterfactual_summary": "760/815 = 93.25 (derived) rounds to 93 at zero decimals. 760 + 55 = 815 (derived), with 55 printed as the exceptions."
+    }
+  ]
+}
