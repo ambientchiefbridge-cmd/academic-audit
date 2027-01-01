@@ -1,0 +1,59 @@
+# Audit Report: Health and Wellbeing in Higher Education: A Comparison of Music and Sport Students Through the Framework of Self Determination Theory
+
+- Work ID: `educ-pmc7655782`
+- Track: `education-policy`
+- DOI: `10.3389/fpsyg.2020.566307`
+- PMCID: `PMC7655782`
+- Journal: Frontiers in psychology
+
+## Target Work & Canonical Source Anchors
+
+The canonical source is the PMC JATS XML for PMC7655782, cached with the SHA-256 digest recorded in `source_snapshot.json` (`5499e7364c68e671f520aaa1f6676d542354161c8fff83fbadfa0a27f09c55f0`). The study is a cross-sectional online survey run from 13 September 2019 to 10 February 2020. Of 469 students who took part in the survey, 273 were analysed: 135 music students, 67 sport students and 71 other students. Table 1 gives the country of residence, Table 2 the sample characteristics, Table 3 group comparisons with population norms, Table 4 between-group tests, Table 5 within-group tests, Table 6 the correlation matrix and Table 7 the regression models. Supplementary Material was not retrieved, so the means and standard deviations held there were not examined. No figure images were read; the mechanism diagram below is a summary of the checks, not a reproduction of any figure.
+
+## Audited Claims & Verbatim Quotes
+
+The audit covered the printed percentages in Tables 1 and 2 and in the Results text, the t, p and confidence-interval values in Table 3, the p values in Table 4, and the significance stars in Table 6. The sealed checks are listed in `proof.json`. 52 printed percentages were tested against their printed counts. Five differ from the count and the printed denominator. These are Germany in Table 1 (45 of 273, printed 17%), Canada in Table 1 (4 of 273, printed 2%), the Missing data row of the sport performance block in Table 2 (1 of 67, printed 2%), the neutral parental-support group in the text (53 of 273, printed 20%), and the PHQ9 no-symptoms group in the Results text (75 of 273, printed 28%). One percentage printed without a count, 23% of the 67 sport students with an injury (Discussion), matches no whole number of students. The Table 3 WEMWBS row for other students has a confidence interval whose upper limit, -2.46, does not follow from its printed mean difference (-4.76) and standard error (1.18). Eight significance stars in Table 6 are attached to correlations too small to reach p < 0.001 at the sample size of 273.
+
+## Deterministic Forensic Verification
+
+Rows run: 30 sealed checks cover 52 printed percentages with counts, one percentage without a count, the Table 6 stars and one Table 3 interval. Counted from the sealed checks: 15 checks reproduce and 15 differ. Of the 52 percentages with counts, 47 reproduce and 5 do not. The 15 differing checks are five contingency checks for percentages, one grim check for the sport injury percentage, eight nhst checks for Table 6 stars (8) and one regression_consistency check for a Table 3 interval (1).
+
+Percentages were checked with the contingency kernel, using the printed counts and the printed denominator. Where the table's counts sum to a printed total, that total was used as the denominator. Each failing percentage was also recomputed at every denominator the table or text allows. For Germany, Canada and the parental-support row, the printed value needs a denominator that conflicts with another printed row in the same table or with the stated total of 273. No single integer denominator reproduces the printed percentages for UK (108, printed 40%), Switzerland (101, printed 37%), Germany (45, printed 17%) and Canada (4, printed 2%) together. The sport missing-data row cannot be reproduced at its block denominator of 67 by any integer count.
+
+The PHQ9 sentence reports 5 missing scores and prints five percentages. The K10 sentence just before it reports 16 missing scores, and its percentages use all 273 students. On 273, 75 is 27.47% and would print as 27%; the other four PHQ9 values reproduce. On 268, 75 gives 28% but 53 gives 19.8%, which does not match the printed 19%. One value fails on either printed base, and the check uses 273.
+
+For the sport injury percentage, 15 of 67 is 22.4% and 16 of 67 is 23.9% (derived). Table 4 prints no missing data for this item. The total of 41 injured students in the text fits 22 music, 16 sport and 3 other students.
+
+Table 6 stars were checked with the nhst r test, two-tailed, with df = 271 from N = 273 minus 2, against the footnote threshold of p < 0.001. Over the 190 lower-triangle cells, 143 carry a star and 47 do not. Of the starred cells, 135 have p < 0.001 at N = 273 and eight do not. The eight failing cells are (16) TIPI extraversion with PHQ9 (-0.17), (17) TIPI agreeableness with column 8 (0.19) and column 15 (0.17), (18) TIPI conscientiousness with column 14 (0.18), (19) TIPI openness with PHQ9 (-0.17) and column 17 (0.17), and (20) TIPI emotional stability with column 16 (0.17) and column 19 (0.18). At N = 273 these correlations give p between 0.0016 and 0.0049 (derived). No unstarred cell has p below 0.001 at N = 273.
+
+Table 3 was recomputed by hand. For each row with a printed t, the mean difference was taken as the group mean minus the printed norm, and the t was taken as that difference over the printed SE. The t values and two-tailed p values reproduce within rounding for WHO-5, WEMWBS and SF12 mental health. The regression_consistency kernel was run on all nine Table 3 rows that print a mean difference, SE and interval. Eight return REPRODUCED_CLEAN within its tolerance. The WEMWBS row for other students returns a CI and SE contradiction (derived CI -7.11 to -2.41 against printed -7.12 to -2.46). Alternative reference distributions (normal), an alternative df (71) and an SE of 1.15 do not clear it.
+
+Table 4 was checked in part. Age H = 23.98 (p = 0.000006, derived), education H = 11.22 (p = 0.0037, derived), injury H = 12.10 (p = 0.0024, derived), openness F(2, 256) = 6.518 (p = 0.0017, derived), and the music versus sport Welch age test t(186.80) = 3.61 (p = 0.0004, derived) all reproduce their printed p values. The Results text reports r(255) = -0.19 with p = 0.001 one-tailed, which reproduces (derived one-tailed p = 0.0011).
+
+Unsealed results are listed in the examination inventory in `proof.json` with reasons. They include the SF12 physical-health p value for other students, which depends on a t value that is not printed; the one-sample effect sizes in Table 3, which do not follow from the mean difference over the group SD under any stated formula; the openness F df, which implies N = 259 where the TIPI missing count implies N = 258 (the printed partial eta squared of 0.049 follows from 258); the Discussion statement that the injury difference between groups was not significant, where Table 4 prints p = 0.002; and the overall R squared values in Table 7, which the printed F statistics do not reproduce. For Table 7 the F statistics imply R squared of about 0.41, 0.44 and 0.47 (derived), against printed values of 0.65, 0.67 and 0.69. The kernel's R squared identity covers bivariate correlations only, so no kernel check applies.
+
+## Counterfactual Mechanism & Sensitivity Analysis
+
+![Mechanism diagram](diagrams/mechanism.svg)
+
+Each failing percentage has a printed value that one integer denominator would reproduce. For Germany, printed 17% is reproduced at denominators from 258 to 272 (derived). For Canada, printed 2% is reproduced at denominators from 161 to 266 (derived). For the sport missing-data row, printed 2% is reproduced at denominators from 41 to 66 (derived), none of which is the printed Sport n of 67. For the neutral parental-support group, printed 20% is reproduced at denominators from 259 to 271 (derived), none of which is the stated total of 273. Each of these counterfactuals changes the row's own denominator and leaves the printed count unchanged. The counts in each table sum to the printed total, so a changed count would break that sum. Where the paper prints a count and a percentage together, the printed count was taken as correct.
+
+For the Table 6 stars, the counterfactual is the sample size. At the printed r, a two-tailed p below 0.001 needs N of at least 297 for r = 0.19, 332 for r = 0.18 and 372 for r = 0.17 (derived). The paper's largest sample is 273, so none of the eight starred cells can reach the printed threshold at any N the paper reports. For the WEMWBS interval, a mean difference of -4.79 with SE 1.18 reproduces the printed limits, and so does an SE of about 1.15 with the mean difference of -4.76, while the printed mean difference follows from the printed means. Which printed value is wrong cannot be determined from the paper alone.
+
+Every number in this report was computed from the printed values in the cached source. Printed values are quoted from the source. Derived values are marked as derived. No value was read from a figure image.
+
+## Falsification Checks & Alternative Explanations
+
+The first alternative for each percentage failure is a different denominator. The paper prints a total of 273 and its own counts sum to 273, so that total is the denominator the table supports. A denominator of 266 would explain Germany and Canada but not the UK or Switzerland rows, and the paper does not mention any exclusion that would produce 266. The second alternative is missing data. The paper states missing scores for the K10 and PHQ9 scales, but Table 1 and the parental-support text state no missing responses, and the sums of their counts equal 273.
+
+For the Table 6 stars, the alternatives are a one-tailed test, a different sample size, or a different significance label. The paper states two-tailed tests. A smaller sample size increases p, so it cannot make a star at this r consistent. The kernel applied the footnote threshold as printed. The rounding of r to two decimals cannot move any failing cell below p = 0.001 at N = 273: the largest admissible r in the failing set is 0.195, which gives p = 0.0012 (derived).
+
+For the WEMWBS interval, the alternatives are a normal reference in place of t, a df of 71 in place of 70, and an SE of 1.15 in place of 1.18. None clears the CI contradiction. The only reading the kernel accepts is a mean difference of -4.79, which contradicts the printed group mean and the printed norm of 52.
+
+For the Table 3 effect sizes and the Table 7 R squared values, no alternative formula was tested beyond those named above, because the paper does not state the formula used.
+
+## Limitations & Scope of Verdict
+
+This verdict covers the printed tables and the Results text of the cached full-text XML. The Supplementary Material, which the paper says contains the means and standard deviations for all measures, was not retrieved, and its contents are not part of this verdict. No figure image was read, so Figures 1 to 5 are not examined, and statements drawn only from figures are not tested. Table 5 and the non-starred cells of Table 6 were examined only for their printed stars and were not recomputed cell by cell.
+
+The pre-screen reported seven Table 3 leads of the form estimate against interval: 0.55 14.38 7.34; 0.49 13.36 2.21; 0.56 19.77 10.17; 3.09 10.22 5.44; 3.09 11.92 5.21; 3.17 13.1 6.90; 4.87 6.61 3.33. Each pairs a value from the effect-size (d) column with an interval from the mean-difference column. Against the printed mean differences, the intervals contain their estimates within rounding, so these leads are not discrepancies. The verdict does not test the paper's conclusions about mechanisms, and it does not assess the instruments or the sampling. The six percentage failures and the eight star failures are small and do not change any test conclusion reported in the paper. The WEMWBS interval failure is a table-arithmetic defect. The Table 7 R squared values and the Table 3 effect sizes remain unresolved, and they could change the reading of the regression results if the printed values are the ones in error.
