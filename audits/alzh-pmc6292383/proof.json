@@ -1,0 +1,937 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "alzh-pmc6292383",
+  "track": "alzheimers-neuro",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This 2018 paper describes the people enrolled in a large Parkinson's study, and one entry in its symptom table does not match its own percentage. Table 2 prints 26 of 423 patients with four initial symptoms as 9%, but 26 of 423 is 6.1%; a count of 36 would fit both the percentage and the column total. The sex, ethnicity and sleep-questionnaire p-values that were sealed all reproduce. Two education p-values (0.59 and below 0.01) differ from a chi-square on the printed counts (0.33 and 0.055), but the paper does not say which test it used for them.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "One Table 2 cell disagrees with its percentage. Cohort sizes, DAT reductions, CSF means and the 9% single-feature figure reproduce.",
+  "severity_tier": "tier2_table_arithmetic",
+  "checks": [
+    {
+      "id": "chk-f1-pd-sym4-percent",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6292383",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "N/A 0.04 0 0 (0%) N/A 1 (2%) 1 37 (9%) 6 (9%) 2 138 (33%) 28 (44%) 3 209 (49%) 20 (31%) 4 26 (9%) 9 (14%) 5 3 (1%) 0 (0%) 1 PD subject is missing MDS‐UPDRS Total Score, STAI Score, and QUIP.",
+        "xpath": ".//table-wrap[@id='acn3644-tbl-0002']",
+        "anchored_numbers": [
+          "26",
+          "9"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            0,
+            1
+          ],
+          [
+            37,
+            6
+          ],
+          [
+            138,
+            28
+          ],
+          [
+            209,
+            20
+          ],
+          [
+            26,
+            9
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 26,
+            "denominator": 423,
+            "reported_pct": 9,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.4.0": {
+          "locator": 0,
+          "cell": "Table 2, PD column, number of initial PD symptoms = 4",
+          "literal": "26"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 2, SWEDD column, number of initial PD symptoms = 0",
+          "literal": "1"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 2 header, PD Subjects N",
+          "literal": "423"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 2, PD column, row 4 percentage",
+          "literal": "9"
+        },
+        "table.0.0": {
+          "locator": 0,
+          "cell": "chk-f1-pd-sym4-percent table cell 0,0",
+          "literal": "0"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "chk-f1-pd-sym4-percent table cell 1,0",
+          "literal": "37"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "chk-f1-pd-sym4-percent table cell 1,1",
+          "literal": "6"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "chk-f1-pd-sym4-percent table cell 2,0",
+          "literal": "138"
+        },
+        "table.2.1": {
+          "locator": 0,
+          "cell": "chk-f1-pd-sym4-percent table cell 2,1",
+          "literal": "28"
+        },
+        "table.3.0": {
+          "locator": 0,
+          "cell": "chk-f1-pd-sym4-percent table cell 3,0",
+          "literal": "209"
+        },
+        "table.3.1": {
+          "locator": 0,
+          "cell": "chk-f1-pd-sym4-percent table cell 3,1",
+          "literal": "20"
+        },
+        "table.4.1": {
+          "locator": 0,
+          "cell": "chk-f1-pd-sym4-percent table cell 4,1",
+          "literal": "9"
+        },
+        "table.5.0": {
+          "locator": 0,
+          "cell": "chk-f1-pd-sym4-percent table cell 5,0",
+          "literal": "3"
+        },
+        "table.5.1": {
+          "locator": 0,
+          "cell": "chk-f1-pd-sym4-percent table cell 5,1",
+          "literal": "0"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "chk-f1-pd-sym4-percent percentage 0 count",
+          "literal": "26"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "1 PD subject is missing MDS‐UPDRS Total Score, STAI Score, and QUIP."
+      },
+      "counterfactual_summary": [
+        "Recomputed 26/423 = 6.15%, which rounds to 6 at 0 decimals, not the printed 9. Other denominators tested: the PD block sum 413 gives 26/413 = 6.3%, still not 9; the printed N of 423 is the only column total printed. Counts that reproduce 9% on N = 423 are 36 to 40. Replacing 26 by 36 makes the PD column sum 423 (413 - 26 + 36 = 423) and gives 36/423 = 8.51%, which rounds to 9. The count implied by the printed percentage and the column total is therefore 36. The row 1 count of 37 (8.7%) and the other PD rows reproduce on N = 423, so the denominator is not the cause.",
+        "does_not_affect_headline"
+      ],
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "Symptom-count row for the PD column. The abstract's 9% figure refers to the single-symptom row (37 of 423 = 8.7%), which reproduces.",
+      "severity_tier": "tier2_table_arithmetic",
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6292383",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 2 Comparison of clinical baseline motor and nonmotor data Enrolled subjects Variable PD Subjects ( N = 423) Healthy controls ( N =",
+          "xpath": ".//table-wrap[@id='acn3644-tbl-0002']"
+        }
+      ]
+    },
+    {
+      "id": "chk-p1-gender-pd-hc-p",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6292383",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "196) SWEDD subjects ( N = 64) P ‐value (PD vs. HC) P ‐value (PD vs. SWEDD) Gender 0.77 0.64 Male 277 (65%) 126 (64%) 40 (63%) Female 146 (35%) 70 (36%) 24 (38%) Age 0.33 0.58 Mean 61.7 (33, 85) 60.8",
+        "xpath": ".//table-wrap[@id='acn3644-tbl-0001']",
+        "anchored_numbers": [
+          "277",
+          "65"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            277,
+            126
+          ],
+          [
+            146,
+            70
+          ]
+        ],
+        "reported_p": 0.77,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "test_method": "chi2_uncorrected"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, male PD",
+          "literal": "277"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1, male HC",
+          "literal": "126"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 1, female PD",
+          "literal": "146"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 1, female HC",
+          "literal": "70"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 1, gender row, PD vs HC p-value",
+          "literal": "0.77"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "T ‐tests or Chi‐square were used for pairwise comparisons of demographic, clinical, and imaging data in PD, HC, and SWEDD subjects."
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6292383",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "groups and to evaluate associations between clinical and biomarker data. T ‐tests or Chi‐square were used for pairwise comparisons of demographic, clinical, and imaging data in PD, HC, and SWEDD subjects. Due to skewed distributions of",
+          "xpath": ".//sec[@id='acn3644-sec-0006']"
+        }
+      ]
+    },
+    {
+      "id": "chk-p2-ethnicity-pd-hc-p",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6292383",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "167 (85%) 46 (72%) Ethnicity (self‐report) 0.62 0.62 Hispanic/latino 9 (2%) 3 (2%) 2 (3%) Not hispanic/latino 414 (98%) 193 (98%) 62 (97%) Race 0.85 0.41 White 391 (92%) 182 (93%) 61 (95%) Black/African‐American",
+        "xpath": ".//table-wrap[@id='acn3644-tbl-0001']",
+        "anchored_numbers": [
+          "414",
+          "98"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            9,
+            3
+          ],
+          [
+            414,
+            193
+          ]
+        ],
+        "reported_p": 0.62,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "test_method": "chi2_uncorrected"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, Hispanic PD",
+          "literal": "9"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1, Hispanic HC",
+          "literal": "3"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 1, not Hispanic PD",
+          "literal": "414"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 1, not Hispanic HC",
+          "literal": "193"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 1, ethnicity row, PD vs HC p-value",
+          "literal": "0.62"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "T ‐tests or Chi‐square were used for pairwise comparisons of demographic, clinical, and imaging data in PD, HC, and SWEDD subjects."
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6292383",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "groups and to evaluate associations between clinical and biomarker data. T ‐tests or Chi‐square were used for pairwise comparisons of demographic, clinical, and imaging data in PD, HC, and SWEDD subjects. Due to skewed distributions of",
+          "xpath": ".//sec[@id='acn3644-sec-0006']"
+        }
+      ]
+    },
+    {
+      "id": "chk-p3-rbd-pd-swedd-p",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6292383",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(87%) 43 (67%) Sleepy (10 or above) 66 (16%) 24 (12%) 21 (33%) RBD questionnaire <0.01 0.67 Negative (less than 5) 263 (62%) 157 (80%) 38 (59%) Positive (5 or above) 160 (38%) 39 (20%) 26 (41%) Number of initial",
+        "xpath": ".//table-wrap[@id='acn3644-tbl-0002']",
+        "anchored_numbers": [
+          "5"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            263,
+            38
+          ],
+          [
+            160,
+            26
+          ]
+        ],
+        "reported_p": 0.67,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "test_method": "chi2_uncorrected"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 2, RBD negative PD",
+          "literal": "263"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 2, RBD negative SWEDD",
+          "literal": "38"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 2, RBD positive PD",
+          "literal": "160"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 2, RBD positive SWEDD",
+          "literal": "26"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 2, RBD row, PD vs SWEDD p-value",
+          "literal": "0.67"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "T ‐tests or Chi‐square were used for pairwise comparisons of demographic, clinical, and imaging data in PD, HC, and SWEDD subjects."
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6292383",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "groups and to evaluate associations between clinical and biomarker data. T ‐tests or Chi‐square were used for pairwise comparisons of demographic, clinical, and imaging data in PD, HC, and SWEDD subjects. Due to skewed distributions of",
+          "xpath": ".//sec[@id='acn3644-sec-0006']"
+        }
+      ]
+    }
+  ],
+  "work_meta": {
+    "title": "The Parkinson's progression markers initiative (PPMI) – establishing a PD biomarker cohort",
+    "doi": "10.1002/acn3.644",
+    "pmcid": "PMC6292383",
+    "openalex_id": "W2898850833",
+    "pub_year": 2018,
+    "journal_name": "Annals of Clinical and Translational Neurology",
+    "journal_issn": "2328-9503",
+    "subfield": "Biomarkers & Neuroimaging",
+    "stratum": "community_added",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT01141023"
+    ],
+    "authors": [
+      {
+        "name": "Kenneth L. Marek",
+        "orcid": "0000-0002-4197-5627",
+        "position": "first",
+        "is_corresponding": true,
+        "institutions": [
+          {
+            "name": "Institute for Neurodegenerative Disorders",
+            "ror": "022hrs427"
+          }
+        ]
+      },
+      {
+        "name": "Sohini Chowdhury",
+        "orcid": "0009-0009-8321-0081",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Michael J. Fox Foundation",
+            "ror": "03arq3225"
+          }
+        ]
+      },
+      {
+        "name": "Andrew D. Siderowf",
+        "orcid": "0000-0002-1750-7698",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Pennsylvania",
+            "ror": "00b30xv10"
+          }
+        ]
+      },
+      {
+        "name": "Shirley Lasch",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Institute for Neurodegenerative Disorders",
+            "ror": "022hrs427"
+          }
+        ]
+      },
+      {
+        "name": "Christopher S. Coffey",
+        "orcid": "0000-0002-8130-5484",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Iowa",
+            "ror": "036jqmy94"
+          }
+        ]
+      },
+      {
+        "name": "Chelsea Caspell‐Garcia",
+        "orcid": "0000-0002-0933-1039",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Iowa",
+            "ror": "036jqmy94"
+          }
+        ]
+      },
+      {
+        "name": "Tanya Simuni",
+        "orcid": "0000-0002-2347-1644",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Northwestern University",
+            "ror": "000e0be47"
+          }
+        ]
+      },
+      {
+        "name": "Danna L. Jennings",
+        "orcid": "0000-0003-0753-6281",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Eli Lilly (United States)",
+            "ror": "01qat3289"
+          }
+        ]
+      },
+      {
+        "name": "Caroline M. Tanner",
+        "orcid": "0000-0002-3775-5082",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of California, San Francisco",
+            "ror": "043mz5j54"
+          }
+        ]
+      },
+      {
+        "name": "John Q. Trojanowski",
+        "orcid": "0000-0002-9239-8794",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Pennsylvania",
+            "ror": "00b30xv10"
+          }
+        ]
+      },
+      {
+        "name": "Leslie M. J. Shaw",
+        "orcid": "0000-0002-7650-1210",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Pennsylvania",
+            "ror": "00b30xv10"
+          }
+        ]
+      },
+      {
+        "name": "John Peter Seibyl",
+        "orcid": "0000-0002-4917-5413",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Institute for Neurodegenerative Disorders",
+            "ror": "022hrs427"
+          }
+        ]
+      },
+      {
+        "name": "Norbert W. Schuff",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of California, San Francisco",
+            "ror": "043mz5j54"
+          }
+        ]
+      },
+      {
+        "name": "Andrew Singleton",
+        "orcid": "0000-0001-5606-700X",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "National Institute on Aging",
+            "ror": "049v75w11"
+          }
+        ]
+      },
+      {
+        "name": "Karl D. Kieburtz",
+        "orcid": "0000-0002-1645-6921",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Rochester Medicine",
+            "ror": "00trqv719"
+          },
+          {
+            "name": "University of Rochester",
+            "ror": "022kthw22"
+          }
+        ]
+      },
+      {
+        "name": "Arthur W. Toga",
+        "orcid": "0000-0001-7902-3755",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "National Institute on Aging",
+            "ror": "049v75w11"
+          }
+        ]
+      },
+      {
+        "name": "Brit Mollenhauer",
+        "orcid": "0000-0001-8437-3645",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Paracelsus Elena Klinik Kassel",
+            "ror": "0270sxy44"
+          }
+        ]
+      },
+      {
+        "name": "Doug R. Galasko",
+        "orcid": null,
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of California San Diego",
+            "ror": "0168r3w48"
+          }
+        ]
+      },
+      {
+        "name": "Lana M. Chahine",
+        "orcid": "0000-0003-2521-7196",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Pennsylvania",
+            "ror": "00b30xv10"
+          }
+        ]
+      },
+      {
+        "name": "Daniel A. Weintraub",
+        "orcid": "0000-0003-0633-7168",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of Pennsylvania",
+            "ror": "00b30xv10"
+          }
+        ]
+      },
+      {
+        "name": "Tatiana Foroud",
+        "orcid": "0000-0002-5549-2212",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Indiana University Indianapolis",
+            "ror": "03eftgw80"
+          },
+          {
+            "name": "Indiana University – Purdue University Indianapolis",
+            "ror": "05gxnyn08"
+          }
+        ]
+      },
+      {
+        "name": "Duygu Tosun",
+        "orcid": "0000-0001-8644-7724",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "University of California, San Francisco",
+            "ror": "043mz5j54"
+          }
+        ]
+      },
+      {
+        "name": "Kathleen L. Poston",
+        "orcid": "0000-0003-3424-7143",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Stanford Medicine",
+            "ror": "03mtd9a03"
+          }
+        ]
+      },
+      {
+        "name": "Vanessa Arnedo",
+        "orcid": "0000-0002-6444-6752",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Michael J. Fox Foundation",
+            "ror": "03arq3225"
+          }
+        ]
+      },
+      {
+        "name": "Mark A. Frasier",
+        "orcid": "0000-0002-1730-0603",
+        "position": "middle",
+        "is_corresponding": false,
+        "institutions": [
+          {
+            "name": "Michael J. Fox Foundation",
+            "ror": "03arq3225"
+          }
+        ]
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Institute for Neurodegenerative Disorders",
+        "ror": "022hrs427"
+      },
+      {
+        "name": "Michael J. Fox Foundation",
+        "ror": "03arq3225"
+      },
+      {
+        "name": "University of Pennsylvania",
+        "ror": "00b30xv10"
+      },
+      {
+        "name": "University of Iowa",
+        "ror": "036jqmy94"
+      },
+      {
+        "name": "Northwestern University",
+        "ror": "000e0be47"
+      },
+      {
+        "name": "Eli Lilly (United States)",
+        "ror": "01qat3289"
+      },
+      {
+        "name": "University of California, San Francisco",
+        "ror": "043mz5j54"
+      },
+      {
+        "name": "National Institute on Aging",
+        "ror": "049v75w11"
+      },
+      {
+        "name": "University of Rochester Medicine",
+        "ror": "00trqv719"
+      },
+      {
+        "name": "University of Rochester",
+        "ror": "022kthw22"
+      },
+      {
+        "name": "Paracelsus Elena Klinik Kassel",
+        "ror": "0270sxy44"
+      },
+      {
+        "name": "University of California San Diego",
+        "ror": "0168r3w48"
+      },
+      {
+        "name": "Indiana University Indianapolis",
+        "ror": "03eftgw80"
+      },
+      {
+        "name": "Indiana University – Purdue University Indianapolis",
+        "ror": "05gxnyn08"
+      },
+      {
+        "name": "Stanford Medicine",
+        "ror": "03mtd9a03"
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": "2018-10-31",
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Table 2, PD, number of initial PD symptoms = 4: 26 (9%)",
+      "location": "Table 2, symptom-count rows",
+      "status": "discrepancy",
+      "check_id": "chk-f1-pd-sym4-percent"
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 1, education, PD vs HC p-value 0.59",
+      "location": "Table 1, education row",
+      "status": "inconclusive",
+      "reason": "The printed categories give Pearson p = 0.33. The Methods say t-tests or chi-square were used and do not say which was applied to education, so the test behind the printed p is not stated."
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 1, education, PD vs SWEDD p-value <0.01",
+      "location": "Table 1, education row",
+      "status": "inconclusive",
+      "reason": "The printed categories give Pearson p = 0.055. The Methods say t-tests or chi-square were used and do not say which was applied to education, so the test behind the printed p is not stated."
+    },
+    {
+      "role": "secondary",
+      "claim": "Of the 81 SWEDD subjects, 64 agreed and 16 declined",
+      "location": "Results, SWEDD screening sentence",
+      "status": "inconclusive",
+      "reason": "64 + 16 = 80, one below 81. The paper does not say these two groups cover all 81; the PD and HC sentences list a separate excluded group, and none is given for SWEDD."
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 1, gender, PD vs HC p-value 0.77",
+      "location": "Table 1, gender row",
+      "status": "pass",
+      "check_id": "chk-p1-gender-pd-hc-p"
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 1, ethnicity, PD vs HC p-value 0.62",
+      "location": "Table 1, ethnicity row",
+      "status": "pass",
+      "check_id": "chk-p2-ethnicity-pd-hc-p"
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 2, RBD questionnaire, PD vs SWEDD p-value 0.67",
+      "location": "Table 2, RBD row",
+      "status": "pass",
+      "check_id": "chk-p3-rbd-pd-swedd-p"
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 1, race, PD vs HC p-value 0.85 and PD vs SWEDD p-value 0.41",
+      "location": "Table 1, race row",
+      "status": "inconclusive",
+      "reason": "Printed values match a chi-square on White versus all other categories (0.852, 0.406), not the four-category table (0.027, 0.771); categories are not stated by the paper."
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 1, family history, PD vs SWEDD p-value 0.14",
+      "location": "Table 1, family history row",
+      "status": "inconclusive",
+      "reason": "Printed value matches a chi-square on any family history versus none (0.138); the three-category chi-square gives 0.087; categories are not stated."
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 2, number of initial PD symptoms, PD vs SWEDD p-value 0.04",
+      "location": "Table 2, symptom-count row and footnote",
+      "status": "inconclusive",
+      "reason": "Pearson p on the printed counts is 0.065; the 3-to-5 symptom group is a three-term sum that the binding gate cannot represent, so the p-value is reported and not sealed."
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 5, multivariable QUIP, p-value 0.059",
+      "location": "Table 5, QUIP row",
+      "status": "explained",
+      "reason": "Normal-approximation range 0.0576 to 0.0580 lies just below the printed rounding interval; the t-distribution p is 0.0592 at df 200 and 0.0587 at df 400, so the printed value is consistent with a degrees-of-freedom value the paper does not print."
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 2, HC ESS and Hoehn and Yahr percentages (87%, 12%, 98%, 1%)",
+      "location": "Table 2, HC columns",
+      "status": "inconclusive",
+      "reason": "Percentages reproduce on N = 196 but the counts sum to 195 and a footnote records one HC subject missing these items; the percentage base is not stated."
+    },
+    {
+      "role": "secondary",
+      "claim": "Text: 81 SWEDD subjects of 570 screened PD subjects is 16%",
+      "location": "Results, PD screening sentence",
+      "status": "explained",
+      "reason": "81/570 = 14.2% does not reproduce, but 81/504 = 16.1% reproduces and the Discussion defines the 16% figure on 504 subjects (423 enrolled PD plus 81 SWEDD)."
+    },
+    {
+      "role": "secondary",
+      "claim": "Text: putamen SBR reduction 67.8%; mean striatum reduction 45%; abstract 45% and 68%",
+      "location": "Results and Abstract, DAT paragraphs",
+      "status": "explained",
+      "reason": "Contralateral putamen reduction computes to 67.72% (bounds 67.69 to 67.75), consistent with 67.8% at rounding. The mean striatum is not a printed row; the mean of four printed regional means gives 44.96%."
+    },
+    {
+      "role": "secondary",
+      "claim": "Text: CSF acquired from more than 97% of subjects",
+      "location": "Abstract and Results, CSF paragraphs",
+      "status": "inconclusive",
+      "reason": "Table 4 prints missing-analyte counts of up to 29 of 683 (T-tau); whether missing analytes equal acquisition failures is not stated, so the two quantities cannot be compared."
+    },
+    {
+      "role": "secondary",
+      "claim": "Methods: HC excluded for MoCA of 26 or less; Discussion: HC not eligible below 27",
+      "location": "Methods, study participants; Discussion; Table 2 MoCA row",
+      "status": "inconclusive",
+      "reason": "Table 2 prints an HC MoCA minimum of 26. This is an eligibility statement rather than a kernel-testable number; reported without a sealed check."
+    },
+    {
+      "role": "secondary",
+      "claim": "Abstract: alpha-synuclein P < 0.03 against printed 0.03 (SWEDD)",
+      "location": "Abstract; Table 4",
+      "status": "explained",
+      "reason": "A printed p of 0.03 is consistent with a value below 0.03 at two-decimal rounding."
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 3, PD vs HC and PD vs SWEDD p-values <0.01 (eight contrasts)",
+      "location": "Table 3",
+      "status": "explained",
+      "reason": "Welch t-tests recomputed from printed means, SDs and n give p below 0.01 for all eight contrasts; consistent."
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 1, age, PD vs HC 0.33 and PD vs SWEDD 0.58; Table 2 continuous p-values; Table 4 Mann-Whitney p-values",
+      "location": "Tables 1, 2 and 4",
+      "status": "untested",
+      "reason": "Tables print means, ranges and SDs without per-group distributions or ranks, so t-tests on these summaries and Mann-Whitney tests cannot be recomputed."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: approximately 9% of enrolled subjects had a single PD sign at baseline",
+      "location": "Abstract, Results",
+      "status": "explained",
+      "reason": "Table 2 single-symptom row gives 37 of 423 PD subjects (8.7%), consistent with approximately 9%."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: 423 PD, 196 HC and 64 SWEDD subjects enrolled; 24 sites",
+      "location": "Abstract, Methods, Table 1 header",
+      "status": "explained",
+      "reason": "Counts match Table 1 headers; site counts 553 + 124 + 6 = 683 match the three groups."
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 subgroup sizes 419, 193 and 62 against 683 after the footnoted exclusions",
+      "location": "Table 3 and footnote",
+      "status": "untested",
+      "reason": "The exclusion counts in the footnote are printed in words (six, one, two), which the binding gate cannot represent; the arithmetic closes (683 - 9 = 674) but is not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 4 missing-analyte counts",
+      "location": "Table 4",
+      "status": "untested",
+      "reason": "Missing counts are printed without the analyte-level denominators needed for a kernel check; no group total is printed."
+    },
+    {
+      "role": "supplement",
+      "claim": "Table S1 discriminant analysis, overall accuracy 97.4%; Figure S2 scatterplots",
+      "location": "Results, supplementary references",
+      "status": "untested",
+      "reason": "Supplementary material was not retrieved for this audit."
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 6, univariate alpha-synuclein and urate rows",
+      "location": "Table 6, lower rows",
+      "status": "untested",
+      "reason": "Estimates and standard errors are printed below the precision needed for a p-value test."
+    }
+  ]
+}
