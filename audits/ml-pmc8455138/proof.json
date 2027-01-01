@@ -1,0 +1,401 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc8455138",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Two recordings can show the same animal. The article describes a different animal in every video, but its methods identify 28 recordings of 14 mice. Public files reproduce 419,846 mouse frames and 3,419,943 fly frames. A video holdout alone cannot establish performance on unseen mice, and the historical split assignments remain unknown.",
+  "work_meta": {
+    "title": "DeepEthogram, a machine learning pipeline for supervised behavior classification from raw pixels.",
+    "doi": "10.7554/elife.63377",
+    "pmcid": "PMC8455138",
+    "openalex_id": "",
+    "pub_year": 2021,
+    "journal_name": "eLife",
+    "journal_issn": "2050-084X",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "James P Bohnslav",
+        "orcid": "0000-0002-9359-8907",
+        "position": "first"
+      },
+      {
+        "name": "Nivanthika K Wimalasena",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Kelsey J Clausing",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Yu Y Dai",
+        "orcid": "0000-0002-2445-4563",
+        "position": "middle"
+      },
+      {
+        "name": "Christopher D Harvey",
+        "orcid": "0000-0001-9850-2268",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Harvard Medical School",
+        "ror": null
+      },
+      {
+        "name": "Boston Children's Hospital",
+        "ror": null
+      },
+      {
+        "name": "Massachusetts General Hospital",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Ministry of Education",
+      "Harvard Medical School",
+      "National Institutes of Health",
+      "NINDS NIH HHS",
+      "NIMH NIH HHS",
+      "NICHD NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Mackenzie W Mathis",
+        "orcid": null,
+        "role": "reviewing_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib[1]"
+      },
+      {
+        "name": "Timothy E Behrens",
+        "orcid": null,
+        "role": "senior_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib[2]"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Subject independence of different video recordings",
+      "location": "Results and Mouse-Ventral1 acquisition methods",
+      "status": "discrepancy",
+      "check_id": "repeated-recordings"
+    },
+    {
+      "role": "table",
+      "claim": "Video inventory, Mouse-Ventral1",
+      "location": "Dataset descriptions and deposited clips",
+      "status": "pass",
+      "check_id": "recount-mouse-ventral1"
+    },
+    {
+      "role": "table",
+      "claim": "Video inventory, Fly",
+      "location": "Dataset descriptions and deposited clips",
+      "status": "pass",
+      "check_id": "recount-fly"
+    },
+    {
+      "role": "supplement",
+      "claim": "Video inventory, n-Mouse-Ventral1",
+      "location": "Dataset descriptions and deposited clips",
+      "status": "pass",
+      "check_id": "recount-n-mouse-ventral1"
+    },
+    {
+      "role": "supplement",
+      "claim": "Video inventory, n-Fly",
+      "location": "Dataset descriptions and deposited clips",
+      "status": "pass",
+      "check_id": "recount-n-fly"
+    },
+    {
+      "role": "abstract",
+      "claim": "Frame accuracy above 90 percent",
+      "location": "Abstract and Figure 3A",
+      "status": "explained",
+      "reason": "Across nine datasets the equal-weight averages exceed 90 percent. The three Sturman-FST bars are lower. These bars do not test equivalence to humans."
+    },
+    {
+      "role": "supplement",
+      "claim": "Framewise background convention and annotator alignment",
+      "location": "Primary and secondary CSV exports",
+      "status": "inconclusive",
+      "reason": "Some all-zero rows could be unlabelled. Four secondary CSVs differ by one frame. Training exclusions and adjudication rules are not known."
+    },
+    {
+      "role": "table",
+      "claim": "Architecture and throughput",
+      "location": "Tables 1 and 2",
+      "status": "untested",
+      "reason": "No measured throughput on the specified GPU or rerun of the original trained networks."
+    },
+    {
+      "role": "primary",
+      "claim": "Actual test/train animal identities",
+      "location": "Historical splits",
+      "status": "unavailable",
+      "reason": "The numeric video names in the inspected release do not identify the original animal pair mapping and fold memberships."
+    },
+    {
+      "role": "registry_history",
+      "claim": "Clinical registry changes",
+      "location": "Article metadata",
+      "status": "untested",
+      "reason": "Computational benchmark. No NCT identifier linked in the snapshot."
+    },
+    {
+      "role": "figure",
+      "claim": "Cross-paper reuse",
+      "location": "PMC figures",
+      "status": "explained",
+      "reason": "The ten-paper and related-work screens did not verify a duplicate. They cannot cover all transformations."
+    }
+  ],
+  "checks": [
+    {
+      "id": "repeated-recordings",
+      "check_type": "claim_consistency",
+      "params": {
+        "mode": "design",
+        "inputs": {
+          "specified": {
+            "repeated": false
+          },
+          "implemented": {
+            "repeated": true
+          }
+        }
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc8455138",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[2]/sec[2]/p[4]",
+        "verbatim_quote": "Each video in a dataset was recorded using a different individual mouse or fly, and thus training and testing the model across videos measured generalization across individual subjects.",
+        "anchored_numbers": []
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8455138",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/sec[2]/p",
+          "verbatim_quote": "Recordings of voluntary behavior were acquired for 14 adult male C57BL/6J mice on the PalmReader device",
+          "anchored_numbers": [
+            "14"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc8455138",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/sec[2]/p",
+          "verbatim_quote": "Each mouse was recorded in two of these sessions spaced 72 hr apart.",
+          "anchored_numbers": [
+            "72"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc8455138",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/sec[2]/p",
+          "verbatim_quote": "The 28 approximately 10 min videos totaled 419,846 frames (and labels) in the dataset.",
+          "anchored_numbers": [
+            "28",
+            "419,846"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc8455138",
+          "source_kind": "jats_xml",
+          "xpath": "/pmc-articleset/article/body/sec[4]/sec[5]/p",
+          "verbatim_quote": "Our only restriction on random splitting was ensuring that at least one frame of each class was included in each split.",
+          "anchored_numbers": []
+        }
+      ],
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "falsification_checks": {
+        "matched_context": "The general statement covers every dataset. Mouse-Ventral1 is one of these, with two sessions per mouse.",
+        "alternative_explanation_checked": "Each clip has one animal. Two clips can still share an animal. Holding out grouped pairs could protect a particular split but cannot make the one-animal-per-video premise true across videos."
+      },
+      "input_bindings": {},
+      "counterfactual_delta": "There are 14 independent animal identities at most in 28 videos. The score change from holding out pairs is unknown.",
+      "headline_finding_impact": "affects_headline"
+    },
+    {
+      "id": "recount-mouse-ventral1",
+      "check_type": "reexecution_sandbox",
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "data/frame_counts.csv",
+            "sha256": "28368ff335183a7b13a2fed899499e640fe18e63bbcdcef884d02af87c10100a"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "Mouse-Ventral1",
+        "published_target": 419846,
+        "tolerance": 0
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc8455138",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/sec[2]/p",
+        "verbatim_quote": "The 28 approximately 10 min videos totaled 419,846 frames (and labels) in the dataset.",
+        "anchored_numbers": [
+          "28",
+          "419,846"
+        ]
+      },
+      "additional_locators": [],
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "methods_quote": "The 28 approximately 10 min videos totaled 419,846 frames (and labels) in the dataset."
+      },
+      "input_bindings": {
+        "published_target": {
+          "locator": 0,
+          "cell": "Methods, Mouse-Ventral1",
+          "literal": "419,846"
+        }
+      }
+    },
+    {
+      "id": "recount-fly",
+      "check_type": "reexecution_sandbox",
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "data/frame_counts.csv",
+            "sha256": "28368ff335183a7b13a2fed899499e640fe18e63bbcdcef884d02af87c10100a"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "Fly",
+        "published_target": 3419943,
+        "tolerance": 0
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc8455138",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/sec[11]/p",
+        "verbatim_quote": "There were 19 approximately 30 min videos for a total of 3,419,943 labeled frames.",
+        "anchored_numbers": [
+          "19",
+          "3,419,943"
+        ]
+      },
+      "additional_locators": [],
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "methods_quote": "There were 19 approximately 30 min videos for a total of 3,419,943 labeled frames."
+      },
+      "input_bindings": {
+        "published_target": {
+          "locator": 0,
+          "cell": "Methods, Fly",
+          "literal": "3,419,943"
+        }
+      }
+    },
+    {
+      "id": "recount-n-mouse-ventral1",
+      "check_type": "reexecution_sandbox",
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "data/frame_counts.csv",
+            "sha256": "28368ff335183a7b13a2fed899499e640fe18e63bbcdcef884d02af87c10100a"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "n-Mouse-Ventral1",
+        "published_target": 28,
+        "tolerance": 0
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc8455138",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/sec[2]/p",
+        "verbatim_quote": "The 28 approximately 10 min videos totaled 419,846 frames (and labels) in the dataset.",
+        "anchored_numbers": [
+          "28",
+          "419,846"
+        ]
+      },
+      "additional_locators": [],
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "methods_quote": "The 28 approximately 10 min videos totaled 419,846 frames (and labels) in the dataset."
+      },
+      "input_bindings": {
+        "published_target": {
+          "locator": 0,
+          "cell": "Methods, n-Mouse-Ventral1",
+          "literal": "28"
+        }
+      }
+    },
+    {
+      "id": "recount-n-fly",
+      "check_type": "reexecution_sandbox",
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "data/frame_counts.csv",
+            "sha256": "28368ff335183a7b13a2fed899499e640fe18e63bbcdcef884d02af87c10100a"
+          }
+        ],
+        "expected_mode": "clean_reproduction",
+        "target_metric_key": "n-Fly",
+        "published_target": 19,
+        "tolerance": 0
+      },
+      "source_locator": {
+        "source_id": "pmc_pmc8455138",
+        "source_kind": "jats_xml",
+        "xpath": "/pmc-articleset/article/body/sec[4]/sec[3]/sec[11]/p",
+        "verbatim_quote": "There were 19 approximately 30 min videos for a total of 3,419,943 labeled frames.",
+        "anchored_numbers": [
+          "19",
+          "3,419,943"
+        ]
+      },
+      "additional_locators": [],
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "falsification_checks": {
+        "methods_quote": "There were 19 approximately 30 min videos for a total of 3,419,943 labeled frames."
+      },
+      "input_bindings": {
+        "published_target": {
+          "locator": 0,
+          "cell": "Methods, n-Fly",
+          "literal": "19"
+        }
+      }
+    }
+  ],
+  "headline_finding_impact": "affects_headline",
+  "headline_evidence": {
+    "check_id": "repeated-recordings",
+    "primary_claim": "Each video in a dataset was recorded using a different individual mouse or fly, and thus training and testing the model across videos measured generalization across individual subjects.",
+    "corrected_result": "Mouse-Ventral1 contains 28 sessions from 14 animals. A held-out recording need not come from a new mouse.",
+    "reason": "A claim about new individuals needs animal-disjoint partitions. File separation and a class coverage rule alone cannot establish this.",
+    "reviewed_by": "OpenAI Codex"
+  }
+}
