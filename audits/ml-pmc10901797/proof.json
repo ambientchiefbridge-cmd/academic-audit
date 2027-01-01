@@ -1,0 +1,2469 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc10901797",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "The text switches two ranges in an example. At 400 observations, the change for one split runs from −0.11 to 0.03 and the change after combining ten splits from −0.06 to 0.01. Two passages also give different minimum sample counts, 1,119 and 1,104. The source data still show that using test information to select features can inflate reported accuracy.",
+  "work_meta": {
+    "title": "Data leakage inflates prediction performance in connectome-based machine learning models.",
+    "doi": "10.1038/s41467-024-46150-w",
+    "pmcid": "PMC10901797",
+    "openalex_id": "",
+    "pub_year": 2024,
+    "journal_name": "Nature communications",
+    "journal_issn": "2041-1723",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Matthew Rosenblatt",
+        "orcid": "0000-0002-3894-6198",
+        "position": "first"
+      },
+      {
+        "name": "Link Tejavibulya",
+        "orcid": "0000-0001-5643-9133",
+        "position": "middle"
+      },
+      {
+        "name": "Rongtao Jiang",
+        "orcid": "0000-0003-4657-0079",
+        "position": "middle"
+      },
+      {
+        "name": "Stephanie Noble",
+        "orcid": "0000-0002-4804-5553",
+        "position": "middle"
+      },
+      {
+        "name": "Dustin Scheinost",
+        "orcid": "0000-0002-6301-1167",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Yale University",
+        "ror": null
+      },
+      {
+        "name": "Yale School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIDA NIH HHS",
+      "NIMH NIH HHS",
+      "U.S. Department of Health & Human Services | NIH | National Institute of Mental Health",
+      "Gruber Science Fellowship",
+      "National Science Foundation",
+      "NCATS NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": "2023-08-03",
+      "accepted_date": "2024-02-15",
+      "published_date": "2024-02-28",
+      "turnaround_days": 196
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "registry_history",
+      "claim": "Clinical trial registration history",
+      "location": "Methods and article identifiers",
+      "status": "untested",
+      "reason": "Secondary computational analysis. The article metadata identify no registered intervention trial."
+    },
+    {
+      "role": "table",
+      "claim": "ABCD / functional connectomes / Minimum full-sample count across three phenotypes",
+      "location": "Results, opening dataset list and Results, Effect of sample size",
+      "status": "pass",
+      "check_id": "count_abcd"
+    },
+    {
+      "role": "table",
+      "claim": "HBN / functional connectomes / Minimum full-sample count across three phenotypes",
+      "location": "Results, opening dataset list and Results, Effect of sample size",
+      "status": "pass",
+      "check_id": "count_hbn"
+    },
+    {
+      "role": "table",
+      "claim": "HCPD / functional connectomes / Minimum full-sample count across three phenotypes",
+      "location": "Results, opening dataset list and Results, Effect of sample size",
+      "status": "pass",
+      "check_id": "count_hcpd"
+    },
+    {
+      "role": "table",
+      "claim": "PNC / functional connectomes / Minimum full-sample count across three phenotypes",
+      "location": "Results, opening dataset list and Results, Effect of sample size",
+      "status": "discrepancy",
+      "check_id": "count_pnc"
+    },
+    {
+      "role": "supplement",
+      "claim": "ABCD matrix reasoning, N=400 / site leakage, ten-split medians / Minimum change in Pearson r across ten subsamples",
+      "location": "Results, multiple iterations and figure_s9 row 689 r_diff_med",
+      "status": "discrepancy",
+      "check_id": "multi_site"
+    },
+    {
+      "role": "supplement",
+      "claim": "ABCD matrix reasoning, N=400 / leak_site / Minimum single-seed change in Pearson r",
+      "location": "Results, Effect of sample size, first example and figure_9 row 9997 r minus r_gold",
+      "status": "pass",
+      "check_id": "site_example"
+    },
+    {
+      "role": "supplement",
+      "claim": "ABCD matrix reasoning, N=400 / leak_site / Minimum single-seed change in Pearson r",
+      "location": "Results, Effect of sample size, iteration comparison and figure_9 row 9997 r minus r_gold",
+      "status": "discrepancy",
+      "check_id": "site_single"
+    },
+    {
+      "role": "supplement",
+      "claim": "ABCD matrix reasoning, N=100 / leak_family / Minimum single-seed change in Pearson r",
+      "location": "Results, Effect of sample size, first example and figure_9 row 23057 r minus r_gold",
+      "status": "discrepancy",
+      "check_id": "family_small"
+    },
+    {
+      "role": "supplement",
+      "claim": "ABCD matrix reasoning, N=400 / leak_family / Minimum single-seed change in Pearson r",
+      "location": "Results, Effect of sample size, first example and figure_9 row 23071 r minus r_gold",
+      "status": "pass",
+      "check_id": "family_large"
+    },
+    {
+      "role": "supplement",
+      "claim": "ABCD matrix reasoning, N=400 / leak_feature / Minimum single-seed change in Pearson r",
+      "location": "Results, Effect of sample size, iteration comparison and figure_9 row 28541 r minus r_gold",
+      "status": "discrepancy",
+      "check_id": "feature_single"
+    },
+    {
+      "role": "supplement",
+      "claim": "ABCD matrix reasoning, N=400 / leak_covars / Minimum single-seed change in Pearson r",
+      "location": "Results, Effect of sample size, iteration comparison and figure_9 row 4515 r minus r_gold",
+      "status": "pass",
+      "check_id": "covariate_single"
+    },
+    {
+      "role": "supplement",
+      "claim": "ABCD matrix reasoning, N=400 / leak_subj_20 / Minimum single-seed change in Pearson r",
+      "location": "Results, Effect of sample size, iteration comparison and figure_9 row 33341 r minus r_gold",
+      "status": "pass",
+      "check_id": "subject_single"
+    },
+    {
+      "role": "primary",
+      "claim": "hcpd Age / Leaky feature selection / Change in r",
+      "location": "Results, HCPD and figure_3 row 304 minus figure_3 row 2 (hcpd Age)",
+      "status": "pass",
+      "check_id": "feature_ager"
+    },
+    {
+      "role": "primary",
+      "claim": "hcpd Age / Subject leakage (20%) / Change in r",
+      "location": "Results, HCPD and figure_5 row 1202 minus figure_5 row 2 (hcpd Age)",
+      "status": "pass",
+      "check_id": "subject_ager"
+    },
+    {
+      "role": "primary",
+      "claim": "hcpd Matrix reasoning / Leaky feature selection / Change in r",
+      "location": "Results, HCPD and figure_3 row 312 minus figure_3 row 5 (hcpd Matrix reasoning)",
+      "status": "pass",
+      "check_id": "feature_reasoningr"
+    },
+    {
+      "role": "primary",
+      "claim": "hcpd Matrix reasoning / Subject leakage (20%) / Change in r",
+      "location": "Results, HCPD and figure_5 row 1205 minus figure_5 row 5 (hcpd Matrix reasoning)",
+      "status": "pass",
+      "check_id": "subject_reasoningr"
+    },
+    {
+      "role": "primary",
+      "claim": "hcpd Attention problems / Leaky feature selection / Change in r",
+      "location": "Results, HCPD and figure_3 row 302 minus figure_3 row 6 (hcpd Attention problems)",
+      "status": "pass",
+      "check_id": "feature_attentionr"
+    },
+    {
+      "role": "primary",
+      "claim": "hcpd Attention problems / Subject leakage (20%) / Change in r",
+      "location": "Results, HCPD and figure_5 row 1203 minus figure_5 row 6 (hcpd Attention problems)",
+      "status": "pass",
+      "check_id": "subject_attentionr"
+    },
+    {
+      "role": "table",
+      "claim": "4 cohorts and 3 phenotypes / Leaky feature selection / Minimum across all full-sample contrasts in r",
+      "location": "Results, all datasets and figure_7 row 4807 minus figure_8 row 23 (hbn age)",
+      "status": "discrepancy",
+      "check_id": "feature_min_r"
+    },
+    {
+      "role": "table",
+      "claim": "4 cohorts and 3 phenotypes / Subject leakage (20%) / Minimum across all full-sample contrasts in r",
+      "location": "Results, all datasets and figure_7 row 8103 minus figure_8 row 3 (hcpd age)",
+      "status": "discrepancy",
+      "check_id": "subject_min_r"
+    },
+    {
+      "role": "primary",
+      "claim": "hcpd Age / Leaky feature selection / Change in q2",
+      "location": "Results, HCPD and figure_3 row 304 minus figure_3 row 2 (hcpd Age)",
+      "status": "pass",
+      "check_id": "feature_ageq"
+    },
+    {
+      "role": "primary",
+      "claim": "hcpd Age / Subject leakage (20%) / Change in q2",
+      "location": "Results, HCPD and figure_5 row 1202 minus figure_5 row 2 (hcpd Age)",
+      "status": "pass",
+      "check_id": "subject_ageq"
+    },
+    {
+      "role": "primary",
+      "claim": "hcpd Matrix reasoning / Leaky feature selection / Change in q2",
+      "location": "Results, HCPD and figure_3 row 312 minus figure_3 row 5 (hcpd Matrix reasoning)",
+      "status": "pass",
+      "check_id": "feature_reasoningq"
+    },
+    {
+      "role": "primary",
+      "claim": "hcpd Matrix reasoning / Subject leakage (20%) / Change in q2",
+      "location": "Results, HCPD and figure_5 row 1205 minus figure_5 row 5 (hcpd Matrix reasoning)",
+      "status": "pass",
+      "check_id": "subject_reasoningq"
+    },
+    {
+      "role": "primary",
+      "claim": "hcpd Attention problems / Leaky feature selection / Change in q2",
+      "location": "Results, HCPD and figure_3 row 302 minus figure_3 row 6 (hcpd Attention problems)",
+      "status": "pass",
+      "check_id": "feature_attentionq"
+    },
+    {
+      "role": "primary",
+      "claim": "hcpd Attention problems / Subject leakage (20%) / Change in q2",
+      "location": "Results, HCPD and figure_5 row 1203 minus figure_5 row 6 (hcpd Attention problems)",
+      "status": "pass",
+      "check_id": "subject_attentionq"
+    },
+    {
+      "role": "table",
+      "claim": "4 cohorts and 3 phenotypes / Leaky feature selection / Minimum across all full-sample contrasts in q2",
+      "location": "Results, all datasets and figure_7 row 4812 minus figure_8 row 17 (abcd mr)",
+      "status": "discrepancy",
+      "check_id": "feature_min_q2"
+    },
+    {
+      "role": "table",
+      "claim": "4 cohorts and 3 phenotypes / Subject leakage (20%) / Minimum across all full-sample contrasts in q2",
+      "location": "Results, all datasets and figure_7 row 8115 minus figure_8 row 4 (abcd age)",
+      "status": "pass",
+      "check_id": "subject_min_q2"
+    },
+    {
+      "role": "abstract",
+      "claim": "Feature and repeated-subject leakage can increase scores while smaller samples show more variable changes",
+      "location": "Abstract and Figures 7 and 9",
+      "status": "explained",
+      "reason": "The 12 feature and 12 subject contrasts are positive. Sample standard deviation of the paired difference is larger at 100 than 400 in each of 51 available comparisons."
+    },
+    {
+      "role": "primary",
+      "claim": "Participant-level provenance and complete refitting",
+      "location": "Methods, Data availability",
+      "status": "unavailable",
+      "reason": "Aggregate source data permit recomputation of reported comparisons. Participant access and complete original preprocessing are outside the supplied files."
+    },
+    {
+      "role": "supplement",
+      "claim": "Other algorithms and structural connectomes",
+      "location": "Sensitivity analyses, Figure 10 and Supplementary Figures 10–14",
+      "status": "untested",
+      "reason": "The selected tests concern functional connectivity with ridge regression."
+    }
+  ],
+  "checks": [
+    {
+      "id": "count_abcd",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Minimum full-sample count across three phenotypes",
+            "arm": "functional connectomes",
+            "time": "reported evaluation",
+            "population": "ABCD",
+            "adjustment": "as reported",
+            "scale": "participants",
+            "unit": "participants",
+            "location": "Results, opening dataset list",
+            "value": 7822.0,
+            "decimals": 0
+          },
+          "right": {
+            "endpoint": "Minimum full-sample count across three phenotypes",
+            "arm": "functional connectomes",
+            "time": "reported evaluation",
+            "population": "ABCD",
+            "adjustment": "as reported",
+            "scale": "participants",
+            "unit": "participants",
+            "location": "Results, Effect of sample size",
+            "value": 7822.0,
+            "decimals": 0
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "ABCD) Study 22 ( N = 7822-7969), the Healthy Brain Network (HBN) Dataset 23 ( N = 1024-1201), the Human Connectome Project Development (HCPD) Dataset 24 ( N = 424-605), and the Philadelphia Neurodevelopmental Cohort (PNC) Dataset 25 , 26 ( N = 1119-1126)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "jats_xml",
+          "source_id": "pmc_pmc10901797",
+          "verbatim_quote": "full sample sizes (ABCD: N = 7822-7969, HBN: N = 1024-1201, HCPD: N = 424-605, PNC: N = 1104-1126)",
+          "xpath": ".//body"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "ABCD) Study 22 ( N = 7822-7969), the Healthy Brain Network (HBN) Dataset 23 ( N = 1024-1201), the Human Connectome Project Development (HCPD) Dataset 24 ( N = 424-605), and the Philadelphia Neurodevelopmental Cohort (PNC) Dataset 25 , 26 ( N = 1119-1126)"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, opening dataset list",
+          "literal": "7822"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Results, Effect of sample size",
+          "literal": "7822"
+        }
+      }
+    },
+    {
+      "id": "count_hbn",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Minimum full-sample count across three phenotypes",
+            "arm": "functional connectomes",
+            "time": "reported evaluation",
+            "population": "HBN",
+            "adjustment": "as reported",
+            "scale": "participants",
+            "unit": "participants",
+            "location": "Results, opening dataset list",
+            "value": 1024.0,
+            "decimals": 0
+          },
+          "right": {
+            "endpoint": "Minimum full-sample count across three phenotypes",
+            "arm": "functional connectomes",
+            "time": "reported evaluation",
+            "population": "HBN",
+            "adjustment": "as reported",
+            "scale": "participants",
+            "unit": "participants",
+            "location": "Results, Effect of sample size",
+            "value": 1024.0,
+            "decimals": 0
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "ABCD) Study 22 ( N = 7822-7969), the Healthy Brain Network (HBN) Dataset 23 ( N = 1024-1201), the Human Connectome Project Development (HCPD) Dataset 24 ( N = 424-605), and the Philadelphia Neurodevelopmental Cohort (PNC) Dataset 25 , 26 ( N = 1119-1126)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "jats_xml",
+          "source_id": "pmc_pmc10901797",
+          "verbatim_quote": "full sample sizes (ABCD: N = 7822-7969, HBN: N = 1024-1201, HCPD: N = 424-605, PNC: N = 1104-1126)",
+          "xpath": ".//body"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "ABCD) Study 22 ( N = 7822-7969), the Healthy Brain Network (HBN) Dataset 23 ( N = 1024-1201), the Human Connectome Project Development (HCPD) Dataset 24 ( N = 424-605), and the Philadelphia Neurodevelopmental Cohort (PNC) Dataset 25 , 26 ( N = 1119-1126)"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, opening dataset list",
+          "literal": "1024"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Results, Effect of sample size",
+          "literal": "1024"
+        }
+      }
+    },
+    {
+      "id": "count_hcpd",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Minimum full-sample count across three phenotypes",
+            "arm": "functional connectomes",
+            "time": "reported evaluation",
+            "population": "HCPD",
+            "adjustment": "as reported",
+            "scale": "participants",
+            "unit": "participants",
+            "location": "Results, opening dataset list",
+            "value": 424.0,
+            "decimals": 0
+          },
+          "right": {
+            "endpoint": "Minimum full-sample count across three phenotypes",
+            "arm": "functional connectomes",
+            "time": "reported evaluation",
+            "population": "HCPD",
+            "adjustment": "as reported",
+            "scale": "participants",
+            "unit": "participants",
+            "location": "Results, Effect of sample size",
+            "value": 424.0,
+            "decimals": 0
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "ABCD) Study 22 ( N = 7822-7969), the Healthy Brain Network (HBN) Dataset 23 ( N = 1024-1201), the Human Connectome Project Development (HCPD) Dataset 24 ( N = 424-605), and the Philadelphia Neurodevelopmental Cohort (PNC) Dataset 25 , 26 ( N = 1119-1126)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "jats_xml",
+          "source_id": "pmc_pmc10901797",
+          "verbatim_quote": "full sample sizes (ABCD: N = 7822-7969, HBN: N = 1024-1201, HCPD: N = 424-605, PNC: N = 1104-1126)",
+          "xpath": ".//body"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "ABCD) Study 22 ( N = 7822-7969), the Healthy Brain Network (HBN) Dataset 23 ( N = 1024-1201), the Human Connectome Project Development (HCPD) Dataset 24 ( N = 424-605), and the Philadelphia Neurodevelopmental Cohort (PNC) Dataset 25 , 26 ( N = 1119-1126)"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, opening dataset list",
+          "literal": "424"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Results, Effect of sample size",
+          "literal": "424"
+        }
+      }
+    },
+    {
+      "id": "count_pnc",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Minimum full-sample count across three phenotypes",
+            "arm": "functional connectomes",
+            "time": "reported evaluation",
+            "population": "PNC",
+            "adjustment": "as reported",
+            "scale": "participants",
+            "unit": "participants",
+            "location": "Results, opening dataset list",
+            "value": 1119.0,
+            "decimals": 0
+          },
+          "right": {
+            "endpoint": "Minimum full-sample count across three phenotypes",
+            "arm": "functional connectomes",
+            "time": "reported evaluation",
+            "population": "PNC",
+            "adjustment": "as reported",
+            "scale": "participants",
+            "unit": "participants",
+            "location": "Results, Effect of sample size",
+            "value": 1104.0,
+            "decimals": 0
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "ABCD) Study 22 ( N = 7822-7969), the Healthy Brain Network (HBN) Dataset 23 ( N = 1024-1201), the Human Connectome Project Development (HCPD) Dataset 24 ( N = 424-605), and the Philadelphia Neurodevelopmental Cohort (PNC) Dataset 25 , 26 ( N = 1119-1126)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "jats_xml",
+          "source_id": "pmc_pmc10901797",
+          "verbatim_quote": "full sample sizes (ABCD: N = 7822-7969, HBN: N = 1024-1201, HCPD: N = 424-605, PNC: N = 1104-1126)",
+          "xpath": ".//body"
+        },
+        {
+          "source_kind": "jats_xml",
+          "source_id": "pmc_pmc10901797",
+          "verbatim_quote": "1104 participants had this measure available",
+          "xpath": ".//body"
+        },
+        {
+          "source_kind": "jats_xml",
+          "source_id": "pmc_pmc10901797",
+          "verbatim_quote": "1119 participants remained in this analysis",
+          "xpath": ".//body"
+        }
+      ],
+      "falsification_checks": {
+        "matched_context": "PNC, functional connectomes, Minimum full-sample count across three phenotypes. Results, opening dataset list versus Results, Effect of sample size.",
+        "alternative_explanation_checked": "Methods distinguishes attention (1104) from matrix reasoning (1119). Both lists cover the same three predictions. This is a range comparison, not a count of exclusions."
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, opening dataset list",
+          "literal": "1119"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Results, Effect of sample size",
+          "literal": "1104"
+        }
+      },
+      "counterfactual_delta": "Changing the left-hand value (1119) to the documented comparison value (1104) changes this entry by -15. This is a comparison of reported quantities."
+    },
+    {
+      "id": "multi_site",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Minimum change in Pearson r across ten subsamples",
+            "arm": "site leakage, ten-split medians",
+            "time": "reported evaluation",
+            "population": "ABCD matrix reasoning, N=400",
+            "adjustment": "as reported",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "Results, multiple iterations",
+            "value": -0.11,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Minimum change in Pearson r across ten subsamples",
+            "arm": "site leakage, ten-split medians",
+            "time": "reported evaluation",
+            "population": "ABCD matrix reasoning, N=400",
+            "adjustment": "as reported",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "figure_s9 row 689 r_diff_med",
+            "value": -0.0640513089028653,
+            "decimals": 16
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "leaky site correction ( Δr multiple = -0.11-0.03 vs. Δr single = -0.06-0.01)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_s9 row 689 ABCD matrix reasoning N400 Leaky site correction r_diff_med -0.0640513089028653"
+        },
+        {
+          "source_kind": "jats_xml",
+          "source_id": "pmc_pmc10901797",
+          "verbatim_quote": "example is site correction in ABCD matrix reasoning prediction, where Δr ranged from -0.13 to 0.06 for N = 100 and from -0.11 to 0.03 for N = 400",
+          "xpath": ".//body"
+        }
+      ],
+      "falsification_checks": {
+        "matched_context": "ABCD matrix reasoning, N=400, site leakage, ten-split medians, Minimum change in Pearson r across ten subsamples. Results, multiple iterations versus figure_s9 row 689 r_diff_med.",
+        "alternative_explanation_checked": "Recomputed 100 single-seed differences and ten differences of medians. Also checked the median of differences. The latter changes the endpoints slightly but cannot recover the reversed labels."
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, multiple iterations",
+          "literal": "-0.11"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_s9 row 689 r_diff_med",
+          "literal": "-0.0640513089028653"
+        }
+      },
+      "counterfactual_delta": "Changing the left-hand value (-0.11) to the documented comparison value (-0.0640513089029) changes this entry by +0.0459486910971. This is a comparison of reported quantities."
+    },
+    {
+      "id": "site_example",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Minimum single-seed change in Pearson r",
+            "arm": "leak_site",
+            "time": "reported evaluation",
+            "population": "ABCD matrix reasoning, N=400",
+            "adjustment": "as reported",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "Results, Effect of sample size, first example",
+            "value": -0.11,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Minimum single-seed change in Pearson r",
+            "arm": "leak_site",
+            "time": "reported evaluation",
+            "population": "ABCD matrix reasoning, N=400",
+            "adjustment": "as reported",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "figure_9 row 9997 r minus r_gold",
+            "value": -0.108141044,
+            "decimals": 9
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "example is site correction in ABCD matrix reasoning prediction, where Δr ranged from -0.13 to 0.06 for N = 100 and from -0.11 to 0.03 for N = 400",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_9 row 9997 ABCD matrix reasoning N400 leak_site r -0.177178665 r_gold -0.069037621"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "example is site correction in ABCD matrix reasoning prediction, where Δr ranged from -0.13 to 0.06 for N = 100 and from -0.11 to 0.03 for N = 400"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, Effect of sample size, first example",
+          "literal": "-0.11"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_9 row 9997 r minus r_gold",
+          "literal": "-0.177178665",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_9 row 9997 r minus r_gold leaky",
+              "literal": "-0.177178665"
+            },
+            {
+              "locator": 1,
+              "cell": "figure_9 row 9997 r minus r_gold baseline",
+              "literal": "-0.069037621"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "site_single",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Minimum single-seed change in Pearson r",
+            "arm": "leak_site",
+            "time": "reported evaluation",
+            "population": "ABCD matrix reasoning, N=400",
+            "adjustment": "as reported",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "Results, Effect of sample size, iteration comparison",
+            "value": -0.06,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Minimum single-seed change in Pearson r",
+            "arm": "leak_site",
+            "time": "reported evaluation",
+            "population": "ABCD matrix reasoning, N=400",
+            "adjustment": "as reported",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "figure_9 row 9997 r minus r_gold",
+            "value": -0.108141044,
+            "decimals": 9
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "leaky site correction ( Δr multiple = -0.11-0.03 vs. Δr single = -0.06-0.01)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_9 row 9997 ABCD matrix reasoning N400 leak_site r -0.177178665 r_gold -0.069037621"
+        },
+        {
+          "source_kind": "jats_xml",
+          "source_id": "pmc_pmc10901797",
+          "verbatim_quote": "Leakage via feature selection and repeated subjects drastically inflates prediction performance",
+          "xpath": ".//abstract"
+        }
+      ],
+      "falsification_checks": {
+        "matched_context": "ABCD matrix reasoning, N=400, leak_site, Minimum single-seed change in Pearson r. Results, Effect of sample size, iteration comparison versus figure_9 row 9997 r minus r_gold.",
+        "alternative_explanation_checked": "Recomputed 100 single-seed differences and ten differences of medians. Also checked the median of differences. The latter changes the endpoints slightly but cannot recover the reversed labels."
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, Effect of sample size, iteration comparison",
+          "literal": "-0.06"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_9 row 9997 r minus r_gold",
+          "literal": "-0.177178665",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_9 row 9997 r minus r_gold leaky",
+              "literal": "-0.177178665"
+            },
+            {
+              "locator": 1,
+              "cell": "figure_9 row 9997 r minus r_gold baseline",
+              "literal": "-0.069037621"
+            }
+          ]
+        }
+      },
+      "counterfactual_delta": "Changing the left-hand value (-0.06) to the documented comparison value (-0.108141044) changes this entry by -0.048141044. This is a comparison of reported quantities."
+    },
+    {
+      "id": "family_small",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Minimum single-seed change in Pearson r",
+            "arm": "leak_family",
+            "time": "reported evaluation",
+            "population": "ABCD matrix reasoning, N=100",
+            "adjustment": "as reported",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "Results, Effect of sample size, first example",
+            "value": -0.34,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Minimum single-seed change in Pearson r",
+            "arm": "leak_family",
+            "time": "reported evaluation",
+            "population": "ABCD matrix reasoning, N=100",
+            "adjustment": "as reported",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "figure_9 row 23057 r minus r_gold",
+            "value": -0.34994065893117415,
+            "decimals": 9
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "Δr for family leakage ranged from -0.34 to 0.25 for N = 100 and from -0.12 to 0.13 for N = 400",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_9 row 23057 ABCD matrix reasoning N100 leak_family r -0.190781983 r_gold 0.15915867593117417"
+        }
+      ],
+      "falsification_checks": {
+        "matched_context": "ABCD matrix reasoning, N=100, leak_family, Minimum single-seed change in Pearson r. Results, Effect of sample size, first example versus figure_9 row 23057 r minus r_gold.",
+        "alternative_explanation_checked": "Used the minimum among all 100 single-seed differences, before rounding. An approximate reading or rounding each component before subtraction could explain small differences."
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, Effect of sample size, first example",
+          "literal": "-0.34"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_9 row 23057 r minus r_gold",
+          "literal": "-0.190781983",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_9 row 23057 r minus r_gold leaky",
+              "literal": "-0.190781983"
+            },
+            {
+              "locator": 1,
+              "cell": "figure_9 row 23057 r minus r_gold baseline",
+              "literal": "0.15915867593117417"
+            }
+          ]
+        }
+      },
+      "counterfactual_delta": "Changing the left-hand value (-0.34) to the documented comparison value (-0.349940658931) changes this entry by -0.00994065893117. This is a comparison of reported quantities."
+    },
+    {
+      "id": "family_large",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Minimum single-seed change in Pearson r",
+            "arm": "leak_family",
+            "time": "reported evaluation",
+            "population": "ABCD matrix reasoning, N=400",
+            "adjustment": "as reported",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "Results, Effect of sample size, first example",
+            "value": -0.12,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Minimum single-seed change in Pearson r",
+            "arm": "leak_family",
+            "time": "reported evaluation",
+            "population": "ABCD matrix reasoning, N=400",
+            "adjustment": "as reported",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "figure_9 row 23071 r minus r_gold",
+            "value": -0.1180803613758114,
+            "decimals": 9
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "Δr for family leakage ranged from -0.34 to 0.25 for N = 100 and from -0.12 to 0.13 for N = 400",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_9 row 23071 ABCD matrix reasoning N400 leak_family r 0.019227181 r_gold 0.1373075423758114"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "Δr for family leakage ranged from -0.34 to 0.25 for N = 100 and from -0.12 to 0.13 for N = 400"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, Effect of sample size, first example",
+          "literal": "-0.12"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_9 row 23071 r minus r_gold",
+          "literal": "0.019227181",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_9 row 23071 r minus r_gold leaky",
+              "literal": "0.019227181"
+            },
+            {
+              "locator": 1,
+              "cell": "figure_9 row 23071 r minus r_gold baseline",
+              "literal": "0.1373075423758114"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "feature_single",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Minimum single-seed change in Pearson r",
+            "arm": "leak_feature",
+            "time": "reported evaluation",
+            "population": "ABCD matrix reasoning, N=400",
+            "adjustment": "as reported",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "Results, Effect of sample size, iteration comparison",
+            "value": 0.1,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Minimum single-seed change in Pearson r",
+            "arm": "leak_feature",
+            "time": "reported evaluation",
+            "population": "ABCD matrix reasoning, N=400",
+            "adjustment": "as reported",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "figure_9 row 28541 r minus r_gold",
+            "value": 0.09393353726722466,
+            "decimals": 17
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "including feature leakage ( Δr multiple = 0.17-0.67 for multiple iterations vs. Δr single = 0.10-0.71 for a single iteration",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_9 row 28541 ABCD matrix reasoning N400 leak_feature r 0.24616755243286823 r_gold 0.15223401516564358"
+        }
+      ],
+      "falsification_checks": {
+        "matched_context": "ABCD matrix reasoning, N=400, leak_feature, Minimum single-seed change in Pearson r. Results, Effect of sample size, iteration comparison versus figure_9 row 28541 r minus r_gold.",
+        "alternative_explanation_checked": "Used the minimum among all 100 single-seed differences, before rounding. An approximate reading or rounding each component before subtraction could explain small differences."
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, Effect of sample size, iteration comparison",
+          "literal": "0.10"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_9 row 28541 r minus r_gold",
+          "literal": "0.24616755243286823",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_9 row 28541 r minus r_gold leaky",
+              "literal": "0.24616755243286823"
+            },
+            {
+              "locator": 1,
+              "cell": "figure_9 row 28541 r minus r_gold baseline",
+              "literal": "0.15223401516564358"
+            }
+          ]
+        }
+      },
+      "counterfactual_delta": "Changing the left-hand value (0.1) to the documented comparison value (0.0939335372672) changes this entry by -0.00606646273278. This is a comparison of reported quantities."
+    },
+    {
+      "id": "covariate_single",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Minimum single-seed change in Pearson r",
+            "arm": "leak_covars",
+            "time": "reported evaluation",
+            "population": "ABCD matrix reasoning, N=400",
+            "adjustment": "as reported",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "Results, Effect of sample size, iteration comparison",
+            "value": -0.1,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Minimum single-seed change in Pearson r",
+            "arm": "leak_covars",
+            "time": "reported evaluation",
+            "population": "ABCD matrix reasoning, N=400",
+            "adjustment": "as reported",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "figure_9 row 4515 r minus r_gold",
+            "value": -0.10498091943471728,
+            "decimals": 9
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "leaky covariate regression ( Δr multiple = -0.08 to -0.01 vs. Δr single = -0.10-0.01)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_9 row 4515 ABCD matrix reasoning N400 leak_covars r 0.019019777 r_gold 0.12400069643471728"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "leaky covariate regression ( Δr multiple = -0.08 to -0.01 vs. Δr single = -0.10-0.01)"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, Effect of sample size, iteration comparison",
+          "literal": "-0.10"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_9 row 4515 r minus r_gold",
+          "literal": "0.019019777",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_9 row 4515 r minus r_gold leaky",
+              "literal": "0.019019777"
+            },
+            {
+              "locator": 1,
+              "cell": "figure_9 row 4515 r minus r_gold baseline",
+              "literal": "0.12400069643471728"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "subject_single",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Minimum single-seed change in Pearson r",
+            "arm": "leak_subj_20",
+            "time": "reported evaluation",
+            "population": "ABCD matrix reasoning, N=400",
+            "adjustment": "as reported",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "Results, Effect of sample size, iteration comparison",
+            "value": 0.17,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Minimum single-seed change in Pearson r",
+            "arm": "leak_subj_20",
+            "time": "reported evaluation",
+            "population": "ABCD matrix reasoning, N=400",
+            "adjustment": "as reported",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "figure_9 row 33341 r minus r_gold",
+            "value": 0.17001324902837348,
+            "decimals": 17
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "20% subject leakage ( Δr multiple = 0.21-0.33 vs. Δr single = 0.17-0.43)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_9 row 33341 ABCD matrix reasoning N400 leak_subj_20 r 0.32224726419401706 r_gold 0.15223401516564358"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "20% subject leakage ( Δr multiple = 0.21-0.33 vs. Δr single = 0.17-0.43)"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, Effect of sample size, iteration comparison",
+          "literal": "0.17"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_9 row 33341 r minus r_gold",
+          "literal": "0.32224726419401706",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_9 row 33341 r minus r_gold leaky",
+              "literal": "0.32224726419401706"
+            },
+            {
+              "locator": 1,
+              "cell": "figure_9 row 33341 r minus r_gold baseline",
+              "literal": "0.15223401516564358"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "feature_ager",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Change in r",
+            "arm": "Leaky feature selection",
+            "time": "reported evaluation",
+            "population": "hcpd Age",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "Results, HCPD",
+            "value": 0.03,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Change in r",
+            "arm": "Leaky feature selection",
+            "time": "reported evaluation",
+            "population": "hcpd Age",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "figure_3 row 304 minus figure_3 row 2 (hcpd Age)",
+            "value": 0.031487510109976,
+            "decimals": 16
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "The inflation was small for age ( Δr = 0.03, Δq 2 = 0.05), larger for matrix reasoning ( Δr = 0.17, Δq 2 = 0.13), and largest for attention problems ( Δr = 0.47, Δq 2 = 0.35)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_3 row 304 hcpd Age Leaky feature selection med_r 0.8294869124764156 med_q2 0.6837513368756785"
+        },
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_3 row 2 hcpd Age Gold standard med_r 0.7979994023664396 med_q2 0.6289651418336696"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "The inflation was small for age ( Δr = 0.03, Δq 2 = 0.05), larger for matrix reasoning ( Δr = 0.17, Δq 2 = 0.13), and largest for attention problems ( Δr = 0.47, Δq 2 = 0.35)"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, HCPD",
+          "literal": "0.03"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_3 row 304 minus figure_3 row 2 (hcpd Age)",
+          "literal": "0.8294869124764156",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_3 row 304 minus figure_3 row 2 (hcpd Age) leaky",
+              "literal": "0.8294869124764156"
+            },
+            {
+              "locator": 2,
+              "cell": "figure_3 row 304 minus figure_3 row 2 (hcpd Age) baseline",
+              "literal": "0.7979994023664396"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "subject_ager",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Change in r",
+            "arm": "Subject leakage (20%)",
+            "time": "reported evaluation",
+            "population": "hcpd Age",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "Results, HCPD",
+            "value": 0.04,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Change in r",
+            "arm": "Subject leakage (20%)",
+            "time": "reported evaluation",
+            "population": "hcpd Age",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "figure_5 row 1202 minus figure_5 row 2 (hcpd Age)",
+            "value": 0.0393507038298521,
+            "decimals": 16
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "20% subject leakage having the greatest impact on attention problems ( Δr = 0.28, Δq 2 = 0.19), age ( Δr = 0.04, Δq 2 = 0.07), and matrix reasoning ( Δr = 0.14, Δq 2 = 0.11)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_5 row 1202 hcpd Age Subject leakage (20%) med_r 0.8373501061962917 med_q2 0.6969771115993304"
+        },
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_5 row 2 hcpd Age Gold standard med_r 0.7979994023664396 med_q2 0.6289651418336696"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "20% subject leakage having the greatest impact on attention problems ( Δr = 0.28, Δq 2 = 0.19), age ( Δr = 0.04, Δq 2 = 0.07), and matrix reasoning ( Δr = 0.14, Δq 2 = 0.11)"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, HCPD",
+          "literal": "0.04"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_5 row 1202 minus figure_5 row 2 (hcpd Age)",
+          "literal": "0.8373501061962917",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_5 row 1202 minus figure_5 row 2 (hcpd Age) leaky",
+              "literal": "0.8373501061962917"
+            },
+            {
+              "locator": 2,
+              "cell": "figure_5 row 1202 minus figure_5 row 2 (hcpd Age) baseline",
+              "literal": "0.7979994023664396"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "feature_reasoningr",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Change in r",
+            "arm": "Leaky feature selection",
+            "time": "reported evaluation",
+            "population": "hcpd Matrix reasoning",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "Results, HCPD",
+            "value": 0.17,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Change in r",
+            "arm": "Leaky feature selection",
+            "time": "reported evaluation",
+            "population": "hcpd Matrix reasoning",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "figure_3 row 312 minus figure_3 row 5 (hcpd Matrix reasoning)",
+            "value": 0.1710144783899138,
+            "decimals": 15
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "The inflation was small for age ( Δr = 0.03, Δq 2 = 0.05), larger for matrix reasoning ( Δr = 0.17, Δq 2 = 0.13), and largest for attention problems ( Δr = 0.47, Δq 2 = 0.35)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_3 row 312 hcpd Matrix reasoning Leaky feature selection med_r 0.4668552041322408 med_q2 0.20957881009774565"
+        },
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_3 row 5 hcpd Matrix reasoning Gold standard med_r 0.295840725742327 med_q2 0.0778049711094793"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "The inflation was small for age ( Δr = 0.03, Δq 2 = 0.05), larger for matrix reasoning ( Δr = 0.17, Δq 2 = 0.13), and largest for attention problems ( Δr = 0.47, Δq 2 = 0.35)"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, HCPD",
+          "literal": "0.17"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_3 row 312 minus figure_3 row 5 (hcpd Matrix reasoning)",
+          "literal": "0.4668552041322408",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_3 row 312 minus figure_3 row 5 (hcpd Matrix reasoning) leaky",
+              "literal": "0.4668552041322408"
+            },
+            {
+              "locator": 2,
+              "cell": "figure_3 row 312 minus figure_3 row 5 (hcpd Matrix reasoning) baseline",
+              "literal": "0.295840725742327"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "subject_reasoningr",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Change in r",
+            "arm": "Subject leakage (20%)",
+            "time": "reported evaluation",
+            "population": "hcpd Matrix reasoning",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "Results, HCPD",
+            "value": 0.14,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Change in r",
+            "arm": "Subject leakage (20%)",
+            "time": "reported evaluation",
+            "population": "hcpd Matrix reasoning",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "figure_5 row 1205 minus figure_5 row 5 (hcpd Matrix reasoning)",
+            "value": 0.1394246161215714,
+            "decimals": 15
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "20% subject leakage having the greatest impact on attention problems ( Δr = 0.28, Δq 2 = 0.19), age ( Δr = 0.04, Δq 2 = 0.07), and matrix reasoning ( Δr = 0.14, Δq 2 = 0.11)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_5 row 1205 hcpd Matrix reasoning Subject leakage (20%) med_r 0.4352653418638984 med_q2 0.18931431908369484"
+        },
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_5 row 5 hcpd Matrix reasoning Gold standard med_r 0.295840725742327 med_q2 0.0778049711094793"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "20% subject leakage having the greatest impact on attention problems ( Δr = 0.28, Δq 2 = 0.19), age ( Δr = 0.04, Δq 2 = 0.07), and matrix reasoning ( Δr = 0.14, Δq 2 = 0.11)"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, HCPD",
+          "literal": "0.14"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_5 row 1205 minus figure_5 row 5 (hcpd Matrix reasoning)",
+          "literal": "0.4352653418638984",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_5 row 1205 minus figure_5 row 5 (hcpd Matrix reasoning) leaky",
+              "literal": "0.4352653418638984"
+            },
+            {
+              "locator": 2,
+              "cell": "figure_5 row 1205 minus figure_5 row 5 (hcpd Matrix reasoning) baseline",
+              "literal": "0.295840725742327"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "feature_attentionr",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Change in r",
+            "arm": "Leaky feature selection",
+            "time": "reported evaluation",
+            "population": "hcpd Attention problems",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "Results, HCPD",
+            "value": 0.47,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Change in r",
+            "arm": "Leaky feature selection",
+            "time": "reported evaluation",
+            "population": "hcpd Attention problems",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "figure_3 row 302 minus figure_3 row 6 (hcpd Attention problems)",
+            "value": 0.469748803754937,
+            "decimals": 17
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "The inflation was small for age ( Δr = 0.03, Δq 2 = 0.05), larger for matrix reasoning ( Δr = 0.17, Δq 2 = 0.13), and largest for attention problems ( Δr = 0.47, Δq 2 = 0.35)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_3 row 302 hcpd Attention problems Leaky feature selection med_r 0.48401177804352347 med_q2 0.22303678190167636"
+        },
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_3 row 6 hcpd Attention problems Gold standard med_r 0.014262974288586451 med_q2 -0.128068963801591"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "The inflation was small for age ( Δr = 0.03, Δq 2 = 0.05), larger for matrix reasoning ( Δr = 0.17, Δq 2 = 0.13), and largest for attention problems ( Δr = 0.47, Δq 2 = 0.35)"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, HCPD",
+          "literal": "0.47"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_3 row 302 minus figure_3 row 6 (hcpd Attention problems)",
+          "literal": "0.48401177804352347",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_3 row 302 minus figure_3 row 6 (hcpd Attention problems) leaky",
+              "literal": "0.48401177804352347"
+            },
+            {
+              "locator": 2,
+              "cell": "figure_3 row 302 minus figure_3 row 6 (hcpd Attention problems) baseline",
+              "literal": "0.014262974288586451"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "subject_attentionr",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Change in r",
+            "arm": "Subject leakage (20%)",
+            "time": "reported evaluation",
+            "population": "hcpd Attention problems",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "Results, HCPD",
+            "value": 0.28,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Change in r",
+            "arm": "Subject leakage (20%)",
+            "time": "reported evaluation",
+            "population": "hcpd Attention problems",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "figure_5 row 1203 minus figure_5 row 6 (hcpd Attention problems)",
+            "value": 0.27606372696735715,
+            "decimals": 16
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "20% subject leakage having the greatest impact on attention problems ( Δr = 0.28, Δq 2 = 0.19), age ( Δr = 0.04, Δq 2 = 0.07), and matrix reasoning ( Δr = 0.14, Δq 2 = 0.11)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_5 row 1203 hcpd Attention problems Subject leakage (20%) med_r 0.2903267012559436 med_q2 0.0600406911691052"
+        },
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_5 row 6 hcpd Attention problems Gold standard med_r 0.014262974288586451 med_q2 -0.128068963801591"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "20% subject leakage having the greatest impact on attention problems ( Δr = 0.28, Δq 2 = 0.19), age ( Δr = 0.04, Δq 2 = 0.07), and matrix reasoning ( Δr = 0.14, Δq 2 = 0.11)"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, HCPD",
+          "literal": "0.28"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_5 row 1203 minus figure_5 row 6 (hcpd Attention problems)",
+          "literal": "0.2903267012559436",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_5 row 1203 minus figure_5 row 6 (hcpd Attention problems) leaky",
+              "literal": "0.2903267012559436"
+            },
+            {
+              "locator": 2,
+              "cell": "figure_5 row 1203 minus figure_5 row 6 (hcpd Attention problems) baseline",
+              "literal": "0.014262974288586451"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "feature_min_r",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Minimum across all full-sample contrasts in r",
+            "arm": "Leaky feature selection",
+            "time": "reported evaluation",
+            "population": "4 cohorts and 3 phenotypes",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "Results, all datasets",
+            "value": 0.03,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Minimum across all full-sample contrasts in r",
+            "arm": "Leaky feature selection",
+            "time": "reported evaluation",
+            "population": "4 cohorts and 3 phenotypes",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "figure_7 row 4807 minus figure_8 row 23 (hbn age)",
+            "value": 0.0215121684827321,
+            "decimals": 16
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "Feature leakage had varying effects based on the dataset and phenotype ( Δr = 0.03-0.52, Δq 2 = 0.01-0.47)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_7 row 4807 hbn age Leaky feature selection med_r 0.7798352885710707 med_q2 0.6076672304511819"
+        },
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_8 row 23 hbn age gold med_r 0.7583231200883386 med_q2 0.5744238209209924"
+        }
+      ],
+      "falsification_checks": {
+        "matched_context": "4 cohorts and 3 phenotypes, Leaky feature selection, Minimum across all full-sample contrasts in r. Results, all datasets versus figure_7 row 4807 minus figure_8 row 23 (hbn age).",
+        "alternative_explanation_checked": "The minimum was selected from all twelve cohort and phenotype combinations. Checked differences of means and medians of paired differences as alternative summaries. The principal direction persists."
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, all datasets",
+          "literal": "0.03"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_7 row 4807 minus figure_8 row 23 (hbn age)",
+          "literal": "0.7798352885710707",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_7 row 4807 minus figure_8 row 23 (hbn age) leaky",
+              "literal": "0.7798352885710707"
+            },
+            {
+              "locator": 2,
+              "cell": "figure_7 row 4807 minus figure_8 row 23 (hbn age) baseline",
+              "literal": "0.7583231200883386"
+            }
+          ]
+        }
+      },
+      "counterfactual_delta": "Changing the left-hand value (0.03) to the documented comparison value (0.0215121684827) changes this entry by -0.00848783151727. This is a comparison of reported quantities."
+    },
+    {
+      "id": "subject_min_r",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Minimum across all full-sample contrasts in r",
+            "arm": "Subject leakage (20%)",
+            "time": "reported evaluation",
+            "population": "4 cohorts and 3 phenotypes",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "Results, all datasets",
+            "value": 0.06,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Minimum across all full-sample contrasts in r",
+            "arm": "Subject leakage (20%)",
+            "time": "reported evaluation",
+            "population": "4 cohorts and 3 phenotypes",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta r",
+            "unit": "delta r",
+            "location": "figure_7 row 8103 minus figure_8 row 3 (hcpd age)",
+            "value": 0.0393507038298521,
+            "decimals": 16
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "Subject leakage (20%) also inflated performance across all datasets and phenotypes ( Δr = 0.06-0.29, Δq 2 = 0.03-0.24)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_7 row 8103 hcpd age Subject leakage (20%) med_r 0.8373501061962917 med_q2 0.6969771115993304"
+        },
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_8 row 3 hcpd age gold med_r 0.7979994023664396 med_q2 0.6289651418336696"
+        }
+      ],
+      "falsification_checks": {
+        "matched_context": "4 cohorts and 3 phenotypes, Subject leakage (20%), Minimum across all full-sample contrasts in r. Results, all datasets versus figure_7 row 8103 minus figure_8 row 3 (hcpd age).",
+        "alternative_explanation_checked": "The minimum was selected from all twelve cohort and phenotype combinations. Checked differences of means and medians of paired differences as alternative summaries. The principal direction persists."
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, all datasets",
+          "literal": "0.06"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_7 row 8103 minus figure_8 row 3 (hcpd age)",
+          "literal": "0.8373501061962917",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_7 row 8103 minus figure_8 row 3 (hcpd age) leaky",
+              "literal": "0.8373501061962917"
+            },
+            {
+              "locator": 2,
+              "cell": "figure_7 row 8103 minus figure_8 row 3 (hcpd age) baseline",
+              "literal": "0.7979994023664396"
+            }
+          ]
+        }
+      },
+      "counterfactual_delta": "Changing the left-hand value (0.06) to the documented comparison value (0.0393507038299) changes this entry by -0.0206492961701. This is a comparison of reported quantities."
+    },
+    {
+      "id": "feature_ageq",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Change in q2",
+            "arm": "Leaky feature selection",
+            "time": "reported evaluation",
+            "population": "hcpd Age",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta q2",
+            "unit": "delta q2",
+            "location": "Results, HCPD",
+            "value": 0.05,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Change in q2",
+            "arm": "Leaky feature selection",
+            "time": "reported evaluation",
+            "population": "hcpd Age",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta q2",
+            "unit": "delta q2",
+            "location": "figure_3 row 304 minus figure_3 row 2 (hcpd Age)",
+            "value": 0.0547861950420089,
+            "decimals": 16
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "The inflation was small for age ( Δr = 0.03, Δq 2 = 0.05), larger for matrix reasoning ( Δr = 0.17, Δq 2 = 0.13), and largest for attention problems ( Δr = 0.47, Δq 2 = 0.35)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_3 row 304 hcpd Age Leaky feature selection med_r 0.8294869124764156 med_q2 0.6837513368756785"
+        },
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_3 row 2 hcpd Age Gold standard med_r 0.7979994023664396 med_q2 0.6289651418336696"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "The inflation was small for age ( Δr = 0.03, Δq 2 = 0.05), larger for matrix reasoning ( Δr = 0.17, Δq 2 = 0.13), and largest for attention problems ( Δr = 0.47, Δq 2 = 0.35)"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, HCPD",
+          "literal": "0.05"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_3 row 304 minus figure_3 row 2 (hcpd Age)",
+          "literal": "0.6837513368756785",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_3 row 304 minus figure_3 row 2 (hcpd Age) leaky",
+              "literal": "0.6837513368756785"
+            },
+            {
+              "locator": 2,
+              "cell": "figure_3 row 304 minus figure_3 row 2 (hcpd Age) baseline",
+              "literal": "0.6289651418336696"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "subject_ageq",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Change in q2",
+            "arm": "Subject leakage (20%)",
+            "time": "reported evaluation",
+            "population": "hcpd Age",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta q2",
+            "unit": "delta q2",
+            "location": "Results, HCPD",
+            "value": 0.07,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Change in q2",
+            "arm": "Subject leakage (20%)",
+            "time": "reported evaluation",
+            "population": "hcpd Age",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta q2",
+            "unit": "delta q2",
+            "location": "figure_5 row 1202 minus figure_5 row 2 (hcpd Age)",
+            "value": 0.0680119697656608,
+            "decimals": 16
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "20% subject leakage having the greatest impact on attention problems ( Δr = 0.28, Δq 2 = 0.19), age ( Δr = 0.04, Δq 2 = 0.07), and matrix reasoning ( Δr = 0.14, Δq 2 = 0.11)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_5 row 1202 hcpd Age Subject leakage (20%) med_r 0.8373501061962917 med_q2 0.6969771115993304"
+        },
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_5 row 2 hcpd Age Gold standard med_r 0.7979994023664396 med_q2 0.6289651418336696"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "20% subject leakage having the greatest impact on attention problems ( Δr = 0.28, Δq 2 = 0.19), age ( Δr = 0.04, Δq 2 = 0.07), and matrix reasoning ( Δr = 0.14, Δq 2 = 0.11)"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, HCPD",
+          "literal": "0.07"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_5 row 1202 minus figure_5 row 2 (hcpd Age)",
+          "literal": "0.6969771115993304",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_5 row 1202 minus figure_5 row 2 (hcpd Age) leaky",
+              "literal": "0.6969771115993304"
+            },
+            {
+              "locator": 2,
+              "cell": "figure_5 row 1202 minus figure_5 row 2 (hcpd Age) baseline",
+              "literal": "0.6289651418336696"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "feature_reasoningq",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Change in q2",
+            "arm": "Leaky feature selection",
+            "time": "reported evaluation",
+            "population": "hcpd Matrix reasoning",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta q2",
+            "unit": "delta q2",
+            "location": "Results, HCPD",
+            "value": 0.13,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Change in q2",
+            "arm": "Leaky feature selection",
+            "time": "reported evaluation",
+            "population": "hcpd Matrix reasoning",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta q2",
+            "unit": "delta q2",
+            "location": "figure_3 row 312 minus figure_3 row 5 (hcpd Matrix reasoning)",
+            "value": 0.13177383898826636,
+            "decimals": 16
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "The inflation was small for age ( Δr = 0.03, Δq 2 = 0.05), larger for matrix reasoning ( Δr = 0.17, Δq 2 = 0.13), and largest for attention problems ( Δr = 0.47, Δq 2 = 0.35)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_3 row 312 hcpd Matrix reasoning Leaky feature selection med_r 0.4668552041322408 med_q2 0.20957881009774565"
+        },
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_3 row 5 hcpd Matrix reasoning Gold standard med_r 0.295840725742327 med_q2 0.0778049711094793"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "The inflation was small for age ( Δr = 0.03, Δq 2 = 0.05), larger for matrix reasoning ( Δr = 0.17, Δq 2 = 0.13), and largest for attention problems ( Δr = 0.47, Δq 2 = 0.35)"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, HCPD",
+          "literal": "0.13"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_3 row 312 minus figure_3 row 5 (hcpd Matrix reasoning)",
+          "literal": "0.20957881009774565",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_3 row 312 minus figure_3 row 5 (hcpd Matrix reasoning) leaky",
+              "literal": "0.20957881009774565"
+            },
+            {
+              "locator": 2,
+              "cell": "figure_3 row 312 minus figure_3 row 5 (hcpd Matrix reasoning) baseline",
+              "literal": "0.0778049711094793"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "subject_reasoningq",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Change in q2",
+            "arm": "Subject leakage (20%)",
+            "time": "reported evaluation",
+            "population": "hcpd Matrix reasoning",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta q2",
+            "unit": "delta q2",
+            "location": "Results, HCPD",
+            "value": 0.11,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Change in q2",
+            "arm": "Subject leakage (20%)",
+            "time": "reported evaluation",
+            "population": "hcpd Matrix reasoning",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta q2",
+            "unit": "delta q2",
+            "location": "figure_5 row 1205 minus figure_5 row 5 (hcpd Matrix reasoning)",
+            "value": 0.11150934797421554,
+            "decimals": 16
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "20% subject leakage having the greatest impact on attention problems ( Δr = 0.28, Δq 2 = 0.19), age ( Δr = 0.04, Δq 2 = 0.07), and matrix reasoning ( Δr = 0.14, Δq 2 = 0.11)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_5 row 1205 hcpd Matrix reasoning Subject leakage (20%) med_r 0.4352653418638984 med_q2 0.18931431908369484"
+        },
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_5 row 5 hcpd Matrix reasoning Gold standard med_r 0.295840725742327 med_q2 0.0778049711094793"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "20% subject leakage having the greatest impact on attention problems ( Δr = 0.28, Δq 2 = 0.19), age ( Δr = 0.04, Δq 2 = 0.07), and matrix reasoning ( Δr = 0.14, Δq 2 = 0.11)"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, HCPD",
+          "literal": "0.11"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_5 row 1205 minus figure_5 row 5 (hcpd Matrix reasoning)",
+          "literal": "0.18931431908369484",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_5 row 1205 minus figure_5 row 5 (hcpd Matrix reasoning) leaky",
+              "literal": "0.18931431908369484"
+            },
+            {
+              "locator": 2,
+              "cell": "figure_5 row 1205 minus figure_5 row 5 (hcpd Matrix reasoning) baseline",
+              "literal": "0.0778049711094793"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "feature_attentionq",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Change in q2",
+            "arm": "Leaky feature selection",
+            "time": "reported evaluation",
+            "population": "hcpd Attention problems",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta q2",
+            "unit": "delta q2",
+            "location": "Results, HCPD",
+            "value": 0.35,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Change in q2",
+            "arm": "Leaky feature selection",
+            "time": "reported evaluation",
+            "population": "hcpd Attention problems",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta q2",
+            "unit": "delta q2",
+            "location": "figure_3 row 302 minus figure_3 row 6 (hcpd Attention problems)",
+            "value": 0.35110574570326736,
+            "decimals": 15
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "The inflation was small for age ( Δr = 0.03, Δq 2 = 0.05), larger for matrix reasoning ( Δr = 0.17, Δq 2 = 0.13), and largest for attention problems ( Δr = 0.47, Δq 2 = 0.35)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_3 row 302 hcpd Attention problems Leaky feature selection med_r 0.48401177804352347 med_q2 0.22303678190167636"
+        },
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_3 row 6 hcpd Attention problems Gold standard med_r 0.014262974288586451 med_q2 -0.128068963801591"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "The inflation was small for age ( Δr = 0.03, Δq 2 = 0.05), larger for matrix reasoning ( Δr = 0.17, Δq 2 = 0.13), and largest for attention problems ( Δr = 0.47, Δq 2 = 0.35)"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, HCPD",
+          "literal": "0.35"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_3 row 302 minus figure_3 row 6 (hcpd Attention problems)",
+          "literal": "0.22303678190167636",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_3 row 302 minus figure_3 row 6 (hcpd Attention problems) leaky",
+              "literal": "0.22303678190167636"
+            },
+            {
+              "locator": 2,
+              "cell": "figure_3 row 302 minus figure_3 row 6 (hcpd Attention problems) baseline",
+              "literal": "-0.128068963801591"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "subject_attentionq",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Change in q2",
+            "arm": "Subject leakage (20%)",
+            "time": "reported evaluation",
+            "population": "hcpd Attention problems",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta q2",
+            "unit": "delta q2",
+            "location": "Results, HCPD",
+            "value": 0.19,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Change in q2",
+            "arm": "Subject leakage (20%)",
+            "time": "reported evaluation",
+            "population": "hcpd Attention problems",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta q2",
+            "unit": "delta q2",
+            "location": "figure_5 row 1203 minus figure_5 row 6 (hcpd Attention problems)",
+            "value": 0.1881096549706962,
+            "decimals": 15
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "20% subject leakage having the greatest impact on attention problems ( Δr = 0.28, Δq 2 = 0.19), age ( Δr = 0.04, Δq 2 = 0.07), and matrix reasoning ( Δr = 0.14, Δq 2 = 0.11)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_5 row 1203 hcpd Attention problems Subject leakage (20%) med_r 0.2903267012559436 med_q2 0.0600406911691052"
+        },
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_5 row 6 hcpd Attention problems Gold standard med_r 0.014262974288586451 med_q2 -0.128068963801591"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "20% subject leakage having the greatest impact on attention problems ( Δr = 0.28, Δq 2 = 0.19), age ( Δr = 0.04, Δq 2 = 0.07), and matrix reasoning ( Δr = 0.14, Δq 2 = 0.11)"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, HCPD",
+          "literal": "0.19"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_5 row 1203 minus figure_5 row 6 (hcpd Attention problems)",
+          "literal": "0.0600406911691052",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_5 row 1203 minus figure_5 row 6 (hcpd Attention problems) leaky",
+              "literal": "0.0600406911691052"
+            },
+            {
+              "locator": 2,
+              "cell": "figure_5 row 1203 minus figure_5 row 6 (hcpd Attention problems) baseline",
+              "literal": "-0.128068963801591"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "feature_min_q2",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Minimum across all full-sample contrasts in q2",
+            "arm": "Leaky feature selection",
+            "time": "reported evaluation",
+            "population": "4 cohorts and 3 phenotypes",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta q2",
+            "unit": "delta q2",
+            "location": "Results, all datasets",
+            "value": 0.01,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Minimum across all full-sample contrasts in q2",
+            "arm": "Leaky feature selection",
+            "time": "reported evaluation",
+            "population": "4 cohorts and 3 phenotypes",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta q2",
+            "unit": "delta q2",
+            "location": "figure_7 row 4812 minus figure_8 row 17 (abcd mr)",
+            "value": 0.0214176348781144,
+            "decimals": 16
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "Feature leakage had varying effects based on the dataset and phenotype ( Δr = 0.03-0.52, Δq 2 = 0.01-0.47)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_7 row 4812 abcd mr Leaky feature selection med_r 0.28013415028234834 med_q2 0.0783829309236037"
+        },
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_8 row 17 abcd mr gold med_r 0.2476671220524992 med_q2 0.0569652960454893"
+        }
+      ],
+      "falsification_checks": {
+        "matched_context": "4 cohorts and 3 phenotypes, Leaky feature selection, Minimum across all full-sample contrasts in q2. Results, all datasets versus figure_7 row 4812 minus figure_8 row 17 (abcd mr).",
+        "alternative_explanation_checked": "The minimum was selected from all twelve cohort and phenotype combinations. Checked differences of means and medians of paired differences as alternative summaries. The principal direction persists."
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, all datasets",
+          "literal": "0.01"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_7 row 4812 minus figure_8 row 17 (abcd mr)",
+          "literal": "0.0783829309236037",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_7 row 4812 minus figure_8 row 17 (abcd mr) leaky",
+              "literal": "0.0783829309236037"
+            },
+            {
+              "locator": 2,
+              "cell": "figure_7 row 4812 minus figure_8 row 17 (abcd mr) baseline",
+              "literal": "0.0569652960454893"
+            }
+          ]
+        }
+      },
+      "counterfactual_delta": "Changing the left-hand value (0.01) to the documented comparison value (0.0214176348781) changes this entry by +0.0114176348781. This is a comparison of reported quantities."
+    },
+    {
+      "id": "subject_min_q2",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Minimum across all full-sample contrasts in q2",
+            "arm": "Subject leakage (20%)",
+            "time": "reported evaluation",
+            "population": "4 cohorts and 3 phenotypes",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta q2",
+            "unit": "delta q2",
+            "location": "Results, all datasets",
+            "value": 0.03,
+            "decimals": 2
+          },
+          "right": {
+            "endpoint": "Minimum across all full-sample contrasts in q2",
+            "arm": "Subject leakage (20%)",
+            "time": "reported evaluation",
+            "population": "4 cohorts and 3 phenotypes",
+            "adjustment": "difference of medians, 100 iterations",
+            "scale": "delta q2",
+            "unit": "delta q2",
+            "location": "figure_7 row 8115 minus figure_8 row 4 (abcd age)",
+            "value": 0.0285001309633234,
+            "decimals": 16
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc10901797",
+        "verbatim_quote": "Subject leakage (20%) also inflated performance across all datasets and phenotypes ( Δr = 0.06-0.29, Δq 2 = 0.03-0.24)",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_7 row 8115 abcd age Subject leakage (20%) med_r 0.3027202495873726 med_q2 0.0916015499612272"
+        },
+        {
+          "source_kind": "authorized_text",
+          "source_id": "results_extract",
+          "verbatim_quote": "figure_8 row 4 abcd age gold med_r 0.25423756379117446 med_q2 0.0631014189979038"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "Subject leakage (20%) also inflated performance across all datasets and phenotypes ( Δr = 0.06-0.29, Δq 2 = 0.03-0.24)"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results, all datasets",
+          "literal": "0.03"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "figure_7 row 8115 minus figure_8 row 4 (abcd age)",
+          "literal": "0.0916015499612272",
+          "operation": "difference",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "figure_7 row 8115 minus figure_8 row 4 (abcd age) leaky",
+              "literal": "0.0916015499612272"
+            },
+            {
+              "locator": 2,
+              "cell": "figure_7 row 8115 minus figure_8 row 4 (abcd age) baseline",
+              "literal": "0.0631014189979038"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "headline_finding_note": "The range and cohort corrections leave the direction of the principal comparisons intact. Using test data for feature selection raises the median correlation in all twelve full-sample comparisons.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "severity_tier": "tier2_table_arithmetic",
+  "headline_evidence": {
+    "check_id": "site_single",
+    "primary_claim": "Leakage via feature selection and repeated subjects drastically inflates prediction performance",
+    "reason": "The range and cohort corrections leave the direction of the principal comparisons intact. Using test data for feature selection raises the median correlation in all twelve full-sample comparisons.",
+    "corrected_result": "Single-seed site changes run from −0.10814 to 0.02718. The minimum median correlation gains for feature and 20% subject leakage across the 12 full-sample tasks are 0.02151 and 0.03935.",
+    "reviewed_by": "OpenAI Codex, computational review"
+  }
+}
