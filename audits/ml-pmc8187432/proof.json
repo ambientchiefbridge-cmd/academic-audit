@@ -1,0 +1,1714 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc8187432",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Some of the examples used to test the model also appear in its training files. In the public breast cancer split, 42 of 263 test rows repeat a training profile across all 2,503 features. For 31 of those 42 rows the training copy has a different label. The code also tests samples together on a different graph from the one described. The effect on the five published comparisons remains unresolved.",
+  "work_meta": {
+    "title": "MOGONET integrates multi-omics data using graph convolutional networks allowing patient classification and biomarker identification.",
+    "doi": "10.1038/s41467-021-23774-w",
+    "pmcid": "PMC8187432",
+    "openalex_id": "",
+    "pub_year": 2021,
+    "journal_name": "Nature communications",
+    "journal_issn": "2041-1723",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Tongxin Wang",
+        "orcid": "0000-0001-5826-1842",
+        "position": "first"
+      },
+      {
+        "name": "Wei Shao",
+        "orcid": "0000-0002-9401-1186",
+        "position": "middle"
+      },
+      {
+        "name": "Zhi Huang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Haixu Tang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Kun Huang",
+        "orcid": "0000-0002-8530-370X",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Indiana University Bloomington",
+        "ror": null
+      },
+      {
+        "name": "Indiana University School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "Regenstrief Institute",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIBIB NIH HHS",
+      "NIA NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": "2020-10-13",
+      "accepted_date": "2021-05-04",
+      "published_date": "2021-06-08",
+      "turnaround_days": 203
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "registry_history",
+      "claim": "Clinical trial registration history",
+      "location": "Methods and article identifiers",
+      "status": "untested",
+      "reason": "Secondary computational analysis. The article metadata identify no registered intervention trial."
+    },
+    {
+      "role": "primary",
+      "claim": "BRCA mRNA exact training and test row separation",
+      "location": "BRCA/1_tr.csv and 1_te.csv",
+      "status": "discrepancy",
+      "check_id": "brca_view_1"
+    },
+    {
+      "role": "primary",
+      "claim": "BRCA methylation exact training and test row separation",
+      "location": "BRCA/2_tr.csv and 2_te.csv",
+      "status": "discrepancy",
+      "check_id": "brca_view_2"
+    },
+    {
+      "role": "primary",
+      "claim": "BRCA miRNA exact training and test row separation",
+      "location": "BRCA/3_tr.csv and 3_te.csv",
+      "status": "discrepancy",
+      "check_id": "brca_view_3"
+    },
+    {
+      "role": "supplement",
+      "claim": "ROSMAP mRNA exact training and test row separation",
+      "location": "ROSMAP/1_tr.csv and 1_te.csv",
+      "status": "pass",
+      "check_id": "rosmap_view_1"
+    },
+    {
+      "role": "supplement",
+      "claim": "ROSMAP methylation exact training and test row separation",
+      "location": "ROSMAP/2_tr.csv and 2_te.csv",
+      "status": "pass",
+      "check_id": "rosmap_view_2"
+    },
+    {
+      "role": "supplement",
+      "claim": "ROSMAP miRNA exact training and test row separation",
+      "location": "ROSMAP/3_tr.csv and 3_te.csv",
+      "status": "pass",
+      "check_id": "rosmap_view_3"
+    },
+    {
+      "role": "primary",
+      "claim": "Test graph augments the training graph for a single query",
+      "location": "Methods Eq. 6 and utils.py lines 84–115",
+      "status": "discrepancy",
+      "check_id": "test_graph"
+    },
+    {
+      "role": "table",
+      "claim": "ROSMAP / MOGONET / accuracy",
+      "location": "Table 2 MOGONET row and Figure 2 B4",
+      "status": "pass",
+      "check_id": "t2_0"
+    },
+    {
+      "role": "table",
+      "claim": "ROSMAP / MOGONET / accuracy SD",
+      "location": "Table 2 MOGONET row and Figure 2 C4",
+      "status": "pass",
+      "check_id": "t2_1"
+    },
+    {
+      "role": "table",
+      "claim": "ROSMAP / MOGONET / F1",
+      "location": "Table 2 MOGONET row and Figure 2 D4",
+      "status": "pass",
+      "check_id": "t2_2"
+    },
+    {
+      "role": "table",
+      "claim": "ROSMAP / MOGONET / F1 SD",
+      "location": "Table 2 MOGONET row and Figure 2 E4",
+      "status": "pass",
+      "check_id": "t2_3"
+    },
+    {
+      "role": "table",
+      "claim": "ROSMAP / MOGONET / AUC",
+      "location": "Table 2 MOGONET row and Figure 2 F4",
+      "status": "pass",
+      "check_id": "t2_4"
+    },
+    {
+      "role": "table",
+      "claim": "ROSMAP / MOGONET / AUC SD",
+      "location": "Table 2 MOGONET row and Figure 2 G4",
+      "status": "pass",
+      "check_id": "t2_5"
+    },
+    {
+      "role": "table",
+      "claim": "LGG / MOGONET / accuracy",
+      "location": "Table 3 MOGONET row and Figure 2 B14",
+      "status": "pass",
+      "check_id": "t3_0"
+    },
+    {
+      "role": "table",
+      "claim": "LGG / MOGONET / accuracy SD",
+      "location": "Table 3 MOGONET row and Figure 2 C14",
+      "status": "pass",
+      "check_id": "t3_1"
+    },
+    {
+      "role": "table",
+      "claim": "LGG / MOGONET / F1",
+      "location": "Table 3 MOGONET row and Figure 2 D14",
+      "status": "pass",
+      "check_id": "t3_2"
+    },
+    {
+      "role": "table",
+      "claim": "LGG / MOGONET / F1 SD",
+      "location": "Table 3 MOGONET row and Figure 2 E14",
+      "status": "pass",
+      "check_id": "t3_3"
+    },
+    {
+      "role": "table",
+      "claim": "LGG / MOGONET / AUC",
+      "location": "Table 3 MOGONET row and Figure 2 F14",
+      "status": "pass",
+      "check_id": "t3_4"
+    },
+    {
+      "role": "table",
+      "claim": "LGG / MOGONET / AUC SD",
+      "location": "Table 3 MOGONET row and Figure 2 G14",
+      "status": "pass",
+      "check_id": "t3_5"
+    },
+    {
+      "role": "table",
+      "claim": "BRCA / MOGONET / accuracy",
+      "location": "Table 4 MOGONET row and Figure 2 B24",
+      "status": "pass",
+      "check_id": "t4_0"
+    },
+    {
+      "role": "table",
+      "claim": "BRCA / MOGONET / accuracy SD",
+      "location": "Table 4 MOGONET row and Figure 2 C24",
+      "status": "pass",
+      "check_id": "t4_1"
+    },
+    {
+      "role": "table",
+      "claim": "BRCA / MOGONET / weighted F1",
+      "location": "Table 4 MOGONET row and Figure 2 D24",
+      "status": "pass",
+      "check_id": "t4_2"
+    },
+    {
+      "role": "table",
+      "claim": "BRCA / MOGONET / weighted F1 SD",
+      "location": "Table 4 MOGONET row and Figure 2 E24",
+      "status": "pass",
+      "check_id": "t4_3"
+    },
+    {
+      "role": "table",
+      "claim": "BRCA / MOGONET / macro F1",
+      "location": "Table 4 MOGONET row and Figure 2 F24",
+      "status": "pass",
+      "check_id": "t4_4"
+    },
+    {
+      "role": "table",
+      "claim": "BRCA / MOGONET / macro F1 SD",
+      "location": "Table 4 MOGONET row and Figure 2 G24",
+      "status": "pass",
+      "check_id": "t4_5"
+    },
+    {
+      "role": "abstract",
+      "claim": "Benchmark advantage across all diseases",
+      "location": "Abstract and Tables 2–4",
+      "status": "inconclusive",
+      "reason": "Matched all 18 summary cells. Performance on independently grouped patients requires the original splits, outcome joins and retraining."
+    },
+    {
+      "role": "supplement",
+      "claim": "Biomarker interpretation and generalization to LGG and KIPAN",
+      "location": "Tables 5–6 and Supplementary Tables",
+      "status": "untested",
+      "reason": "The public example provides BRCA and ROSMAP inputs. A causal test of marker effects is outside these comparisons."
+    }
+  ],
+  "checks": [
+    {
+      "id": "brca_view_1",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "ML_METRIC_OR_NOTEBOOK_IMPOSSIBILITY",
+      "params": {
+        "mode": "notebook_and_split_integrity",
+        "train_source_id": "gh_brca_1_tr",
+        "test_source_id": "gh_brca_1_te",
+        "train_filename": "1_tr.csv",
+        "test_filename": "1_te.csv"
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "we randomly selected 30% of the samples in a dataset as the test set and the remaining 70% of the samples as the training set.",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "jats_xml",
+          "source_id": "pmc_pmc8187432",
+          "verbatim_quote": "We evaluated all the methods on five different randomly generated training and testing splits",
+          "xpath": ".//body"
+        },
+        {
+          "source_kind": "repo_code_file",
+          "source_id": "gh_train_test",
+          "line_start": 22,
+          "line_end": 24,
+          "verbatim_quote": "    for i in view_list:\n        data_tr_list.append(np.loadtxt(os.path.join(data_folder, str(i)+\"_tr.csv\"), delimiter=','))\n        data_te_list.append(np.loadtxt(os.path.join(data_folder, str(i)+\"_te.csv\"), delimiter=','))"
+        },
+        {
+          "source_kind": "jats_xml",
+          "source_id": "pmc_pmc8187432",
+          "verbatim_quote": "MOGONET outperforms other state-of-the-art supervised multi-omics integrative analysis approaches",
+          "xpath": ".//abstract"
+        }
+      ],
+      "falsification_checks": {
+        "metric_scale_and_averaging_checked": "Exact full rows within one supplied split. No averaged classification metric or scale enters the comparison.",
+        "reimplementation_or_split_disclosure_searched": "The README calls these examples. The paper reports five splits. No disclosure of repeated rows between sets was found. Counted headerless rows separately in all three views.",
+        "table_or_methods_quote": "we randomly selected 30% of the samples in a dataset as the test set and the remaining 70% of the samples as the training set."
+      },
+      "input_bindings": {},
+      "counterfactual_delta": "A disjoint feature split would have zero matching rows. The generic reader finds 41 of 262. Keeping the first row as data yields 42 of 263, including 31 with conflicting labels. The effect on historical scores is unknown."
+    },
+    {
+      "id": "brca_view_2",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "ML_METRIC_OR_NOTEBOOK_IMPOSSIBILITY",
+      "params": {
+        "mode": "notebook_and_split_integrity",
+        "train_source_id": "gh_brca_2_tr",
+        "test_source_id": "gh_brca_2_te",
+        "train_filename": "2_tr.csv",
+        "test_filename": "2_te.csv"
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "we randomly selected 30% of the samples in a dataset as the test set and the remaining 70% of the samples as the training set.",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "jats_xml",
+          "source_id": "pmc_pmc8187432",
+          "verbatim_quote": "We evaluated all the methods on five different randomly generated training and testing splits",
+          "xpath": ".//body"
+        },
+        {
+          "source_kind": "repo_code_file",
+          "source_id": "gh_train_test",
+          "line_start": 22,
+          "line_end": 24,
+          "verbatim_quote": "    for i in view_list:\n        data_tr_list.append(np.loadtxt(os.path.join(data_folder, str(i)+\"_tr.csv\"), delimiter=','))\n        data_te_list.append(np.loadtxt(os.path.join(data_folder, str(i)+\"_te.csv\"), delimiter=','))"
+        }
+      ],
+      "falsification_checks": {
+        "metric_scale_and_averaging_checked": "Exact full rows within one supplied split. No averaged classification metric or scale enters the comparison.",
+        "reimplementation_or_split_disclosure_searched": "The README calls these examples. The paper reports five splits. No disclosure of repeated rows between sets was found. Counted headerless rows separately in all three views.",
+        "table_or_methods_quote": "we randomly selected 30% of the samples in a dataset as the test set and the remaining 70% of the samples as the training set."
+      },
+      "input_bindings": {},
+      "counterfactual_delta": "A disjoint feature split would have zero matching rows. The generic reader finds 41 of 262. Keeping the first row as data yields 42 of 263, including 31 with conflicting labels. The effect on historical scores is unknown."
+    },
+    {
+      "id": "brca_view_3",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "ML_METRIC_OR_NOTEBOOK_IMPOSSIBILITY",
+      "params": {
+        "mode": "notebook_and_split_integrity",
+        "train_source_id": "gh_brca_3_tr",
+        "test_source_id": "gh_brca_3_te",
+        "train_filename": "3_tr.csv",
+        "test_filename": "3_te.csv"
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "we randomly selected 30% of the samples in a dataset as the test set and the remaining 70% of the samples as the training set.",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "jats_xml",
+          "source_id": "pmc_pmc8187432",
+          "verbatim_quote": "We evaluated all the methods on five different randomly generated training and testing splits",
+          "xpath": ".//body"
+        },
+        {
+          "source_kind": "repo_code_file",
+          "source_id": "gh_train_test",
+          "line_start": 22,
+          "line_end": 24,
+          "verbatim_quote": "    for i in view_list:\n        data_tr_list.append(np.loadtxt(os.path.join(data_folder, str(i)+\"_tr.csv\"), delimiter=','))\n        data_te_list.append(np.loadtxt(os.path.join(data_folder, str(i)+\"_te.csv\"), delimiter=','))"
+        }
+      ],
+      "falsification_checks": {
+        "metric_scale_and_averaging_checked": "Exact full rows within one supplied split. No averaged classification metric or scale enters the comparison.",
+        "reimplementation_or_split_disclosure_searched": "The README calls these examples. The paper reports five splits. No disclosure of repeated rows between sets was found. Counted headerless rows separately in all three views.",
+        "table_or_methods_quote": "we randomly selected 30% of the samples in a dataset as the test set and the remaining 70% of the samples as the training set."
+      },
+      "input_bindings": {},
+      "counterfactual_delta": "A disjoint feature split would have zero matching rows. The generic reader finds 41 of 262. Keeping the first row as data yields 42 of 263, including 31 with conflicting labels. The effect on historical scores is unknown."
+    },
+    {
+      "id": "rosmap_view_1",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "notebook_and_split_integrity",
+        "train_source_id": "gh_rosmap_1_tr",
+        "test_source_id": "gh_rosmap_1_te",
+        "train_filename": "1_tr.csv",
+        "test_filename": "1_te.csv"
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "we randomly selected 30% of the samples in a dataset as the test set and the remaining 70% of the samples as the training set.",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "jats_xml",
+          "source_id": "pmc_pmc8187432",
+          "verbatim_quote": "We evaluated all the methods on five different randomly generated training and testing splits",
+          "xpath": ".//body"
+        },
+        {
+          "source_kind": "repo_code_file",
+          "source_id": "gh_train_test",
+          "line_start": 22,
+          "line_end": 24,
+          "verbatim_quote": "    for i in view_list:\n        data_tr_list.append(np.loadtxt(os.path.join(data_folder, str(i)+\"_tr.csv\"), delimiter=','))\n        data_te_list.append(np.loadtxt(os.path.join(data_folder, str(i)+\"_te.csv\"), delimiter=','))"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "we randomly selected 30% of the samples in a dataset as the test set and the remaining 70% of the samples as the training set."
+      },
+      "input_bindings": {}
+    },
+    {
+      "id": "rosmap_view_2",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "notebook_and_split_integrity",
+        "train_source_id": "gh_rosmap_2_tr",
+        "test_source_id": "gh_rosmap_2_te",
+        "train_filename": "2_tr.csv",
+        "test_filename": "2_te.csv"
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "we randomly selected 30% of the samples in a dataset as the test set and the remaining 70% of the samples as the training set.",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "jats_xml",
+          "source_id": "pmc_pmc8187432",
+          "verbatim_quote": "We evaluated all the methods on five different randomly generated training and testing splits",
+          "xpath": ".//body"
+        },
+        {
+          "source_kind": "repo_code_file",
+          "source_id": "gh_train_test",
+          "line_start": 22,
+          "line_end": 24,
+          "verbatim_quote": "    for i in view_list:\n        data_tr_list.append(np.loadtxt(os.path.join(data_folder, str(i)+\"_tr.csv\"), delimiter=','))\n        data_te_list.append(np.loadtxt(os.path.join(data_folder, str(i)+\"_te.csv\"), delimiter=','))"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "we randomly selected 30% of the samples in a dataset as the test set and the remaining 70% of the samples as the training set."
+      },
+      "input_bindings": {}
+    },
+    {
+      "id": "rosmap_view_3",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "notebook_and_split_integrity",
+        "train_source_id": "gh_rosmap_3_tr",
+        "test_source_id": "gh_rosmap_3_te",
+        "train_filename": "3_tr.csv",
+        "test_filename": "3_te.csv"
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "we randomly selected 30% of the samples in a dataset as the test set and the remaining 70% of the samples as the training set.",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "jats_xml",
+          "source_id": "pmc_pmc8187432",
+          "verbatim_quote": "We evaluated all the methods on five different randomly generated training and testing splits",
+          "xpath": ".//body"
+        },
+        {
+          "source_kind": "repo_code_file",
+          "source_id": "gh_train_test",
+          "line_start": 22,
+          "line_end": 24,
+          "verbatim_quote": "    for i in view_list:\n        data_tr_list.append(np.loadtxt(os.path.join(data_folder, str(i)+\"_tr.csv\"), delimiter=','))\n        data_te_list.append(np.loadtxt(os.path.join(data_folder, str(i)+\"_te.csv\"), delimiter=','))"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "we randomly selected 30% of the samples in a dataset as the test set and the remaining 70% of the samples as the training set."
+      },
+      "input_bindings": {}
+    },
+    {
+      "id": "test_graph",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "params": {
+        "mode": "parameter_or_logic_contradiction",
+        "repo": "txWang/MOGONET",
+        "commit_sha": "32d9066b7fe289b3f7cdb496a5668834079c274c",
+        "code_source_id": "gh_utils",
+        "file_path": "utils.py",
+        "line_start": 84,
+        "line_end": 115,
+        "required_code_substrings": [
+          "adj = torch.zeros((data.shape[0], data.shape[0]))",
+          "adj[:num_tr,num_tr:] = 1-dist_tr2te",
+          "adj[num_tr:,:num_tr] = 1-dist_te2tr",
+          "adj = F.normalize(adj + I, p=1)"
+        ],
+        "forbidden_override_substrings": [
+          "adj[:num_tr,:num_tr] ="
+        ],
+        "paper_claim_contradicted": true
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "the only entries calculated during testing to reflect the affinity between the test sample x t e and the training samples X t r",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "jats_xml",
+          "source_id": "pmc_pmc8187432",
+          "verbatim_quote": "For a new test sample",
+          "xpath": ".//body"
+        },
+        {
+          "source_kind": "repo_code_file",
+          "source_id": "gh_utils",
+          "line_start": 84,
+          "line_end": 115,
+          "verbatim_quote": "def gen_test_adj_mat_tensor(data, trte_idx, parameter, metric=\"cosine\"):\n    assert metric == \"cosine\", \"Only cosine distance implemented\"\n    adj = torch.zeros((data.shape[0], data.shape[0]))\n    if cuda:\n        adj = adj.cuda()\n    num_tr = len(trte_idx[\"tr\"])\n    \n    dist_tr2te = cosine_distance_torch(data[trte_idx[\"tr\"]], data[trte_idx[\"te\"]])\n    g_tr2te = graph_from_dist_tensor(dist_tr2te, parameter, self_dist=False)\n    if metric == \"cosine\":\n        adj[:num_tr,num_tr:] = 1-dist_tr2te\n    else:\n        raise NotImplementedError\n    adj[:num_tr,num_tr:] = adj[:num_tr,num_tr:]*g_tr2te\n    \n    dist_te2tr = cosine_distance_torch(data[trte_idx[\"te\"]], data[trte_idx[\"tr\"]])\n    g_te2tr = graph_from_dist_tensor(dist_te2tr, parameter, self_dist=False)\n    if metric == \"cosine\":\n        adj[num_tr:,:num_tr] = 1-dist_te2tr\n    else:\n        raise NotImplementedError\n    adj[num_tr:,:num_tr] = adj[num_tr:,:num_tr]*g_te2tr # retain selected edges\n    \n    adj_T = adj.transpose(0,1)\n    I = torch.eye(adj.shape[0])\n    if cuda:\n        I = I.cuda()\n    adj = adj + adj_T*(adj_T > adj).float() - adj*(adj_T > adj).float()\n    adj = F.normalize(adj + I, p=1)\n    adj = to_sparse(adj)\n    \n    return adj"
+        },
+        {
+          "source_kind": "repo_code_file",
+          "source_id": "gh_train_test",
+          "line_start": 35,
+          "line_end": 38,
+          "verbatim_quote": "    idx_dict = {}\n    idx_dict[\"tr\"] = list(range(num_tr))\n    idx_dict[\"te\"] = list(range(num_tr, (num_tr+num_te)))\n    data_train_list = []"
+        },
+        {
+          "source_kind": "repo_code_file",
+          "source_id": "gh_train_test",
+          "line_start": 50,
+          "line_end": 56,
+          "verbatim_quote": "    adj_metric = \"cosine\" # cosine distance\n    adj_train_list = []\n    adj_test_list = []\n    for i in range(len(data_tr_list)):\n        adj_parameter_adaptive = cal_adj_mat_parameter(adj_parameter, data_tr_list[i], adj_metric)\n        adj_train_list.append(gen_adj_mat_tensor(data_tr_list[i], adj_parameter_adaptive, adj_metric))\n        adj_test_list.append(gen_test_adj_mat_tensor(data_trte_list[i], trte_idx, adj_parameter_adaptive, adj_metric))"
+        },
+        {
+          "source_kind": "repo_code_file",
+          "source_id": "gh_models",
+          "line_start": 45,
+          "line_end": 52,
+          "verbatim_quote": "        x = self.gc1(x, adj)\n        x = F.leaky_relu(x, 0.25)\n        x = F.dropout(x, self.dropout, training=self.training)\n        x = self.gc2(x, adj)\n        x = F.leaky_relu(x, 0.25)\n        x = F.dropout(x, self.dropout, training=self.training)\n        x = self.gc3(x, adj)\n        x = F.leaky_relu(x, 0.25)"
+        },
+        {
+          "source_kind": "jats_xml",
+          "source_id": "pmc_pmc8187432",
+          "verbatim_quote": "A ~ t r t e ∈ R ( n t r + 1 ) × ( n t r + 1 ) according to Eq. ( 2 ). Specifically, the entries in the last row and the last column",
+          "xpath": ".//body"
+        }
+      ],
+      "falsification_checks": {
+        "commit_sha_pinned_verified": "Git archive comment and file bytes match the March 2021 commit 32d9066b7fe289b3f7cdb496a5668834079c274c.",
+        "other_branches_or_configs_checked": "Checked main, branch and tag listing, example entry point, train_test data indices, adjacency construction and three graph convolutions. No alternative test path located.",
+        "paper_version_matches_repo_timeline": "March 2021 public code precedes acceptance on 4 May 2021. The article cites this repository. Exact analytical revision is not specified."
+      },
+      "input_bindings": {},
+      "counterfactual_delta": "A single-sample test would use one new observation at a time with the training graph retained. The implementation adds the entire test batch with no original off-diagonal training block. Historical score changes are unidentified."
+    },
+    {
+      "id": "t2_0",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "accuracy",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "ROSMAP",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Table 2 MOGONET row",
+            "value": 0.815,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "accuracy",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "ROSMAP",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Figure 2 B4",
+            "value": 0.8151,
+            "decimals": 4
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "MOGONET (Ours) 0.815 ± 0.023 0.821 ± 0.022 0.874 ± 0.012",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "table_values",
+          "verbatim_quote": "Figure 2 row 4 ROSMAP mRNA+meth+miRNA 0.8151 0.0228 0.821 0.022 0.8735 0.0124"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "MOGONET (Ours) 0.815 ± 0.023 0.821 ± 0.022 0.874 ± 0.012"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 2 MOGONET row",
+          "literal": "0.815"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Figure 2 B4",
+          "literal": "0.8151"
+        }
+      }
+    },
+    {
+      "id": "t2_1",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "accuracy SD",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "ROSMAP",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Table 2 MOGONET row",
+            "value": 0.023,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "accuracy SD",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "ROSMAP",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Figure 2 C4",
+            "value": 0.0228,
+            "decimals": 4
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "MOGONET (Ours) 0.815 ± 0.023 0.821 ± 0.022 0.874 ± 0.012",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "table_values",
+          "verbatim_quote": "Figure 2 row 4 ROSMAP mRNA+meth+miRNA 0.8151 0.0228 0.821 0.022 0.8735 0.0124"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "MOGONET (Ours) 0.815 ± 0.023 0.821 ± 0.022 0.874 ± 0.012"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 2 MOGONET row",
+          "literal": "0.023"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Figure 2 C4",
+          "literal": "0.0228"
+        }
+      }
+    },
+    {
+      "id": "t2_2",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "F1",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "ROSMAP",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Table 2 MOGONET row",
+            "value": 0.821,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "F1",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "ROSMAP",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Figure 2 D4",
+            "value": 0.821,
+            "decimals": 3
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "MOGONET (Ours) 0.815 ± 0.023 0.821 ± 0.022 0.874 ± 0.012",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "table_values",
+          "verbatim_quote": "Figure 2 row 4 ROSMAP mRNA+meth+miRNA 0.8151 0.0228 0.821 0.022 0.8735 0.0124"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "MOGONET (Ours) 0.815 ± 0.023 0.821 ± 0.022 0.874 ± 0.012"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 2 MOGONET row",
+          "literal": "0.821"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Figure 2 D4",
+          "literal": "0.821"
+        }
+      }
+    },
+    {
+      "id": "t2_3",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "F1 SD",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "ROSMAP",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Table 2 MOGONET row",
+            "value": 0.022,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "F1 SD",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "ROSMAP",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Figure 2 E4",
+            "value": 0.022,
+            "decimals": 3
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "MOGONET (Ours) 0.815 ± 0.023 0.821 ± 0.022 0.874 ± 0.012",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "table_values",
+          "verbatim_quote": "Figure 2 row 4 ROSMAP mRNA+meth+miRNA 0.8151 0.0228 0.821 0.022 0.8735 0.0124"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "MOGONET (Ours) 0.815 ± 0.023 0.821 ± 0.022 0.874 ± 0.012"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 2 MOGONET row",
+          "literal": "0.022"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Figure 2 E4",
+          "literal": "0.022"
+        }
+      }
+    },
+    {
+      "id": "t2_4",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "AUC",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "ROSMAP",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Table 2 MOGONET row",
+            "value": 0.874,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "AUC",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "ROSMAP",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Figure 2 F4",
+            "value": 0.8735,
+            "decimals": 4
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "MOGONET (Ours) 0.815 ± 0.023 0.821 ± 0.022 0.874 ± 0.012",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "table_values",
+          "verbatim_quote": "Figure 2 row 4 ROSMAP mRNA+meth+miRNA 0.8151 0.0228 0.821 0.022 0.8735 0.0124"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "MOGONET (Ours) 0.815 ± 0.023 0.821 ± 0.022 0.874 ± 0.012"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 2 MOGONET row",
+          "literal": "0.874"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Figure 2 F4",
+          "literal": "0.8735"
+        }
+      }
+    },
+    {
+      "id": "t2_5",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "AUC SD",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "ROSMAP",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Table 2 MOGONET row",
+            "value": 0.012,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "AUC SD",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "ROSMAP",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Figure 2 G4",
+            "value": 0.0124,
+            "decimals": 4
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "MOGONET (Ours) 0.815 ± 0.023 0.821 ± 0.022 0.874 ± 0.012",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "table_values",
+          "verbatim_quote": "Figure 2 row 4 ROSMAP mRNA+meth+miRNA 0.8151 0.0228 0.821 0.022 0.8735 0.0124"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "MOGONET (Ours) 0.815 ± 0.023 0.821 ± 0.022 0.874 ± 0.012"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 2 MOGONET row",
+          "literal": "0.012"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Figure 2 G4",
+          "literal": "0.0124"
+        }
+      }
+    },
+    {
+      "id": "t3_0",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "accuracy",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "LGG",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Table 3 MOGONET row",
+            "value": 0.816,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "accuracy",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "LGG",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Figure 2 B14",
+            "value": 0.8157,
+            "decimals": 4
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "MOGONET (Ours) 0.816 ± 0.016 0.814 ± 0.014 0.840 ± 0.027",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "table_values",
+          "verbatim_quote": "Figure 2 row 14 LGG mRNA+meth+miRNA 0.8157 0.0157 0.8144 0.0141 0.8403 0.0266"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "MOGONET (Ours) 0.816 ± 0.016 0.814 ± 0.014 0.840 ± 0.027"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 3 MOGONET row",
+          "literal": "0.816"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Figure 2 B14",
+          "literal": "0.8157"
+        }
+      }
+    },
+    {
+      "id": "t3_1",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "accuracy SD",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "LGG",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Table 3 MOGONET row",
+            "value": 0.016,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "accuracy SD",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "LGG",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Figure 2 C14",
+            "value": 0.0157,
+            "decimals": 4
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "MOGONET (Ours) 0.816 ± 0.016 0.814 ± 0.014 0.840 ± 0.027",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "table_values",
+          "verbatim_quote": "Figure 2 row 14 LGG mRNA+meth+miRNA 0.8157 0.0157 0.8144 0.0141 0.8403 0.0266"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "MOGONET (Ours) 0.816 ± 0.016 0.814 ± 0.014 0.840 ± 0.027"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 3 MOGONET row",
+          "literal": "0.016"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Figure 2 C14",
+          "literal": "0.0157"
+        }
+      }
+    },
+    {
+      "id": "t3_2",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "F1",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "LGG",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Table 3 MOGONET row",
+            "value": 0.814,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "F1",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "LGG",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Figure 2 D14",
+            "value": 0.8144,
+            "decimals": 4
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "MOGONET (Ours) 0.816 ± 0.016 0.814 ± 0.014 0.840 ± 0.027",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "table_values",
+          "verbatim_quote": "Figure 2 row 14 LGG mRNA+meth+miRNA 0.8157 0.0157 0.8144 0.0141 0.8403 0.0266"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "MOGONET (Ours) 0.816 ± 0.016 0.814 ± 0.014 0.840 ± 0.027"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 3 MOGONET row",
+          "literal": "0.814"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Figure 2 D14",
+          "literal": "0.8144"
+        }
+      }
+    },
+    {
+      "id": "t3_3",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "F1 SD",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "LGG",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Table 3 MOGONET row",
+            "value": 0.014,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "F1 SD",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "LGG",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Figure 2 E14",
+            "value": 0.0141,
+            "decimals": 4
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "MOGONET (Ours) 0.816 ± 0.016 0.814 ± 0.014 0.840 ± 0.027",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "table_values",
+          "verbatim_quote": "Figure 2 row 14 LGG mRNA+meth+miRNA 0.8157 0.0157 0.8144 0.0141 0.8403 0.0266"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "MOGONET (Ours) 0.816 ± 0.016 0.814 ± 0.014 0.840 ± 0.027"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 3 MOGONET row",
+          "literal": "0.014"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Figure 2 E14",
+          "literal": "0.0141"
+        }
+      }
+    },
+    {
+      "id": "t3_4",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "AUC",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "LGG",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Table 3 MOGONET row",
+            "value": 0.84,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "AUC",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "LGG",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Figure 2 F14",
+            "value": 0.8403,
+            "decimals": 4
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "MOGONET (Ours) 0.816 ± 0.016 0.814 ± 0.014 0.840 ± 0.027",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "table_values",
+          "verbatim_quote": "Figure 2 row 14 LGG mRNA+meth+miRNA 0.8157 0.0157 0.8144 0.0141 0.8403 0.0266"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "MOGONET (Ours) 0.816 ± 0.016 0.814 ± 0.014 0.840 ± 0.027"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 3 MOGONET row",
+          "literal": "0.840"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Figure 2 F14",
+          "literal": "0.8403"
+        }
+      }
+    },
+    {
+      "id": "t3_5",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "AUC SD",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "LGG",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Table 3 MOGONET row",
+            "value": 0.027,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "AUC SD",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "LGG",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Figure 2 G14",
+            "value": 0.0266,
+            "decimals": 4
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "MOGONET (Ours) 0.816 ± 0.016 0.814 ± 0.014 0.840 ± 0.027",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "table_values",
+          "verbatim_quote": "Figure 2 row 14 LGG mRNA+meth+miRNA 0.8157 0.0157 0.8144 0.0141 0.8403 0.0266"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "MOGONET (Ours) 0.816 ± 0.016 0.814 ± 0.014 0.840 ± 0.027"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 3 MOGONET row",
+          "literal": "0.027"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Figure 2 G14",
+          "literal": "0.0266"
+        }
+      }
+    },
+    {
+      "id": "t4_0",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "accuracy",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "BRCA",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Table 4 MOGONET row",
+            "value": 0.829,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "accuracy",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "BRCA",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Figure 2 B24",
+            "value": 0.8289,
+            "decimals": 4
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "MOGONET (Ours) 0.829 ± 0.018 0.825 ± 0.016 0.774 ± 0.017",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "table_values",
+          "verbatim_quote": "Figure 2 row 24 BRCA mRNA+meth+miRNA 0.8289 0.0183 0.8246 0.0163 0.7743 0.0173"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "MOGONET (Ours) 0.829 ± 0.018 0.825 ± 0.016 0.774 ± 0.017"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 4 MOGONET row",
+          "literal": "0.829"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Figure 2 B24",
+          "literal": "0.8289"
+        }
+      }
+    },
+    {
+      "id": "t4_1",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "accuracy SD",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "BRCA",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Table 4 MOGONET row",
+            "value": 0.018,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "accuracy SD",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "BRCA",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Figure 2 C24",
+            "value": 0.0183,
+            "decimals": 4
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "MOGONET (Ours) 0.829 ± 0.018 0.825 ± 0.016 0.774 ± 0.017",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "table_values",
+          "verbatim_quote": "Figure 2 row 24 BRCA mRNA+meth+miRNA 0.8289 0.0183 0.8246 0.0163 0.7743 0.0173"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "MOGONET (Ours) 0.829 ± 0.018 0.825 ± 0.016 0.774 ± 0.017"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 4 MOGONET row",
+          "literal": "0.018"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Figure 2 C24",
+          "literal": "0.0183"
+        }
+      }
+    },
+    {
+      "id": "t4_2",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "weighted F1",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "BRCA",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Table 4 MOGONET row",
+            "value": 0.825,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "weighted F1",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "BRCA",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Figure 2 D24",
+            "value": 0.8246,
+            "decimals": 4
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "MOGONET (Ours) 0.829 ± 0.018 0.825 ± 0.016 0.774 ± 0.017",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "table_values",
+          "verbatim_quote": "Figure 2 row 24 BRCA mRNA+meth+miRNA 0.8289 0.0183 0.8246 0.0163 0.7743 0.0173"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "MOGONET (Ours) 0.829 ± 0.018 0.825 ± 0.016 0.774 ± 0.017"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 4 MOGONET row",
+          "literal": "0.825"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Figure 2 D24",
+          "literal": "0.8246"
+        }
+      }
+    },
+    {
+      "id": "t4_3",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "weighted F1 SD",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "BRCA",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Table 4 MOGONET row",
+            "value": 0.016,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "weighted F1 SD",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "BRCA",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Figure 2 E24",
+            "value": 0.0163,
+            "decimals": 4
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "MOGONET (Ours) 0.829 ± 0.018 0.825 ± 0.016 0.774 ± 0.017",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "table_values",
+          "verbatim_quote": "Figure 2 row 24 BRCA mRNA+meth+miRNA 0.8289 0.0183 0.8246 0.0163 0.7743 0.0173"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "MOGONET (Ours) 0.829 ± 0.018 0.825 ± 0.016 0.774 ± 0.017"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 4 MOGONET row",
+          "literal": "0.016"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Figure 2 E24",
+          "literal": "0.0163"
+        }
+      }
+    },
+    {
+      "id": "t4_4",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "macro F1",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "BRCA",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Table 4 MOGONET row",
+            "value": 0.774,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "macro F1",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "BRCA",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Figure 2 F24",
+            "value": 0.7743,
+            "decimals": 4
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "MOGONET (Ours) 0.829 ± 0.018 0.825 ± 0.016 0.774 ± 0.017",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "table_values",
+          "verbatim_quote": "Figure 2 row 24 BRCA mRNA+meth+miRNA 0.8289 0.0183 0.8246 0.0163 0.7743 0.0173"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "MOGONET (Ours) 0.829 ± 0.018 0.825 ± 0.016 0.774 ± 0.017"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 4 MOGONET row",
+          "literal": "0.774"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Figure 2 F24",
+          "literal": "0.7743"
+        }
+      }
+    },
+    {
+      "id": "t4_5",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "macro F1 SD",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "BRCA",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Table 4 MOGONET row",
+            "value": 0.017,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "macro F1 SD",
+            "arm": "MOGONET",
+            "time": "reported evaluation",
+            "population": "BRCA",
+            "adjustment": "as reported",
+            "scale": "fraction",
+            "unit": "fraction",
+            "location": "Figure 2 G24",
+            "value": 0.0173,
+            "decimals": 4
+          }
+        }
+      },
+      "source_locator": {
+        "source_kind": "jats_xml",
+        "source_id": "pmc_pmc8187432",
+        "verbatim_quote": "MOGONET (Ours) 0.829 ± 0.018 0.825 ± 0.016 0.774 ± 0.017",
+        "xpath": ".//body"
+      },
+      "additional_locators": [
+        {
+          "source_kind": "authorized_text",
+          "source_id": "table_values",
+          "verbatim_quote": "Figure 2 row 24 BRCA mRNA+meth+miRNA 0.8289 0.0183 0.8246 0.0163 0.7743 0.0173"
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "MOGONET (Ours) 0.829 ± 0.018 0.825 ± 0.016 0.774 ± 0.017"
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 4 MOGONET row",
+          "literal": "0.017"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Figure 2 G24",
+          "literal": "0.0173"
+        }
+      }
+    }
+  ],
+  "headline_finding_note": "The public example has repeated profiles and a different test graph. The five original splits and participant keys are unavailable, so the effect on the published comparison remains unclear.",
+  "headline_finding_impact": "unclear",
+  "severity_tier": "tier1_headline_structural",
+  "headline_evidence": {
+    "check_id": "brca_view_1",
+    "primary_claim": "MOGONET outperforms other state-of-the-art supervised multi-omics integrative analysis approaches",
+    "reason": "The public example has repeated profiles and a different test graph. The five original splits and participant keys are unavailable, so the effect on the published comparison remains unclear.",
+    "corrected_result": "Forty-two BRCA test rows share a training profile. The score on 221 unmatched rows is 88.42% using the public weights. The original comparative effect cannot be estimated.",
+    "reviewed_by": "OpenAI Codex, computational review"
+  }
+}
