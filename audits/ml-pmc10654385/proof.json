@@ -1,0 +1,426 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc10654385",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This study tested whether two physicians could tell notes written by the GatorTronGPT language model from notes written by clinicians. The audit recomputed the counts and percentages of that test from the printed numbers. Of the 30 synthetic notes, physician 2 labeled 13 as AI, which is 43.3% of 30 and matches Table 5a; the results text prints this as 43.4%, and that one percentage does not reproduce. All six percentages in Table 5a reproduce, and the row totals and overall means add up.",
+  "work_meta": {
+    "title": "A study of generative large language model for medical research and healthcare.",
+    "doi": "10.1038/s41746-023-00958-w",
+    "pmcid": "PMC10654385",
+    "openalex_id": "",
+    "pub_year": 2023,
+    "journal_name": "NPJ digital medicine",
+    "journal_issn": "2398-6352",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Cheng Peng",
+        "orcid": "0000-0002-1994-893X",
+        "position": "first"
+      },
+      {
+        "name": "Xi Yang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Aokun Chen",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Kaleb E Smith",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Yonghui Wu",
+        "orcid": "0000-0002-6780-6135",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "College of Medicine",
+        "ror": null
+      },
+      {
+        "name": "University of Florida Health Cancer Center",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Patient-Centered Outcomes Research Institute",
+      "U.S. Department of Health & Human Services | NIH | National Cancer Institute",
+      "NCI NIH HHS",
+      "NIA NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Table 5a counts and percentages of physician labels (AI and Human columns, Total column)",
+      "location": "Table 5a",
+      "status": "pass",
+      "check_id": "chk-1",
+      "reason": "all six printed percentages reproduce at their printed decimals, and row totals match the printed Total column"
+    },
+    {
+      "role": "secondary",
+      "claim": "Results text: 13 (43.4%) synthetic notes labeled AI by physician 2",
+      "location": "Results, paragraph on the Turing test",
+      "status": "discrepancy",
+      "check_id": "chk-2",
+      "reason": "13 of 30 is 43.33%, which rounds to 43.3%; the printed 43.4% does not reproduce, and the same quantity is printed as 43.3% in Table 5a"
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 5a Overall row: means of the two physicians (11, 18.5, 29.5) and their percentages",
+      "location": "Table 5a",
+      "status": "explained",
+      "reason": "each overall count equals the mean of the two physician rows (9 and 13, 17 and 20, 26 and 33), and the printed percentages 36.7, 61.7 and 49.2 reproduce at one decimal; not a contingency row because the counts are fractional"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5b readability and clinical relevance p-values (t-tests)",
+      "location": "Table 5b",
+      "status": "explained",
+      "reason": "no t statistic is printed, so no kernel check was sealed; from the printed means and SDs with n = 30 per group, the two-sided p for readability lies in 0.2185 to 0.2481 (point estimate 0.233) and the printed 0.22 lies inside that band; clinical relevance lies in 0.8931 to 0.9469 (point estimate 0.920) and the printed 0.91 lies inside it"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5a p-values (chi-squared test, layout not stated)",
+      "location": "Table 5a, p-value row",
+      "status": "inconclusive",
+      "reason": "the paper names a chi-squared test but does not state the 2x2 layout behind the column p-values; Pearson, Yates and Fisher tests on the candidate layouts tried do not reproduce <0.001 or 0.104, so the test cannot be determined from the paper"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2a F1 scores against the printed precision and recall",
+      "location": "Table 2a",
+      "status": "inconclusive",
+      "reason": "the printed F1 equals the harmonic mean of the printed precision and recall in only a few rows (for example GatorTronGPT-5B DDI and BC5CDR BioGPT); in others it differs by up to 0.027 (BioGPT DDI 0.408 against 0.432), so the paper's F1 aggregation is not stated and cannot be recomputed"
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 2018 n2c2 precision, recall and F1 (six rows)",
+      "location": "Table 3",
+      "status": "explained",
+      "reason": "the printed F1 agrees with the harmonic mean of the printed precision and recall within rounding for all six rows; no kernel check was sealed"
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract and Methods: overall F1 97.98% with precision 96.27% and recall 99.76% (de-identification)",
+      "location": "Methods, de-identification paragraph",
+      "status": "explained",
+      "reason": "the harmonic mean of the printed precision and recall is 97.98 to 97.99 across the rounding bounds, so the printed 97.98 reproduces within rounding"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2b, Table 3 (other columns) and Table 4 accuracy, F1 and correlation values",
+      "location": "Tables 2b, 3, 4",
+      "status": "unavailable",
+      "reason": "these values are printed without the counts or tied inputs needed for a deterministic recomputation; supplementary tables S1 to S3 were not retrieved"
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: 277 billion words of text (82 billion clinical and 195 billion English); Turing-test means and p-values (6.57 vs 6.93, p = 0.22; 7.0 vs 6.97, p = 0.91)",
+      "location": "Abstract",
+      "status": "explained",
+      "reason": "82 + 195 = 277 exactly; the abstract means and p-values match Table 5b and the Methods; the abstract statement that physicians cannot differentiate the notes (p < 0.001) rests on the Table 5a p-value row, which is inconclusive in this bundle"
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Tables S1 to S3 (examples, percent agreement and interrater reliability)",
+      "location": "Supplementary material",
+      "status": "unavailable",
+      "reason": "not retrieved; the results text cites these tables for percent agreement and interrater reliability, which this audit did not check"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Table 5a: counts of notes labeled correctly by each physician (AI and Human columns, Total column), with the printed percentages at their printed decimals.",
+      "source_locator": {
+        "source_id": "pmc_pmc10654385",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "truth AI ( n = 30) Human ( n = 30) Total ( n = 60) Physician 1 9 (30.0%) 17 (56.7%) 26 (43.3%) Physician 2 13 (43.3%) 20 (66.7%) 33 (55%) Overall 11 (36.7%) 18.5 (61.7%) 29.5 (49.2%) p -value <0.001",
+        "xpath": ".//table-wrap[@id='Tab5']"
+      },
+      "params": {
+        "table": [
+          [
+            9,
+            17
+          ],
+          [
+            13,
+            20
+          ]
+        ],
+        "reported_row_totals": [
+          26,
+          33
+        ],
+        "reported_percentages": [
+          {
+            "count": 9,
+            "denominator": 30,
+            "reported_pct": 30.0,
+            "decimals": 1
+          },
+          {
+            "count": 17,
+            "denominator": 30,
+            "reported_pct": 56.7,
+            "decimals": 1
+          },
+          {
+            "count": 13,
+            "denominator": 30,
+            "reported_pct": 43.3,
+            "decimals": 1
+          },
+          {
+            "count": 20,
+            "denominator": 30,
+            "reported_pct": 66.7,
+            "decimals": 1
+          },
+          {
+            "count": 26,
+            "denominator": 60,
+            "reported_pct": 43.3,
+            "decimals": 1
+          },
+          {
+            "count": 33,
+            "denominator": 60,
+            "reported_pct": 55,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 5a, Physician 1, AI column count",
+          "literal": "9"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 5a, Physician 1, Human column count",
+          "literal": "17"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 5a, Physician 2, AI column count",
+          "literal": "13"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Table 5a, Physician 2, Human column count",
+          "literal": "20"
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "Table 5a, Physician 1, Total column count",
+          "literal": "26"
+        },
+        "reported_row_totals.1": {
+          "locator": 0,
+          "cell": "Table 5a, Physician 2, Total column count",
+          "literal": "33"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 5a, Physician 1, AI column count",
+          "literal": "9"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Table 5a group n",
+          "literal": "30"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 5a, Physician 1, AI column printed percentage",
+          "literal": "30.0"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 5a, Physician 1, Human column count",
+          "literal": "17"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 0,
+          "cell": "Table 5a group n",
+          "literal": "30"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 5a, Physician 1, Human column printed percentage",
+          "literal": "56.7"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Table 5a, Physician 2, AI column count",
+          "literal": "13"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 0,
+          "cell": "Table 5a group n",
+          "literal": "30"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Table 5a, Physician 2, AI column printed percentage",
+          "literal": "43.3"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "Table 5a, Physician 2, Human column count",
+          "literal": "20"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 0,
+          "cell": "Table 5a group n",
+          "literal": "30"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "Table 5a, Physician 2, Human column printed percentage",
+          "literal": "66.7"
+        },
+        "reported_percentages.4.count": {
+          "locator": 0,
+          "cell": "Table 5a, Physician 1, Total column count",
+          "literal": "26"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 0,
+          "cell": "Table 5a group n",
+          "literal": "60"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 0,
+          "cell": "Table 5a, Physician 1, Total column printed percentage",
+          "literal": "43.3"
+        },
+        "reported_percentages.5.count": {
+          "locator": 0,
+          "cell": "Table 5a, Physician 2, Total column count",
+          "literal": "33"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 0,
+          "cell": "Table 5a group n",
+          "literal": "60"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 0,
+          "cell": "Table 5a, Physician 2, Total column printed percentage",
+          "literal": "55"
+        }
+      },
+      "additional_locators": [],
+      "falsification_checks": {
+        "methods_quote": "a. Number and percentage of correctly identified notes; p -values were calculated using Chi-squared test."
+      },
+      "counterfactual_summary": "Each printed percentage was recomputed as count over group n and rounded to its printed decimals. Physician 1: 9/30 = 30.0, 17/30 = 56.7, 26/60 = 43.3. Physician 2: 13/30 = 43.3, 20/30 = 66.7, 33/60 = 55.0. All six cells reproduce exactly. Row totals 9 + 17 = 26 and 13 + 20 = 33 match the printed Total column."
+    },
+    {
+      "id": "chk-2",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "Results text: 13 (43.4%) synthetic notes correctly labeled as AI by the second physician, 13 of 30. The printed 43.4% is tested at one decimal against the exact 13/30.",
+      "source_locator": {
+        "source_id": "pmc_pmc10654385",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "human notes (Table 5a ). Among the 30 synthetic notes written by GatorTronGPT, 9 (30.0%) and 13 (43.4%) were correctly labeled as ‘AI’ by the two physicians, respectively. Among the 30 human notes",
+        "xpath": ".//sec[@id='Sec2']"
+      },
+      "params": {
+        "table": [
+          [
+            13
+          ]
+        ],
+        "reported_row_totals": [
+          30
+        ],
+        "reported_percentages": [
+          {
+            "count": 13,
+            "denominator": 30,
+            "reported_pct": 43.4,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Results text, count of synthetic notes labeled AI by physician 2",
+          "literal": "13"
+        },
+        "reported_row_totals.0": {
+          "locator": 1,
+          "cell": "Table 5a, AI group n",
+          "literal": "30"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Results text, count of synthetic notes labeled AI by physician 2",
+          "literal": "13"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 5a, AI group n",
+          "literal": "30"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Results text, printed percentage for physician 2",
+          "literal": "43.4"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10654385",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "truth AI ( n = 30) Human ( n = 30) Total ( n = 60) Physician 1 9 (30.0%) 17 (56.7%) 26 (43.3%) Physician 2 13 (43.3%) 20 (66.7%) 33 (55%) Overall 11 (36.7%) 18.5 (61.7%) 29.5 (49.2%) p -value <0.001",
+          "xpath": ".//table-wrap[@id='Tab5']"
+        },
+        {
+          "source_id": "pmc_pmc10654385",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "manually evaluated 60 clinical paragraphs including 30 paragraphs written by GatorTronGPT randomly mixed with 30 real-world paragraphs written by UF Health physicians.",
+          "xpath": ".//sec[@id='Sec8']"
+        }
+      ],
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "manually evaluated 60 clinical paragraphs including 30 paragraphs written by GatorTronGPT randomly mixed with 30 real-world paragraphs written by UF Health physicians."
+      },
+      "counterfactual_summary": "Printed 43.4 against 13 / 30 = 43.333 (exact), which rounds to 43.3 at one decimal. The printed-precision band for 43.4 is 43.35 to 43.45. Scanning every whole denominator from 13 to 60 with the count 13 gives no value in that band, so no alternative denominator reproduces 43.4. The percentage implied by 43.4% of 30 is a count of 13.02, and no whole count out of 30 gives 43.4 (13 gives 43.3 and 14 gives 46.7). The count 13 matches Table 5a; the percentage in the text is the value that does not reproduce. Truncation and half-even rounding also give 43.3, so neither changes the result.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier3_minor_rounding"
+    }
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "severity_tier": "tier3_minor_rounding"
+}
