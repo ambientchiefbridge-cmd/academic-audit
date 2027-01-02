@@ -1,0 +1,403 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc7525248",
+  "track": "applied-econ",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The PUA sample mismatch affects uncertainty for a secondary row. The main median’s archived error supports the cell. All main and expanded point estimates in these two rows reproduce.",
+  "plain_summary": "One comparison adds workers but leaves them out when measuring uncertainty. The code drops 2,059 of 66,960 records before calculating standard errors for the expanded group. In 6,000 new paired draws the error for its 75th percentile fell from 3.153 to 1.158 percentage points when these records were restored. A separate note gives 1.4 instead of 1.6 for the main median’s standard error. The main estimates of 145% and 76% still reproduce.",
+  "work_meta": {
+    "title": "US unemployment insurance replacement rates during the pandemic.",
+    "doi": "10.1016/j.jpubeco.2020.104273",
+    "pmcid": "PMC7525248",
+    "openalex_id": "",
+    "pub_year": 2020,
+    "journal_name": "Journal of Public Economics",
+    "journal_issn": "0047-2727",
+    "subfield": "Economics",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "authors": [
+      {
+        "name": "Peter Ganong",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Pascal Noel",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Joseph Vavra",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Chicago",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Becker Friedman Institute at the University of Chicago",
+      "University of Chicago Research Computing Center"
+    ],
+    "editors": [],
+    "nct_ids": [],
+    "data_deposit_urls": [
+      "https://github.com/ganong-noel/ui_rep_rate"
+    ],
+    "pmid": "33012869",
+    "review_timeline": {
+      "received_date": "2020-05-13",
+      "accepted_date": "2020-08-25",
+      "published_date": "2020-09-30",
+      "turnaround_days": 104
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "location": "Abstract and Table 2, main statutory row",
+      "claim": "Median and share above full replacement under regular UC.",
+      "status": "pass",
+      "check_id": "regular_median_control"
+    },
+    {
+      "role": "abstract",
+      "location": "Abstract, comprehensive rate",
+      "claim": "Comprehensive median and share including non-wage compensation and tax adjustments.",
+      "status": "untested",
+      "reason": "These use a separate calculation that does not establish PUA sample membership."
+    },
+    {
+      "role": "table",
+      "location": "Table 2, final row, standard errors. Section 5.5.",
+      "claim": "The uncertainty displayed for the PUA extension belongs to a population including workers below the ordinary eligibility threshold.",
+      "status": "discrepancy",
+      "check_id": "pua_uncertainty_eligibility_filter"
+    },
+    {
+      "role": "table",
+      "location": "Table 2, final row, point estimates",
+      "claim": "Four point estimates in the expanded row.",
+      "status": "explained",
+      "reason": "Using the expanded sample reproduced 105%, 149%, 202% and 77% after rounding."
+    },
+    {
+      "role": "table",
+      "location": "Table 2, main-row median and explanatory example",
+      "claim": "The example and main cell refer to the same standard error for the 145% median.",
+      "status": "discrepancy",
+      "check_id": "main_median_cell_and_note"
+    },
+    {
+      "role": "supplement",
+      "location": "Appendix, state and occupation results",
+      "claim": "Other geographic or occupation-specific estimates and decompositions.",
+      "status": "untested",
+      "reason": "The audit covers the national statutory rows. State, occupation and decomposition results require separate checks."
+    },
+    {
+      "role": "table",
+      "location": "Section 5.1 and archived bootstrap outputs",
+      "claim": "Exact corrected error for the authors’ original draws.",
+      "status": "unavailable",
+      "reason": "The archive includes conditional summaries but no original individual resampling indices or complete parallel random streams. New paired draws measure sensitivity."
+    },
+    {
+      "role": "table",
+      "location": "Section 5.1, sampling uncertainty outside the main estimates",
+      "claim": "Possible use of a shared approximation for robustness rows.",
+      "status": "inconclusive",
+      "reason": "Section 5.1 discusses the main estimates. The article and repository do not label the PUA errors as a proxy. The intended rationale cannot be established from released files."
+    }
+  ],
+  "checks": [
+    {
+      "id": "pua_uncertainty_eligibility_filter",
+      "check_type": "paper_code_drift",
+      "claimed_verdict": "PAPER_CODE_IMPLEMENTATION_DRIFT",
+      "source_locator": {
+        "source_id": "paper",
+        "source_kind": "jats_xml",
+        "xpath": "//p[@id='p0220']",
+        "verbatim_quote": "not meeting the UC monetary eligibility threshold instead qualify for PUA"
+      },
+      "additional_locators": [
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": "//table-wrap[@id='t0010']/table/tbody/tr[9]/td[1]",
+          "verbatim_quote": "Include PUA recipients"
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": "//table-wrap[@id='t0010']/table/tbody/tr[9]/td[4]",
+          "verbatim_quote": "202% (3.1)"
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": "//table-wrap[@id='t0010']/table-wrap-foot/fn/p",
+          "verbatim_quote": "Standard errors in percentage points are in parentheses."
+        },
+        {
+          "source_id": "point",
+          "source_kind": "repo_code_file",
+          "line_start": 189,
+          "line_end": 195,
+          "verbatim_quote": "wages_logit_weights_with_PUA <- wages_logit_weights %>%"
+        },
+        {
+          "source_id": "point",
+          "source_kind": "repo_code_file",
+          "line_start": 191,
+          "line_end": 193,
+          "verbatim_quote": "0.5 * Hmisc::wtd.mean(benefits_amount, (benefits_amount > 0) * weight)"
+        },
+        {
+          "source_id": "table",
+          "source_kind": "repo_code_file",
+          "line_start": 100,
+          "line_end": 108,
+          "verbatim_quote": "include_PUA <- wages_logit_weights_with_PUA %>%"
+        },
+        {
+          "source_id": "table",
+          "source_kind": "repo_code_file",
+          "line_start": 168,
+          "line_end": 173,
+          "verbatim_quote": "ses <- read_csv(\"analysis/input/bootstrap_output.csv\")"
+        },
+        {
+          "source_id": "table",
+          "source_kind": "repo_code_file",
+          "line_start": 186,
+          "line_end": 191,
+          "verbatim_quote": "type == \"PUA_recipiency\" ~ \"Include PUA recipients\""
+        },
+        {
+          "source_id": "bootstrap",
+          "source_kind": "repo_code_file",
+          "line_start": 38,
+          "line_end": 39,
+          "verbatim_quote": "wages <- wages %>% filter(benefits_amount > 0)"
+        },
+        {
+          "source_id": "bootstrap",
+          "source_kind": "repo_code_file",
+          "line_start": 141,
+          "line_end": 144,
+          "verbatim_quote": "bind_rows(wages %>% select(year, pernum, serial))"
+        },
+        {
+          "source_id": "bootstrap",
+          "source_kind": "repo_code_file",
+          "line_start": 188,
+          "line_end": 193,
+          "verbatim_quote": "reweighted_replicates <- wages %>%"
+        },
+        {
+          "source_id": "bootstrap",
+          "source_kind": "repo_code_file",
+          "line_start": 206,
+          "line_end": 208,
+          "verbatim_quote": "PUA_estimates <- reweighted_replicates %>%"
+        },
+        {
+          "source_id": "bootstrap",
+          "source_kind": "repo_code_file",
+          "line_start": 213,
+          "line_end": 215,
+          "verbatim_quote": "main_estimates <- reweighted_replicates %>%"
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": "//p[@id='p0195']",
+          "verbatim_quote": "300 bootstrap replicates",
+          "anchored_numbers": [
+            "300"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "parameter_or_logic_contradiction",
+        "repo": "uchicago-bfi-gnlab/ui_rep_rate",
+        "commit_sha": "708fc35fd03b608fe8126e34d1e373ae7ca5541a",
+        "file_path": "analysis/source/run_bootstraps.R",
+        "code_source_id": "bootstrap",
+        "line_start": 29,
+        "line_end": 215,
+        "required_code_substrings": [
+          "wages_logit_weights_with_PUA <- wages_logit_weights %>%",
+          "wages <- wages %>% filter(benefits_amount > 0)",
+          "replacement_rate_PUA = (benefits_amount + 600)/(weekly_earnings)",
+          "bind_rows(wages %>% select(year, pernum, serial))",
+          "reweighted_replicates <- wages %>%",
+          "PUA_estimates <- reweighted_replicates %>% summarise_df(\"replacement_rate_PUA\", \"PUA_recipiency\")",
+          "reweighted_replicates <- filter(reweighted_replicates, benefits_amount > 0)",
+          "main_estimates <- reweighted_replicates %>% summarise_df(\"replacement_rate_FPUC\", \"main\")"
+        ],
+        "forbidden_override_substrings": [
+          "wages <- wages_logit_weights_with_PUA",
+          "reweighted_replicates <- wages_logit_weights_with_PUA",
+          "PUA_estimates <- wages_logit_weights_with_PUA",
+          "PUA_estimates <- reweighted_replicates_with_PUA",
+          "reweighted_replicates <- bind_rows(",
+          "PUA_estimates <- bind_rows("
+        ],
+        "paper_claim_contradicted": true
+      },
+      "counterfactual_summary": "Retain all 66,960 observations for PUA, including 2,059 with zero regular payments. Each new draw uses the same fitted job loss probabilities in both branches. Impute half the state mean for added records and apply 160 ASEC replicates. Over 6,000 paired draws the 75th-percentile standard error moves from 3.153 to 1.158 percentage points. The archived 3.111 estimate uses different draws.",
+      "falsification_checks": {
+        "commit_sha_pinned_verified": "The article link and the current repository resolve to GitHub repository 290003844. Master is pinned at 708fc35fd03b608fe8126e34d1e373ae7ca5541a. The snapshot records SHA-256 digests of the bootstrap, table generator, point calculations, launcher and published output.",
+        "other_branches_or_configs_checked": "git ls-remote --refs --heads --tags showed only master and no tags. The standalone shell launcher runs this script. The master workflow reads precomputed results. The expanded object is constructed but never read again in the bootstrap. The alternate bootstrap.csv is not the table input. No alternative entry point in analysis/source restores these rows.",
+        "paper_version_matches_repo_timeline": "The journal accepted the revision on 25 August 2020 and published it online on 30 September. The 31 August archive updates bootstrap_output.csv together with robustness.tex. All four PUA point estimates and all four standard errors round to the journal row. The bootstrap script is byte-identical across the 30 and 31 August releases. The period is April to July 2020. The 2019 ASEC file measures earnings in 2018."
+      }
+    },
+    {
+      "id": "main_median_cell_and_note",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "paper",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='t0010']/table/tbody/tr[1]/td[3]",
+        "verbatim_quote": "145% (1.6)",
+        "anchored_numbers": [
+          "145",
+          "1.6"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": "//table-wrap[@id='t0010']/table-wrap-foot/fn/p",
+          "verbatim_quote": "145% with a standard error of 1.4",
+          "anchored_numbers": [
+            "145",
+            "1.4"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Standard error of the median statutory replacement rate",
+            "arm": "Main estimate with the federal supplement",
+            "time": "April through July 2020",
+            "population": "US workers eligible for regular unemployment compensation",
+            "adjustment": "Job loss probabilities and ASEC survey weights",
+            "scale": "standard error",
+            "unit": "percentage points",
+            "decimals": 1,
+            "location": "Table 2, main estimate, 50th percentile, parenthetical standard error",
+            "value": 1.6
+          },
+          "right": {
+            "endpoint": "Standard error of the median statutory replacement rate",
+            "arm": "Main estimate with the federal supplement",
+            "time": "April through July 2020",
+            "population": "US workers eligible for regular unemployment compensation",
+            "adjustment": "Job loss probabilities and ASEC survey weights",
+            "scale": "standard error",
+            "unit": "percentage points",
+            "decimals": 1,
+            "location": "Table 2 note, worked example for the 145% median, standard error",
+            "value": 1.4
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 2, main estimate, 50th percentile, parenthetical standard error",
+          "literal": "1.6"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 2 note, worked example for the 145% median, standard error",
+          "literal": "1.4"
+        }
+      },
+      "counterfactual_summary": "The final archive yields 1.551504 percentage points. Reporting 1.6 in the example would align it with the cell and leave the 145% median unchanged.",
+      "falsification_checks": {
+        "matched_context": "Both statements refer to the same 145% main median in Table 2, with errors in percentage points at one decimal place. The expanded median is 149%.",
+        "alternative_explanation_checked": "The gap of 0.2 exceeds the combined rounding allowance of 0.1. The 24 August table used 1.4 for this cell. The final table and the 300 archived summaries support 1.6. An earlier version could explain the wording but both values appear in the same journal table."
+      }
+    },
+    {
+      "id": "regular_median_control",
+      "check_type": "reexecution_sandbox",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "paper",
+        "source_kind": "jats_xml",
+        "xpath": "//table-wrap[@id='t0010']/table/tbody/tr[1]/td[3]",
+        "verbatim_quote": "145% (1.6)",
+        "anchored_numbers": [
+          "145",
+          "1.6"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": "//table-wrap[@id='t0010']/table/tbody/tr[1]/td[5]",
+          "verbatim_quote": "76% (0.7)",
+          "anchored_numbers": [
+            "76",
+            "0.7"
+          ]
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": "//table-wrap[@id='t0010']/table/tbody/tr[1]/td[1]",
+          "verbatim_quote": "Main estimate"
+        }
+      ],
+      "params": {
+        "script": "repro.py",
+        "datasets": [
+          {
+            "filename": "blob_saved.csv",
+            "sha256": "514c3039d34f5fb458ba61d2bd429e25146a226a9a7780ef9fcbd37f2fb45771"
+          },
+          {
+            "filename": "blob_wages.csv",
+            "sha256": "5fafa952d1fae6cb8862e33b4ee7cd0e29873c9a665c186c8f8b97d0a6bacbce"
+          },
+          {
+            "filename": "blob_filtered.csv",
+            "sha256": "2f2c0eadadb85cfc57812ad03be5320493255b6dd357dcecf35a05dd752b1021"
+          }
+        ],
+        "target_metric_key": "median_pct",
+        "published_target": 145.0,
+        "tolerance": 0.5,
+        "expected_mode": "clean_reproduction"
+      },
+      "input_bindings": {
+        "published_target": {
+          "locator": 0,
+          "cell": "Table 2, main estimate, 50th percentile",
+          "literal": "145"
+        }
+      },
+      "counterfactual_summary": "The filtered wage file gives 145.234923% for the median and 76.145592% above one. The script also verifies the retained-rate equality and all 1,200 ordered pairs in the saved output.",
+      "falsification_checks": {
+        "methods_quote": "Main estimate",
+        "dataset_sha256_verified": "Three pinned CSV files. The script checks keys, weekly earnings, the product of survey and fitted loss weights and all four rounded main statistics."
+      }
+    }
+  ]
+}
