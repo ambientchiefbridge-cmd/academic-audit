@@ -1,0 +1,1019 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc6379148",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Several numbers in the baseline table of this breast cancer survivor study do not agree. Stage counts in the lymphedema group sum to 53 of 60, the stage p value recomputes to 0.31 rather than 0.09, and five percentages do not match their counts. Exchanging the two Stage 2 entries between columns would resolve the stage sum, the p value and, to within 0.1 point, both Stage 2 percentages, so these look like one swapped pair. Separately, the participant flow sums to 262 against 258 screened. The cost estimates were not recomputed.",
+  "severity_tier": "tier2_table_arithmetic",
+  "headline_finding_impact": "unclear",
+  "headline_finding_note": "Cost estimates were not recomputed. The analysed n of the cost model is not printed, so whether the race and flow discrepancies change the model sample is unknown.",
+  "work_meta": {
+    "title": "\"It still affects our economic situation\": long-term economic burden of breast cancer and lymphedema.",
+    "doi": "10.1007/s00520-018-4418-4",
+    "pmcid": "PMC6379148",
+    "openalex_id": "",
+    "pub_year": 2019,
+    "journal_name": "Supportive care in cancer : official journal of the Multinational Association of Supportive Care in Cancer",
+    "journal_issn": "0941-4355",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT01515124"
+    ],
+    "authors": [
+      {
+        "name": "Lorraine T Dean",
+        "orcid": "0000-0002-2272-2755",
+        "position": "first"
+      },
+      {
+        "name": "Shadiya L Moss",
+        "orcid": "0000-0002-0369-7734",
+        "position": "middle"
+      },
+      {
+        "name": "Yusuf Ransome",
+        "orcid": "0000-0003-4170-2001",
+        "position": "middle"
+      },
+      {
+        "name": "Livia Frasso-Jaramillo",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Kathryn H Schmitz",
+        "orcid": "0000-0003-2400-2935",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Johns Hopkins Bloomberg School of Public Health",
+        "ror": null
+      },
+      {
+        "name": "Johns Hopkins School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "Pennsylvania State University College of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCI NIH HHS",
+      "NIA NIH HHS",
+      "National Institute on Aging",
+      "National Institute of Allergy and Infectious Diseases",
+      "National Cancer Institute",
+      "National Institute on Drug Abuse"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Adjusted annual out-of-pocket costs $2306 with lymphedema and $1090 without (p = 0.006), 112% higher; including productivity losses $3325 and $2792 (p = 0.55)",
+      "location": "Results and Fig. 2; Abstract",
+      "status": "untested",
+      "reason": "Marginal effects from a negative binomial GLM with a power 0.5 link need the individual cost diaries, which are not printed. The percentages were recomputed from the printed values: 2306/1090 - 1 = 111.6%, which rounds to 112%; 3325/2792 - 1 = 19.1%, which rounds to 19%. These agree with the text."
+    },
+    {
+      "role": "abstract",
+      "claim": "Over 98% had insurance",
+      "location": "Abstract, Results sentence",
+      "status": "inconclusive",
+      "reason": "The printed uninsured counts are 1 (lymphedema) and 2 (no lymphedema), 3 of 129 (2.3%), which gives 97.7% insured by the printed counts. No kernel mode tests a derived share against this claim; reported in report.md."
+    },
+    {
+      "role": "abstract",
+      "claim": "46.5% of participants had lymphedema",
+      "location": "Abstract; Results paragraph",
+      "status": "explained",
+      "reason": "60/129 = 46.51%, matching the printed header count of 60. The cell counts in the same column sum to 61 (see the race check), so the header and the cells disagree; that conflict is the race check, not this percentage."
+    },
+    {
+      "role": "abstract",
+      "claim": "Mean age was 63 years (SD = 8)",
+      "location": "Abstract; Table 1 row 1",
+      "status": "explained",
+      "reason": "Weighted mean of the printed group means 65 (n 61) and 62 (n 68) is 63.4, which rounds to the printed 63."
+    },
+    {
+      "role": "abstract",
+      "claim": "Average time since cancer diagnosis was 12 years (SD = 5)",
+      "location": "Abstract; Table 1 years row",
+      "status": "explained",
+      "reason": "Weighted mean of the printed group means 13 (n 61) and 10 (n 68) is 11.4. Integer rounding of the means allows 10.9 to 11.9. The printed 12 lies 0.6 from 11.4, inside the weighted-mean tolerance of two half-units (1.0)."
+    },
+    {
+      "role": "table",
+      "claim": "BCRL-yes race counts 35, 24 and 2 against printed n = 60",
+      "location": "Table 1, Race rows",
+      "status": "inconclusive",
+      "reason": "Printed race counts in the BCRL-yes column sum to 61 against the printed column n of 60. The paper does not state that the race categories are mutually exclusive (the Methods say only that race was self-reported, US census-defined), so a sum above the total is not a finding. Not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "BCRL-yes stage counts including Missing sum to 53 against printed n = 60",
+      "location": "Table 1, Cancer stage rows",
+      "status": "discrepancy",
+      "check_id": "chk-supp-stage-yes-shortfall",
+      "reason": "Sealed; see checks."
+    },
+    {
+      "role": "table",
+      "claim": "BCRL-no stage counts including Missing sum to 76 against printed n = 69",
+      "location": "Table 1, Cancer stage rows",
+      "status": "inconclusive",
+      "reason": "Printed stage counts in the BCRL-no column sum to 76 against the printed column n of 69 (Missing row included). The paper does not state that the stage categories are mutually exclusive, so a sum above the total is not a finding. Not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "BCRL-yes Stage 2 percentage 16.2 for count 11",
+      "location": "Table 1, Stage 2 row",
+      "status": "discrepancy",
+      "check_id": "chk-grim-stage2-yes-16.2",
+      "reason": "Sealed; see checks."
+    },
+    {
+      "role": "table",
+      "claim": "BCRL-no Stage 2 percentage 31.2 for count 19",
+      "location": "Table 1, Stage 2 row",
+      "status": "discrepancy",
+      "check_id": "chk-grim-stage2-no-31.2",
+      "reason": "Sealed; see checks."
+    },
+    {
+      "role": "table",
+      "claim": "BCRL-yes income above $70,000 percentage 31.2 for count 19",
+      "location": "Table 1, Income row",
+      "status": "discrepancy",
+      "check_id": "chk-grim-income70-yes-31.2",
+      "reason": "Sealed; see checks."
+    },
+    {
+      "role": "table",
+      "claim": "BCRL-no College percentage 42.7 for count 29",
+      "location": "Table 1, Education row",
+      "status": "discrepancy",
+      "check_id": "chk-grim-college-no-42.7",
+      "reason": "Sealed; see checks."
+    },
+    {
+      "role": "table",
+      "claim": "BCRL-no chemotherapy percentage 67.7 for count 46",
+      "location": "Table 1, Chemotherapy row",
+      "status": "discrepancy",
+      "check_id": "chk-grim-chemo-no-67.7",
+      "reason": "Sealed; see checks."
+    },
+    {
+      "role": "table",
+      "claim": "BCRL-no header share 54.49% of N = 129",
+      "location": "Table 1 column header",
+      "status": "discrepancy",
+      "check_id": "chk-grim-bcrl-no-share-54.49",
+      "reason": "Sealed; see checks."
+    },
+    {
+      "role": "table",
+      "claim": "Cancer stage p = 0.09",
+      "location": "Table 1, Cancer stage row",
+      "status": "discrepancy",
+      "check_id": "chk-cont-stage-pvalue",
+      "reason": "Sealed; see checks."
+    },
+    {
+      "role": "table",
+      "claim": "Chemotherapy p = 0.05",
+      "location": "Table 1, Chemotherapy row",
+      "status": "untested",
+      "reason": "The 2x2 test needs the non-chemotherapy counts 10 (61 - 51) and 22 (68 - 46), which are not printed, so the check cannot be bound to the source. Recomputed from the derived counts: Pearson p = 0.036 (likelihood ratio 0.034, Fisher 0.042); on the header bases 60 and 69 the Pearson p is 0.016. No form rounds to 0.05."
+    },
+    {
+      "role": "table",
+      "claim": "Hormonal therapy p = 0.79",
+      "location": "Table 1, Hormonal therapy row",
+      "status": "untested",
+      "reason": "The non-hormonal counts 32 (61 - 29) and 34 are not printed, so the 2x2 check cannot be bound. Recomputed: Pearson p = 0.780, likelihood ratio 0.780; the printed 0.79 is outside half a unit at two decimals."
+    },
+    {
+      "role": "table",
+      "claim": "Insurance, None row, p = 0.62",
+      "location": "Table 1, Insurance type, None row",
+      "status": "untested",
+      "reason": "The Methods name Fisher's test for categories with fewer than five respondents, and this row has 1 and 2. Fisher's exact test gives p = 1.00. The printed 0.62 matches Pearson's chi-square (0.624) only. The 2x2 table needs derived counts (60 and 66), so it cannot be bound to the source."
+    },
+    {
+      "role": "table",
+      "claim": "Race p = 0.32",
+      "location": "Table 1, Race row",
+      "status": "untested",
+      "reason": "Pearson chi-square on the printed 3x2 counts gives 0.320, which matches. The Methods name Fisher's test for categories under five (Other: 2 and 0). The exact Freeman-Halton test for the printed counts, computed by hand, gives 0.454. No sealed check of that test was run, so this is not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Age p = 0.11 (mean and SD only)",
+      "location": "Table 1, Age row",
+      "status": "inconclusive",
+      "reason": "Welch t-test from the printed means and SDs with integer rounding gives p between 0.003 and 0.185, so 0.11 is inside the range. The test form is not named for this row."
+    },
+    {
+      "role": "table",
+      "claim": "Years since diagnosis p = 0.002",
+      "location": "Table 1, Years row",
+      "status": "explained",
+      "reason": "Welch test from the printed means and SDs with integer rounding gives p between 0.000 and 0.035, which includes 0.002."
+    },
+    {
+      "role": "table",
+      "claim": "Consumer credit quality, n = 123",
+      "location": "Table 1, Consumer credit rows",
+      "status": "explained",
+      "reason": "Printed rows sum to 57 (lymphedema) and 66 (no lymphedema), 123 in total, matching the printed n. The row percentages reproduce on those bases (31.6, 38.6, 29.8; 18.2, 36.4, 45.5)."
+    },
+    {
+      "role": "table",
+      "claim": "Screened 258; ineligible 37; declined or dropped out 96; completed 129",
+      "location": "Sample paragraph; Results first sentence",
+      "status": "discrepancy",
+      "check_id": "chk-supp-screening-flow",
+      "reason": "Sealed; see checks."
+    },
+    {
+      "role": "abstract",
+      "claim": "Stage data excluded from the regression for missing data (16%)",
+      "location": "Discussion, limitations paragraph",
+      "status": "inconclusive",
+      "reason": "Table 1 prints Missing counts of 13 and 19, 32 of 129 (24.8%). A 16% share of 129 is 20 or 21 participants. The paper prints no total missing share, and no kernel mode compares a derived share with the text."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 illustrative quotes",
+      "location": "Table 2",
+      "status": "untested",
+      "reason": "Qualitative quotes with no counts or percentages; nothing to recompute."
+    },
+    {
+      "role": "table",
+      "claim": "Fig. 3: 47% and 50% of costs attributed to lymphedema",
+      "location": "Fig. 3 caption and Results",
+      "status": "untested",
+      "reason": "The Figure 3 caption prints 47% and 50% of cost attributable to lymphedema (excluding and including productivity losses); the Results text says nearly 50%. The shares come from the cost model, which is not reproduced here, so they are not recomputed."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary materials ESM 1 and ESM 2 (DOCX)",
+      "location": "Electronic supplementary material",
+      "status": "unavailable",
+      "reason": "The DOCX supplements were not retrieved."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-supp-stage-yes-shortfall",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY",
+      "description": "Cancer stage rows (including the printed Missing row) in the BCRL-yes column of Table 1 against that column's printed n (60).",
+      "source_locator": {
+        "source_id": "pmc_pmc6379148",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Stage 0 9 (14.8) 10 (14.7) Stage 1 11 (18.0) 22 (32.4) Stage 2 11 (16.2) 19 (31.2) Stage 3 9 (14.8) 6 (8.8) Missing 13 (21.3) 19 (27.9)",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "0",
+          "9",
+          "14.8",
+          "10",
+          "14.7",
+          "1",
+          "11",
+          "18.0",
+          "22",
+          "32.4",
+          "2",
+          "16.2",
+          "19",
+          "31.2",
+          "3",
+          "6",
+          "8.8",
+          "13",
+          "21.3",
+          "27.9"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6379148",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "BCRL yes, n = 60 (46.51%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "60",
+            "46.51"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 60,
+        "supplement_subgroup_ns": [
+          9,
+          11,
+          11,
+          9,
+          13
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "falsification_checks": {
+        "supplement_footnotes_checked": "Table 1 prints a Missing row for stage and the text excludes stage from the regression for missing data. No footnote or sentence explains the residual count in this column.",
+        "missing_data_or_covariate_rule_checked": "The printed Missing count is already included in the subgroup counts. The residual against the printed n of 60 is 7 if the sum is short, or -7 if it is over; no printed category accounts for it.",
+        "methods_quote": "Data on stage at cancer diagnosis were excluded from the regression analysis due to a high percentage of missing data (16%)"
+      },
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "The text states that stage was excluded from the regression analysis, so this count does not enter the cost model.",
+      "counterfactual_summary": "Printed stage counts in the BCRL-yes column are 9, 11, 11, 9 and Missing 13, which sum to 53 against the printed column n of 60 (shortfall 7). The printed Missing row is already in the sum, so unrecorded stage data do not account for the gap. No digit transposition of a single printed count closes it (for example 13 would have to read 20, and a transposition of 13 gives 31). Exchanging the two Stage 2 entries between columns (19 in BCRL-yes, 11 in BCRL-no) gives stage sums of 61 and 68, percentages of 31.1 and 16.2, and a Pearson p of 0.092, so one exchanged pair would explain this discrepancy."
+    },
+    {
+      "id": "chk-supp-screening-flow",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY",
+      "description": "Participant flow in the Sample paragraph: screened women, with the stated ineligible and declined or dropped-out counts and the 129 participants who completed data.",
+      "source_locator": {
+        "source_id": "pmc_pmc6379148",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "From May to September of 2015, 258 women were screened by phone for eligibility",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "2015",
+          "258"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6379148",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Of those screened, 37 were ineligible, and 96 declined or dropped out due to lack of time to commit to a longitudinal study",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "37",
+            "96"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6379148",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "The 129 participants who completed data for the study are described in Table 1",
+          "xpath": ".//sec[@id='Sec8']",
+          "anchored_numbers": [
+            "129",
+            "1"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 258,
+        "supplement_subgroup_ns": [
+          37,
+          96,
+          129
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "falsification_checks": {
+        "supplement_footnotes_checked": "The Sample paragraph was read in full. It lists no further exclusion category for the screened women and uses no e.g. or including list in that sentence.",
+        "missing_data_or_covariate_rule_checked": "The paper states no source for the 129 completers other than the screened women, and prints no count of participants enrolled outside the phone screen. The 125 women left after the two stated counts is below 129, so an excess of at least 4 remains under the paper's own wording. The count would close if 4 women were counted as both ineligible and declined or dropped out, but the paper lists these as separate outcomes and describes no overlap.",
+        "methods_quote": "Of those screened, 37 were ineligible, and 96 declined or dropped out due to lack of time to commit to a longitudinal study"
+      },
+      "counterfactual_summary": "258 screened minus 37 ineligible minus 96 declined or dropped out leaves 125 women. The paper reports 129 participants who completed data. The parts sum to 262 against 258 screened, an excess of 4. No printed count is explained as a subset of the 258, and the text does not state that any enrolled participant came from outside the phone screening.",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "unclear",
+      "headline_finding_note": "The flow figures describe the sample. Whether the 4-person discrepancy changes the analysed sample used in the cost model is not stated in the paper."
+    },
+    {
+      "id": "chk-cont-stage-pvalue",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "description": "Cancer stage at diagnosis, printed p value 0.09, recomputed from the four printed stage rows (Missing row excluded) by Pearson chi-square, which the Methods name.",
+      "source_locator": {
+        "source_id": "pmc_pmc6379148",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Stage 0 9 (14.8) 10 (14.7) Stage 1 11 (18.0) 22 (32.4) Stage 2 11 (16.2) 19 (31.2) Stage 3 9 (14.8) 6 (8.8) Missing 13 (21.3) 19 (27.9)",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "0",
+          "9",
+          "14.8",
+          "10",
+          "14.7",
+          "1",
+          "11",
+          "18.0",
+          "22",
+          "32.4",
+          "2",
+          "16.2",
+          "19",
+          "31.2",
+          "3",
+          "6",
+          "8.8",
+          "13",
+          "21.3",
+          "27.9"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6379148",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Cancer stage at diagnosis 0.09",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "0.09"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            9,
+            10
+          ],
+          [
+            11,
+            22
+          ],
+          [
+            11,
+            19
+          ],
+          [
+            9,
+            6
+          ]
+        ],
+        "reported_p": 0.09,
+        "p_decimals": 2,
+        "p_operator": "=",
+        "alpha": 0.05,
+        "test_method": "chi2_uncorrected"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Stage 0, BCRL yes count",
+          "literal": "9"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Stage 0, BCRL no count",
+          "literal": "10"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Stage 1, BCRL yes count",
+          "literal": "11"
+        },
+        "table.1.1": {
+          "locator": 0,
+          "cell": "Stage 1, BCRL no count",
+          "literal": "22"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "Stage 2, BCRL yes count",
+          "literal": "11"
+        },
+        "table.2.1": {
+          "locator": 0,
+          "cell": "Stage 2, BCRL no count",
+          "literal": "19"
+        },
+        "table.3.0": {
+          "locator": 0,
+          "cell": "Stage 3, BCRL yes count",
+          "literal": "9"
+        },
+        "table.3.1": {
+          "locator": 0,
+          "cell": "Stage 3, BCRL no count",
+          "literal": "6"
+        },
+        "reported_p": {
+          "locator": 1,
+          "cell": "Cancer stage at diagnosis p value",
+          "literal": "0.09"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "Table 1 footnote read. No footnote names a different test or base for the stage row. Every stage cell is at least 5, so the Methods' Fisher rule for categories under five does not apply to this table.",
+        "missing_data_footnote_quote": "Data on stage at cancer diagnosis were excluded from the regression analysis due to a high percentage of missing data (16%)"
+      },
+      "counterfactual_summary": "Pearson chi-square (no continuity correction) on the four printed stage rows gives p = 0.310 on 3 degrees of freedom; the likelihood-ratio form gives 0.313. Adding the Missing row as a fifth category gives p = 0.464. None of these rounds to the printed 0.09 at two decimals. The Yates correction does not apply to a 4x2 table. Exchanging the two Stage 2 entries between columns (19 in BCRL-yes, 11 in BCRL-no) gives stage sums of 61 and 68, percentages of 31.1 and 16.2, and a Pearson p of 0.092, so one exchanged pair would explain this discrepancy.",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "Stage is stated to be excluded from the regression, so the stage p value does not enter the cost model and does not affect the headline."
+    },
+    {
+      "id": "chk-grim-stage2-yes-16.2",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "description": "Stage 2 percentage 16.2 (count 11) in Table 1, GRIM at three decimals against the printed column n of 60.",
+      "source_locator": {
+        "source_id": "pmc_pmc6379148",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Stage 2 11 (16.2) 19 (31.2)",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "2",
+          "11",
+          "16.2",
+          "19",
+          "31.2"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6379148",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "BCRL yes, n = 60 (46.51%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "60",
+            "46.51"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6379148",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "a shot that was $100",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "anchored_numbers": [
+            "100"
+          ]
+        }
+      ],
+      "params": {
+        "n": 60,
+        "reported_mean": "0.162",
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "input_bindings": {
+        "n": {
+          "locator": 1,
+          "cell": "Printed column n for this column",
+          "literal": "60"
+        },
+        "reported_mean": {
+          "locator": 0,
+          "cell": "Printed percentage 16.2 in the row",
+          "literal": "16.2",
+          "operation": "ratio",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "Printed percentage 16.2 in the row",
+              "literal": "16.2"
+            },
+            {
+              "locator": 2,
+              "cell": "Constant 100 from a printed passage",
+              "literal": "100"
+            }
+          ]
+        }
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Each participant either is or is not in the category, so the printed share is a mean of one 0/1 indicator per participant: items per score is 1.",
+        "items_quote": "Stage 2 11 (16.2) 19 (31.2)",
+        "unweighted_sample_confirmed": "Table 1 prints unadjusted counts and percentages. No weighting or covariate adjustment is described for this table, and the text describes the 129 participants as the analysed sample."
+      },
+      "counterfactual_summary": "Printed 16.2 entered as 0.162 with n = 60. The printed count 11 gives 18.33% on 60. No whole-number count out of exactly 60 gives 16.2 within half a unit at one decimal. Any-base test: 1 count-base pairs with base up to 60 fit the printed value; the first twelve are: 6/37 = 16.22% reproduces 0 of 23 other printed cells of that column. On the base 61 that reproduces most of the column, the count 11 gives 18.0328%, which rounds to 18.0 and not 16.2. The value also fails on base 61 by 1.8 percentage points. Exchanging the two Stage 2 entries between columns (19 in BCRL-yes, 11 in BCRL-no) gives stage sums of 61 and 68, percentages of 31.1 and 16.2, and a Pearson p of 0.092, so one exchanged pair would explain this discrepancy.",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "This is a descriptive Table 1 percentage. Table 1 is a baseline comparison; the cost estimates are not built from this cell."
+    },
+    {
+      "id": "chk-grim-stage2-no-31.2",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "description": "Stage 2 percentage 31.2 (count 19) in Table 1, GRIM at three decimals against the printed column n of 69.",
+      "source_locator": {
+        "source_id": "pmc_pmc6379148",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Stage 2 11 (16.2) 19 (31.2)",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "2",
+          "11",
+          "16.2",
+          "19",
+          "31.2"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6379148",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "BCRL no, n = 69 (54.49%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "69",
+            "54.49"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6379148",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "a shot that was $100",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "anchored_numbers": [
+            "100"
+          ]
+        }
+      ],
+      "params": {
+        "n": 69,
+        "reported_mean": "0.312",
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "input_bindings": {
+        "n": {
+          "locator": 1,
+          "cell": "Printed column n for this column",
+          "literal": "69"
+        },
+        "reported_mean": {
+          "locator": 0,
+          "cell": "Printed percentage 31.2 in the row",
+          "literal": "31.2",
+          "operation": "ratio",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "Printed percentage 31.2 in the row",
+              "literal": "31.2"
+            },
+            {
+              "locator": 2,
+              "cell": "Constant 100 from a printed passage",
+              "literal": "100"
+            }
+          ]
+        }
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Each participant either is or is not in the category, so the printed share is a mean of one 0/1 indicator per participant: items per score is 1.",
+        "items_quote": "Stage 2 11 (16.2) 19 (31.2)",
+        "unweighted_sample_confirmed": "Table 1 prints unadjusted counts and percentages. No weighting or covariate adjustment is described for this table, and the text describes the 129 participants as the analysed sample."
+      },
+      "counterfactual_summary": "Printed 31.2 entered as 0.312 with n = 69. The printed count 19 gives 27.54% on 69. No whole-number count out of exactly 69 gives 31.2 within half a unit at one decimal. Any-base test: 4 count-base pairs with base up to 69 fit the printed value; the first twelve are: 5/16 = 31.25% reproduces 0 of 22 other printed cells of that column; 10/32 = 31.25% reproduces 0 of 22 other printed cells of that column; 15/48 = 31.25% reproduces 0 of 22 other printed cells of that column; 20/64 = 31.25% reproduces 0 of 22 other printed cells of that column. On the base 68 that reproduces most of the column, the count 19 gives 27.9412%, which rounds to 27.9 and not 31.2. The value also fails on base 68 by 3.3 percentage points. Exchanging the two Stage 2 entries between columns (19 in BCRL-yes, 11 in BCRL-no) gives stage sums of 61 and 68, percentages of 31.1 and 16.2, and a Pearson p of 0.092, so one exchanged pair would explain this discrepancy.",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "This is a descriptive Table 1 percentage. Table 1 is a baseline comparison; the cost estimates are not built from this cell."
+    },
+    {
+      "id": "chk-grim-income70-yes-31.2",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "description": "Inc>70k percentage 31.2 (count 19) in Table 1, GRIM at three decimals against the printed column n of 60.",
+      "source_locator": {
+        "source_id": "pmc_pmc6379148",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "> $70,000 19 (31.2) 35 (51.5)",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "70",
+          "000",
+          "19",
+          "31.2",
+          "35",
+          "51.5"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6379148",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "BCRL yes, n = 60 (46.51%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "60",
+            "46.51"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6379148",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "a shot that was $100",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "anchored_numbers": [
+            "100"
+          ]
+        }
+      ],
+      "params": {
+        "n": 60,
+        "reported_mean": "0.312",
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "input_bindings": {
+        "n": {
+          "locator": 1,
+          "cell": "Printed column n for this column",
+          "literal": "60"
+        },
+        "reported_mean": {
+          "locator": 0,
+          "cell": "Printed percentage 31.2 in the row",
+          "literal": "31.2",
+          "operation": "ratio",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "Printed percentage 31.2 in the row",
+              "literal": "31.2"
+            },
+            {
+              "locator": 2,
+              "cell": "Constant 100 from a printed passage",
+              "literal": "100"
+            }
+          ]
+        }
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Each participant either is or is not in the category, so the printed share is a mean of one 0/1 indicator per participant: items per score is 1.",
+        "items_quote": "> $70,000 19 (31.2) 35 (51.5)",
+        "unweighted_sample_confirmed": "Table 1 prints unadjusted counts and percentages. No weighting or covariate adjustment is described for this table, and the text describes the 129 participants as the analysed sample."
+      },
+      "counterfactual_summary": "Printed 31.2 entered as 0.312 with n = 60. The printed count 19 gives 31.67% on 60. No whole-number count out of exactly 60 gives 31.2 within half a unit at one decimal. Any-base test: 3 count-base pairs with base up to 60 fit the printed value; the first twelve are: 5/16 = 31.25% reproduces 0 of 23 other printed cells of that column; 10/32 = 31.25% reproduces 0 of 23 other printed cells of that column; 15/48 = 31.25% reproduces 0 of 23 other printed cells of that column. On the base 61 that reproduces most of the column, the count 19 gives 31.1475%, which rounds to 31.1 and not 31.2. The value also fails on base 61 by 0.1 percentage points.",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "This is a descriptive Table 1 percentage. Table 1 is a baseline comparison; the cost estimates are not built from this cell."
+    },
+    {
+      "id": "chk-grim-college-no-42.7",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "description": "College percentage 42.7 (count 29) in Table 1, GRIM at three decimals against the printed column n of 69.",
+      "source_locator": {
+        "source_id": "pmc_pmc6379148",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "College 26 (42.6) 29 (42.7)",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "26",
+          "42.6",
+          "29",
+          "42.7"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6379148",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "BCRL no, n = 69 (54.49%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "69",
+            "54.49"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6379148",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "a shot that was $100",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "anchored_numbers": [
+            "100"
+          ]
+        }
+      ],
+      "params": {
+        "n": 69,
+        "reported_mean": "0.427",
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "input_bindings": {
+        "n": {
+          "locator": 1,
+          "cell": "Printed column n for this column",
+          "literal": "69"
+        },
+        "reported_mean": {
+          "locator": 0,
+          "cell": "Printed percentage 42.7 in the row",
+          "literal": "42.7",
+          "operation": "ratio",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "Printed percentage 42.7 in the row",
+              "literal": "42.7"
+            },
+            {
+              "locator": 2,
+              "cell": "Constant 100 from a printed passage",
+              "literal": "100"
+            }
+          ]
+        }
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Each participant either is or is not in the category, so the printed share is a mean of one 0/1 indicator per participant: items per score is 1.",
+        "items_quote": "College 26 (42.6) 29 (42.7)",
+        "unweighted_sample_confirmed": "Table 1 prints unadjusted counts and percentages. No weighting or covariate adjustment is described for this table, and the text describes the 129 participants as the analysed sample."
+      },
+      "counterfactual_summary": "Printed 42.7 entered as 0.427 with n = 69. The printed count 29 gives 42.03% on 69. No whole-number count out of exactly 69 gives 42.7 within half a unit at one decimal. Any-base test: 0 count-base pairs with base up to 69 fit the printed value; the first twelve are: no count out of any base up to the printed n gives this value within half a unit. On the base 68 that reproduces most of the column, the count 29 gives 42.6471%, which rounds to 42.6 and not 42.7. The value also fails on base 68 by 0.1 percentage points.",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "This is a descriptive Table 1 percentage. Table 1 is a baseline comparison; the cost estimates are not built from this cell."
+    },
+    {
+      "id": "chk-grim-chemo-no-67.7",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "description": "Chemo percentage 67.7 (count 46) in Table 1, GRIM at three decimals against the printed column n of 69.",
+      "source_locator": {
+        "source_id": "pmc_pmc6379148",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Chemotherapy 51 (83.6) 46 (67.7)",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "51",
+          "83.6",
+          "46",
+          "67.7"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6379148",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "BCRL no, n = 69 (54.49%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "69",
+            "54.49"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6379148",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "a shot that was $100",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "anchored_numbers": [
+            "100"
+          ]
+        }
+      ],
+      "params": {
+        "n": 69,
+        "reported_mean": "0.677",
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "input_bindings": {
+        "n": {
+          "locator": 1,
+          "cell": "Printed column n for this column",
+          "literal": "69"
+        },
+        "reported_mean": {
+          "locator": 0,
+          "cell": "Printed percentage 67.7 in the row",
+          "literal": "67.7",
+          "operation": "ratio",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "Printed percentage 67.7 in the row",
+              "literal": "67.7"
+            },
+            {
+              "locator": 2,
+              "cell": "Constant 100 from a printed passage",
+              "literal": "100"
+            }
+          ]
+        }
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Each participant either is or is not in the category, so the printed share is a mean of one 0/1 indicator per participant: items per score is 1.",
+        "items_quote": "Chemotherapy 51 (83.6) 46 (67.7)",
+        "unweighted_sample_confirmed": "Table 1 prints unadjusted counts and percentages. No weighting or covariate adjustment is described for this table, and the text describes the 129 participants as the analysed sample."
+      },
+      "counterfactual_summary": "Printed 67.7 entered as 0.677 with n = 69. The printed count 46 gives 66.67% on 69. No whole-number count out of exactly 69 gives 67.7 within half a unit at one decimal. Any-base test: 3 count-base pairs with base up to 69 fit the printed value; the first twelve are: 21/31 = 67.74% reproduces 0 of 22 other printed cells of that column; 42/62 = 67.74% reproduces 0 of 22 other printed cells of that column; 44/65 = 67.69% reproduces 0 of 22 other printed cells of that column. On the base 68 that reproduces most of the column, the count 46 gives 67.6471%, which rounds to 67.6 and not 67.7. The value also fails on base 68 by 0.1 percentage points.",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "This is a descriptive Table 1 percentage. Table 1 is a baseline comparison; the cost estimates are not built from this cell."
+    },
+    {
+      "id": "chk-grim-bcrl-no-share-54.49",
+      "check_type": "grim",
+      "claimed_verdict": "ARITHMETIC_IMPOSSIBILITY",
+      "description": "Header share of the BCRL-no group printed as 54.49% of N = 129, GRIM at four decimals.",
+      "source_locator": {
+        "source_id": "pmc_pmc6379148",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "BCRL no, n = 69 (54.49%)",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "69",
+          "54.49"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6379148",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "N = 129",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "129"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6379148",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "a shot that was $100",
+          "xpath": ".//table-wrap[@id='Tab2']",
+          "anchored_numbers": [
+            "100"
+          ]
+        }
+      ],
+      "params": {
+        "n": 129,
+        "reported_mean": "0.5449",
+        "decimals": 4,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "input_bindings": {
+        "n": {
+          "locator": 1,
+          "cell": "Table 1 header N = 129",
+          "literal": "129"
+        },
+        "reported_mean": {
+          "locator": 0,
+          "cell": "Table 1 header BCRL no share, printed 54.49%",
+          "literal": "54.49",
+          "operation": "ratio",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "Table 1 header BCRL no share, printed 54.49%",
+              "literal": "54.49"
+            },
+            {
+              "locator": 2,
+              "cell": "Constant 100 from a printed passage",
+              "literal": "100"
+            }
+          ]
+        }
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Each participant either is or is not in the category, so the printed share is a mean of one 0/1 indicator per participant: items per score is 1.",
+        "items_quote": "BCRL no, n = 69 (54.49%)",
+        "unweighted_sample_confirmed": "Table 1 prints unadjusted counts and percentages. No weighting or covariate adjustment is described for this table, and the text describes the 129 participants as the analysed sample."
+      },
+      "counterfactual_summary": "Printed 54.49% entered as 0.5449 with N = 129. The printed BCRL-no count of 69 gives 53.49% (69/129 = 0.534884), so the printed 54.49% is one digit above the value its own count gives. No whole-number count out of 129 gives 54.49% within half a unit at two decimals (70/129 = 54.26%, 69/129 = 53.49%). Any-base test with base up to 129: four count-base pairs fit (49/90, 55/101, 61/112, 67/123). Each is ruled out by the printed BCRL-yes share: 60 of 90 is 66.67%, 60 of 101 is 59.41%, 60 of 112 is 53.57% and 60 of 123 is 48.78%, none of which is the printed 46.51%. The two printed shares sum to 101.00% (46.51 + 54.49), which cannot be the shares of one total. The printed BCRL-yes share 46.51% equals 60/129 exactly.",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "A single-digit change in a descriptive header share. The cost analysis does not use this share."
+    }
+  ]
+}
