@@ -1,0 +1,348 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc12981642",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This study compares instruction-tuned LLaMA-2 and LLaMA-3 models with BERT for pulling medical problems, tests, drugs and treatments out of clinical notes. The corpus counts reconcile: the abstract's 1,588 notes equal 1,342, 146, 50 and 50 across four sources, and the footnote's 1,413 training and 175 test documents match the per-source counts in Table 1. By hand, 88 of 90 resource figures also reproduce; the two 70B test GPU-hour figures (2.2) match only if one GPU is counted, though two were used. The F1 gains and the \"28 times slower\" claim could not be checked.",
+  "work_meta": {
+    "title": "Information extraction from clinical notes: are we ready to switch to large language models?",
+    "doi": "10.1093/jamia/ocaf213",
+    "pmcid": "PMC12981642",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "Journal of the American Medical Informatics Association : JAMIA",
+    "journal_issn": "1067-5027",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Yan Hu",
+        "orcid": "0009-0008-2413-5918",
+        "position": "first"
+      },
+      {
+        "name": "Xu Zuo",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Yujia Zhou",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Xueqing Peng",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Hua Xu",
+        "orcid": "0000-0002-5274-4672",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "The University of Texas Health Science Center at Houston",
+        "ror": null
+      },
+      {
+        "name": "Yale School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIA NIH HHS",
+      "National Institute on Aging"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Fine-tuned LLaMA and BERT comparison on a corpus of 1588 notes split into 1413 training and 175 test documents",
+      "location": "Abstract, Table 1 and Table 2 footnote",
+      "status": "pass",
+      "check_id": "chk-corpus-total-conservation"
+    },
+    {
+      "role": "table",
+      "claim": "Training document counts by source sum to 1413",
+      "location": "Table 1 and Table 2 footnote",
+      "status": "pass",
+      "check_id": "chk-train-doc-conservation"
+    },
+    {
+      "role": "table",
+      "claim": "Test document counts by source sum to 175",
+      "location": "Table 1 and Table 2 footnote",
+      "status": "pass",
+      "check_id": "chk-test-doc-conservation"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 GPU hours, per-epoch hours, energy and carbon arithmetic against Table 3 times and the stated 0.39 kg CO2/kWh factor",
+      "location": "Table 2 and Table 3",
+      "status": "explained",
+      "reason": "Recomputed by hand from printed values: 88 of 90 printed cells reproduce within rounding; the two 70B test GPU-hour cells reproduce only if one GPU is counted (see the 70B entry). No kernel type covers resource arithmetic, so no check was sealed."
+    },
+    {
+      "role": "text",
+      "claim": "LLaMA models run up to 28 times slower than BERT",
+      "location": "Abstract, Results",
+      "status": "inconclusive",
+      "reason": "The measure is not stated. Printed per-note inference ratios against BERT range from about 4 to about 58 (derived); the ratio of test GPU hours for LLaMA-3-70B to BERT, 2.2 over 0.08 (derived, 27.5), is the only printed comparison near 28."
+    },
+    {
+      "role": "abstract",
+      "claim": "F1 gains of about 1 percent (NER) and 1.5 to 3.7 percent (RE) in UTP, and over 7 percent (NER) and 4 percent (RE) on i2b2",
+      "location": "Abstract, Results",
+      "status": "unavailable",
+      "reason": "The F1 values appear only in Figure 2 and supplementary Table S2, which are not in the cached tables; they were not checked."
+    },
+    {
+      "role": "table",
+      "claim": "Test GPU hours for 70B models use two A100 GPUs",
+      "location": "Table 2 footnote and Table 2, Testa",
+      "status": "inconclusive",
+      "reason": "The Methods define GPU hours as GPUs multiplied by processing time. With two GPUs, the printed 2.2 test hours for LLaMA2-70B and LLaMA3-70B would imply about 4.4 GPU hours (derived); the printed value equals the wall-clock inference time. The paper does not say whether the Table 3 times are elapsed or summed over both GPUs, so the relation is not settled."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Tables S1 to S7 and annotation guidelines",
+      "location": "Supplementary material (not retrieved)",
+      "status": "untested",
+      "reason": "Supplementary files were not retrieved; no value in this bundle depends on them."
+    },
+    {
+      "role": "text",
+      "claim": "The majority of notes (1342, 85 percent) come from UT Physicians",
+      "location": "Materials and Methods, corpus description",
+      "status": "pass",
+      "check_id": "chk-utp-share-percent"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-train-doc-conservation",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12981642",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "emissions (kg CO 2 ) Train 5.94 10.91 48.83 5.13 39.47 6.12 Test a 0.08 0.14 0.33 0.06 0.32 0.01 Training: 1413 documents; Test: 175 documents. a 70B models need 2 A100 80GB GPUs for testing.",
+        "xpath": ".//table-wrap[@id='ocaf213-T2']",
+        "anchored_numbers": [
+          "1413",
+          "175"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12981642",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Train (finetune) Test UTP MTSamples MIMIC-III UTP MTSamples MIMIC-III i2b2 Documents 1292 96 25 50 50 25 50 Main entity Modifier Problem 85 457 4059 2238 3446 2200 2379 1454",
+          "xpath": ".//table-wrap[@id='ocaf213-T1']",
+          "anchored_numbers": [
+            "1292",
+            "96",
+            "25",
+            "50"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 1413,
+        "supplement_subgroup_ns": [
+          1292,
+          96,
+          25
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "falsification_checks": {
+        "methods_quote": "Table 1 presents the composition and statistics of the 4 datasets used in this study for NER and RE."
+      },
+      "counterfactual_summary": "The three training corpora (UTP 1292, MTSamples 96, MIMIC-III 25; Table 1) sum to 1413 (derived), equal to the training document count printed in the Table 2 footnote. No missing or excluded documents are declared. The corpora are mutually exclusive by source institution."
+    },
+    {
+      "id": "chk-test-doc-conservation",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12981642",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "emissions (kg CO 2 ) Train 5.94 10.91 48.83 5.13 39.47 6.12 Test a 0.08 0.14 0.33 0.06 0.32 0.01 Training: 1413 documents; Test: 175 documents. a 70B models need 2 A100 80GB GPUs for testing.",
+        "xpath": ".//table-wrap[@id='ocaf213-T2']",
+        "anchored_numbers": [
+          "1413",
+          "175"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12981642",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Train (finetune) Test UTP MTSamples MIMIC-III UTP MTSamples MIMIC-III i2b2 Documents 1292 96 25 50 50 25 50 Main entity Modifier Problem 85 457 4059 2238 3446 2200 2379 1454",
+          "xpath": ".//table-wrap[@id='ocaf213-T1']",
+          "anchored_numbers": [
+            "1292",
+            "96",
+            "25",
+            "50"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 175,
+        "supplement_subgroup_ns": [
+          50,
+          50,
+          25,
+          50
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "falsification_checks": {
+        "methods_quote": "Table 1 presents the composition and statistics of the 4 datasets used in this study for NER and RE."
+      },
+      "counterfactual_summary": "The four test sets (UTP 50, MTSamples 50, MIMIC-III 25, i2b2 50; Table 1) sum to 175 (derived), equal to the test document count printed in the Table 2 footnote. The i2b2 set is a separate institution's notes and is not a subset of the others."
+    },
+    {
+      "id": "chk-corpus-total-conservation",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12981642",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "We developed a comprehensive annotated corpus of 1588 clinical notes from 4 data sources—UT Physicians (UTP) (1342 notes), Transcribed Medical Transcription Sample Reports and Examples (MTSamples) (146), Medical Information Mart for Intensive Care (MIMIC)-III (50), and Informatics for Integrating Biology and the Bedside (i2b2) (50), capturing 4 clinical entities",
+        "xpath": ".//abstract",
+        "anchored_numbers": [
+          "1588",
+          "1342",
+          "146",
+          "50"
+        ]
+      },
+      "additional_locators": [],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 1588,
+        "supplement_subgroup_ns": [
+          1342,
+          146,
+          50,
+          50
+        ],
+        "declared_missing_or_excluded": 0
+      },
+      "falsification_checks": {
+        "methods_quote": "Table 1 presents the composition and statistics of the 4 datasets used in this study for NER and RE."
+      },
+      "counterfactual_summary": "The four source corpora named in the abstract (1342, 146, 50 and 50 notes) sum to 1588 (derived), the total corpus size printed in the same sentence. Train and test counts by source (Table 1) reconcile with these totals: 1292 + 50 = 1342, 96 + 50 = 146, 25 + 25 = 50, and 50 for i2b2 (derived). The text's 85 percent share for UTP (1342 of 1588, 84.5 percent derived, printed as 85) also reproduces at printed precision."
+    },
+    {
+      "id": "chk-utp-share-percent",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc12981642",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "The majority of clinical notes (1342, 85%) were from UT Physicians (UTP).",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "1342",
+          "85"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc12981642",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "We developed a comprehensive annotated corpus of 1588 clinical notes from 4 data sources—UT Physicians (UTP) (1342 notes), Transcribed Medical Transcription Sample Reports and Examples (MTSamples) (146), Medical Information Mart for Intensive Care (MIMIC)-III (50), and Informatics for Integrating Biology and the Bedside (i2b2) (50), capturing 4 clinical entities",
+          "xpath": ".//abstract",
+          "anchored_numbers": [
+            "1588",
+            "1342",
+            "146",
+            "50"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Methods: printed UTP note count (1342)",
+          "literal": "1342"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Methods: printed UTP note count (1342)",
+          "literal": "1342"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Abstract: printed total corpus (1588)",
+          "literal": "1588"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Methods: printed UTP share (85%)",
+          "literal": "85"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "Abstract: printed MTSamples count (146)",
+          "literal": "146"
+        },
+        "table.0.2": {
+          "locator": 1,
+          "cell": "Abstract: printed MIMIC-III count (50)",
+          "literal": "50"
+        },
+        "table.0.3": {
+          "locator": 1,
+          "cell": "Abstract: printed i2b2 count (50)",
+          "literal": "50"
+        }
+      },
+      "params": {
+        "table": [
+          [
+            1342,
+            146,
+            50,
+            50
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 1342,
+            "denominator": 1588,
+            "reported_pct": 85,
+            "decimals": 0
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "The majority of clinical notes (1342, 85%) were from UT Physicians (UTP)."
+      },
+      "counterfactual_summary": "1342 divided by 1588 is 84.51 percent (derived), which rounds to the printed whole-number 85 percent. The share is consistent with the corpus total in the abstract and with the four printed source counts (derived sum 1588)."
+    }
+  ],
+  "verdict_codes": [],
+  "registry_history": {
+    "status": "not applicable",
+    "reason": "Computational study; the article reports no trial registration."
+  }
+}
