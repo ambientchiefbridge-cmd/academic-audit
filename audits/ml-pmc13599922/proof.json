@@ -1,0 +1,864 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc13599922",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This paper describes a computer model that reads CT scans to estimate which lung cancer patients on immunotherapy will develop lung inflammation called pneumonitis. Nine recomputations check printed percentages, counts and ratio intervals, and eight reproduce within rounding. One Table 1 block does not: 32, 242 and 73 of 347 patients are 9%, 70% and 21%, but the table prints 10%, 70% and 20% for current, former and never smokers. The gap is about one percentage point and does not affect the reported model performance.",
+  "work_meta": {
+    "title": "CT-based deep foundation model for predicting immune checkpoint inhibitor-induced pneumonitis risk in lung cancer.",
+    "doi": "10.1136/jitc-2026-015014",
+    "pmcid": "PMC13599922",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "Journal for immunotherapy of cancer",
+    "journal_issn": "2051-1426",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Amgad Muneer",
+        "orcid": "0000-0002-7157-3020",
+        "position": "first"
+      },
+      {
+        "name": "Eman Showkatian",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Yuliya Kitsel",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Maliazurina B Saad",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Jia Wu",
+        "orcid": "0000-0001-8392-8338",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "The University of Texas MD Anderson Cancer Center",
+        "ror": null
+      },
+      {
+        "name": "Institute for Data Science in Oncology",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "CIPHER external validation AUC 0.83 (Table 2 prints 82.6, 95% CI 0.713 to 0.938)",
+      "location": "Results, external validation; Table 2",
+      "status": "inconclusive",
+      "reason": "AUC p-values and DeLong tests need the covariance of the correlated AUCs, which is not printed. The sensitivity and specificity behind the balanced accuracy are checked in chk-08.",
+      "check_id": null
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract restates CIPHER discrimination and ICI-P classification counts",
+      "location": "Abstract",
+      "status": "inconclusive",
+      "reason": "The abstract restates Results values. The external counts it restates (80 of 96 and 16 of 20) are checked in chk-08; no abstract-only value was sealed.",
+      "check_id": null
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 MDA tobacco block: current 10%, former 70%, never 20% of 347",
+      "location": "Table 1",
+      "status": "discrepancy",
+      "check_id": "chk-01"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 internal benchmark percentages from 13 of 15 and 12 of 15 counts",
+      "location": "Results, benchmark; Table 2",
+      "status": "pass",
+      "check_id": "chk-09"
+    },
+    {
+      "role": "secondary",
+      "claim": "Prior thoracic radiotherapy: 19 of 33 (57.6%) ICI-P and 158 of 314 (50.3%) non-ICI-P",
+      "location": "Results, radiotherapy analysis",
+      "status": "pass",
+      "check_id": "chk-02"
+    },
+    {
+      "role": "secondary",
+      "claim": "Fisher exact p = 0.468 for prior thoracic radiotherapy",
+      "location": "Results, radiotherapy analysis",
+      "status": "inconclusive",
+      "reason": "The 2 by 2 test needs the non-event counts 14 and 156, which are derived rather than printed, so the test cannot be bound to printed tokens. Hand recomputation gives two-sided Fisher p = 0.468; not sealed.",
+      "check_id": null
+    },
+    {
+      "role": "secondary",
+      "claim": "Unadjusted OR 1.34 (95% CI 0.65 to 2.77) for prior radiotherapy",
+      "location": "Results, radiotherapy analysis",
+      "status": "pass",
+      "check_id": "chk-03"
+    },
+    {
+      "role": "secondary",
+      "claim": "Adjusted OR 3.00 (95% CI 1.94 to 4.65) per 0.1 increase in CIPHER probability",
+      "location": "Results, radiotherapy analysis",
+      "status": "pass",
+      "check_id": "chk-04"
+    },
+    {
+      "role": "secondary",
+      "claim": "Adjusted OR 1.38 (95% CI 0.47 to 4.05) for prior radiotherapy",
+      "location": "Results, radiotherapy analysis",
+      "status": "pass",
+      "check_id": "chk-05"
+    },
+    {
+      "role": "secondary",
+      "claim": "Hazard ratio 2.31 (95% CI 1.63 to 3.28) per 0.1 increase in CIPHER probability",
+      "location": "Results, time to ICI-P",
+      "status": "pass",
+      "check_id": "chk-06"
+    },
+    {
+      "role": "secondary",
+      "claim": "Hazard ratio 1.93 (95% CI 1.37 to 2.73) with conservative censoring",
+      "location": "Results, time to ICI-P",
+      "status": "pass",
+      "check_id": "chk-07"
+    },
+    {
+      "role": "secondary",
+      "claim": "JHU cohort: CIPHER correctly classified 16 of 20 ICI-P and 80 of 96 negatives (sensitivity 80.0%, specificity 83.3%)",
+      "location": "Results, confusion matrices",
+      "status": "pass",
+      "check_id": "chk-08"
+    },
+    {
+      "role": "secondary",
+      "claim": "Scanner shares in the external cohort: Siemens 71.9%, Toshiba 22.2%, GE 5.9%",
+      "location": "Methods, CT acquisition",
+      "status": "inconclusive",
+      "reason": "No whole-count split of the 116 patients gives all three shares. Totals of 135 (97, 30, 8) and 153 (110, 34, 9) do, so the base may be scans, which the text does not state. Not sealed.",
+      "check_id": null
+    },
+    {
+      "role": "secondary",
+      "claim": "Mann-Whitney U = 15.0 in the internal model comparison",
+      "location": "Results, internal model performance",
+      "status": "inconclusive",
+      "reason": "The group sizes for this test are not printed. With the 33 and 60 held-out patients, U = 15 would correspond to an AUC near 0.008 (or 0.992 reversed), which does not match the reported AUCs of 0.77 to 0.85. The mismatch is unresolved and not sealed.",
+      "check_id": null
+    },
+    {
+      "role": "secondary",
+      "claim": "DeLong p = 0.0318 (CIPHER versus radiomics, external cohort)",
+      "location": "Results, external validation",
+      "status": "inconclusive",
+      "reason": "DeLong p-values need the covariance of the two AUCs, which is not printed. Not sealed.",
+      "check_id": null
+    },
+    {
+      "role": "table",
+      "claim": "JHU comparator rows in Table 2 (clinical, radiomics, ensemble): specificity, sensitivity, PPV and NPV",
+      "location": "Table 2",
+      "status": "inconclusive",
+      "reason": "Hand recomputation from the JHU totals of 20 ICI-P and 96 negatives reproduces the printed values, but the per-model counts are not printed and could not be bound. Not sealed.",
+      "check_id": null
+    },
+    {
+      "role": "secondary",
+      "claim": "AUC point estimates and intervals in Table 2 flagged as outside their interval by the advisory scan: 58.0, 77.3, 82.7, 77.8, 58.7, 66.3, 82.6, 79.6",
+      "location": "Table 2",
+      "status": "explained",
+      "reason": "The scan compared AUCs printed in percent with fractional intervals (for example 58.0 against 0.367 to 0.793). On the same scale each point estimate lies inside its printed interval (for example 0.580 in 0.367 to 0.793; 0.778 in 0.605 to 0.951; 0.587 in 0.437 to 0.738; 0.663 in 0.551 to 0.776; 0.796 in 0.695 to 0.897), so the flags are a units mismatch.",
+      "check_id": null
+    },
+    {
+      "role": "secondary",
+      "claim": "White/Caucasian 90 (77.6%) in the JHU cohort",
+      "location": "Results, external cohort",
+      "status": "explained",
+      "reason": "90 of 116 is 77.6%, matching the printed value. The advisory scan used 96 as the denominator for this column, which does not apply.",
+      "check_id": null
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary tables and figures, online supplemental methods",
+      "location": "Supplementary material",
+      "status": "unavailable",
+      "reason": "Not retrieved. Statements that depend on them are not checked.",
+      "check_id": null
+    },
+    {
+      "role": "secondary",
+      "claim": "JHU contrast-enhanced subgroup (98 patients): sensitivity 0.789, specificity 0.722, PPV 0.405, NPV 0.934",
+      "location": "Results, robustness analyses",
+      "status": "inconclusive",
+      "reason": "With 19 events and 79 non-events (derived from 98 patients and 1 event among the 18 others), these values need 22 false positives. The whole cohort has 16 (80 of 96 correct), so the subgroup cannot have been classified with the same locked threshold. The paper does not say whether a separate threshold was used, and the supplementary table with full results was not retrieved. Not sealed.",
+      "check_id": null
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-01",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc13599922",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Person who smokes currently 32 (10) 8 (6.9) Person who has quit smoking 242 (70) 88 (75.9) Person who has never smoked 73 (20) 20 (17.2) Pack years of smoking (among people who had smoked only), n (%) Less than",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "32",
+          "10",
+          "242",
+          "70",
+          "73",
+          "20"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13599922",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "MDA cohort. Prior thoracic radiotherapy was common, occurring in 177 of 347 patients, 51.0%. It was present in 19 of 33 ICI-P cases, 57.6%, and 158 of 314 non-ICI-P patients, 50.3%. Prior thoracic radiotherapy was not significantly associated with ICI-P in the full MDA cohort,",
+          "xpath": ".//sec[@id='s5']",
+          "anchored_numbers": [
+            "347"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            32
+          ],
+          [
+            242
+          ],
+          [
+            73
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 32,
+            "denominator": 347,
+            "reported_pct": 10,
+            "decimals": 0
+          },
+          {
+            "count": 242,
+            "denominator": 347,
+            "reported_pct": 70,
+            "decimals": 0
+          },
+          {
+            "count": 73,
+            "denominator": 347,
+            "reported_pct": 20,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Person who smokes currently 32 (10)",
+          "literal": "32"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Person who has quit smoking 242 (70)",
+          "literal": "242"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "Person who has never smoked 73 (20)",
+          "literal": "73"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "currently 32",
+          "literal": "32"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "MDA cohort 177 of 347 patients",
+          "literal": "347"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "currently (10)",
+          "literal": "10"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "quit 242",
+          "literal": "242"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "MDA cohort 177 of 347 patients",
+          "literal": "347"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "quit (70)",
+          "literal": "70"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "never 73",
+          "literal": "73"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "MDA cohort 177 of 347 patients",
+          "literal": "347"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "never (20)",
+          "literal": "20"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Missing pack/year 1 (0.4) 1 (1.0)"
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier3_minor_rounding"
+    },
+    {
+      "id": "chk-02",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13599922",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "MDA cohort. Prior thoracic radiotherapy was common, occurring in 177 of 347 patients, 51.0%. It was present in 19 of 33 ICI-P cases, 57.6%, and 158 of 314 non-ICI-P patients, 50.3%. Prior thoracic radiotherapy was not significantly associated with ICI-P in the full MDA cohort,",
+        "xpath": ".//sec[@id='s5']",
+        "anchored_numbers": [
+          "19",
+          "33",
+          "57.6",
+          "158",
+          "314",
+          "50.3"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            19
+          ],
+          [
+            158
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 19,
+            "denominator": 33,
+            "reported_pct": 57.6,
+            "decimals": 1
+          },
+          {
+            "count": 158,
+            "denominator": 314,
+            "reported_pct": 50.3,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "19 of 33 ICI-P cases",
+          "literal": "19"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "158 of 314 non-ICI-P patients",
+          "literal": "158"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "19 of 33 ICI-P cases",
+          "literal": "19"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "19 of 33 ICI-P cases",
+          "literal": "33"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "57.6%",
+          "literal": "57.6"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "158 of 314 non-ICI-P patients",
+          "literal": "158"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 0,
+          "cell": "158 of 314 non-ICI-P patients",
+          "literal": "314"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "50.3%",
+          "literal": "50.3"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "All statistical tests were two-sided, with p<0.05 considered statistically significant."
+      }
+    },
+    {
+      "id": "chk-03",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13599922",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "thoracic radiotherapy was not significantly associated with ICI-P in the full MDA cohort, OR=1.34, 95% CI 0.65 to 2.77, Fisher’s exact test p=0.468. In the 93-patient internal held-out cohort, CIPHER probability",
+        "xpath": ".//sec[@id='s5']",
+        "anchored_numbers": [
+          "1.34",
+          "0.65",
+          "2.77"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.34,
+        "ci_low": 0.65,
+        "ci_high": 2.77,
+        "decimals": 2,
+        "ratio_kind": "OR"
+      },
+      "input_bindings": {
+        "ratio": {
+          "locator": 0,
+          "cell": "OR 1.34 (MDA prior thoracic radiotherapy) point estimate",
+          "literal": "1.34"
+        },
+        "ci_low": {
+          "locator": 0,
+          "cell": "OR 1.34 (MDA prior thoracic radiotherapy) lower limit",
+          "literal": "0.65"
+        },
+        "ci_high": {
+          "locator": 0,
+          "cell": "OR 1.34 (MDA prior thoracic radiotherapy) upper limit",
+          "literal": "2.77"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "All statistical tests were two-sided, with p<0.05 considered statistically significant."
+      }
+    },
+    {
+      "id": "chk-04",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13599922",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "remained significantly associated with ICI-P after adjustment for prior thoracic radiotherapy, adjusted OR per 0.1 increase=3.00, 95% CI 1.94 to 4.65, p<0.001. Prior thoracic radiotherapy was not independently associated with ICI-P after accounting",
+        "xpath": ".//sec[@id='s5']",
+        "anchored_numbers": [
+          "3.00",
+          "1.94",
+          "4.65"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 3.0,
+        "ci_low": 1.94,
+        "ci_high": 4.65,
+        "decimals": 2,
+        "ratio_kind": "OR"
+      },
+      "input_bindings": {
+        "ratio": {
+          "locator": 0,
+          "cell": "adjusted OR 3.00 per 0.1 increase point estimate",
+          "literal": "3.00"
+        },
+        "ci_low": {
+          "locator": 0,
+          "cell": "adjusted OR 3.00 per 0.1 increase lower limit",
+          "literal": "1.94"
+        },
+        "ci_high": {
+          "locator": 0,
+          "cell": "adjusted OR 3.00 per 0.1 increase upper limit",
+          "literal": "4.65"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "All statistical tests were two-sided, with p<0.05 considered statistically significant."
+      }
+    },
+    {
+      "id": "chk-05",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13599922",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "radiotherapy was not independently associated with ICI-P after accounting for CIPHER probability, adjusted OR=1.38, 95% CI 0.47 to 4.05, p=0.563. No statistically significant CIPHER-by-radiotherapy interaction was observed, p=0.113.",
+        "xpath": ".//sec[@id='s5']",
+        "anchored_numbers": [
+          "1.38",
+          "0.47",
+          "4.05"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.38,
+        "ci_low": 0.47,
+        "ci_high": 4.05,
+        "decimals": 2,
+        "ratio_kind": "OR"
+      },
+      "input_bindings": {
+        "ratio": {
+          "locator": 0,
+          "cell": "adjusted OR 1.38 (radiotherapy) point estimate",
+          "literal": "1.38"
+        },
+        "ci_low": {
+          "locator": 0,
+          "cell": "adjusted OR 1.38 (radiotherapy) lower limit",
+          "literal": "0.47"
+        },
+        "ci_high": {
+          "locator": 0,
+          "cell": "adjusted OR 1.38 (radiotherapy) upper limit",
+          "literal": "4.05"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "All statistical tests were two-sided, with p<0.05 considered statistically significant."
+      }
+    },
+    {
+      "id": "chk-06",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13599922",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "ICI-P. Each 0.1 increase in CIPHER probability was associated with increased ICI-P hazard, HR 2.31, 95% CI 1.63 to 3.28, p<0.001. This association remained significant using conservative censoring at the earliest",
+        "xpath": ".//sec[@id='s5']",
+        "anchored_numbers": [
+          "2.31",
+          "1.63",
+          "3.28"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 2.31,
+        "ci_low": 1.63,
+        "ci_high": 3.28,
+        "decimals": 2,
+        "ratio_kind": "HR"
+      },
+      "input_bindings": {
+        "ratio": {
+          "locator": 0,
+          "cell": "HR 2.31 per 0.1 CIPHER probability point estimate",
+          "literal": "2.31"
+        },
+        "ci_low": {
+          "locator": 0,
+          "cell": "HR 2.31 per 0.1 CIPHER probability lower limit",
+          "literal": "1.63"
+        },
+        "ci_high": {
+          "locator": 0,
+          "cell": "HR 2.31 per 0.1 CIPHER probability upper limit",
+          "literal": "3.28"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "All statistical tests were two-sided, with p<0.05 considered statistically significant."
+      }
+    },
+    {
+      "id": "chk-07",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13599922",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "censoring at the earliest available treatment stop, progression, death, or last follow-up date, HR 1.93, 95% CI 1.37 to 2.73, p<0.001. Kaplan-Meier analysis showed earlier ICI-P occurrence in the CIPHER high-risk group",
+        "xpath": ".//sec[@id='s5']",
+        "anchored_numbers": [
+          "1.93",
+          "1.37",
+          "2.73"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 1.93,
+        "ci_low": 1.37,
+        "ci_high": 2.73,
+        "decimals": 2,
+        "ratio_kind": "HR"
+      },
+      "input_bindings": {
+        "ratio": {
+          "locator": 0,
+          "cell": "HR 1.93 conservative censoring point estimate",
+          "literal": "1.93"
+        },
+        "ci_low": {
+          "locator": 0,
+          "cell": "HR 1.93 conservative censoring lower limit",
+          "literal": "1.37"
+        },
+        "ci_high": {
+          "locator": 0,
+          "cell": "HR 1.93 conservative censoring upper limit",
+          "literal": "2.73"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "All statistical tests were two-sided, with p<0.05 considered statistically significant."
+      }
+    },
+    {
+      "id": "chk-08",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13599922",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Confusion matrices ( figure 4 d) further supported the robust performance of CIPHER, which correctly classified 16 out of 20 ICI-P cases and 80 out of 96 negatives. As summarized in table 2 , CIPHER achieved the highest balanced accuracy (81.7%), exceeding",
+        "xpath": ".//sec[@id='s5']",
+        "anchored_numbers": [
+          "16",
+          "20",
+          "80",
+          "96"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13599922",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "exceeding the clinical model (64.1%), radiomics model (65.4%), and ensemble model (76.2%). CIPHER also maintained balanced sensitivity (80.0%) and specificity (83.3%). CIPHER achieved the highest PPV (50.0%) and a high NPV (95.2%), compared with PPV/NPV of",
+          "xpath": ".//sec[@id='s5']",
+          "anchored_numbers": [
+            "80.0",
+            "83.3"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            16
+          ],
+          [
+            80
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 16,
+            "denominator": 20,
+            "reported_pct": 80.0,
+            "decimals": 1
+          },
+          {
+            "count": 80,
+            "denominator": 96,
+            "reported_pct": 83.3,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "16 out of 20 ICI-P cases",
+          "literal": "16"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "80 out of 96 negatives",
+          "literal": "80"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "16 out of 20",
+          "literal": "16"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "16 out of 20",
+          "literal": "20"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 1,
+          "cell": "sensitivity (80.0%)",
+          "literal": "80.0"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "80 out of 96",
+          "literal": "80"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 0,
+          "cell": "80 out of 96",
+          "literal": "96"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 1,
+          "cell": "specificity (83.3%)",
+          "literal": "83.3"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "All statistical tests were two-sided, with p<0.05 considered statistically significant."
+      }
+    },
+    {
+      "id": "chk-09",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13599922",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "the radiomics model correctly classified 12 of 15 non-ICI-P cases and 11 of 15 ICI-P cases, CIPHER correctly classified 13 of 15 non-ICI-P cases and 12 of 15 ICI-P cases, and the ensemble model correctly classified 12 of 15 non-ICI-P cases and 12 of 15 ICI-P cases.",
+        "xpath": ".//sec[@id='s5']",
+        "anchored_numbers": [
+          "13",
+          "15",
+          "12"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13599922",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "non-ICI-P cases and 12 of 15 ICI-P cases. Performance metrics summarized in table 2 showed that CIPHER achieved the highest balanced accuracy (83.3%) and specificity (86.7%) while maintaining sensitivity of 80.0% and F1 score of 82.8%. CIPHER also achieved the highest PPV, 85.7%, with an NPV of 81.3%,",
+          "xpath": ".//sec[@id='s5']",
+          "anchored_numbers": [
+            "86.7",
+            "80.0"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            13
+          ],
+          [
+            12
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 13,
+            "denominator": 15,
+            "reported_pct": 86.7,
+            "decimals": 1
+          },
+          {
+            "count": 12,
+            "denominator": 15,
+            "reported_pct": 80.0,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "13 of 15 non-ICI-P cases",
+          "literal": "13"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "12 of 15 ICI-P cases",
+          "literal": "12"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "13 of 15 non-ICI-P",
+          "literal": "13"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "13 of 15 non-ICI-P",
+          "literal": "15"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 1,
+          "cell": "specificity (86.7%)",
+          "literal": "86.7"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "12 of 15 ICI-P",
+          "literal": "12"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 0,
+          "cell": "12 of 15 ICI-P",
+          "literal": "15"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 1,
+          "cell": "sensitivity of 80.0%",
+          "literal": "80.0"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "All statistical tests were two-sided, with p<0.05 considered statistically significant."
+      }
+    }
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "severity_tier": "tier3_minor_rounding",
+  "headline_finding_note": "Printed smoking percentages 10, 70 and 20 do not match counts 32, 242 and 73 of 347 under any common denominator. Descriptive only.",
+  "counterfactual_summary": [
+    "At the printed denominator of 347 the exact percentages are 9.22, 69.74 and 21.04 (derived), which round to 9, 70 and 21 against printed 10, 70 and 20.",
+    "A denominator from 305 to 336 gives 10% for the count of 32, but the 70% row needs 344 to 348 and the 20% row needs 357 to 374 (derived). No common denominator reproduces all three values.",
+    "Truncation instead of rounding gives 9, 69 and 21 (derived), which also fails. The three rows sum to 347, so a missing-data category does not explain the gap."
+  ]
+}
