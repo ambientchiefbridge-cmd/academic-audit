@@ -1,0 +1,641 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc7547914",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This study maps structural variants in 17,795 human genomes, but several printed sample counts do not add up. The combined ancestry column sums to 26,297, not the stated 26,347. In the Build 37 flow, 8,426 retained plus removals of 17, 11 and 9 total 8,463, against 8,455 starting samples. In Build 38, 23,331 plus 213 gives 23,544 against 23,547, and 23,175 plus 120 plus 64 gives 23,359 against 23,331. The text gives 24% African samples, while 6,170 of 26,347 is 23.4%. Only printed counts were checked.",
+  "work_meta": {
+    "title": "Mapping and characterization of structural variation in 17,795 human genomes.",
+    "doi": "10.1038/s41586-020-2371-0",
+    "pmcid": "PMC7547914",
+    "openalex_id": "",
+    "pub_year": 2020,
+    "journal_name": "Nature",
+    "journal_issn": "0028-0836",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Haley J Abel",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "David E Larson",
+        "orcid": "0000-0001-7934-5906",
+        "position": "middle"
+      },
+      {
+        "name": "Allison A Regier",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Colby Chiang",
+        "orcid": "0000-0002-4113-6065",
+        "position": "middle"
+      },
+      {
+        "name": "Ira M Hall",
+        "orcid": "0000-0003-4442-6655",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "McDonnell Genome Institute",
+        "ror": null
+      },
+      {
+        "name": "Washington University School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "WHI NIH HHS",
+      "NHLBI NIH HHS",
+      "NIEHS NIH HHS",
+      "NIDDK NIH HHS",
+      "NIA NIH HHS",
+      "NHGRI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Sample counts for the B37 callset (8,455 start, 8,426 retained) and the B38 callset (23,547 called, 23,331 remaining, 23,175 final)",
+      "location": "Methods, Build 37 and Build 38 callset generation; Results",
+      "status": "discrepancy",
+      "check_id": "chk-b37-sample-flow-removals"
+    },
+    {
+      "role": "primary",
+      "claim": "B38 per-sample QC stage: 23,547 called, 213 removed, 23,331 remaining",
+      "location": "Methods, Build 38 per-sample QC",
+      "status": "discrepancy",
+      "check_id": "chk-b38-per-sample-qc-stage-count-flow"
+    },
+    {
+      "role": "primary",
+      "claim": "B38 large-callset QC stage: 23,331 remaining, 120 QC removals, 64 duplicate or twin removals, 23,175 final",
+      "location": "Methods, Build 38 large callset sample QC; Results",
+      "status": "discrepancy",
+      "check_id": "chk-b38-qc-stage-count-flow"
+    },
+    {
+      "role": "primary",
+      "claim": "Extended Data Table 1a combined ancestry column sums to the 26,347 distinct samples stated in the Results",
+      "location": "Results; Extended Data Table 1",
+      "status": "discrepancy",
+      "check_id": "chk-ext-table1-ancestry-combined-sum"
+    },
+    {
+      "role": "primary",
+      "claim": "Extended Data Table 1b (ethnicity) and 1c (continent) combined columns each sum to 26,347",
+      "location": "Extended Data Table 1",
+      "status": "explained",
+      "reason": "Both columns sum exactly to the 26,347 stated in the Results; recorded for comparison and not sealed."
+    },
+    {
+      "role": "primary",
+      "claim": "Build 37 and Build 38 columns of Extended Data Table 1a sum to 8,426 and 23,175",
+      "location": "Extended Data Table 1",
+      "status": "explained",
+      "reason": "Each build column sums exactly to the sample count stated in the Results; recorded and not sealed."
+    },
+    {
+      "role": "abstract",
+      "claim": "17,795 genomes: 14,623 pan-CCDG samples plus 3,172 non-redundant B37 samples",
+      "location": "Methods, CNV dosage sensitivity",
+      "status": "explained",
+      "reason": "14,623 + 3,172 = 17,795, matching the abstract."
+    },
+    {
+      "role": "primary",
+      "claim": "Ancestry composition of 24% African, 16% Latino, 11% Finnish, 39% non-Finnish European and 9% other diverse",
+      "location": "Results, Cohort description",
+      "status": "discrepancy",
+      "reason": "The sentence cites Extended Data Table 1. 6,170 of 26,347 is 23.4%, which rounds to 23, not 24.",
+      "check_id": "chk-african-share-text-vs-ext-table1"
+    },
+    {
+      "role": "primary",
+      "claim": "Composition of Extended Data Table 1 percentages on a 26,347 denominator: Latino 15.7%, Finnish 10.9%, non-Finnish European 38.9%, EAS+Other+PI+SAS 9.2%",
+      "location": "Results; Extended Data Table 1",
+      "status": "explained",
+      "reason": "These four shares round to the printed 16, 11, 39 and 9 on the Combined column; recomputed by hand and not sealed."
+    },
+    {
+      "role": "primary",
+      "claim": "Per-sample SV means, validation rates, sensitivity, false discovery rate and burden percentages (e.g. 4,442 SV per genome, 84% validation, 7.0% FDR)",
+      "location": "Results",
+      "status": "untested",
+      "reason": "Estimates depend on the supplementary validation tables and on per-sample data that were not retrieved; no printed count or statistic in the cached main text allows recomputation."
+    },
+    {
+      "role": "primary",
+      "claim": "Counts of rare SV alleles by dosage effect: 9,416 + 26,337 + 7,012 = 42,765",
+      "location": "Results, rare gene-altering SV",
+      "status": "explained",
+      "reason": "The three printed counts sum to 42,765 exactly."
+    },
+    {
+      "role": "primary",
+      "claim": "Strongly deleterious rare variant classes: 63%, 19.8% and 17.2% of 121.9 per individual",
+      "location": "Results, impact scores",
+      "status": "explained",
+      "reason": "The three printed shares sum to 100.0%; per-class means depend on figure-derived values and are untested."
+    },
+    {
+      "role": "table",
+      "claim": "Extended Data Table 1 (ancestry, ethnicity and continent blocks, with Build 37, Build 38 and Combined columns)",
+      "location": "Extended Data Table 1",
+      "status": "discrepancy",
+      "check_id": "chk-ext-table1-ancestry-combined-sum"
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Files 1 and 2, Supplementary Tables 1 to 7 and the Supplementary Note",
+      "location": "Supplementary material cited in the Results and Methods",
+      "status": "untested",
+      "reason": "Not retrieved. The validation, sensitivity and per-sample tables that would allow sample-level reconciliation were not available to the audit."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-ext-table1-ancestry-combined-sum",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY",
+      "source_locator": {
+        "source_id": "pmc_pmc7547914",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='S2']",
+        "verbatim_quote": "samples sequenced at four CCDG sites and aligned to GRCh38 using the “functional equivalence” pipeline 25 (see Methods ). Of the 26,347 distinct samples in the union of the two callsets, aggregate-level sharing is permitted for 17,795; these comprise the official public release ( Supplementary Files 1 and",
+        "anchored_numbers": [
+          "26",
+          "347"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7547914",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Islander; SAS, South Asian. a Ancestry Build 37 Build 38 Combined AFR 3683 5501 6170 AMR 698 4165 4136 EAS 65 929 972 FE 2898 1207 2884 NFE 682 9588",
+          "anchored_numbers": [
+            "3683",
+            "5501",
+            "6170"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7547914",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Asian. a Ancestry Build 37 Build 38 Combined AFR 3683 5501 6170 AMR 698 4165 4136 EAS 65 929 972 FE 2898 1207 2884 NFE 682 9588 10254 Not Specified",
+          "anchored_numbers": [
+            "698",
+            "4165",
+            "4136"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7547914",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Build 37 Build 38 Combined AFR 3683 5501 6170 AMR 698 4165 4136 EAS 65 929 972 FE 2898 1207 2884 NFE 682 9588 10254 Not Specified 105 428 436",
+          "anchored_numbers": [
+            "65",
+            "929",
+            "972"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7547914",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "Combined AFR 3683 5501 6170 AMR 698 4165 4136 EAS 65 929 972 FE 2898 1207 2884 NFE 682 9588 10254 Not Specified 105 428 436 Other 123 751 777",
+          "anchored_numbers": [
+            "2898",
+            "1207",
+            "2884"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7547914",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "5501 6170 AMR 698 4165 4136 EAS 65 929 972 FE 2898 1207 2884 NFE 682 9588 10254 Not Specified 105 428 436 Other 123 751 777 PI 110 87 110 SAS",
+          "anchored_numbers": [
+            "682",
+            "9588",
+            "10254"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7547914",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "4165 4136 EAS 65 929 972 FE 2898 1207 2884 NFE 682 9588 10254 Not Specified 105 428 436 Other 123 751 777 PI 110 87 110 SAS 62 519 558 b Ethnicity Build",
+          "anchored_numbers": [
+            "105",
+            "428",
+            "436"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7547914",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "2898 1207 2884 NFE 682 9588 10254 Not Specified 105 428 436 Other 123 751 777 PI 110 87 110 SAS 62 519 558 b Ethnicity Build 37 Build 38 Combined",
+          "anchored_numbers": [
+            "123",
+            "751",
+            "777"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7547914",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "NFE 682 9588 10254 Not Specified 105 428 436 Other 123 751 777 PI 110 87 110 SAS 62 519 558 b Ethnicity Build 37 Build 38 Combined Hispanic",
+          "anchored_numbers": [
+            "110",
+            "87"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7547914",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='T1']",
+          "verbatim_quote": "10254 Not Specified 105 428 436 Other 123 751 777 PI 110 87 110 SAS 62 519 558 b Ethnicity Build 37 Build 38 Combined Hispanic 586 2829 2829",
+          "anchored_numbers": [
+            "62",
+            "519",
+            "558"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 26347,
+        "supplement_subgroup_ns": [
+          6170,
+          4136,
+          972,
+          2884,
+          10254,
+          436,
+          777,
+          110,
+          558
+        ],
+        "subgroup_labels": [
+          "Ancestry AFR (Combined column)",
+          "Ancestry AMR (Combined column)",
+          "Ancestry EAS (Combined column)",
+          "Ancestry FE (Combined column)",
+          "Ancestry NFE (Combined column)",
+          "Ancestry Not Specified (Combined column)",
+          "Ancestry Other (Combined column)",
+          "Ancestry PI (Combined column)",
+          "Ancestry SAS (Combined column)"
+        ],
+        "declared_missing_or_excluded": 0,
+        "partition_confirmed": true
+      },
+      "falsification_checks": {
+        "supplement_footnotes_checked": true,
+        "missing_data_or_covariate_rule_checked": true,
+        "methods_quote": "samples sequenced at four CCDG sites and aligned to GRCh38 using the “functional equivalence” pipeline 25 (see Methods ). Of the 26,347 distinct samples in the union of the two callsets, aggregate-level sharing is permitted for 17,795; these comprise the official public release ( Supplementary Files 1 and"
+      },
+      "headline_finding_impact": "unclear",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-b38-qc-stage-count-flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc7547914",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='S8']",
+        "verbatim_quote": "fewer) within each cohort. The resulting per-cohort batches were then merged again using svtools lsort and svtools lmerge to create a single set of variants for the entire set of 23,331 remaining samples. This site list was then used to genotype each candidate site in each sample across the entire cohort using svtyper (v0.1.4).",
+        "anchored_numbers": [
+          "23",
+          "331"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7547914",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='S2']",
+          "verbatim_quote": "McDonnell Genome Institute and aligned to the GRCh37 reference genome. The “B38” callset includes 241,031 high-confidence SV from 23,175 samples sequenced at four CCDG sites and aligned to GRCh38 using the “functional equivalence” pipeline 25 (see Methods ). Of the 26,347 distinct samples in the",
+          "anchored_numbers": [
+            "23",
+            "175"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7547914",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='S8']",
+          "verbatim_quote": "for any of the 3 separate variant classes were removed. In addition, we removed samples with genotype missingness >2% . These QC filters removed a total of 120 additional samples. Finally, we removed 64 samples that were identified as duplicates or twins in a larger set of data. Breakpoint resolution",
+          "anchored_numbers": [
+            "120"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7547914",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='S8']",
+          "verbatim_quote": "addition, we removed samples with genotype missingness >2% . These QC filters removed a total of 120 additional samples. Finally, we removed 64 samples that were identified as duplicates or twins in a larger set of data. Breakpoint resolution Breakpoint resolution was calculated using bcftools (v1.3.1) query to create",
+          "anchored_numbers": [
+            "64"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            23175,
+            120,
+            64
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 23331
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 1,
+          "cell": "Results, B38 callset sample count (final callset)",
+          "literal": "23,175"
+        },
+        "inputs.parts.1": {
+          "locator": 2,
+          "cell": "Methods, Large callset sample QC, samples removed",
+          "literal": "120"
+        },
+        "inputs.parts.2": {
+          "locator": 3,
+          "cell": "Methods, Large callset sample QC, duplicate or twin samples removed",
+          "literal": "64"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Methods, samples remaining before the large callset QC",
+          "literal": "23,331"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both the Results and the Methods count samples in the B38 callset. The Methods describe one pool of 23,331 remaining samples, from which 120 samples are removed by QC and then 64 duplicate or twin samples are removed, so the final callset and the two removals are disjoint parts of the same pool of samples.",
+        "alternative_explanation_checked": "The Methods do not state whether the 64 duplicate or twin samples were drawn from the 23,331 pool after the 120 QC removals. The sequential wording (removed from the remaining samples) implies disjoint sets, and that reading is used here. Under it the parts sum to 23,359 against the printed pool of 23,331. No supplementary table was retrieved, so no participant-flow figure could be checked. The Methods say the 64 were identified as duplicates or twins in a larger set of data; if only 36 of them were in this pool the count would close, but the paper prints no such number and states that 64 samples were removed."
+      },
+      "headline_finding_impact": "unclear",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-b38-per-sample-qc-stage-count-flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc7547914",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='S8']",
+        "verbatim_quote": "centers and aligned to genome build GRCh38 using each individual center’s functionally equivalent pipeline implementation 25 . Per-sample calling was performed on 23,547 samples using LUMPY 23 (v0.2.13), CNVnator 54 (v0.3.3) and svtyper 24 (v0.1.4). We excluded HLA, decoy or alternate contigs and",
+        "anchored_numbers": [
+          "23",
+          "547"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7547914",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='S8']",
+          "verbatim_quote": "read support in at least one sample. Subsequently, per-sample quality control was performed to eliminate outlier samples. We removed 213 samples where variant counts (for any SV type) were >6 median absolute deviations from the median count for that type. Merging and cohort-level re-genotyping.",
+          "anchored_numbers": [
+            "213"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7547914",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='S8']",
+          "verbatim_quote": "fewer) within each cohort. The resulting per-cohort batches were then merged again using svtools lsort and svtools lmerge to create a single set of variants for the entire set of 23,331 remaining samples. This site list was then used to genotype each candidate site in each sample across the entire cohort using svtyper (v0.1.4).",
+          "anchored_numbers": [
+            "23",
+            "331"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            23331,
+            213
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 23547
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 2,
+          "cell": "Methods, samples remaining after per-sample QC",
+          "literal": "23,331"
+        },
+        "inputs.parts.1": {
+          "locator": 1,
+          "cell": "Methods, Per-sample QC, samples removed",
+          "literal": "213"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Methods, samples entering per-sample QC",
+          "literal": "23,547"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "The Methods give 23,547 samples with per-sample calls, remove 213 samples in per-sample QC, and then state a set of 23,331 remaining samples. The removed samples and the remaining samples are disjoint parts of one pool of samples at the same QC stage.",
+        "alternative_explanation_checked": "No other sample removal between per-sample calling and the joint merge is described in the Methods (the intervening steps filter variants, not samples). The 12-sample difference between the 23,559 individuals and the 23,547 called samples is not stated as a removal and is not used in this check. No supplementary table was retrieved."
+      },
+      "headline_finding_impact": "unclear",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-b37-sample-flow-removals",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY",
+      "source_locator": {
+        "source_id": "pmc_pmc7547914",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='S8']",
+        "verbatim_quote": "to confirm a single open reading frame was maintained. Generation of the “Build 37” (B37) callset Per-sample processing. This callset was constructed starting from a set of 8,455 individuals: 8,181 samples from 8 cohorts sequenced at the McDonnell Genome Institute, as well as 274 samples from the Simons Genome",
+        "anchored_numbers": [
+          "8",
+          "455"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7547914",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='S2']",
+          "verbatim_quote": "SV callsets using different reference genome and pipeline versions. The “B37” callset includes 118,973 high-confidence SV from 8,426 samples sequenced at the McDonnell Genome Institute and aligned to the GRCh37 reference genome. The “B38” callset includes 241,031 high-confidence SV from 23,175 samples sequenced",
+          "anchored_numbers": [
+            "8",
+            "426"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7547914",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='S8']",
+          "verbatim_quote": "https://github.com/hall-lab/speedseq/blob/master/annotations/exclude.cnvnator_100bp.112015.bed ). Per-sample QC. Following a summary of per-sample counts, samples with counts of any variant class (DEL, DUP, INV, or BND) exceeding the median plus 10 times the median absolute deviation for that class were excluded from further analysis; 17 such samples were removed. Merging. The remaining samples were processed into a single, joint callset using svtools (v0.3.2) and the two-stage merging",
+          "anchored_numbers": [
+            "10",
+            "17"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7547914",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='S8']",
+          "verbatim_quote": "length <50 bp were removed, according to our working definition of ‘structural variation’. Final sample-level filtering. Nine samples with retracted consents, and two hydatidiform mole samples were removed from the callset. Subsequently, the numbers of qc-passing, very rare (< 0.1% MAF) DEL, DUP, and BND per sample were determined. Excluding",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7547914",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='S8']",
+          "verbatim_quote": "of the per-sample counts of each type, and excluded outlier samples with a count exceeding the median+10*MAD of any type. Nine samples were removed in this way. Finally, kinship was estimated using KING (v2.0) based on high-quality, autosomal deletion and MEI calls with population",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 8455,
+        "supplement_subgroup_ns": [
+          8426,
+          17,
+          11,
+          9
+        ],
+        "subgroup_labels": [
+          "Retained in B37 callset",
+          "Removed: count outliers (per-sample QC)",
+          "Removed: retracted consents and hydatidiform moles",
+          "Removed: outliers after kinship-independent count screen"
+        ],
+        "declared_missing_or_excluded": 0,
+        "partition_confirmed": true
+      },
+      "falsification_checks": {
+        "supplement_footnotes_checked": true,
+        "missing_data_or_covariate_rule_checked": true,
+        "methods_quote": "Nine samples with retracted consents, and two hydatidiform mole samples were removed from the callset"
+      },
+      "headline_finding_impact": "unclear",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-african-share-text-vs-ext-table1",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc7547914",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "PAGE consortium and Simons Genome Diversity Panel. The final ancestry composition includes 24% African, 16% Latino, 11% Finnish, 39% non-Finnish European, and 9% other diverse samples from around",
+        "xpath": ".//sec[@id='S2']",
+        "anchored_numbers": [
+          "24"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7547914",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "non-Finnish European; PI, Pacific Islander; SAS, South Asian. a Ancestry Build 37 Build 38 Combined AFR 3683 5501 6170 AMR 698 4165 4136 EAS 65 929 972 FE 2898 1207 2884 NFE 682 9588 10254 Not Specified 105 428",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "6170"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc7547914",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Of the 26,347 distinct samples in the union of the two callsets, aggregate-level sharing is permitted for 17,795",
+          "xpath": ".//sec[@id='S2']",
+          "anchored_numbers": [
+            "26",
+            "347"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            6170
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 6170,
+            "denominator": 26347,
+            "reported_pct": 24,
+            "decimals": 0
+          }
+        ]
+      },
+      "input_bindings": {
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Results, African share",
+          "literal": "24"
+        },
+        "reported_percentages.0.count": {
+          "locator": 1,
+          "cell": "Extended Data Table 1, AFR, Combined",
+          "literal": "6170"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 2,
+          "cell": "Results, distinct samples in the union",
+          "literal": "26,347"
+        },
+        "table.0.0": {
+          "locator": 1,
+          "cell": "Extended Data Table 1, AFR, Combined",
+          "literal": "6170"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "The final ancestry composition includes 24% African, 16% Latino, 11% Finnish, 39% non-Finnish European, and 9% other diverse samples from around the world (Extended Data Table 1). No Extended Data Table 1 footnote states an exclusion."
+      },
+      "counterfactual_summary": "6,170/26,347 = 23.42%, which rounds to 23. The ancestry rows' own sum, 26,297, gives 23.46% and also rounds to 23. The other four shares in the sentence (16, 11, 39 and 9) match the Combined column; neither build column fits the whole sentence.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "One descriptive ancestry share, off by about one point.",
+      "severity_tier": "tier3_minor_rounding"
+    }
+  ],
+  "headline_finding_impact": "unclear",
+  "headline_finding_note": "The sealed rows are sample-count totals that differ by 3 to 50 samples. Whether the analysed samples behind the headline estimates match these totals is not shown, so the impact is unclear.",
+  "severity_tier": "tier2_table_arithmetic"
+}
