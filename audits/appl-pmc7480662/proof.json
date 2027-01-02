@@ -1,0 +1,338 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "appl-pmc7480662",
+  "track": "applied-econ",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "work_meta": {
+    "title": "Is happiness U-shaped everywhere? Age and subjective well-being in 145 countries.",
+    "doi": "10.1007/s00148-020-00797-z",
+    "pmcid": "PMC7480662",
+    "pub_year": 2021,
+    "authors": [
+      {
+        "name": "David G Blanchflower",
+        "orcid": "0000-0002-2856-7039",
+        "position": "first"
+      }
+    ],
+    "journal_issn": "0933-1433",
+    "stratum": "stratified_random",
+    "institutions": [
+      {
+        "name": "Dartmouth College",
+        "ror": null
+      }
+    ],
+    "subfield": "Economics",
+    "is_retracted": false,
+    "pmid": "32929308",
+    "journal_name": "Journal of Population Economics"
+  },
+  "plain_summary": "The text and a table disagree by ten years about when life satisfaction is lowest in Luxembourg. The text says age 29 and Table 4 gives age 39. The numbers in that row imply 39.36 years. Rounding cannot explain the difference. This check leaves the broader international claim open.",
+  "headline_finding_impact": "unclear",
+  "headline_finding_note": "The reported lower endpoint of the European country range shifts by ten years. The Luxembourg curve still opens upward. The international conclusion is outside this calculation.",
+  "severity_tier": "tier2_table_arithmetic",
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Midlife age minimum across countries",
+      "location": "Abstract and conclusion",
+      "status": "untested",
+      "reason": "No refit of the international data or test of the underlying shape."
+    },
+    {
+      "role": "abstract",
+      "claim": "Robustness across 145 countries",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "This audit checks one country minimum in the Eurobarometer results."
+    },
+    {
+      "role": "table",
+      "claim": "Age at the controlled minimum in Luxembourg",
+      "location": "Section 6.1 and Table 4",
+      "status": "discrepancy",
+      "check_id": "luxembourg-minimum"
+    },
+    {
+      "role": "table",
+      "claim": "Upper endpoint in Montenegro",
+      "location": "Section 6.1 and Table 4",
+      "status": "inconclusive",
+      "reason": "The prose gives 80 while the table gives 79. The rounding bands for the reported whole years touch and the coefficient precision permits both."
+    },
+    {
+      "role": "methods",
+      "claim": "Pooled age minima with and without controls",
+      "location": "Sections 4 and 6.1 and Tables 3 and 4",
+      "status": "inconclusive",
+      "reason": "The prose indicates 63 and 54, and the tables both show 48. The author also estimates pooled models without the age restriction. The precise pooled samples cannot be matched with confidence."
+    },
+    {
+      "role": "table",
+      "claim": "Denmark and Hungary within-row arithmetic",
+      "location": "Table 3",
+      "status": "inconclusive",
+      "reason": "The two rows have printed minima outside the ranges from coefficient rounding. The source of the inconsistent cells cannot be resolved from these numbers."
+    },
+    {
+      "role": "supplement",
+      "claim": "Possible carryover from a previous manuscript",
+      "location": "NBER working paper 26641, GLO discussion paper 530 and the journal article",
+      "status": "inconclusive",
+      "reason": "An earlier coefficient for Luxembourg yields 29 at the same sample size. An intermediate draft already contains the conflict. Source history cannot trace the manuscript edits or verify identical records."
+    },
+    {
+      "role": "methods",
+      "claim": "Could the age of 29 refer to a different period?",
+      "location": "Section 6.1 and Tables 4 and 5",
+      "status": "explained",
+      "reason": "The statement being checked is a direct account of Table 4. The adjacent 2009–2018 wording occurs when introducing Table 5. The earlier series in Table 5 yields 40 for Luxembourg. There is no separate country estimate attached to the wording about 2009–2018."
+    }
+  ],
+  "checks": [
+    {
+      "id": "luxembourg-minimum",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "description": "Section 6.1 and the Luxembourg row of Table 4 report different ages for the minimum of the same controlled country curve. The check compares the two printed ages directly.",
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "Age at the minimum of the fitted quadratic in four-step life satisfaction",
+            "arm": "Luxembourg country regression",
+            "time": "Eurobarometer surveys, 2009–2019",
+            "population": "Respondents in Luxembourg under age 70 in Table 4",
+            "adjustment": "Country specification with gender, marital status, labor force status and education controls",
+            "scale": "Four-step life satisfaction as a quadratic in age",
+            "unit": "years",
+            "decimals": 0,
+            "location": "Section 6.1, Table 4 discussion, pp. 604 and 606",
+            "value": 29
+          },
+          "right": {
+            "endpoint": "Age at the minimum of the fitted quadratic in four-step life satisfaction",
+            "arm": "Luxembourg country regression",
+            "time": "Eurobarometer surveys, 2009–2019",
+            "population": "Respondents in Luxembourg under age 70 in Table 4",
+            "adjustment": "Country specification with gender, marital status, labor force status and education controls",
+            "scale": "Four-step life satisfaction as a quadratic in age",
+            "unit": "years",
+            "decimals": 0,
+            "location": "Table 4, Luxembourg, Age minimum on p. 587",
+            "value": 39
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Section 6.1, lower endpoint of the country range, Luxembourg",
+          "literal": "29"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 4, Luxembourg, final column, age in years",
+          "literal": "39"
+        }
+      },
+      "source_locator": {
+        "source_id": "paper",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='Sec12']/p[@id='Par101']",
+        "verbatim_quote": "the minima ranging from 29 for Luxembourg to 80 in Montenegro",
+        "anchored_numbers": [
+          "29",
+          "80"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']//tbody/tr[14]",
+          "verbatim_quote": "Luxembourg − 0.01417 5.86 0.00018 6.56 19,087 39",
+          "anchored_numbers": [
+            "− 0.01417",
+            "0.00018",
+            "19,087",
+            "39"
+          ]
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='Sec12']/p[@id='Par101']",
+          "verbatim_quote": "Table 4 repeats the exercise adding controls",
+          "anchored_numbers": [
+            "4"
+          ]
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']/caption",
+          "verbatim_quote": "2009–2019 Eurobarometers with controls for gender, marital and labor force status, and education and age < 70",
+          "anchored_numbers": [
+            "70"
+          ]
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']//thead/tr",
+          "verbatim_quote": "Age T -statistic Age 2 T -statistic N Age minimum",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": ".//p[@id='Par63']",
+          "verbatim_quote": "re-estimate for individual countries including the gender, education, and marital and labor force status control variables with the age of respondents limited to those under the age of 70",
+          "anchored_numbers": [
+            "70"
+          ]
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": ".//p[@id='Par68']",
+          "verbatim_quote": "dividing the age coefficient by the Age 2 coefficient multiplied by 2.",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']//tbody/tr[39]",
+          "verbatim_quote": "Montenegro − 0.02060 3.70 0.00013 1.91 9,434 79",
+          "anchored_numbers": [
+            "79"
+          ]
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab3']//tbody/tr[14]",
+          "verbatim_quote": "Luxembourg − 0.01651 9.08 0.00019 8.96 19,109 43",
+          "anchored_numbers": [
+            "19,109",
+            "43"
+          ]
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": ".//p[@id='Par91']",
+          "verbatim_quote": "each sample pooled across countries with age unrestricted",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='Sec12']/p[@id='Par100']",
+          "verbatim_quote": "pooled samples across all countries without controls. There is a minimum in midlife at age 63.",
+          "anchored_numbers": [
+            "63"
+          ]
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab3']//tbody/tr[1]",
+          "verbatim_quote": "Without controls − 0.02030 79.20 0.00021 62.23 1,024,762 48",
+          "anchored_numbers": [
+            "48"
+          ]
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']//tbody/tr[1]",
+          "verbatim_quote": "With controls − 0.03085 81.28 0.000322 75.04 1,023,015 48",
+          "anchored_numbers": [
+            "48"
+          ]
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab4']//tbody/tr[2]",
+          "verbatim_quote": "+ 8 cohort dummies − 0.02454 35.50 0.000263 35.92 1,023,015 47",
+          "anchored_numbers": [
+            "47"
+          ]
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": ".//fn[@id='Fn3']/p[@id='Par6']",
+          "verbatim_quote": "Luxembourg 37, Malta 48",
+          "anchored_numbers": [
+            "37"
+          ]
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": ".//p[@id='Par4']",
+          "verbatim_quote": "which found the U-shape in 132 countries",
+          "anchored_numbers": [
+            "132"
+          ]
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='Sec12']/p[@id='Par95']",
+          "verbatim_quote": "forty-two sweeps of the EB for the years 2009–2019 for those age under 70",
+          "anchored_numbers": [
+            "70"
+          ]
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='Sec12']/p[@id='Par102']",
+          "verbatim_quote": "using these EB files from 2009 to 2019",
+          "anchored_numbers": [
+            "2009",
+            "2019"
+          ]
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='Sec12']/p[@id='Par103']",
+          "verbatim_quote": "Table 5 now checks if the findings for the period 2009–2018",
+          "anchored_numbers": [
+            "5"
+          ]
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab5']/caption",
+          "verbatim_quote": "Mannheim Trends File, 1973–2002, Eurobarometers",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "paper",
+          "source_kind": "jats_xml",
+          "xpath": ".//table-wrap[@id='Tab5']//tbody/tr[13]",
+          "verbatim_quote": "Luxembourg − 0.01270 4.74 0.00016 5.12 18,271 40",
+          "anchored_numbers": [
+            "40"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "matched_context": "The paragraph links directly to Table 4. It describes the pooled equation and the cohort row separately before giving the endpoints of the country range. The caption and the country method agree on age under 70 and the same controls. There is exactly one Luxembourg row. All 37 country rows were checked.",
+        "alternative_explanation_checked": "The Luxembourg coefficients imply 39.36 years and a rounding range of 38.28 to 40.50. Even a full last decimal of uncertainty cannot yield 29. Table 3 without personal controls gives 43. The multi-survey list in footnote 3 is a different summary. An earlier working paper contains 29 with a different linear coefficient. This explains how the result might differ across versions, but the history of the text is unverified. A reference to 2009–2018 introduces Table 5. The paragraph containing the Luxembourg statement points only to Table 4. Its caption and the neighboring figure point to 2009–2019. Table 5 studies 1973–2002 and reports 40 for Luxembourg."
+      },
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "unclear",
+      "counterfactual": "Keep the published table and its model fixed. If the Luxembourg endpoint in the paragraph were 39, the matched comparison would pass. This isolates the discrepancy between two descriptions. It leaves the positive curvature intact and does not determine the correct underlying regression."
+    }
+  ]
+}
