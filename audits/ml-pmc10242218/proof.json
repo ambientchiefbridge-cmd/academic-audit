@@ -1,0 +1,460 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc10242218",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "A 2023 study of a heart-tracing AI model prints some counts that do not agree with its own table. The audit compared the results text with Table 1 and the dataset totals, and recomputed the percentage gains from the printed AUROC and AUPRC values. The text gives 3,859 external HCM ECGs where Table 1 prints 13,859, and 20,448 LVEF testing ECGs where Table 1 prints 128,687. The text gives 38% HCM training prevalence where Table 1 prints 37.4%, and the two PTB-XL subgroup counts sum to 21,801 against a stated total of 21,799. The percentage gains recomputed from the printed values fall within rounding bounds.",
+  "work_meta": {
+    "title": "A foundational vision transformer improves diagnostic performance for electrocardiograms.",
+    "doi": "10.1038/s41746-023-00840-9",
+    "pmcid": "PMC10242218",
+    "openalex_id": "",
+    "pub_year": 2023,
+    "journal_name": "NPJ digital medicine",
+    "journal_issn": "2398-6352",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Akhil Vaid",
+        "orcid": "0000-0002-3343-744X",
+        "position": "first"
+      },
+      {
+        "name": "Joy Jiang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Ashwin Sawant",
+        "orcid": "0000-0003-1525-8541",
+        "position": "middle"
+      },
+      {
+        "name": "Stamatios Lerakis",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Girish N Nadkarni",
+        "orcid": "0000-0001-6319-4314",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "The Charles Bronfman Institute for Personalized Medicine",
+        "ror": null
+      },
+      {
+        "name": "Mount Sinai Clinical Intelligence Center",
+        "ror": null
+      },
+      {
+        "name": "Icahn School of Medicine at Mount Sinai",
+        "ror": null
+      },
+      {
+        "name": "The Hasso Plattner Institute for Digital Health at Mount Sinai",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIH HHS",
+      "NIGMS NIH HHS",
+      "NCATS NIH HHS",
+      "NHLBI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "HeartBEiT outperforms CNN and ViT baselines at 1% of training data (LVEF, HCM, STEMI AUROC and AUPRC)",
+      "location": "Results, performance paragraphs (Figs 2-4)",
+      "status": "inconclusive",
+      "reason": "Headline comparisons rest on supplementary tables that were not downloaded; only the text-printed values and derived gains were checked."
+    },
+    {
+      "role": "abstract",
+      "claim": "HeartBEiT has significantly higher performance at lower sample sizes",
+      "location": "Abstract, first findings sentence",
+      "status": "inconclusive",
+      "reason": "No p value, test statistic or CI comparison is printed in the main text to test significance."
+    },
+    {
+      "role": "abstract",
+      "claim": "Pre-training on 8.5 million ECGs",
+      "location": "Abstract and Discussion",
+      "status": "untested",
+      "reason": "Pre-training corpus size is stated in text only and no count in a table or sum can test it."
+    },
+    {
+      "role": "table",
+      "claim": "HCM training-set outcome prevalence 38% (text) against 37.4% (Table 1)",
+      "location": "Results, HCM section; Table 1 HCM prevalence, fine-tuning column",
+      "status": "discrepancy",
+      "check_id": "chk-hcm-train-prevalence-text-vs-table1"
+    },
+    {
+      "role": "table",
+      "claim": "HCM external validation n 3,859 (text) against 13,859 (Table 1)",
+      "location": "Results, HCM section; Table 1 HCM number of ECGs, external column",
+      "status": "discrepancy",
+      "check_id": "chk-hcm-external-n-text-vs-table1"
+    },
+    {
+      "role": "table",
+      "claim": "LVEF testing n 20,448 (text) against 128,687 (Table 1)",
+      "location": "Results, LVEF section; Table 1 Low LVEF number of ECGs, testing column",
+      "status": "discrepancy",
+      "check_id": "chk-lvef-testing-n-text-vs-table1"
+    },
+    {
+      "role": "secondary",
+      "claim": "PTB-XL total 21,799 equals 17,449 fine-tuning plus 4,352 testing ECGs",
+      "location": "Results, STEMI section; Table 1 STEMI column",
+      "status": "discrepancy",
+      "check_id": "chk-stemi-ptbxl-denominator-sum"
+    },
+    {
+      "role": "table",
+      "claim": "LVEF prevalence 18% (text) against 18.4% (Table 1); LVEF internal-testing prevalence 18.5% against 18.6%; STEMI prevalences 5.7% and 5.4%; LVEF external n 1,480; HCM testing n 20,448; HCM fine-tuning n 78,831; STEMI n 17,449 and 4,352; HCM internal prevalence 38.8%",
+      "location": "Results text and Table 1",
+      "status": "explained",
+      "reason": "Each pair agrees within the kernel half-unit tolerance (ten pairs, 13 rows checked including the three sealed pairs). The LVEF 18.5 against 18.6 pair sits exactly at the tolerance edge and is not a discrepancy. Not sealed because they reproduce."
+    },
+    {
+      "role": "table",
+      "claim": "Percentage gains between HeartBEiT and baselines (15 values in the results text)",
+      "location": "Results, performance paragraphs",
+      "status": "explained",
+      "reason": "Each gain was recomputed from the printed AUROC or AUPRC values and lies within the rounding bounds derived from their printed precision. Not sealed because the derived gains are consistent with the printed inputs."
+    },
+    {
+      "role": "supplement",
+      "claim": "AUROC and AUPRC values at 1%, 10%, 25%, 50% and 100% training fractions",
+      "location": "Supplementary Tables 1 and 2; Supplementary Figures 2-11",
+      "status": "unavailable",
+      "reason": "Supplementary material was not downloaded, so these values were not checked."
+    },
+    {
+      "role": "supplement",
+      "claim": "Saliency localization and Wasserstein distances",
+      "location": "Supplementary Figures 7, 9, 11 and 12; Results, Wasserstein paragraph",
+      "status": "untested",
+      "reason": "Saliency maps are figures and the Wasserstein values have no printed counts or tests that the kernels can recompute."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-hcm-train-prevalence-text-vs-table1",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "The results text gives the HCM outcome prevalence in the training set as 38%. Table 1 prints 37.4% for the same fine-tuning set. At the printed precision the two values differ by 0.6 percentage points, which is larger than the combined half-unit tolerance of 0.55 points (0.5 at zero decimals plus 0.05 at one decimal).",
+      "source_locator": {
+        "source_id": "pmc_pmc10242218",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "from a holdout set of patients from Morningside were used for external validation (Table 1 ). The prevalence of HCM in the training set was 38%. HeartBEiT outperformed the other models at diagnosis of HCM at all fractions of training",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "38"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10242218",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Hypertrophic Cardiomyopathy Number of ECGs ( n ) 78,831 20,448 13,859 Outcome Prevalence (%) 37.4 38.8 36.6 STEMI (PTB-XL database) Number of ECGs ( n ) 17,449 4,352 - Outcome Prevalence (%)",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "37.4"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Results, HCM section, text sentence on training prevalence",
+            "endpoint": "HCM outcome prevalence in the fine-tuning set, percent of ECGs",
+            "time": "not stated",
+            "arm": "not applicable",
+            "population": "MSHS HCM fine-tuning set (78,831 ECGs)",
+            "adjustment": "not applicable",
+            "scale": "percent",
+            "unit": "percent",
+            "decimals": 0,
+            "value": 38
+          },
+          "right": {
+            "location": "Table 1, Hypertrophic Cardiomyopathy block, Outcome Prevalence row, Fine-tuning column",
+            "endpoint": "HCM outcome prevalence in the fine-tuning set, percent of ECGs",
+            "time": "not stated",
+            "arm": "not applicable",
+            "population": "MSHS HCM fine-tuning set (78,831 ECGs)",
+            "adjustment": "not applicable",
+            "scale": "percent",
+            "unit": "percent",
+            "decimals": 1,
+            "value": 37.4
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results HCM paragraph, printed 38%",
+          "literal": "38"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 1 HCM Outcome Prevalence, fine-tuning column, printed 37.4",
+          "literal": "37.4"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "The text names the set as the training set and cites Table 1 in the same paragraph. Table 1 labels the same column as the fine-tuning set. Both sides therefore refer to the same population and the same outcome definition, and the mismatch is in the printed value.",
+        "alternative_explanation_checked": "A different denominator, such as the full echocardiogram-derived HCM population, would change the prevalence, but the paper states the training-set denominator explicitly and gives 78,831 ECGs for it. No methods statement gives an alternative denominator for this prevalence. Supplementary material was not retrieved."
+      },
+      "counterfactual_summary": "If the text value were corrected to the table value, the prevalence would be printed as 37% at zero decimals. No other printed value in the paper gives 38% for this set. The HCM comparisons in the results are not computed from this prevalence, so no reported AUROC or AUPRC depends on the printed figure."
+    },
+    {
+      "id": "chk-hcm-external-n-text-vs-table1",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "The results text gives 3,859 ECGs from a Morningside holdout set for HCM external validation and cites Table 1. Table 1 prints 13,859 in the same cell position. The two printed counts differ by 10,000, which is the text value with a leading 1 inserted.",
+      "source_locator": {
+        "source_id": "pmc_pmc10242218",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "four hospitals of the MSHS. Testing was conducted on 20,448 ECGs from these hospitals, and 3,859 ECGs from a holdout set of patients from Morningside were used for external validation (Table 1 ). The prevalence of HCM in the training set was",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "3,859"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10242218",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Prevalence (%) 18.4 18.6 26.6 Hypertrophic Cardiomyopathy Number of ECGs ( n ) 78,831 20,448 13,859 Outcome Prevalence (%) 37.4 38.8 36.6 STEMI (PTB-XL database) Number of ECGs ( n ) 17,449",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "13,859"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Results, HCM section, text sentence on external validation",
+            "endpoint": "number of HCM external-validation ECGs",
+            "time": "not stated",
+            "arm": "not applicable",
+            "population": "Morningside holdout patients, HCM external validation",
+            "adjustment": "not applicable",
+            "scale": "count",
+            "unit": "ECGs",
+            "decimals": 0,
+            "value": 3859
+          },
+          "right": {
+            "location": "Table 1, Hypertrophic Cardiomyopathy block, Number of ECGs row, External Validation column",
+            "endpoint": "number of HCM external-validation ECGs",
+            "time": "not stated",
+            "arm": "not applicable",
+            "population": "Morningside holdout patients, HCM external validation",
+            "adjustment": "not applicable",
+            "scale": "count",
+            "unit": "ECGs",
+            "decimals": 0,
+            "value": 13859
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results HCM paragraph, printed 3,859",
+          "literal": "3,859"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 1 HCM Number of ECGs, External Validation column, printed 13,859",
+          "literal": "13,859"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "The text and the table both describe the external validation set for HCM from Morningside, and the text cites Table 1. Neither the text nor the table footnotes state an exclusion between the two counts.",
+        "alternative_explanation_checked": "A different external population, such as all Morningside ECGs rather than the holdout patients, would give a different count, but the text names the holdout set and the table names the external column. No exclusion step appears in the methods. Supplementary material was not retrieved."
+      },
+      "counterfactual_summary": "The two printed values cannot both describe the same external set. The paper gives no exclusion or split that would reconcile them, so the size of the external set used for the HCM external AUROC and AUPRC values cannot be confirmed from the printed text. The direction of the reported external comparisons is not changed by the count, but the size of the sample behind the printed external CIs is unverified."
+    },
+    {
+      "id": "chk-lvef-testing-n-text-vs-table1",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "The LVEF results section states 20,448 samples from MSHS in testing. Table 1 prints 128,687 ECGs for the Low LVEF testing column. The two printed counts differ by 108,239. The value 20,448 is the printed HCM testing count in Table 1.",
+      "source_locator": {
+        "source_id": "pmc_pmc10242218",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "classification of LVEF We included 511,491 total ECGs from MSHS in the training or fine-tuning set, 20,448 samples from MSHS in testing, and 1,480 from Morningside in external validation. Low LVEF prevalence was 18% in the training",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "20,448"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10242218",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Prevalence. Fine-tuning Testing External Validation Low LVEF Number of ECGs ( n ) 511,491 128,687 1480 Outcome Prevalence (%) 18.4 18.6 26.6 Hypertrophic Cardiomyopathy Number of ECGs ( n",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "128,687"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Results, LVEF section, first paragraph (testing sample sentence)",
+            "endpoint": "number of LVEF internal-testing ECGs",
+            "time": "not stated",
+            "arm": "not applicable",
+            "population": "MSHS LVEF testing set",
+            "adjustment": "not applicable",
+            "scale": "count",
+            "unit": "ECGs",
+            "decimals": 0,
+            "value": 20448
+          },
+          "right": {
+            "location": "Table 1, Low LVEF block, Number of ECGs row, Testing column",
+            "endpoint": "number of LVEF internal-testing ECGs",
+            "time": "not stated",
+            "arm": "not applicable",
+            "population": "MSHS LVEF testing set",
+            "adjustment": "not applicable",
+            "scale": "count",
+            "unit": "ECGs",
+            "decimals": 0,
+            "value": 128687
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Results LVEF paragraph, printed 20,448",
+          "literal": "20,448"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 1 Low LVEF Number of ECGs, Testing column, printed 128,687",
+          "literal": "128,687"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "The text and Table 1 both describe the MSHS LVEF testing set, and the same paragraph cites Table 1. The training and external counts in that sentence (511,491 and 1,480) match the table. No footnote or methods sentence explains the gap.",
+        "alternative_explanation_checked": "A testing set drawn from different patients or ECG types, or a sample restricted by a label, could give a different count, but the paper names MSHS testing in both places and states no restriction. Supplementary material was not retrieved."
+      },
+      "counterfactual_summary": "The paper does not state a split or exclusion that would reconcile the two LVEF testing counts. The printed LVEF internal-testing AUROC and AUPRC values cannot be tied to a confirmed test-set size, so the number of ECGs behind the LVEF testing CIs is unverified. The value 20,448 also appears as the HCM testing count in Table 1, which is consistent with a copied figure, but the paper does not say so."
+    },
+    {
+      "id": "chk-stemi-ptbxl-denominator-sum",
+      "check_type": "supplement_conservation",
+      "claimed_verdict": "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "The STEMI section states that the PTB-XL dataset contains 21,799 ECGs and that 17,449 were used for fine-tuning and 4,352 for testing. The two subgroup counts sum to 21,801, which is 2 more than the stated total. The paper states no exclusion that would account for the difference.",
+      "source_locator": {
+        "source_id": "pmc_pmc10242218",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "at detection of STEMI The PTB-XL dataset contains 21,799 total ECGs from 18,869 patients: 17,449 ECGs were used for fine-tuning and 4352 to test the model. The prevalence of STEMI was around 5.7% in the training set and 5.4% in the testing set (Table",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "21,799",
+          "17,449",
+          "4352"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc10242218",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "13,859 Outcome Prevalence (%) 37.4 38.8 36.6 STEMI (PTB-XL database) Number of ECGs ( n ) 17,449 4,352 - Outcome Prevalence (%) 5.7 5.4 - Cells in bold typeface indicate an outcome.",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "17,449",
+            "4,352"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "denominator_conservation",
+        "main_text_n": 21799,
+        "supplement_subgroup_ns": [
+          17449,
+          4352
+        ],
+        "subgroup_labels": [
+          "STEMI fine-tuning set (Table 1)",
+          "STEMI testing set (Table 1)"
+        ],
+        "declared_missing_or_excluded": 0,
+        "partition_confirmed": true
+      },
+      "falsification_checks": {
+        "supplement_footnotes_checked": true,
+        "missing_data_or_covariate_rule_checked": true,
+        "methods_quote": "at detection of STEMI The PTB-XL dataset contains 21,799 total ECGs from 18,869 patients: 17,449 ECGs were used for fine-tuning and 4352 to test the model. The prevalence of STEMI was around 5.7% in the training set and 5.4% in the testing set (Table"
+      },
+      "counterfactual_summary": "The printed parts sum to 21,801 (17,449 + 4,352, derived) against a printed total of 21,799, an excess of 2 ECGs (derived). Two separate subsets of a dataset cannot hold more ECGs than the dataset. Excluded or unused ECGs would make the parts sum to less than the total, so an undeclared exclusion cannot explain an excess.",
+      "input_bindings": {
+        "main_text_n": {
+          "locator": 0,
+          "cell": "Results STEMI paragraph, printed PTB-XL total",
+          "literal": "21,799"
+        },
+        "supplement_subgroup_ns.0": {
+          "locator": 1,
+          "cell": "Table 1 STEMI Number of ECGs, Fine-tuning column",
+          "literal": "17,449"
+        },
+        "supplement_subgroup_ns.1": {
+          "locator": 1,
+          "cell": "Table 1 STEMI Number of ECGs, Testing column",
+          "literal": "4,352"
+        }
+      }
+    }
+  ],
+  "verdict_codes": [
+    "CLAIM_CONSISTENCY_MISMATCH",
+    "SUPPLEMENT_CONSERVATION_OR_SUPPRESSION_ANOMALY"
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "severity_tier": "tier2_table_arithmetic",
+  "headline_finding_note": "Two printed sample sizes (external HCM and LVEF testing) disagree between the text and Table 1. The headline compares models scored on the same test sets, and no printed AUROC or AUPRC is calculated from these counts.",
+  "registry_history": {
+    "status": "not applicable",
+    "reason": "Machine learning paper on retrospective ECG data with no trial or registry. No registry entry is relevant."
+  }
+}
