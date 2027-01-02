@@ -1,0 +1,708 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "psyc-pmc5856824",
+  "track": "psych-behavior",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "affects_headline",
+  "headline_finding_note": "The full-model and Parkinson accuracies cannot be reconciled with the TPR and FPR printed beside them. The pain row is unsealed because class-weighted average rates could reconcile it.",
+  "severity_tier": "tier1_headline_structural",
+  "plain_summary": "This machine-learning study reports how well a classifier separates patients from healthy controls, and two of its accuracy figures do not fit the error rates printed beside them. The full model prints 87.60% accuracy, but its sensitivity of 0.87 and false-positive rate of 0.29 imply about 79.2%. The Parkinson model prints 94.34%, but its rates of 0.93 and 0.11 imply about 89.4%. The Methods also give 264 tinnitus subjects where Table 1 gives 153. The depression accuracy and the overall mean age of the 541 subjects reproduce.",
+  "work_meta": {
+    "title": "Thalamocortical dysrhythmia detected by machine learning.",
+    "doi": "10.1038/s41467-018-02820-0",
+    "pmcid": "PMC5856824",
+    "openalex_id": "",
+    "pub_year": 2018,
+    "journal_name": "Nature communications",
+    "journal_issn": "2041-1723",
+    "subfield": "Psychology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Sven Vanneste",
+        "orcid": "0000-0003-1513-5752",
+        "position": "first"
+      },
+      {
+        "name": "Jae-Jin Song",
+        "orcid": "0000-0002-6631-3232",
+        "position": "middle"
+      },
+      {
+        "name": "Dirk De Ridder",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "The University of Texas at Dallas",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Pain model: accuracy 92.53%, TPR 0.93, FPR 0.21",
+      "location": "Results, pain paragraph",
+      "status": "inconclusive",
+      "reason": "Read as per-class rates, the printed values imply an accuracy of 0.8219. Read as class-weighted averages (the Weka summary row), TPR equals accuracy (0.9253 prints as 0.93), FPR 0.21 is feasible and the printed kappa of 0.78 fits. The paper does not say which Weka output row it used, so the averaging convention is open and the row is not sealed."
+    },
+    {
+      "role": "primary",
+      "claim": "Full model: 87.60% of subjects correctly classified, TPR 0.87, FPR 0.29",
+      "location": "Results, full-model paragraph",
+      "status": "discrepancy",
+      "check_id": "chk-ml-full-accuracy"
+    },
+    {
+      "role": "primary",
+      "claim": "Parkinson model: 94.34% of Parkinson patients classified correctly, TPR 0.93, FPR 0.11",
+      "location": "Results, Parkinson paragraph",
+      "status": "discrepancy",
+      "check_id": "chk-ml-pd-accuracy"
+    },
+    {
+      "role": "secondary",
+      "claim": "Classifier Methods: 264 tinnitus subjects analysed separately",
+      "location": "Methods, classifier paragraph; Table 1",
+      "status": "discrepancy",
+      "check_id": "chk-tinnitus-n-methods-vs-table1"
+    },
+    {
+      "role": "secondary",
+      "claim": "Kappa statistics for the five models",
+      "location": "Results, accuracy paragraphs",
+      "status": "inconclusive",
+      "reason": "At the printed accuracies and class sizes the largest possible kappa is 0.753 for the full model, 0.757 for Parkinson and 0.234 for depression, against printed 0.65, 0.83 and 0.54. No kernel mode tests kappa, so these are reported, not sealed."
+    },
+    {
+      "role": "secondary",
+      "claim": "Depression model: accuracy 75.40%, TPR 0.75, FPR 0.25",
+      "location": "Results, depression paragraph",
+      "status": "pass",
+      "check_id": "chk-ml-depression-accuracy"
+    },
+    {
+      "role": "secondary",
+      "claim": "Tinnitus model: accuracy 87.71%, TPR 0.82, FPR 0.08",
+      "location": "Results, tinnitus paragraph",
+      "status": "inconclusive",
+      "reason": "The kernel tolerance (0.008) passes the gap of 0.0062, but the printed values sit outside their own rounding bounds (implied accuracy 0.8783 to 0.8883); listed in the report, not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 overall age: mean 48.43 for 541 subjects",
+      "location": "Table 1, Methods participants",
+      "status": "pass",
+      "check_id": "chk-table1-age-weighted-mean"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 overall age SD 12.35",
+      "location": "Methods participants",
+      "status": "inconclusive",
+      "reason": "Recomputed pooled SD 12.42 is outside the kernel's feasible range (12.416 to 12.427 before tolerance); the kernel's 2 percent tolerance passes it, so not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 tinnitus type: pure tone 61 and narrow band noise 87 against N 153",
+      "location": "Table 1, Tinnitus type row",
+      "status": "inconclusive",
+      "reason": "Sum 148 is 5 short of N 153; the paper prints no missing count for this item and does not state that it is complete, so it is not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 gender totals 245 women and 296 men",
+      "location": "Table 1, Gender row; Methods",
+      "status": "explained",
+      "reason": "Column sums reproduce the text totals; counts only, so not a substantive check on its own."
+    },
+    {
+      "role": "secondary",
+      "claim": "Control non-TCD group: 45 obese participants, 31 women and 4 men",
+      "location": "Methods, control group",
+      "status": "inconclusive",
+      "reason": "Sex counts sum to 35, 10 short of 45, and changing one digit (3 to 4) would close it. The total is printed only as the word Forty-five, so it cannot be bound as a numeric source token for a kernel check; reported, not sealed."
+    },
+    {
+      "role": "secondary",
+      "claim": "Group EEG length comparison: F = 0.88, p = 0.48",
+      "location": "Results, Table 1 and EEG recording",
+      "status": "explained",
+      "reason": "Recomputed p 0.4756 with F(4, 536), degrees of freedom from five printed groups and N 541; the derived df cannot be bound to a printed token, so it is recorded by hand."
+    },
+    {
+      "role": "secondary",
+      "claim": "Conjunction analysis: Z = 2.15, p < 0.05",
+      "location": "Results, conjunction analysis",
+      "status": "explained",
+      "reason": "Two-sided p for z = 2.15 is 0.0316 (recomputed), consistent with p < 0.05; recorded by hand."
+    },
+    {
+      "role": "secondary",
+      "claim": "Whole-brain and ANOVA F values (for example F = 4.44, p < 0.001)",
+      "location": "Results, whole-brain analysis",
+      "status": "inconclusive",
+      "reason": "No numerator or denominator df are printed. With a numerator df of 1, F = 4.44 has p between 0.035 and 0.282 at any denominator df, so p < 0.001 would need a larger numerator df. Not testable without the df."
+    },
+    {
+      "role": "secondary",
+      "claim": "Cross-frequency coupling F values with p (for example F = 18.11, p < .001)",
+      "location": "Results, cross-frequency coupling",
+      "status": "inconclusive",
+      "reason": "No df printed; not testable."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract summary of TCD pattern across four disorders",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "The abstract restates the results; the statistics are checked where they appear in the results."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Information: weighted-model comparison, obese-group anthropometrics, Supplementary Fig. 1 to 4",
+      "location": "Supplementary Information",
+      "status": "unavailable",
+      "reason": "Supplementary Information was not retrieved; only the article full text and its Table 1 were cached."
+    },
+    {
+      "role": "figure",
+      "claim": "Figures 1 to 8 (power spectra, sLORETA maps, coupling plots)",
+      "location": "Figures",
+      "status": "unavailable",
+      "reason": "Figure images were not retrieved; values read off figures are not used."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-ml-full-accuracy",
+      "claim": "Full model: printed 87.60% of subjects correctly classified, against the printed TPR 0.87 and FPR 0.29 with 277 disorder and 264 healthy subjects.",
+      "description": "Results, full model paragraph. Printed accuracy 87.60% (sd 1.21), TPR 0.87 (sd 0.02), FPR 0.29 (sd 0.01). Disorder subjects are the sum of the four Table 1 patient groups (153 + 78 + 31 + 15 = 277); healthy controls 264. The Figure 4 caption prints the same 277.",
+      "claimed_verdict": "ML_METRIC_OR_NOTEBOOK_IMPOSSIBILITY",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc5856824",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "full model (including tinnitus, pain, Parkinson, depression), 87.60% (sd = 1.21) of the subjects were correctly classified in comparison to a random model 55.15% (sd = 2.50) ( F = 2733.02,",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "87.60",
+          "1.21"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5856824",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "a random model 55.15% (sd = 2.50) ( F = 2733.02, p < 0.001). The TPR of the model ( M = 0.87, sd = 0.02) in comparison to a random model ( M = 0.50,",
+          "xpath": ".//sec[@id='Sec2']"
+        },
+        {
+          "source_id": "pmc_pmc5856824",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "( M = 0.50, sd = 0.02) was higher ( F = 5606.06, p < 0.001). The FPR was on average 0.29 (sd = 0.01) for the full model, while for the random model the average was 0.50 (sd = 0.01)",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "0.29",
+            "0.01"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5856824",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1 Patient characteristics Healthy ( N = 264) Tinnitus ( N = 153) Pain ( N = 78) Parkinson disease ( N = 31) Depression ( N =",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "264",
+            "153"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5856824",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "to generate a prediction model and to model accuracy values. This was done 100 times, and the resulting randomized model accuracy statistics were",
+          "xpath": ".//sec[@id='Sec8']",
+          "anchored_numbers": [
+            "100"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5856824",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "classification method (see Supplementary Material for more information). A tenfold cross-validation was performed on the full data set. Cross-validation is a technique in which the data set is divided",
+          "xpath": ".//sec[@id='Sec8']"
+        },
+        {
+          "source_id": "pmc_pmc5856824",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "insula (Fig. 4 ). Fig. 4 Support vector machine learning differentiates between thalamocortical dysrhythmia disorder ( N = 277) including tinnitus, pain, Parkinson, and depression vs. healthy controls subjects ( N = 264).",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "277"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "full model accuracy, printed as 87.60%",
+          "literal": "87.60",
+          "operation": "ratio",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "printed percentage 87.60",
+              "literal": "87.60"
+            },
+            {
+              "locator": 4,
+              "cell": "constant 100 from the randomization passage",
+              "literal": "100"
+            }
+          ]
+        },
+        "reported_recall": {
+          "locator": 1,
+          "cell": "full model TPR, printed as 0.87",
+          "literal": "0.87"
+        },
+        "n_negative": {
+          "locator": 3,
+          "cell": "healthy control N, Table 1",
+          "literal": "264"
+        },
+        "n_positive": {
+          "locator": 6,
+          "cell": "Figure 4 caption, disorder N",
+          "literal": "277"
+        }
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.876,
+        "reported_recall": 0.87,
+        "reported_specificity": 0.71,
+        "n_positive": 277,
+        "n_negative": 264,
+        "decimals": 2,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "metric_scale_and_averaging_checked": "Accuracy, TPR and FPR are printed as percentages or proportions on a common 0 to 1 scale, and the check converts them to proportions before the algebra. The values are averages over repeated cross-validation, and the accuracy relation is linear in the averaged rates for fixed class sizes, so averaging does not remove the gap. The unweighted fold-averaging alternative was also run (see the counterfactual summary). The Methods define TPR as correctly classified positives over all positives. The other convention, class-weighted averages as printed in the Weka summary row, was also tested and does not reconcile the printed values.",
+        "reimplementation_or_split_disclosure_searched": "Methods state tenfold cross-validation on the full data set with the Weka logistic classifier and default settings; no reimplementation is disclosed. The weighted-model comparison is said to be in the Supplementary Material, which was not retrieved, so it could not be checked.",
+        "table_or_methods_quote": "A tenfold cross-validation was performed on the full data set."
+      },
+      "headline_finding_impact": "affects_headline",
+      "severity_tier": "tier1_headline_structural",
+      "headline_finding_note": "The full-model accuracy is the paper's single summary of classification of all disorders against healthy controls.",
+      "counterfactual_summary": "Printed values: accuracy 87.60%, TPR 0.87, FPR 0.29, healthy N 264. Derived: specificity 0.71 (1 minus the printed FPR) and disorder N 277 (153 + 78 + 31 + 15 from Table 1, also printed in the Figure 4 caption). Prevalence 0.5120. The accuracy identity gives 0.7919, a gap of 0.0841; the kernel tolerance is 0.008. Over the rounding bounds of TPR and specificity the implied accuracy lies between 0.7869 and 0.7969. Reaching 87.60% would need a disorder prevalence of 1.037, which is above 1 and so impossible: 87.60% exceeds the larger of the printed TPR (0.87) and specificity (0.71), and no class balance can produce that. Benign alternative 1, balanced weighting: 0.7900, still short. Benign alternative 2, fold averaging: the largest pooled TPR compatible with the printed average is 0.8782 and the largest averaged accuracy is 0.8006, still below 0.8760. Benign alternative 3, other denominators: with the 45 obese participants added to the healthy group, the kernel returns the same verdict. Benign alternative 4, class-weighted average rates (the Weka summary row): the weighted TPR then equals accuracy, so it would print as 0.88 rather than 0.87, and with 277 and 264 subjects at 87.60% accuracy the weighted FPR can only lie between 0.118 and 0.130, against the printed 0.29."
+    },
+    {
+      "id": "chk-ml-pd-accuracy",
+      "claim": "Parkinson model: printed 94.34% classified correctly, against the printed TPR 0.93 and FPR 0.11 with 31 Parkinson and 264 healthy subjects.",
+      "description": "Results, Parkinson paragraph. The sentence gives 94.34% (sd 1.81) of Parkinson patients classified correctly. Read as accuracy, the check uses the printed TPR 0.93 and FPR 0.11 with class sizes 31 and 264 from Table 1. The same sentence read as TPR conflicts with the printed TPR 0.93 directly.",
+      "claimed_verdict": "ML_METRIC_OR_NOTEBOOK_IMPOSSIBILITY",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc5856824",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "panel). For Parkinson’s disease, SVM learning obtains a model that classifies on average 94.34% (sd = 1.81) of the Parkinson patients correctly in comparison to a random model 46.56% (sd = 2.17) ( F = 5687.61,",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "94.34",
+          "1.81"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5856824",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "a random model 46.56% (sd = 2.17) ( F = 5687.61, p < 0.001). The TPR of the Parkinson model was on average 0.93 (sd = 0.02) and the false-positive rate was 0.11 (sd = 0.01). In comparison to the random model, the TPR was",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "0.93",
+            "0.02",
+            "0.11"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5856824",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Patient characteristics Healthy ( N = 264) Tinnitus ( N = 153) Pain ( N = 78) Parkinson disease ( N = 31) Depression ( N = 15) Gender 152/112 79/74 43/35 17/14 5/10 Age 49.51 (12.54) 45.42",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "78",
+            "31",
+            "15"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5856824",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1 Patient characteristics Healthy ( N = 264) Tinnitus ( N = 153) Pain ( N = 78) Parkinson disease ( N = 31) Depression ( N =",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "264",
+            "153"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5856824",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "to generate a prediction model and to model accuracy values. This was done 100 times, and the resulting randomized model accuracy statistics were",
+          "xpath": ".//sec[@id='Sec8']",
+          "anchored_numbers": [
+            "100"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "Parkinson model percentage, printed as 94.34%",
+          "literal": "94.34",
+          "operation": "ratio",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "printed percentage 94.34",
+              "literal": "94.34"
+            },
+            {
+              "locator": 4,
+              "cell": "constant 100 from the randomization passage",
+              "literal": "100"
+            }
+          ]
+        },
+        "reported_recall": {
+          "locator": 1,
+          "cell": "Parkinson model TPR, printed as 0.93",
+          "literal": "0.93"
+        },
+        "n_positive": {
+          "locator": 2,
+          "cell": "Parkinson N, Table 1",
+          "literal": "31"
+        },
+        "n_negative": {
+          "locator": 3,
+          "cell": "healthy control N, Table 1",
+          "literal": "264"
+        }
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.9434,
+        "reported_recall": 0.93,
+        "reported_specificity": 0.89,
+        "n_positive": 31,
+        "n_negative": 264,
+        "decimals": 2,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "metric_scale_and_averaging_checked": "Accuracy, TPR and FPR are printed as percentages or proportions on a common 0 to 1 scale, and the check converts them to proportions before the algebra. The values are averages over repeated cross-validation, and the accuracy relation is linear in the averaged rates for fixed class sizes, so averaging does not remove the gap. The unweighted fold-averaging alternative was also run (see the counterfactual summary). The Methods define TPR as correctly classified positives over all positives. The other convention, class-weighted averages as printed in the Weka summary row, was also tested and does not reconcile the printed values.",
+        "reimplementation_or_split_disclosure_searched": "Methods state tenfold cross-validation on the full data set with the Weka logistic classifier and default settings; no reimplementation is disclosed. The weighted-model comparison is said to be in the Supplementary Material, which was not retrieved, so it could not be checked.",
+        "table_or_methods_quote": "A tenfold cross-validation was performed on the full data set."
+      },
+      "headline_finding_impact": "affects_headline",
+      "severity_tier": "tier1_headline_structural",
+      "headline_finding_note": "The Parkinson result is one of the four disorder-specific classification results the paper reports.",
+      "counterfactual_summary": "Printed values: 94.34%, TPR 0.93, FPR 0.11, N 31 and 264. Derived: specificity 0.89 (1 minus the printed FPR) and prevalence 0.1051 (31 of 295). The accuracy identity gives 0.8942, a gap of 0.0492; the kernel tolerance is 0.008. Over the rounding bounds of TPR and specificity the implied accuracy lies between 0.8892 and 0.8992. Because 94.34% is above both the printed TPR (0.93) and the printed specificity (0.89), no class balance can produce it: the prevalence needed is 1.335. Benign alternative 1, balanced weighting: 0.9100, still short. Benign alternative 2, fold averaging: with 31 positives in ten stratified folds (one fold of four, nine of three), the largest pooled TPR compatible with the printed average is 0.9371 and the largest averaged accuracy is 0.9008, still below 0.9434. Benign alternative 3, other denominators: with the 45 obese participants added to the negatives, the kernel returns the same verdict. Reading the sentence as TPR instead gives a conflict with the printed TPR 0.93 of 1.34 points, beyond the rounding of both values; the accuracy reading is the one the kernel can test. Benign alternative 4, class-weighted average rates (the Weka summary row): the weighted TPR then equals accuracy, so 94.34% would print as 0.94, against the printed 0.93."
+    },
+    {
+      "id": "chk-tinnitus-n-methods-vs-table1",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "claim": "Number of tinnitus subjects: 264 in the classifier Methods, 153 in Table 1.",
+      "description": "The classifier Methods state a separate analysis of 264 tinnitus subjects; Table 1 prints Tinnitus (N = 153). 264 is the printed number of healthy controls.",
+      "source_locator": {
+        "source_id": "pmc_pmc5856824",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "frequency bands for the model (i.e., Full model). The analysis was also conducted separately for 264 tinnitus subjects, 78 subjects with chronic pain, 31 subjects with Parkinson’s disease, and 15 subjects with",
+        "xpath": ".//sec[@id='Sec8']",
+        "anchored_numbers": [
+          "264"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5856824",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1 Patient characteristics Healthy ( N = 264) Tinnitus ( N = 153) Pain ( N = 78) Parkinson disease ( N = 31) Depression ( N =",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "153"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "location": "Methods, classifier paragraph",
+            "endpoint": "number of tinnitus subjects",
+            "time": "not applicable",
+            "arm": "tinnitus",
+            "population": "study database",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "subjects",
+            "decimals": 0,
+            "value": 264
+          },
+          "right": {
+            "location": "Table 1, column header",
+            "endpoint": "number of tinnitus subjects",
+            "time": "not applicable",
+            "arm": "tinnitus",
+            "population": "study database",
+            "adjustment": "none",
+            "scale": "count",
+            "unit": "subjects",
+            "decimals": 0,
+            "value": 153
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Methods, classifier paragraph, tinnitus subjects",
+          "literal": "264"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 1 column header, Tinnitus N",
+          "literal": "153"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both statements give the number of tinnitus subjects in the study database. The other three group sizes in the same Methods sentence (78, 31, 15) match Table 1.",
+        "alternative_explanation_checked": "No second tinnitus sample is described. The participants paragraph and the Figure 2 caption both give 153 tinnitus subjects, and 264 is the healthy control N, so the Methods sentence is the outlier."
+      },
+      "counterfactual_summary": "With 153 the sentence agrees with Table 1, the participants paragraph and the total of 541 subjects. With 264 the five groups would sum to 652. The mismatch is consistent with the healthy control N being typed in place of the tinnitus N."
+    },
+    {
+      "id": "chk-ml-depression-accuracy",
+      "claim": "Depression model: printed accuracy 75.40% consistent with printed TPR 0.75 and FPR 0.25 at 15 depression and 264 healthy subjects.",
+      "description": "Results, depression paragraph. Printed accuracy 75.40% (sd 1.76), TPR 0.75 (sd 0.02), FPR 0.25 (sd 0.02).",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "stem_metrics_forensics",
+      "source_locator": {
+        "source_id": "pmc_pmc5856824",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "“Parkinson” panel). Our depression model shows it was able to classify on average 75.40% (sd = 1.76) in comparison to a random model at 52.58% (sd = 1.58) ( F =",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "75.40",
+          "1.76"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5856824",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "random model at 52.58% (sd = 1.58) ( F = 1699.06, p < 0.001). The TPR of the depression model ( M = 0.75, sd = 0.02) was significant in comparison to the random model ( M = 0.54,",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "0.75",
+            "0.02"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5856824",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "random model ( M = 0.54, sd = 0.01) ( F = 1707.00, p < 0.001). The FPR was on average 0.25 (sd = 0.02) for the depression model, while for the random model it was on average 0.45 (sd = 0.01)",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "0.25",
+            "0.02"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5856824",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Patient characteristics Healthy ( N = 264) Tinnitus ( N = 153) Pain ( N = 78) Parkinson disease ( N = 31) Depression ( N = 15) Gender 152/112 79/74 43/35 17/14 5/10 Age 49.51 (12.54) 45.42",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "78",
+            "31",
+            "15"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5856824",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1 Patient characteristics Healthy ( N = 264) Tinnitus ( N = 153) Pain ( N = 78) Parkinson disease ( N = 31) Depression ( N =",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "264",
+            "153"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5856824",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "to generate a prediction model and to model accuracy values. This was done 100 times, and the resulting randomized model accuracy statistics were",
+          "xpath": ".//sec[@id='Sec8']",
+          "anchored_numbers": [
+            "100"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "reported_accuracy": {
+          "locator": 0,
+          "cell": "depression model accuracy, printed as 75.40%",
+          "literal": "75.40",
+          "operation": "ratio",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "printed percentage 75.40",
+              "literal": "75.40"
+            },
+            {
+              "locator": 5,
+              "cell": "constant 100 from the randomization passage",
+              "literal": "100"
+            }
+          ]
+        },
+        "reported_recall": {
+          "locator": 1,
+          "cell": "depression model TPR, printed as 0.75",
+          "literal": "0.75"
+        },
+        "n_positive": {
+          "locator": 3,
+          "cell": "depression N, Table 1",
+          "literal": "15"
+        },
+        "n_negative": {
+          "locator": 4,
+          "cell": "healthy control N, Table 1",
+          "literal": "264"
+        }
+      },
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_accuracy": 0.754,
+        "reported_recall": 0.75,
+        "reported_specificity": 0.75,
+        "n_positive": 15,
+        "n_negative": 264,
+        "decimals": 2,
+        "is_percent": false
+      },
+      "falsification_checks": {
+        "methods_quote": "A tenfold cross-validation was performed on the full data set."
+      },
+      "counterfactual_summary": "Printed accuracy 75.40%, TPR 0.75, FPR 0.25; derived specificity 0.75. The identity gives 0.7500 against the printed 0.7540, a gap of 0.0040, inside the kernel tolerance of 0.008. Rounding bounds of TPR and specificity give 0.7450 to 0.7550, which contains the printed value. Balanced weighting gives the same 0.75. The check is a pass and is recorded as such."
+    },
+    {
+      "id": "chk-table1-age-weighted-mean",
+      "claim": "Table 1 age: the five group means, weighted by their Ns, reproduce the overall mean 48.43 printed for the 541 subjects.",
+      "description": "Table 1 age row and the Methods participant sentence. Raw (unadjusted) group means, so the weighted-mean identity applies. The printed overall SD is not tested in this check, see the report.",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "check_type": "table_ratio_and_subgroup",
+      "source_locator": {
+        "source_id": "pmc_pmc5856824",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "31) Depression ( N = 15) Gender 152/112 79/74 43/35 17/14 5/10 Age 49.51 (12.54) 45.42 (12.30) 47.39 (10.26) 56.62 (12.32) 48.51 (13.23) Tinnitus Type Lateralization Tinnitus stress Loudness Mean hearing",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "49.51",
+          "12.54",
+          "45.42",
+          "12.30",
+          "47.39",
+          "10.26"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5856824",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1 Patient characteristics Healthy ( N = 264) Tinnitus ( N = 153) Pain ( N = 78) Parkinson disease ( N = 31) Depression ( N =",
+          "xpath": ".//table-wrap[@id='Tab1']",
+          "anchored_numbers": [
+            "264",
+            "153"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5856824",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Methods Participants The database for this study consists of 541 subjects (245 women and 296 men; 20-75 years of age, M = 48.43; sd =",
+          "xpath": ".//sec[@id='Sec8']",
+          "anchored_numbers": [
+            "541"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "n": 264,
+            "mean": 49.51,
+            "sd": 12.54
+          },
+          {
+            "n": 153,
+            "mean": 45.42,
+            "sd": 12.3
+          },
+          {
+            "n": 78,
+            "mean": 47.39,
+            "sd": 10.26
+          },
+          {
+            "n": 31,
+            "mean": 56.62,
+            "sd": 12.32
+          },
+          {
+            "n": 15,
+            "mean": 48.51,
+            "sd": 13.23
+          }
+        ],
+        "total_n": 541,
+        "total_mean": 48.43,
+        "mean_decimals": 2,
+        "sample_sd": true
+      },
+      "falsification_checks": {
+        "methods_quote": "The database for this study consists of 541 subjects."
+      },
+      "counterfactual_summary": "Weighted group mean = 48.4273 from the five printed means and Ns (N = 541). Printed overall mean 48.43; the difference 0.0027 is inside the half-unit rounding of the printed means. The printed overall SD 12.35 is not included here: the pooled SD from the printed group SDs is 12.4217, and the kernel's feasible range is 12.416 to 12.427 before its 2 percent tolerance."
+    }
+  ],
+  "headline_evidence": {
+    "check_id": "chk-ml-full-accuracy",
+    "primary_claim": "87.60% (sd = 1.21) of the subjects were correctly classified",
+    "reason": "The printed full-model accuracy is higher than both the printed TPR (0.87) and the specificity implied by the printed FPR (0.71), so no class balance can produce it. Class-weighted average rates do not reconcile it either. This accuracy is the paper's single summary of all four disorders against healthy controls.",
+    "reviewed_by": "claude-opus-5-6 review against the kernel output",
+    "corrected_result": "Implied accuracy 0.7919 from the printed rates and class sizes, against the printed 0.8760"
+  }
+}
