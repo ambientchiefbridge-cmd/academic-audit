@@ -1,0 +1,63 @@
+# Audit Report: Association between home smoking and e-cigarette use restrictions and concurrent use behaviors among dual users of cigarettes and e-cigarettes.
+
+- Work ID: `nutr-pmc12461832`
+- Track: `nutrition-epi`
+- DOI: `10.18332/tid/209376`
+- PMCID: `PMC12461832`
+- Journal: Tobacco induced diseases
+
+## Target Work & Canonical Source Anchors
+
+The audited article is a cross-sectional secondary analysis of the baseline survey of the Adult Consumers of Tobacco Study (ACTS), fielded between December 2020 and October 2021. The analysis sample is 250 current dual users of cigarettes and e-cigarettes recruited online. The canonical source is the JATS XML record retrieved from PubMed Central (`pmc_pmc12461832`, SHA-256 `23439a6960afce1f9612eab9d4e7d59b9e52936bd9eec96c06b290490009b5df`). The article prints four tables: Table 1 (joint distribution of home smoking and home e-cigarette use restrictions, with a Pearson chi-squared test and a polychoric correlation), Table 2 (restriction status by socioeconomic characteristics, with chi-squared and Fisher exact p values), Table 3 (bivariate associations with smoking and e-cigarette use behaviors), and Table 4 (adjusted odds ratios from an ordinal regression for concurrent use and a logistic regression for daily e-cigarette use). The regression sample is N = 241 after the nine exclusions stated in the Table 4 footnote. The cached source contains no supplement, and the precheck flagged no retraction, prior scrutiny, or figure reuse.
+
+![Mechanism diagram](diagrams/mechanism.svg)
+
+## Audited Claims & Verbatim Quotes
+
+The audited claims are the percentages in Tables 1 to 3, the chi-squared and Fisher p values in Tables 1 to 3, the adjusted odds ratios and confidence intervals in Table 4, and the matching sentences in the Abstract and Results. The Table 1 row for complete home smoking restrictions reads, in the cached source: "Complete restrictions 28 (23.9) 28 (23.9) 61 (52.2) 117 (46.8)". The Results text repeats the value: "Among those with complete restrictions on smoking (46.8%), 52.2% reported that they could use e-cigarettes anywhere and anytime inside their homes." The Table 2 row for non-Hispanic Black dual users reads "Black, non-Hispanic 11 (36.7) 6 (20.0 13 (43.3) 2 (6.7) 2 (6.7) 26 (86.6)", and the Results text states that 86.6% reported no e-cigarette use restrictions. The Table 2 row for income 25000 to 49999 reads "25000–49999 40 (46.0) 21 (24.1) 26 (29.9) 9 (10.3) 14 (16.1) 64 (77.6)". The Table 4 row for complete smoking restrictions reads "Complete restrictions 2.60 ** 1.30-5.30 2.60 * 1.21-5.49". The verbatim quotes that anchor the sealed checks are the full table bodies with their footnotes, as extracted from the cached XML.
+
+## Deterministic Forensic Verification
+
+Eleven checks are sealed: one discrepancy check and ten checks that reproduce. The discrepancy is in Table 1. Every printed percentage in Table 1 was recomputed from its counts. The complete home smoking restrictions row prints 61 (52.2) over a row total of 117. The exact value is 61/117 = 52.137 (derived), which rounds to 52.1, and the printed value differs from it by 0.063 percentage points, outside the half-unit tolerance of 0.05. The check is sealed as a tier 3 rounding discrepancy with no headline effect. The other 14 percentage cells in Table 1 reproduce at one decimal, as do the total-column and total-row percentages.
+
+Table 2 contains eleven further percentage cells that do not reproduce at one decimal, in nine rows: home smoking, age 35 to 44, 42 (45.1; exact 45.161); home smoking, age 45 and over, 29 (42.7; exact 42.647) and 22 (32.3; exact 32.353); home smoking, income under 25000, 19 (20.6; exact 20.652); home smoking, Hispanic, 5 (21.8; exact 21.739); home e-cigarette use, age 21 to 34, 7 (7.9; exact 7.955) and 15 (17.1; exact 17.045); home e-cigarette use, female, 30 (17.7; exact 17.647); home e-cigarette use, income 25000 to 49999, 64 (77.6; exact 73.563); home e-cigarette use, income 50000 to 99999, 12 (18.7; exact 18.750); and home e-cigarette use, non-Hispanic Black, 26 (86.6; exact 86.667). These cells are not sealed. Table 2 prints no row totals, and each row percentage is computed over the sum of the three counts in its row. The verification grammar binds a denominator with one operation over two printed operands, so a three-group row total cannot be bound. The cells are therefore reported here as unsealed, with the exact values derived from the printed counts. The 77.6 cell is the largest gap, at 4.04 percentage points; the row printed as 77.6 percent sums to 104.0 across the three printed values, which the counts do not support. Eight of the nine rows print percentages that sum to 100.0. In six of those eight the exact values rounded to one decimal sum to 99.9 or 100.1, a pattern consistent with rounding that forces each row to total 100.0. In the other two (home e-cigarette use, age 21 to 34, and home smoking, age 45 and over) the correctly rounded values already sum to 100.0, so forced rounding does not explain them. The paper states no rounding method.
+
+The remaining Table 2 percentages reproduce. Across both blocks, 36 rows were recomputed by hand: 27 reproduce at one decimal, and nine contain one or more failing cells, as listed above. The Table 3 column percentages were sealed as two checks, one per block, with the column N printed in each header as the denominator; all 48 cells reproduce. The table below summarises the rows run.
+
+| Table | Rows run | Rows with a failing cell | Percentage cells | Failing cells | Status of failing cells |
+|---|---|---|---|---|---|
+| Table 1 (rows, total row, total column) | 5 | 1 | 15 | 1 | sealed (FINDING) |
+| Table 2, home smoking block | 18 | 4 | 52 | 5 | unsealed, cannot be bound |
+| Table 2, home e-cigarette block | 18 | 5 | 53 | 6 | unsealed, cannot be bound |
+| Table 3, home smoking column percentages | 8 | 0 | 24 | 0 | sealed, clean |
+| Table 3, home e-cigarette column percentages | 8 | 0 | 24 | 0 | sealed, clean |
+
+The chi-squared p values that can be recomputed from printed counts all reproduce. The Table 1 Pearson p is below 0.001. The Table 2 age p values are 0.87 and 0.31 and match the chi-squared tests on the printed age rows. The Table 3 chi-squared p values are 0.005, 0.025 and 0.005 for home smoking restrictions, and 0.69 and 0.16 for home e-cigarette use restrictions. Each of these is sealed as a clean check. The Table 4 odds ratios were run through the log-scale midpoint kernel: 36 of 36 rows pass within the kernel tolerance, and none is sealed, because the kernel passed them. The nearest rows are the two AOR 2.60 rows, whose log-scale midpoints are 2.625 and 2.577 (about one percent from the printed value), and the age row, whose midpoint is 0.990 against a printed 0.98. The Table 4 star levels match the Wald z values computed from the printed intervals for all eight starred rows.
+
+Three Fisher exact p values were recomputed by full enumeration of the tables with the same margins, since the kernel does not run three by three Fisher tests. The Table 2 gender p values are 0.7284 (printed 0.73) and 0.1555 (printed 0.16), and the Table 3 stage-of-change p value for home e-cigarette use is 0.0368 (printed 0.037), the test the paper names. These match and are not sealed. The Table 1 Pearson chi-squared statistic recomputes to 44.89 against the printed 44.8; its p value reproduces, and no kernel mode tests the statistic itself, so this is reported and not sealed.
+
+## Counterfactual Mechanism & Sensitivity Analysis
+
+For the sealed Table 1 discrepancy, no integer count over the row total 117 gives 52.2 percent at one decimal: 61 gives 52.14 and 62 gives 52.99. The printed row percentages sum to 100.0, while the exact values rounded to one decimal sum to 99.9, so the sealed value is a rounding discrepancy. Its counterfactual is 52.1, the value its own count produces. Its headline effect is none, because the row percentage is descriptive and the association tests in Tables 3 and 4 use counts, not this percentage.
+
+For each unsealed Table 2 cell, I tested every integer denominator from the count to 250, and the row total plus one for an unanswered item, and I tested whether any single denominator reproduces every printed cell of its row. None does. For the age 21 to 34 row of home e-cigarette use, the denominator 89 would reproduce the printed 7.9 for the count 7, but it does not reproduce the other cells. For the 64-participant income cell, the printed 77.6 percent of the row total 87 implies a count of 67.5, which is not an integer; the printed count of 64 gives 73.6 percent. The implied count at the printed percentage is given for every unsealed cell in the derivation notes above.
+
+The rounding tolerance is half a unit at the printed decimal. The unsealed cells lie outside it by 0.003 to 0.017 percentage points, except the 18.7 cell, which sits exactly on the boundary: 18.75 rounds to 18.8 under both half-up and half-even rules. The 77.6 cell lies 4.04 points outside. Sensitivity to the denominator is therefore not a source of the discrepancies; the descriptive percentages change only under a different denominator, and none of the plausible ones reproduces the printed rows.
+
+## Falsification Checks & Alternative Explanations
+
+The alternative explanations considered for the sealed discrepancy and for the unsealed Table 2 cells were a different denominator (the row total, the row total plus one, the column total, and the overall N of 250), a different rounding rule (half-up and half-even, which agree on every cell except the exactly-half values), and a change of a single digit in the printed count. No alternative denominator reproduces a full printed row. A forced-sum rounding scheme would account for the pattern of the Table 2 rows, but the paper does not state one and it is not among the listed non-findings, so it was not treated as one.
+
+Age counts in Table 2 sum to 249 rather than 250 in both blocks. The home smoking complete column sums to 116 of 117, and the home e-cigarette no-restriction column sums to 168 of 169. The two shortfalls are consistent with one participant who sits in both of those groups and has no age printed. The paper prints no missing-age count and does not say the data are complete, so the shortfall is reported as inconclusive and not sealed. The age p values reproduce from the printed rows, and the row percentages do not depend on the missing participant.
+
+The text says that about 33% of dual users had at least some e-cigarette use restrictions. The printed counts give 81 of 250, or 32.4 percent. The wording is approximate, so the comparison is not deterministic and is not sealed. The text's 70% figure for at least some smoking restrictions matches the printed counts (175 of 250).
+
+The Table 4 star levels were recomputed from each printed confidence interval on the log scale, using Wald z and two-sided p values. All eight starred rows fall in the printed star category. The time-to-first-cigarette row has an exact interval in footnote c, and the text's 1.0003 to 1.01 matches it after rounding. The regression sample of 241 equals 250 minus the four non-cis participants and the five missing time values, as footnote 1 states.
+
+Kruskal-Wallis p values and the mean (SD) rows of Table 3 cannot be recomputed without the raw data, and the paper prints no overall column for those means, so no conservation check applies. The Table 2 Fisher exact p values for income, education and race were not recomputed. The polychoric correlation in Table 1 needs the latent-variable estimate and was not recomputed.
+
+## Limitations & Scope of Verdict
+
+This verdict covers the printed tables and text of the cached JATS XML for this article. It does not cover the raw survey data, which the authors make available on reasonable request and which were not retrieved, so the Table 4 regression estimates are tested only for the internal consistency of each printed interval and its star level. The sealed discrepancy is a single percentage of 0.06 percentage points from its exact value. The eleven Table 2 discrepancies are recorded in full above and are not sealed, because the verification grammar cannot bind their three-group row totals. Fisher exact p values for r by c tables beyond two by two, the Pearson statistic value in Table 1, the Kruskal-Wallis p values and the polychoric correlation were not sealed.
+
+The verdict is FINDING_CONFIRMED on the basis of the sealed Table 1 discrepancy, with a tier 3 severity and no headline effect. The sealed checks total eleven: one discrepancy and ten that reproduce.
