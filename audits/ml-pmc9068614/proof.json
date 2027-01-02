@@ -1,0 +1,237 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc9068614",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This paper reports how accurately a machine-learning model predicts the forces between atoms, tested on a catalytic surface reaction. The audit recomputed the averages that can be checked from the printed numbers. The text gives four per-element force errors of 19.9, 71.3, 13.0 and 47.6 meV/Å and an average of 38.4 meV/Å that the paper says is equally weighted over those four. Their arithmetic mean is 37.95 meV/Å, and the printed parts can move the mean by at most 0.05 in total, so the printed average of 38.4 does not reproduce from the printed parts.",
+  "work_meta": {
+    "title": "E(3)-equivariant graph neural networks for data-efficient and accurate interatomic potentials.",
+    "doi": "10.1038/s41467-022-29939-5",
+    "pmcid": "PMC9068614",
+    "openalex_id": "",
+    "pub_year": 2022,
+    "journal_name": "Nature communications",
+    "journal_issn": "2041-1723",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Simon Batzner",
+        "orcid": "0000-0002-8826-2712",
+        "position": "first"
+      },
+      {
+        "name": "Albert Musaelian",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Lixin Sun",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Mario Geiger",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Boris Kozinsky",
+        "orcid": "0000-0002-0638-539X",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Harvard University",
+        "ror": null
+      },
+      {
+        "name": "USA. bkoz@seas.harvard",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "U.S. Department of Energy",
+      "United States Department of Defense | United States Navy | Office of Naval Research",
+      "Robert Bosch",
+      "National Science Foundation"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "abstract",
+      "claim": "Abstract summary of the benchmark results and data efficiency",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "The abstract restates results from the body text and tables; the statistics it summarizes are checked where they appear in the results, not separately."
+    },
+    {
+      "role": "primary",
+      "claim": "Formate on Cu: per-element force MAEs 19.9, 71.3, 13.0 and 47.6 meV/Å, and their equally weighted average 38.4 meV/Å",
+      "location": "Results, formate paragraph",
+      "status": "discrepancy",
+      "check_id": "chk-formate-force-mae-equal-weight-average"
+    },
+    {
+      "role": "table",
+      "claim": "Original MD-17 energy and force MAEs (Table 1)",
+      "location": "Table 1",
+      "status": "untested",
+      "reason": "Table values are mean absolute errors from trained models with no counts, standard deviations or intervals printed, so they cannot be recomputed from the printed numbers. Checked by hand: the NequIP (l = 3) column is lowest or tied-lowest in 13 of the 14 molecule-property rows; the exceptions are aspirin forces, where UNiTE is lower (6.8 against 8.0), and uracil energy, where PaiNN ties at 4.5."
+    },
+    {
+      "role": "table",
+      "claim": "Revised MD-17 energy and force MAEs (Table 2)",
+      "location": "Table 2",
+      "status": "untested",
+      "reason": "Same as Table 1: model-derived MAEs with no printed counts, SDs or intervals. Checked by hand against the text claim listed below."
+    },
+    {
+      "role": "table",
+      "claim": "Water and ice RMSEs for NequIP models a), b), c) and DeepMD (Table 3)",
+      "location": "Table 3",
+      "status": "untested",
+      "reason": "RMSE values from trained models with no counts or intervals printed; cannot be recomputed. Checked by hand: the energy entry for model a) is a dash, consistent with the stated loss weighting lambda_E = 0."
+    },
+    {
+      "role": "table",
+      "claim": "LiPS and Li4P2O7 E/F MAE and RMSE for different data set sizes (Table 4)",
+      "location": "Table 4",
+      "status": "untested",
+      "reason": "Model-derived errors with no counts printed. Checked by hand: RMSE is at least MAE in all 12 printed pairs."
+    },
+    {
+      "role": "secondary",
+      "claim": "Li diffusivity: mean 1.25 and AIMD 1.37 (x 10^-5 cm^2/s), relative error 'as little as 9%'",
+      "location": "Results, kinetics paragraph",
+      "status": "untested",
+      "reason": "Recomputed by hand: relative error 8.8% from the printed values, within the 8.1% to 9.5% range allowed by two-decimal rounding of both diffusivities; no kernel mode covers a relative error."
+    },
+    {
+      "role": "secondary",
+      "claim": "Water data: NequIP trained on 133 structures, 'i.e. 1000x fewer' than the 133,500 DeepMD calculations",
+      "location": "Results, water paragraph",
+      "status": "untested",
+      "reason": "Recomputed by hand: 133 / 133,500 = 0.0996%, below the stated 0.1%; 133,500 / 133 = 1,004, consistent with 'about 1000x'. No kernel mode applies."
+    },
+    {
+      "role": "secondary",
+      "claim": "Text claim that NequIP 'outperforms all other methods' on the molecule benchmarks",
+      "location": "Results, after Table 2",
+      "status": "inconclusive",
+      "reason": "Printed values contradict the word 'all' on at least one row: aspirin forces are 6.8 for UNiTE against 8.0 for NequIP (l = 3) in Table 1, and 7.6 against 8.2 in Table 2. A superiority claim has no kernel mode, so it is not sealed."
+    },
+    {
+      "role": "secondary",
+      "claim": "Water data: increasing the energy weighting gives 'a small increase in force error'",
+      "location": "Results, water paragraph and Table 3",
+      "status": "inconclusive",
+      "reason": "Printed liquid-water force RMSE rises from 11.6 (model c) to 49.4 meV/Å (model b), a factor of 4.3. Whether this is 'small' is a wording question with no kernel mode, so it is not sealed."
+    },
+    {
+      "role": "secondary",
+      "claim": "Cheng et al. water set: 1593 reference calculations, 100 validation and 190 test; text says a BPNN was trained on 1303 and tested on the remaining 290",
+      "location": "Methods and Results",
+      "status": "untested",
+      "reason": "Count-only sums: 1593 - 100 - 190 = 1303 and 1303 + 290 = 1593, consistent. Count-only sums are not substantive, so not sealed."
+    },
+    {
+      "role": "secondary",
+      "claim": "Water and ice data set: 140,000 frames, split 100,000 liquid, 20,000 Ice Ih (b), 10,000 Ice Ih (c), 10,000 Ice Ih (d)",
+      "location": "Methods",
+      "status": "untested",
+      "reason": "Count-only sum: 100,000 + 20,000 + 10,000 + 10,000 = 140,000, consistent with the text. Not substantive, so not sealed."
+    },
+    {
+      "role": "secondary",
+      "claim": "DeepMD joint training set of 133,500 calculations against a full data set of 140,000 frames",
+      "location": "Results, water paragraph",
+      "status": "inconclusive",
+      "reason": "The paper does not state how the remaining 6,500 frames were used (validation, test or excluded), so the gap cannot be assigned. Not sealed."
+    },
+    {
+      "role": "secondary",
+      "claim": "Fig. 5 water learning curves and RMSE of 123.3 and 98.3 meV/Å for NequIP l = 2",
+      "location": "Results, Fig. 5 paragraph",
+      "status": "unavailable",
+      "reason": "Figure values were not retrieved from the cached source; the text only."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Information: histograms, weight-controlled and feature-controlled results",
+      "location": "Supplementary Information",
+      "status": "unavailable",
+      "reason": "Supplementary material was not retrieved; only the article full text and its tables were available."
+    }
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The discrepancy is in one summary sentence averaging four per-element values printed in the same paragraph; those values and the other tables are unaffected.",
+  "severity_tier": "tier2_table_arithmetic",
+  "checks": [
+    {
+      "id": "chk-formate-force-mae-equal-weight-average",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc9068614",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='Sec2']",
+        "verbatim_quote": "100, 000, λ E = 1. Heterogeneous catalysis of formate dehydrogenation Next, we apply NequIP to a catalytic surface reaction. In particular, we investigate the dynamics of formate undergoing dehydrogenation decomposition (HCOO * → H * + CO 2 ) on a Cu < 110 > surface (see Fig. 2) . This system is highly heterogeneous: it has both metallic and covalent types of bonding as well as charge transfer between the metal and the molecule, making it a particularly challenging test system. Different states of the molecule also lead to dissimilar C-O bond lengths 45 , 46 . Training structures consist of 48 Cu atoms and 4 atoms of the molecule (HCOO* or CO 2 +H*). A NequIP model trained on 2,500 structures obtains MAEs in the force components of 19.9 meV/Å, 71.3 meV/Å, 13.0 meV/Å, and 47.6 meV/Å, on the four elements C, O, H, and Cu, respectively. We find from this an average force MAE of 38.4 meV/Å, equally weighted over these four per-species MAEs, as well as an energy MAE of 0.50 meV/atom, demonstrating that NequIP is able to accurately model the interatomic forces for this complex reactive system. A more detailed analysis of the resulting dynamics will be the subject of a separate study. Lithium phosphate amorphous glass formation To examine the ability of the model to capture dynamical properties, we demonstrate that NequIP can describe structural dynamics in amorphous lithium phosphate with composition Li 4 P 2 O 7 . This material",
+        "anchored_numbers": [
+          "19.9",
+          "71.3",
+          "13.0",
+          "47.6",
+          "38.4"
+        ]
+      },
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "formate_force_mae_C",
+            "n": 1,
+            "mean": 19.9
+          },
+          {
+            "label": "formate_force_mae_O",
+            "n": 1,
+            "mean": 71.3
+          },
+          {
+            "label": "formate_force_mae_H",
+            "n": 1,
+            "mean": 13.0
+          },
+          {
+            "label": "formate_force_mae_Cu",
+            "n": 1,
+            "mean": 47.6
+          }
+        ],
+        "total_n": 4,
+        "total_mean": 38.4,
+        "mean_decimals": 1,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": true,
+        "rounding_precision_and_catchment_verified": true,
+        "table_or_methods_quote": "100, 000, λ E = 1. Heterogeneous catalysis of formate dehydrogenation Next, we apply NequIP to a catalytic surface reaction. In particular, we investigate the dynamics of formate undergoing dehydrogenation decomposition (HCOO * → H * + CO 2 ) on a Cu < 110 > surface (see Fig. 2) . This system is highly heterogeneous: it has both metallic and covalent types of bonding as well as charge transfer between the metal and the molecule, making it a particularly challenging test system. Different states of the molecule also lead to dissimilar C-O bond lengths 45 , 46 . Training structures consist of 48 Cu atoms and 4 atoms of the molecule (HCOO* or CO 2 +H*). A NequIP model trained on 2,500 structures obtains MAEs in the force components of 19.9 meV/Å, 71.3 meV/Å, 13.0 meV/Å, and 47.6 meV/Å, on the four elements C, O, H, and Cu, respectively. We find from this an average force MAE of 38.4 meV/Å, equally weighted over these four per-species MAEs, as well as an energy MAE of 0.50 meV/atom, demonstrating that NequIP is able to accurately model the interatomic forces for this complex reactive system. A more detailed analysis of the resulting dynamics will be the subject of a separate study. Lithium phosphate amorphous glass formation To examine the ability of the model to capture dynamical properties, we demonstrate that NequIP can describe structural dynamics in amorphous lithium phosphate with composition Li 4 P 2 O 7 . This material"
+      },
+      "counterfactual_summary": "Printed values: per-element force MAEs 19.9, 71.3, 13.0 and 47.6 meV/Å (C, O, H, Cu) and their stated average 38.4 meV/Å. Derived: the equal-weight arithmetic mean of the four printed values is 37.95 (sum 151.8 divided by 4). Each printed value carries at most 0.05 of rounding, so the mean can lie only between 37.9 and 38.0; the printed 38.4 lies 0.40 above the upper bound and 0.45 above the derived mean, against a kernel tolerance of 0.10. Alternative averages of the same four values give a geometric mean of 30.6, a root-mean-square of 44.5 and a median of 33.75; none gives 38.4. For the printed average to follow from the four printed values, their sum would have to be 153.6 rather than 151.8, a difference of 1.8, which exceeds the combined rounding of the parts (0.2). The kernel returns RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY with discrepancy 0.45 and maximum rounding gap 0.10; with 38.0 in place of 38.4 the same input returns no anomaly.",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline"
+    }
+  ]
+}
