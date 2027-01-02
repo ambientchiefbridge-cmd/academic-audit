@@ -1,0 +1,519 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc13036061",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "does_not_affect_headline",
+  "work_meta": {
+    "title": "CancerLLM: a large language model in cancer domain.",
+    "doi": "10.1038/s41746-026-02441-8",
+    "pmcid": "PMC13036061",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "NPJ digital medicine",
+    "journal_issn": "2398-6352",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Mingchen Li",
+        "orcid": "0009-0000-8049-8459",
+        "position": "first"
+      },
+      {
+        "name": "Zaifu Zhan",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Jiatan Huang",
+        "orcid": "0009-0005-6784-2282",
+        "position": "middle"
+      },
+      {
+        "name": "Jeremy Yeung",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Rui Zhang",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Minnesota Twin Cities",
+        "ror": null
+      },
+      {
+        "name": "Johns Hopkins University",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCCIH NIH HHS",
+      "NCI NIH HHS",
+      "National Institute on Aging grant",
+      "NCATS NIH HHS",
+      "FDA HHS",
+      "National Institutes of Health's National Center for Advancing Translational Science"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Exact Match F1 82.10% for CancerLLM on the independent cohort (Table 5)",
+      "location": "Table 5, Exact Match F1 column",
+      "status": "pass",
+      "check_id": "chk-grim-em-5"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 Exact Match F1 for Bio-Mistral 7B printed as 65.28%",
+      "location": "Table 5, Exact Match F1 column",
+      "status": "pass",
+      "check_id": "chk-grim-em-1"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 Exact Match F1 for LLama3 8B printed as 68.17%",
+      "location": "Table 5, Exact Match F1 column",
+      "status": "pass",
+      "check_id": "chk-grim-em-2"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 Exact Match F1 for Qwen-7B printed as 45.57%",
+      "location": "Table 5, Exact Match F1 column",
+      "status": "pass",
+      "check_id": "chk-grim-em-3"
+    },
+    {
+      "role": "table",
+      "claim": "Table 5 Exact Match F1 for PMC LLaMA 13B printed as 59.67%",
+      "location": "Table 5, Exact Match F1 column",
+      "status": "pass",
+      "check_id": "chk-grim-em-4"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 Average for Llama-2 7B printed 43.96; its three F1 values average 43.69 (derived)",
+      "location": "Table 1, Llama-2 7B row",
+      "status": "discrepancy",
+      "check_id": "chk-table1-llama2-average"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 and Table 2 Average columns for the other rows reproduce from the nine printed cells within the rounding of the printed cells (derived)",
+      "location": "Tables 1, 2, 4 and 5, Average column",
+      "status": "explained",
+      "reason": "Differences of at most 0.01 points lie within, or at the edge of, the rounding of the printed cells; no kernel check covers averages, so these were recomputed by hand and not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 printed value 62,86 (diagnosis F1, PMC LLaMA 13B) and 3767 MB (diagnosis memory, ClinicalCamel-70B) against 62.86 in Table 1 and 37,716 MB in the phenotype column",
+      "location": "Table 3",
+      "status": "inconclusive",
+      "reason": "Formatting and digit discrepancies in a time and memory table. No kernel check tests memory or time figures; reported without sealing."
+    },
+    {
+      "role": "table",
+      "claim": "Table 4 average columns compared with the nine printed cells of each row",
+      "location": "Table 4",
+      "status": "explained",
+      "reason": "All differences lie within, or at the edge of, the rounding of the printed cells (derived); not sealed because no kernel check covers averages."
+    },
+    {
+      "role": "table",
+      "claim": "Tables 6 to 8 (error examples and question types)",
+      "location": "Tables 6, 7 and 8",
+      "status": "unavailable",
+      "reason": "These tables list example outputs and question wording, with no printed statistic to recompute."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract figures were not separately tested",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "The Abstract restates the F1 values of Tables 1 and 2 and the 89.30% figure of Figure 1; the table values are tested above and the 89.30% is the mean of two printed averages (derived)."
+    },
+    {
+      "role": "text",
+      "claim": "Text: CancerLLM improves Mistral 1x7B and Bio-Mistral 7B by 31.7 and 17.92 points in average F1 (diagnosis)",
+      "location": "Results, diagnosis generation paragraph",
+      "status": "explained",
+      "reason": "Differences of the printed averages are 31.74 and 17.92 points (derived), which agree with the text."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary material",
+      "location": "Not retrieved",
+      "status": "unavailable",
+      "reason": "The source lists no supplementary files; precheck reports zero."
+    },
+    {
+      "role": "text",
+      "claim": "Figure 1 and Figure 2 values (robustness curves, misspelling rates)",
+      "location": "Figures 1 and 2",
+      "status": "unavailable",
+      "reason": "Values read from figure images are not printed in the text, so no kernel check was run on them."
+    },
+    {
+      "role": "text",
+      "claim": "McNemar comparisons on the independent cohort: 105 vs 28, 105 vs 12 and 146 vs 22, with differences 0.139, 0.168 and 0.224",
+      "location": "Discussion, independent cohort statistics",
+      "status": "explained",
+      "reason": "The exact McNemar p-values recompute to the printed 1.12e-11, 1.04e-19 and 1.20e-23, and the count differences 77, 93 and 124 over 553 give 0.139, 0.168 and 0.224 (derived). They also equal the differences between the Table 5 counts."
+    },
+    {
+      "role": "text",
+      "claim": "Methods statement that each test instance corresponds to a unique patient case",
+      "location": "Independent cohort statistics",
+      "status": "inconclusive",
+      "reason": "The scores and the McNemar counts use 553 test notes, while the test split has 200 patients, so instances are notes and some patients contribute more than one. No kernel check can test this description."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-grim-em-1",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Exact Match F1 for Bio-Mistral 7B on the independent patient cohort (Table 5), tested as a proportion of the 553 clinical notes in the test split.",
+      "source_locator": {
+        "source_id": "pmc_pmc13036061",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "BLEU-2 ROUGE-L F1 Approach Precision Recall F1 Precision Recall F1 Precision Recall F1 Average Bio-Mistral 7B 65.28 65.28 65.28 65.28 65.28 65.28 82.64 82.64 82.64 71.07 LLama3 8B 68.17 68.17 68.17 68.25 68.25 68.25 84.12 84.12 84.12 73.51 Qwen-7B 45.57 45.57",
+        "xpath": ".//table-wrap[@id='Tab5']",
+        "anchored_numbers": [
+          "65.28",
+          "82.64",
+          "71.07"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13036061",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "2000 patients that does not overlap with either the pre-training or fine-tuning cohorts. The dataset was partitioned into 1600 patients for training, 200 for validation, and 200 for testing. Among them, the training subset contained 6824 clinical notes, while the validation and testing subsets included 728 and 553 notes, respectively. Notably, patient identifiers were mutually exclusive across the three splits to ensure complete separation. Under the unified experimental protocol, Bio-Mistral 7B, LLaMA3 8B, Qwen-7B, PMC-LLaMA 13B, and CancerLLM (ours) were fine-tuned on an identical cohort of 1600 patients and evaluated",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "553",
+            "200"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc13036061",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "significance using McNemar’s test on paired patient-level predictions. CancerLLM consistently outperforms the baseline models. When compared with Llama-3-8B, CancerLLM correctly predicts 105 cases where the baseline is incorrect, while being incorrect on only 28 cases where the baseline is correct (n01 = 105 vs. n10 = 28, p = 1.12 × 10 -11 ). Against BioMixtral-7B, CancerLLM again shows a clear advantage with n01 = 105 and n10 = 12 ( p = 1.04 × 10 -19 ). Similarly, relative to PMC-LLaMA-13B, CancerLLM achieves n01 = 146 versus n10 = 22 ( p = 1.20 × 10 -23 ). These highly significant results provide strong statistical",
+          "xpath": ".//sec[@id='Sec10']",
+          "anchored_numbers": [
+            "105",
+            "28"
+          ]
+        }
+      ],
+      "params": {
+        "n": 553,
+        "reported_mean": "0.6528",
+        "decimals": 4,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Exact Match is scored 0 or 1 for each test note, so items per score is 1.",
+        "items_quote": "2000 patients that does not overlap with either the pre-training or fine-tuning cohorts. The dataset was partitioned into 1600 patients for training, 200 for validation, and 200 for testing. Among them, the training subset contained 6824 clinical notes, while the validation and testing subsets included 728 and 553 notes, respectively. Notably, patient identifiers were mutually exclusive across the three splits to ensure complete separation. Under the unified experimental protocol, Bio-Mistral 7B, LLaMA3 8B, Qwen-7B, PMC-LLaMA 13B, and CancerLLM (ours) were fine-tuned on an identical cohort of 1600 patients and evaluated",
+        "unweighted_sample_confirmed": "The test split is printed as 200 patients with 553 notes. 553 is the only denominator up to 1,000 that reproduces all five Exact Match values.",
+        "methods_quote": "2000 patients that does not overlap with either the pre-training or fine-tuning cohorts. The dataset was partitioned into 1600 patients for training, 200 for validation, and 200 for testing. Among them, the training subset contained 6824 clinical notes, while the validation and testing subsets included 728 and 553 notes, respectively. Notably, patient identifiers were mutually exclusive across the three splits to ensure complete separation. Under the unified experimental protocol, Bio-Mistral 7B, LLaMA3 8B, Qwen-7B, PMC-LLaMA 13B, and CancerLLM (ours) were fine-tuned on an identical cohort of 1600 patients and evaluated"
+      },
+      "counterfactual_summary": "361 of 553 = 65.280%, which rounds to the printed 65.28% (derived)."
+    },
+    {
+      "id": "chk-grim-em-2",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Exact Match F1 for LLama3 8B on the independent patient cohort (Table 5), tested as a proportion of the 553 clinical notes in the test split.",
+      "source_locator": {
+        "source_id": "pmc_pmc13036061",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Recall F1 Average Bio-Mistral 7B 65.28 65.28 65.28 65.28 65.28 65.28 82.64 82.64 82.64 71.07 LLama3 8B 68.17 68.17 68.17 68.25 68.25 68.25 84.12 84.12 84.12 73.51 Qwen-7B 45.57 45.57 45.57 45.57 45.57 45.57 72.75 72.75 72.75 54.63 PMC LLaMA 13B 59.67 59.67",
+        "xpath": ".//table-wrap[@id='Tab5']",
+        "anchored_numbers": [
+          "68.17",
+          "68.25",
+          "84.12",
+          "73.51"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13036061",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "2000 patients that does not overlap with either the pre-training or fine-tuning cohorts. The dataset was partitioned into 1600 patients for training, 200 for validation, and 200 for testing. Among them, the training subset contained 6824 clinical notes, while the validation and testing subsets included 728 and 553 notes, respectively. Notably, patient identifiers were mutually exclusive across the three splits to ensure complete separation. Under the unified experimental protocol, Bio-Mistral 7B, LLaMA3 8B, Qwen-7B, PMC-LLaMA 13B, and CancerLLM (ours) were fine-tuned on an identical cohort of 1600 patients and evaluated",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "553",
+            "200"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc13036061",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "significance using McNemar’s test on paired patient-level predictions. CancerLLM consistently outperforms the baseline models. When compared with Llama-3-8B, CancerLLM correctly predicts 105 cases where the baseline is incorrect, while being incorrect on only 28 cases where the baseline is correct (n01 = 105 vs. n10 = 28, p = 1.12 × 10 -11 ). Against BioMixtral-7B, CancerLLM again shows a clear advantage with n01 = 105 and n10 = 12 ( p = 1.04 × 10 -19 ). Similarly, relative to PMC-LLaMA-13B, CancerLLM achieves n01 = 146 versus n10 = 22 ( p = 1.20 × 10 -23 ). These highly significant results provide strong statistical",
+          "xpath": ".//sec[@id='Sec10']",
+          "anchored_numbers": [
+            "105",
+            "28"
+          ]
+        }
+      ],
+      "params": {
+        "n": 553,
+        "reported_mean": "0.6817",
+        "decimals": 4,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Exact Match is scored 0 or 1 for each test note, so items per score is 1.",
+        "items_quote": "2000 patients that does not overlap with either the pre-training or fine-tuning cohorts. The dataset was partitioned into 1600 patients for training, 200 for validation, and 200 for testing. Among them, the training subset contained 6824 clinical notes, while the validation and testing subsets included 728 and 553 notes, respectively. Notably, patient identifiers were mutually exclusive across the three splits to ensure complete separation. Under the unified experimental protocol, Bio-Mistral 7B, LLaMA3 8B, Qwen-7B, PMC-LLaMA 13B, and CancerLLM (ours) were fine-tuned on an identical cohort of 1600 patients and evaluated",
+        "unweighted_sample_confirmed": "The test split is printed as 200 patients with 553 notes. 553 is the only denominator up to 1,000 that reproduces all five Exact Match values.",
+        "methods_quote": "2000 patients that does not overlap with either the pre-training or fine-tuning cohorts. The dataset was partitioned into 1600 patients for training, 200 for validation, and 200 for testing. Among them, the training subset contained 6824 clinical notes, while the validation and testing subsets included 728 and 553 notes, respectively. Notably, patient identifiers were mutually exclusive across the three splits to ensure complete separation. Under the unified experimental protocol, Bio-Mistral 7B, LLaMA3 8B, Qwen-7B, PMC-LLaMA 13B, and CancerLLM (ours) were fine-tuned on an identical cohort of 1600 patients and evaluated"
+      },
+      "counterfactual_summary": "377 of 553 = 68.174%, which rounds to the printed 68.17% (derived)."
+    },
+    {
+      "id": "chk-grim-em-3",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Exact Match F1 for Qwen-7B on the independent patient cohort (Table 5), tested as a proportion of the 553 clinical notes in the test split.",
+      "source_locator": {
+        "source_id": "pmc_pmc13036061",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "82.64 82.64 82.64 71.07 LLama3 8B 68.17 68.17 68.17 68.25 68.25 68.25 84.12 84.12 84.12 73.51 Qwen-7B 45.57 45.57 45.57 45.57 45.57 45.57 72.75 72.75 72.75 54.63 PMC LLaMA 13B 59.67 59.67 59.67 59.67 59.67 59.67 79.84 79.84 79.84 66.40 CancerLLM (Ours)",
+        "xpath": ".//table-wrap[@id='Tab5']",
+        "anchored_numbers": [
+          "45.57",
+          "72.75",
+          "54.63"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13036061",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "2000 patients that does not overlap with either the pre-training or fine-tuning cohorts. The dataset was partitioned into 1600 patients for training, 200 for validation, and 200 for testing. Among them, the training subset contained 6824 clinical notes, while the validation and testing subsets included 728 and 553 notes, respectively. Notably, patient identifiers were mutually exclusive across the three splits to ensure complete separation. Under the unified experimental protocol, Bio-Mistral 7B, LLaMA3 8B, Qwen-7B, PMC-LLaMA 13B, and CancerLLM (ours) were fine-tuned on an identical cohort of 1600 patients and evaluated",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "553",
+            "200"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc13036061",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "significance using McNemar’s test on paired patient-level predictions. CancerLLM consistently outperforms the baseline models. When compared with Llama-3-8B, CancerLLM correctly predicts 105 cases where the baseline is incorrect, while being incorrect on only 28 cases where the baseline is correct (n01 = 105 vs. n10 = 28, p = 1.12 × 10 -11 ). Against BioMixtral-7B, CancerLLM again shows a clear advantage with n01 = 105 and n10 = 12 ( p = 1.04 × 10 -19 ). Similarly, relative to PMC-LLaMA-13B, CancerLLM achieves n01 = 146 versus n10 = 22 ( p = 1.20 × 10 -23 ). These highly significant results provide strong statistical",
+          "xpath": ".//sec[@id='Sec10']",
+          "anchored_numbers": [
+            "105",
+            "28"
+          ]
+        }
+      ],
+      "params": {
+        "n": 553,
+        "reported_mean": "0.4557",
+        "decimals": 4,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Exact Match is scored 0 or 1 for each test note, so items per score is 1.",
+        "items_quote": "2000 patients that does not overlap with either the pre-training or fine-tuning cohorts. The dataset was partitioned into 1600 patients for training, 200 for validation, and 200 for testing. Among them, the training subset contained 6824 clinical notes, while the validation and testing subsets included 728 and 553 notes, respectively. Notably, patient identifiers were mutually exclusive across the three splits to ensure complete separation. Under the unified experimental protocol, Bio-Mistral 7B, LLaMA3 8B, Qwen-7B, PMC-LLaMA 13B, and CancerLLM (ours) were fine-tuned on an identical cohort of 1600 patients and evaluated",
+        "unweighted_sample_confirmed": "The test split is printed as 200 patients with 553 notes. 553 is the only denominator up to 1,000 that reproduces all five Exact Match values.",
+        "methods_quote": "2000 patients that does not overlap with either the pre-training or fine-tuning cohorts. The dataset was partitioned into 1600 patients for training, 200 for validation, and 200 for testing. Among them, the training subset contained 6824 clinical notes, while the validation and testing subsets included 728 and 553 notes, respectively. Notably, patient identifiers were mutually exclusive across the three splits to ensure complete separation. Under the unified experimental protocol, Bio-Mistral 7B, LLaMA3 8B, Qwen-7B, PMC-LLaMA 13B, and CancerLLM (ours) were fine-tuned on an identical cohort of 1600 patients and evaluated"
+      },
+      "counterfactual_summary": "252 of 553 = 45.570%, which rounds to the printed 45.57% (derived)."
+    },
+    {
+      "id": "chk-grim-em-4",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Exact Match F1 for PMC LLaMA 13B on the independent patient cohort (Table 5), tested as a proportion of the 553 clinical notes in the test split.",
+      "source_locator": {
+        "source_id": "pmc_pmc13036061",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "84.12 84.12 84.12 73.51 Qwen-7B 45.57 45.57 45.57 45.57 45.57 45.57 72.75 72.75 72.75 54.63 PMC LLaMA 13B 59.67 59.67 59.67 59.67 59.67 59.67 79.84 79.84 79.84 66.40 CancerLLM (Ours) 82.10 82.10 82.10 82.10 82.10 82.10 91.05 91.05 91.05 85.08 Best-performing",
+        "xpath": ".//table-wrap[@id='Tab5']",
+        "anchored_numbers": [
+          "59.67",
+          "79.84",
+          "66.40"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13036061",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "2000 patients that does not overlap with either the pre-training or fine-tuning cohorts. The dataset was partitioned into 1600 patients for training, 200 for validation, and 200 for testing. Among them, the training subset contained 6824 clinical notes, while the validation and testing subsets included 728 and 553 notes, respectively. Notably, patient identifiers were mutually exclusive across the three splits to ensure complete separation. Under the unified experimental protocol, Bio-Mistral 7B, LLaMA3 8B, Qwen-7B, PMC-LLaMA 13B, and CancerLLM (ours) were fine-tuned on an identical cohort of 1600 patients and evaluated",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "553",
+            "200"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc13036061",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "significance using McNemar’s test on paired patient-level predictions. CancerLLM consistently outperforms the baseline models. When compared with Llama-3-8B, CancerLLM correctly predicts 105 cases where the baseline is incorrect, while being incorrect on only 28 cases where the baseline is correct (n01 = 105 vs. n10 = 28, p = 1.12 × 10 -11 ). Against BioMixtral-7B, CancerLLM again shows a clear advantage with n01 = 105 and n10 = 12 ( p = 1.04 × 10 -19 ). Similarly, relative to PMC-LLaMA-13B, CancerLLM achieves n01 = 146 versus n10 = 22 ( p = 1.20 × 10 -23 ). These highly significant results provide strong statistical",
+          "xpath": ".//sec[@id='Sec10']",
+          "anchored_numbers": [
+            "105",
+            "28"
+          ]
+        }
+      ],
+      "params": {
+        "n": 553,
+        "reported_mean": "0.5967",
+        "decimals": 4,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Exact Match is scored 0 or 1 for each test note, so items per score is 1.",
+        "items_quote": "2000 patients that does not overlap with either the pre-training or fine-tuning cohorts. The dataset was partitioned into 1600 patients for training, 200 for validation, and 200 for testing. Among them, the training subset contained 6824 clinical notes, while the validation and testing subsets included 728 and 553 notes, respectively. Notably, patient identifiers were mutually exclusive across the three splits to ensure complete separation. Under the unified experimental protocol, Bio-Mistral 7B, LLaMA3 8B, Qwen-7B, PMC-LLaMA 13B, and CancerLLM (ours) were fine-tuned on an identical cohort of 1600 patients and evaluated",
+        "unweighted_sample_confirmed": "The test split is printed as 200 patients with 553 notes. 553 is the only denominator up to 1,000 that reproduces all five Exact Match values.",
+        "methods_quote": "2000 patients that does not overlap with either the pre-training or fine-tuning cohorts. The dataset was partitioned into 1600 patients for training, 200 for validation, and 200 for testing. Among them, the training subset contained 6824 clinical notes, while the validation and testing subsets included 728 and 553 notes, respectively. Notably, patient identifiers were mutually exclusive across the three splits to ensure complete separation. Under the unified experimental protocol, Bio-Mistral 7B, LLaMA3 8B, Qwen-7B, PMC-LLaMA 13B, and CancerLLM (ours) were fine-tuned on an identical cohort of 1600 patients and evaluated"
+      },
+      "counterfactual_summary": "330 of 553 = 59.675%, which rounds to the printed 59.67% (derived)."
+    },
+    {
+      "id": "chk-grim-em-5",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Exact Match F1 for CancerLLM on the independent patient cohort (Table 5), tested as a proportion of the 553 clinical notes in the test split.",
+      "source_locator": {
+        "source_id": "pmc_pmc13036061",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "72.75 72.75 54.63 PMC LLaMA 13B 59.67 59.67 59.67 59.67 59.67 59.67 79.84 79.84 79.84 66.40 CancerLLM (Ours) 82.10 82.10 82.10 82.10 82.10 82.10 91.05 91.05 91.05 85.08 Best-performing baseline model is indicated in bold.",
+        "xpath": ".//table-wrap[@id='Tab5']",
+        "anchored_numbers": [
+          "82.10",
+          "91.05",
+          "85.08"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13036061",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "2000 patients that does not overlap with either the pre-training or fine-tuning cohorts. The dataset was partitioned into 1600 patients for training, 200 for validation, and 200 for testing. Among them, the training subset contained 6824 clinical notes, while the validation and testing subsets included 728 and 553 notes, respectively. Notably, patient identifiers were mutually exclusive across the three splits to ensure complete separation. Under the unified experimental protocol, Bio-Mistral 7B, LLaMA3 8B, Qwen-7B, PMC-LLaMA 13B, and CancerLLM (ours) were fine-tuned on an identical cohort of 1600 patients and evaluated",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "553",
+            "200"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc13036061",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "significance using McNemar’s test on paired patient-level predictions. CancerLLM consistently outperforms the baseline models. When compared with Llama-3-8B, CancerLLM correctly predicts 105 cases where the baseline is incorrect, while being incorrect on only 28 cases where the baseline is correct (n01 = 105 vs. n10 = 28, p = 1.12 × 10 -11 ). Against BioMixtral-7B, CancerLLM again shows a clear advantage with n01 = 105 and n10 = 12 ( p = 1.04 × 10 -19 ). Similarly, relative to PMC-LLaMA-13B, CancerLLM achieves n01 = 146 versus n10 = 22 ( p = 1.20 × 10 -23 ). These highly significant results provide strong statistical",
+          "xpath": ".//sec[@id='Sec10']",
+          "anchored_numbers": [
+            "105",
+            "28"
+          ]
+        }
+      ],
+      "params": {
+        "n": 553,
+        "reported_mean": "0.8210",
+        "decimals": 4,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "falsification_checks": {
+        "instrument_items_per_score_verified": "Exact Match is scored 0 or 1 for each test note, so items per score is 1.",
+        "items_quote": "2000 patients that does not overlap with either the pre-training or fine-tuning cohorts. The dataset was partitioned into 1600 patients for training, 200 for validation, and 200 for testing. Among them, the training subset contained 6824 clinical notes, while the validation and testing subsets included 728 and 553 notes, respectively. Notably, patient identifiers were mutually exclusive across the three splits to ensure complete separation. Under the unified experimental protocol, Bio-Mistral 7B, LLaMA3 8B, Qwen-7B, PMC-LLaMA 13B, and CancerLLM (ours) were fine-tuned on an identical cohort of 1600 patients and evaluated",
+        "unweighted_sample_confirmed": "The test split is printed as 200 patients with 553 notes. 553 is the only denominator up to 1,000 that reproduces all five Exact Match values.",
+        "methods_quote": "2000 patients that does not overlap with either the pre-training or fine-tuning cohorts. The dataset was partitioned into 1600 patients for training, 200 for validation, and 200 for testing. Among them, the training subset contained 6824 clinical notes, while the validation and testing subsets included 728 and 553 notes, respectively. Notably, patient identifiers were mutually exclusive across the three splits to ensure complete separation. Under the unified experimental protocol, Bio-Mistral 7B, LLaMA3 8B, Qwen-7B, PMC-LLaMA 13B, and CancerLLM (ours) were fine-tuned on an identical cohort of 1600 patients and evaluated"
+      },
+      "counterfactual_summary": "454 of 553 = 82.098%, which rounds to the printed 82.10% (derived)."
+    },
+    {
+      "id": "chk-table1-llama2-average",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "Table 1, Llama-2 7B row: the Average F1 printed as 43.96 compared with the equal-weight mean of the three printed F1 values that the paper says it averages.",
+      "source_locator": {
+        "source_id": "pmc_pmc13036061",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "comparison LLMs for cancer diagnosis generation Exact Match BLEU-2 ROUGE-L F1 Approach Precision Recall F1 Precision Recall F1 Precision Recall F1 Average PMC LLaMA 7B 47.04 47.04 47.04 56.41 56.41 56.41 66.98 66.98 66.98 56.81 Medalpaca 7B 41.75 41.75 41.75 50.16 50.16 50.16 62.07 62.07 62.07 51.33 Llama-2 7B 33.18 33.18 33.18 42.80 42.80 42.80 55.09 55.09 55.09 43.96 Mistral 1x7B 45.40 45.40 45.40 54.29 54.29 54.29 65.52 65.52 65.52 55.07 Mixtral 8x7B 51.32 51.32 51.32 59.35 59.35 59.35 69.70 69.70 69.70 60.12 Bio-Mistral 7B 62.26 62.26 62.26 68.40 68.40 68.40 76.02 76.02 76.02 68.89 Llama3 8B 51.60 51.60",
+        "xpath": ".//table-wrap[@id='Tab1']",
+        "anchored_numbers": [
+          "33.18",
+          "42.80",
+          "55.09",
+          "43.96"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13036061",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "CancerLLM. As shown in Fig. 1 , our model not only outperforms existing 7B and 13B models by a significant margin but also delivers good results with those of 70B models. Fig. 1 The evolution of medical LLM performance on cancer phenotype extraction, and diagnosis generation is measured using the average F1 score, which includes Exact Match, BLEU-2, and ROUGE-L. Our CANCERLLM achieves the highest performance with an F1 score of 89.30%. The contributions of this work can be summarized as follows: We proposed CancerLLM, a LLM which focuses on the cancer domain, as well as retrieval-based CancerLLM with five retrieval-based models. An original",
+          "xpath": ".//sec[@id='Sec1']",
+          "anchored_numbers": []
+        }
+      ],
+      "params": {
+        "mode": "subgroup_weighted_mean_conservation",
+        "subgroups": [
+          {
+            "label": "Exact Match F1",
+            "n": 1,
+            "mean": 33.18
+          },
+          {
+            "label": "BLEU-2 F1",
+            "n": 1,
+            "mean": 42.8
+          },
+          {
+            "label": "ROUGE-L F1",
+            "n": 1,
+            "mean": 55.09
+          }
+        ],
+        "total_n": 3,
+        "total_mean": 43.96,
+        "mean_decimals": 2,
+        "missing_data_disclosed": false
+      },
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "No interval or missing component is involved. The paper defines the average F1 as including Exact Match, BLEU-2 and ROUGE-L, and equal weights reproduce the Average column in every other row of Tables 1, 2, 4 and 5 to within 0.007.",
+        "rounding_precision_and_catchment_verified": "All values are printed to two decimals. The gap is 0.27 against a rounding allowance of 0.01. Precision, recall and F1 are identical within each metric, so averaging all nine cells gives the same 43.69.",
+        "table_or_methods_quote": "CancerLLM. As shown in Fig. 1 , our model not only outperforms existing 7B and 13B models by a significant margin but also delivers good results with those of 70B models. Fig. 1 The evolution of medical LLM performance on cancer phenotype extraction, and diagnosis generation is measured using the average F1 score, which includes Exact Match, BLEU-2, and ROUGE-L. Our CANCERLLM achieves the highest performance with an F1 score of 89.30%. The contributions of this work can be summarized as follows: We proposed CancerLLM, a LLM which focuses on the cancer domain, as well as retrieval-based CancerLLM with five retrieval-based models. An original"
+      },
+      "counterfactual_summary": "(33.18 + 42.80 + 55.09) / 3 = 43.69, against the printed 43.96 (derived). Exchanging the last two digits of 43.69 gives the printed value. Llama-2 7B stays the lowest of the 17 rows with either value."
+    }
+  ],
+  "plain_summary": "A language model for cancer records was compared with other models, and one average in the comparison table is wrong. For Llama-2 7B, Table 1 prints an average score of 43.96, but the three scores it averages (33.18, 42.80 and 55.09) give 43.69. The model ranks last either way, and the paper's own model is not affected. The five exact-match scores on the separate patient group all reproduce as whole numbers of the 553 test notes."
+}
