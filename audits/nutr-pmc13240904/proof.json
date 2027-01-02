@@ -1,0 +1,2035 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc13240904",
+  "track": "nutrition-epi",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This paper tests computer models that predict whether hospital patients with pneumonia return within 30 days. The baseline table was checked by recomputing each printed percentage from its counts. All 54 percentages reproduce, and the p-values for sex, race, insurance and marital status reproduce with chi-square tests. The paper does not say which test the table used. It names Fisher's exact test for a different step, and that test would not give five of the eight printed p-values. The model performance results could not be recomputed from the printed figures.",
+  "work_meta": {
+    "title": "Leveraging nonlinear relationships and interactions to improve 30-day pneumonia readmission machine learning models.",
+    "doi": "10.1371/journal.pone.0349804",
+    "pmcid": "PMC13240904",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Eric M Mortensen",
+        "orcid": "0000-0002-3880-5563",
+        "position": "first"
+      },
+      {
+        "name": "Nkiruka Atuegwu",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Shane J Sacco",
+        "orcid": "0000-0003-4920-8219",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Connecticut School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [
+      {
+        "name": "Oliver Schildgen",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "table",
+      "claim": "Table 1 header: 9.85% (271) readmitted, 90.15% (2,481) not, 100.00% (2,752) total",
+      "location": "Table 1, No of patients row",
+      "status": "pass",
+      "check_id": "chk-n01-patient-count-pct"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 biological sex: percentages of total, readmitted and not readmitted; p = 0.96 (sealed)",
+      "location": "Table 1, biological sex rows",
+      "status": "pass",
+      "check_id": "chk-c01-sex-pct-p"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 race and ethnicity: percentages by column; p = 0.10",
+      "location": "Table 1, race and ethnicity rows",
+      "status": "pass",
+      "check_id": "chk-c02-race-pct-p"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 insurance type: percentages by column; p = 0.44",
+      "location": "Table 1, insurance rows",
+      "status": "pass",
+      "check_id": "chk-c03-insurance-pct-p"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 marital status: percentages by column; p = 0.23",
+      "location": "Table 1, marital status rows",
+      "status": "pass",
+      "check_id": "chk-c04-marital-pct-p"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 emergency encounters: percentages of total, readmitted and not readmitted",
+      "location": "Table 1, clinical utilization, emergency row",
+      "status": "pass",
+      "check_id": "chk-c05-emergency-pct"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 inpatient encounters: percentages of total, readmitted and not readmitted",
+      "location": "Table 1, clinical utilization, inpatient row",
+      "status": "pass",
+      "check_id": "chk-c06-inpatient-pct"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 observation stays: percentages of total, readmitted and not readmitted",
+      "location": "Table 1, clinical utilization, observation row",
+      "status": "pass",
+      "check_id": "chk-c07-observation-pct"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 outpatient visits: percentages of total, readmitted and not readmitted",
+      "location": "Table 1, clinical utilization, outpatient row",
+      "status": "pass",
+      "check_id": "chk-c08-outpatient-pct"
+    },
+    {
+      "role": "primary",
+      "claim": "Headline result: the three models reach similar discrimination for 30-day readmission (average AUROC 0.62 to 0.64)",
+      "location": "Table 2 and results text",
+      "status": "untested",
+      "reason": "The averages and intervals are printed without split-level data or test statistics, so the headline metric cannot be recomputed from the article."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract model performance and readmission-rate statements",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "The abstract summarizes averages from the model evaluation, whose split-level data are not printed, so the statements cannot be recomputed from the article."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 clinical-utilization p-values: emergency (0.003), inpatient (<0.001), observation (0.85), outpatient (0.001)",
+      "location": "Table 1, clinical utilization rows",
+      "status": "inconclusive",
+      "reason": "Each needs a 2x2 table whose not-readmitted cell is the printed total of 2,481 minus the row count. The printed total carries a thousands separator that the verifier cannot use as an operand, so these p-values are not sealed. They were recomputed with the Yates-corrected chi-square test and reproduce at the printed precision."
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 1 continuous p-values: age (p = 0.25) and index stay length (p = 0.09)",
+      "location": "Table 1, age and stay length rows",
+      "status": "inconclusive",
+      "reason": "Only medians and interquartile ranges are printed, and no test statistic is given, so the printed p values cannot be bound to a statistic."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 model metrics (AUROC, AUPRC, Brier score, sensitivity, PPV, specificity, decile rates) with 95% intervals",
+      "location": "Table 2",
+      "status": "untested",
+      "reason": "Metrics are averages over repeated splits with no per-split data, so the intervals cannot be recomputed from what is printed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 feature differences between models in labeled high-risk patients, marked with significance stars",
+      "location": "Table 3",
+      "status": "untested",
+      "reason": "Only medians, IQRs and counts are printed, and the test behind each star is not named, so no statistic can be recomputed."
+    },
+    {
+      "role": "supplement",
+      "claim": "Figures 1 and 2 (model and calibration plots)",
+      "location": "Figures 1 and 2",
+      "status": "unavailable",
+      "reason": "Figure images were not retrieved; the cached source contains only the article text and its tables."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary data files",
+      "location": "Supplementary material",
+      "status": "unavailable",
+      "reason": "Supplementary material was not retrieved; only the article full text was available."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-n01-patient-count-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13240904",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Baseline patient characteristics. 30-day readmission Variable Total cohort Yes No p-value No of patients, % (n) 100.00 (2,752) 9.85 (271) 90.15 (2,481) Age, years, median (IQR) 70.00 (56.00-83.00) 72.00",
+        "xpath": ".//table-wrap[@id='pone.0349804.t001']",
+        "anchored_numbers": [
+          "271",
+          "9.85"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            271,
+            2481
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 271,
+            "denominator": 2752,
+            "reported_pct": 9.85,
+            "decimals": 2
+          },
+          {
+            "count": 2481,
+            "denominator": 2752,
+            "reported_pct": 90.15,
+            "decimals": 2
+          },
+          {
+            "count": 2752,
+            "denominator": 2752,
+            "reported_pct": 100.0,
+            "decimals": 2
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "potential feature for prediction of 30-day readmission separately by conducting a series of Wilcoxon rank-sum tests or Fisher’s exact tests, as appropriate. Features with p < 0.10, adjusted for false discovery rate using"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "N, Yes",
+          "literal": "271"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "N, No",
+          "literal": "2,481"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "N, yes",
+          "literal": "271"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "N, yes printed percentage",
+          "literal": "9.85"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Total N",
+          "literal": "2,752"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "N, no",
+          "literal": "2,481"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "N, no printed percentage",
+          "literal": "90.15"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 0,
+          "cell": "Total N",
+          "literal": "2,752"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "N, tot",
+          "literal": "2,752"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "N, tot printed percentage",
+          "literal": "100.00"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 0,
+          "cell": "Total N",
+          "literal": "2,752"
+        }
+      }
+    },
+    {
+      "id": "chk-c01-sex-pct-p",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13240904",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Age, years, median (IQR) 70.00 (56.00-83.00) 72.00 (57.00-83.00) 70.00 (56.00-83.00) 0.25 Biological sex, % (n) 0.96 Male 50.94 (1,402) 51.29 (139) 50.91 (1,263) Female 49.06 (1,350) 48.71 (132) 49.09 (1,218)",
+        "xpath": ".//table-wrap[@id='pone.0349804.t001']",
+        "anchored_numbers": [
+          "139",
+          "51.29"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            139,
+            1263
+          ],
+          [
+            132,
+            1218
+          ]
+        ],
+        "reported_col_totals": [
+          271,
+          2481
+        ],
+        "reported_percentages": [
+          {
+            "count": 139,
+            "denominator": 271,
+            "reported_pct": 51.29,
+            "decimals": 2
+          },
+          {
+            "count": 1263,
+            "denominator": 2481,
+            "reported_pct": 50.91,
+            "decimals": 2
+          },
+          {
+            "count": 1402,
+            "denominator": 2752,
+            "reported_pct": 50.94,
+            "decimals": 2
+          },
+          {
+            "count": 132,
+            "denominator": 271,
+            "reported_pct": 48.71,
+            "decimals": 2
+          },
+          {
+            "count": 1218,
+            "denominator": 2481,
+            "reported_pct": 49.09,
+            "decimals": 2
+          },
+          {
+            "count": 1350,
+            "denominator": 2752,
+            "reported_pct": 49.06,
+            "decimals": 2
+          }
+        ],
+        "reported_p": 0.96,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "test_method": "chi2_yates"
+      },
+      "falsification_checks": {
+        "methods_quote": "potential feature for prediction of 30-day readmission separately by conducting a series of Wilcoxon rank-sum tests or Fisher’s exact tests, as appropriate. Features with p < 0.10, adjusted for false discovery rate using"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 1,
+          "cell": "Male, yes count",
+          "literal": "139"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "Male, no count",
+          "literal": "1,263"
+        },
+        "reported_percentages.0.count": {
+          "locator": 1,
+          "cell": "Male, yes count",
+          "literal": "139"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 1,
+          "cell": "Male, yes printed percentage",
+          "literal": "51.29"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 2,
+          "cell": "N, yes",
+          "literal": "271"
+        },
+        "reported_percentages.1.count": {
+          "locator": 1,
+          "cell": "Male, no count",
+          "literal": "1,263"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 1,
+          "cell": "Male, no printed percentage",
+          "literal": "50.91"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 2,
+          "cell": "N, no",
+          "literal": "2,481"
+        },
+        "reported_percentages.2.count": {
+          "locator": 1,
+          "cell": "Male, tot count",
+          "literal": "1,402"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 1,
+          "cell": "Male, tot printed percentage",
+          "literal": "50.94"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 2,
+          "cell": "N, tot",
+          "literal": "2,752"
+        },
+        "table.1.0": {
+          "locator": 3,
+          "cell": "Female, yes count",
+          "literal": "132"
+        },
+        "table.1.1": {
+          "locator": 3,
+          "cell": "Female, no count",
+          "literal": "1,218"
+        },
+        "reported_percentages.3.count": {
+          "locator": 3,
+          "cell": "Female, yes count",
+          "literal": "132"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 3,
+          "cell": "Female, yes printed percentage",
+          "literal": "48.71"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 2,
+          "cell": "N, yes",
+          "literal": "271"
+        },
+        "reported_percentages.4.count": {
+          "locator": 3,
+          "cell": "Female, no count",
+          "literal": "1,218"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 3,
+          "cell": "Female, no printed percentage",
+          "literal": "49.09"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 2,
+          "cell": "N, no",
+          "literal": "2,481"
+        },
+        "reported_percentages.5.count": {
+          "locator": 3,
+          "cell": "Female, tot count",
+          "literal": "1,350"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 3,
+          "cell": "Female, tot printed percentage",
+          "literal": "49.06"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 2,
+          "cell": "N, tot",
+          "literal": "2,752"
+        },
+        "reported_col_totals.0": {
+          "locator": 2,
+          "cell": "N, Yes",
+          "literal": "271"
+        },
+        "reported_col_totals.1": {
+          "locator": 2,
+          "cell": "N, No",
+          "literal": "2,481"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "chk-c01-sex-pct-p printed p",
+          "literal": "0.96"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13240904",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(56.00-83.00) 72.00 (57.00-83.00) 70.00 (56.00-83.00) 0.25 Biological sex, % (n) 0.96 Male 50.94 (1,402) 51.29 (139) 50.91 (1,263) Female 49.06 (1,350) 48.71 (132) 49.09 (1,218) Race and ethnicity,",
+          "xpath": ".//table-wrap[@id='pone.0349804.t001']"
+        },
+        {
+          "source_id": "pmc_pmc13240904",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Baseline patient characteristics. 30-day readmission Variable Total cohort Yes No p-value No of patients, % (n) 100.00 (2,752) 9.85 (271) 90.15 (2,481) Age, years, median (IQR) 70.00 (56.00-83.00) 72.00",
+          "xpath": ".//table-wrap[@id='pone.0349804.t001']"
+        },
+        {
+          "source_id": "pmc_pmc13240904",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(56.00-83.00) 0.25 Biological sex, % (n) 0.96 Male 50.94 (1,402) 51.29 (139) 50.91 (1,263) Female 49.06 (1,350) 48.71 (132) 49.09 (1,218) Race and ethnicity, % (n) 0.10 Black or African American 13.66 (376)",
+          "xpath": ".//table-wrap[@id='pone.0349804.t001']"
+        }
+      ]
+    },
+    {
+      "id": "chk-c02-race-pct-p",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13240904",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Male 50.94 (1,402) 51.29 (139) 50.91 (1,263) Female 49.06 (1,350) 48.71 (132) 49.09 (1,218) Race and ethnicity, % (n) 0.10 Black or African American 13.66 (376) 17.71 (48) 13.22 (328) Hispanic or Latinx 11.59",
+        "xpath": ".//table-wrap[@id='pone.0349804.t001']",
+        "anchored_numbers": [
+          "48",
+          "17.71"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            48,
+            328
+          ],
+          [
+            23,
+            296
+          ],
+          [
+            8,
+            85
+          ],
+          [
+            192,
+            1772
+          ]
+        ],
+        "reported_col_totals": [
+          271,
+          2481
+        ],
+        "reported_percentages": [
+          {
+            "count": 48,
+            "denominator": 271,
+            "reported_pct": 17.71,
+            "decimals": 2
+          },
+          {
+            "count": 328,
+            "denominator": 2481,
+            "reported_pct": 13.22,
+            "decimals": 2
+          },
+          {
+            "count": 376,
+            "denominator": 2752,
+            "reported_pct": 13.66,
+            "decimals": 2
+          },
+          {
+            "count": 23,
+            "denominator": 271,
+            "reported_pct": 8.49,
+            "decimals": 2
+          },
+          {
+            "count": 296,
+            "denominator": 2481,
+            "reported_pct": 11.93,
+            "decimals": 2
+          },
+          {
+            "count": 319,
+            "denominator": 2752,
+            "reported_pct": 11.59,
+            "decimals": 2
+          },
+          {
+            "count": 8,
+            "denominator": 271,
+            "reported_pct": 2.95,
+            "decimals": 2
+          },
+          {
+            "count": 85,
+            "denominator": 2481,
+            "reported_pct": 3.43,
+            "decimals": 2
+          },
+          {
+            "count": 93,
+            "denominator": 2752,
+            "reported_pct": 3.38,
+            "decimals": 2
+          },
+          {
+            "count": 192,
+            "denominator": 271,
+            "reported_pct": 70.85,
+            "decimals": 2
+          },
+          {
+            "count": 1772,
+            "denominator": 2481,
+            "reported_pct": 71.42,
+            "decimals": 2
+          },
+          {
+            "count": 1964,
+            "denominator": 2752,
+            "reported_pct": 71.37,
+            "decimals": 2
+          }
+        ],
+        "reported_p": 0.1,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "test_method": "chi2_uncorrected"
+      },
+      "falsification_checks": {
+        "methods_quote": "potential feature for prediction of 30-day readmission separately by conducting a series of Wilcoxon rank-sum tests or Fisher’s exact tests, as appropriate. Features with p < 0.10, adjusted for false discovery rate using"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 1,
+          "cell": "Black, yes count",
+          "literal": "48"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "Black, no count",
+          "literal": "328"
+        },
+        "reported_percentages.0.count": {
+          "locator": 1,
+          "cell": "Black, yes count",
+          "literal": "48"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 1,
+          "cell": "Black, yes printed percentage",
+          "literal": "17.71"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 2,
+          "cell": "N, yes",
+          "literal": "271"
+        },
+        "reported_percentages.1.count": {
+          "locator": 1,
+          "cell": "Black, no count",
+          "literal": "328"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 1,
+          "cell": "Black, no printed percentage",
+          "literal": "13.22"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 2,
+          "cell": "N, no",
+          "literal": "2,481"
+        },
+        "reported_percentages.2.count": {
+          "locator": 1,
+          "cell": "Black, tot count",
+          "literal": "376"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 1,
+          "cell": "Black, tot printed percentage",
+          "literal": "13.66"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 2,
+          "cell": "N, tot",
+          "literal": "2,752"
+        },
+        "table.1.0": {
+          "locator": 3,
+          "cell": "Hispanic, yes count",
+          "literal": "23"
+        },
+        "table.1.1": {
+          "locator": 3,
+          "cell": "Hispanic, no count",
+          "literal": "296"
+        },
+        "reported_percentages.3.count": {
+          "locator": 3,
+          "cell": "Hispanic, yes count",
+          "literal": "23"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 3,
+          "cell": "Hispanic, yes printed percentage",
+          "literal": "8.49"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 2,
+          "cell": "N, yes",
+          "literal": "271"
+        },
+        "reported_percentages.4.count": {
+          "locator": 3,
+          "cell": "Hispanic, no count",
+          "literal": "296"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 3,
+          "cell": "Hispanic, no printed percentage",
+          "literal": "11.93"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 2,
+          "cell": "N, no",
+          "literal": "2,481"
+        },
+        "reported_percentages.5.count": {
+          "locator": 3,
+          "cell": "Hispanic, tot count",
+          "literal": "319"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 3,
+          "cell": "Hispanic, tot printed percentage",
+          "literal": "11.59"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 2,
+          "cell": "N, tot",
+          "literal": "2,752"
+        },
+        "table.2.0": {
+          "locator": 4,
+          "cell": "Other, yes count",
+          "literal": "8"
+        },
+        "table.2.1": {
+          "locator": 4,
+          "cell": "Other, no count",
+          "literal": "85"
+        },
+        "reported_percentages.6.count": {
+          "locator": 4,
+          "cell": "Other, yes count",
+          "literal": "8"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 4,
+          "cell": "Other, yes printed percentage",
+          "literal": "2.95"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 2,
+          "cell": "N, yes",
+          "literal": "271"
+        },
+        "reported_percentages.7.count": {
+          "locator": 4,
+          "cell": "Other, no count",
+          "literal": "85"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 4,
+          "cell": "Other, no printed percentage",
+          "literal": "3.43"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 2,
+          "cell": "N, no",
+          "literal": "2,481"
+        },
+        "reported_percentages.8.count": {
+          "locator": 4,
+          "cell": "Other, tot count",
+          "literal": "93"
+        },
+        "reported_percentages.8.reported_pct": {
+          "locator": 4,
+          "cell": "Other, tot printed percentage",
+          "literal": "3.38"
+        },
+        "reported_percentages.8.denominator": {
+          "locator": 2,
+          "cell": "N, tot",
+          "literal": "2,752"
+        },
+        "table.3.0": {
+          "locator": 5,
+          "cell": "White, yes count",
+          "literal": "192"
+        },
+        "table.3.1": {
+          "locator": 5,
+          "cell": "White, no count",
+          "literal": "1,772"
+        },
+        "reported_percentages.9.count": {
+          "locator": 5,
+          "cell": "White, yes count",
+          "literal": "192"
+        },
+        "reported_percentages.9.reported_pct": {
+          "locator": 5,
+          "cell": "White, yes printed percentage",
+          "literal": "70.85"
+        },
+        "reported_percentages.9.denominator": {
+          "locator": 2,
+          "cell": "N, yes",
+          "literal": "271"
+        },
+        "reported_percentages.10.count": {
+          "locator": 5,
+          "cell": "White, no count",
+          "literal": "1,772"
+        },
+        "reported_percentages.10.reported_pct": {
+          "locator": 5,
+          "cell": "White, no printed percentage",
+          "literal": "71.42"
+        },
+        "reported_percentages.10.denominator": {
+          "locator": 2,
+          "cell": "N, no",
+          "literal": "2,481"
+        },
+        "reported_percentages.11.count": {
+          "locator": 5,
+          "cell": "White, tot count",
+          "literal": "1,964"
+        },
+        "reported_percentages.11.reported_pct": {
+          "locator": 5,
+          "cell": "White, tot printed percentage",
+          "literal": "71.37"
+        },
+        "reported_percentages.11.denominator": {
+          "locator": 2,
+          "cell": "N, tot",
+          "literal": "2,752"
+        },
+        "reported_col_totals.0": {
+          "locator": 2,
+          "cell": "N, Yes",
+          "literal": "271"
+        },
+        "reported_col_totals.1": {
+          "locator": 2,
+          "cell": "N, No",
+          "literal": "2,481"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "chk-c02-race-pct-p printed p",
+          "literal": "0.10"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13240904",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(1,350) 48.71 (132) 49.09 (1,218) Race and ethnicity, % (n) 0.10 Black or African American 13.66 (376) 17.71 (48) 13.22 (328) Hispanic or Latinx 11.59 (319) 8.49 (23) 11.93 (296) Other race or",
+          "xpath": ".//table-wrap[@id='pone.0349804.t001']"
+        },
+        {
+          "source_id": "pmc_pmc13240904",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Baseline patient characteristics. 30-day readmission Variable Total cohort Yes No p-value No of patients, % (n) 100.00 (2,752) 9.85 (271) 90.15 (2,481) Age, years, median (IQR) 70.00 (56.00-83.00) 72.00",
+          "xpath": ".//table-wrap[@id='pone.0349804.t001']"
+        },
+        {
+          "source_id": "pmc_pmc13240904",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "% (n) 0.10 Black or African American 13.66 (376) 17.71 (48) 13.22 (328) Hispanic or Latinx 11.59 (319) 8.49 (23) 11.93 (296) Other race or unknown 3.38 (93) 2.95 (8) 3.43 (85) White or Caucasian",
+          "xpath": ".//table-wrap[@id='pone.0349804.t001']"
+        },
+        {
+          "source_id": "pmc_pmc13240904",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(48) 13.22 (328) Hispanic or Latinx 11.59 (319) 8.49 (23) 11.93 (296) Other race or unknown 3.38 (93) 2.95 (8) 3.43 (85) White or Caucasian 71.37 (1,964) 70.85 (192) 71.42 (1,772) Insurance type,",
+          "xpath": ".//table-wrap[@id='pone.0349804.t001']"
+        },
+        {
+          "source_id": "pmc_pmc13240904",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "8.49 (23) 11.93 (296) Other race or unknown 3.38 (93) 2.95 (8) 3.43 (85) White or Caucasian 71.37 (1,964) 70.85 (192) 71.42 (1,772) Insurance type, % (n) 0.44 Medicare 62.75 (1,727) 65.68 (178) 62.43",
+          "xpath": ".//table-wrap[@id='pone.0349804.t001']"
+        }
+      ]
+    },
+    {
+      "id": "chk-c03-insurance-pct-p",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13240904",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "unknown 3.38 (93) 2.95 (8) 3.43 (85) White or Caucasian 71.37 (1,964) 70.85 (192) 71.42 (1,772) Insurance type, % (n) 0.44 Medicare 62.75 (1,727) 65.68 (178) 62.43 (1,549) Medicaid 17.84 (491) 17.71 (48) 17.86",
+        "xpath": ".//table-wrap[@id='pone.0349804.t001']",
+        "anchored_numbers": [
+          "178",
+          "65.68"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            178,
+            1549
+          ],
+          [
+            48,
+            443
+          ],
+          [
+            45,
+            489
+          ]
+        ],
+        "reported_col_totals": [
+          271,
+          2481
+        ],
+        "reported_percentages": [
+          {
+            "count": 178,
+            "denominator": 271,
+            "reported_pct": 65.68,
+            "decimals": 2
+          },
+          {
+            "count": 1549,
+            "denominator": 2481,
+            "reported_pct": 62.43,
+            "decimals": 2
+          },
+          {
+            "count": 1727,
+            "denominator": 2752,
+            "reported_pct": 62.75,
+            "decimals": 2
+          },
+          {
+            "count": 48,
+            "denominator": 271,
+            "reported_pct": 17.71,
+            "decimals": 2
+          },
+          {
+            "count": 443,
+            "denominator": 2481,
+            "reported_pct": 17.86,
+            "decimals": 2
+          },
+          {
+            "count": 491,
+            "denominator": 2752,
+            "reported_pct": 17.84,
+            "decimals": 2
+          },
+          {
+            "count": 45,
+            "denominator": 271,
+            "reported_pct": 16.61,
+            "decimals": 2
+          },
+          {
+            "count": 489,
+            "denominator": 2481,
+            "reported_pct": 19.71,
+            "decimals": 2
+          },
+          {
+            "count": 534,
+            "denominator": 2752,
+            "reported_pct": 19.4,
+            "decimals": 2
+          }
+        ],
+        "reported_p": 0.44,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "test_method": "chi2_uncorrected"
+      },
+      "falsification_checks": {
+        "methods_quote": "potential feature for prediction of 30-day readmission separately by conducting a series of Wilcoxon rank-sum tests or Fisher’s exact tests, as appropriate. Features with p < 0.10, adjusted for false discovery rate using"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 1,
+          "cell": "Medicare, yes count",
+          "literal": "178"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "Medicare, no count",
+          "literal": "1,549"
+        },
+        "reported_percentages.0.count": {
+          "locator": 1,
+          "cell": "Medicare, yes count",
+          "literal": "178"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 1,
+          "cell": "Medicare, yes printed percentage",
+          "literal": "65.68"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 2,
+          "cell": "N, yes",
+          "literal": "271"
+        },
+        "reported_percentages.1.count": {
+          "locator": 1,
+          "cell": "Medicare, no count",
+          "literal": "1,549"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 1,
+          "cell": "Medicare, no printed percentage",
+          "literal": "62.43"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 2,
+          "cell": "N, no",
+          "literal": "2,481"
+        },
+        "reported_percentages.2.count": {
+          "locator": 1,
+          "cell": "Medicare, tot count",
+          "literal": "1,727"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 1,
+          "cell": "Medicare, tot printed percentage",
+          "literal": "62.75"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 2,
+          "cell": "N, tot",
+          "literal": "2,752"
+        },
+        "table.1.0": {
+          "locator": 3,
+          "cell": "Medicaid, yes count",
+          "literal": "48"
+        },
+        "table.1.1": {
+          "locator": 3,
+          "cell": "Medicaid, no count",
+          "literal": "443"
+        },
+        "reported_percentages.3.count": {
+          "locator": 3,
+          "cell": "Medicaid, yes count",
+          "literal": "48"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 3,
+          "cell": "Medicaid, yes printed percentage",
+          "literal": "17.71"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 2,
+          "cell": "N, yes",
+          "literal": "271"
+        },
+        "reported_percentages.4.count": {
+          "locator": 3,
+          "cell": "Medicaid, no count",
+          "literal": "443"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 3,
+          "cell": "Medicaid, no printed percentage",
+          "literal": "17.86"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 2,
+          "cell": "N, no",
+          "literal": "2,481"
+        },
+        "reported_percentages.5.count": {
+          "locator": 3,
+          "cell": "Medicaid, tot count",
+          "literal": "491"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 3,
+          "cell": "Medicaid, tot printed percentage",
+          "literal": "17.84"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 2,
+          "cell": "N, tot",
+          "literal": "2,752"
+        },
+        "table.2.0": {
+          "locator": 4,
+          "cell": "Other, yes count",
+          "literal": "45"
+        },
+        "table.2.1": {
+          "locator": 4,
+          "cell": "Other, no count",
+          "literal": "489"
+        },
+        "reported_percentages.6.count": {
+          "locator": 4,
+          "cell": "Other, yes count",
+          "literal": "45"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 4,
+          "cell": "Other, yes printed percentage",
+          "literal": "16.61"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 2,
+          "cell": "N, yes",
+          "literal": "271"
+        },
+        "reported_percentages.7.count": {
+          "locator": 4,
+          "cell": "Other, no count",
+          "literal": "489"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 4,
+          "cell": "Other, no printed percentage",
+          "literal": "19.71"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 2,
+          "cell": "N, no",
+          "literal": "2,481"
+        },
+        "reported_percentages.8.count": {
+          "locator": 4,
+          "cell": "Other, tot count",
+          "literal": "534"
+        },
+        "reported_percentages.8.reported_pct": {
+          "locator": 4,
+          "cell": "Other, tot printed percentage",
+          "literal": "19.40"
+        },
+        "reported_percentages.8.denominator": {
+          "locator": 2,
+          "cell": "N, tot",
+          "literal": "2,752"
+        },
+        "reported_col_totals.0": {
+          "locator": 2,
+          "cell": "N, Yes",
+          "literal": "271"
+        },
+        "reported_col_totals.1": {
+          "locator": 2,
+          "cell": "N, No",
+          "literal": "2,481"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "chk-c03-insurance-pct-p printed p",
+          "literal": "0.44"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13240904",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "White or Caucasian 71.37 (1,964) 70.85 (192) 71.42 (1,772) Insurance type, % (n) 0.44 Medicare 62.75 (1,727) 65.68 (178) 62.43 (1,549) Medicaid 17.84 (491) 17.71 (48) 17.86 (443) Other 19.40 (534) 16.61",
+          "xpath": ".//table-wrap[@id='pone.0349804.t001']"
+        },
+        {
+          "source_id": "pmc_pmc13240904",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Baseline patient characteristics. 30-day readmission Variable Total cohort Yes No p-value No of patients, % (n) 100.00 (2,752) 9.85 (271) 90.15 (2,481) Age, years, median (IQR) 70.00 (56.00-83.00) 72.00",
+          "xpath": ".//table-wrap[@id='pone.0349804.t001']"
+        },
+        {
+          "source_id": "pmc_pmc13240904",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(1,772) Insurance type, % (n) 0.44 Medicare 62.75 (1,727) 65.68 (178) 62.43 (1,549) Medicaid 17.84 (491) 17.71 (48) 17.86 (443) Other 19.40 (534) 16.61 (45) 19.71 (489) Marital status, % (n) 0.23",
+          "xpath": ".//table-wrap[@id='pone.0349804.t001']"
+        },
+        {
+          "source_id": "pmc_pmc13240904",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "62.75 (1,727) 65.68 (178) 62.43 (1,549) Medicaid 17.84 (491) 17.71 (48) 17.86 (443) Other 19.40 (534) 16.61 (45) 19.71 (489) Marital status, % (n) 0.23 Married/in relationship 40.30 (1,109) 38.38",
+          "xpath": ".//table-wrap[@id='pone.0349804.t001']"
+        }
+      ]
+    },
+    {
+      "id": "chk-c04-marital-pct-p",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13240904",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(1,549) Medicaid 17.84 (491) 17.71 (48) 17.86 (443) Other 19.40 (534) 16.61 (45) 19.71 (489) Marital status, % (n) 0.23 Married/in relationship 40.30 (1,109) 38.38 (104) 40.51 (1,005) Divorced/separated 12.57",
+        "xpath": ".//table-wrap[@id='pone.0349804.t001']",
+        "anchored_numbers": [
+          "104",
+          "38.38"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            104,
+            1005
+          ],
+          [
+            39,
+            307
+          ],
+          [
+            80,
+            633
+          ],
+          [
+            48,
+            536
+          ]
+        ],
+        "reported_col_totals": [
+          271,
+          2481
+        ],
+        "reported_percentages": [
+          {
+            "count": 104,
+            "denominator": 271,
+            "reported_pct": 38.38,
+            "decimals": 2
+          },
+          {
+            "count": 1005,
+            "denominator": 2481,
+            "reported_pct": 40.51,
+            "decimals": 2
+          },
+          {
+            "count": 1109,
+            "denominator": 2752,
+            "reported_pct": 40.3,
+            "decimals": 2
+          },
+          {
+            "count": 39,
+            "denominator": 271,
+            "reported_pct": 14.39,
+            "decimals": 2
+          },
+          {
+            "count": 307,
+            "denominator": 2481,
+            "reported_pct": 12.37,
+            "decimals": 2
+          },
+          {
+            "count": 346,
+            "denominator": 2752,
+            "reported_pct": 12.57,
+            "decimals": 2
+          },
+          {
+            "count": 80,
+            "denominator": 271,
+            "reported_pct": 29.52,
+            "decimals": 2
+          },
+          {
+            "count": 633,
+            "denominator": 2481,
+            "reported_pct": 25.51,
+            "decimals": 2
+          },
+          {
+            "count": 713,
+            "denominator": 2752,
+            "reported_pct": 25.91,
+            "decimals": 2
+          },
+          {
+            "count": 48,
+            "denominator": 271,
+            "reported_pct": 17.71,
+            "decimals": 2
+          },
+          {
+            "count": 536,
+            "denominator": 2481,
+            "reported_pct": 21.6,
+            "decimals": 2
+          },
+          {
+            "count": 584,
+            "denominator": 2752,
+            "reported_pct": 21.22,
+            "decimals": 2
+          }
+        ],
+        "reported_p": 0.23,
+        "p_operator": "=",
+        "p_decimals": 2,
+        "test_method": "chi2_uncorrected"
+      },
+      "falsification_checks": {
+        "methods_quote": "potential feature for prediction of 30-day readmission separately by conducting a series of Wilcoxon rank-sum tests or Fisher’s exact tests, as appropriate. Features with p < 0.10, adjusted for false discovery rate using"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 1,
+          "cell": "Married, yes count",
+          "literal": "104"
+        },
+        "table.0.1": {
+          "locator": 1,
+          "cell": "Married, no count",
+          "literal": "1,005"
+        },
+        "reported_percentages.0.count": {
+          "locator": 1,
+          "cell": "Married, yes count",
+          "literal": "104"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 1,
+          "cell": "Married, yes printed percentage",
+          "literal": "38.38"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 2,
+          "cell": "N, yes",
+          "literal": "271"
+        },
+        "reported_percentages.1.count": {
+          "locator": 1,
+          "cell": "Married, no count",
+          "literal": "1,005"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 1,
+          "cell": "Married, no printed percentage",
+          "literal": "40.51"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 2,
+          "cell": "N, no",
+          "literal": "2,481"
+        },
+        "reported_percentages.2.count": {
+          "locator": 1,
+          "cell": "Married, tot count",
+          "literal": "1,109"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 1,
+          "cell": "Married, tot printed percentage",
+          "literal": "40.30"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 2,
+          "cell": "N, tot",
+          "literal": "2,752"
+        },
+        "table.1.0": {
+          "locator": 3,
+          "cell": "Divorced, yes count",
+          "literal": "39"
+        },
+        "table.1.1": {
+          "locator": 3,
+          "cell": "Divorced, no count",
+          "literal": "307"
+        },
+        "reported_percentages.3.count": {
+          "locator": 3,
+          "cell": "Divorced, yes count",
+          "literal": "39"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 3,
+          "cell": "Divorced, yes printed percentage",
+          "literal": "14.39"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 2,
+          "cell": "N, yes",
+          "literal": "271"
+        },
+        "reported_percentages.4.count": {
+          "locator": 3,
+          "cell": "Divorced, no count",
+          "literal": "307"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 3,
+          "cell": "Divorced, no printed percentage",
+          "literal": "12.37"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 2,
+          "cell": "N, no",
+          "literal": "2,481"
+        },
+        "reported_percentages.5.count": {
+          "locator": 3,
+          "cell": "Divorced, tot count",
+          "literal": "346"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 3,
+          "cell": "Divorced, tot printed percentage",
+          "literal": "12.57"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 2,
+          "cell": "N, tot",
+          "literal": "2,752"
+        },
+        "table.2.0": {
+          "locator": 4,
+          "cell": "Single, yes count",
+          "literal": "80"
+        },
+        "table.2.1": {
+          "locator": 4,
+          "cell": "Single, no count",
+          "literal": "633"
+        },
+        "reported_percentages.6.count": {
+          "locator": 4,
+          "cell": "Single, yes count",
+          "literal": "80"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 4,
+          "cell": "Single, yes printed percentage",
+          "literal": "29.52"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 2,
+          "cell": "N, yes",
+          "literal": "271"
+        },
+        "reported_percentages.7.count": {
+          "locator": 4,
+          "cell": "Single, no count",
+          "literal": "633"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 4,
+          "cell": "Single, no printed percentage",
+          "literal": "25.51"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 2,
+          "cell": "N, no",
+          "literal": "2,481"
+        },
+        "reported_percentages.8.count": {
+          "locator": 4,
+          "cell": "Single, tot count",
+          "literal": "713"
+        },
+        "reported_percentages.8.reported_pct": {
+          "locator": 4,
+          "cell": "Single, tot printed percentage",
+          "literal": "25.91"
+        },
+        "reported_percentages.8.denominator": {
+          "locator": 2,
+          "cell": "N, tot",
+          "literal": "2,752"
+        },
+        "table.3.0": {
+          "locator": 5,
+          "cell": "Other, yes count",
+          "literal": "48"
+        },
+        "table.3.1": {
+          "locator": 5,
+          "cell": "Other, no count",
+          "literal": "536"
+        },
+        "reported_percentages.9.count": {
+          "locator": 5,
+          "cell": "Other, yes count",
+          "literal": "48"
+        },
+        "reported_percentages.9.reported_pct": {
+          "locator": 5,
+          "cell": "Other, yes printed percentage",
+          "literal": "17.71"
+        },
+        "reported_percentages.9.denominator": {
+          "locator": 2,
+          "cell": "N, yes",
+          "literal": "271"
+        },
+        "reported_percentages.10.count": {
+          "locator": 5,
+          "cell": "Other, no count",
+          "literal": "536"
+        },
+        "reported_percentages.10.reported_pct": {
+          "locator": 5,
+          "cell": "Other, no printed percentage",
+          "literal": "21.60"
+        },
+        "reported_percentages.10.denominator": {
+          "locator": 2,
+          "cell": "N, no",
+          "literal": "2,481"
+        },
+        "reported_percentages.11.count": {
+          "locator": 5,
+          "cell": "Other, tot count",
+          "literal": "584"
+        },
+        "reported_percentages.11.reported_pct": {
+          "locator": 5,
+          "cell": "Other, tot printed percentage",
+          "literal": "21.22"
+        },
+        "reported_percentages.11.denominator": {
+          "locator": 2,
+          "cell": "N, tot",
+          "literal": "2,752"
+        },
+        "reported_col_totals.0": {
+          "locator": 2,
+          "cell": "N, Yes",
+          "literal": "271"
+        },
+        "reported_col_totals.1": {
+          "locator": 2,
+          "cell": "N, No",
+          "literal": "2,481"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "chk-c04-marital-pct-p printed p",
+          "literal": "0.23"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13240904",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Other 19.40 (534) 16.61 (45) 19.71 (489) Marital status, % (n) 0.23 Married/in relationship 40.30 (1,109) 38.38 (104) 40.51 (1,005) Divorced/separated 12.57 (346) 14.39 (39) 12.37 (307) Single 25.91",
+          "xpath": ".//table-wrap[@id='pone.0349804.t001']"
+        },
+        {
+          "source_id": "pmc_pmc13240904",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Baseline patient characteristics. 30-day readmission Variable Total cohort Yes No p-value No of patients, % (n) 100.00 (2,752) 9.85 (271) 90.15 (2,481) Age, years, median (IQR) 70.00 (56.00-83.00) 72.00",
+          "xpath": ".//table-wrap[@id='pone.0349804.t001']"
+        },
+        {
+          "source_id": "pmc_pmc13240904",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(n) 0.23 Married/in relationship 40.30 (1,109) 38.38 (104) 40.51 (1,005) Divorced/separated 12.57 (346) 14.39 (39) 12.37 (307) Single 25.91 (713) 29.52 (80) 25.51 (633) Other 21.22 (584) 17.71 (48)",
+          "xpath": ".//table-wrap[@id='pone.0349804.t001']"
+        },
+        {
+          "source_id": "pmc_pmc13240904",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(1,109) 38.38 (104) 40.51 (1,005) Divorced/separated 12.57 (346) 14.39 (39) 12.37 (307) Single 25.91 (713) 29.52 (80) 25.51 (633) Other 21.22 (584) 17.71 (48) 21.60 (536) Index encounter stay length,",
+          "xpath": ".//table-wrap[@id='pone.0349804.t001']"
+        },
+        {
+          "source_id": "pmc_pmc13240904",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Divorced/separated 12.57 (346) 14.39 (39) 12.37 (307) Single 25.91 (713) 29.52 (80) 25.51 (633) Other 21.22 (584) 17.71 (48) 21.60 (536) Index encounter stay length, days, median (IQR) 4.87 (3.06-7.30) 5.09",
+          "xpath": ".//table-wrap[@id='pone.0349804.t001']"
+        }
+      ]
+    },
+    {
+      "id": "chk-c05-emergency-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13240904",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "4.87 (3.06-7.30) 5.09 (3.14-8.06) 4.85 (3.05-7.21) 0.09 Clinical utilization history, % (n) Emergency 21.26 (585) 28.41 (77) 20.48 (508) 0.003 Inpatient 11.77 (324) 24.72 (67) 10.36 (257) <0.001 Observation",
+        "xpath": ".//table-wrap[@id='pone.0349804.t001']",
+        "anchored_numbers": [
+          "77",
+          "28.41"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            77,
+            508
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 77,
+            "denominator": 271,
+            "reported_pct": 28.41,
+            "decimals": 2
+          },
+          {
+            "count": 508,
+            "denominator": 2481,
+            "reported_pct": 20.48,
+            "decimals": 2
+          },
+          {
+            "count": 585,
+            "denominator": 2752,
+            "reported_pct": 21.26,
+            "decimals": 2
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "potential feature for prediction of 30-day readmission separately by conducting a series of Wilcoxon rank-sum tests or Fisher’s exact tests, as appropriate. Features with p < 0.10, adjusted for false discovery rate using"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Emergency, yes count",
+          "literal": "77"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Emergency, no count",
+          "literal": "508"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Emergency, yes count",
+          "literal": "77"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Emergency, yes printed percentage",
+          "literal": "28.41"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "N, yes",
+          "literal": "271"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Emergency, no count",
+          "literal": "508"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Emergency, no printed percentage",
+          "literal": "20.48"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "N, no",
+          "literal": "2,481"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Emergency, tot count",
+          "literal": "585"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Emergency, tot printed percentage",
+          "literal": "21.26"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "N, tot",
+          "literal": "2,752"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13240904",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Baseline patient characteristics. 30-day readmission Variable Total cohort Yes No p-value No of patients, % (n) 100.00 (2,752) 9.85 (271) 90.15 (2,481) Age, years, median (IQR) 70.00 (56.00-83.00) 72.00",
+          "xpath": ".//table-wrap[@id='pone.0349804.t001']"
+        }
+      ]
+    },
+    {
+      "id": "chk-c06-inpatient-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13240904",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.09 Clinical utilization history, % (n) Emergency 21.26 (585) 28.41 (77) 20.48 (508) 0.003 Inpatient 11.77 (324) 24.72 (67) 10.36 (257) <0.001 Observation 3.67 (101) 4.06 (11) 3.63 (90) 0.85 Outpatient 53.34",
+        "xpath": ".//table-wrap[@id='pone.0349804.t001']",
+        "anchored_numbers": [
+          "67",
+          "24.72"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            67,
+            257
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 67,
+            "denominator": 271,
+            "reported_pct": 24.72,
+            "decimals": 2
+          },
+          {
+            "count": 257,
+            "denominator": 2481,
+            "reported_pct": 10.36,
+            "decimals": 2
+          },
+          {
+            "count": 324,
+            "denominator": 2752,
+            "reported_pct": 11.77,
+            "decimals": 2
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "potential feature for prediction of 30-day readmission separately by conducting a series of Wilcoxon rank-sum tests or Fisher’s exact tests, as appropriate. Features with p < 0.10, adjusted for false discovery rate using"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Inpatient, yes count",
+          "literal": "67"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Inpatient, no count",
+          "literal": "257"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Inpatient, yes count",
+          "literal": "67"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Inpatient, yes printed percentage",
+          "literal": "24.72"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "N, yes",
+          "literal": "271"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Inpatient, no count",
+          "literal": "257"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Inpatient, no printed percentage",
+          "literal": "10.36"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "N, no",
+          "literal": "2,481"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Inpatient, tot count",
+          "literal": "324"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Inpatient, tot printed percentage",
+          "literal": "11.77"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "N, tot",
+          "literal": "2,752"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13240904",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Baseline patient characteristics. 30-day readmission Variable Total cohort Yes No p-value No of patients, % (n) 100.00 (2,752) 9.85 (271) 90.15 (2,481) Age, years, median (IQR) 70.00 (56.00-83.00) 72.00",
+          "xpath": ".//table-wrap[@id='pone.0349804.t001']"
+        }
+      ]
+    },
+    {
+      "id": "chk-c07-observation-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13240904",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "21.26 (585) 28.41 (77) 20.48 (508) 0.003 Inpatient 11.77 (324) 24.72 (67) 10.36 (257) <0.001 Observation 3.67 (101) 4.06 (11) 3.63 (90) 0.85 Outpatient 53.34 (1,468) 63.10 (171) 52.28 (1,297) 0.001",
+        "xpath": ".//table-wrap[@id='pone.0349804.t001']",
+        "anchored_numbers": [
+          "11",
+          "4.06"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            11,
+            90
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 11,
+            "denominator": 271,
+            "reported_pct": 4.06,
+            "decimals": 2
+          },
+          {
+            "count": 90,
+            "denominator": 2481,
+            "reported_pct": 3.63,
+            "decimals": 2
+          },
+          {
+            "count": 101,
+            "denominator": 2752,
+            "reported_pct": 3.67,
+            "decimals": 2
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "potential feature for prediction of 30-day readmission separately by conducting a series of Wilcoxon rank-sum tests or Fisher’s exact tests, as appropriate. Features with p < 0.10, adjusted for false discovery rate using"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Observation, yes count",
+          "literal": "11"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Observation, no count",
+          "literal": "90"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Observation, yes count",
+          "literal": "11"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Observation, yes printed percentage",
+          "literal": "4.06"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "N, yes",
+          "literal": "271"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Observation, no count",
+          "literal": "90"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Observation, no printed percentage",
+          "literal": "3.63"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "N, no",
+          "literal": "2,481"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Observation, tot count",
+          "literal": "101"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Observation, tot printed percentage",
+          "literal": "3.67"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "N, tot",
+          "literal": "2,752"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13240904",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Baseline patient characteristics. 30-day readmission Variable Total cohort Yes No p-value No of patients, % (n) 100.00 (2,752) 9.85 (271) 90.15 (2,481) Age, years, median (IQR) 70.00 (56.00-83.00) 72.00",
+          "xpath": ".//table-wrap[@id='pone.0349804.t001']"
+        }
+      ]
+    },
+    {
+      "id": "chk-c08-outpatient-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13240904",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "11.77 (324) 24.72 (67) 10.36 (257) <0.001 Observation 3.67 (101) 4.06 (11) 3.63 (90) 0.85 Outpatient 53.34 (1,468) 63.10 (171) 52.28 (1,297) 0.001",
+        "xpath": ".//table-wrap[@id='pone.0349804.t001']",
+        "anchored_numbers": [
+          "171",
+          "63.10"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            171,
+            1297
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 171,
+            "denominator": 271,
+            "reported_pct": 63.1,
+            "decimals": 2
+          },
+          {
+            "count": 1297,
+            "denominator": 2481,
+            "reported_pct": 52.28,
+            "decimals": 2
+          },
+          {
+            "count": 1468,
+            "denominator": 2752,
+            "reported_pct": 53.34,
+            "decimals": 2
+          }
+        ]
+      },
+      "falsification_checks": {
+        "methods_quote": "potential feature for prediction of 30-day readmission separately by conducting a series of Wilcoxon rank-sum tests or Fisher’s exact tests, as appropriate. Features with p < 0.10, adjusted for false discovery rate using"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Outpatient, yes count",
+          "literal": "171"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Outpatient, no count",
+          "literal": "1,297"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Outpatient, yes count",
+          "literal": "171"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Outpatient, yes printed percentage",
+          "literal": "63.10"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "N, yes",
+          "literal": "271"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Outpatient, no count",
+          "literal": "1,297"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Outpatient, no printed percentage",
+          "literal": "52.28"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "N, no",
+          "literal": "2,481"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Outpatient, tot count",
+          "literal": "1,468"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Outpatient, tot printed percentage",
+          "literal": "53.34"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "N, tot",
+          "literal": "2,752"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13240904",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Baseline patient characteristics. 30-day readmission Variable Total cohort Yes No p-value No of patients, % (n) 100.00 (2,752) 9.85 (271) 90.15 (2,481) Age, years, median (IQR) 70.00 (56.00-83.00) 72.00",
+          "xpath": ".//table-wrap[@id='pone.0349804.t001']"
+        }
+      ]
+    }
+  ]
+}
