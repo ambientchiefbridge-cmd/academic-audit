@@ -1,0 +1,886 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc13574765",
+  "track": "ml-compbio",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This paper describes a neural network that predicts where cholesterol attaches to membrane proteins. The audit recomputed ten percentages from printed counts and denominators, such as 20 of 57 proteins giving 35.1% and 29 of 55 structures giving 52.7%, and all ten reproduce at the printed decimals. Other numbers in the text, including a test-set share and a sample total that the paper does not reconcile, could not be tested from the printed text and are listed in the report.",
+  "work_meta": {
+    "title": "CholBindNet as an interpretable neural network for cholesterol-binding site classification.",
+    "doi": "10.1038/s42004-026-02064-w",
+    "pmcid": "PMC13574765",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "Communications chemistry",
+    "journal_issn": "2399-3669",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Alexis Hernandez",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Aashish Bhatt",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Ivan Revilla",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Jacob Ede Levine",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Yun Lyna Luo",
+        "orcid": "0000-0003-3581-754X",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "California State Polytechnic University",
+        "ror": null
+      },
+      {
+        "name": "Western University of Health Sciences",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIGMS NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "The original P2Rank model recovers at least one site in 20 of 57 proteins (35.1%)",
+      "location": "Results, model comparison with general ligand-binding predictors (Fig. 8)",
+      "status": "pass",
+      "check_id": "chk-p2rank-original-35-1"
+    },
+    {
+      "role": "results",
+      "claim": "Retrained P2Rank success range 42.1% to 47.4% of the 57-structure external set",
+      "location": "Results, model comparison paragraph (low end)",
+      "status": "pass",
+      "check_id": "chk-p2rank-retrained-42-1-grim"
+    },
+    {
+      "role": "results",
+      "claim": "Retrained P2Rank success range 42.1% to 47.4% of the 57-structure external set",
+      "location": "Results, model comparison paragraph (high end)",
+      "status": "pass",
+      "check_id": "chk-p2rank-retrained-47-4-grim"
+    },
+    {
+      "role": "results",
+      "claim": "DiffDock performance score 5.3% on the 57-structure external set",
+      "location": "Results, model comparison paragraph",
+      "status": "pass",
+      "check_id": "chk-diffdock-5-3-grim"
+    },
+    {
+      "role": "results",
+      "claim": "AlphaFold3 evaluated on 55 targets, 29 structures placed correctly, performance score 52.7%",
+      "location": "Results, model comparison paragraph",
+      "status": "pass",
+      "check_id": "chk-alphafold3-52-7"
+    },
+    {
+      "role": "results",
+      "claim": "Chai-1 run on a subset of 23 structures, performance score 13%",
+      "location": "Results, model comparison paragraph",
+      "status": "pass",
+      "check_id": "chk-chai1-13-grim"
+    },
+    {
+      "role": "results",
+      "claim": "Chol-GNN success rate 60.9% without pseudo-positives on the same 23 samples",
+      "location": "Results, model comparison paragraph",
+      "status": "pass",
+      "check_id": "chk-cholgnn-60-9-grim"
+    },
+    {
+      "role": "results",
+      "claim": "Chol-GNN success rate 87.0% with pseudo-positives on the same 23 samples",
+      "location": "Results, model comparison paragraph",
+      "status": "pass",
+      "check_id": "chk-cholgnn-87-0-grim"
+    },
+    {
+      "role": "results",
+      "claim": "Among 369 overlap samples, 130 (35.2%) classified as positive",
+      "location": "Results, overlap-score paragraph",
+      "status": "pass",
+      "check_id": "chk-overlap-positive-130-35-2"
+    },
+    {
+      "role": "results",
+      "claim": "Among 369 overlap samples, 33 (8.9%) classified as pseudo-positive",
+      "location": "Results, overlap-score paragraph",
+      "status": "pass",
+      "check_id": "chk-overlap-pseudo-33-8-9"
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract summary statements on outperformance and PIEZO2 site ranking",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "The abstract states comparative conclusions without counts, percentages or statistics, so no recomputation applies."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1, atom subtype input channels",
+      "location": "Table 1",
+      "status": "explained",
+      "reason": "Subtype counts 17, 8, 9, 2 and 1 sum to 37, matching the 37 input channels in the Methods. Count only, with no printed percentage, so it is not counted as a check."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2, training hyperparameters for the four architectures",
+      "location": "Table 2",
+      "status": "untested",
+      "reason": "Table 2 lists training settings, not statistics. Its values agree with the Methods text; that is a text-to-table comparison and is not a recomputation."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary figures and tables (for example Fig. S4, Figs. S7 to S11, Tables S2 and S3)",
+      "location": "Supplementary information",
+      "status": "unavailable",
+      "reason": "The supplementary files were not retrieved, so statements that rely only on them, such as median spy scores above 0.997, were not tested."
+    },
+    {
+      "role": "results",
+      "claim": "Twenty-nine of 55 AlphaFold3 targets; the two structures omitted from the external set of 57 are not named",
+      "location": "Results, AlphaFold3 paragraph and Methods",
+      "status": "explained",
+      "reason": "Sealed with the printed denominator of 55. The text gives no reason for the two omitted structures, so the selection is not testable from the paper."
+    },
+    {
+      "role": "results",
+      "claim": "Unlabeled test set reported as 33.3% of all unlabeled samples",
+      "location": "Results, PU-learning data splits",
+      "status": "inconclusive",
+      "reason": "Implies 919 to 921 of 2762 (derived), or 550 to 552 of the remaining 2393 (22.98% to 23.07%, derived). The test fraction for the remaining 2393 is not printed in the text, only in Figure 2, so the split cannot be tested."
+    },
+    {
+      "role": "results",
+      "claim": "Positive split: 20% spies, 50/10/20% training, validation and test of 770 positives",
+      "location": "Methods, PU-learning data splits",
+      "status": "explained",
+      "reason": "Read as percentages of 770 gives 154, 385, 77 and 154, which sum to 770 (derived). Count-only partition with no printed total, not counted."
+    },
+    {
+      "role": "results",
+      "claim": "Retrained P2Rank mean success 44.6 ± 2.4% and top-five mean 13.7 ± 2.3%",
+      "location": "Results, model comparison paragraph",
+      "status": "inconclusive",
+      "reason": "The five per-run counts are not printed; only the range 42.1% to 47.4% is. A mean and standard deviation cannot be tested without the run values."
+    },
+    {
+      "role": "results",
+      "claim": "More than 800 high-resolution cholesterol-bound structures curated",
+      "location": "Introduction and Discussion",
+      "status": "inconclusive",
+      "reason": "The Methods give 770 positive structures and a separate external set of 57 (770 + 57 = 827, derived). The text does not say the two sets are combined, so the statements cannot be reconciled from the printed text."
+    },
+    {
+      "role": "results",
+      "claim": "LABind performance score 20.0% (one of five structures)",
+      "location": "Results, model comparison paragraph",
+      "status": "explained",
+      "reason": "By hand, 1/5 = 20.0%, which matches. The counts are printed as words, which cannot be bound to a numeric input, so no check was sealed."
+    },
+    {
+      "role": "figure",
+      "claim": "Bar and box values in Figures 3, 8 and 9",
+      "location": "Figures 3, 8 and 9 (images)",
+      "status": "untested",
+      "reason": "Values are printed only as images and were not read as numbers."
+    },
+    {
+      "role": "results",
+      "claim": "Molecular dynamics: three replicas totalling 28.3 µs; production run 310 ns",
+      "location": "Methods, all-atom MD of PIEZO2",
+      "status": "inconclusive",
+      "reason": "The Anton 3 runs are not itemized, so the total cannot be reconciled with the printed values. The 132 PIEZO2 sites (109 + 23) match the text and are count only."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-p2rank-original-35-1",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13574765",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "cholesterol-bound protein structures that were not used during training. The original P2Rank model identified at least one cholesterol-binding site in 20 of 57 proteins, corresponding to a positive recovery success rate of 35.1% (Fig. 8 ). However, among these successful predictions, only five proteins were recovered",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "20",
+          "57",
+          "35.1"
+        ]
+      },
+      "additional_locators": [],
+      "params": {
+        "table": [
+          [
+            20
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 20,
+            "denominator": 57,
+            "reported_pct": 35.1,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "count 20 (printed)",
+          "literal": "20"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "count 20 (printed)",
+          "literal": "20"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "denominator 57 (printed)",
+          "literal": "57"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "percentage 35.1 (printed)",
+          "literal": "35.1"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "a protein was counted as successfully recovered if at least one predicted pocket matched a ground truth cholesterol site"
+      },
+      "counterfactual_summary": "Printed 20 of 57 gives 20/57 = 35.088 (derived), which rounds to 35.1 at one decimal, the printed value. At n = 57 the only count whose percentage lies in the printed rounding interval [35.05, 35.15) is k = 20."
+    },
+    {
+      "id": "chk-p2rank-retrained-42-1-grim",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13574765",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "retrained P2Rank models, labeled as P2Rank(chol), we see a moderate increase in success rate, ranged from 42.1% to 47.4%, with a mean success rate of 44.6 ± 2.4%. The number of successful predictions within the",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "42.1",
+          "47.4"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13574765",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "derived from our dataset. The comparison was performed using our external validation set, which consists of 57 cholesterol-bound protein structures that were not used during training. The original P2Rank model identified at least one cholesterol-binding site in 20 of 57 proteins,",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "57"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc13574765",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Fig. S11 ). For each model, we supplied MD snapshots of 109 binding sites with cholesterol occupancy ranging between 20–100%. In addition, we supplied 23 binding sites generated from Vina global docking that showed",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "20",
+            "100"
+          ]
+        }
+      ],
+      "params": {
+        "n": 57,
+        "reported_mean": "0.421",
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "input_bindings": {
+        "n": {
+          "locator": 1,
+          "cell": "external validation set of 57 cholesterol-bound protein structures",
+          "literal": "57"
+        },
+        "reported_mean": {
+          "operation": "ratio",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "printed lower bound of the retrained P2Rank success range, 42.1%",
+              "literal": "42.1"
+            },
+            {
+              "locator": 2,
+              "cell": "constant 100 (occupancy passage)",
+              "literal": "100"
+            }
+          ],
+          "locator": 0,
+          "cell": "printed lower bound of the retrained P2Rank success range, 42.1%",
+          "literal": "42.1"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "a protein was counted as successfully recovered if at least one predicted pocket matched a ground truth cholesterol site"
+      },
+      "counterfactual_summary": "Printed percentage 42.1 with printed denominator 57: the rounding interval for the percentage gives k = 24 (derived) as the only integer count that reproduces 42.1 at the printed precision, so the proportion 0.421 is arithmetically possible."
+    },
+    {
+      "id": "chk-p2rank-retrained-47-4-grim",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13574765",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "retrained P2Rank models, labeled as P2Rank(chol), we see a moderate increase in success rate, ranged from 42.1% to 47.4%, with a mean success rate of 44.6 ± 2.4%. The number of successful predictions within the",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "42.1",
+          "47.4"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13574765",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "derived from our dataset. The comparison was performed using our external validation set, which consists of 57 cholesterol-bound protein structures that were not used during training. The original P2Rank model identified at least one cholesterol-binding site in 20 of 57 proteins,",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "57"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc13574765",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Fig. S11 ). For each model, we supplied MD snapshots of 109 binding sites with cholesterol occupancy ranging between 20–100%. In addition, we supplied 23 binding sites generated from Vina global docking that showed",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "20",
+            "100"
+          ]
+        }
+      ],
+      "params": {
+        "n": 57,
+        "reported_mean": "0.474",
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "input_bindings": {
+        "n": {
+          "locator": 1,
+          "cell": "external validation set of 57 cholesterol-bound protein structures",
+          "literal": "57"
+        },
+        "reported_mean": {
+          "operation": "ratio",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "printed upper bound of the retrained P2Rank success range, 47.4%",
+              "literal": "47.4"
+            },
+            {
+              "locator": 2,
+              "cell": "constant 100 (occupancy passage)",
+              "literal": "100"
+            }
+          ],
+          "locator": 0,
+          "cell": "printed upper bound of the retrained P2Rank success range, 47.4%",
+          "literal": "47.4"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "a protein was counted as successfully recovered if at least one predicted pocket matched a ground truth cholesterol site"
+      },
+      "counterfactual_summary": "Printed percentage 47.4 with printed denominator 57: the rounding interval for the percentage gives k = 27 (derived) as the only integer count that reproduces 47.4 at the printed precision, so the proportion 0.474 is arithmetically possible."
+    },
+    {
+      "id": "chk-diffdock-5-3-grim",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13574765",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "residues for one of the five evaluated structures, yielding a performance score of 20.0%. DiffDock successfully predicted cholesterol-binding sites within 5 Å of the native binding site for three structures, resulting in a performance score of 5.3% (Fig. 8 ). Co-folding models, AlphaFold3 and Chai-1, were evaluated differently from the other",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "5",
+          "5.3"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13574765",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "derived from our dataset. The comparison was performed using our external validation set, which consists of 57 cholesterol-bound protein structures that were not used during training. The original P2Rank model identified at least one cholesterol-binding site in 20 of 57 proteins,",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "57"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc13574765",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Fig. S11 ). For each model, we supplied MD snapshots of 109 binding sites with cholesterol occupancy ranging between 20–100%. In addition, we supplied 23 binding sites generated from Vina global docking that showed",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "20",
+            "100"
+          ]
+        }
+      ],
+      "params": {
+        "n": 57,
+        "reported_mean": "0.053",
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "input_bindings": {
+        "n": {
+          "locator": 1,
+          "cell": "external validation set of 57 cholesterol-bound protein structures",
+          "literal": "57"
+        },
+        "reported_mean": {
+          "operation": "ratio",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "printed DiffDock performance score, 5.3%",
+              "literal": "5.3"
+            },
+            {
+              "locator": 2,
+              "cell": "constant 100 (occupancy passage)",
+              "literal": "100"
+            }
+          ],
+          "locator": 0,
+          "cell": "printed DiffDock performance score, 5.3%",
+          "literal": "5.3"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "a prediction was counted as successful if at least one predicted cholesterol molecule was placed within 5 Å (center of mass distance) of the experimental pose"
+      },
+      "counterfactual_summary": "Printed percentage 5.3 with printed denominator 57: the rounding interval for the percentage gives k = 3 (derived) as the only integer count that reproduces 5.3 at the printed precision, so the proportion 0.053 is arithmetically possible."
+    },
+    {
+      "id": "chk-alphafold3-52-7",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13574765",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "selected so that the interfacial binding environment could be preserved. Using this protocol, AlphaFold3 was evaluated on 55 targets and correctly placed cholesterol within 5 Å of the native site for 29 structures, corresponding to a performance score of 52.7%. Due to limited GPU memory, Chai-1 was run on a subset of 23 structures containing less than",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "55",
+          "5",
+          "29",
+          "52.7"
+        ]
+      },
+      "additional_locators": [],
+      "params": {
+        "table": [
+          [
+            29
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 29,
+            "denominator": 55,
+            "reported_pct": 52.7,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "count 29 (printed)",
+          "literal": "29"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "count 29 (printed)",
+          "literal": "29"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "denominator 55 (printed)",
+          "literal": "55"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "percentage 52.7 (printed)",
+          "literal": "52.7"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "a prediction was counted as successful if at least one predicted cholesterol molecule was placed within 5 Å of the experimentally observed cholesterol"
+      },
+      "counterfactual_summary": "Printed 29 of 55 gives 29/55 = 52.727 (derived), which rounds to 52.7. With 57 as the denominator the same count gives 29/57 = 50.877, which does not match the printed 52.7; the printed value is consistent only with the printed denominator of 55."
+    },
+    {
+      "id": "chk-chai1-13-grim",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13574765",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "within 5 Å of the native site for 29 structures, corresponding to a performance score of 52.7%. Due to limited GPU memory, Chai-1 was run on a subset of 23 structures containing less than 1000 residues from the external validation set. Among these, Chai-1 correctly",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "1",
+          "23"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13574765",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "cholesterol-binding site within 5 Å of the native binding site for three structures as well, corresponding to a performance score of 13%. If we evaluate Chol-GNN only using these 23 samples, Chol-GNN success rate is 60.9% without",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "13"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc13574765",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Fig. S11 ). For each model, we supplied MD snapshots of 109 binding sites with cholesterol occupancy ranging between 20–100%. In addition, we supplied 23 binding sites generated from Vina global docking that showed",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "20",
+            "100"
+          ]
+        }
+      ],
+      "params": {
+        "n": 23,
+        "reported_mean": "0.13",
+        "decimals": 2,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "input_bindings": {
+        "n": {
+          "locator": 0,
+          "cell": "Chai-1 subset of 23 structures",
+          "literal": "23"
+        },
+        "reported_mean": {
+          "operation": "ratio",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "printed Chai-1 performance score, 13%",
+              "literal": "13"
+            },
+            {
+              "locator": 2,
+              "cell": "constant 100 (occupancy passage)",
+              "literal": "100"
+            }
+          ],
+          "locator": 1,
+          "cell": "printed Chai-1 performance score, 13%",
+          "literal": "13"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "a prediction was counted as successful if at least one predicted cholesterol molecule was placed within 5 Å (center of mass distance) of the experimental pose"
+      },
+      "counterfactual_summary": "Printed percentage 13 with printed denominator 23: the rounding interval for the percentage gives k = 3 (derived) as the only integer count that reproduces 13 at the printed precision, so the proportion 0.13 is arithmetically possible."
+    },
+    {
+      "id": "chk-cholgnn-60-9-grim",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13574765",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "native binding site for three structures as well, corresponding to a performance score of 13%. If we evaluate Chol-GNN only using these 23 samples, Chol-GNN success rate is 60.9% without pseudo-positives and 87.0% with pseudo-positives, substantially higher than Chai-1. In conclusion, among the general pocket predictors, AlphaFold3’s",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "23",
+          "60.9",
+          "87.0"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13574765",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Fig. S11 ). For each model, we supplied MD snapshots of 109 binding sites with cholesterol occupancy ranging between 20–100%. In addition, we supplied 23 binding sites generated from Vina global docking that showed",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "20",
+            "100"
+          ]
+        }
+      ],
+      "params": {
+        "n": 23,
+        "reported_mean": "0.609",
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "input_bindings": {
+        "n": {
+          "locator": 0,
+          "cell": "Chol-GNN evaluated on these 23 samples",
+          "literal": "23"
+        },
+        "reported_mean": {
+          "operation": "ratio",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "printed Chol-GNN success rate without pseudo-positives, 60.9%",
+              "literal": "60.9"
+            },
+            {
+              "locator": 1,
+              "cell": "constant 100 (occupancy passage)",
+              "literal": "100"
+            }
+          ],
+          "locator": 0,
+          "cell": "printed Chol-GNN success rate without pseudo-positives, 60.9%",
+          "literal": "60.9"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Performance scores (i.e., site recovery rate) represent the proportion of correctly predicted cholesterol-binding sites relative to the total number evaluated for each model"
+      },
+      "counterfactual_summary": "Printed percentage 60.9 with printed denominator 23: the rounding interval for the percentage gives k = 14 (derived) as the only integer count that reproduces 60.9 at the printed precision, so the proportion 0.609 is arithmetically possible."
+    },
+    {
+      "id": "chk-cholgnn-87-0-grim",
+      "check_type": "grim",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13574765",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "native binding site for three structures as well, corresponding to a performance score of 13%. If we evaluate Chol-GNN only using these 23 samples, Chol-GNN success rate is 60.9% without pseudo-positives and 87.0% with pseudo-positives, substantially higher than Chai-1. In conclusion, among the general pocket predictors, AlphaFold3’s",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "23",
+          "60.9",
+          "87.0"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13574765",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Fig. S11 ). For each model, we supplied MD snapshots of 109 binding sites with cholesterol occupancy ranging between 20–100%. In addition, we supplied 23 binding sites generated from Vina global docking that showed",
+          "xpath": ".//sec[@id='Sec2']",
+          "anchored_numbers": [
+            "20",
+            "100"
+          ]
+        }
+      ],
+      "params": {
+        "n": 23,
+        "reported_mean": "0.870",
+        "decimals": 3,
+        "items_per_score": 1,
+        "scale_min": 0,
+        "scale_max": 1
+      },
+      "input_bindings": {
+        "n": {
+          "locator": 0,
+          "cell": "Chol-GNN evaluated on these 23 samples",
+          "literal": "23"
+        },
+        "reported_mean": {
+          "operation": "ratio",
+          "operands": [
+            {
+              "locator": 0,
+              "cell": "printed Chol-GNN success rate with pseudo-positives, 87.0%",
+              "literal": "87.0"
+            },
+            {
+              "locator": 1,
+              "cell": "constant 100 (occupancy passage)",
+              "literal": "100"
+            }
+          ],
+          "locator": 0,
+          "cell": "printed Chol-GNN success rate with pseudo-positives, 87.0%",
+          "literal": "87.0"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Performance scores (i.e., site recovery rate) represent the proportion of correctly predicted cholesterol-binding sites relative to the total number evaluated for each model"
+      },
+      "counterfactual_summary": "Printed percentage 87.0 with printed denominator 23: the rounding interval for the percentage gives k = 20 (derived) as the only integer count that reproduces 87.0 at the printed precision, so the proportion 0.870 is arithmetically possible."
+    },
+    {
+      "id": "chk-overlap-positive-130-35-2",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13574765",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "pseudo-negative exhibit higher average overlap scores than those classified as negative. In particular, among the 369 unlabeled samples with overlap score above 0.2, 130 (35.2%) were classified as positive and 33 (8.9%) were classified as pseudo-positive by Chol-GNN, indicating models’ ability to identify which unlabeled sites are structurally",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "369",
+          "0.2",
+          "130",
+          "35.2",
+          "33",
+          "8.9"
+        ]
+      },
+      "additional_locators": [],
+      "params": {
+        "table": [
+          [
+            130
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 130,
+            "denominator": 369,
+            "reported_pct": 35.2,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "count 130 (printed)",
+          "literal": "130"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "count 130 (printed)",
+          "literal": "130"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "denominator 369 (printed)",
+          "literal": "369"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "percentage 35.2 (printed)",
+          "literal": "35.2"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "By mapping labels to the relative score ranks at the 25th, 50th, and 75th percentiles"
+      },
+      "counterfactual_summary": "Printed 130 of 369 gives 130/369 = 35.230 (derived), which rounds to 35.2. Using the whole unlabeled set of 2762 as the denominator would give 4.7 percent (derived), which does not match; the printed value requires the 369 overlap sites."
+    },
+    {
+      "id": "chk-overlap-pseudo-33-8-9",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc13574765",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "pseudo-negative exhibit higher average overlap scores than those classified as negative. In particular, among the 369 unlabeled samples with overlap score above 0.2, 130 (35.2%) were classified as positive and 33 (8.9%) were classified as pseudo-positive by Chol-GNN, indicating models’ ability to identify which unlabeled sites are structurally",
+        "xpath": ".//sec[@id='Sec2']",
+        "anchored_numbers": [
+          "369",
+          "0.2",
+          "130",
+          "35.2",
+          "33",
+          "8.9"
+        ]
+      },
+      "additional_locators": [],
+      "params": {
+        "table": [
+          [
+            33
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 33,
+            "denominator": 369,
+            "reported_pct": 8.9,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "count 33 (printed)",
+          "literal": "33"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "count 33 (printed)",
+          "literal": "33"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "denominator 369 (printed)",
+          "literal": "369"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "percentage 8.9 (printed)",
+          "literal": "8.9"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "By mapping labels to the relative score ranks at the 25th, 50th, and 75th percentiles"
+      },
+      "counterfactual_summary": "Printed 33 of 369 gives 33/369 = 8.943 (derived), which rounds to 8.9. At the printed precision, the rounding interval [8.85, 8.95) admits only k = 33 (derived) among counts of 369."
+    }
+  ]
+}
