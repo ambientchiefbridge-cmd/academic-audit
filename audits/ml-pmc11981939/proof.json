@@ -1,0 +1,307 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc11981939",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This paper describes a large public map of the wiring and activity of part of a mouse's visual cortex, and two small counts in its text do not add up. The text says 2,934 landmarks were matched between two image sets, but the two kinds it lists (1,994 cell bodies and 942 blood vessels) add to 2,936. For one example neuron, 1,053 of 1,412 synapses is printed as 74.5 percent, but the value rounds to 74.6. The combined synapse-detection score (F1 of 92 percent) does follow from the printed precision and recall. Three tables available only as images were not read.",
+  "work_meta": {
+    "title": "Functional connectomics spanning multiple areas of mouse visual cortex.",
+    "doi": "10.1038/s41586-025-08790-w",
+    "pmcid": "PMC11981939",
+    "openalex_id": "",
+    "pub_year": 2025,
+    "journal_name": "Nature",
+    "journal_issn": "0028-0836",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [],
+    "institutions": [
+      {
+        "name": "Princeton",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIMH NIH HHS",
+      "NINDS NIH HHS",
+      "NEI NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "abstract",
+      "claim": "Dataset scale: functional imaging of an estimated 75,909 neurons in a cubic-millimetre volume",
+      "location": "Abstract; Main text, 2P calcium imaging",
+      "status": "untested",
+      "reason": "An estimate from grouping imaged cells across scans. The underlying per-cell data are not printed."
+    },
+    {
+      "role": "primary",
+      "claim": "2,934 expert-matched fiducials (1,994 somata and 942 blood vessels)",
+      "location": "Main text, co-registration; Methods, Transform",
+      "status": "discrepancy",
+      "check_id": "chk-fiducial-count-sum"
+    },
+    {
+      "role": "text",
+      "claim": "74.5% (1,053 out of 1,412 synapses) onto objects with a single nucleus",
+      "location": "Main text, example neuron",
+      "status": "discrepancy",
+      "check_id": "chk-single-nucleus-synapse-percentage"
+    },
+    {
+      "role": "text",
+      "claim": "Combined synapse detection precision 96%, recall 89%, F1 92%",
+      "location": "Extended Data Fig. 1 legend",
+      "status": "pass",
+      "check_id": "chk-synapse-detection-f1"
+    },
+    {
+      "role": "text",
+      "claim": "Exclusion of 8.1% of masks (Methods) against 125,413 masks and 115,372 somatic masks (main text)",
+      "location": "Methods, 2P functional imaging; main text",
+      "status": "inconclusive",
+      "reason": "The counts imply 8.006%, which rounds to 8.0. The Methods sentence prints no counts and does not say whether it pools the masks or averages over scans, so the two are not shown to be the same quantity."
+    },
+    {
+      "role": "text",
+      "claim": "Subvolumes hold approximately 35% and 65% of the sections",
+      "location": "Main text, EM volume",
+      "status": "inconclusive",
+      "reason": "The printed section ranges give 34.47% and 65.53%. The split is worded as approximate and both values lie within 1 point."
+    },
+    {
+      "role": "text",
+      "claim": "524 million synaptic clefts (186 million and 337 million)",
+      "location": "Main text, synapse detection",
+      "status": "explained",
+      "reason": "The parts sum to 523 million. Rounding each of the three numbers to the nearest million allows a gap of up to 1.5 million."
+    },
+    {
+      "role": "text",
+      "claim": "Structural stack dated 21 March 2018 (P83); perfusion 16 March 2018 (P87)",
+      "location": "Methods, Timeline",
+      "status": "inconclusive",
+      "reason": "From the printed birth date, 21 March is P92 and P83 is 12 March. The other four dates match their printed ages. No kernel check tests calendar dates against ages."
+    },
+    {
+      "role": "text",
+      "claim": "Scans collected between P75 and P81, against an imaging end at P80",
+      "location": "Main text; Methods, Timeline",
+      "status": "inconclusive",
+      "reason": "A one-day difference between two whole-day ages, inside the tolerance of the matched comparison."
+    },
+    {
+      "role": "table",
+      "claim": "Extended Data Tables 1 to 3",
+      "location": "Extended Data",
+      "status": "unavailable",
+      "reason": "The full text holds these tables as images only. The images were not retrieved, so their contents were not read."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary files and released data",
+      "location": "Article supplementary information",
+      "status": "unavailable",
+      "reason": "Not retrieved."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-fiducial-count-sum",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "Co-registration fiducials: printed total 2,934 against its printed breakdown of 1,994 somata and 942 blood vessels, which sums to 2,936 (derived).",
+      "source_locator": {
+        "source_id": "pmc_pmc11981939",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='Sec8']",
+        "verbatim_quote": "In the first step, we generated a co-registration transform using a set of 2,934 expert-matched fiducials between the EM volume and the 2P structural dataset (1,994 somata and 942 blood vessels, mostly branch points, which are available as part of the resource",
+        "anchored_numbers": [
+          "2,934",
+          "1,994",
+          "942"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11981939",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='Sec45']",
+          "verbatim_quote": "We initially manually matched 2,934 fiducials between the EM volume and the 2P structural dataset (1,994 somata and 942 blood vessels, mostly branch points, which are available as part of the resource).",
+          "anchored_numbers": [
+            "2,934",
+            "1,994",
+            "942"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            1994,
+            942
+          ],
+          "unit": "observations",
+          "partition": true,
+          "reported_total": 2934
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "fiducials that are somata",
+          "literal": "1,994"
+        },
+        "inputs.parts.1": {
+          "locator": 0,
+          "cell": "fiducials that are blood vessels",
+          "literal": "942"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "expert-matched fiducials, total",
+          "literal": "2,934"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "The breakdown is printed in parentheses directly after the total, in the same sentence, and describes the same set of expert-matched fiducials. The Methods repeat the same three numbers. A fiducial is either a cell body or a blood vessel point, so the two kinds do not overlap.",
+        "alternative_explanation_checked": "A third, unlisted kind of fiducial would widen the gap, because the two listed kinds already exceed the total by 2. Neither passage words the counts as approximate, mentions excluded fiducials, or gives a count of landmarks labelled as both kinds."
+      },
+      "counterfactual_summary": "1,994 plus 942 is 2,936 (derived), 2 above the printed 2,934. The counts are exact integers, so there is no rounding allowance. A total of 2,936, a soma count of 1,992 or a vessel count of 940 (all derived) would each close the gap by changing one digit. The paper does not show which number differs."
+    },
+    {
+      "id": "chk-single-nucleus-synapse-percentage",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "Example neuron, output synapses onto objects with a single nucleus: 1,053 out of 1,412 is printed as 74.5%. The counts give 74.576% (derived), which rounds to 74.6%.",
+      "source_locator": {
+        "source_id": "pmc_pmc11981939",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='Sec9']",
+        "verbatim_quote": "For this particular proofread neuron, 74.5% (1,053 out of 1,412 synapses) are onto objects with a single nucleus (as determined from automated detection), with 275 synapses onto cells classified as inhibitory, 662 synapses onto cells classified as excitatory, and 116 synapses onto cells",
+        "anchored_numbers": [
+          "74.5",
+          "1,053",
+          "1,412"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc11981939",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='Sec9']",
+          "verbatim_quote": "The remainder (25.4% 359 out of 1.412 synapses) are onto orphan fragments, composed of a mix of disconnected spine heads and stretches of dendrite.",
+          "anchored_numbers": [
+            "25.4",
+            "359"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            1053
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 1053,
+            "denominator": 1412,
+            "reported_pct": 74.5,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "synapses onto single-nucleus objects",
+          "literal": "1,053"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "synapses onto single-nucleus objects",
+          "literal": "1,053"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "output synapses of the neuron",
+          "literal": "1,412"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed percentage",
+          "literal": "74.5"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "The values are in running text, not a table. The sentence prints its own count and denominator.",
+        "missing_data_footnote_quote": "No synapse is described as missing. The next sentence accounts for the rest: The remainder (25.4% 359 out of 1.412 synapses) are onto orphan fragments. 1,053 plus 359 is 1,412, so the denominator is complete."
+      },
+      "counterfactual_summary": "1,053 / 1,412 = 74.576% (derived). The printed 74.5% covers 74.45 to 74.55, so the miss is 0.026 points beyond rounding. A count of 1,052 (74.504%) would give 74.5%; so would a denominator of 1,413 or 1,414 (all derived). Cutting the value off after one decimal instead of rounding would also give 74.5%, but the paper does not state that it does this. The companion 359 / 1,412 = 25.425% matches its printed 25.4%, and the two printed percentages add to 99.9."
+    },
+    {
+      "id": "chk-synapse-detection-f1",
+      "check_type": "stem_metrics_forensics",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Combined automated synapse detection: printed F1 92% against the harmonic mean of printed precision 96% and recall 89%.",
+      "source_locator": {
+        "source_id": "pmc_pmc11981939",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='Sec55']",
+        "verbatim_quote": "were performed manually within each subvolume and compared with automated results to calculate subvolume and combined precision (96%), recall (89%), and F1 scores (92%), with test subvolume F1 scores visualized by color",
+        "anchored_numbers": [
+          "96",
+          "89",
+          "92"
+        ]
+      },
+      "additional_locators": [],
+      "params": {
+        "mode": "classification_metric_algebra",
+        "reported_precision": 96,
+        "reported_recall": 89,
+        "reported_f1": 92,
+        "decimals": 0,
+        "is_percent": true
+      },
+      "input_bindings": {
+        "reported_precision": {
+          "locator": 0,
+          "cell": "combined precision",
+          "literal": "96"
+        },
+        "reported_recall": {
+          "locator": 0,
+          "cell": "combined recall",
+          "literal": "89"
+        },
+        "reported_f1": {
+          "locator": 0,
+          "cell": "combined F1",
+          "literal": "92"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "compared with automated results to calculate subvolume and combined precision (96%), recall (89%), and F1 scores (92%)"
+      },
+      "counterfactual_summary": "The harmonic mean of 96 and 89 is 92.37 (derived), which rounds to the printed 92. Over the rounding range of both inputs it runs from 91.87 to 92.87 (derived)."
+    }
+  ],
+  "headline_finding_impact": "does_not_affect_headline"
+}
