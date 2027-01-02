@@ -1,0 +1,416 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc10033404",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This trial tested the drug evinacumab in people with very high blood fats. Three table cells do not fit the numbers beside them. In one group, 2 of 6 patients is printed as 33.1 percent instead of 33.3, and 3 of 6 is printed as 33.3 percent instead of 50.0. The typical change in LDL cholesterol for another group is printed as 25.0 with a middle range of 40.0 to 63.2, which cannot leave out the median; a missing minus sign would explain it. The main triglyceride result, which did not meet its goal, is not affected.",
+  "work_meta": {
+    "title": "Evinacumab in severe hypertriglyceridemia with or without lipoprotein lipase pathway mutations: a phase 2 randomized trial.",
+    "doi": "10.1038/s41591-023-02222-w",
+    "pmcid": "PMC10033404",
+    "openalex_id": "",
+    "pub_year": 2023,
+    "journal_name": "Nature medicine",
+    "journal_issn": "1078-8956",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT03452228"
+    ],
+    "authors": [
+      {
+        "name": "Robert S Rosenson",
+        "orcid": "0000-0002-5599-0633",
+        "position": "first"
+      },
+      {
+        "name": "Daniel Gaudet",
+        "orcid": "0000-0002-5185-3666",
+        "position": "middle"
+      },
+      {
+        "name": "Christie M Ballantyne",
+        "orcid": "0000-0002-6432-1730",
+        "position": "middle"
+      },
+      {
+        "name": "Seth J Baum",
+        "orcid": "0000-0003-1202-8126",
+        "position": "middle"
+      },
+      {
+        "name": "Daniel J Rader",
+        "orcid": "0000-0002-9245-9876",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Mount Sinai Heart",
+        "ror": null
+      },
+      {
+        "name": "Perelman School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "Baylor College of Medicine",
+        "ror": null
+      },
+      {
+        "name": "Charles E Schmidt College of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Regeneron Pharmaceuticals"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Primary endpoint (cohort 3 percent change in triglycerides, least squares mean) is the registered endpoint",
+      "location": "Results, efficacy section; registry primary outcome",
+      "status": "pass",
+      "check_id": "chk-3"
+    },
+    {
+      "role": "primary",
+      "claim": "Cohort 3 least squares mean change -27.1% (95% CI -71.2 to 84.6)",
+      "location": "Results, efficacy section",
+      "status": "untested",
+      "reason": "The CI is on the log-transformed scale per the Methods, so it can be checked as a ratio. The percentage was not converted to a ratio and run as a kernel check in this audit."
+    },
+    {
+      "role": "abstract",
+      "claim": "Prespecified primary end point not met; post hoc median analysis suggests triglyceride reduction except in the LPL-deficient cohort",
+      "location": "Discussion, first paragraph",
+      "status": "explained",
+      "reason": "The text names the post hoc median analysis as exploratory and reports its medians, which match Table 2 (cohort 1 -27.7% vs -22.9%, cohort 2 -64.8% vs +9.4%, cohort 3 -81.7% vs +80.9%). Claims about the pattern are qualitative."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 cohort 2 placebo, coronary heart disease: 2 (33.1)",
+      "location": "Table 1, coronary heart disease row",
+      "status": "discrepancy",
+      "check_id": "chk-1"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 cohort 2 placebo, biguanides (metformin): 3 (33.3)",
+      "location": "Table 1, biguanides row",
+      "status": "discrepancy",
+      "check_id": "chk-2"
+    },
+    {
+      "role": "table",
+      "claim": "Other Table 1 percentage cells (131 of 133 checked cells reproduce from their column n, within 0.05 points)",
+      "location": "Table 1, all rows",
+      "status": "explained",
+      "reason": "Computed in a script over all 133 count (percent) cells: 131 reproduce within rounding. The two that do not are sealed as chk-1 and chk-2. The cell counts were not sealed because the kernel's passing rows are not required here."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 race and ethnicity blocks sum to the column n in every column",
+      "location": "Table 1, race and ethnicity rows",
+      "status": "explained",
+      "reason": "Hand-summed: each column's race counts sum to its n (5, 12, 6, 9, 5, 14) and the ethnicity counts also sum to n. Partition sums are not sealed: no printed total is a kernel check target here."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 LDL-C cohort 1 evinacumab: median +25.0% with interquartile range 40.0 to 63.2",
+      "location": "Table 2, LDL-C percent change row",
+      "status": "discrepancy",
+      "check_id": "chk-4"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 exploratory P values versus placebo and the printed mean percent differences with 95% CIs",
+      "location": "Table 2, rows with mean percent difference and P value",
+      "status": "explained",
+      "reason": "For 11 of the 12 comparisons with an interval, a t test with 10 to 16 degrees of freedom on the printed interval gives a P value close to the printed one. The exception is ApoC3 in cohort 3, listed separately. The test is not named, so no row is sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 cohort 3 apolipoprotein C3: mean percent difference -83.9 with 95% CI -137.0 to 30.7",
+      "location": "Table 2, ApoC3 row",
+      "status": "inconclusive",
+      "reason": "The interval includes zero beside a printed P value of 0.0046, and its midpoint is -53.2, not -83.9. An upper limit of -30.7 would give a midpoint of -83.9 and P near 0.0046, so a lost minus sign is likely. No standard error or degrees of freedom are printed, and no kernel check tests a difference against its interval midpoint or a P value against an interval alone."
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 TEAE counts and percentages (24 cells) against the placebo n = 16 and evinacumab n = 35",
+      "location": "Table 3",
+      "status": "explained",
+      "reason": "Computed in a script: all 24 count-percentage cells reproduce within rounding against n = 16 and n = 35."
+    },
+    {
+      "role": "secondary",
+      "claim": "74 screened, 21 screen failures, 2 discontinued during run-in, 51 treated; 47 entered the single-blind period (32 evinacumab, 15 placebo)",
+      "location": "Results, disposition of patients",
+      "status": "explained",
+      "reason": "74 - 21 - 2 = 51, and 51 - 4 = 47 with 32 + 15 = 47. These figures agree with Table 1 and Table 3 group sizes (16 placebo, 35 evinacumab)."
+    },
+    {
+      "role": "secondary",
+      "claim": "Serious TEAEs four (11.4%) evinacumab and three (18.8%) placebo; discontinuation two (5.7%); TEAEs 71.4% and 68.8%",
+      "location": "Results, safety section; Table 3",
+      "status": "explained",
+      "reason": "4/35 = 11.4%, 3/16 = 18.8%, 2/35 = 5.7%, 25/35 = 71.4%, 11/16 = 68.8%. All agree with Table 3."
+    },
+    {
+      "role": "secondary",
+      "claim": "AP events: 5 in the double-blind period, 7 in the single-blind active period, 13 in off-drug follow-up (25 total); 15 of 20 AP events had triglyceride values",
+      "location": "Results, AP events section",
+      "status": "explained",
+      "reason": "5 + 7 + 13 = 25 and 7 + 13 = 20, matching the text. The 15 of 20 figure is printed and is not recomputable from the text alone."
+    },
+    {
+      "role": "secondary",
+      "claim": "Oral anti-diabetic therapy at baseline: 66.7% (double-blind) and 66.0% (single-blind)",
+      "location": "Results, patient demographics",
+      "status": "explained",
+      "reason": "These equal 34/51 and 31/47, which are not printed as counts. Consistent with the group sizes, not sealed."
+    },
+    {
+      "role": "registry_history",
+      "claim": "Registry record for NCT03452228: primary outcome, enrollment and posting history",
+      "location": "ClinicalTrials.gov record (current version)",
+      "status": "unavailable",
+      "reason": "Only the current record was read. Archived snapshots were not retrieved, so pre-completion wording was not compared."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Tables 1-3, Extended Data Tables 1-6 and Supplementary Figure 1",
+      "location": "Supplementary materials; Extended Data",
+      "status": "unavailable",
+      "reason": "Not downloaded. Several Extended Data table bodies are absent from the cached full text, which carries only their footnotes."
+    },
+    {
+      "role": "figure",
+      "claim": "Figures 1-3 (disposition, triglyceride response, pharmacokinetics)",
+      "location": "Figures 1-3",
+      "status": "unavailable",
+      "reason": "Figure images were not read numerically."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc10033404",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(20.0) 0 Ethnicity, n (%) Hispanic or Latino 0 2 (16.7) 1 (16.7) 1 (11.1) 1 (20.0) 1 (7.1) Not Hispanic or Latino 5 (100) 10 (83.3) 5 (83.3) 8 (88.9) 4 (80.0) 13 (92.9) BMI (kg m -2 ) mean (s.d.) 26.6 (4.1) 26.8 (5.2) 27.9 (5.6) 31.5 (4.3) 30.0 (1.9) 28.9 (5.0) History of AP, n (%) 5 (100) 12 (100) 6 (100) 9 (100) 5 (100) 14 (100) Time from the most recent occurrence of AP (years) mean (s.d.) a 5.5 (7.8) 8.5 (9.6) 1.9 (1.1) 3.9 (3.8) 1.8 (1.6) 3.0 (4.6) Coronary heart disease, n (%) 1 (20.0) 1 (8.3) 2 (33.1) 1 (11.1) 1 (20.0) 5 (35.7) Concomitant LLTs, n (%) 3 (60.0) 6 (50.0) 6 (100) 9 (100) 4 (80.0) 10 (71.4) Fibrates 2 (40.0) 5 (41.7) 5 (83.3) 8 (88.9) 4 (80.0) 8 (57.1) Statins 2 (40.0) 3 (25.0) 3 (50.0) 6 (66.7) 3 (60.0) 9 (64.3) High-intensity statins 1 (20.0) 1 (8.3) 1 (16.7) 4 (44.4) 1 (20.0) 9 (64.3) Nicotinic acid and derivatives 0 1 (8.3) 0 3 (33.3) 0 0 Other b 3 (60.0) 5 (41.7) 5 (83.3) 7 (77.8) 0 8 (57.1) ≥2 LLTs 2 (40.0) 5 (41.7) 6 (100.0) 7 (77.8) 2 (40.0) 8 (57.1) ≥3 LLTs 2 (40.0) 3 (25.0)",
+        "anchored_numbers": [
+          "2",
+          "33.1",
+          "Coronary heart disease"
+        ],
+        "xpath": ".//table-wrap[@id='Tab1']"
+      },
+      "params": {
+        "table": [
+          [
+            2
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 2,
+            "denominator": 6,
+            "reported_pct": 33.1,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Coronary heart disease, cohort 2 placebo count",
+          "literal": "2"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "cohort 2 placebo column n",
+          "literal": "6"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Coronary heart disease, cohort 2 placebo printed percentage",
+          "literal": "33.1"
+        },
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Coronary heart disease, cohort 2 placebo count",
+          "literal": "2"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Placebo i.v. Q4W (n = 6)"
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier3_minor_rounding",
+      "headline_finding_note": "Coronary heart disease, cohort 2 placebo: 2 (33.1) against n = 6. 2/6 is 33.3%, and the same column prints 33.3% for sex.",
+      "counterfactual_summary": [
+        "Printed: 2 (33.1) in the cohort 2 placebo column, whose header gives n = 6. Computed: 2 / 6 = 33.333%, which rounds to 33.3% at one decimal.",
+        "The same column prints 33.3% for male sex (2 of 6), so the 33.1% cell is inconsistent with the column denominator used elsewhere in that column.",
+        "Changing the single digit 1 to 3 in 33.1 closes the cell (33.3%). No other whole-number denominator up to 6 gives 33.1%."
+      ]
+    },
+    {
+      "id": "chk-2",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc10033404",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "occurrence of AP (years) mean (s.d.) a 5.5 (7.8) 8.5 (9.6) 1.9 (1.1) 3.9 (3.8) 1.8 (1.6) 3.0 (4.6) Coronary heart disease, n (%) 1 (20.0) 1 (8.3) 2 (33.1) 1 (11.1) 1 (20.0) 5 (35.7) Concomitant LLTs, n (%) 3 (60.0) 6 (50.0) 6 (100) 9 (100) 4 (80.0) 10 (71.4) Fibrates 2 (40.0) 5 (41.7) 5 (83.3) 8 (88.9) 4 (80.0) 8 (57.1) Statins 2 (40.0) 3 (25.0) 3 (50.0) 6 (66.7) 3 (60.0) 9 (64.3) High-intensity statins 1 (20.0) 1 (8.3) 1 (16.7) 4 (44.4) 1 (20.0) 9 (64.3) Nicotinic acid and derivatives 0 1 (8.3) 0 3 (33.3) 0 0 Other b 3 (60.0) 5 (41.7) 5 (83.3) 7 (77.8) 0 8 (57.1) ≥2 LLTs 2 (40.0) 5 (41.7) 6 (100.0) 7 (77.8) 2 (40.0) 8 (57.1) ≥3 LLTs 2 (40.0) 3 (25.0) 2 (33.3) 6 (66.7) 0 (0.0) 7 (50.0) ≥4 LLTs 0 (0.0) 0 (0.0) 0 (0.0) 0 (0.0) 0 (0.0) 1 (7.1) ≥5 LLTs 0 (0.0) 0 (0.0) 0 (0.0) 0 (0.0) 0 (0.0) 0 (0.0) Concomitant antihyperglycemic drugs, n (%) 2 (40.0) 5 (41.7) 3 (50.0) 7 (77.8) 5 (100) 12 (85.7) Biguanides (metformin) 1 (20.0) 5 (41.7) 3 (33.3) 4 (44.4) 3 (60.0) 8 (57.1) Insulin (fast acting) 2 (40.0)",
+        "anchored_numbers": [
+          "3",
+          "33.3",
+          "Biguanides"
+        ],
+        "xpath": ".//table-wrap[@id='Tab1']"
+      },
+      "params": {
+        "table": [
+          [
+            3
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 3,
+            "denominator": 6,
+            "reported_pct": 33.3,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Biguanides (metformin), cohort 2 placebo count",
+          "literal": "3"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "cohort 2 placebo column n",
+          "literal": "6"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Biguanides (metformin), cohort 2 placebo printed percentage",
+          "literal": "33.3"
+        },
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Biguanides (metformin), cohort 2 placebo count",
+          "literal": "3"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Placebo i.v. Q4W (n = 6)"
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_note": "Biguanides, cohort 2 placebo: 3 (33.3) against n = 6. 3/6 is 50.0%; 33.3% is 2/6.",
+      "counterfactual_summary": [
+        "Printed: 3 (33.3) in the cohort 2 placebo column, n = 6. Computed: 3 / 6 = 50.0%, not 33.3%.",
+        "The printed 33.3% equals 2 / 6, and the same column prints 2 (33.3) for insulin (fast acting) and for the at least 3 LLTs row, so the count 3 is the cell that does not fit.",
+        "Changing the single digit 3 to 2 closes the cell (2 of 6 = 33.3%)."
+      ]
+    },
+    {
+      "id": "chk-3",
+      "check_type": "registry_diff",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc10033404",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "study drug during the DBTP. Mean (s.d.) duration of study drug exposure during the SBTP was similar for the DB evinacumab (11.5 (1.4) weeks) and DB placebo (12.1 (1.0) weeks) groups. Evinacumab doses were missed by three patients during the SBTP. Two patients were unable to attend the scheduled visit due to an adverse event; one patient had a visit outside of the window, so the site was advised not to dose the patient and to wait for the next visit (<2 weeks later). Efficacy of triglyceride lowering The prespecified primary end point of this trial was the least squares mean percent reduction in triglycerides from baseline after 12 weeks of evinacumab exposure (combination of DBTP and SBTP) in cohort 3. The mean (s.e.m.) percent reduction in triglycerides from baseline in cohort 3 was -27.1% (37.4) (95% confidence interval (CI) -71.2 to 84.6); however, the log-transformed triglyceride values were not normally distributed, making use of mean percent change in triglyceride levels a less-than-ideal end point. Therefore, we also performed a post hoc analysis using median percent reductions in triglyceride values (results presented below).",
+        "anchored_numbers": [],
+        "xpath": ".//sec[@id='Sec2']"
+      },
+      "params": {
+        "nct_source_id": "ctgov_nct03452228",
+        "paper_claims": {
+          "published_primary_outcomes": [
+            "Percent change from baseline in fasting triglycerides after 12 weeks of evinacumab in cohort 3"
+          ],
+          "analyzed_n": 51
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The prespecified primary end point of this trial was the least squares mean percent reduction in triglycerides from baseline after 12 weeks"
+      }
+    },
+    {
+      "id": "chk-4",
+      "check_type": "regression_consistency",
+      "claimed_verdict": "REGRESSION_CI_STAT_IMPOSSIBILITY",
+      "description": "Table 2, LDL-C percent change, cohort 1 evinacumab: median 25.0 is printed with quartiles 40.0 and 63.2, which do not contain it.",
+      "source_locator": {
+        "source_id": "pmc_pmc10033404",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "43.4 (16.8) 62.6 (63.1) Percent change from baseline, median (Q1:Q3) 8.6 (-11.9:47.5) 25.0 (40.0:63.2) -15.5 (-56.7:11.5) 26.5 (12.9:39.9) -40.0 (-44.6:4.2) 32.0 (-34.8:130.9) P value versus placebo",
+        "xpath": ".//table-wrap[@id='Tab2']",
+        "anchored_numbers": [
+          "25.0",
+          "40.0",
+          "63.2"
+        ]
+      },
+      "params": {
+        "beta": 25.0,
+        "ci_low": 40.0,
+        "ci_high": 63.2,
+        "ci_level": 0.5
+      },
+      "input_bindings": {
+        "beta": {
+          "locator": 0,
+          "cell": "LDL-C percent change, cohort 1 evinacumab, median",
+          "literal": "25.0"
+        },
+        "ci_low": {
+          "locator": 0,
+          "cell": "same cell, first quartile",
+          "literal": "40.0"
+        },
+        "ci_high": {
+          "locator": 0,
+          "cell": "same cell, third quartile",
+          "literal": "63.2"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "The Table 2 note defines Q1 and Q3 as the first and third quartiles; the LDL-C note concerns the assay only. Neither explains a median below the first quartile.",
+        "methods_quote": "Percent change from baseline, median (Q1:Q3)"
+      },
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "Exploratory LDL-C cell for cohort 1. It does not enter the triglyceride endpoint.",
+      "counterfactual_summary": "Printed 25.0 (40.0:63.2). A median cannot lie below the first quartile. A first quartile of -40.0 would agree; the text repeats the median as +25.0%."
+    }
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Two Table 1 baseline cells and one exploratory LDL-C cell in Table 2. None enters the primary endpoint or the safety results.",
+  "severity_tier": "tier2_table_arithmetic",
+  "registry_history": {
+    "status": "not accessible",
+    "reason": "Only the current ClinicalTrials.gov record (cached) was read. Archived snapshots were not retrieved."
+  }
+}
