@@ -1,0 +1,358 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc7001949",
+  "track": "nutrition-epi",
+  "overall_verdict": "REPRODUCED_CLEAN",
+  "plain_summary": "This report describes iCARE, a software package that estimates a person's chance of developing a disease from their risk factors. In its worked example, three printed statistics recompute from the stated degrees of freedom: two goodness-of-fit chi-square p values (0.003843 and 0.00004807) and an expected-to-observed ratio of 0.967 whose interval sits at the geometric midpoint of its printed limits. The area-under-the-curve interval and the simulated risk percentages could not be recomputed from the printed values.",
+  "verdict_codes": [
+    "REPRODUCED_CLEAN"
+  ],
+  "work_meta": {
+    "title": "iCARE: An R package to build, validate and apply absolute risk models.",
+    "doi": "10.1371/journal.pone.0228198",
+    "pmcid": "PMC7001949",
+    "openalex_id": "",
+    "pub_year": 2020,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Parichoy Pal Choudhury",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Paige Maas",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Amber Wilcox",
+        "orcid": "0000-0001-7831-6660",
+        "position": "middle"
+      },
+      {
+        "name": "William Wheeler",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Nilanjan Chatterjee",
+        "orcid": "0000-0002-9060-008X",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "The Johns Hopkins University",
+        "ror": null
+      },
+      {
+        "name": "National Cancer Institute",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "Division of Cancer Epidemiology and Genetics, National Cancer Institute",
+      "Patient-Centered Outcomes Research Institute",
+      "NCI NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "David Meyre",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "registry_history": {
+    "status": "not applicable",
+    "reason": "Software report; no trial or study registration is applicable."
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "The worked validation example shows poor overall calibration of the absolute-risk model (Hosmer-Lemeshow chi-square 25.925 with 10 df, p = 0.003843)",
+      "location": "Illustrations, Model validation output",
+      "status": "pass",
+      "check_id": "chk-hl-absolute"
+    },
+    {
+      "role": "abstract",
+      "claim": "The package builds, validates and applies absolute-risk models, with SNP and missing-data options and a breast cancer example",
+      "location": "Abstract",
+      "status": "explained",
+      "reason": "Qualitative description of software features; the abstract prints no statistic to recompute."
+    },
+    {
+      "role": "abstract",
+      "claim": "Illustration with breast cancer as the example",
+      "location": "Abstract",
+      "status": "explained",
+      "reason": "Description of the example only; no number printed in the abstract."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1: features of existing R packages for risk prediction, marked present or absent",
+      "location": "Table 1",
+      "status": "explained",
+      "reason": "Feature matrix with check and cross marks; no counts, percentages or statistics."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2: variable names, types and category cut-points for the classical risk factors",
+      "location": "Table 2",
+      "status": "explained",
+      "reason": "Variable definitions and category boundaries; no counts, percentages or statistics."
+    },
+    {
+      "role": "table",
+      "claim": "Relative-risk calibration, Chisquare 35.528 with 9 df, p = 4.807e-05",
+      "location": "Illustrations, Model validation output",
+      "status": "pass",
+      "check_id": "chk-rr-gof"
+    },
+    {
+      "role": "table",
+      "claim": "Overall expected-to-observed ratio 0.967 with 95% CI 0.908 to 1.03",
+      "location": "Illustrations, Model validation output",
+      "status": "pass",
+      "check_id": "chk-oe-ratio"
+    },
+    {
+      "role": "table",
+      "claim": "Area under the curve 0.587 with 95% CI 0.568 to 0.605",
+      "location": "Illustrations, Model validation output",
+      "status": "untested",
+      "reason": "The AUC estimator is inverse-probability weighted for the nested case-control sample, and its variance (Appendix) needs the weights and sample counts, which are not printed. The interval is nearly symmetric (0.019 below, 0.018 above), which is all the printed values show."
+    },
+    {
+      "role": "table",
+      "claim": "Sample summary: 5285 study subjects, 1251 cases, mean follow-up 9.706 years, mean baseline age 62.556",
+      "location": "Illustrations, Model validation output",
+      "status": "explained",
+      "reason": "Printed counts and means with no denominator or second figure to reconcile; the case share (1251 of 5285, 23.7 percent) is not printed. Not a submitted check."
+    },
+    {
+      "role": "text",
+      "claim": "In the simulated example, a woman aged 50 has a 9.6 percent chance of breast cancer before age 80, with risks from 5.75 to 15.88 percent across the 72-SNP model",
+      "location": "Example 1: SNP-only model",
+      "status": "untested",
+      "reason": "Depends on the package reference incidence data, the 72 SNP table and simulation settings, none of which were downloaded. Not recomputed."
+    },
+    {
+      "role": "figure",
+      "claim": "Figure 1: absolute-risk distribution of three profiles; Figure 2: calibration, discrimination and incidence plots",
+      "location": "Figures 1 and 2",
+      "status": "untested",
+      "reason": "Read from the figure images only; no printed values were extracted and none were recomputed."
+    },
+    {
+      "role": "supplement",
+      "claim": "S1 Data archive (ZIP) accompanying the article",
+      "location": "Supporting information",
+      "status": "untested",
+      "reason": "Supplementary archive not downloaded; its contents were not checked."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-hl-absolute",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Worked validation example, absolute-risk Hosmer-Lemeshow goodness-of-fit test: chi-square 25.925 with 10 degrees of freedom, printed p = 0.003843",
+      "source_locator": {
+        "source_id": "pmc_pmc7001949",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Chisquare = 25.925, df = 10, p-value = 0.003843",
+        "xpath": ".//sec[@id='sec016']",
+        "anchored_numbers": [
+          "25.925",
+          "10",
+          "0.003843"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7001949",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "The above HL statistic approximately follows a chisquare distribution with C degrees of freedom.",
+          "xpath": ".//sec[@id='sec002']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc7001949",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "C = 10 for deciles).",
+          "xpath": ".//sec[@id='sec002']",
+          "anchored_numbers": [
+            "10"
+          ]
+        }
+      ],
+      "params": {
+        "test_type": "chi2",
+        "stat": 25.925,
+        "df1": 10,
+        "reported_p": 0.003843,
+        "p_operator": "=",
+        "p_decimals": 6,
+        "stat_decimals": 3
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Validation output, absolute-risk GOF Chisquare",
+          "literal": "25.925"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Validation output, absolute-risk GOF df",
+          "literal": "10"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Validation output, absolute-risk GOF p-value",
+          "literal": "0.003843"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "The above HL statistic approximately follows a chisquare distribution with C degrees of freedom.",
+        "model_adjustment_checked": "The statistic is the paper output for the model-based absolute risks; no additional adjustment is printed. Degrees of freedom are stated by the paper as C = 10.",
+        "tailedness_verified": "Chi-square upper-tail probability; one tail. Stated as printed."
+      },
+      "counterfactual_summary": "With the printed chi-square of 25.925 and 10 degrees of freedom the upper-tail probability is 0.0038424; across the printed rounding of the chi-square (plus or minus 0.0005) it lies between 0.0038417 and 0.0038431, which includes the printed 0.003843. With 8 degrees of freedom (the classic Hosmer-Lemeshow convention, C - 2) the same statistic gives 0.0010818, which does not match the printed p."
+    },
+    {
+      "id": "chk-rr-gof",
+      "check_type": "nhst",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Worked validation example, relative-risk goodness-of-fit test: chi-square 35.528 with 9 degrees of freedom, printed p = 4.807e-05",
+      "source_locator": {
+        "source_id": "pmc_pmc7001949",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Chisquare = 35.528, df = 9, p-value = 4.807e-05",
+        "xpath": ".//sec[@id='sec016']",
+        "anchored_numbers": [
+          "35.528",
+          "9",
+          "4.807"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7001949",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "chisquare distribution with ( C - 1) degrees of freedom.",
+          "xpath": ".//sec[@id='sec022']",
+          "anchored_numbers": [
+            "1"
+          ]
+        }
+      ],
+      "params": {
+        "test_type": "chi2",
+        "stat": 35.528,
+        "df1": 9,
+        "reported_p": 4.807e-05,
+        "p_operator": "=",
+        "p_decimals": 8,
+        "stat_decimals": 3
+      },
+      "input_bindings": {
+        "stat": {
+          "locator": 0,
+          "cell": "Validation output, relative-risk GOF Chisquare",
+          "literal": "35.528"
+        },
+        "df1": {
+          "locator": 0,
+          "cell": "Validation output, relative-risk GOF df",
+          "literal": "9"
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Validation output, relative-risk GOF p-value (printed in E notation)",
+          "literal": "4.807e-05"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "chisquare distribution with ( C - 1) degrees of freedom.",
+        "model_adjustment_checked": "The statistic is the paper output for the relative-risk calibration; no adjustment is printed beyond the stated C - 1 degrees of freedom.",
+        "tailedness_verified": "Chi-square upper-tail probability; one tail. Stated as printed."
+      },
+      "counterfactual_summary": "With the printed chi-square of 35.528 and 9 degrees of freedom the upper-tail probability is 4.8066e-05; across the printed rounding of the chi-square it lies between 4.8057e-05 and 4.8076e-05, which includes the printed 4.807e-05. With 10 degrees of freedom the same statistic gives 1.0143e-04, which does not match."
+    },
+    {
+      "id": "chk-oe-ratio",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Worked validation example, overall expected-to-observed ratio 0.967 with 95% CI 0.908 to 1.03 (interval width 0.122)",
+      "source_locator": {
+        "source_id": "pmc_pmc7001949",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Estimate: 0.967",
+        "xpath": ".//sec[@id='sec016']",
+        "anchored_numbers": [
+          "0.967"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc7001949",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "95% CI: (0.908,1.03)",
+          "xpath": ".//sec[@id='sec016']",
+          "anchored_numbers": [
+            "0.908",
+            "1.03"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.967,
+        "ci_low": 0.908,
+        "ci_high": 1.03,
+        "decimals": 2,
+        "ratio_kind": "O/E",
+        "asymmetric_method_disclosed": false,
+        "ci_level": 0.95
+      },
+      "input_bindings": {
+        "ratio": {
+          "locator": 0,
+          "cell": "Validation output, overall expected-to-observed ratio estimate",
+          "literal": "0.967"
+        },
+        "ci_low": {
+          "locator": 1,
+          "cell": "Validation output, 95% CI lower limit",
+          "literal": "0.908"
+        },
+        "ci_high": {
+          "locator": 1,
+          "cell": "Validation output, 95% CI upper limit",
+          "literal": "1.03"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Overall Expected to Observed Ratio",
+        "asymmetric_ci_or_subgroup_missingness_checked": "The paper does not name an exact, profile or bootstrap interval for this ratio. The geometric midpoint of the printed limits is 0.9671 and rounds to 0.967; the arithmetic midpoint is 0.969. The two limits are printed to two decimals, so a half unit of 0.005 was used.",
+        "rounding_precision_and_catchment_verified": "The ratio is printed to three decimals and the limits to two; the kernel takes one precision, so two decimals were used for the limits."
+      },
+      "counterfactual_summary": "The geometric midpoint of 0.908 and 1.03 is 0.9671 (printed 0.967). The arithmetic midpoint is 0.9690, which differs from the printed ratio by 0.002. The interval width is 0.122, so the midpoint test is not limited to the interval edges."
+    }
+  ]
+}
