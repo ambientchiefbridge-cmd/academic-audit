@@ -1,0 +1,887 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc8386370",
+  "track": "nutrition-epi",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "Medicare 5.7% vs 13.1% from its count; non-smokers 57.7% in text vs 57.4%; record period ends in 2016 or 2018. The cut points do not depend on these printed values.",
+  "severity_tier": "tier2_table_arithmetic",
+  "plain_summary": "This electronic health record study lists body mass index cut points for common conditions in 243,332 patients. The Medicare share is printed as 5.7%, but its count gives 13.1%. The text gives 57.7% for non-smokers, where the count and the table give 57.4%. The abstract says the records run to 2016, while the methods say 2018. The other baseline percentages reproduce. The race and smoking counts do not add up to the cohort size; that is stated but not sealed. The cut points themselves could not be rechecked from the printed values.",
+  "work_meta": {
+    "title": "Obesity and BMI Cut Points for Associated Comorbidities: Electronic Health Record Study.",
+    "doi": "10.2196/24017",
+    "pmcid": "PMC8386370",
+    "openalex_id": "",
+    "pub_year": 2021,
+    "journal_name": "Journal of medical Internet research",
+    "journal_issn": "1439-4456",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Natalie Liu",
+        "orcid": "0000-0001-8273-7708",
+        "position": "first"
+      },
+      {
+        "name": "Jen Birstler",
+        "orcid": "0000-0002-5247-0632",
+        "position": "middle"
+      },
+      {
+        "name": "Manasa Venkatesh",
+        "orcid": "0000-0002-6451-5252",
+        "position": "middle"
+      },
+      {
+        "name": "Lawrence Hanrahan",
+        "orcid": "0000-0001-8491-8537",
+        "position": "middle"
+      },
+      {
+        "name": "Luke Funk",
+        "orcid": "0000-0003-4475-304X",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Wisconsin-Madison",
+        "ror": null
+      },
+      {
+        "name": "Department of Surgery, William S. Middleton Memorial VA, Madison, WI, United States",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCI NIH HHS",
+      "NCATS NIH HHS"
+    ],
+    "editors": [
+      {
+        "name": "Rita Kukafka",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[1]/contrib[1]"
+      },
+      {
+        "name": "Gunther Eysenbach",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[1]/contrib[2]"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "abstract",
+      "claim": "Six comorbidities have BMI cut points; 243,332 patients; cohort from one health system",
+      "location": "Abstract and Results",
+      "status": "untested",
+      "reason": "Counts match the Results and Table 1 headers; the abstract wording itself is not a kernel target."
+    },
+    {
+      "role": "primary",
+      "claim": "Six comorbidities have BMI cut points (CAD, hyperlipidemia, hypertension, OSA, osteoarthritis, T2DM)",
+      "location": "Results, BMI Cut Points for All Study Patients; Table 2",
+      "status": "untested",
+      "reason": "Cut points maximize a Youden index on patient-level BMI data; the data are not printed, so the cut points cannot be recomputed."
+    },
+    {
+      "role": "primary",
+      "claim": "Hyperlipidemia cut point 27.1 kg/m2 with sensitivity 68.8% and specificity 52.1%",
+      "location": "Results; Table 2",
+      "status": "untested",
+      "reason": "Patient-level BMI is required; the printed sensitivity and specificity cannot be converted to counts."
+    },
+    {
+      "role": "primary",
+      "claim": "Youden index for osteoarthritis 0.161 with sensitivity 58.7% and specificity 51.7%",
+      "location": "Table 2, osteoarthritis row",
+      "status": "inconclusive",
+      "reason": "Sensitivity plus specificity minus 1 gives 0.104 (0.587 + 0.517 - 1), not 0.161. No kernel mode maps sensitivity and specificity to a Youden index without counts, so this is not sealed. Stated here for the reader."
+    },
+    {
+      "role": "table",
+      "claim": "Youden indices for CAD, hyperlipidemia, hypertension, OSA and T2DM equal sensitivity plus specificity minus 1",
+      "location": "Table 2",
+      "status": "untested",
+      "reason": "Hand check matches for all five rows (0.170, 0.209, 0.230, 0.386, 0.341). No kernel mode applies to Youden indices."
+    },
+    {
+      "role": "table",
+      "claim": "Sex row: male 109,678 (45.1) and female 133,654 (54.9)",
+      "location": "Table 1, Sex row",
+      "status": "pass",
+      "check_id": "chk-sex-pct-clean"
+    },
+    {
+      "role": "table",
+      "claim": "Insurance: commercial 191,697 (78.8), Medicaid 6032 (2.5), other 13,825 (5.7)",
+      "location": "Table 1, Insurance type rows",
+      "status": "pass",
+      "check_id": "chk-insurance-pct-clean"
+    },
+    {
+      "role": "table",
+      "claim": "Insurance: Medicare 31,778 (5.7)",
+      "location": "Table 1, Insurance type row",
+      "status": "discrepancy",
+      "check_id": "chk-medicare-pct-finding"
+    },
+    {
+      "role": "table",
+      "claim": "Anxiety 33,984 (14); coronary artery disease 9543 (3.9); cerebrovascular disease 3076 (1.3)",
+      "location": "Table 1, Prevalence of comorbidities rows",
+      "status": "pass",
+      "check_id": "chk-comorbidity-pct-clean"
+    },
+    {
+      "role": "table",
+      "claim": "Race and ethnicity counts (six categories)",
+      "location": "Table 1, Race or ethnicity rows",
+      "status": "inconclusive",
+      "reason": "The six counts sum to 243,692, which is 360 above the cohort of 243,332 (100.15%). Not sealed: sealing a subgroup overage needs a quote stating the categories are mutually exclusive, and the article has no such statement."
+    },
+    {
+      "role": "table",
+      "claim": "Smoking status counts (four categories)",
+      "location": "Table 1, Smoking status rows",
+      "status": "inconclusive",
+      "reason": "The four counts sum to 241,158, which is 2,174 short of the cohort (99.11%). Not sealed: no printed missing count or block total, and the article's statement that smoking status was identified from the EHR was not accepted as complete-data support."
+    },
+    {
+      "role": "secondary",
+      "claim": "Non-smoker share 57.7% (139,753/243,332)",
+      "location": "Results, Patient Characteristics",
+      "status": "discrepancy",
+      "check_id": "chk-smoking-text-pct-finding"
+    },
+    {
+      "role": "secondary",
+      "claim": "Insurance, sex and comorbidity sums equal 243,332 where the categories are exhaustive",
+      "location": "Table 1",
+      "status": "untested",
+      "reason": "Insurance and BMI-category sums match exactly by hand; no separate check was sealed for them."
+    },
+    {
+      "role": "secondary",
+      "claim": "BMI 30 or more in 89,660 patients (36.8%)",
+      "location": "Results, Patient Characteristics",
+      "status": "untested",
+      "reason": "Hand check: 48,213 + 23,371 + 18,076 = 89,660, and 89,660/243,332 = 36.8%. Matches; not sealed."
+    },
+    {
+      "role": "secondary",
+      "claim": "1-year incidence rates (hyperlipidemia 4.0, hypertension 3.6, CAD 0.9, cerebrovascular 0.4 per 100 person-years)",
+      "location": "Results, Incidence",
+      "status": "unavailable",
+      "reason": "Multimedia Appendix 3 was not retrieved."
+    },
+    {
+      "role": "secondary",
+      "claim": "Quantile regression median BMI differences and 95% CIs (OSA 6.0; T2DM 5.0)",
+      "location": "Results, Incidence of 11 Comorbidities",
+      "status": "untested",
+      "reason": "Patient-level BMI is required; the CIs cannot be recomputed from printed values."
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 3 and Table 4 cut point P values (bootstrap comparisons)",
+      "location": "Results, BMI Cut Points by Sex and by Race or Ethnicity",
+      "status": "untested",
+      "reason": "Bootstrap comparisons need patient-level data."
+    },
+    {
+      "role": "secondary",
+      "claim": "Incidence versus prevalence cut points: hyperlipidemia 27.5 vs 27.0 (P=.02); T2DM 30.7 vs 30.0 (P<.001)",
+      "location": "Results, Incidence Versus Prevalence",
+      "status": "untested",
+      "reason": "Bootstrap comparisons need patient-level data; Multimedia Appendix 12 was not retrieved."
+    },
+    {
+      "role": "secondary",
+      "claim": "Hispanic OSA cut point 31.3 with sensitivity 69.2% and specificity 70.4%",
+      "location": "Results, BMI Cut Points by Race or Ethnicity",
+      "status": "untested",
+      "reason": "Sensitivity and specificity are not in Table 4; cannot be tested from printed values."
+    },
+    {
+      "role": "supplement",
+      "claim": "Figure 1 (study cohort flow) and Figure 2 (incidence above and below cut points)",
+      "location": "Figures 1 and 2",
+      "status": "unavailable",
+      "reason": "Figure images were not retrieved."
+    },
+    {
+      "role": "supplement",
+      "claim": "Multimedia Appendices 1 to 12 (STROBE checklist, ICD codes, full tables)",
+      "location": "Multimedia Appendices",
+      "status": "unavailable",
+      "reason": "Supplementary files were not retrieved."
+    },
+    {
+      "role": "abstract",
+      "claim": "Record period: 2008 to 2016 in the abstract; June 1, 2008, to December 31, 2018, in the Methods",
+      "location": "Abstract; Methods, Data Source",
+      "status": "discrepancy",
+      "check_id": "chk-study-period-end-year"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-sex-pct-clean",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8386370",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "patient characteristics (N=243,332). Characteristics Values Age (years), mean (SD) 46.8 (15.3) Sex, n (%) Male 109,678 (45.1) Female 133,654 (54.9) Race or ethnicity, n (%) White, non-Hispanic 215,950",
+        "xpath": ".//table-wrap[@id='table1']",
+        "anchored_numbers": [
+          "109,678",
+          "45.1",
+          "133,654",
+          "54.9"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            109678
+          ],
+          [
+            133654
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 109678,
+            "denominator": 243332,
+            "reported_pct": 45.1,
+            "decimals": 1
+          },
+          {
+            "count": 133654,
+            "denominator": 243332,
+            "reported_pct": 54.9,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "table row 0 count",
+          "literal": "109,678"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "table row 1 count",
+          "literal": "133,654"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "count, Male",
+          "literal": "109,678"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "denominator (N)",
+          "literal": "243,332"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed percentage, Male",
+          "literal": "45.1"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "count, Female",
+          "literal": "133,654"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "denominator (N)",
+          "literal": "243,332"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "printed percentage, Female",
+          "literal": "54.9"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8386370",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1 Baseline demographics and patient characteristics (N=243,332). Characteristics Values Age (years), mean (SD) 46.8 (15.3) Sex, n (%) Male 109,678 (45.1)",
+          "xpath": ".//table-wrap[@id='table1']",
+          "anchored_numbers": [
+            "243,332"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "Variables Baseline BMI (BMI at the index visit), age (at the index visit), sex (male or female), race or ethnicity (White, non-Hispanic; Black, non-Hispanic; Asian, non-Hispanic; Native American, non-Hispanic; Hispanic; or other or unspecified), insurance type (commercial or private insurance, Medicare, Medicaid, or other or unspecified),"
+      },
+      "counterfactual_summary": [
+        "Male 109,678 is 45.07% of 243,332 and prints as 45.1%; female 133,654 is 54.93% and prints as 54.9%. Both printed values reproduce."
+      ]
+    },
+    {
+      "id": "chk-insurance-pct-clean",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8386370",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "48,213 (19.8) Class 2 obesity (35.0-39.9) 23,371 (9.6) Class 3 obesity (>40) 18,076 (7.4) Insurance type, n (%) Commercial 191,697 (78.8) Medicare 31,778 (5.7) Medicaid 6032 (2.5) Other or unspecified 13,825",
+        "xpath": ".//table-wrap[@id='table1']",
+        "anchored_numbers": [
+          "191,697",
+          "78.8",
+          "6032",
+          "2.5",
+          "13,825",
+          "5.7"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            191697
+          ],
+          [
+            6032
+          ],
+          [
+            13825
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 191697,
+            "denominator": 243332,
+            "reported_pct": 78.8,
+            "decimals": 1
+          },
+          {
+            "count": 6032,
+            "denominator": 243332,
+            "reported_pct": 2.5,
+            "decimals": 1
+          },
+          {
+            "count": 13825,
+            "denominator": 243332,
+            "reported_pct": 5.7,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "table row 0 count",
+          "literal": "191,697"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "table row 1 count",
+          "literal": "6032"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "table row 2 count",
+          "literal": "13,825"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "count, Commercial",
+          "literal": "191,697"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "denominator (N)",
+          "literal": "243,332"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed percentage, Commercial",
+          "literal": "78.8"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "count, Medicaid",
+          "literal": "6032"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "denominator (N)",
+          "literal": "243,332"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "printed percentage, Medicaid",
+          "literal": "2.5"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "count, Other or unspecified",
+          "literal": "13,825"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "denominator (N)",
+          "literal": "243,332"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "printed percentage, Other or unspecified",
+          "literal": "5.7"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8386370",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1 Baseline demographics and patient characteristics (N=243,332). Characteristics Values Age (years), mean (SD) 46.8 (15.3) Sex, n (%) Male 109,678 (45.1)",
+          "xpath": ".//table-wrap[@id='table1']",
+          "anchored_numbers": [
+            "243,332"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "tobacco smoke but has never smoked themselves], or nonsmoker) were identified from the EHR. Insurance type was defined as the insurance type used during or before the index visit. Through a literature review, we identified 11 common obesity-related comorbidities that were"
+      },
+      "counterfactual_summary": [
+        "Commercial 191,697 is 78.78% and prints as 78.8%; Medicaid 6,032 is 2.48% and prints as 2.5%; other 13,825 is 5.68% and prints as 5.7%. The Medicare row is tested separately."
+      ]
+    },
+    {
+      "id": "chk-comorbidity-pct-clean",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8386370",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "191,697 (78.8) Medicare 31,778 (5.7) Medicaid 6032 (2.5) Other or unspecified 13,825 (5.7) Prevalence of comorbidities, n (%) Anxiety 33,984 (14) Coronary artery disease 9543 (3.9) Cerebrovascular disease 3076 (1.3)",
+        "xpath": ".//table-wrap[@id='table1']",
+        "anchored_numbers": [
+          "33,984",
+          "14",
+          "9543",
+          "3.9",
+          "3076",
+          "1.3"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            33984
+          ],
+          [
+            9543
+          ],
+          [
+            3076
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 33984,
+            "denominator": 243332,
+            "reported_pct": 14,
+            "decimals": 0
+          },
+          {
+            "count": 9543,
+            "denominator": 243332,
+            "reported_pct": 3.9,
+            "decimals": 1
+          },
+          {
+            "count": 3076,
+            "denominator": 243332,
+            "reported_pct": 1.3,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "table row 0 count",
+          "literal": "33,984"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "table row 1 count",
+          "literal": "9543"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "table row 2 count",
+          "literal": "3076"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "count, Anxiety",
+          "literal": "33,984"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "denominator (N)",
+          "literal": "243,332"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed percentage, Anxiety",
+          "literal": "14"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "count, Coronary artery disease",
+          "literal": "9543"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "denominator (N)",
+          "literal": "243,332"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "printed percentage, Coronary artery disease",
+          "literal": "3.9"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "count, Cerebrovascular disease",
+          "literal": "3076"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "denominator (N)",
+          "literal": "243,332"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "printed percentage, Cerebrovascular disease",
+          "literal": "1.3"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8386370",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1 Baseline demographics and patient characteristics (N=243,332). Characteristics Values Age (years), mean (SD) 46.8 (15.3) Sex, n (%) Male 109,678 (45.1)",
+          "xpath": ".//table-wrap[@id='table1']",
+          "anchored_numbers": [
+            "243,332"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "methods_quote": "Variables Baseline BMI (BMI at the index visit), age (at the index visit), sex (male or female), race or ethnicity (White, non-Hispanic; Black, non-Hispanic; Asian, non-Hispanic; Native American, non-Hispanic; Hispanic; or other or unspecified), insurance type (commercial or private insurance, Medicare, Medicaid, or other or unspecified),"
+      },
+      "counterfactual_summary": [
+        "Anxiety 33,984 is 13.97% and prints as 14 at zero decimals; coronary artery disease 9,543 is 3.92% and cerebrovascular disease 3,076 is 1.26%, each printed at one decimal and reproduced."
+      ]
+    },
+    {
+      "id": "chk-medicare-pct-finding",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc8386370",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "48,213 (19.8) Class 2 obesity (35.0-39.9) 23,371 (9.6) Class 3 obesity (>40) 18,076 (7.4) Insurance type, n (%) Commercial 191,697 (78.8) Medicare 31,778 (5.7) Medicaid 6032 (2.5) Other or unspecified 13,825",
+        "xpath": ".//table-wrap[@id='table1']",
+        "anchored_numbers": [
+          "31,778",
+          "5.7"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            191697
+          ],
+          [
+            31778
+          ],
+          [
+            6032
+          ],
+          [
+            13825
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 31778,
+            "denominator": 243332,
+            "reported_pct": 5.7,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "table row 0 count",
+          "literal": "191,697"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "table row 1 count",
+          "literal": "31,778"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "table row 2 count",
+          "literal": "6032"
+        },
+        "table.3.0": {
+          "locator": 0,
+          "cell": "table row 3 count",
+          "literal": "13,825"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "count, Medicare",
+          "literal": "31,778"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "denominator (N)",
+          "literal": "243,332"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed percentage, Medicare",
+          "literal": "5.7"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8386370",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1 Baseline demographics and patient characteristics (N=243,332). Characteristics Values Age (years), mean (SD) 46.8 (15.3) Sex, n (%) Male 109,678 (45.1)",
+          "xpath": ".//table-wrap[@id='table1']",
+          "anchored_numbers": [
+            "243,332"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "Table 1 footnote: aThe mean baseline BMI was 29.1 kg/m2 (SD 7.0 kg/m2)."
+      },
+      "counterfactual_summary": [
+        "The four insurance counts sum to exactly 243,332, so the count 31,778 is internally consistent with the cohort. Its percentage is 13.06% of 243,332 and prints as 13.1%, not 5.7%.",
+        "The printed 5.7 equals the printed percentage of the Other row. With 13.06% in place of the printed 5.7, the four insurance percentages sum to 100.00; as printed they sum to 92.7.",
+        "No integer denominator near the cohort size gives 5.7% for 31,778 patients: the range of denominators that rounds to 5.7% is roughly 552,000 to 562,000, far above 243,332."
+      ],
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "Medicare 31,778 is 13.1% of 243,332, but the table prints 5.7%. The count sum is correct; the printed percentage is not."
+    },
+    {
+      "id": "chk-smoking-text-pct-finding",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc8386370",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "kg/m 2 , and 36.8% (89,660/243,332) of patients had a BMI ≥30 kg/m 2 . In our study cohort, 57.7% (139,753/243,332) of patients had never smoked or used tobacco products, whereas 14.1% (34,328/243,332) of patients",
+        "xpath": ".//body",
+        "anchored_numbers": [
+          "57.7",
+          "139,753",
+          "243,332"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            34328
+          ],
+          [
+            64331
+          ],
+          [
+            2746
+          ],
+          [
+            139753
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 139753,
+            "denominator": 243332,
+            "reported_pct": 57.7,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 2,
+          "cell": "table row 0 count",
+          "literal": "34,328"
+        },
+        "table.1.0": {
+          "locator": 2,
+          "cell": "table row 1 count",
+          "literal": "64,331"
+        },
+        "table.2.0": {
+          "locator": 2,
+          "cell": "table row 2 count",
+          "literal": "2746"
+        },
+        "table.3.0": {
+          "locator": 2,
+          "cell": "table row 3 count",
+          "literal": "139,753"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "count, Nonsmoker (text)",
+          "literal": "139,753"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "denominator (N)",
+          "literal": "243,332"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "printed percentage, Nonsmoker (text)",
+          "literal": "57.7"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8386370",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1 Baseline demographics and patient characteristics (N=243,332). Characteristics Values Age (years), mean (SD) 46.8 (15.3) Sex, n (%) Male 109,678 (45.1)",
+          "xpath": ".//table-wrap[@id='table1']",
+          "anchored_numbers": [
+            "243,332"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc8386370",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Active smoker 34,328 (14.1) Former smoker 64,331 (26.4) Passive smoker 2746 (1.1) Nonsmoker 139,753 (57.4) a The mean baseline BMI was 29.1 kg/m 2 (SD 7.0 kg/m 2 ).",
+          "xpath": ".//table-wrap[@id='table1']",
+          "anchored_numbers": [
+            "34,328",
+            "14.1",
+            "64,331",
+            "26.4",
+            "2746",
+            "1.1",
+            "139,753",
+            "57.4"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "subsequent nonmissing valid height. BMI values were calculated using the valid heights and weights. No patients were excluded from the study because of the data cleaning process. Study Population We included all patients between the ages of 18 and 75 years who had ≥3"
+      },
+      "counterfactual_summary": [
+        "139,753 divided by 243,332 is 57.43%, which prints as 57.4%. Table 1 prints 57.4 for the same row; the Results text prints 57.7.",
+        "For 57.7% to follow from 139,753 patients, the denominator would need to be about 242,000 patients, not the 243,332 that the text states.",
+        "The paper states no exclusion or missing-data step that would change the denominator between the cohort and the smoking rows."
+      ],
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "Text gives 57.7% for 139,753 non-smokers; that count gives 57.4% of 243,332, matching the table. Cut-point results are unaffected."
+    },
+    {
+      "id": "chk-study-period-end-year",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc8386370",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "US adults aged 18-75 years who had ≥3 health care visits at an academic medical center from 2008 to 2016 were identified from eHealth records. Pregnant patients, patients with cancer, and patients",
+        "xpath": ".//abstract"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8386370",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "the University of Wisconsin Hospital and Clinics EHR over a 10-year period (June 1, 2008, to December 31, 2018).",
+          "xpath": ".//body"
+        }
+      ],
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "last year of the health record period used to identify patients",
+            "time": "not stated",
+            "arm": "whole cohort",
+            "population": "adults aged 18-75 years with at least 3 visits",
+            "adjustment": "not stated",
+            "scale": "calendar year",
+            "unit": "year",
+            "decimals": 0,
+            "location": "Abstract, Methods",
+            "value": 2016
+          },
+          "right": {
+            "endpoint": "last year of the health record period used to identify patients",
+            "time": "not stated",
+            "arm": "whole cohort",
+            "population": "adults aged 18-75 years with at least 3 visits",
+            "adjustment": "not stated",
+            "scale": "calendar year",
+            "unit": "year",
+            "decimals": 0,
+            "location": "Methods, Data Source",
+            "value": 2018
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Abstract, last year of visits",
+          "literal": "2016"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Methods, last year of the data period",
+          "literal": "2018"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "The abstract gives the years in which the qualifying visits took place, and the Methods require the same visits to be documented in the EHR during the study period, which is given as June 1, 2008, to December 31, 2018.",
+        "alternative_explanation_checked": "An enrolment window that closed in 2016 with follow-up to 2018 would reconcile the two, but the paper describes no such window."
+      },
+      "counterfactual_summary": "The two places would agree if both printed 2018. The start year, 2008, is the same in both.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "The abstract ends the record period in 2016 and the Methods end it in 2018; the cohort size and cut points are printed the same throughout.",
+      "severity_tier": "tier2_table_arithmetic"
+    }
+  ]
+}
