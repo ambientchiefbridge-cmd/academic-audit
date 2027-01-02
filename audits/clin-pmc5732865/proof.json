@@ -1,0 +1,327 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc5732865",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "One control-group race percentage in Table 1 does not match its count: 182 of 196 is 92.9 percent, not the printed 92.7 percent. The other 532 of 533 percentage cells in Tables 1 to 3 reproduce at the printed precision. Eight regression rows in Tables 4 and 5 print intervals that are not centred on their estimates and include zero despite p values below 0.05. Two of them carry abstract associations. They are reported but not sealed, because the kernel needs a standard error that the paper does not print.",
+  "severity_tier": "tier2_table_arithmetic",
+  "headline_finding_impact": "does_not_affect_headline",
+  "work_meta": {
+    "title": "Baseline prevalence and longitudinal evolution of non-motor symptoms in early Parkinson's disease: the PPMI cohort.",
+    "doi": "10.1136/jnnp-2017-316213",
+    "pmcid": "PMC5732865",
+    "openalex_id": "",
+    "pub_year": 2018,
+    "journal_name": "Journal of neurology, neurosurgery, and psychiatry",
+    "journal_issn": "0022-3050",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT01141023"
+    ],
+    "authors": [
+      {
+        "name": "Tanya Simuni",
+        "orcid": "0000-0002-2347-1644",
+        "position": "first"
+      },
+      {
+        "name": "Chelsea Caspell-Garcia",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Christopher S Coffey",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Daniel Weintraub",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Kenneth Marek",
+        "orcid": "0000-0002-4197-5627",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Northwestern University Feinberg School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "Institute for Neurodegenerative Disorders",
+        "ror": null
+      },
+      {
+        "name": "University of Iowa",
+        "ror": null
+      },
+      {
+        "name": "University of Pennsylvania School of Medicine and the Parkinson's Disease and Mental Illness Research",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NINDS NIH HHS"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Female sex (male) association with NMS score, multivariable p 0.008 (Table 4, row Gender (male) -0.952 (-1.659 to 0.245) 0.0084)",
+      "location": "Abstract; Results; Table 4",
+      "status": "inconclusive",
+      "reason": "The printed interval includes zero while the printed p is below 0.01. Neither a standard error nor a t statistic is printed, so the kernel cannot test the pair. Reported in the report as an unsealed discrepancy."
+    },
+    {
+      "role": "primary",
+      "claim": "Lower CSF Abeta 1-42 at year-2 change, p 0.005 (Table 5, row A-Beta -0.005 (-0.008 to 0.002) 0.0046)",
+      "location": "Abstract; Results; Table 5",
+      "status": "inconclusive",
+      "reason": "The printed interval includes zero while the printed p is below 0.01. Neither a standard error nor a t statistic is printed, so the kernel cannot test the pair. Reported in the report as an unsealed discrepancy."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 race, healthy control column: White 182 (92.7%) of 196",
+      "location": "Table 1, Race",
+      "status": "discrepancy",
+      "check_id": "chk-01",
+      "reason": "182 of 196 is 92.857 percent, which rounds to 92.9; the printed 92.7 fails the kernel contingency test."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 race, Parkinson's column and all other percentage blocks of Tables 1 to 3 (532 of 533 percentage cells)",
+      "location": "Tables 1, 2 and 3",
+      "status": "explained",
+      "reason": "Each percentage was recomputed against its own block sum or printed column n and reproduces at the printed precision. These blocks are not sealed as clean checks because the verdict rests on the sealed discrepancy, and the passing blocks were recomputed outside the kernel."
+    },
+    {
+      "role": "table",
+      "claim": "Table 4 and Table 5 regression rows, 62 estimate-interval-p rows",
+      "location": "Tables 4 and 5",
+      "status": "inconclusive",
+      "reason": "Kernel tests need a standard error or t statistic. Neither is printed, and the binding gate cannot derive one from the printed interval, so no regression check could be sealed. A hand computation found 8 rows whose interval is not centred on the estimate and conflicts with the printed p; they are listed in the report. Seven further rows differ only under a normal reference and fit a t reference with about 400 degrees of freedom, which the paper does not print."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 MDS-UPDRS Part I subdomain means (cognitive and psychiatric, sleep, autonomic) at six columns",
+      "location": "Table 2",
+      "status": "untested",
+      "reason": "Recomputed from the item distributions in the report; no kernel mode reconstructs a mean from item frequencies, so no check was sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 PD year-2 and HC year-1 count blocks (dopamine dysregulation 375 vs 376; pain and urinary 184 vs 185)",
+      "location": "Table 2",
+      "status": "inconclusive",
+      "reason": "The paper does not state how missing items enter the block totals, so the count shortfalls are not deterministic. Each block's printed percentages reproduce on its own sum."
+    },
+    {
+      "role": "abstract",
+      "claim": "MDS-UPDRS Part I mean (SD) 5.6 (4.1) at baseline and 7.7 (5.0) at year 2 in PD; 2.9 (3.0) to 3.2 (3.0) in HC; HC change p 0.38",
+      "location": "Abstract; Results; Table 2",
+      "status": "untested",
+      "reason": "Values match Table 2 at printed precision when compared by hand; no kernel mode compares text means with table means, so no check was sealed."
+    },
+    {
+      "role": "abstract",
+      "claim": "Sleep dysfunction and daytime sleepiness were the only NMS symptoms scoring 2 or more in more than 10% of PD participants at baseline",
+      "location": "Results, paragraph 5",
+      "status": "inconclusive",
+      "reason": "Table 2 counts for pain and other sensations (12.6%), urinary problems (11.8%) and fatigue (11.1%) also exceed 10% at baseline. No kernel mode tests a statement of this form, so it is reported in the report rather than sealed."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary statistical methods and the LEDD table",
+      "location": "Supplementary material",
+      "status": "unavailable",
+      "reason": "Not retrieved into the audit cache; the report's limitations section states the scope."
+    },
+    {
+      "role": "abstract",
+      "claim": "Other abstract associations (PIGD score p 0.007; older age at year-2 change p 0.008)",
+      "location": "Abstract; Table 4; Table 5",
+      "status": "untested",
+      "reason": "Table p values (0.0071, 0.0078) agree with the abstract at printed precision by hand; the regression rows for these predictors were not sealed for the reason given above."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-01",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc5732865",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "13-23 years 344 (81.3%) 166 (84.7%) >23 years 3 (0.7%) 1 (0.5%) Missing 0 0 Ethnicity Hispanic/Latino 9 (2.1%) 3 (1.5%) 0.62 Not Hispanic/Latino 414 (97.9%) 193 (98.5%) Missing 0 0 Race White 391 (92.4%) 182 (92.7%) 0.85 Black/African-American 6 (1.4%) 9 (4.6%) Asian 8 (1.9%) 1 (0.5%) Other 18 (4.3%) 4 (2.0%) Missing 0 0 Family history of PD Family members w/PD 103 (24.4%) 10 (5.1%) <0.0001 No family members w/PD",
+        "xpath": ".//table-wrap[@id='T1']",
+        "anchored_numbers": [
+          "182",
+          "92.7"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            182
+          ],
+          [
+            9
+          ],
+          [
+            1
+          ],
+          [
+            4
+          ]
+        ],
+        "reported_col_totals": [
+          196
+        ],
+        "reported_percentages": [
+          {
+            "count": 182,
+            "denominator": 196,
+            "reported_pct": 92.7,
+            "decimals": 1
+          },
+          {
+            "count": 9,
+            "denominator": 196,
+            "reported_pct": 4.6,
+            "decimals": 1
+          },
+          {
+            "count": 1,
+            "denominator": 196,
+            "reported_pct": 0.5,
+            "decimals": 1
+          },
+          {
+            "count": 4,
+            "denominator": 196,
+            "reported_pct": 2.0,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "Table 1 footnotes give the report date and the MDS-UPDRS abbreviation list only; they state no category-specific missing data for race and no exclusion for race.",
+        "missing_data_footnote_quote": "Report generated on data submitted as of 4 January 2016."
+      },
+      "note_block": "T1 Race HC",
+      "counterfactual_summary": "Computed: 182/196 = 92.857%, which rounds to 92.9 at one decimal; the printed value is 92.7. The other three control-column race percentages (9/196 = 4.6, 1/196 = 0.5, 4/196 = 2.0) reproduce on the same denominator, and the control column sums to 196, so the printed count 182 and the printed denominator are consistent with each other.",
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1 Race HC row 1",
+          "literal": "182"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 1 Race HC row 2",
+          "literal": "9"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "Table 1 Race HC row 3",
+          "literal": "1"
+        },
+        "table.3.0": {
+          "locator": 0,
+          "cell": "Table 1 Race HC row 4",
+          "literal": "4"
+        },
+        "reported_col_totals.0": {
+          "locator": 1,
+          "cell": "Table 1 HC column header n",
+          "literal": "196"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1 Race HC row 1 count",
+          "literal": "182"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1 HC column header n",
+          "literal": "196"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 Race HC row 1 percentage",
+          "literal": "92.7"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 1 Race HC row 2 count",
+          "literal": "9"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Table 1 HC column header n",
+          "literal": "196"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 Race HC row 2 percentage",
+          "literal": "4.6"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Table 1 Race HC row 3 count",
+          "literal": "1"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "Table 1 HC column header n",
+          "literal": "196"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 Race HC row 3 percentage",
+          "literal": "0.5"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "Table 1 Race HC row 4 count",
+          "literal": "4"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "Table 1 HC column header n",
+          "literal": "196"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1 Race HC row 4 percentage",
+          "literal": "2.0"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5732865",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Table 1 Baseline demographics and PD characteristics Variable PD subjects (n=423) Healthy controls (HC) (n=196) p Value (PD vs HC) Age Mean (SD) 61.7 (9.7) 60.9 (11.2) 0.34 (Min, Max) (33.5, 84.9) (30.6,",
+          "xpath": ".//table-wrap[@id='T1']",
+          "anchored_numbers": [
+            "423"
+          ]
+        }
+      ],
+      "headline_finding_impact": "does_not_affect_headline",
+      "severity_tier": "tier2_table_arithmetic"
+    }
+  ]
+}
