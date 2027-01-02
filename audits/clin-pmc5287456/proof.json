@@ -1,0 +1,365 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "clin-pmc5287456",
+  "track": "clinical-trials",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "A small randomized pilot compared daily alcohol-reduction text messages with a weekly self-tracking text. The printed rate ratios and p values in the regression table reproduce from their coefficients within rounding. One count does not reconcile: the demographics table is headed N = 172 and says it covers all participants, but the paper's own flow gives 152 active participants plus 19 in the non-alcohol group, which is 171.",
+  "work_meta": {
+    "title": "A Randomized Controlled Pilot Trial of Different Mobile Messaging Interventions for Problem Drinking Compared to Weekly Drink Tracking.",
+    "doi": "10.1371/journal.pone.0167900",
+    "pmcid": "PMC5287456",
+    "openalex_id": "",
+    "pub_year": 2017,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Medicine",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT01885312"
+    ],
+    "authors": [
+      {
+        "name": "Frederick Muench",
+        "orcid": "0000-0002-2483-9594",
+        "position": "first"
+      },
+      {
+        "name": "Katherine van Stolk-Cooke",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Alexis Kuerbis",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Gertraud Stadler",
+        "orcid": "0000-0002-1935-8200",
+        "position": "middle"
+      },
+      {
+        "name": "Jon Morgenstern",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Feinstein Institute for Medical Research",
+        "ror": null
+      },
+      {
+        "name": "Hunter College at the City University of New York",
+        "ror": null
+      },
+      {
+        "name": "University of Pennsylvania",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NIAAA NIH HHS",
+      "National Institute on Alcohol Abuse and Alcoholism"
+    ],
+    "editors": [
+      {
+        "name": "Robert K Hills",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Week-12 regression estimates for the four intervention groups against control (Table 3): rate ratios, Poisson p values and OLS p values for consequences",
+      "location": "Table 3; Results, Weekly Sum of Standard Drinks, Heavy Drinking Days, Days without Drinking, Consequences",
+      "status": "explained",
+      "reason": "Hand-recomputed (not a kernel check). All 12 printed rate ratios equal exp(b) within the rounding of b. All 12 Poisson p values and all 4 OLS p values reproduce from the printed b and SE within rounding (normal reference; the OLS residual df is not printed and the sample is about 145)."
+    },
+    {
+      "role": "primary",
+      "claim": "Table 3 intercepts: 21.87 (rate ratio) for drinks, 2.69 for heavy drinking days, 0.73 for days without drinking",
+      "location": "Table 3, Intercept row",
+      "status": "explained",
+      "reason": "exp(3.09) = 21.98 at the printed b. The printed 21.87 is reached at b = 3.085, the lower rounding bound, so it lies within the rounding of b. Heavy-day and days intercepts reproduce exactly (2.69, 0.73)."
+    },
+    {
+      "role": "abstract",
+      "claim": "152 participants (about 30 per group) in the pilot",
+      "location": "Abstract, Methods",
+      "status": "explained",
+      "reason": "Matches the 152 active randomized participants in the Results flow (the 19 non-alcohol-group participants are reported separately). 152 / 5 groups = 30.4 per group, consistent with 'about 30'."
+    },
+    {
+      "role": "abstract",
+      "claim": "79.6% of individuals enrolled wanted to continue receiving messages",
+      "location": "Abstract, Results",
+      "status": "explained",
+      "reason": "No count is printed, but the Results give the base as all participants assessed at week 12, which is 145 + 17 = 162, and 129 of 162 is 79.6% (derived)."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 header N = 172 against the participant flow of 152 active plus 19 NA participants",
+      "location": "Table 1 header; Results, Participants and Procedures",
+      "status": "discrepancy",
+      "check_id": "chk-t1-header-n-vs-flow"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 gender row: 128 (74.9%) against header N = 172",
+      "location": "Table 1, Gender row",
+      "status": "explained",
+      "reason": "128/172 = 74.4% does not reproduce, but 128/171 = 74.85% does, and the block prints no male count to sum against. A GRIM test at n = 172 passes because a base of 171 (at most the printed n) gives the printed value, so the gap is explained by unanswered items (see the flow discrepancy for the header)."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 race, plan and text-volume blocks (sums 168, 170 and 170 against header 172)",
+      "location": "Table 1",
+      "status": "explained",
+      "reason": "Each printed percentage reproduces on its own block sum: race 157/168 = 93.5%, 2/168 = 1.2%, 7/168 = 4.2%; plan 153/170 = 90%, 16/170 = 9.4%, 1/170 = 0.6%; text volume 136/170 = 80%, 28/170 = 16.5%, 6/170 = 3.5%. The paper prints no block totals, and these are questions a participant could skip, so the shortfalls are not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 3 footnote a gives N = 146 for the drinks column; footnote b and Results give N = 145 at week 12",
+      "location": "Table 3 footnotes a and b; Results, Participants and Procedures",
+      "status": "inconclusive",
+      "reason": "Counts of 146 and 145 for the same week-12 sample differ by one. The kernel's matched-claim tolerance (two half-units at zero decimals) accepts a gap of one, so no kernel check fails. Reported here, not sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 group means and SDs, and the overall baseline figure 24.9 (8.4) in Results",
+      "location": "Table 2; Results, Demographics and Mobile Phone Characteristics",
+      "status": "untested",
+      "reason": "No per-group n is printed, so the n-weighted mean of the five group baseline means (24.16 to 25.52) cannot be compared with 24.9. Table 2 has no weighted-mean check that can run without n."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2 percentages of moderate or significant improvement: 17.9, 34.6, 41.9, 46.7, 51.6 and (NA) 31.3",
+      "location": "Table 2; Results, Subjective Goal Achievement",
+      "status": "inconclusive",
+      "reason": "Printed without counts or group sizes. Each value is reproduced by at least one whole-number base no larger than 145 (derived: smallest bases 28, 26, 31, 15, 31 and 16), so no GRIM-type test can fail on the printed n."
+    },
+    {
+      "role": "secondary",
+      "claim": "Text: heavy drinking days, TA group, b = -0.72, p < .0001",
+      "location": "Results, Heavy Drinking Days; Table 3 HDD column",
+      "status": "inconclusive",
+      "reason": "Table 3 prints b = -0.72, SE = 0.23 and p = 0.00. The printed b and SE give a two-sided p between 0.0013 and 0.0023 (derived, normal reference). The text's p < .0001 is therefore not reproduced. The kernel has no inequality mode for a regression p, so this is reported, not sealed."
+    },
+    {
+      "role": "secondary",
+      "claim": "Text: statistical trend for GF on drinks, p < .09",
+      "location": "Results, Weekly Sum of Standard Drinks; Table 3",
+      "status": "explained",
+      "reason": "Table 3 prints 0.09. The p range from the printed b and SE is 0.052 to 0.096, so the printed value and the trend wording are consistent within rounding."
+    },
+    {
+      "role": "secondary",
+      "claim": "Post-hoc F = 5.16, p = .024 for participants who reduced drinking to safe levels",
+      "location": "Results, Consequences",
+      "status": "untested",
+      "reason": "No denominator degrees of freedom are printed for the F test, so the p value cannot be recomputed."
+    },
+    {
+      "role": "secondary",
+      "claim": "Partial correlation r = .49, p < .0001 between subjective and actual change",
+      "location": "Results, Subjective Goal Achievement",
+      "status": "untested",
+      "reason": "No sample size or degrees of freedom are printed for the partial correlation, so the p value cannot be recomputed."
+    },
+    {
+      "role": "secondary",
+      "claim": "135 participants (79.9%) had owned only one personal cell phone",
+      "location": "Results, Demographics and Mobile Phone Characteristics",
+      "status": "inconclusive",
+      "reason": "79.9% reproduces on a base of 169 (135/169 = 79.88%) but not on 171 (135/171 = 78.9%). No base or item-level count is printed, so this is reported, not sealed."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: only the TA and GF groups differed significantly from MA in the number of drinking days",
+      "location": "Abstract, Results; Table 3, days without drinking; Results, Days without Drinking",
+      "status": "inconclusive",
+      "reason": "Table 3 prints p = 0.04 for the statically tailored group on days without drinking (b = 0.70, SE = 0.34, which reproduces), and the Results say all groups except LF increased days without drinking. The abstract omits that group. This is a worded list of significant groups, and no kernel check compares wording with a p value, so it is unsealed."
+    },
+    {
+      "role": "secondary",
+      "claim": "64.4% enrolled in a new program after the trial",
+      "location": "Results, Subjective Goal Achievement; Discussion",
+      "status": "inconclusive",
+      "reason": "The Results give the base as the total sample and the Discussion as participants who completed the week 12 assessment. No count is printed, and no whole number out of 145, 152, 162, 171 or 172 gives 64.4% (derived). The base is unstated as a number, so no kernel check can be bound."
+    },
+    {
+      "role": "secondary",
+      "claim": "Retention of 94% from baseline to week 12 (Discussion)",
+      "location": "Discussion, second paragraph",
+      "status": "inconclusive",
+      "reason": "The sentence gives no counts and no base. 145 of 152 active participants is 95.4% and 162 of 171 including the non-alcohol group is 94.7%, neither of which prints 94%; 162 of 172, the base in the Table 1 header, is 94.2%, which does (all derived). Because one base the paper prints reproduces the value, this is not a deterministic mismatch and is unsealed."
+    },
+    {
+      "role": "secondary",
+      "claim": "Registered primary and secondary outcomes against reported outcomes (ClinicalTrials.gov NCT01885312)",
+      "location": "Methods, Data Analysis; Results",
+      "status": "inconclusive",
+      "reason": "Read by hand from the current registry record, last updated 2016-10-12; no archived pre-completion snapshot was retrieved. The two registered primary outcomes (days of heavy drinking; average drinks per week, both at 12 weeks) correspond to the reported heavy drinking days and weekly standard drinks. The registered secondary outcome 'Goal Commitment' is not reported in the paper. 'Days without drinking', which the paper calls a secondary outcome, is not in the registry's outcome lists. Registered enrollment is 174 (actual), against 171 to 176 in the paper. Reported here, not sealed."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supporting information and supplementary figures (S1 Fig, IRB approvals)",
+      "location": "Supporting information",
+      "status": "unavailable",
+      "reason": "Supplementary files were not retrieved. Only the article XML and the registry record were cached for this audit."
+    },
+    {
+      "role": "secondary",
+      "claim": "Results flow: 19 force-randomized plus 157 randomized equals 176 who completed baseline",
+      "location": "Results, Participants and Procedures",
+      "status": "pass",
+      "check_id": "chk-flow-19-157-176"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-t1-header-n-vs-flow",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "Table 1 header prints N = 172 for all participants, including the NA group. The participant flow in Results gives 152 analysed active participants plus 19 NA participants, which sums to 171.",
+      "source_locator": {
+        "source_id": "pmc_pmc5287456",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "The final randomized sample included 152 participants at baseline and 145 participants at week 12. Of the 19 participants force-randomized into the no-alcohol content group, 17 completed their",
+        "xpath": ".//sec[@id='sec007']",
+        "anchored_numbers": [
+          "152",
+          "145",
+          "19",
+          "17"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5287456",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "were deemed eligible for study participation based on the web- and phone- screenings, and 176 completed the consent form and baseline assessment. 19 participants were force-randomized into a group with no specific alcohol content based",
+          "xpath": ".//sec[@id='sec007']",
+          "anchored_numbers": [
+            "176",
+            "19"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc5287456",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "10.1371/journal.pone.0167900.t001 Table 1 Demographics. Variable Answer N = 172% Gender Female 128 (74.9%) Race Black 2 (1.2%) White 157 (93.5%) Asian 2 (1.2%) Other 7 (4.2%) Ethnicity",
+          "xpath": ".//table-wrap[@id='pone.0167900.t001']",
+          "anchored_numbers": [
+            "172",
+            "128",
+            "74.9"
+          ]
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            152,
+            19
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 172
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Results, participant flow: 152 participants at baseline (active groups)",
+          "literal": "152"
+        },
+        "inputs.parts.1": {
+          "locator": 1,
+          "cell": "Results, participant flow: 19 force-randomized NA participants",
+          "literal": "19"
+        },
+        "inputs.reported_total": {
+          "locator": 2,
+          "cell": "Table 1 header: N = 172",
+          "literal": "172"
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Table 1 note states that all participants, including those in the NA group, are represented in the table. The 152 active participants and the 19 NA participants are the stated analysed sample (the five withdrawn participants are described as excluded from the final sample). Both sides count people at the baseline stage.",
+        "alternative_explanation_checked": "Checked whether the header 172 is the sum of stated counts. No reading of the paper's stated counts gives 172: 152 + 19 = 171, and 176 - 5 withdrawn = 171. Adding back one withdrawn participant would contradict the statement that the five were excluded. Checked whether the gender percentage, 128 (74.9%), reproduces on 172: it does not (74.4%). It reproduces on 171, which matches the flow total."
+      },
+      "counterfactual_summary": "The printed header N = 172 does not equal the flow total 152 + 19 = 171 (derived). A one-digit change (172 to 171) closes the gap. The printed gender percentage, 128 (74.9%), reproduces on a base of 171 (74.85, derived) and not on 172 (74.42, derived), which is consistent with the flow total rather than the header."
+    },
+    {
+      "id": "chk-flow-19-157-176",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "description": "Results flow: 19 force-randomized plus 157 randomized equals the 176 who completed consent and the baseline assessment",
+      "source_locator": {
+        "source_id": "pmc_pmc5287456",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "web- and phone- screenings, and 176 completed the consent form and baseline assessment. 19 participants were force-randomized into a group with no specific alcohol content",
+        "xpath": ".//sec[@id='sec007']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc5287456",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Of the remainder, 157 were randomized to a study condition after completing the consenting process and five were withdrawn within the first week of randomization.",
+          "xpath": ".//sec[@id='sec007']"
+        }
+      ],
+      "params": {
+        "mode": "flow",
+        "inputs": {
+          "parts": [
+            19,
+            157
+          ],
+          "unit": "people",
+          "partition": true,
+          "reported_total": 176
+        }
+      },
+      "input_bindings": {
+        "inputs.parts.0": {
+          "locator": 0,
+          "cell": "Results, force-randomized participants",
+          "literal": "19"
+        },
+        "inputs.parts.1": {
+          "locator": 1,
+          "cell": "Results, participants randomized to a study condition",
+          "literal": "157"
+        },
+        "inputs.reported_total": {
+          "locator": 0,
+          "cell": "Results, completed consent and baseline assessment",
+          "literal": "176"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "Of the remainder, 157 were randomized to a study condition after completing the consenting process and five were withdrawn within the first week of randomization."
+      },
+      "counterfactual_summary": "19 + 157 = 176 (derived). Removing the five withdrawn participants leaves 171 (derived), the same total as 152 + 19."
+    }
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "One count discrepancy in the Table 1 header. The abstract's regression findings, the rate ratios and the p values that the abstract relies on, reproduce within rounding.",
+  "severity_tier": "tier2_table_arithmetic"
+}
