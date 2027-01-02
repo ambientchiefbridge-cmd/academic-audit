@@ -1,0 +1,280 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc6978526",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "severity_tier": "tier3_minor_rounding",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The failing value is a gene percentage printed as 76.4% where the printed counts give 76.47%. The differentiation and maturation conclusions do not depend on it.",
+  "plain_summary": "One gene-count percentage in this iPSC neurodevelopment transcriptomics study does not match its own counts. The Results give 19,475 genes as 76.4% of the expressed gene set, but 19,475 of 25,466 is 76.47%, which rounds to 76.5%. The 20,220 genes at 79.4% reproduces exactly. The other printed percentages depend on denominators that are not reported, and the sample-count gap is not reconcilable from the printed values.",
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Differentiation explains variability for 19,475 of the expressed genes (76.4%)",
+      "location": "Results, feature-level expression section",
+      "status": "discrepancy",
+      "check_id": "chk_results_dc_genes_pct"
+    },
+    {
+      "role": "primary",
+      "claim": "Genes changing at FDR < 0.01 across differentiation: 20,220 (79.4%)",
+      "location": "Results, feature-level expression section",
+      "status": "pass",
+      "check_id": "chk_results_dc_genes_pct_passing"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 column totals: 54, 12, 9, 31, 18, 4 and 3; donor rows sum to those totals",
+      "location": "Table 1",
+      "status": "explained",
+      "reason": "The donor rows and the printed column totals agree, and the column totals sum to 131. This count-only check is not substantive on its own."
+    },
+    {
+      "role": "table",
+      "claim": "Total of 165 RNA-seq samples, with 6 and 5 samples excluded and 106 used in the time course",
+      "location": "Results, global transcriptional signatures section; Table 1",
+      "status": "untested",
+      "reason": "The text gives 165 samples in total, but Table 1 sums to 131 and the text does not give a breakdown of the technical samples. The gap cannot be reconciled from the printed values. The 106 time-course samples do match the sum of the first four Table 1 columns."
+    },
+    {
+      "role": "primary",
+      "claim": "Exon, junction and transcript differential expression (70.5%, 66.2%, 72.1% of unique features)",
+      "location": "Results, feature-level expression section",
+      "status": "untested",
+      "reason": "The denominators for unique exons, junctions and transcripts are not printed, so the percentages cannot be recomputed."
+    },
+    {
+      "role": "primary",
+      "claim": "Intron retention gain (p = 0.002, linear model) and neuronal-fraction statistics (mean 61.9%, p = 2.63e-13, nested ANOVA)",
+      "location": "Results; Methods statistical analysis",
+      "status": "untested",
+      "reason": "The test statistics, degrees of freedom and sample sizes for these tests are not printed, so the p values cannot be recomputed."
+    },
+    {
+      "role": "primary",
+      "claim": "Alignment and mean/SD summaries for cocultured and uncocultured samples",
+      "location": "Results, coculture section; Methods RNA-seq processing",
+      "status": "untested",
+      "reason": "Means and standard deviations are printed without the per-sample values, so they cannot be recomputed."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Tables 1 to 5 and Supplementary Figures",
+      "location": "Supplementary information",
+      "status": "untested",
+      "reason": "The cached JATS source lists no supplement files, so the supplementary tables were not available."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: 5 iPSC donors, 13 subclonal lines, 9 time points and 5 broad conditions",
+      "location": "Abstract",
+      "status": "untested",
+      "reason": "The 5 donors, 9 time points and 5 conditions agree with Table 1 and the Results day list. The 13 subclonal lines are not broken out in any printed table, so that count cannot be recomputed from printed values."
+    }
+  ],
+  "work_meta": {
+    "title": "Dissecting transcriptomic signatures of neuronal differentiation and maturation using iPSCs.",
+    "doi": "10.1038/s41467-019-14266-z",
+    "pmcid": "PMC6978526",
+    "openalex_id": "",
+    "pub_year": 2020,
+    "journal_name": "Nature communications",
+    "journal_issn": "2041-1723",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT00001486"
+    ],
+    "authors": [
+      {
+        "name": "Emily E Burke",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Joshua G Chenoweth",
+        "orcid": "0009-0003-9693-5010",
+        "position": "middle"
+      },
+      {
+        "name": "Joo Heon Shin",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Leonardo Collado-Torres",
+        "orcid": "0000-0003-2140-308X",
+        "position": "middle"
+      },
+      {
+        "name": "Andrew E Jaffe",
+        "orcid": "0000-0001-6886-1454",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Lieber Institute for Brain Development",
+        "ror": null
+      },
+      {
+        "name": "McKusick Nathans Institute of Genetic Medicine",
+        "ror": null
+      },
+      {
+        "name": "Johns Hopkins School of Medicine",
+        "ror": null
+      },
+      {
+        "name": "Johns Hopkins Bloomberg School of Public Health",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "checks": [
+    {
+      "id": "chk_results_dc_genes_pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6978526",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='Sec2']",
+        "verbatim_quote": "donor/genome or sub-clonal line for the majority of expressed genes (19,475 genes, 76.4%, Fig. 3a ). The majority of expressed genes changed in expression",
+        "anchored_numbers": [
+          "19,475",
+          "76.4"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6978526",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='Sec2']",
+          "verbatim_quote": "Eigengenes of the 11 WGCNA modules created from the RNA-seq data of 25,466 expressed genes (with 3284 genes in the unassigned module), grouped by dynamic",
+          "anchored_numbers": [
+            "25,466"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            19475
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 19475,
+            "denominator": 25466,
+            "reported_pct": 76.4,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "The Results paragraph gives 19,475 genes and 76.4% within the sentence about expressed genes. No footnote or figure legend states a different denominator. The denominator 25,466 is the expressed-gene count stated in the Methods, and the 20,220 genes = 79.4% sentence in the same section reproduces against that same denominator, which supports the reading.",
+        "missing_data_footnote_quote": "performed on 25,466 expressed genes (cutoff mean RPKM > 0.1) from 106 samples"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "count r0c0",
+          "literal": "19,475"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "count 0",
+          "literal": "19,475"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "denominator 0",
+          "literal": "25,466"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "percentage 0",
+          "literal": "76.4"
+        }
+      }
+    },
+    {
+      "id": "chk_results_dc_genes_pct_passing",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6978526",
+        "source_kind": "jats_xml",
+        "xpath": ".//sec[@id='Sec2']",
+        "verbatim_quote": "discovery rate (FDR) < 0.01) across differentiation and maturation (20,220 genes, 79.4%), including 9067 genes differentially expressed between accelerated",
+        "anchored_numbers": [
+          "20,220",
+          "79.4"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6978526",
+          "source_kind": "jats_xml",
+          "xpath": ".//sec[@id='Sec2']",
+          "verbatim_quote": "Eigengenes of the 11 WGCNA modules created from the RNA-seq data of 25,466 expressed genes (with 3284 genes in the unassigned module), grouped by dynamic",
+          "anchored_numbers": [
+            "25,466"
+          ]
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            20220
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 20220,
+            "denominator": 25466,
+            "reported_pct": 79.4,
+            "decimals": 1
+          }
+        ]
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "Same denominator as the 76.4% sentence. No footnote or figure legend states a different denominator for this count.",
+        "missing_data_footnote_quote": "performed on 25,466 expressed genes (cutoff mean RPKM > 0.1) from 106 samples",
+        "methods_quote": "performed on 25,466 expressed genes (cutoff mean RPKM > 0.1) from 106 samples"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "count r0c0",
+          "literal": "20,220"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "count 0",
+          "literal": "20,220"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "denominator 0",
+          "literal": "25,466"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "percentage 0",
+          "literal": "79.4"
+        }
+      }
+    }
+  ]
+}
