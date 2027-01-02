@@ -1,0 +1,51 @@
+# Audit Report: Seven versus Fourteen Days of Antibiotics for Gram-Negative Bacteremia from a Urinary Tract Source: a Systematic Review and Meta-analysis.
+
+- Work ID: `clin-pmc12855636`
+- Track: `clinical-trials`
+- DOI: `10.1007/s40121-025-01258-4`
+- PMCID: `PMC12855636`
+- Journal: Infectious diseases and therapy
+
+## Target Work & Canonical Source Anchors
+
+- `pmc_pmc12855636` (`jats_xml`): `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12855636&retmode=xml` (SHA-256: `82925a607e810e2ea813e0a65b936e3c592f86771f3523220539450dcb5aff35`)
+
+The audited work is a systematic review and random-effects meta-analysis comparing seven with fourteen days of antibiotic therapy for Gram-negative bacteremia of urinary source. Six included studies are tabulated: Chotiprasitsakul, Von Dach, Yahav, McAteer, BALANCE and Tingsgård. The source was retrieved as full-text JATS XML from the PubMed Central record for PMC12855636. The supplementary PDF was not retrieved and was not examined. The sealed checks use the printed main-text tables and the text of that XML record. Values described below as read from Figure 2 were read by eye from the figure image and are not bound to a check.
+
+## Audited Claims & Verbatim Quotes
+
+The audit covered four groups of claims. The first group is the four pooled risk ratios reported in the Abstract and in the Results outcomes paragraph: 30-day mortality RR 0.97 (95% CI 0.64 to 1.47; p = 0.90), 30-day recurrence RR 1.38 (0.80 to 2.37; p = 0.24), 90-day mortality RR 0.90 (0.77 to 1.06; p = 0.20), and 90-day recurrence RR 0.68 (0.45 to 1.01; p = 0.06). The second group is the percentage and count cells of Table 2 (baseline characteristics by study and arm) and Table 3 (outcomes by study and arm). The third group is the two patient totals in the text, 2360 from randomized trials and 2088 from observational studies. The fourth group is the sensitivity result for observational studies, a pooled RR of 0.64 (95% CI 0.41 to 0.99), quoted verbatim from the Sensitivity analyses section.
+
+Each claim is linked to a sealed check in proof.json, and each check carries the quoted source sentence or table row it tests. The verbatim quotes were taken from the source with the desk quote tool and are stored in the check locators. Quotations in the checks preserve the en dashes of the source as hyphens, because the extraction tool normalised them. Table cells are quoted as printed, including the slash-separated counts used in the Von Dach columns.
+
+## Deterministic Forensic Verification
+
+Of the 42 checks sealed, 17 reproduced cleanly and 25 are findings. Table 2 percentages were recomputed from the printed counts and the arm denominators, and the kernel tested each cell against the printed decimal. Thirteen percentage rows in Table 2 do not reproduce. Nine of them (six Von Dach rows and three McAteer rows) are printed with a final ".0" and would reproduce if read as whole percentages, for example Von Dach sex 62 (37.0), where 62 of 169 is 36.7 percent; these are precision errors and are sealed as minor. The other four are BALANCE urinary source 757 (41.17), where 757 of 1814 is 41.73 percent; BALANCE all other 133 (6.9), where 133 of 1794 is 7.4 percent; and Yahav Klebsiella 47 (15.3) and ESBL 58 (18.9), where the exact values are 15.36 and 18.95 percent. Four column header sample sizes conflict with the counts printed beneath them: Von Dach 141 and 143 against row sums of 169 and 165, and BALANCE 751 and 758 against urinary-source counts of 757 and 766.
+
+In Table 3, the Von Dach 30-day and 90-day mortality and recurrence percentages do not follow from the printed arm sizes of 141 and 143: 3 of 141 is 2.1 percent, printed 38.0. At the printed decimal no integer denominator gives them. Read as whole percentages they would fit denominators of 8 and 6 (30-day mortality), 13 and 13 (90-day mortality), 11 (30-day recurrence) and about 16 to 18 (90-day recurrence), so they may be shares of a much smaller group of events; the paper does not say so. The meta-analysis kernel recomputed the pooled estimates on the log scale with DerSimonian-Laird random effects and a 0.5 continuity correction for zero-event arms. The 30-day mortality and 90-day recurrence pools reproduce the printed point estimates, confidence intervals and p-values within tolerance. The 90-day mortality pool gives 0.90 (0.77 to 1.04; p = 0.16) from the Table 3 counts, against the printed 0.90 (0.77 to 1.06; p = 0.20). The printed interval and p reproduce if the Yahav events are divided by the full arms (306 and 298) instead of the urinary-source denominators (212 and 199) that Table 3 prints. The kernel does not test interval width, so that difference is unsealed. The 30-day recurrence pool recomputes to RR 1.17 (95% CI 0.68 to 2.02) from the two studies that report that outcome, against the printed 1.38 (0.80 to 2.37). This is the only finding that touches a pooled estimate in the Abstract.
+
+The text totals split by design do not match the arm sizes. The trial arms sum to 2397 against 2360 in the text, and the observational arms sum to 2051 against 2088. The same paragraph gives 2088 and 2360 as the numbers receiving 7 and 14 days, and the Table 3 arms do sum to 2088 (385 + 141 + 306 + 265 + 240 + 751) and 2360 (385 + 143 + 298 + 452 + 324 + 758). The split by design therefore repeats the split by treatment arm. The total of 4448 patients equals the sum of all arm sizes. The text also gives the smallest study size as 330, where Table 1 gives 169 + 165 = 334 for Von Dach.
+
+## Counterfactual Mechanism & Sensitivity Analysis
+
+![Mechanism diagram](diagrams/mechanism.svg)
+
+The diagram shows the chain used in the audit: the printed source values, the kernel recomputation, and the verdict with its sensitivity bounds. For the 30-day recurrence pool, the counterfactual is direct. Rerunning with the Von Dach long-arm count set to 2 or 3 moves the recomputed RR to 0.95 or 0.70, neither of which matches 1.38. Using an all-cell continuity correction gives 1.18. Mantel-Haenszel weighting gives 1.16. McAteer alone gives 1.22. No variant of estimator or correction tested reproduces 1.38.
+
+Figure 2 shows where the difference arises. Its 30-day recurrence panel, read from the image, lists Von Dach as 1.52 (0.26 to 8.97) and McAteer as 1.36 (0.77 to 2.41). The Von Dach entry is the same as its entry in the 30-day mortality panel and equals the ratio from the mortality counts (3 of 141 against 2 of 143). The recurrence counts in Table 3 (0 and 1) give 0.34, which is what the 90-day recurrence panel prints. The McAteer counts in Table 3 (20 of 265 and 28 of 452) give 1.22 (0.70 to 2.12). The printed 1.38 follows from the figure inputs and not from the Table 3 counts. With the Table 3 counts the upper limit is still above the noninferiority margin of 1.25, so the statement that 30-day recurrence did not meet noninferiority is unchanged, while the size of the estimate changes.
+
+For the Table 2 and Table 3 cells, the sensitivity question is rounding. The kernel tests each cell against the printed decimal, so a cell is sealed as an impossibility only when the printed percentage lies outside the rounding interval for the printed count and denominator. Cells that fit within rounding were reproduced and are not flagged.
+
+## Falsification Checks & Alternative Explanations
+
+Each finding was tested against benign explanations before sealing. For the header conflicts, the alternative is that the header n refers to a different population, such as the patients analysed after exclusion. The table does not say so, and the counts printed under the same header exceed the header n, so that explanation fails for BALANCE and Von Dach. For the Table 3 impossibilities, the alternative is a typographical error in the count. That would not explain the percentage either: 38.0 percent of 141 would need about 54 events.
+
+For the 30-day recurrence finding, the alternative is a different pooling model. Fixed-effect and random-effects estimates coincide because I2 is zero, and Mantel-Haenszel gives 1.16. A further study in the pool is excluded by Figure 2, which lists the same two studies as Table 3.
+
+For the gaps in the split by design, the alternative is that some patients were excluded from the outcome tables. That does not fit, because one group is 37 too few and the other 37 too many, and the two totals match the treatment arms exactly.
+
+Several text and table differences were checked and left unsealed. The Table 1 footnote says Chotiprasitsakul and BALANCE were over the required 65 percent urinary source, while Table 2 prints 34.8 and 37.4 percent, and 41.17 and 42.7 percent; the text says such studies entered through a urinary subgroup, and no kernel check tests a worded threshold. The Chotiprasitsakul long-course organism rows sum to 383 of 385, and Pseudomonas is marked as not reported, which can account for the other two. The text describes 504 Von Dach patients as randomised, while Table 1 gives 169 and 165 analysed. The text describes 248 matched Chotiprasitsakul patients and 1099 McAteer hospitalised adults, and Table 1 prints arm sizes of 385 and 265 and 452. These may be population definitions rather than arithmetic errors. Approximate percentages without counts were also left unsealed, because their wording cannot be tested deterministically.
+
+## Limitations & Scope of Verdict
+
+The verdict covers only the numbers printed in the main-text XML and the sentences quoted in the checks. The supplementary PDF was not retrieved, so per-method and per-environment values were not examined, and the supplementary counts could resolve some of the denominator gaps. Confidence-interval width for the 90-day mortality pool is not tested by the kernel; the sealed check covers its point estimate only. The meta-analysis recomputations use DerSimonian-Laird with a 0.5 continuity correction for zero-event arms, which is the standard RevMan approach for the stated random-effects model. The verdict therefore rests on the gap between the printed and recomputed values under the stated model, and on the printed counts themselves, not on any claim about the authors' intent. Nothing in this audit establishes why the discrepancies occurred.
