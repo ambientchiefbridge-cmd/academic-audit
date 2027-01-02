@@ -1,0 +1,1354 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc6195267",
+  "track": "nutrition-epi",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This study of warfarin dosing models gives two different figures for how many patients took statins. The text says 19.6%, while Table 1 prints 972 of 5743 patients, or 16.9%; the digits look swapped. Two genotype percentages in Table 1 are also off by one rounding step: 755 is 13.1%, not 13.2%, and 20 is 0.3%, not 0.4%. None of this changes the comparison of the models. The paper also does not explain why 495 of the 6256 people in the source data are missing from the analysis.",
+  "work_meta": {
+    "title": "Ensemble of machine learning algorithms using the stacked generalization approach to estimate the warfarin dose.",
+    "doi": "10.1371/journal.pone.0205872",
+    "pmcid": "PMC6195267",
+    "openalex_id": "",
+    "pub_year": 2018,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Zhiyuan Ma",
+        "orcid": "0000-0002-0381-7804",
+        "position": "first"
+      },
+      {
+        "name": "Ping Wang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Zehui Gao",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Ruobing Wang",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Koroush Khalighi",
+        "orcid": "0000-0002-2510-4936",
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "Duke University Medical Center",
+        "ror": null
+      },
+      {
+        "name": "Easton Hospital",
+        "ror": null
+      },
+      {
+        "name": "Drexel University College of Medicine",
+        "ror": null
+      },
+      {
+        "name": "San Diego State University",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [
+      {
+        "name": "Maciej Huk",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Stack 1 and Stack 2 perform better than MLR overall: MAE 8.31 and 8.31 against 8.53; mean percentage within 20% 47.85 and 47.81 against 46.31 (Table 3)",
+      "location": "Results, Stack 1 and 2 paragraph; Table 3",
+      "status": "untested",
+      "reason": "The comparisons rest on unpaired t-tests whose statistics and degrees of freedom are not printed, so no p value can be recomputed. Confidence-interval midpoints of the printed estimates were checked by hand (see the table items)."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: mean percentage within 20% rose by 12.7% (42.47% to 47.86%) in Asians and by 13.5% (22.08% to 25.05%) in the low-dose group",
+      "location": "Abstract",
+      "status": "inconclusive",
+      "reason": "The printed endpoints match Table 4 and Table 5. The relative changes are derived: Stack 1 gives 12.69% and 13.45%, which reproduce, but no kernel mode tests a derived relative change."
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 count blocks (VKORC1, CYP2C9, age, race) each sum to N = 5743, and their printed percentages reproduce",
+      "location": "Table 1, genotype, age and race blocks",
+      "status": "pass",
+      "check_id": "chk-t1-vkorc1-block"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 CYP2C9 cells other than *1/*2 and *3/*3 (73.7, 8.4, 1.0, 1.2, 2.2)",
+      "location": "Table 1, CYP2C9 block",
+      "status": "pass",
+      "check_id": "chk-t1-cyp2c9-block-pass"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 CYP2C9 *1/*2: 755 (13.2)",
+      "location": "Table 1, CYP2C9 row *1/*2",
+      "status": "discrepancy",
+      "check_id": "chk-t1-cyp2c9-1-2-pct"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 CYP2C9 *3/*3: 20 (0.4)",
+      "location": "Table 1, CYP2C9 row *3/*3",
+      "status": "discrepancy",
+      "check_id": "chk-t1-cyp2c9-3-3-pct"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 age block: 974 (17.0), 4075 (71.0), 694 (12.1)",
+      "location": "Table 1, age block",
+      "status": "pass",
+      "check_id": "chk-t1-age-block"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 race block: 3095 (53.9), 1517 (26.4), 665 (11.6), 466 (8.1)",
+      "location": "Table 1, race block",
+      "status": "pass",
+      "check_id": "chk-t1-race-block"
+    },
+    {
+      "role": "table",
+      "claim": "Table 1 single-count rows: Enzyme inducer 1.1, Amiodarone 4.9, Statin 16.9, Smoker 8.4, DM 10.8, Heart failure 12.5, Valve replacement 17.0",
+      "location": "Table 1, lower rows",
+      "status": "pass",
+      "check_id": "chk-t1-comorbidity-rows"
+    },
+    {
+      "role": "text",
+      "claim": "Results: 19.6% of patients taking statins",
+      "location": "Results, basic characteristics paragraph",
+      "status": "discrepancy",
+      "check_id": "chk-text-statin-vs-table1"
+    },
+    {
+      "role": "methods",
+      "claim": "Cohort flow: 6256 pooled users, 17 excluded (plus one outlier), 5743 included",
+      "location": "Materials and methods, IWPC cohort paragraph",
+      "status": "inconclusive",
+      "reason": "The paper gives 6256 as the size of the downloaded data set, names 18 excluded subjects (17 with rare CYP2C9 alleles and one outlier) and analyses 5743, which leaves 495 records with no stated reason. It does not say that the 18 were the only exclusions, and it later refers to 'eligible patients', so the printed numbers are not a complete partition and no flow check applies"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2, SV within 20%: 46.51 (44.08 to 48.97)",
+      "location": "Table 2, SV row",
+      "status": "inconclusive",
+      "reason": "The midpoint is 46.525, a gap of 0.015 from the estimate, beyond the rounding bounds of a symmetric interval. No kernel mode tests an additive interval, and the interval method is not stated."
+    },
+    {
+      "role": "table",
+      "claim": "Table 4, Black, Stack 1 MAE: 11.88 (10.13 to 17.64)",
+      "location": "Table 4, Black columns, Stack 1 row",
+      "status": "inconclusive",
+      "reason": "The midpoint is 13.885, and the lower and upper half-widths are 1.75 and 5.76. Stack 2 in the same cell is symmetric (11.92; 10.17 to 13.66). The interval method is not stated, and no kernel mode tests an additive interval."
+    },
+    {
+      "role": "table",
+      "claim": "Table 5, high dose, MLR within 20%: 41.11 (36.80 to 45.24)",
+      "location": "Table 5, high-dose columns, MLR row",
+      "status": "inconclusive",
+      "reason": "The midpoint is 41.02, a gap of 0.09, beyond the rounding bounds. The interval method is not stated, and no kernel mode tests an additive interval."
+    },
+    {
+      "role": "table",
+      "claim": "Tables 2 to 5: remaining 55 estimate and interval pairs",
+      "location": "Tables 2 to 5",
+      "status": "untested",
+      "reason": "Midpoints were computed by hand and agree within the rounding bounds. No kernel mode tests an additive interval, so these are not counted as checks."
+    },
+    {
+      "role": "table",
+      "claim": "Tables 2 to 5: P values for MAE and within 20% against MLR",
+      "location": "Tables 2 to 5, P value rows and columns",
+      "status": "untested",
+      "reason": "The test statistics and degrees of freedom are not printed, so no p value can be recomputed from the printed values."
+    },
+    {
+      "role": "methods",
+      "claim": "Stack 1 and Stack 2: 12.7% improvement in Asians (42.47% to 47.86% and 47.66%), and about 2.0% improvement in the intermediate-dose group (60.90% to 62.13% and 61.96%)",
+      "location": "Results, race and dose-range paragraphs; Discussion",
+      "status": "inconclusive",
+      "reason": "Stack 2 gives 12.22% in Asians and 1.74% in the intermediate-dose group, so the single value given for both stacks matches only Stack 1. Derived relative changes are not testable by a kernel mode."
+    },
+    {
+      "role": "text",
+      "claim": "Stacking framework: 'three level-0 models and one level-1 model', while four base learners are named (SV, RR, NN, GBT)",
+      "location": "Results, stacked framework configuration paragraph; Discussion",
+      "status": "inconclusive",
+      "reason": "This is a count of model components, not a printed statistic, and Figure 1 (the configuration) is not in the text layer."
+    },
+    {
+      "role": "supplement",
+      "claim": "S1 Table and the figure images",
+      "location": "Supporting information; Figure 1",
+      "status": "unavailable",
+      "reason": "Not downloaded; the supplementary table and figure image were not examined."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-t1-vkorc1-block",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6195267",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "dose—mg/week Mean (SD) 32.0 (16.8) Median 28.0 Interquartile range 20.0-40.0 Genotype—no. (%) VKORC1 rs9923231 G/G 1887 (32.9) A/G 2065 (36.0) A/A 1683 (29.3) Unknown 108 (1.9) CYP2C9 *1/*1 4232 (73.7)",
+        "xpath": ".//table-wrap[@id='pone.0205872.t001']"
+      },
+      "params": {
+        "table": [
+          [
+            1887,
+            2065,
+            1683,
+            108
+          ]
+        ],
+        "reported_row_totals": [
+          5743
+        ],
+        "reported_percentages": [
+          {
+            "count": 1887,
+            "denominator": 5743,
+            "reported_pct": 32.9,
+            "decimals": 1
+          },
+          {
+            "count": 2065,
+            "denominator": 5743,
+            "reported_pct": 36.0,
+            "decimals": 1
+          },
+          {
+            "count": 1683,
+            "denominator": 5743,
+            "reported_pct": 29.3,
+            "decimals": 1
+          },
+          {
+            "count": 108,
+            "denominator": 5743,
+            "reported_pct": 1.9,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "chk-t1-vkorc1-block table cell 0,0",
+          "literal": "1887"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "chk-t1-vkorc1-block table cell 0,1",
+          "literal": "2065"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "chk-t1-vkorc1-block table cell 0,2",
+          "literal": "1683"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "chk-t1-vkorc1-block table cell 0,3",
+          "literal": "108"
+        },
+        "reported_row_totals.0": {
+          "locator": 1,
+          "cell": "chk-t1-vkorc1-block printed row total",
+          "literal": "5743"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "chk-t1-vkorc1-block percentage 0 count",
+          "literal": "1887"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-vkorc1-block percentage 0 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-vkorc1-block percentage 0 printed value",
+          "literal": "32.9"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "chk-t1-vkorc1-block percentage 1 count",
+          "literal": "2065"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-vkorc1-block percentage 1 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-vkorc1-block percentage 1 printed value",
+          "literal": "36.0"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "chk-t1-vkorc1-block percentage 2 count",
+          "literal": "1683"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-vkorc1-block percentage 2 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-vkorc1-block percentage 2 printed value",
+          "literal": "29.3"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "chk-t1-vkorc1-block percentage 3 count",
+          "literal": "108"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-vkorc1-block percentage 3 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-vkorc1-block percentage 3 printed value",
+          "literal": "1.9"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "weight, height and concomitant use of amiodarone, as well as CYP2C9 and VKORC1 genotypes. Missing values for height and weight were imputed with multivariate linear regression models. Specifically, weight, race, and sex were used"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6195267",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "10.1371/journal.pone.0205872.t001 Table 1 Demographic and clinical characteristics of the IWPC cohort. Variable IWPC data (n = 5743) Warfarin dose—mg/week Mean (SD) 32.0 (16.8) Median 28.0 Interquartile range 20.0-40.0 Genotype—no.",
+          "xpath": ".//table-wrap[@id='pone.0205872.t001']"
+        }
+      ]
+    },
+    {
+      "id": "chk-t1-cyp2c9-block-pass",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6195267",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "G/G 1887 (32.9) A/G 2065 (36.0) A/A 1683 (29.3) Unknown 108 (1.9) CYP2C9 *1/*1 4232 (73.7) *1/*2 755 (13.2) *1/*3 482 (8.4) *2/*2 58 (1.0) *2/*3 68 (1.2) *3/*3 20 (0.4) Unknown 128 (2.2)",
+        "xpath": ".//table-wrap[@id='pone.0205872.t001']"
+      },
+      "params": {
+        "table": [
+          [
+            4232,
+            755,
+            482,
+            58,
+            68,
+            20,
+            128
+          ]
+        ],
+        "reported_row_totals": [
+          5743
+        ],
+        "reported_percentages": [
+          {
+            "count": 4232,
+            "denominator": 5743,
+            "reported_pct": 73.7,
+            "decimals": 1
+          },
+          {
+            "count": 482,
+            "denominator": 5743,
+            "reported_pct": 8.4,
+            "decimals": 1
+          },
+          {
+            "count": 58,
+            "denominator": 5743,
+            "reported_pct": 1.0,
+            "decimals": 1
+          },
+          {
+            "count": 68,
+            "denominator": 5743,
+            "reported_pct": 1.2,
+            "decimals": 1
+          },
+          {
+            "count": 128,
+            "denominator": 5743,
+            "reported_pct": 2.2,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-block-pass table cell 0,0",
+          "literal": "4232"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-block-pass table cell 0,1",
+          "literal": "755"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-block-pass table cell 0,2",
+          "literal": "482"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-block-pass table cell 0,3",
+          "literal": "58"
+        },
+        "table.0.4": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-block-pass table cell 0,4",
+          "literal": "68"
+        },
+        "table.0.5": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-block-pass table cell 0,5",
+          "literal": "20"
+        },
+        "table.0.6": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-block-pass table cell 0,6",
+          "literal": "128"
+        },
+        "reported_row_totals.0": {
+          "locator": 1,
+          "cell": "chk-t1-cyp2c9-block-pass printed row total",
+          "literal": "5743"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-block-pass percentage 0 count",
+          "literal": "4232"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-cyp2c9-block-pass percentage 0 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-block-pass percentage 0 printed value",
+          "literal": "73.7"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-block-pass percentage 1 count",
+          "literal": "482"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-cyp2c9-block-pass percentage 1 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-block-pass percentage 1 printed value",
+          "literal": "8.4"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-block-pass percentage 2 count",
+          "literal": "58"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-cyp2c9-block-pass percentage 2 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-block-pass percentage 2 printed value",
+          "literal": "1.0"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-block-pass percentage 3 count",
+          "literal": "68"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-cyp2c9-block-pass percentage 3 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-block-pass percentage 3 printed value",
+          "literal": "1.2"
+        },
+        "reported_percentages.4.count": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-block-pass percentage 4 count",
+          "literal": "128"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-cyp2c9-block-pass percentage 4 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-block-pass percentage 4 printed value",
+          "literal": "2.2"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "weight, height and concomitant use of amiodarone, as well as CYP2C9 and VKORC1 genotypes. Missing values for height and weight were imputed with multivariate linear regression models. Specifically, weight, race, and sex were used"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6195267",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "10.1371/journal.pone.0205872.t001 Table 1 Demographic and clinical characteristics of the IWPC cohort. Variable IWPC data (n = 5743) Warfarin dose—mg/week Mean (SD) 32.0 (16.8) Median 28.0 Interquartile range 20.0-40.0 Genotype—no.",
+          "xpath": ".//table-wrap[@id='pone.0205872.t001']"
+        }
+      ]
+    },
+    {
+      "id": "chk-t1-cyp2c9-1-2-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6195267",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "G/G 1887 (32.9) A/G 2065 (36.0) A/A 1683 (29.3) Unknown 108 (1.9) CYP2C9 *1/*1 4232 (73.7) *1/*2 755 (13.2) *1/*3 482 (8.4) *2/*2 58 (1.0) *2/*3 68 (1.2) *3/*3 20 (0.4) Unknown 128 (2.2)",
+        "xpath": ".//table-wrap[@id='pone.0205872.t001']"
+      },
+      "params": {
+        "table": [
+          [
+            4232,
+            755,
+            482,
+            58,
+            68,
+            20,
+            128
+          ]
+        ],
+        "reported_row_totals": [
+          5743
+        ],
+        "reported_percentages": [
+          {
+            "count": 755,
+            "denominator": 5743,
+            "reported_pct": 13.2,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-1-2-pct table cell 0,0",
+          "literal": "4232"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-1-2-pct table cell 0,1",
+          "literal": "755"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-1-2-pct table cell 0,2",
+          "literal": "482"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-1-2-pct table cell 0,3",
+          "literal": "58"
+        },
+        "table.0.4": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-1-2-pct table cell 0,4",
+          "literal": "68"
+        },
+        "table.0.5": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-1-2-pct table cell 0,5",
+          "literal": "20"
+        },
+        "table.0.6": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-1-2-pct table cell 0,6",
+          "literal": "128"
+        },
+        "reported_row_totals.0": {
+          "locator": 1,
+          "cell": "chk-t1-cyp2c9-1-2-pct printed row total",
+          "literal": "5743"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-1-2-pct percentage 0 count",
+          "literal": "755"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-cyp2c9-1-2-pct percentage 0 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-1-2-pct percentage 0 printed value",
+          "literal": "13.2"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "weight, height and concomitant use of amiodarone, as well as CYP2C9 and VKORC1 genotypes. Missing values for height and weight were imputed with multivariate linear regression models. Specifically, weight, race, and sex were used"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6195267",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "10.1371/journal.pone.0205872.t001 Table 1 Demographic and clinical characteristics of the IWPC cohort. Variable IWPC data (n = 5743) Warfarin dose—mg/week Mean (SD) 32.0 (16.8) Median 28.0 Interquartile range 20.0-40.0 Genotype—no.",
+          "xpath": ".//table-wrap[@id='pone.0205872.t001']"
+        }
+      ],
+      "counterfactual_summary": [
+        "Recomputed 755/5743 = 13.146%, which rounds to 13.1 at one decimal, not the printed 13.2; the printed value lies 0.054 points from the exact value, beyond the 0.05 half-unit tolerance. Alternative denominators tested: the CYP2C9 block sum 5743 (the same N), N without the 128 unknown CYP2C9 genotypes gives 755/5615 = 13.446%, and N without the 108 unknown VKORC1 genotypes gives 755/5635 = 13.398%; neither reproduces 13.2. The printed percentage and N = 5743 imply a count of 756 to 760 (13.2% sits between 13.15 and 13.25), so the printed count 755 is one below that range. The block's counts still sum to 5743, so the count-sum check passes.",
+        "Tier 3 rounding-level miss; does not touch the analysis reported in the paper.",
+        "Rounding twice, first to two decimals and then to one, gives the printed value (13.146 to 13.15 to 13.2). That is a likely source of the miss, but it is not correct one-decimal rounding of the count."
+      ],
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "Single percentage in the CYP2C9 block of Table 1 (one-decimal rounding miss). Cohort counts and the VKORC1, age and race blocks reproduce.",
+      "severity_tier": "tier3_minor_rounding"
+    },
+    {
+      "id": "chk-t1-cyp2c9-3-3-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6195267",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "G/G 1887 (32.9) A/G 2065 (36.0) A/A 1683 (29.3) Unknown 108 (1.9) CYP2C9 *1/*1 4232 (73.7) *1/*2 755 (13.2) *1/*3 482 (8.4) *2/*2 58 (1.0) *2/*3 68 (1.2) *3/*3 20 (0.4) Unknown 128 (2.2)",
+        "xpath": ".//table-wrap[@id='pone.0205872.t001']"
+      },
+      "params": {
+        "table": [
+          [
+            4232,
+            755,
+            482,
+            58,
+            68,
+            20,
+            128
+          ]
+        ],
+        "reported_row_totals": [
+          5743
+        ],
+        "reported_percentages": [
+          {
+            "count": 20,
+            "denominator": 5743,
+            "reported_pct": 0.4,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-3-3-pct table cell 0,0",
+          "literal": "4232"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-3-3-pct table cell 0,1",
+          "literal": "755"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-3-3-pct table cell 0,2",
+          "literal": "482"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-3-3-pct table cell 0,3",
+          "literal": "58"
+        },
+        "table.0.4": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-3-3-pct table cell 0,4",
+          "literal": "68"
+        },
+        "table.0.5": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-3-3-pct table cell 0,5",
+          "literal": "20"
+        },
+        "table.0.6": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-3-3-pct table cell 0,6",
+          "literal": "128"
+        },
+        "reported_row_totals.0": {
+          "locator": 1,
+          "cell": "chk-t1-cyp2c9-3-3-pct printed row total",
+          "literal": "5743"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-3-3-pct percentage 0 count",
+          "literal": "20"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-cyp2c9-3-3-pct percentage 0 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-cyp2c9-3-3-pct percentage 0 printed value",
+          "literal": "0.4"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "weight, height and concomitant use of amiodarone, as well as CYP2C9 and VKORC1 genotypes. Missing values for height and weight were imputed with multivariate linear regression models. Specifically, weight, race, and sex were used"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6195267",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "10.1371/journal.pone.0205872.t001 Table 1 Demographic and clinical characteristics of the IWPC cohort. Variable IWPC data (n = 5743) Warfarin dose—mg/week Mean (SD) 32.0 (16.8) Median 28.0 Interquartile range 20.0-40.0 Genotype—no.",
+          "xpath": ".//table-wrap[@id='pone.0205872.t001']"
+        }
+      ],
+      "counterfactual_summary": [
+        "Recomputed 20/5743 = 0.348%, which rounds to 0.3 at one decimal, not the printed 0.4; the printed value lies 0.052 points from the exact value, beyond the 0.05 half-unit tolerance. Alternative denominators: N without the 128 unknown CYP2C9 genotypes gives 20/5615 = 0.356%, which rounds to 0.4 and would reproduce the printed value; N without the 108 unknown VKORC1 genotypes gives 20/5635 = 0.355%, which also rounds to 0.4. The printed percentage implies a count of 21 to 25 on N = 5743 (0.35% to 0.45%), so the printed count 20 is one or more below that range on the full N. The paper does not state that the CYP2C9 block excludes unknown genotypes, so the alternative denominators are not established by the paper and the check is sealed on N = 5743.",
+        "Tier 3 rounding-level miss on a very small cell; does not touch the analysis reported in the paper.",
+        "Rounding twice, first to two decimals and then to one, gives the printed value (0.348 to 0.35 to 0.4). That is a likely source of the miss, but it is not correct one-decimal rounding of the count.",
+        "The block itself settles the denominator: its other printed percentages, including 2.2 for the 128 unknown genotypes and 73.7 for 4232, reproduce on 5743 and 4232/5615 would give 75.4."
+      ],
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "Single percentage in the CYP2C9 block of Table 1 (a cell of 20 printed as 0.4 where the block denominator gives 0.3). Cohort counts reproduce.",
+      "severity_tier": "tier3_minor_rounding"
+    },
+    {
+      "id": "chk-t1-age-block",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6195267",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "482 (8.4) *2/*2 58 (1.0) *2/*3 68 (1.2) *3/*3 20 (0.4) Unknown 128 (2.2) Age—no. (%) < 50 974 (17.0) 50-80 4075 (71.0) > 80 694 (12.1) Height—m Median 167.6 Interquartile range 160.0-175.8 Weight—kg",
+        "xpath": ".//table-wrap[@id='pone.0205872.t001']"
+      },
+      "params": {
+        "table": [
+          [
+            974,
+            4075,
+            694
+          ]
+        ],
+        "reported_row_totals": [
+          5743
+        ],
+        "reported_percentages": [
+          {
+            "count": 974,
+            "denominator": 5743,
+            "reported_pct": 17.0,
+            "decimals": 1
+          },
+          {
+            "count": 4075,
+            "denominator": 5743,
+            "reported_pct": 71.0,
+            "decimals": 1
+          },
+          {
+            "count": 694,
+            "denominator": 5743,
+            "reported_pct": 12.1,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "chk-t1-age-block table cell 0,0",
+          "literal": "974"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "chk-t1-age-block table cell 0,1",
+          "literal": "4075"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "chk-t1-age-block table cell 0,2",
+          "literal": "694"
+        },
+        "reported_row_totals.0": {
+          "locator": 1,
+          "cell": "chk-t1-age-block printed row total",
+          "literal": "5743"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "chk-t1-age-block percentage 0 count",
+          "literal": "974"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-age-block percentage 0 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-age-block percentage 0 printed value",
+          "literal": "17.0"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "chk-t1-age-block percentage 1 count",
+          "literal": "4075"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-age-block percentage 1 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-age-block percentage 1 printed value",
+          "literal": "71.0"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "chk-t1-age-block percentage 2 count",
+          "literal": "694"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-age-block percentage 2 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-age-block percentage 2 printed value",
+          "literal": "12.1"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "due to low allele frequency and an outlier subject with warfarin stable dose 315 mg/week. A total of 5743 subjects were included in this study. Stacked generalization framework Predicting warfarin maintenance"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6195267",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "10.1371/journal.pone.0205872.t001 Table 1 Demographic and clinical characteristics of the IWPC cohort. Variable IWPC data (n = 5743) Warfarin dose—mg/week Mean (SD) 32.0 (16.8) Median 28.0 Interquartile range 20.0-40.0 Genotype—no.",
+          "xpath": ".//table-wrap[@id='pone.0205872.t001']"
+        }
+      ]
+    },
+    {
+      "id": "chk-t1-race-block",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6195267",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Interquartile range 160.0-175.8 Weight—kg Median 76.0 Interquartile range 63.0-90.7 Race—no. (%) White 3095 (53.9) Asian 1517 (26.4) Black 665 (11.6) Mixed or missing 466 (8.1) Enzyme inducer 61 (1.1) Amiodarone",
+        "xpath": ".//table-wrap[@id='pone.0205872.t001']"
+      },
+      "params": {
+        "table": [
+          [
+            3095,
+            1517,
+            665,
+            466
+          ]
+        ],
+        "reported_row_totals": [
+          5743
+        ],
+        "reported_percentages": [
+          {
+            "count": 3095,
+            "denominator": 5743,
+            "reported_pct": 53.9,
+            "decimals": 1
+          },
+          {
+            "count": 1517,
+            "denominator": 5743,
+            "reported_pct": 26.4,
+            "decimals": 1
+          },
+          {
+            "count": 665,
+            "denominator": 5743,
+            "reported_pct": 11.6,
+            "decimals": 1
+          },
+          {
+            "count": 466,
+            "denominator": 5743,
+            "reported_pct": 8.1,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "chk-t1-race-block table cell 0,0",
+          "literal": "3095"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "chk-t1-race-block table cell 0,1",
+          "literal": "1517"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "chk-t1-race-block table cell 0,2",
+          "literal": "665"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "chk-t1-race-block table cell 0,3",
+          "literal": "466"
+        },
+        "reported_row_totals.0": {
+          "locator": 1,
+          "cell": "chk-t1-race-block printed row total",
+          "literal": "5743"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "chk-t1-race-block percentage 0 count",
+          "literal": "3095"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-race-block percentage 0 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-race-block percentage 0 printed value",
+          "literal": "53.9"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "chk-t1-race-block percentage 1 count",
+          "literal": "1517"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-race-block percentage 1 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-race-block percentage 1 printed value",
+          "literal": "26.4"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "chk-t1-race-block percentage 2 count",
+          "literal": "665"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-race-block percentage 2 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-race-block percentage 2 printed value",
+          "literal": "11.6"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "chk-t1-race-block percentage 3 count",
+          "literal": "466"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-race-block percentage 3 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-race-block percentage 3 printed value",
+          "literal": "8.1"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "due to low allele frequency and an outlier subject with warfarin stable dose 315 mg/week. A total of 5743 subjects were included in this study. Stacked generalization framework Predicting warfarin maintenance"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6195267",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "10.1371/journal.pone.0205872.t001 Table 1 Demographic and clinical characteristics of the IWPC cohort. Variable IWPC data (n = 5743) Warfarin dose—mg/week Mean (SD) 32.0 (16.8) Median 28.0 Interquartile range 20.0-40.0 Genotype—no.",
+          "xpath": ".//table-wrap[@id='pone.0205872.t001']"
+        }
+      ]
+    },
+    {
+      "id": "chk-t1-comorbidity-rows",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc6195267",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(26.4) Black 665 (11.6) Mixed or missing 466 (8.1) Enzyme inducer 61 (1.1) Amiodarone 280 (4.9) Statin 972 (16.9) Smoker 482 (8.4) DM 619 (10.8) Heart failure 716 (12.5) Valve replacement 975 (17.0)",
+        "xpath": ".//table-wrap[@id='pone.0205872.t001']"
+      },
+      "params": {
+        "table": [
+          [
+            61
+          ],
+          [
+            280
+          ],
+          [
+            972
+          ],
+          [
+            482
+          ],
+          [
+            619
+          ],
+          [
+            716
+          ],
+          [
+            975
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 61,
+            "denominator": 5743,
+            "reported_pct": 1.1,
+            "decimals": 1
+          },
+          {
+            "count": 280,
+            "denominator": 5743,
+            "reported_pct": 4.9,
+            "decimals": 1
+          },
+          {
+            "count": 972,
+            "denominator": 5743,
+            "reported_pct": 16.9,
+            "decimals": 1
+          },
+          {
+            "count": 482,
+            "denominator": 5743,
+            "reported_pct": 8.4,
+            "decimals": 1
+          },
+          {
+            "count": 619,
+            "denominator": 5743,
+            "reported_pct": 10.8,
+            "decimals": 1
+          },
+          {
+            "count": 716,
+            "denominator": 5743,
+            "reported_pct": 12.5,
+            "decimals": 1
+          },
+          {
+            "count": 975,
+            "denominator": 5743,
+            "reported_pct": 17.0,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "chk-t1-comorbidity-rows table cell 0,0",
+          "literal": "61"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "chk-t1-comorbidity-rows table cell 1,0",
+          "literal": "280"
+        },
+        "table.2.0": {
+          "locator": 0,
+          "cell": "chk-t1-comorbidity-rows table cell 2,0",
+          "literal": "972"
+        },
+        "table.3.0": {
+          "locator": 0,
+          "cell": "chk-t1-comorbidity-rows table cell 3,0",
+          "literal": "482"
+        },
+        "table.4.0": {
+          "locator": 0,
+          "cell": "chk-t1-comorbidity-rows table cell 4,0",
+          "literal": "619"
+        },
+        "table.5.0": {
+          "locator": 0,
+          "cell": "chk-t1-comorbidity-rows table cell 5,0",
+          "literal": "716"
+        },
+        "table.6.0": {
+          "locator": 0,
+          "cell": "chk-t1-comorbidity-rows table cell 6,0",
+          "literal": "975"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "chk-t1-comorbidity-rows percentage 0 count",
+          "literal": "61"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-comorbidity-rows percentage 0 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-comorbidity-rows percentage 0 printed value",
+          "literal": "1.1"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "chk-t1-comorbidity-rows percentage 1 count",
+          "literal": "280"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-comorbidity-rows percentage 1 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-comorbidity-rows percentage 1 printed value",
+          "literal": "4.9"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "chk-t1-comorbidity-rows percentage 2 count",
+          "literal": "972"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-comorbidity-rows percentage 2 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-comorbidity-rows percentage 2 printed value",
+          "literal": "16.9"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "chk-t1-comorbidity-rows percentage 3 count",
+          "literal": "482"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-comorbidity-rows percentage 3 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-comorbidity-rows percentage 3 printed value",
+          "literal": "8.4"
+        },
+        "reported_percentages.4.count": {
+          "locator": 0,
+          "cell": "chk-t1-comorbidity-rows percentage 4 count",
+          "literal": "619"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-comorbidity-rows percentage 4 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-comorbidity-rows percentage 4 printed value",
+          "literal": "10.8"
+        },
+        "reported_percentages.5.count": {
+          "locator": 0,
+          "cell": "chk-t1-comorbidity-rows percentage 5 count",
+          "literal": "716"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-comorbidity-rows percentage 5 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-comorbidity-rows percentage 5 printed value",
+          "literal": "12.5"
+        },
+        "reported_percentages.6.count": {
+          "locator": 0,
+          "cell": "chk-t1-comorbidity-rows percentage 6 count",
+          "literal": "975"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 1,
+          "cell": "chk-t1-comorbidity-rows percentage 6 denominator",
+          "literal": "5743"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 0,
+          "cell": "chk-t1-comorbidity-rows percentage 6 printed value",
+          "literal": "17.0"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "due to low allele frequency and an outlier subject with warfarin stable dose 315 mg/week. A total of 5743 subjects were included in this study. Stacked generalization framework Predicting warfarin maintenance"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6195267",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "10.1371/journal.pone.0205872.t001 Table 1 Demographic and clinical characteristics of the IWPC cohort. Variable IWPC data (n = 5743) Warfarin dose—mg/week Mean (SD) 32.0 (16.8) Median 28.0 Interquartile range 20.0-40.0 Genotype—no.",
+          "xpath": ".//table-wrap[@id='pone.0205872.t001']"
+        }
+      ]
+    },
+    {
+      "id": "chk-text-statin-vs-table1",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "source_locator": {
+        "source_id": "pmc_pmc6195267",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "71.0%, and 12.1%, respectively. There were 4.9% of patients concomitantly taking amiodarone, 19.6% of patients taking statins, 1.1% of patients using enzyme inducers (including phenytoin, carbamazepine, and rifampin).",
+        "xpath": ".//sec[@id='sec008']"
+      },
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "statin use, percentage of patients",
+            "arm": "all analysed patients",
+            "time": "not stated (cohort description)",
+            "population": "IWPC cohort, 5743 analysed",
+            "adjustment": "none (descriptive)",
+            "scale": "percentage of patients",
+            "unit": "percent",
+            "value": 19.6,
+            "decimals": 1,
+            "location": "Results, basic characteristics paragraph"
+          },
+          "right": {
+            "endpoint": "statin use, percentage of patients",
+            "arm": "all analysed patients",
+            "time": "not stated (cohort description)",
+            "population": "IWPC cohort, 5743 analysed",
+            "adjustment": "none (descriptive)",
+            "scale": "percentage of patients",
+            "unit": "percent",
+            "value": 16.9,
+            "decimals": 1,
+            "location": "Table 1, Statin row"
+          }
+        }
+      },
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "text statin percentage",
+          "literal": "19.6"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Table 1 statin percentage",
+          "literal": "16.9"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6195267",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "(26.4) Black 665 (11.6) Mixed or missing 466 (8.1) Enzyme inducer 61 (1.1) Amiodarone 280 (4.9) Statin 972 (16.9) Smoker 482 (8.4) DM 619 (10.8) Heart failure 716 (12.5) Valve replacement 975 (17.0)",
+          "xpath": ".//table-wrap[@id='pone.0205872.t001']"
+        }
+      ],
+      "falsification_checks": {
+        "matched_context": "Both values give the share of the analysed IWPC cohort (5743) taking statins; the text sentence sits in the Results paragraph on basic characteristics and Table 1 carries the Statin row of the same cohort table.",
+        "alternative_explanation_checked": "The printed denominators are 5743 (analysed cohort), 4594 (training set) and 1149 (test set). The paper does not state how the 972 statin users are split between training and test sets, so only 5743 is a stated denominator, and it gives 16.9%. A denominator between 4947 and 4971 would reproduce 19.6%, but the paper prints no such count."
+      },
+      "counterfactual_summary": [
+        "Recomputed 972/5743 = 16.925%, which rounds to 16.9, matching Table 1. The text value 19.6% would need a count of 1123 to 1128 on N = 5743; the printed count 972 is 151 to 156 below that range. If all 972 statin users were in the printed training set (4594), the share would be 21.2%, which also does not match 19.6%; the paper does not state the split. A denominator between 4947 and 4971 would reproduce 19.6%, but no such count is printed.",
+        "The mismatch is 2.7 percentage points, far larger than the 0.1 combined rounding tolerance of the two one-decimal values.",
+        "The two values contain the same digits in a different order (16.9 and 19.6), so a transposition in the text is likely. The Table 1 value agrees with its own count."
+      ],
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "Covariate prevalence stated in the text does not match the Table 1 row for the same cohort. The algorithm comparison does not use statin status as an outcome.",
+      "severity_tier": "tier2_table_arithmetic"
+    }
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "One covariate percentage in the text and two rounding-level percentages in Table 1. The model comparison in Tables 2 to 5 does not use these printed values.",
+  "severity_tier": "tier2_table_arithmetic"
+}
