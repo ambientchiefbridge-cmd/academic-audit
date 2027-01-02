@@ -1,0 +1,51 @@
+# Audit Report: Genome-wide association study in individuals of European and African ancestry and multi-trait analysis of opioid use disorder identifies 19 independent genome-wide significant risk loci.
+
+- Work ID: `psyc-pmc9718667`
+- Track: `psych-behavior`
+- DOI: `10.1038/s41380-022-01709-1`
+- PMCID: `PMC9718667`
+- Journal: Molecular psychiatry
+
+## Target Work & Canonical Source Anchors
+
+The audited source is the PMC JATS XML for PMC9718667 (`pmc_pmc9718667`, SHA-256 `14bd834aa4d21b62afe81e31b4318cd10779567660da8991f6c159457fd6304f`), retrieved 2027-01-02 from the NCBI E-utilities endpoint. The paper reports a genome-wide association study of opioid use disorder (OUD) in European (EUR) and African (AFR) ancestry samples, a cross-ancestry meta-analysis, and a multi-trait analysis (MTAG) with alcohol and cannabis use disorder. Three tables are printed: Table 1 lists cohort case and control counts and effective sample sizes; Table 2 lists genome-wide significant variants for the EUR, AFR and cross-ancestry meta-analyses (Table 2A and 2B); Table 3 lists lead variants from the OUD-MTAG analysis. Supplementary tables, supplementary figures and the summary-statistic files were not retrieved, so the checks below rely only on the printed text and tables.
+
+## Audited Claims & Verbatim Quotes
+
+The audit covers every printed Z-score and P-value pair in Table 2A (EUR, 11 rows), Table 2B (cross-ancestry, 12 rows) and Table 3 (OUD-MTAG, 18 rows), together with the sample counts in Table 1, the polygenic-score (PRS) results, and the text claims about the number of loci. The quotations below were produced from the cached source. The Table 3 row for PDE4B reads "PDE4B 5.73 2.68E-10 9.94E-08 1.36E-05", and the text states the same P value as "PDE4B (rs7519259; p = 2.68 x 10-10)". The Table 2A row for FURIN reads "FURIN -5.77 7.87E-09", and the cross-ancestry row for OPRM1 reads "OPRM1 -5.62 1.95E-08". The Table 1 footnote gives the effective sample size formula, "N effective = 4/[(1/n case) + (1/n control)]".
+
+The methods sentence used for the Table 2 checks is "GWAS samples were combined using an effective sample-size weighted meta-analysis in METAL[19]." The sentence used for the Table 3 checks is "Study-specific effect sizes were transformed to Z-scores to be on a uniform scale across the three included GWAS." Neither sentence states which statistic the P-value column reports or whether tests are one- or two-sided.
+
+## Deterministic Forensic Verification
+
+Each printed Z was converted to a two-sided normal P value, and the printed P was compared with the recomputed P at the printed precision. The Z rounding (half a unit in its last printed decimal) was propagated to the P range. Counts of pairs, as counted after the final seal: 74 Z and P pairs were run (21 in Table 2A, 35 in Table 2B across its cross-ancestry, EUR and AFR columns, and 18 in Table 3). Of these, 55 agree at the printed precision and 19 do not. Forty checks were sealed: 21 agreeing rows, and 19 disagreeing rows, each recorded as a separate nhst check with a z test of two tails.
+
+The EUR meta-analysis (Table 2A) agrees for all 11 printed rows, and the AFR rows (10 printed rows, not sealed) also agree at the printed precision. In Table 2B, 11 of 12 cross-ancestry rows agree. The exception is rs1799971, where the printed Z of 5.46 gives a two-sided P between 4.63 x 10-8 and 4.90 x 10-8, while the printed P is 4.91 x 10-8. The gap is at the boundary of the rounding range, and it is recorded as a tier 3 rounding finding. In the EUR comparison columns of Table 2B, 10 of 11 rows agree. The exception is rs9322445, where the printed Z of -5.44 gives a P between 5.18 x 10-8 and 5.48 x 10-8 and the printed P is 5.49 x 10-8, also tier 3. Both misses would follow from rounding Z first to three decimals and then to two (5.4545 to 5.455 to 5.46, and 5.4347 to 5.435 to 5.44), which the paper does not state. All 12 AFR rows of Table 2B agree. The printed cross-ancestry Z values are also consistent with a sample-size weighted combination of the EUR and AFR Z values from Table 2A (for rs9478500 the combination gives -5.62, and for rs1799971 it gives 5.455).
+
+In Table 3, 17 of 18 rows disagree. Examples: rs7519259 has Z = 5.73, which gives P = 1.0 x 10-8, while the printed P is 2.68 x 10-10. rs13135092 has Z = 6.51, which gives P = 7.5 x 10-11, while the printed P is 3.60 x 10-10. The disagreement runs in both directions, so it is not a single systematic offset such as a genomic-control correction. The one agreeing row is rs17514846 (Z = -5.59, P = 2.30 x 10-8). Because rs11229119 is listed as the top association, its printed P (7.03 x 10-11) disagrees with its printed Z (-6.50, which gives 8.0 x 10-11). The Table 3 disagreements are recorded as tier 2 table arithmetic findings with headline impact "does not affect headline": every recomputed P in the table is still at or below 5 x 10-8, so all 18 listed loci remain genome-wide significant.
+
+Table 1 was re-added by hand. EUR cases (15,251), EUR controls (538,935), AFR cases (5,435), AFR controls (79,442), overall cases (20,686), overall controls (618,377) and overall N (639,063) all reproduce exactly. Effective sample sizes reproduce at the release level (MVP release 1 EUR 24,692; release 2 EUR 8,370; release 1 AFR 11,911; release 2 AFR 3,354; the two AFR releases sum to 15,265, as printed). The EUR cohort effective sizes sum to 56,994 and the AFR values sum to 20,032, matching the printed totals. Applying the footnote formula to the combined MVP AFR counts gives 15,267 instead of 15,265, which is explained by computing effective size per release.
+
+Other arithmetic was re-derived. The Bonferroni thresholds are 0.05/54 = 9.259 x 10-4, 0.05/1291 = 3.873 x 10-5 and 0.05/15,927 = 3.139 x 10-6. The SNP-heritability Z of 11.28 lies inside the range 11.09 to 12.14 implied by 12.75% and its one-decimal standard error.
+
+## Counterfactual Mechanism & Sensitivity Analysis
+
+![Mechanism diagram](diagrams/mechanism.svg)
+
+For each of the 19 disagreeing rows, three alternatives were computed. A one-sided P from the same Z is half the two-sided value, and it does not reproduce any printed P (for example, 5.0 x 10-9 for rs7519259, against a printed 2.68 x 10-10). Dividing Z by the square root of 1.18, the EUR genomic inflation factor printed in the paper, makes the P larger and also does not reproduce the printed values (for example, 1.3 x 10-7 for rs7519259). The third calculation is the Z that would give the printed P: for rs7519259 it is 6.32, against a printed Z of 5.73. These values are derived from the printed Z and P, not read from a figure. None of these alternatives clears any of the 19 rows. The Z needed for the printed P is within 0.006 of the printed Z in the two Table 2B rows and is up to 0.6 away in Table 3.
+
+The printed P values for the sealed agreeing rows match the recomputed values within the printed precision, so the same test reproduces 21 rows without adjustment. The direction of the discrepancies differs across rows, with printed P values both smaller and larger than the Z-implied values, which is why no single correction explains the table.
+
+## Falsification Checks & Alternative Explanations
+
+The main alternative is that the P column in Table 3 comes from a different statistic than the Z column, for example a trait-specific Z rather than the combined MTAG Z. The paper does not define the columns, so this cannot be excluded from the printed text. The same table's text-cited P values (for example 7.03 x 10-11, 1.82 x 10-10, 2.47 x 10-10, 2.68 x 10-10, 3.60 x 10-10, 9.63 x 10-10 and 3.63 x 10-8) are the printed values and are what the checks test. If the authors state that these P values come from a different statistic, the Table 3 checks would need to be re-run against that statistic.
+
+The PRS p values were not sealed. For the EUR PRS (beta = 0.45, s.e. = 0.058, p = 2.9 x 10-13) the predictors and degrees of freedom of the Yale-Penn 3 regression are not stated. The two-sided p from beta and s.e. is 8.6 x 10-15 at the normal limit and 0.08 at one degree of freedom, and the printed p lies within that range, so it cannot be decided from the printed values. The OUD-MTAG PRS (beta = 0.61, s.e. = 0.066, p = 2.0 x 10-16) has the same property: the normal-limit p is 2.4 x 10-20 and the df = 1 p is 0.069. The AFR PRS p values (0.042 and 0.136) agree with their beta and s.e. at the normal reference, but they were not sealed.
+
+Sample counts do not reconcile exactly between the PRS text and Table 1. The text gives 440 OUD cases and N = 1959 for Yale-Penn 3 EUR, while Table 1 gives 448 cases and 1,986 total. The text gives 171 cases and N = 1017 for the AFR sample, while Table 1 gives 172 cases and 1,040 total. The paper does not state the reason for these differences, so the two sets of counts are recorded as unsealed.
+
+The title gives 19 independent genome-wide significant loci, while the abstract, results and discussion give 18 OUD-MTAG loci. The body also reports two EUR loci (FURIN and OPRM1), one of which (FURIN) is among the 18. The paper does not explain how the title count is derived, so it was recorded as inconclusive rather than as a finding. The Results sentence that seven OUD-MTAG loci mapped to a nearest gene and eight did not sums to 15 of 18 loci, and the text does not say the two groups cover every locus, so the remaining three were recorded as inconclusive.
+
+## Limitations & Scope of Verdict
+
+The verdict covers the printed values in the main text and the three tables. The supplementary tables, the supplementary figures and the summary-statistic files were not retrieved, so the PRS model details, the MTAG output columns and the genetic correlation tables were not examined. The ORs in the PheWAS are printed without confidence intervals, so no kernel mode tests them. Gene-based results and LD score regression outputs depend on the supplementary materials and were recorded as untested. Effective sample sizes and Table 1 totals were verified by hand from the printed footnote formula, not by a kernel check. The findings concern only the internal consistency of printed statistics, and they do not address whether the underlying association analysis is correct.
