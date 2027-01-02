@@ -1,0 +1,1316 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "nutr-pmc6799916",
+  "track": "nutrition-epi",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "Several figures in this study of adalimumab in pregnancy do not match the paper's own counts. The adjusted hazard ratio for preterm birth against the diseased group, 0.82, does not fit its 95% CI of 0.66 to 7.20, which centres on 2.18; the abstract repeats it. Ages 25-29 are printed as 34.5% where 81 of 257 is 31.5%. Three Table 1 blocks mix denominators, and male sex, caesarean and twin percentages are off by 0.1 to 0.3 points. Two prior-termination p-values (0.680 and 0.681) do not match the counts. The main birth-defect odds ratio, 1.10 (0.45 to 2.73), is consistent with its interval.",
+  "headline_finding_impact": "unclear",
+  "headline_finding_note": "The primary birth-defect odds ratio is consistent with its interval. The abstract also reports the preterm hazard ratio of 0.82 (0.66 to 7.20), and the paper does not show which of those numbers is wrong.",
+  "severity_tier": "tier2_table_arithmetic",
+  "checks": [
+    {
+      "id": "chk-t1-age-25-29-adal-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6799916",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Healthy Unexposed N = 225 N (%) p-value a Maternal Age—years <25 14 (5.4) 9 (7.5) 18 (8.0) 25-29 81 (34.5) 28 (23.3) 0.380 54 (24.0) 0.221 30-34 88 (34.2) 43 (35.8) 78 (34.7) >34 74 (28.8) 40 (33.3)",
+        "xpath": ".//table-wrap[@id='pone.0223603.t001']",
+        "anchored_numbers": [
+          "81",
+          "34.5"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            14,
+            81,
+            88,
+            74
+          ]
+        ],
+        "reported_row_totals": [
+          257
+        ],
+        "reported_percentages": [
+          {
+            "count": 81,
+            "denominator": 257,
+            "reported_pct": 34.5,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, Maternal Age 25-29 count",
+          "literal": "81"
+        },
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, Maternal Age <25 count",
+          "literal": "14"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, Maternal Age 30-34 count",
+          "literal": "88"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, Maternal Age >34 count",
+          "literal": "74"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, Maternal Age 25-29 count",
+          "literal": "81"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, Maternal Age 25-29 percentage",
+          "literal": "34.5"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1 header, Adalimumab-Exposed N",
+          "literal": "257"
+        },
+        "reported_row_totals.0": {
+          "locator": 1,
+          "cell": "Table 1 header, Adalimumab-Exposed N",
+          "literal": "257"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6799916",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "exposed during pregnancy to adalimumab and pregnant women not exposed, 2004-2016. Characteristic Adalimumab-Exposed N = 257 n (%) Diseased Unexposed N = 120 n (%) p-value a Healthy Unexposed N = 225 N (%) p-value a",
+          "xpath": ".//table-wrap[@id='pone.0223603.t001']",
+          "anchored_numbers": [
+            "257"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "table_footnotes_checked": "Table 1 footnote a: two-sample t-test for continuous variables; chi-squared test for categorical variables or Fisher's exact test where expected cell number is below 5. Footnote b defines socioeconomic status only. No footnote or table row states a missing-data count for maternal age.",
+        "missing_data_footnote_quote": "Missing values were excluded from each analysis (S4 Table)."
+      },
+      "counterfactual_summary": "The printed 34.5 is not 81/257 (computed 31.5). Over the printed base of 257, the other three age rows reproduce (14/257 = 5.4; 88/257 = 34.2; 74/257 = 28.8) and the age block sums to 257, so a smaller base is excluded by the block itself. A base of 235 would give 34.5, but it is inconsistent with the other rows of the block.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "Baseline characteristic; no outcome estimate depends on it.",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-t1-ada-weeks-base",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6799916",
+        "source_kind": "jats_xml",
+        "verbatim_quote": ">0-4 31 (12.7) 4.1-6 9 (3.5) 6.1-12 19 (7.4) >12 186 (75.9)",
+        "xpath": ".//table-wrap[@id='pone.0223603.t001']",
+        "anchored_numbers": [
+          "31",
+          "12.7",
+          "9",
+          "3.5",
+          "19",
+          "7.4",
+          "186",
+          "75.9"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            31,
+            9,
+            19,
+            186
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 31,
+            "denominator": 257,
+            "reported_pct": 12.7,
+            "decimals": 1
+          },
+          {
+            "count": 9,
+            "denominator": 257,
+            "reported_pct": 3.5,
+            "decimals": 1
+          },
+          {
+            "count": 19,
+            "denominator": 257,
+            "reported_pct": 7.4,
+            "decimals": 1
+          },
+          {
+            "count": 186,
+            "denominator": 257,
+            "reported_pct": 75.9,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, >0-4 weeks count",
+          "literal": "31"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, >0-4 weeks count",
+          "literal": "31"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, >0-4 weeks percentage",
+          "literal": "12.7"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1 header, Adalimumab-Exposed N",
+          "literal": "257"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, 4.1-6 weeks count",
+          "literal": "9"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, 4.1-6 weeks count",
+          "literal": "9"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, 4.1-6 weeks percentage",
+          "literal": "3.5"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Table 1 header, Adalimumab-Exposed N",
+          "literal": "257"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, 6.1-12 weeks count",
+          "literal": "19"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, 6.1-12 weeks count",
+          "literal": "19"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, 6.1-12 weeks percentage",
+          "literal": "7.4"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "Table 1 header, Adalimumab-Exposed N",
+          "literal": "257"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, >12 weeks count",
+          "literal": "186"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, >12 weeks count",
+          "literal": "186"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, >12 weeks percentage",
+          "literal": "75.9"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "Table 1 header, Adalimumab-Exposed N",
+          "literal": "257"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6799916",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Adalimumab-Exposed N = 257 n (%) Diseased Unexposed N = 120 n (%)",
+          "xpath": ".//table-wrap[@id='pone.0223603.t001']",
+          "anchored_numbers": [
+            "257"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "table_footnotes_checked": "Footnotes a and b do not mention adalimumab duration and give no denominator for these rows. Every base from 1 to 257 was tried: 31 (12.7) needs 244 or 245, 9 (3.5) needs 254 or more.",
+        "missing_data_footnote_quote": "Missing values were excluded from each analysis (S4 Table)."
+      },
+      "counterfactual_summary": "On the column N of 257 the rows compute to 12.1, 3.5, 7.4 and 72.4. Excluding women with missing data (the block sums to 245) gives 12.7, 3.7, 7.8 and 75.9. The first and last rows fit only 245 and the middle two fit only 257, so no single denominator reproduces the block.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "Descriptive exposure characteristic; no outcome estimate is computed from it.",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-t1-ada-timing-base",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6799916",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Trimester Only 55 (22.4) 1 st and 2 nd Trimester 27 (10.5) 1 st and 3 rd Trimester 3 (1.2) 1 st , 2 nd and 3 rd Trimester 160 (65.3)",
+        "xpath": ".//table-wrap[@id='pone.0223603.t001']",
+        "anchored_numbers": [
+          "55",
+          "22.4",
+          "27",
+          "10.5",
+          "160",
+          "65.3"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            55,
+            27,
+            3,
+            160
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 55,
+            "denominator": 257,
+            "reported_pct": 22.4,
+            "decimals": 1
+          },
+          {
+            "count": 27,
+            "denominator": 257,
+            "reported_pct": 10.5,
+            "decimals": 1
+          },
+          {
+            "count": 3,
+            "denominator": 257,
+            "reported_pct": 1.2,
+            "decimals": 1
+          },
+          {
+            "count": 160,
+            "denominator": 257,
+            "reported_pct": 65.3,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, 1st trimester only count",
+          "literal": "55"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, 1st trimester only count",
+          "literal": "55"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, 1st trimester only percentage",
+          "literal": "22.4"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1 header, Adalimumab-Exposed N",
+          "literal": "257"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, 1st and 2nd trimester count",
+          "literal": "27"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, 1st and 2nd trimester count",
+          "literal": "27"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, 1st and 2nd trimester percentage",
+          "literal": "10.5"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Table 1 header, Adalimumab-Exposed N",
+          "literal": "257"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, 1st and 3rd trimester count",
+          "literal": "3"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, 1st and 3rd trimester count",
+          "literal": "3"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, 1st and 3rd trimester percentage",
+          "literal": "1.2"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "Table 1 header, Adalimumab-Exposed N",
+          "literal": "257"
+        },
+        "table.0.3": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, 1st, 2nd and 3rd trimester count",
+          "literal": "160"
+        },
+        "reported_percentages.3.count": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, 1st, 2nd and 3rd trimester count",
+          "literal": "160"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Adalimumab-Exposed column, 1st, 2nd and 3rd trimester percentage",
+          "literal": "65.3"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 1,
+          "cell": "Table 1 header, Adalimumab-Exposed N",
+          "literal": "257"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6799916",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Adalimumab-Exposed N = 257 n (%) Diseased Unexposed N = 120 n (%)",
+          "xpath": ".//table-wrap[@id='pone.0223603.t001']",
+          "anchored_numbers": [
+            "257"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "table_footnotes_checked": "Footnotes a and b do not mention gestational timing and give no denominator for these rows. Every base from 1 to 257 was tried and none fits all four rows.",
+        "missing_data_footnote_quote": "Missing values were excluded from each analysis (S4 Table)."
+      },
+      "counterfactual_summary": "On the column N of 257 the rows compute to 21.4, 10.5, 1.2 and 62.3. Excluding women with missing data (the block sums to 245) gives 22.4, 11.0, 1.2 and 65.3. Row 27 (10.5) fits only bases 256 to 258 and row 160 (65.3) fits only 245, so no single denominator reproduces the block.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "Descriptive exposure characteristic; no outcome estimate is computed from it.",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-t1-steroid-weeks-diseased-base",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6799916",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "10 (8.4) 4.1 to 12 weeks 25 (9.9) 10 (8.5) 0.030 >12 weeks 39 (15.4) 34 (28.8)",
+        "xpath": ".//table-wrap[@id='pone.0223603.t001']",
+        "anchored_numbers": [
+          "10",
+          "8.4",
+          "8.5",
+          "34",
+          "28.8"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            10,
+            10,
+            34
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 10,
+            "denominator": 120,
+            "reported_pct": 8.4,
+            "decimals": 1
+          },
+          {
+            "count": 10,
+            "denominator": 120,
+            "reported_pct": 8.5,
+            "decimals": 1
+          },
+          {
+            "count": 34,
+            "denominator": 120,
+            "reported_pct": 28.8,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, Diseased Unexposed column, >1 to 4 weeks count",
+          "literal": "10"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 1, Diseased Unexposed column, >1 to 4 weeks count",
+          "literal": "10"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Diseased Unexposed column, >1 to 4 weeks percentage",
+          "literal": "8.4"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 1 header, Diseased Unexposed N",
+          "literal": "120"
+        },
+        "table.0.1": {
+          "locator": 0,
+          "cell": "Table 1, Diseased Unexposed column, 4.1 to 12 weeks count",
+          "literal": "10"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 1, Diseased Unexposed column, 4.1 to 12 weeks count",
+          "literal": "10"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Diseased Unexposed column, 4.1 to 12 weeks percentage",
+          "literal": "8.5"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 1,
+          "cell": "Table 1 header, Diseased Unexposed N",
+          "literal": "120"
+        },
+        "table.0.2": {
+          "locator": 0,
+          "cell": "Table 1, Diseased Unexposed column, >12 weeks count",
+          "literal": "34"
+        },
+        "reported_percentages.2.count": {
+          "locator": 0,
+          "cell": "Table 1, Diseased Unexposed column, >12 weeks count",
+          "literal": "34"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 0,
+          "cell": "Table 1, Diseased Unexposed column, >12 weeks percentage",
+          "literal": "28.8"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 1,
+          "cell": "Table 1 header, Diseased Unexposed N",
+          "literal": "120"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6799916",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Adalimumab-Exposed N = 257 n (%) Diseased Unexposed N = 120 n (%)",
+          "xpath": ".//table-wrap[@id='pone.0223603.t001']",
+          "anchored_numbers": [
+            "120"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "table_footnotes_checked": "Footnotes a and b give no denominator for these rows. Every base from 1 to 120 was tried and none fits all three rows. The adalimumab cells of the same rows all fit one base of 253 and are left unsealed.",
+        "missing_data_footnote_quote": "Missing values were excluded from each analysis (S4 Table)."
+      },
+      "counterfactual_summary": "On the column N of 120 the rows compute to 8.3, 8.3 and 28.3. The same count of 10 is printed as 8.4 and as 8.5 within one block. 10 (8.4) needs a base of 119, while 10 (8.5) needs 117 or 118 and 34 (28.8) needs 118, so excluding missing values cannot reproduce all three rows on one base.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "Descriptive exposure characteristic; no outcome estimate is computed from it.",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-t2-male-sex-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6799916",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(86.0) 106/120 (88.3) 198/225 (88.0) Singleton 208/221 (94.1) 100/106 (94.3) 192/198 (97.0) Male Sex 112/207 (53.8) 51/100 (51.0) 110/192 (57.3) Twin 13/221 (5.9) 6/106 (5.7) 6/198 (3.0) Delivery by Caesarian",
+        "xpath": ".//table-wrap[@id='pone.0223603.t002']",
+        "anchored_numbers": [
+          "112",
+          "207",
+          "53.8"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            112
+          ]
+        ],
+        "reported_row_totals": [
+          207
+        ],
+        "reported_percentages": [
+          {
+            "count": 112,
+            "denominator": 207,
+            "reported_pct": 53.8,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 2, Adalimumab-Exposed column, Male Sex count",
+          "literal": "112"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 2, Adalimumab-Exposed column, Male Sex count",
+          "literal": "112"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 2, Adalimumab-Exposed column, Male Sex percentage",
+          "literal": "53.8"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Table 2, Adalimumab-Exposed column, Male Sex N",
+          "literal": "207"
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "Table 2, Adalimumab-Exposed column, Male Sex N",
+          "literal": "207"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "Table 2 has no footnote on sex; the singleton count printed in the same column is 208 of 221 live births. No footnote states the number of infants with unknown sex.",
+        "missing_data_footnote_quote": "Missing values were excluded from each analysis (S4 Table)."
+      },
+      "counterfactual_summary": "The printed row denominator 207 gives 112/207 = 54.1 (computed), not 53.8. The printed 53.8 is reproduced only by 112/208 (208 = the singleton count in the same column). No base of 207 or below gives 53.8, so the printed row denominator and the printed percentage disagree.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "Descriptive infant characteristic; no outcome depends on it.",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-t2-caesarean-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6799916",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Sex 112/207 (53.8) 51/100 (51.0) 110/192 (57.3) Twin 13/221 (5.9) 6/106 (5.7) 6/198 (3.0) Delivery by Caesarian Section 107/220 (48.4) 44/106 (41.5) 57/198 (28.8) Stillbirth 0 0 0 Elective Termination 1/257 (0.4) 0 0 Lost-to-Follow-up",
+        "xpath": ".//table-wrap[@id='pone.0223603.t002']",
+        "anchored_numbers": [
+          "107",
+          "220",
+          "48.4"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            107
+          ]
+        ],
+        "reported_row_totals": [
+          220
+        ],
+        "reported_percentages": [
+          {
+            "count": 107,
+            "denominator": 220,
+            "reported_pct": 48.4,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 2, Adalimumab-Exposed column, Delivery by Caesarian Section count",
+          "literal": "107"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 2, Adalimumab-Exposed column, Delivery by Caesarian Section count",
+          "literal": "107"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 2, Adalimumab-Exposed column, Delivery by Caesarian Section percentage",
+          "literal": "48.4"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Table 2, Adalimumab-Exposed column, Delivery by Caesarian Section N",
+          "literal": "220"
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "Table 2, Adalimumab-Exposed column, Delivery by Caesarian Section N",
+          "literal": "220"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "Table 2 has no footnote on delivery mode. The live-birth count in the same column is 221, and one elective termination and ten losses to follow-up are printed elsewhere in the table.",
+        "missing_data_footnote_quote": "Missing values were excluded from each analysis (S4 Table)."
+      },
+      "counterfactual_summary": "The printed row denominator 220 gives 107/220 = 48.6 (computed), not 48.4. The printed 48.4 is reproduced only by 107/221 (221 = the live-birth count in the same column). No base of 220 or below gives 48.4.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "Descriptive delivery-mode figure; no primary outcome depends on it.",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-text-live-twins-pct",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6799916",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "other disease severity/symptom control measures did not differ between groups ( Table 1 ). A total of 25/602 (4.1%) of pregnancies resulted in live born twins. There were no stillbirths reported in any cohort; one elective termination was reported in",
+        "xpath": ".//sec[@id='sec013']",
+        "anchored_numbers": [
+          "25",
+          "602",
+          "4.1"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            25
+          ]
+        ],
+        "reported_row_totals": [
+          602
+        ],
+        "reported_percentages": [
+          {
+            "count": 25,
+            "denominator": 602,
+            "reported_pct": 4.1,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Results text, live-born twin pregnancies",
+          "literal": "25"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Results text, live-born twin pregnancies",
+          "literal": "25"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Results text, live-born twin percentage",
+          "literal": "4.1"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Results text, enrolled pregnancies",
+          "literal": "602"
+        },
+        "reported_row_totals.0": {
+          "locator": 0,
+          "cell": "Results text, enrolled pregnancies",
+          "literal": "602"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": "No table footnote applies; the sentence gives the count and its denominator directly. The enrolled total of 602 is printed in the same paragraph of the results and in the Table 2 follow-up row (42/602 lost).",
+        "missing_data_footnote_quote": "Missing values were excluded from each analysis (S4 Table)."
+      },
+      "counterfactual_summary": "25/602 = 4.15 percent (computed), which rounds to 4.2 at one decimal. The printed 4.1 would need a base between 602.4 and 617.3, which is larger than the printed enrolled total of 602.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "Descriptive twin proportion in the results text.",
+      "severity_tier": "tier3_minor_rounding"
+    },
+    {
+      "id": "chk-t1-prev-elective-dis-p",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6799916",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(50.2) 0.443 Previous Spontaneous Abortion (Any) 60 (23.3) 36 (30.0) 0.210 54 (24.0) 0.951 Previous Elective Termination (Any) 21 (8.2) 12 (10.0) 0.680 19 (8.4) 0.681 Pre-pregnancy Body Mass Index e <24.9 157 (61.1) 83 (69.2) 148 (66.1) 25-29.9",
+        "xpath": ".//table-wrap[@id='pone.0223603.t001']",
+        "anchored_numbers": [
+          "21",
+          "8.2",
+          "12",
+          "10.0",
+          "0.680"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            21,
+            236
+          ],
+          [
+            12,
+            108
+          ]
+        ],
+        "reported_row_totals": [
+          257,
+          120
+        ],
+        "reported_p": 0.68,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "test_method": "chi2_uncorrected"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, previous elective termination, Adalimumab-Exposed count",
+          "literal": "21"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 1, previous elective termination, Diseased Unexposed count",
+          "literal": "12"
+        },
+        "table.0.1": {
+          "operation": "difference",
+          "locator": 0,
+          "cell": "Table 1 header, Adalimumab-Exposed N minus count 21",
+          "literal": "21",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "Table 1 header, Adalimumab-Exposed N",
+              "literal": "257"
+            },
+            {
+              "locator": 0,
+              "cell": "Table 1, Adalimumab-Exposed count 21",
+              "literal": "21"
+            }
+          ]
+        },
+        "table.1.1": {
+          "operation": "difference",
+          "locator": 0,
+          "cell": "Table 1 header, Diseased Unexposed N minus count 12",
+          "literal": "12",
+          "operands": [
+            {
+              "locator": 2,
+              "cell": "Table 1 header, Diseased Unexposed N",
+              "literal": "120"
+            },
+            {
+              "locator": 0,
+              "cell": "Table 1, Diseased Unexposed count 12",
+              "literal": "12"
+            }
+          ]
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 1, previous elective termination, Diseased Unexposed p-value",
+          "literal": "0.680"
+        },
+        "reported_row_totals.0": {
+          "locator": 1,
+          "cell": "Table 1 header, Adalimumab-Exposed N",
+          "literal": "257"
+        },
+        "reported_row_totals.1": {
+          "locator": 2,
+          "cell": "Table 1 header, Diseased Unexposed N",
+          "literal": "120"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6799916",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "exposed during pregnancy to adalimumab and pregnant women not exposed, 2004-2016. Characteristic Adalimumab-Exposed N = 257 n (%) Diseased Unexposed N = 120 n (%) p-value a Healthy Unexposed N = 225 N (%) p-value a",
+          "xpath": ".//table-wrap[@id='pone.0223603.t001']",
+          "anchored_numbers": [
+            "257"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6799916",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "and pregnant women not exposed, 2004-2016. Characteristic Adalimumab-Exposed N = 257 n (%) Diseased Unexposed N = 120 n (%) p-value a Healthy Unexposed N = 225 N (%) p-value a Maternal Age—years <25 14 (5.4)",
+          "xpath": ".//table-wrap[@id='pone.0223603.t001']",
+          "anchored_numbers": [
+            "120"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "table_footnotes_checked": "Table 1 footnote a names the chi-squared test (unadjusted, two-sided) for categorical rows, with Fisher exact test where expected counts are below 5; both were recomputed on the printed counts.",
+        "missing_data_footnote_quote": "(1.2) 1 st , 2 nd and 3 rd Trimester 160 (65.3) a Two-sample t-test for continuous variables; chi-squared test for categorical variables or Fisher’s Exact Test where expected cell number <5 b Socioeconomic status categorized 1-5 using Hollingshead"
+      },
+      "counterfactual_summary": "Pearson chi-squared on 21/257 versus 12/120 gives p = 0.558; Yates-corrected p = 0.697; Fisher exact p = 0.562; likelihood-ratio p = 0.563. None rounds to the printed 0.680 at three decimals.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "Baseline comparison p-value; no outcome estimate uses it.",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-t1-prev-elective-hea-p",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6799916",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "(30.0) 0.210 54 (24.0) 0.951 Previous Elective Termination (Any) 21 (8.2) 12 (10.0) 0.680 19 (8.4) 0.681 Pre-pregnancy Body Mass Index e <24.9 157 (61.1) 83 (69.2) 148 (66.1) 25-29.9 70 (27.2) 24",
+        "xpath": ".//table-wrap[@id='pone.0223603.t001']",
+        "anchored_numbers": [
+          "19",
+          "8.4",
+          "0.681"
+        ]
+      },
+      "params": {
+        "table": [
+          [
+            21,
+            236
+          ],
+          [
+            19,
+            206
+          ]
+        ],
+        "reported_row_totals": [
+          257,
+          225
+        ],
+        "reported_p": 0.681,
+        "p_operator": "=",
+        "p_decimals": 3,
+        "test_method": "chi2_uncorrected"
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 1, previous elective termination, Adalimumab-Exposed count",
+          "literal": "21"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 1, previous elective termination, Healthy Unexposed count",
+          "literal": "19"
+        },
+        "table.0.1": {
+          "operation": "difference",
+          "locator": 0,
+          "cell": "Table 1 header, Adalimumab-Exposed N minus count 21",
+          "literal": "21",
+          "operands": [
+            {
+              "locator": 1,
+              "cell": "Table 1 header, Adalimumab-Exposed N",
+              "literal": "257"
+            },
+            {
+              "locator": 0,
+              "cell": "Table 1, Adalimumab-Exposed count 21",
+              "literal": "21"
+            }
+          ]
+        },
+        "table.1.1": {
+          "operation": "difference",
+          "locator": 0,
+          "cell": "Table 1 header, Healthy Unexposed N minus count 19",
+          "literal": "19",
+          "operands": [
+            {
+              "locator": 2,
+              "cell": "Table 1 header, Healthy Unexposed N",
+              "literal": "225"
+            },
+            {
+              "locator": 0,
+              "cell": "Table 1, Healthy Unexposed count 19",
+              "literal": "19"
+            }
+          ]
+        },
+        "reported_p": {
+          "locator": 0,
+          "cell": "Table 1, previous elective termination, Healthy Unexposed p-value",
+          "literal": "0.681"
+        },
+        "reported_row_totals.0": {
+          "locator": 1,
+          "cell": "Table 1 header, Adalimumab-Exposed N",
+          "literal": "257"
+        },
+        "reported_row_totals.1": {
+          "locator": 2,
+          "cell": "Table 1 header, Healthy Unexposed N",
+          "literal": "225"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6799916",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "exposed during pregnancy to adalimumab and pregnant women not exposed, 2004-2016. Characteristic Adalimumab-Exposed N = 257 n (%) Diseased Unexposed N = 120 n (%) p-value a Healthy Unexposed N = 225 N (%) p-value a",
+          "xpath": ".//table-wrap[@id='pone.0223603.t001']",
+          "anchored_numbers": [
+            "257"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6799916",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Characteristic Adalimumab-Exposed N = 257 n (%) Diseased Unexposed N = 120 n (%) p-value a Healthy Unexposed N = 225 N (%) p-value a Maternal Age—years <25 14 (5.4) 9 (7.5) 18 (8.0) 25-29 81 (34.5) 28 (23.3)",
+          "xpath": ".//table-wrap[@id='pone.0223603.t001']",
+          "anchored_numbers": [
+            "225"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "table_footnotes_checked": "Table 1 footnote a names the chi-squared test (unadjusted, two-sided) for categorical rows, with Fisher exact test where expected counts are below 5; both were recomputed on the printed counts.",
+        "missing_data_footnote_quote": "(1.2) 1 st , 2 nd and 3 rd Trimester 160 (65.3) a Two-sample t-test for continuous variables; chi-squared test for categorical variables or Fisher’s Exact Test where expected cell number <5 b Socioeconomic status categorized 1-5 using Hollingshead"
+      },
+      "counterfactual_summary": "Pearson chi-squared on 21/257 versus 19/225 gives p = 0.914; Yates-corrected and Fisher exact p are both 1.000; likelihood-ratio p = 0.914. None rounds to the printed 0.681.",
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "Baseline comparison p-value; no outcome estimate uses it.",
+      "severity_tier": "tier2_table_arithmetic"
+    },
+    {
+      "id": "chk-t4-preterm-adj-hr-log-midpoint",
+      "check_type": "table_ratio_and_subgroup",
+      "claimed_verdict": "RATIO_CI_OR_SUBGROUP_ARITHMETIC_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc6799916",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "healthy cohort, but with wide confidence intervals (adjusted HR 4.27, 95% CI 0.96 to 18.95). The adjusted HR for preterm birth was 0.82 (95% CI 0.66 to 7.20) in adalimumab-exposed pregnancies compared to the diseased unexposed group. However, in comparison",
+        "xpath": ".//sec[@id='sec013']",
+        "anchored_numbers": [
+          "0.82",
+          "95",
+          "0.66",
+          "7.20"
+        ]
+      },
+      "params": {
+        "mode": "log_ratio_ci_midpoint",
+        "ratio": 0.82,
+        "ci_low": 0.66,
+        "ci_high": 7.2,
+        "decimals": 2,
+        "ratio_kind": "HR",
+        "asymmetric_method_disclosed": false,
+        "ci_level": 0.95
+      },
+      "input_bindings": {
+        "ratio": {
+          "locator": 0,
+          "cell": "Results text, adjusted HR for preterm birth, diseased unexposed comparison",
+          "literal": "0.82"
+        },
+        "ci_low": {
+          "locator": 0,
+          "cell": "Results text, adjusted HR for preterm birth, lower limit",
+          "literal": "0.66"
+        },
+        "ci_high": {
+          "locator": 0,
+          "cell": "Results text, adjusted HR for preterm birth, upper limit",
+          "literal": "7.20"
+        }
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc6799916",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Delivery Rate and HR (95% CI ) 11.5% (7.9% to 16.7%) 14.0% (8.5% to 22.5%) 0.82 (0.43 to 1.59) 0.82 (0.66 to 7.20) d 5.1% (2.8% to 9.4%) 2.29 (1.09 to 4.78) 2.59 (1.22 to 5.50) e a Adjusted for propensity",
+          "xpath": ".//table-wrap[@id='pone.0223603.t004']",
+          "anchored_numbers": [
+            "0.82",
+            "0.66",
+            "7.20"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6799916",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "varying gestational timing of enrollment, and data were censored at 20 weeks’ gestation [ 14 ]. Cox proportional hazards modeling was used to estimate hazard ratios (HRs) and their 95% CIs. Similar methods were used for preterm delivery, where data were censored",
+          "xpath": ".//sec[@id='sec005']",
+          "anchored_numbers": []
+        },
+        {
+          "source_id": "pmc_pmc6799916",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "the exposed and unexposed groups was assessed by computing standardized mean differences. Adjusted ORs or HRs and their 95% CIs were then computed using logistic or Cox regression adjusted for the logit of the propensity score. Disease severity/symptom control measures",
+          "xpath": ".//sec[@id='sec005']",
+          "anchored_numbers": [
+            "95"
+          ]
+        },
+        {
+          "source_id": "pmc_pmc6799916",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "but not compared to the diseased unexposed cohort (aHR 0.82, 95% CI 0.66 to 7.20)",
+          "xpath": ".//abstract",
+          "anchored_numbers": [
+            "0.82",
+            "0.66",
+            "7.20"
+          ]
+        }
+      ],
+      "falsification_checks": {
+        "asymmetric_ci_or_subgroup_missingness_checked": "Methods state Cox regression HRs with 95% CIs and no exact, profile or bootstrap interval. Table 4 prints the same 0.82 (0.66 to 7.20) with footnote d (propensity-score adjustment). Unadjusted HR in the same row is 0.82 (0.43 to 1.59), whose geometric midpoint is 0.83 and is consistent.",
+        "rounding_precision_and_catchment_verified": "Geometric midpoint of 0.66 and 7.20 is 2.18 (sqrt(0.66 x 7.20) = 2.180), versus printed 0.82; allowing half a unit in the last printed decimal of each limit (0.005) gives a range of 2.17 to 2.19, which excludes 0.82.",
+        "table_or_methods_quote": "the exposed and unexposed groups was assessed by computing standardized mean differences. Adjusted ORs or HRs and their 95% CIs were then computed using logistic or Cox regression adjusted for the logit of the propensity score. Disease severity/symptom control measures"
+      },
+      "counterfactual_summary": "Computed from the printed limits: the geometric midpoint sqrt(0.66 x 7.20) = 2.18, not 0.82 (allowing 0.005 rounding on each limit gives 2.17 to 2.19). Conversely, a log-symmetric interval around the printed 0.82 with lower limit 0.66 would have upper limit 0.82^2 / 0.66 = 1.02, not 7.20. The paper does not state which value is mistyped; the unadjusted HR of 0.82 (0.43 to 1.59) in the same row is internally consistent.",
+      "headline_finding_impact": "unclear",
+      "headline_finding_note": "The abstract repeats this estimate to say preterm delivery was not more likely than in the diseased group. The interval includes 1.0 either way, but the paper does not show whether the 0.82 or the limits are wrong; the primary birth-defect result is separate.",
+      "severity_tier": "tier2_table_arithmetic"
+    }
+  ],
+  "work_meta": {
+    "title": "Birth outcomes in women who have taken adalimumab in pregnancy: A prospective cohort study.",
+    "doi": "10.1371/journal.pone.0223603",
+    "pmcid": "PMC6799916",
+    "openalex_id": "",
+    "pub_year": 2019,
+    "journal_name": "PloS one",
+    "journal_issn": "1932-6203",
+    "subfield": "Epidemiology",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [
+      "NCT01086059"
+    ],
+    "authors": [
+      {
+        "name": "Christina D Chambers",
+        "orcid": "0000-0003-4675-7722",
+        "position": "first"
+      },
+      {
+        "name": "Diana L Johnson",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Ronghui Xu",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Yunjun Luo",
+        "orcid": null,
+        "position": "middle"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of California San Diego",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "AbbVie"
+    ],
+    "editors": [
+      {
+        "name": "Rishi J. Desai",
+        "orcid": null,
+        "role": "handling_editor",
+        "source_xpath": "/pmc-articleset/article/front/article-meta/contrib-group[2]/contrib"
+      }
+    ],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Adjusted OR 1.10 (95% CI 0.45 to 2.73) for major structural birth defects in pregnancies ending in a live birth, adalimumab vs diseased unexposed",
+      "location": "Results paragraph on live births; Table 3, first row",
+      "status": "untested",
+      "reason": "No sealed check. The printed limits are consistent with the log-scale midpoint (1.11 computed against 1.10 printed, within rounding); the primary estimate was not sealed as clean."
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 1 age 25-29, adalimumab column, 81 (34.5)",
+      "location": "Table 1, maternal age block",
+      "status": "discrepancy",
+      "check_id": "chk-t1-age-25-29-adal-pct"
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 1 timing of adalimumab: 22.4, 10.5, 1.2 and 65.3 percent",
+      "location": "Table 1, last two adalimumab blocks",
+      "status": "discrepancy",
+      "check_id": "chk-t1-ada-timing-base"
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 1 weeks of adalimumab: 12.7, 3.5, 7.4 and 75.9 percent",
+      "location": "Table 1, last two adalimumab blocks",
+      "status": "discrepancy",
+      "check_id": "chk-t1-ada-weeks-base"
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 2 male sex, adalimumab, 112/207 (53.8)",
+      "location": "Table 2, Male Sex row",
+      "status": "discrepancy",
+      "check_id": "chk-t2-male-sex-pct"
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 2 delivery by caesarean section, adalimumab, 107/220 (48.4)",
+      "location": "Table 2, Delivery by Caesarian Section row",
+      "status": "discrepancy",
+      "check_id": "chk-t2-caesarean-pct"
+    },
+    {
+      "role": "secondary",
+      "claim": "Results text: 25/602 (4.1%) pregnancies with live-born twins",
+      "location": "Results paragraph after Table 2 heading text",
+      "status": "discrepancy",
+      "check_id": "chk-text-live-twins-pct"
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 1 previous elective termination, diseased unexposed p-value 0.680",
+      "location": "Table 1, previous elective termination row",
+      "status": "discrepancy",
+      "check_id": "chk-t1-prev-elective-dis-p"
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 1 previous elective termination, healthy unexposed p-value 0.681",
+      "location": "Table 1, previous elective termination row",
+      "status": "discrepancy",
+      "check_id": "chk-t1-prev-elective-hea-p"
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 4 adjusted HR for preterm delivery, adalimumab vs diseased unexposed, 0.82 (0.66 to 7.20)",
+      "location": "Table 4 and Results paragraph on spontaneous abortion and preterm birth",
+      "status": "discrepancy",
+      "check_id": "chk-t4-preterm-adj-hr-log-midpoint"
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 1 any-infection p-value, any infection in pregnancy (diseased 0.125; healthy 0.036)",
+      "location": "Table 1, any infection row",
+      "status": "inconclusive",
+      "reason": "Neither p reproduces under chi-squared, Yates or Fisher on the printed Ns. Matching p values (0.1253 and 0.0359) arise only with an adalimumab denominator of 256, which no footnote states. The test and the exclusion are not stated, so the result is not deterministic."
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 1 steroid weeks block, adalimumab: 9.1, 9.9 and 15.4 percent",
+      "location": "Table 1, steroid weeks rows",
+      "status": "inconclusive",
+      "reason": "All three values reproduce on a single denominator of 253 and fail on 257 and on the block sum of 87. A single unprinted base is not a footnoted denominator, so the block is listed unsealed."
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 1 steroid weeks block, diseased unexposed: 8.4, 8.5 and 28.8 percent",
+      "location": "Table 1, steroid weeks rows",
+      "status": "discrepancy",
+      "check_id": "chk-t1-steroid-weeks-diseased-base"
+    },
+    {
+      "role": "secondary",
+      "claim": "Results: 416/543 live-born infants examined; 20/543 infections",
+      "location": "Results paragraph on examination and infections",
+      "status": "inconclusive",
+      "reason": "543 equals the sum of the Table 6 denominators (229 + 111 + 203). Table 2 live-birth counts imply 550 live-born infants including twins (221 + 106 + 198 pregnancies plus 25 twin pregnancies). The seven-infant difference is not explained in the paper."
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 5 adjusted OR 0.90 (028 to 2.85)",
+      "location": "Table 5, 1 year weight row",
+      "status": "inconclusive",
+      "reason": "The printed lower limit reads 028, which cannot be bound to a numeric token. Read as 0.28, the log-scale midpoint is 0.89 and is consistent with 0.90 within rounding."
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 3 footnote ORs g and h (unadjusted logistic, 1.31 and 1.14)",
+      "location": "Table 3 footnotes g and h",
+      "status": "inconclusive",
+      "reason": "Footnotes g and h are attached to the two Crohn's disease rows, whose printed counts give crude odds ratios of 1.14 and 1.29. The printed 1.31 (0.38 to 4.52) equals the crude odds ratio of the rheumatoid arthritis live-birth row, and 1.14 (0.31 to 4.16) equals that of the Crohn's live-birth row. No kernel check recomputes an odds ratio from a 2 by 2 table."
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 1 categorical blocks without a printed missing count",
+      "location": "Table 1 categorical blocks",
+      "status": "explained",
+      "reason": "Region, socioeconomic status, referral source and healthy-group body mass index each reproduce on one smaller base, consistent with the stated exclusion of missing values."
+    },
+    {
+      "role": "secondary",
+      "claim": "Crude RRs and CIs in Tables 3 and 5 (for example 1.12 (0.38 to 4.45))",
+      "location": "Tables 3 and 5",
+      "status": "untested",
+      "reason": "Methods name exact methods for crude RRs. The log-midpoint test is not applied. Point estimates recompute from the printed counts to the printed decimals."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract figures (sample counts and effect estimates)",
+      "location": "Abstract",
+      "status": "inconclusive",
+      "reason": "The abstract repeats the Results figures (42/602, 22/221, 8/106, OR 1.10, HR 2.59 and HR 0.82). They agree with the tables; the HR of 0.82 (0.66 to 7.20) is sealed from the Results and Table 4."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary tables S1 to S4 (missing-data counts, outcome definitions, minor-defect checklist)",
+      "location": "Supporting information (DOCX files)",
+      "status": "unavailable",
+      "reason": "Supplementary files were not retrieved. The S4 missing-data counts are therefore unknown, which is why denominators below the column N are listed as unsealed."
+    },
+    {
+      "role": "table",
+      "claim": "Tables 1 to 6 as printed: every n (%) and n/N (%) cell, count sums, and p-values from 2 by 2 comparisons",
+      "location": "Tables 1 to 6",
+      "status": "inconclusive",
+      "reason": "All percentage cells were recomputed against the header N, the block sum and the row N. Sealed discrepancies are listed above; the remaining cells reproduce or are listed as unsealed with the denominator that fits."
+    }
+  ]
+}
