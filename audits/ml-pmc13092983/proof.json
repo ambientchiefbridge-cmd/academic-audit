@@ -1,0 +1,243 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc13092983",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "The paper reports that adding brain entropy measures improves a computer model's ability to tell adolescents with depression from healthy controls. Most of the printed numbers agree with the paper's own tables when recomputed, including the baseline group comparisons and the exploratory correlations. One comparison does not: the Discussion gives the best model without brain entropy an accuracy score (AUC) of 0.761, but Table 2 gives 0.833 for that same model. The paper's main finding that brain entropy helps is still supported by the table values, but the size of the gain it describes is overstated.",
+  "work_meta": {
+    "title": "Brain entropy as a biomarker of major depression in adolescents and young adults: insights from multimodal resting-state functional magentic resonance imaging.",
+    "doi": "10.1093/psyrad/kkag009",
+    "pmcid": "PMC13092983",
+    "openalex_id": "",
+    "pub_year": 2026,
+    "journal_name": "Psychoradiology",
+    "journal_issn": "2634-4416",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Ruoxi Lu",
+        "orcid": null,
+        "position": "first"
+      },
+      {
+        "name": "Jianyu Li",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Yiran Li",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Xinglin Zeng",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Shijun Qiu",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Maryland School of Medicine",
+        "ror": null
+      }
+    ],
+    "funders": [],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "BEN-augmented models outperform models without BEN; the best model (BEN + FCD + ALFF) reaches AUC 0.877 with permutation P < 0.001",
+      "location": "Abstract; Results; Table 2 row 1",
+      "status": "explained",
+      "reason": "Table 2 row 1 prints AUC 0.877 and permutation P 0.001. With 1000 permutations the smallest attainable two-sided P is 0.000999 (derived), which rounds to 0.001, so the printed P is consistent. The classification pipeline itself was not re-executed."
+    },
+    {
+      "role": "primary",
+      "claim": "Best BEN-independent model (ALFF + REHO + FCD) reaches AUC 0.761 (Discussion)",
+      "location": "Discussion, paragraph on the BEN comparison",
+      "status": "discrepancy",
+      "check_id": "chk-1"
+    },
+    {
+      "role": "primary",
+      "claim": "Top three models by AUC: BEN + FCD + ALFF (about 0.88), BEN + FCD + REHO + ALFF (about 0.84), FCD + REHO + ALFF (about 0.83)",
+      "location": "Results, paragraph on feature combinations",
+      "status": "explained",
+      "reason": "Each value matches the AUC column of Table 2 (0.877, 0.844, 0.833) at the stated rounding."
+    },
+    {
+      "role": "secondary",
+      "claim": "Table 1 Welch t-test p values for 12 continuous variables",
+      "location": "Table 1; Results, demographic paragraph",
+      "status": "explained",
+      "reason": "Each p value was recomputed from the printed means, SDs and group sizes (119 and 85) with Welch's test, allowing for the rounding of the printed means and SDs. 12 of 12 lie within the rounding range of the printed value. Age (printed 0.111) and education (printed 0.070) were checked against the full rounding range. The printed p values for HAMD, PSQI, emotional abuse, physical abuse, emotional neglect, physical neglect and CTQ total are below 0.001 and consistent with that bound."
+    },
+    {
+      "role": "secondary",
+      "claim": "Sex distribution: chi-square P = 0.243; Cramer's V = 0.092",
+      "location": "Table 1, sex row",
+      "status": "explained",
+      "reason": "A Yates-corrected chi-square on the 2x2 table (37/82 vs 34/51) gives P = 0.243 (derived), matching the printed 0.243. Uncorrected chi-square gives Cramer's V = 0.092 (derived), matching the printed 0.092."
+    },
+    {
+      "role": "secondary",
+      "claim": "Exploratory partial Spearman correlations in the MDD group (n = 119, covariates age, sex, education): eight values with uncorrected P < 0.05",
+      "location": "Table 4; Results",
+      "status": "explained",
+      "reason": "Each P was recomputed as a two-sided t test on the correlation with 114 degrees of freedom (n - 2 - 3 covariates, derived). 8 of 8 lie within the rounding range of the printed value. With 117 degrees of freedom (no covariates) the values would differ, so the covariate adjustment matters. The paper states no FDR-surviving results, and the family size was not stated, so the FDR statement was not tested."
+    },
+    {
+      "role": "secondary",
+      "claim": "AUC values generally ranged from 0.75 to 0.88 across feature combinations (Discussion)",
+      "location": "Discussion, paragraph on the three major findings",
+      "status": "inconclusive",
+      "reason": "Table 2 prints 15 AUC values, of which 7 lie between 0.75 and 0.88 (derived) and 8 lie below 0.75, including 0.434 for FCD alone. The word 'generally' is a distributional description and is not a kernel check, so it was not sealed."
+    },
+    {
+      "role": "secondary",
+      "claim": "Correlation of BEN and ReHo features with clinical scales is 'preliminary'; no result survives FDR correction",
+      "location": "Results; Table 4 footnote",
+      "status": "inconclusive",
+      "reason": "The FDR family size (number of tests corrected) is not stated, so the statement that no result survives correction cannot be recomputed. The uncorrected P values in Table 4 are recomputed above."
+    },
+    {
+      "role": "secondary",
+      "claim": "Baseline group differences (Table 1) as a randomization check",
+      "location": "Table 1",
+      "status": "explained",
+      "reason": "The groups are a case-control comparison (MDD vs healthy controls), so group differences are expected by design. A Carlisle-style baseline test assumes randomized allocation and is not applicable; the automated lead for this table was reviewed and not sealed."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: BEN improves classification; AUC 0.877 with permutation P < 0.001",
+      "location": "Abstract",
+      "status": "explained",
+      "reason": "The abstract figures match Table 2 row 1. The claim that BEN models outperform models without BEN also holds in Table 2: each of the 7 combinations has a higher AUC when BEN is added. The Discussion figure sealed as chk-1 is not in the abstract."
+    },
+    {
+      "role": "table",
+      "claim": "Table 2: AUC, ACC, precision, recall, F1 and permutation P for 15 combinations; Table 3: ROI ranking; Table 4: correlations",
+      "location": "Tables 1 to 4",
+      "status": "explained",
+      "reason": "Table 1 and Table 4 values were recomputed as above. Table 2 F1 values are averages over folds, so they cannot be recomputed from the averaged precision and recall (for example, row 1 gives 0.825 from averaged precision and recall, against printed 0.822). Table 3 region frequencies and weights have no kernel check and were not recomputed."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary material",
+      "location": "Not applicable",
+      "status": "unavailable",
+      "reason": "No supplementary file was found in the cached source, so statements that rely on supplementary material were not tested."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-1",
+      "check_type": "claim_consistency",
+      "claimed_verdict": "CLAIM_CONSISTENCY_MISMATCH",
+      "severity_tier": "tier2_table_arithmetic",
+      "headline_finding_impact": "does_not_affect_headline",
+      "description": "Table 2, row 3 (FCD + REHO + ALFF) gives an AUC of 0.833. The Discussion describes the best-performing combination without BEN, the same combination, as reaching AUC = 0.761. The two values differ by 0.072 and the printed precision is 0.001, so the Discussion value cannot be the AUC in Table 2. Read from the Discussion values, the gain from adding BEN is 0.877 minus 0.761, or 0.116; the table gives 0.877 minus 0.833, or 0.044.",
+      "source_locator": {
+        "source_id": "pmc_pmc13092983",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "0.833",
+        "xpath": ".//table-wrap[@id='tbl2']",
+        "anchored_numbers": [
+          "0.833"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc13092983",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "reached only AUC = 0.761.",
+          "xpath": ".//sec[@id='sec4']",
+          "anchored_numbers": [
+            "0.761"
+          ]
+        }
+      ],
+      "input_bindings": {
+        "inputs.left.value": {
+          "locator": 0,
+          "cell": "Table 2, AUC column, rank 3 row (FCD + REHO + ALFF)",
+          "literal": "0.833"
+        },
+        "inputs.right.value": {
+          "locator": 1,
+          "cell": "Discussion sentence beginning 'In contrast, the best-performing BEN-independent combination'",
+          "literal": "0.761"
+        }
+      },
+      "params": {
+        "mode": "matched",
+        "inputs": {
+          "left": {
+            "endpoint": "area under the ROC curve (AUC)",
+            "arm": "FCD + REHO + ALFF feature combination, without BEN",
+            "time": "single cross-validated estimate",
+            "population": "MDD vs HC classification, adolescents and young adults",
+            "adjustment": "none",
+            "scale": "0 to 1",
+            "unit": "AUC",
+            "location": "Table 2, AUC column, rank 3 row",
+            "value": 0.833,
+            "decimals": 3
+          },
+          "right": {
+            "endpoint": "area under the ROC curve (AUC)",
+            "arm": "FCD + REHO + ALFF feature combination, without BEN",
+            "time": "single cross-validated estimate",
+            "population": "MDD vs HC classification, adolescents and young adults",
+            "adjustment": "none",
+            "scale": "0 to 1",
+            "unit": "AUC",
+            "location": "Discussion paragraph on the BEN comparison",
+            "value": 0.761,
+            "decimals": 3
+          }
+        }
+      },
+      "falsification_checks": {
+        "matched_context": "Both locations report the AUC of the same three-feature combination (FCD, ReHo and ALFF, without BEN) for MDD vs HC classification from the same repeated cross-validation. The Results paragraph on the top three models states the same combination at AUC of about 0.83, matching Table 2.",
+        "alternative_explanation_checked": "The value 0.761 is the F1-score of this same combination in Table 2 (row 3, F1 column). That suggests the F1 value may have been used in place of AUC. No AUC value in Table 2 equals 0.761, and no other combination's AUC is 0.761. The Discussion also calls this the best-performing model without BEN, which the AUC column contradicts (0.833 for this combination, the highest without BEN). The comparison is therefore not explained by rounding or by a different model."
+      },
+      "methods_quote": "Classification analyses were conducted using a support vector machine with recursive feature elimination"
+    }
+  ],
+  "verdict_codes": [
+    "CLAIM_CONSISTENCY_MISMATCH"
+  ],
+  "headline_finding_impact": "does_not_affect_headline",
+  "severity_tier": "tier2_table_arithmetic",
+  "headline_finding_note": "The abstract cites AUC 0.877 and the advantage of BEN models; both hold in Table 2. The 0.761 is only in the Discussion, where it makes the gain look larger (0.116, not 0.044).",
+  "registry_history": {
+    "status": "not applicable",
+    "reason": "No trial or registry number is printed. The study is a cross-sectional imaging classification study, so no registered outcome applies."
+  },
+  "prior_scrutiny": {
+    "status": "prior_scrutiny",
+    "kinds": [
+      "published_correction"
+    ],
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13554457/"
+    ],
+    "summary": "A published correction (PMC13554457, 9 September 2026) was read. It corrects only the spelling of the word magnetic in the title and does not mention the AUC values."
+  }
+}
