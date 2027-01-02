@@ -1,0 +1,809 @@
+{
+  "schema": "academic-audit-proof.v1",
+  "work_id": "ml-pmc8131922",
+  "track": "ml-compbio",
+  "overall_verdict": "FINDING_CONFIRMED",
+  "plain_summary": "This paper presents IonQuant, a software tool that measures proteins in laboratory experiments, and its peptide-count table was checked. Thirteen of the sixteen printed identification percentages in Table 2 reproduce from their counts and the printed totals, while three do not (for example, 98 of 3,527 is 2.78%, printed as 2.7%). Each mismatch differs from the recomputed value by less than one-tenth of a percentage point, and the paper's reported comparison of false positive rates keeps its direction.",
+  "headline_finding_impact": "does_not_affect_headline",
+  "headline_finding_note": "The three mismatched percentages are descriptive identification rates in Table 2. The paper's headline claims concern speed, proteins quantified and accuracy, none of which is recomputed from these three cells.",
+  "severity_tier": "tier3_minor_rounding",
+  "work_meta": {
+    "title": "IonQuant Enables Accurate and Sensitive Label-Free Quantification With FDR-Controlled Match-Between-Runs.",
+    "doi": "10.1016/j.mcpro.2021.100077",
+    "pmcid": "PMC8131922",
+    "openalex_id": "",
+    "pub_year": 2021,
+    "journal_name": "Molecular & cellular proteomics : MCP",
+    "journal_issn": "1535-9476",
+    "subfield": "Computer Science",
+    "stratum": "stratified_random",
+    "is_retracted": false,
+    "nct_ids": [],
+    "authors": [
+      {
+        "name": "Fengchao Yu",
+        "orcid": "0000-0002-7695-3698",
+        "position": "first"
+      },
+      {
+        "name": "Sarah E Haynes",
+        "orcid": null,
+        "position": "middle"
+      },
+      {
+        "name": "Alexey I Nesvizhskii",
+        "orcid": null,
+        "position": "last"
+      }
+    ],
+    "institutions": [
+      {
+        "name": "University of Michigan",
+        "ror": null
+      }
+    ],
+    "funders": [
+      "NCI NIH HHS",
+      "NIGMS NIH HHS",
+      "National Institutes of Health"
+    ],
+    "editors": [],
+    "review_timeline": {
+      "received_date": null,
+      "accepted_date": null,
+      "published_date": null,
+      "turnaround_days": null
+    }
+  },
+  "examination_inventory": [
+    {
+      "role": "primary",
+      "claim": "Table 2: thirteen of the sixteen printed identification percentages reproduce from their counts and printed totals",
+      "location": "Table 2, rows H, HY, S. cerevisiae H and HY for MaxQuant and IonQuant, MBR- and MBR+",
+      "status": "pass",
+      "check_id": "chk-p1-table2-reproducing-rows"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2, MaxQuant, Sample H, MBR+: 31,129 (81.0%)",
+      "location": "Table 2, MaxQuant column, H. sapiens, Sample H MBR+",
+      "status": "discrepancy",
+      "check_id": "chk-f1-maxquant-H-mbrplus-31129"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2, MaxQuant, S. cerevisiae, Sample H, MBR+: 98 (2.7%)",
+      "location": "Table 2, MaxQuant column, S. cerevisiae, Sample H MBR+",
+      "status": "discrepancy",
+      "check_id": "chk-f2-maxquant-Sc-H-mbrplus-98"
+    },
+    {
+      "role": "table",
+      "claim": "Table 2, IonQuant, Sample H, MBR-: 26,032 (56.8%)",
+      "location": "Table 2, IonQuant column, H. sapiens, Sample H MBR-",
+      "status": "discrepancy",
+      "check_id": "chk-f3-ionquant-H-mbrminus-26032"
+    },
+    {
+      "role": "secondary",
+      "claim": "Results: IonQuant had a lower false positive rate than MaxQuant, 2.3% compared with 2.7%",
+      "location": "Results, transferring ions between runs, text repeating Table 2",
+      "status": "discrepancy",
+      "check_id": "chk-f2-maxquant-Sc-H-mbrplus-98",
+      "reason": "The text repeats the printed 2.7% for MaxQuant; the recomputed value is 2.8%. The direction of the comparison is unchanged."
+    },
+    {
+      "role": "secondary",
+      "claim": "Results: about 19% and 31% more H. sapiens and S. cerevisiae peptides than MaxQuant (45,875 and 4,610 against 38,405 and 3,527)",
+      "location": "Results, first paragraph of the comparison with MaxQuant",
+      "status": "explained",
+      "reason": "The printed totals give 19.45% and 30.71% more, which round to the approximately 19% and 31% in the text. The claim is an approximate derived ratio, so no kernel check was sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 5: run times 699 and 37 minutes (HeLa); 1056 and 28 minutes (two-organism)",
+      "location": "Table 5",
+      "status": "explained",
+      "reason": "The ratios 18.9 and 37.7 round to the 19 and 38 times faster in the text. The text's approximate ratio is a derived quantity, not a printed statistic."
+    },
+    {
+      "role": "table",
+      "claim": "Table 3: median coefficients of variation (for example 4.0% for IonQuant MBR+ min 1 ion)",
+      "location": "Table 3, median CV column",
+      "status": "untested",
+      "reason": "Medians of per-protein CVs need the per-protein values, which the article does not print; the supplementary protein lists were not retrieved."
+    },
+    {
+      "role": "table",
+      "claim": "Table 3: proteins quantified (for example 5527 against 5061 for IonQuant MBR+ and MBR- at min 2 ions; the text's 9%)",
+      "location": "Table 3 and Results paragraph on MBR",
+      "status": "explained",
+      "reason": "5527/5061 is a 9.2% increase, matching the text's 9%. Counts are printed with no percentage, so no percentage check was sealed."
+    },
+    {
+      "role": "table",
+      "claim": "Table 4: protein counts with parenthesised nonredundant totals",
+      "location": "Table 4",
+      "status": "untested",
+      "reason": "The number of runs behind each average is not printed, so the averages per run cannot be recomputed from the table."
+    },
+    {
+      "role": "secondary",
+      "claim": "Results: 1230 against 557 quantified proteins (MaxQuant MBR+ and MBR- single-cell), and 1156 for IonQuant MBR+ at 1% FDR",
+      "location": "Results, single-cell section, text repeating Table 4",
+      "status": "explained",
+      "reason": "The printed Table 4 values match the text exactly."
+    },
+    {
+      "role": "secondary",
+      "claim": "Results: 68, 14, 19 and 31 proteins from a replicate of the blank run",
+      "location": "Results, blank run paragraph",
+      "status": "inconclusive",
+      "reason": "The text describes one replicate of the blank run, whereas Table 4 prints averages over blank runs (for example 79 and 492 for MaxQuant MBR- and MBR+). The two sets of labels do not establish the same quantity."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: 6-18% more proteins quantified than MaxQuant",
+      "location": "Abstract, Results",
+      "status": "inconclusive",
+      "reason": "Table 3 comparisons under matched settings give increases of 6.7% to 20.9% (10.5%, 20.9%, 6.7% and 8.9% for the four matched pairs); no printed pair gives 18%, and the comparison that defines the abstract's range is not identified in the printed tables. The Figure 3 values and Tables S4 and S5 were not retrieved."
+    },
+    {
+      "role": "abstract",
+      "claim": "Abstract: 19-38 times faster than MaxQuant",
+      "location": "Abstract, Results",
+      "status": "explained",
+      "reason": "Table 5 ratios of 18.9 and 37.7 round to the stated 19 and 38."
+    },
+    {
+      "role": "secondary",
+      "claim": "Results: single-cell and FAIMS values (for example 1409 against 1208 peptides; median CV 19.3% against 27.0%) and peptide and protein coverage (57% to 79%; 87% to 96%)",
+      "location": "Results, single-cell and coverage paragraphs",
+      "status": "inconclusive",
+      "reason": "These values are shown in figures or supplementary tables that are not printed in the article text or in Tables 2 to 5, so they cannot be recomputed."
+    },
+    {
+      "role": "supplement",
+      "claim": "Supplementary Tables S1 to S12 and Figures S1 and S2",
+      "location": "Supplementary Material",
+      "status": "untested",
+      "reason": "Supplementary files were not retrieved for this audit."
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk-p1-table2-reproducing-rows",
+      "check_type": "contingency",
+      "claimed_verdict": "REPRODUCED_CLEAN",
+      "source_locator": {
+        "source_id": "pmc_pmc8131922",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "MaxQuant IonQuant Total unique H. sapiens peptides 38,405 Total unique H. sapiens peptides 45,875 Sample H, MBR- 19,360 ± 648 50.4% Sample H, MBR- 26,032 ± 499 56.8% Sample HY, MBR- 18,945 ± 522 49.3% Sample HY,",
+        "xpath": ".//table-wrap[@id='tbl2']"
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8131922",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "MBR- 25,683 ± 716 56.0% Sample H, MBR+ 31,129 ± 637 81.0% Sample H, MBR+ 36,450 ± 283 79.5% Sample HY, MBR+ 29,747 ± 730 77.5% Sample HY, MBR+ 36,113 ± 625 78.7% Total unique S. cerevisiae peptides 3527 Total",
+          "xpath": ".//table-wrap[@id='tbl2']"
+        },
+        {
+          "source_id": "pmc_pmc8131922",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "625 78.7% Total unique S. cerevisiae peptides 3527 Total unique S. cerevisiae peptides 4610 Sample H, MBR- 20 ± 5 0.6% Sample H, MBR- 26 ± 6 0.6% Sample HY, MBR- 1848 ± 93 52.4% Sample HY, MBR- 2597 ± 82",
+          "xpath": ".//table-wrap[@id='tbl2']"
+        },
+        {
+          "source_id": "pmc_pmc8131922",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "Sample H, MBR- 26 ± 6 0.6% Sample HY, MBR- 1848 ± 93 52.4% Sample HY, MBR- 2597 ± 82 56.3% Sample H, MBR+ 98 ± 10 2.7% Sample H, MBR+ 105 ± 16 2.3% Sample HY, MBR+ 2858 ± 63 81.0% Sample HY, MBR+ 3625",
+          "xpath": ".//table-wrap[@id='tbl2']"
+        },
+        {
+          "source_id": "pmc_pmc8131922",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "52.4% Sample HY, MBR- 2597 ± 82 56.3% Sample H, MBR+ 98 ± 10 2.7% Sample H, MBR+ 105 ± 16 2.3% Sample HY, MBR+ 2858 ± 63 81.0% Sample HY, MBR+ 3625 ± 62 78.6% MSFragger was used to provide identification result",
+          "xpath": ".//table-wrap[@id='tbl2']"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            19360
+          ],
+          [
+            18945
+          ],
+          [
+            29747
+          ],
+          [
+            20
+          ],
+          [
+            1848
+          ],
+          [
+            2858
+          ],
+          [
+            25683
+          ],
+          [
+            36450
+          ],
+          [
+            36113
+          ],
+          [
+            26
+          ],
+          [
+            2597
+          ],
+          [
+            105
+          ],
+          [
+            3625
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 19360,
+            "denominator": 38405,
+            "reported_pct": 50.4,
+            "decimals": 1
+          },
+          {
+            "count": 18945,
+            "denominator": 38405,
+            "reported_pct": 49.3,
+            "decimals": 1
+          },
+          {
+            "count": 29747,
+            "denominator": 38405,
+            "reported_pct": 77.5,
+            "decimals": 1
+          },
+          {
+            "count": 20,
+            "denominator": 3527,
+            "reported_pct": 0.6,
+            "decimals": 1
+          },
+          {
+            "count": 1848,
+            "denominator": 3527,
+            "reported_pct": 52.4,
+            "decimals": 1
+          },
+          {
+            "count": 2858,
+            "denominator": 3527,
+            "reported_pct": 81.0,
+            "decimals": 1
+          },
+          {
+            "count": 25683,
+            "denominator": 45875,
+            "reported_pct": 56.0,
+            "decimals": 1
+          },
+          {
+            "count": 36450,
+            "denominator": 45875,
+            "reported_pct": 79.5,
+            "decimals": 1
+          },
+          {
+            "count": 36113,
+            "denominator": 45875,
+            "reported_pct": 78.7,
+            "decimals": 1
+          },
+          {
+            "count": 26,
+            "denominator": 4610,
+            "reported_pct": 0.6,
+            "decimals": 1
+          },
+          {
+            "count": 2597,
+            "denominator": 4610,
+            "reported_pct": 56.3,
+            "decimals": 1
+          },
+          {
+            "count": 105,
+            "denominator": 4610,
+            "reported_pct": 2.3,
+            "decimals": 1
+          },
+          {
+            "count": 3625,
+            "denominator": 4610,
+            "reported_pct": 78.6,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 2, MaxQuant H MBR-, count",
+          "literal": "19,360"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 2, MaxQuant H MBR-, count",
+          "literal": "19,360"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Table 2, total unique peptides, MaxQuant H MBR-",
+          "literal": "38,405"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 2, MaxQuant H MBR-, percentage",
+          "literal": "50.4"
+        },
+        "table.1.0": {
+          "locator": 0,
+          "cell": "Table 2, MaxQuant HY MBR-, count",
+          "literal": "18,945"
+        },
+        "reported_percentages.1.count": {
+          "locator": 0,
+          "cell": "Table 2, MaxQuant HY MBR-, count",
+          "literal": "18,945"
+        },
+        "reported_percentages.1.denominator": {
+          "locator": 0,
+          "cell": "Table 2, total unique peptides, MaxQuant HY MBR-",
+          "literal": "38,405"
+        },
+        "reported_percentages.1.reported_pct": {
+          "locator": 0,
+          "cell": "Table 2, MaxQuant HY MBR-, percentage",
+          "literal": "49.3"
+        },
+        "table.2.0": {
+          "locator": 1,
+          "cell": "Table 2, MaxQuant HY MBR+, count",
+          "literal": "29,747"
+        },
+        "reported_percentages.2.count": {
+          "locator": 1,
+          "cell": "Table 2, MaxQuant HY MBR+, count",
+          "literal": "29,747"
+        },
+        "reported_percentages.2.denominator": {
+          "locator": 0,
+          "cell": "Table 2, total unique peptides, MaxQuant HY MBR+",
+          "literal": "38,405"
+        },
+        "reported_percentages.2.reported_pct": {
+          "locator": 1,
+          "cell": "Table 2, MaxQuant HY MBR+, percentage",
+          "literal": "77.5"
+        },
+        "table.3.0": {
+          "locator": 2,
+          "cell": "Table 2, MaxQuant S.c H MBR-, count",
+          "literal": "20"
+        },
+        "reported_percentages.3.count": {
+          "locator": 2,
+          "cell": "Table 2, MaxQuant S.c H MBR-, count",
+          "literal": "20"
+        },
+        "reported_percentages.3.denominator": {
+          "locator": 2,
+          "cell": "Table 2, total unique peptides, MaxQuant S.c H MBR-",
+          "literal": "3527"
+        },
+        "reported_percentages.3.reported_pct": {
+          "locator": 2,
+          "cell": "Table 2, MaxQuant S.c H MBR-, percentage",
+          "literal": "0.6"
+        },
+        "table.4.0": {
+          "locator": 2,
+          "cell": "Table 2, MaxQuant S.c HY MBR-, count",
+          "literal": "1848"
+        },
+        "reported_percentages.4.count": {
+          "locator": 2,
+          "cell": "Table 2, MaxQuant S.c HY MBR-, count",
+          "literal": "1848"
+        },
+        "reported_percentages.4.denominator": {
+          "locator": 2,
+          "cell": "Table 2, total unique peptides, MaxQuant S.c HY MBR-",
+          "literal": "3527"
+        },
+        "reported_percentages.4.reported_pct": {
+          "locator": 2,
+          "cell": "Table 2, MaxQuant S.c HY MBR-, percentage",
+          "literal": "52.4"
+        },
+        "table.5.0": {
+          "locator": 3,
+          "cell": "Table 2, MaxQuant S.c HY MBR+, count",
+          "literal": "2858"
+        },
+        "reported_percentages.5.count": {
+          "locator": 3,
+          "cell": "Table 2, MaxQuant S.c HY MBR+, count",
+          "literal": "2858"
+        },
+        "reported_percentages.5.denominator": {
+          "locator": 2,
+          "cell": "Table 2, total unique peptides, MaxQuant S.c HY MBR+",
+          "literal": "3527"
+        },
+        "reported_percentages.5.reported_pct": {
+          "locator": 3,
+          "cell": "Table 2, MaxQuant S.c HY MBR+, percentage",
+          "literal": "81.0"
+        },
+        "table.6.0": {
+          "locator": 1,
+          "cell": "Table 2, IonQuant HY MBR-, count",
+          "literal": "25,683"
+        },
+        "reported_percentages.6.count": {
+          "locator": 1,
+          "cell": "Table 2, IonQuant HY MBR-, count",
+          "literal": "25,683"
+        },
+        "reported_percentages.6.denominator": {
+          "locator": 0,
+          "cell": "Table 2, total unique peptides, IonQuant HY MBR-",
+          "literal": "45,875"
+        },
+        "reported_percentages.6.reported_pct": {
+          "locator": 1,
+          "cell": "Table 2, IonQuant HY MBR-, percentage",
+          "literal": "56.0"
+        },
+        "table.7.0": {
+          "locator": 1,
+          "cell": "Table 2, IonQuant H MBR+, count",
+          "literal": "36,450"
+        },
+        "reported_percentages.7.count": {
+          "locator": 1,
+          "cell": "Table 2, IonQuant H MBR+, count",
+          "literal": "36,450"
+        },
+        "reported_percentages.7.denominator": {
+          "locator": 0,
+          "cell": "Table 2, total unique peptides, IonQuant H MBR+",
+          "literal": "45,875"
+        },
+        "reported_percentages.7.reported_pct": {
+          "locator": 1,
+          "cell": "Table 2, IonQuant H MBR+, percentage",
+          "literal": "79.5"
+        },
+        "table.8.0": {
+          "locator": 1,
+          "cell": "Table 2, IonQuant HY MBR+, count",
+          "literal": "36,113"
+        },
+        "reported_percentages.8.count": {
+          "locator": 1,
+          "cell": "Table 2, IonQuant HY MBR+, count",
+          "literal": "36,113"
+        },
+        "reported_percentages.8.denominator": {
+          "locator": 0,
+          "cell": "Table 2, total unique peptides, IonQuant HY MBR+",
+          "literal": "45,875"
+        },
+        "reported_percentages.8.reported_pct": {
+          "locator": 1,
+          "cell": "Table 2, IonQuant HY MBR+, percentage",
+          "literal": "78.7"
+        },
+        "table.9.0": {
+          "locator": 2,
+          "cell": "Table 2, IonQuant S.c H MBR-, count",
+          "literal": "26"
+        },
+        "reported_percentages.9.count": {
+          "locator": 2,
+          "cell": "Table 2, IonQuant S.c H MBR-, count",
+          "literal": "26"
+        },
+        "reported_percentages.9.denominator": {
+          "locator": 2,
+          "cell": "Table 2, total unique peptides, IonQuant S.c H MBR-",
+          "literal": "4610"
+        },
+        "reported_percentages.9.reported_pct": {
+          "locator": 2,
+          "cell": "Table 2, IonQuant S.c H MBR-, percentage",
+          "literal": "0.6"
+        },
+        "table.10.0": {
+          "locator": 3,
+          "cell": "Table 2, IonQuant S.c HY MBR-, count",
+          "literal": "2597"
+        },
+        "reported_percentages.10.count": {
+          "locator": 3,
+          "cell": "Table 2, IonQuant S.c HY MBR-, count",
+          "literal": "2597"
+        },
+        "reported_percentages.10.denominator": {
+          "locator": 2,
+          "cell": "Table 2, total unique peptides, IonQuant S.c HY MBR-",
+          "literal": "4610"
+        },
+        "reported_percentages.10.reported_pct": {
+          "locator": 3,
+          "cell": "Table 2, IonQuant S.c HY MBR-, percentage",
+          "literal": "56.3"
+        },
+        "table.11.0": {
+          "locator": 3,
+          "cell": "Table 2, IonQuant S.c H MBR+, count",
+          "literal": "105"
+        },
+        "reported_percentages.11.count": {
+          "locator": 3,
+          "cell": "Table 2, IonQuant S.c H MBR+, count",
+          "literal": "105"
+        },
+        "reported_percentages.11.denominator": {
+          "locator": 2,
+          "cell": "Table 2, total unique peptides, IonQuant S.c H MBR+",
+          "literal": "4610"
+        },
+        "reported_percentages.11.reported_pct": {
+          "locator": 3,
+          "cell": "Table 2, IonQuant S.c H MBR+, percentage",
+          "literal": "2.3"
+        },
+        "table.12.0": {
+          "locator": 4,
+          "cell": "Table 2, IonQuant S.c HY MBR+, count",
+          "literal": "3625"
+        },
+        "reported_percentages.12.count": {
+          "locator": 4,
+          "cell": "Table 2, IonQuant S.c HY MBR+, count",
+          "literal": "3625"
+        },
+        "reported_percentages.12.denominator": {
+          "locator": 2,
+          "cell": "Table 2, total unique peptides, IonQuant S.c HY MBR+",
+          "literal": "4610"
+        },
+        "reported_percentages.12.reported_pct": {
+          "locator": 4,
+          "cell": "Table 2, IonQuant S.c HY MBR+, percentage",
+          "literal": "78.6"
+        }
+      },
+      "falsification_checks": {
+        "methods_quote": "that the analysis was performed with and without match-between-runs ( MBR ), respectively. For each analysis, unique peptide counts (±range of counts) are listed along with per run identification rates (% of all observed peptides"
+      },
+      "counterfactual_summary": [
+        "Thirteen of the sixteen printed percentages in Table 2 reproduce as the half-up rounding to one decimal of the printed count divided by the printed total unique peptides for the same organism and tool (38,405 and 45,875 for H. sapiens; 3,527 and 4,610 for S. cerevisiae). This check covers those thirteen rows; the three rows that do not reproduce are sealed separately."
+      ]
+    },
+    {
+      "id": "chk-f1-maxquant-H-mbrplus-31129",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc8131922",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "MBR- 25,683 ± 716 56.0% Sample H, MBR+ 31,129 ± 637 81.0% Sample H, MBR+ 36,450 ± 283 79.5% Sample HY, MBR+ 29,747 ± 730 77.5% Sample HY, MBR+ 36,113 ± 625 78.7% Total unique S. cerevisiae peptides 3527 Total",
+        "xpath": ".//table-wrap[@id='tbl2']",
+        "anchored_numbers": [
+          "31,129",
+          "81.0"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8131922",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "MaxQuant IonQuant Total unique H. sapiens peptides 38,405 Total unique H. sapiens peptides 45,875 Sample H, MBR- 19,360 ± 648 50.4% Sample H, MBR- 26,032 ± 499 56.8% Sample HY, MBR- 18,945 ± 522 49.3% Sample HY,",
+          "xpath": ".//table-wrap[@id='tbl2']"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            31129
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 31129,
+            "denominator": 38405,
+            "reported_pct": 81.0,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 2, MaxQuant H MBR+, count",
+          "literal": "31,129"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 2, MaxQuant H MBR+, count",
+          "literal": "31,129"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 2, total unique peptides, MaxQuant H MBR+",
+          "literal": "38,405"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 2, MaxQuant H MBR+, percentage",
+          "literal": "81.0"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "that the analysis was performed with and without match-between-runs ( MBR ), respectively. For each analysis, unique peptide counts (±range of counts) are listed along with per run identification rates (% of all observed peptides"
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "One printed identification percentage in the peptide-count table. The conclusions that depend on the tool comparison keep their direction under the recomputed value.",
+      "severity_tier": "tier3_minor_rounding",
+      "counterfactual_summary": [
+        "Recomputed 31,129/38,405 = 81.0546%, which rounds to 81.1 at one decimal, not the printed 81.0. The printed count (31,129 ± 637) gives rates of 81.0532% to 81.0559% over the rounding band of the count, all of which round to 81.1. The printed total unique H. sapiens peptides (38,405) is the denominator that reproduces the other three MaxQuant H. sapiens percentages, and denominators that would give 81.0 fall between 38,408 and 38,454, which are not the printed total. Truncation instead of rounding gives 81.0 here but gives 77.4 for the sibling cell 29,747/38,405 (printed 77.5), so truncation is not the scheme used. No averaging scheme tested changes the result: with a common denominator the mean of per-run rates equals the mean count divided by the total.",
+        "does_not_affect_headline"
+      ]
+    },
+    {
+      "id": "chk-f2-maxquant-Sc-H-mbrplus-98",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc8131922",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "Sample H, MBR- 26 ± 6 0.6% Sample HY, MBR- 1848 ± 93 52.4% Sample HY, MBR- 2597 ± 82 56.3% Sample H, MBR+ 98 ± 10 2.7% Sample H, MBR+ 105 ± 16 2.3% Sample HY, MBR+ 2858 ± 63 81.0% Sample HY, MBR+ 3625",
+        "xpath": ".//table-wrap[@id='tbl2']",
+        "anchored_numbers": [
+          "98",
+          "2.7"
+        ]
+      },
+      "additional_locators": [
+        {
+          "source_id": "pmc_pmc8131922",
+          "source_kind": "jats_xml",
+          "verbatim_quote": "625 78.7% Total unique S. cerevisiae peptides 3527 Total unique S. cerevisiae peptides 4610 Sample H, MBR- 20 ± 5 0.6% Sample H, MBR- 26 ± 6 0.6% Sample HY, MBR- 1848 ± 93 52.4% Sample HY, MBR- 2597 ± 82",
+          "xpath": ".//table-wrap[@id='tbl2']"
+        }
+      ],
+      "params": {
+        "table": [
+          [
+            98
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 98,
+            "denominator": 3527,
+            "reported_pct": 2.7,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 2, MaxQuant S. cerevisiae, Sample H, MBR+, count",
+          "literal": "98"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 2, MaxQuant S. cerevisiae, Sample H, MBR+, count",
+          "literal": "98"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 1,
+          "cell": "Table 2, total unique peptides, MaxQuant S. cerevisiae, Sample H, MBR+",
+          "literal": "3527"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 2, MaxQuant S. cerevisiae, Sample H, MBR+, percentage",
+          "literal": "2.7"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "that the analysis was performed with and without match-between-runs ( MBR ), respectively. For each analysis, unique peptide counts (±range of counts) are listed along with per run identification rates (% of all observed peptides"
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "One printed identification percentage in the peptide-count table. The conclusions that depend on the tool comparison keep their direction under the recomputed value.",
+      "severity_tier": "tier3_minor_rounding",
+      "counterfactual_summary": [
+        "Recomputed 98/3,527 = 2.7786%, which rounds to 2.8 at one decimal, not the printed 2.7. The rounding band of the printed count (98 ± 10) gives 2.7644% to 2.7927%, all of which round to 2.8. The printed total unique S. cerevisiae peptides (3,527) reproduces the other MaxQuant S. cerevisiae percentages (0.6, 52.4, 81.0). Denominators that would give 2.7 fall between 3,564 and 3,698, which the article does not print. Truncation gives 2.7 here but gives 0.5 for the sibling cell 20/3,527 (printed 0.6) and 52.3 for 1,848/3,527 (printed 52.4), so truncation is rejected. The text repeats the printed value: 'IonQuant had a lower false positive rate than MaxQuant, 2.3% compared with 2.7%'. With the recomputed value the direction of that comparison is unchanged (2.3% against 2.8%).",
+        "does_not_affect_headline"
+      ]
+    },
+    {
+      "id": "chk-f3-ionquant-H-mbrminus-26032",
+      "check_type": "contingency",
+      "claimed_verdict": "CONTINGENCY_MARGIN_IMPOSSIBILITY",
+      "source_locator": {
+        "source_id": "pmc_pmc8131922",
+        "source_kind": "jats_xml",
+        "verbatim_quote": "MaxQuant IonQuant Total unique H. sapiens peptides 38,405 Total unique H. sapiens peptides 45,875 Sample H, MBR- 19,360 ± 648 50.4% Sample H, MBR- 26,032 ± 499 56.8% Sample HY, MBR- 18,945 ± 522 49.3% Sample HY,",
+        "xpath": ".//table-wrap[@id='tbl2']",
+        "anchored_numbers": [
+          "26,032",
+          "56.8"
+        ]
+      },
+      "additional_locators": [],
+      "params": {
+        "table": [
+          [
+            26032
+          ]
+        ],
+        "reported_percentages": [
+          {
+            "count": 26032,
+            "denominator": 45875,
+            "reported_pct": 56.8,
+            "decimals": 1
+          }
+        ]
+      },
+      "input_bindings": {
+        "table.0.0": {
+          "locator": 0,
+          "cell": "Table 2, IonQuant H MBR-, count",
+          "literal": "26,032"
+        },
+        "reported_percentages.0.count": {
+          "locator": 0,
+          "cell": "Table 2, IonQuant H MBR-, count",
+          "literal": "26,032"
+        },
+        "reported_percentages.0.denominator": {
+          "locator": 0,
+          "cell": "Table 2, total unique peptides, IonQuant H MBR-",
+          "literal": "45,875"
+        },
+        "reported_percentages.0.reported_pct": {
+          "locator": 0,
+          "cell": "Table 2, IonQuant H MBR-, percentage",
+          "literal": "56.8"
+        }
+      },
+      "falsification_checks": {
+        "table_footnotes_checked": true,
+        "missing_data_footnote_quote": "that the analysis was performed with and without match-between-runs ( MBR ), respectively. For each analysis, unique peptide counts (±range of counts) are listed along with per run identification rates (% of all observed peptides"
+      },
+      "headline_finding_impact": "does_not_affect_headline",
+      "headline_finding_note": "One printed identification percentage in the peptide-count table. The conclusions that depend on the tool comparison keep their direction under the recomputed value.",
+      "severity_tier": "tier3_minor_rounding",
+      "counterfactual_summary": [
+        "Recomputed 26,032/45,875 = 56.7455%, which rounds to 56.7 at one decimal, not the printed 56.8. The rounding band of the printed count (26,032 ± 499) gives 56.7444% to 56.7466%, all below the 56.75 boundary, so the mismatch holds across the whole band. The printed total unique H. sapiens peptides for IonQuant (45,875) reproduces the three sibling IonQuant H. sapiens percentages (56.0, 79.5, 78.7). Denominators that would give 56.8 fall between 45,791 and 45,871, which the article does not print. Truncation gives 56.7 here, which also does not equal the printed 56.8, so it is not a candidate. The difference is 0.054 percentage points from the recomputed value.",
+        "does_not_affect_headline"
+      ]
+    }
+  ]
+}
